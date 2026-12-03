@@ -1,0 +1,24 @@
+name: Research framework checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Test the research engine and checked first run
+        run: |
+          python3 -S -m unittest discover -s tests -q
+          python3 -S examples/plug-in/test.py
+      - name: Recheck published research progress
+        run: |
+          python3 evaluation/research-progress/replay.py
+          python3 evaluation/research-progress/replay_claim.py
+      - name: Compare Rust and Python certificates
+        run: python3 evaluation/performance/native/replay.py --iterations 1

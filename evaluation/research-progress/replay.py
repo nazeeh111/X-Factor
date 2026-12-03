@@ -6,6 +6,7 @@ from pathlib import Path
 import runpy
 import shutil
 import subprocess
+import sys
 import tempfile
 from zipfile import ZipFile
 
@@ -59,7 +60,7 @@ def sorting(case, receipts):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--deep", action="store_true", help="Rerun the separately implemented cube search through radius nine")
+    parser.add_argument("--deep", action="store_true", help="Recompute the transfer and public-case search proofs with C++17")
     args = parser.parse_args()
     for name, item in read(ROOT / "case-commitments.json").items():
         manifest = ROOT / name / "SHA256SUMS"
@@ -105,6 +106,11 @@ def main():
             print(f"{row['case']} / {archive.stem}: feasible {result['best_feasible']}, "
                   f"standard upper {result['certified_upper']}")
     if args.deep:
+        solver = ROOT / "review/telemetry/exact.py"
+        instance = ROOT / "transfer/instance.json"
+        for threshold, verdict in [(109, "feasible"), (110, "infeasible")]:
+            subprocess.run([sys.executable, str(solver), str(instance), str(threshold), "--expect", verdict], check=True)
+        subprocess.run([sys.executable, str(ROOT / "sorting/review/replay.py")], check=True)
         case = ROOT / "frontier"
         log = subprocess.check_output(["sh", str(case / "replay-through-nine.sh")], text=True)
         require(log.splitlines() == (case / "independent-results.log").read_text().splitlines(),

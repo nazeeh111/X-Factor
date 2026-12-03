@@ -2,7 +2,7 @@
 
 X Factor turns a problem name, paper URL, or research objective into a resumable investigation. Your coding agent checks prior work, tests approaches, and records what the evidence supports and what remains open.
 
-[Start an investigation](#start-an-investigation) · [Benchmarks](evaluation/README.md) · [CLI](CLI.md)
+[Benchmarks](evaluation/README.md) · [CLI](CLI.md)
 
 ## Start an investigation
 
@@ -16,6 +16,6 @@ From a terminal, use `./research "Your question" --model YOUR_COMMAND`.
 
 [Project skill](.agents/skills/x-factor/SKILL.md) · [Use with Stack+](https://github.com/nazeeh111/Stack-Plus/blob/main/docs/stackplus-selections.md#run-an-x-factor-investigation) · [Connect a model](docs/connect.md)
 
-A saved run records sources, attempts, and checker findings. Recheck claims against changed inputs or export a local HTML notebook. The benchmarks compare verified progress against the same model working directly and include saved submissions and replay commands.
+Reopen a run to recheck a claim after its inputs change or export its evidence as a local HTML notebook. The benchmarks publish the timed submissions and independent checks.
 
 [Verification passes](docs/passes.md) · [Design notes](docs/design.md) · [MIT license](LICENSE)

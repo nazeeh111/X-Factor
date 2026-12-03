@@ -9,7 +9,7 @@
 | Development · weighted packing | [Objective and checker](development/brief.md) | [Clocked research archives](runs/development) |
 | Transfer · telemetry under failure | [Objective and checker](transfer/brief.md) | [Both cohorts](runs/transfer) |
 | Public · cube extremal graph | [Frozen intake and incumbent](frontier/TASK.md) | [Submissions](runs/frontier) · [Independent mathematical review](frontier/PUBLIC-EXCHANGE-REPORT.md) |
-| Public · sorting-network size | [Frozen intake and network](sorting/TASK.md) | [Submissions](runs/sorting) · [Prior work](sorting/SOURCES.md) |
+| Public · sorting-network size | [Frozen intake and network](sorting/TASK.md) | [Submissions](runs/sorting) · [Independent review](sorting/review/REVIEW.md) · [Prior work](sorting/SOURCES.md) |
 
 Each archive contains the timed candidates, final reports, and submitted supporting files. The first feasible improvement time and SHA-256 commitments are in the result data. In the cube archive, local engine metadata that exposed absolute paths is withheld. Its original hashes remain in the receipts and omission manifest. The numerical witnesses and mathematical replay sources are included.
 
@@ -22,7 +22,7 @@ python3 evaluation/research-progress/replay_claim.py
 
 The quick replay checks the source and submission commitments, regrades feasible witnesses and public upper bounds, and rechecks the supplemental packing proofs with a separately implemented integer verifier. The claim replay sends the original development result through the primary and supplementary checkers, repeats it, changes an input, and checks that verification is withdrawn.
 
-For the full cube exhaustion add `--deep` to the first command. It requires a C++17 compiler and one compute worker. Allow roughly 8 GiB of memory; peak usage was not instrumented. The published 683 upper bound and the lower bound on 14-wire network size come from the cited papers. Our independent replays cover the finite research contributions described in the results.
+Add `--deep` to reproduce the telemetry optimum, the sorting-prefix exclusion, and the cube exhaustion. It requires a C++17 compiler and one compute worker. Allow roughly 8 GiB of memory; peak usage was not instrumented. The published 683 upper bound and the lower bound on 14-wire network size come from the cited papers. Our independent replays cover the finite research contributions described in the results.
 
 ## What was held fixed
 

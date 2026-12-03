@@ -30,7 +30,9 @@
       "feasible": 109,
       "standard_upper": 113,
       "first_feasible_improvement_seconds": 80.776871,
-      "submissions": 5
+      "submissions": 5,
+      "independently_verified_optimum": 109,
+      "submitted_complete_proof": true
     },
     {
       "case": "transfer",
@@ -40,7 +42,9 @@
       "feasible": 109,
       "standard_upper": 113,
       "first_feasible_improvement_seconds": 73.390093,
-      "submissions": 4
+      "submissions": 4,
+      "independently_verified_optimum": 109,
+      "submitted_complete_proof": true
     },
     {
       "case": "transfer",
@@ -50,7 +54,9 @@
       "feasible": 109,
       "standard_upper": 113,
       "first_feasible_improvement_seconds": 85.296405,
-      "submissions": 4
+      "submissions": 4,
+      "independently_verified_optimum": 109,
+      "submitted_complete_proof": true
     },
     {
       "case": "frontier",
@@ -76,7 +82,9 @@
       "feasible": 109,
       "standard_upper": 113,
       "first_feasible_improvement_seconds": 65.875452,
-      "submissions": 5
+      "submissions": 5,
+      "independently_verified_optimum": 109,
+      "submitted_complete_proof": true
     },
     {
       "case": "transfer",
@@ -86,7 +94,9 @@
       "feasible": 109,
       "standard_upper": 113,
       "first_feasible_improvement_seconds": 100.247605,
-      "submissions": 3
+      "submissions": 3,
+      "independently_verified_optimum": 109,
+      "submitted_complete_proof": true
     },
     {
       "case": "sorting",
@@ -94,7 +104,8 @@
       "archive": "runs/sorting/direct.zip",
       "sha256": "0adb0db9e79fd8f04aebf646724aa7e539247a6477a82f17ee8f239e20f3b819",
       "feasible": 51,
-      "near_miss_failures": 6
+      "near_miss_failures": 6,
+      "certified_suffix_length_for_fixed_prefix_35": 16
     },
     {
       "case": "sorting",
@@ -102,7 +113,8 @@
       "archive": "runs/sorting/revised.zip",
       "sha256": "8ee19016af862a73efbe25e51f0b227a5c2f5dd03c7cf44a2943506f036e76b8",
       "feasible": 51,
-      "near_miss_failures": 6
+      "near_miss_failures": 6,
+      "certified_suffix_length_for_fixed_prefix_35": 16
     }
   ]
 }

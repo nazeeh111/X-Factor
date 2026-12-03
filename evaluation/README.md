@@ -1,70 +1,34 @@
-# Benchmark results
+# Research progress
 
-## Research quality
+The primary question is how far a model gets on a problem that remains open. Each arm had one fresh GPT-6.2-Sol context, high reasoning effort, the same inputs and local tools, and a five-minute submission clock. Both workflows could write programs, keep intermediate results and change methods.
 
-**Both workflows earned full marks. Direct research finished sooner in both comparisons.**
+## Public open problems
 
-| Matched comparison | Direct research | X Factor |
+| Five-minute research result | Direct | Revised X Factor |
 |---|---:|---:|
-| Three tasks across estimation and scheduling | 30/30 · 89.6 s | 30/30 · 227.7 s |
-| Fresh diagnostic-policy problem | 10/10 · ≈152 s | 10/10 · ≈208 s |
+| Cube · excluded deletion radius | 8 | **9** |
+| Sorting · smallest valid network | 51 | 51 |
 
-Each comparison used the same model and time allowance for both workflows. Neither required user intervention. For the three-task set, timing ran from work-directory creation to report writing. For the later problem, timing was researcher-reported. Both comparisons reached the scoring ceiling. A frontier research advantage remains unmeasured. [Three-task engine](https://github.com/nazeeh111/X-Factor/commit/ea549557f652dd57b7d2c7dff15b60c6b0f0c7c7) · [Diagnostic problem, reports, blind grades and replay](diagnostic-policy/README.md)
+Both cube witnesses have 682 edges. A published computer-assisted bound permits 683. On sorting, both 50-comparator near misses failed on six of 16,384 binary inputs. Both research reports supplied an exclusion for the same fixed 35-comparator prefix. Every suffix of 15 or fewer comparators fails for that prefix; 16 suffice. The unrestricted 50-versus-51 question stayed open.
 
-<details>
-<summary>Task results, grading design and independent checks</summary>
+For the cube, “through 9” covers **every** choice of at most nine incumbent edges to delete and **arbitrary** additions. A separately written search reproduced the nine-deletion exclusion. Any 683-edge solution must differ from the supplied construction and its cube-automorphic images by at least 21 edges. The public sources checked did not establish priority for this scoped result. Each public case had one pair of researchers. [Cube proof and replay](research-progress/frontier/PUBLIC-EXCHANGE-REPORT.md) · [Sorting proof and replay](research-progress/sorting/review/REVIEW.md)
 
-| Task | Direct | X Factor | Independently checked result |
-| --- | ---: | ---: | --- |
-| Sensor offsets after one arbitrary error | 10/10 | 10/10 | Minimum cost 10, with three minimizers |
-| Thermal identification | 10/10 | 10/10 | First sensor leaves a family of solutions. An additional reading at time 1 maximizes sensitivity to the unknown parameter. |
-| Scheduling after an energy revelation | 10/10 | 10/10 | Adaptive guarantee 39, fixed guarantee 35, full-information optima 42 and 42 |
+## Unfamiliar finite problems
 
-The custodian committed the prompts and rubric before revealing the tasks and withheld the answer key until both reports were committed. A separate model context graded the shuffled reports. The independent audit checked the derivations and the numerical results. Proof completeness required judgment. The published tasks now serve as regression fixtures. A new confirmatory comparison would need fresh tasks. [Prompts and rubric](bundle.json) · [Direct report](blinded/submission-1.md) · [X Factor report](blinded/submission-2.md) · [Assignment](assignment.json) · [Frozen grades](blinded-grades.json) · [Independent audit](review/fresh-reader-audit.md)
+| Five-minute research result | Direct | X Factor |
+|---|---:|---:|
+| Packing · development | 3073–3234 | 3073–3353 |
+| Telemetry · transfer pair 1 | 109 | 109 |
+| Telemetry · transfer pair 2 | 109 | 109 |
 
-`python3 evaluation/score.py` checks the prereveal commitment and recomputes the numerical references. `python3 evaluation/review/independent_check.py` runs separately written calculations. These commands replay the scoring checks on saved reports. The original model runs and judgments are historical observations.
+The supplied packing interval was 2693–4088. The telemetry interval was 76–118. All five telemetry researchers supplied a 109-point installation and a separate proof excluding 110. A new exact checker reproduced both thresholds. The public certificate format alone reached 113. [Independent telemetry replay](research-progress/review/telemetry/REPORT.md)
 
-</details>
+Intervals show an achieved feasible value and a certified upper bound. Equal endpoints mean the submitted evidence establishes the optimum. The packing result favored direct research. Both arms found the same construction, but the direct arm used an exhaustive split to obtain a tighter bound. X Factor's primary checker recorded only 3359 even though its research files contained a valid bound of 3353.
 
-## Workflow reliability
+That failure led to a runtime change. A second trusted checker can now register a result against a saved attempt while preserving the primary verdict. Replaying the same packing evidence exposed the 3353 bound in the research record and withdrew it when an input changed. This repair preserved an existing finding. It did not discover the direct arm's stronger bound. [Reproduce the failure and repair](research-progress/replay_claim.py)
 
-When the driver was interrupted after the model returned an answer, it resumed without calling the model again. Changing a registered input withdrew the earlier verification. The **95 assertions across 65 CLI calls** test nine workflow behaviors with scripted fixtures. [Reliability tests and results](journeys/README.md)
+## Reproduce or inspect a run
 
-Four large tool results previously consumed **942,279 bytes** in the next CLI packet. The same packet fell to **5,125 bytes** with observation previews. After four more rounds, the model retrieved the exact final 1,843 serialized characters of the oldest result. This measures packet bytes on one fixture. [Reproduce the measurement](journeys/observation_size.py)
+Run `python3 evaluation/research-progress/replay.py` to verify input commitments, timed submissions, constructions and finite certificates. The [study record](research-progress/README.md) distinguishes the quick replay from full independent searches, and includes the transfer replacement, model settings, times, proof scopes and archived research. Use `--deep` for the independent search proofs; this requires a C++17 compiler. The model runs are historical observations. [Repeat the research protocol](research-progress/PARTICIPANTS.md)
 
-## Prior finding recovery
-
-In one controlled case, an investigation recovered an earlier checked finding after the previous run ended on a failed induction. The earlier engine missed it. The new question stayed open until the finding could be revalidated. [Before-and-after comparison](transfer/README.md)
-
-## Learning evidence
-
-The four schedules delivered explanations at the requested times. A native researcher also walked a simulated user through a counterexample. Understanding and retention in **human learners remain unmeasured**. [Read the actual exchange](../examples/learning-journey/README.md)
-
-<details>
-<summary>Reproduce a result from the repository root</summary>
-
-**Answer grading** — expected totals are 30 for each workflow, 30 for the duplicate and 0 for the incorrect control.
-
-```sh
-python3 evaluation/score.py --grades evaluation/blinded-grades.json --duplicates submission-2 submission-3
-```
-
-**Workflow reliability** — use a fresh output directory. The published release passed 95/95 assertions.
-
-```sh
-python3 evaluation/journeys/replay.py --repo . --output evaluation/journeys/.work/replay-release --label release
-```
-
-**Prior finding recovery** — the finite finding should be present in the follow-up, which should still require its own intake.
-
-```sh
-python3 evaluation/transfer/replay.py
-```
-
-**Teaching schedule** — inspect milestone and recap counts for each mode.
-
-```sh
-python3 evaluation/journeys/timing.py --repo . --output evaluation/journeys/.work/replay-learning
-```
-
-</details>
+Earlier matched studies reached the scoring ceiling. Their reports remain available alongside the 95-assertion reliability suite, prior-finding recovery and the learning-mode tests. [Earlier studies](earlier-studies.md) · [Workflow reliability](journeys/README.md) · [Prior finding recovery](transfer/README.md) · [Performance](performance/README.md)
