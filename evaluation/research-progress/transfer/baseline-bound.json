@@ -1,0 +1,46 @@
+{
+  "kind": "scenario-mixture-v1",
+  "terms": [
+    {
+      "pair": "C01",
+      "failed_bay": "B01",
+      "weight": 1
+    },
+    {
+      "pair": "C02",
+      "failed_bay": "B03",
+      "weight": 1
+    },
+    {
+      "pair": "C03",
+      "failed_bay": "B05",
+      "weight": 1
+    },
+    {
+      "pair": "C04",
+      "failed_bay": "B07",
+      "weight": 1
+    },
+    {
+      "pair": "C05",
+      "failed_bay": "B02",
+      "weight": 1
+    },
+    {
+      "pair": "C06",
+      "failed_bay": "B04",
+      "weight": 1
+    },
+    {
+      "pair": "C07",
+      "failed_bay": "B06",
+      "weight": 1
+    },
+    {
+      "pair": "C08",
+      "failed_bay": "B02",
+      "weight": 1
+    }
+  ],
+  "cross_conflict_penalties": []
+}

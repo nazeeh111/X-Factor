@@ -1,0 +1,14 @@
+{
+  "development": {
+    "public_manifest_sha256": "58b8ef1863af11e505470301db21fec738a23f034ecca912f7ad45386b543cd1"
+  },
+  "transfer": {
+    "public_manifest_sha256": "972a8870dc81cf524222abf653b44ef7daf21e6afa00b583d45dc6f65ce9f180"
+  },
+  "frontier": {
+    "public_manifest_sha256": "368f2981a38d019ecf5c694f085ed612006301b3e5f729666b41e68b3b209085"
+  },
+  "sorting": {
+    "public_manifest_sha256": "2e68e3cf6a14d3386eb24d90908c8c52918b469ea4c54e2b98a47864eb8a7e80"
+  }
+}

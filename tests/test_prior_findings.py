@@ -21,3 +21,17 @@ class PriorFindings(unittest.TestCase):
         self.assertEqual(lead["evidence"]["status"], "unresolved")
         peer["rechecks"] = [{"attempt": 1, "check": {"status": "unresolved", "detail": "Invalid boundary case"}}]
         self.assertEqual(related_findings(iter(pairs), "Test the parity obstruction for cubic cells"), [])
+
+    def test_search_matches_whole_casefolded_terms_across_underscores(self):
+        def peer(finding):
+            return {"objective": "Study an operator", "history": [
+                {"response": {}, "check": {"status": "partial", "detail": finding}},
+            ]}
+
+        pairs = [
+            (Path("matching"), peer("Verified STRASSE_invariance")),
+            (Path("substring"), peer("Verified Vorstrasse and invariances")),
+        ]
+        lead, = related_findings(pairs, "Prove the Straße invariance")
+        self.assertEqual(lead["record"], "matching")
+        self.assertEqual(related_findings(pairs, "Prove the"), [])

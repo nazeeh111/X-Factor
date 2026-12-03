@@ -1,0 +1,516 @@
+{
+  "baseline_revision": "08be2d039523bd4097519575ed1657d1397cd4f0",
+  "input_kind": "seeded synthetic peer run snapshots",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7",
+  "cases": {
+    "small": {
+      "peer_runs": 24,
+      "attempts_per_run": 10,
+      "state_bytes": 202627,
+      "related_sha256": "ed7e40e1fe5fef2ef54e69fa39509ea0e3ab78fa7721ef8d7afff1247ac759ac",
+      "results": {
+        "baseline": {
+          "fresh_next": {
+            "samples_ms": [
+              49.524,
+              49.071,
+              49.955,
+              51.339,
+              48.937,
+              49.417,
+              50.672,
+              49.672,
+              47.902,
+              50.433,
+              51.816,
+              49.707,
+              51.147
+            ],
+            "median_ms": 49.707
+          },
+          "warm_context": {
+            "samples_ms": [
+              2.813,
+              2.839,
+              2.748,
+              2.722,
+              2.685,
+              2.677,
+              2.657,
+              2.648,
+              2.913,
+              2.96,
+              2.853,
+              2.815,
+              2.785
+            ],
+            "median_ms": 2.785,
+            "profile": [
+              {
+                "call": "<method 'findall' of 're.Pattern' objects>",
+                "calls": 176,
+                "self_ms": 1.049
+              },
+              {
+                "call": "terms",
+                "calls": 175,
+                "self_ms": 0.406
+              },
+              {
+                "call": "<built-in method _io.open>",
+                "calls": 25,
+                "self_ms": 0.3
+              },
+              {
+                "call": "related_findings",
+                "calls": 1,
+                "self_ms": 0.286
+              },
+              {
+                "call": "raw_decode",
+                "calls": 25,
+                "self_ms": 0.265
+              },
+              {
+                "call": "<built-in method posix.lstat>",
+                "calls": 79,
+                "self_ms": 0.204
+              },
+              {
+                "call": "peer_records",
+                "calls": 23,
+                "self_ms": 0.092
+              },
+              {
+                "call": "<method 'read' of '_io.TextIOWrapper' objects>",
+                "calls": 25,
+                "self_ms": 0.049
+              }
+            ]
+          }
+        },
+        "current": {
+          "fresh_next": {
+            "samples_ms": [
+              47.839,
+              48.995,
+              49.108,
+              48.953,
+              47.902,
+              49.486,
+              50.833,
+              49.299,
+              47.778,
+              51.289,
+              50.422,
+              48.476,
+              48.768
+            ],
+            "median_ms": 48.995
+          },
+          "warm_context": {
+            "samples_ms": [
+              2.481,
+              2.405,
+              2.365,
+              2.37,
+              2.567,
+              2.468,
+              2.41,
+              2.397,
+              2.385,
+              2.371,
+              2.372,
+              2.45,
+              2.376
+            ],
+            "median_ms": 2.397,
+            "profile": [
+              {
+                "call": "<method 'findall' of 're.Pattern' objects>",
+                "calls": 176,
+                "self_ms": 0.997
+              },
+              {
+                "call": "<built-in method _io.open>",
+                "calls": 25,
+                "self_ms": 0.287
+              },
+              {
+                "call": "related_findings",
+                "calls": 1,
+                "self_ms": 0.266
+              },
+              {
+                "call": "raw_decode",
+                "calls": 25,
+                "self_ms": 0.262
+              },
+              {
+                "call": "<built-in method posix.lstat>",
+                "calls": 79,
+                "self_ms": 0.192
+              },
+              {
+                "call": "<method 'intersection' of 'set' objects>",
+                "calls": 174,
+                "self_ms": 0.152
+              },
+              {
+                "call": "peer_records",
+                "calls": 23,
+                "self_ms": 0.088
+              },
+              {
+                "call": "<method 'read' of '_io.TextIOWrapper' objects>",
+                "calls": 25,
+                "self_ms": 0.048
+              }
+            ]
+          }
+        }
+      }
+    },
+    "large": {
+      "peer_runs": 240,
+      "attempts_per_run": 24,
+      "state_bytes": 4822498,
+      "related_sha256": "50c96c333effb9a0daa650918dd82c44849116a12c9984388a28936312a77579",
+      "results": {
+        "baseline": {
+          "fresh_next": {
+            "samples_ms": [
+              111.95,
+              128.808,
+              122.001,
+              107.599,
+              109.78,
+              113.295,
+              108.542,
+              106.012,
+              112.749,
+              109.891,
+              107.399,
+              108.592,
+              106.775
+            ],
+            "median_ms": 109.78
+          },
+          "warm_context": {
+            "samples_ms": [
+              58.258,
+              58.349,
+              58.712,
+              57.713,
+              58.875,
+              57.715,
+              59.944,
+              58.266,
+              57.702,
+              58.359,
+              58.978,
+              57.647,
+              58.325
+            ],
+            "median_ms": 58.325,
+            "profile": [
+              {
+                "call": "<method 'findall' of 're.Pattern' objects>",
+                "calls": 4143,
+                "self_ms": 24.75
+              },
+              {
+                "call": "terms",
+                "calls": 4142,
+                "self_ms": 11.431
+              },
+              {
+                "call": "related_findings",
+                "calls": 1,
+                "self_ms": 7.136
+              },
+              {
+                "call": "raw_decode",
+                "calls": 241,
+                "self_ms": 6.453
+              },
+              {
+                "call": "peer_records",
+                "calls": 220,
+                "self_ms": 2.92
+              },
+              {
+                "call": "<built-in method _io.open>",
+                "calls": 241,
+                "self_ms": 2.886
+              },
+              {
+                "call": "<built-in method posix.lstat>",
+                "calls": 727,
+                "self_ms": 2.026
+              },
+              {
+                "call": "checked_attempts",
+                "calls": 4141,
+                "self_ms": 0.964
+              }
+            ]
+          }
+        },
+        "current": {
+          "fresh_next": {
+            "samples_ms": [
+              99.675,
+              107.058,
+              106.304,
+              101.954,
+              98.109,
+              101.714,
+              106.857,
+              100.734,
+              104.587,
+              96.882,
+              97.594,
+              96.895,
+              95.985
+            ],
+            "median_ms": 100.734
+          },
+          "warm_context": {
+            "samples_ms": [
+              49.487,
+              49.133,
+              48.383,
+              49.137,
+              49.201,
+              48.383,
+              48.367,
+              49.223,
+              48.434,
+              48.631,
+              48.882,
+              48.083,
+              48.347
+            ],
+            "median_ms": 48.631,
+            "profile": [
+              {
+                "call": "<method 'findall' of 're.Pattern' objects>",
+                "calls": 4143,
+                "self_ms": 24.704
+              },
+              {
+                "call": "related_findings",
+                "calls": 1,
+                "self_ms": 7.545
+              },
+              {
+                "call": "raw_decode",
+                "calls": 241,
+                "self_ms": 6.471
+              },
+              {
+                "call": "<method 'intersection' of 'set' objects>",
+                "calls": 4141,
+                "self_ms": 4.468
+              },
+              {
+                "call": "<built-in method _io.open>",
+                "calls": 241,
+                "self_ms": 2.918
+              },
+              {
+                "call": "<built-in method posix.lstat>",
+                "calls": 727,
+                "self_ms": 1.987
+              },
+              {
+                "call": "checked_attempts",
+                "calls": 4141,
+                "self_ms": 0.934
+              },
+              {
+                "call": "peer_records",
+                "calls": 220,
+                "self_ms": 0.865
+              }
+            ]
+          }
+        }
+      }
+    },
+    "large_with_traces": {
+      "peer_runs": 240,
+      "attempts_per_run": 24,
+      "state_bytes": 11067538,
+      "related_sha256": "3dee79bd8c87c028049b2b21f6bc9cf4a1e3fad5928deacd5268e83a2f9e302c",
+      "results": {
+        "baseline": {
+          "fresh_next": {
+            "samples_ms": [
+              113.883,
+              115.087,
+              114.64,
+              114.803,
+              115.497,
+              113.787,
+              115.238,
+              115.253,
+              186.718,
+              120.637,
+              116.513,
+              113.999,
+              119.358
+            ],
+            "median_ms": 115.238
+          },
+          "warm_context": {
+            "samples_ms": [
+              67.81,
+              68.032,
+              68.283,
+              68.043,
+              68.072,
+              65.915,
+              66.194,
+              66.274,
+              66.546,
+              66.362,
+              66.602,
+              66.113,
+              65.849
+            ],
+            "median_ms": 66.546,
+            "profile": [
+              {
+                "call": "<method 'findall' of 're.Pattern' objects>",
+                "calls": 4143,
+                "self_ms": 25.395
+              },
+              {
+                "call": "raw_decode",
+                "calls": 241,
+                "self_ms": 13.145
+              },
+              {
+                "call": "terms",
+                "calls": 4142,
+                "self_ms": 11.63
+              },
+              {
+                "call": "related_findings",
+                "calls": 1,
+                "self_ms": 7.565
+              },
+              {
+                "call": "<built-in method _io.open>",
+                "calls": 241,
+                "self_ms": 2.983
+              },
+              {
+                "call": "peer_records",
+                "calls": 220,
+                "self_ms": 2.829
+              },
+              {
+                "call": "<built-in method posix.lstat>",
+                "calls": 727,
+                "self_ms": 2.181
+              },
+              {
+                "call": "<method 'read' of '_io.TextIOWrapper' objects>",
+                "calls": 241,
+                "self_ms": 1.304
+              }
+            ]
+          }
+        },
+        "current": {
+          "fresh_next": {
+            "samples_ms": [
+              109.005,
+              104.336,
+              103.941,
+              104.357,
+              103.615,
+              104.976,
+              103.976,
+              104.525,
+              106.701,
+              113.497,
+              110.428,
+              106.639,
+              105.362
+            ],
+            "median_ms": 104.976
+          },
+          "warm_context": {
+            "samples_ms": [
+              58.167,
+              58.461,
+              58.587,
+              58.078,
+              56.915,
+              56.448,
+              56.734,
+              56.819,
+              56.323,
+              56.647,
+              56.796,
+              55.786,
+              56.482
+            ],
+            "median_ms": 56.796,
+            "profile": [
+              {
+                "call": "<method 'findall' of 're.Pattern' objects>",
+                "calls": 4143,
+                "self_ms": 24.633
+              },
+              {
+                "call": "raw_decode",
+                "calls": 241,
+                "self_ms": 13.096
+              },
+              {
+                "call": "related_findings",
+                "calls": 1,
+                "self_ms": 7.881
+              },
+              {
+                "call": "<method 'intersection' of 'set' objects>",
+                "calls": 4141,
+                "self_ms": 4.284
+              },
+              {
+                "call": "<built-in method _io.open>",
+                "calls": 241,
+                "self_ms": 2.908
+              },
+              {
+                "call": "<built-in method posix.lstat>",
+                "calls": 727,
+                "self_ms": 2.189
+              },
+              {
+                "call": "<method 'read' of '_io.TextIOWrapper' objects>",
+                "calls": 241,
+                "self_ms": 1.378
+              },
+              {
+                "call": "checked_attempts",
+                "calls": 4141,
+                "self_ms": 0.939
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "implementations_sha256": {
+    "baseline": "1e8a988137b2593f2dc6851b1cb496ae98c8d098c52fc24b1b32d15ae9014894",
+    "current": "f6b4e9c10018ba7cbb783e7dfb652f3383838b882fe1bdb9d060310cd61f08f4"
+  }
+}
