@@ -72,11 +72,20 @@ class RejectedModelOutput(ValueError):
 
 def invoke(state, role, packet, argv=None):
     cfg = state["config"]
-    argv = cfg[role] if argv is None else argv
+    direct = role == "model" and "prompt_model" in cfg
+    argv = cfg["prompt_model" if direct else role] if argv is None else argv
     if not isinstance(argv, list) or not argv or not all(isinstance(x, str) for x in argv):
         raise ValueError(f"{role} requires a nonempty argv list")
+    if direct:
+        model_packet = {k: v for k, v in packet.items() if k != "request_id"}
+        model_packet["instructions"] = packet["instructions"].replace("request_id, strategy", "strategy", 1)
+        prompt_text = ("Investigate the exact objective below. Follow the research instructions and write "
+                       "only one JSON object to stdout.\n\n" + json.dumps(model_packet, ensure_ascii=False))
+        payload = prompt_text.encode("utf-8")
+    else:
+        payload = json.dumps(packet).encode()
     with tempfile.TemporaryFile() as output:
-        proc = subprocess.run(argv, input=json.dumps(packet).encode(), cwd=state["cwd"],
+        proc = subprocess.run(argv, input=payload, cwd=state["cwd"],
                               stdout=output, timeout=cfg.get("timeout", 60))
         size = output.tell()
         output.seek(0)
@@ -90,6 +99,8 @@ def invoke(state, role, packet, argv=None):
             if proc.returncode:
                 raise ValueError(f"model adapter exited {proc.returncode}")
             response = parse(data)
+            if direct:
+                response.setdefault("request_id", packet["request_id"])
             if response.get("request_id") != packet["request_id"]:
                 raise ValueError("model returned an incorrect request_id")
             validate_response(response)
@@ -112,6 +123,9 @@ def start(args, root):
     if (root / "state.json").exists():
         raise ValueError("run already exists")
     cfg, cwd = configuration(args.config)
+    if args.prompt_model is not None:
+        cfg.pop("model", None)
+        cfg["prompt_model"] = json.loads(args.prompt_model)
     goal = args.objective
     if args.goal_file:
         goal = args.goal_file.read_bytes().decode("utf-8")
@@ -471,7 +485,7 @@ def drive(root, state, checkpoint):
         elif not state["history"] and state["config"].get("established") and state["config"].get("verifier"):
             response = dict(state["config"]["established"], request_id=packet["request_id"])
             origin = "established record"
-        elif state["config"].get("model"):
+        elif state["config"].get("model") or "prompt_model" in state["config"]:
             try:
                 response = invoke(state, "model", packet)
             except RejectedModelOutput as exc:
@@ -495,6 +509,7 @@ def main():
     p.add_argument("--goal-file", type=Path)
     p.add_argument("--run", type=Path, required=True)
     p.add_argument("--config", type=Path)
+    p.add_argument("--prompt-model", help=argparse.SUPPRESS)
     p.add_argument("--steps", type=int, default=8)
     p.add_argument("--learning", choices=learning.MODES, default="off")
     for name in ["next", "submit", "drive", "status", "extend", "report", "equip", "recheck"]:

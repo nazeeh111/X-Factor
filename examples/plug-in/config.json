@@ -8,6 +8,6 @@
       "description": "Compute a route and distance labels for the supplied network. Input {}."
     }
   },
-  "timeout": 10,
+  "timeout": 120,
   "memory": false
 }

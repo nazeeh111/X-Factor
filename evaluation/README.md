@@ -1,24 +1,69 @@
-# Three prospective research tasks
+# Benchmark results
 
-The previous native-host release and a strong direct workflow each scored **30/30** across these tasks. Both arms used one fresh context, the same requested Sol 6.2 model, a 15-minute allowance, local computation and a 4,500-word ceiling. The custodian committed the original tasks and rubric before revealing the prompts. The answer key stayed off the shared filesystem until both final reports were committed. The December 3 refinements have separate feature tests and live examples.
+## Research quality
 
-| Task | Direct | X Factor | Independent result |
-|---|---:|---:|---|
-| Offset recovery after an arbitrary sensor error | 10 | 10 | Minimum cost 10, with three minimizers |
-| Thermal identification and a second measurement | 10 | 10 | The family remains underdetermined until a second measurement; time 1 maximizes sensitivity |
-| Scheduling after an energy-harvest revelation | 10 | 10 | Adaptive guarantee 39, fixed guarantee 35, full-information optima 42/42 |
+**Both workflows solved all three held-out tasks. Direct research finished sooner.**
 
-The matched filesystem interval was 89.6 seconds direct and 227.7 seconds with X Factor, from working-directory creation to the final report write. Both required zero human interventions. This interval excludes startup and later verification. Provider-side compute and cost were unavailable. Three pairs at the scoring ceiling give no general quality or efficiency advantage.
+| Same model, same three tasks | Direct research | X Factor |
+|---|---:|---:|
+| Independently graded answers | 30/30 | 30/30 |
+| Work directory created → report written | 89.6 seconds | 227.7 seconds |
+| User interventions | 0 | 0 |
 
-A separate model context graded shuffled reports. An independently derived audit checked the arguments, including identifiability, unknown error location and what the scheduler could know at each slot. The duplicate scored 30 and the deliberately incorrect control scored zero. Proof completeness required judgment. These now-public problems can be reused for regression checks; future confirmatory comparisons require fresh held-out tasks. [Rubric and prompts](bundle.json) · [Direct answer](blinded/submission-1.md) · [X Factor answer](blinded/submission-2.md) · [Independent audit](review/fresh-reader-audit.md)
+The tasks covered sensor recovery, thermal inference, and scheduling under uncertainty. Each workflow had one fresh model context and the same 15-minute allowance. Both hit the scoring ceiling, so these results cannot distinguish their ability to make new discoveries. The time measure excludes startup and final validation. [Version tested](https://github.com/nazeeh111/X-Factor/commit/ea549557f652dd57b7d2c7dff15b60c6b0f0c7c7)
 
-From the repository root:
+<details>
+<summary>Task results, grading design and independent checks</summary>
+
+| Task | Direct | X Factor | Independently checked result |
+| --- | ---: | ---: | --- |
+| Sensor offsets after one arbitrary error | 10/10 | 10/10 | Minimum cost 10, with three minimizers |
+| Thermal identification | 10/10 | 10/10 | First sensor leaves a family of solutions. An additional reading at time 1 maximizes sensitivity to the unknown parameter. |
+| Scheduling after an energy revelation | 10/10 | 10/10 | Adaptive guarantee 39, fixed guarantee 35, full-information optima 42 and 42 |
+
+The custodian committed the prompts and rubric before revealing the tasks and withheld the answer key until both reports were committed. A separate model context graded the shuffled reports. The independent audit checked the derivations and the numerical results. Proof completeness required judgment. The published tasks now serve as regression fixtures. A new confirmatory comparison would need fresh tasks. [Prompts and rubric](bundle.json) · [Direct report](blinded/submission-1.md) · [X Factor report](blinded/submission-2.md) · [Assignment](assignment.json) · [Frozen grades](blinded-grades.json) · [Independent audit](review/fresh-reader-audit.md)
+
+`python3 evaluation/score.py` checks the prereveal commitment and recomputes the numerical references. `python3 evaluation/review/independent_check.py` runs separately written calculations. These commands replay the scoring checks on saved reports. The original model runs and judgments are historical observations.
+
+</details>
+
+## Workflow reliability
+
+When the driver was interrupted after the model returned an answer, it resumed without calling the model again. Changing a registered input withdrew the earlier verification. The **95 assertions across 65 CLI calls** test nine workflow behaviors with scripted fixtures. [Reliability tests and results](journeys/README.md)
+
+## Prior finding recovery
+
+In one controlled case, an investigation recovered an earlier checked finding after the previous run ended on a failed induction. The earlier engine missed it. The new question stayed open until the finding could be revalidated. [Before-and-after comparison](transfer/README.md)
+
+## Learning evidence
+
+The four schedules delivered explanations at the requested times. A native researcher also walked a simulated user through a counterexample. Understanding and retention in **human learners remain unmeasured**. [Read the actual exchange](../examples/learning-journey/README.md)
+
+<details>
+<summary>Reproduce a result from the repository root</summary>
+
+**Answer grading** — expected totals are 30 for each workflow, 30 for the duplicate and 0 for the incorrect control.
 
 ```sh
-python3 evaluation/score.py
 python3 evaluation/score.py --grades evaluation/blinded-grades.json --duplicates submission-2 submission-3
-python3 evaluation/review/independent_check.py
-python3 -m unittest discover -s tests -v
 ```
 
-The first command checks the prereveal commitment and recomputes the numerical references. The second checks the answer and grade hashes, criterion bounds and duplications. The third uses independently written calculations. The suite also tests recovery, malformed replies and stale inputs. [Unblinding](assignment.json) · [Frozen criterion judgments](blinded-grades.json)
+**Workflow reliability** — use a fresh output directory. The published release passed 95/95 assertions.
+
+```sh
+python3 evaluation/journeys/replay.py --repo . --output evaluation/journeys/.work/replay-release --label release
+```
+
+**Prior finding recovery** — the finite finding should be present in the follow-up, which should still require its own intake.
+
+```sh
+python3 evaluation/transfer/replay.py
+```
+
+**Teaching schedule** — inspect milestone and recap counts for each mode.
+
+```sh
+python3 evaluation/journeys/timing.py --repo . --output evaluation/journeys/.work/replay-learning
+```
+
+</details>

@@ -2,7 +2,9 @@
 """Start an X Factor investigation or resume a checkpoint."""
 import argparse
 import json
+import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import uuid
@@ -10,6 +12,7 @@ from integrations.three_cubes import target
 from integrations.prior_work import cube_evidence
 from integrations.catalog import lookup
 from integrations.learning import MODES
+from xfactor import configuration
 
 HERE = Path(__file__).resolve().parent
 CORE = HERE / "xfactor.py"
@@ -50,9 +53,13 @@ def main():
     transport.add_argument("--native", action="store_true", help="Emit requests for the active host model (default)")
     transport.add_argument("--mailbox", type=Path, help="Drive automatically through a connected host responder")
     transport.add_argument("--codex", action="store_true", help="Launch the configured read-only Codex CLI for each step")
+    transport.add_argument("--model", nargs=argparse.REMAINDER, metavar="COMMAND",
+                           help="Pass a UTF-8 prompt to a command that emits JSON. Put this option last.")
     a = p.parse_args()
+    if a.model is not None and (not a.model or not a.model[0] or a.model[0].startswith("-")):
+        p.error("--model requires an executable followed by its arguments")
     if a.resume:
-        if a.run or a.catalog or a.config or a.native or a.mailbox or a.codex or a.steps is not None:
+        if a.run or a.catalog or a.config or a.native or a.mailbox or a.codex or a.model or a.steps is not None:
             p.error("--resume uses the saved run settings")
         core("drive", a.resume, *(["--learning", a.learning] if a.learning else []))
         return
@@ -69,6 +76,16 @@ def main():
     config = a.config
     if config and (a.native or a.mailbox or a.codex):
         p.error("A custom config chooses its own model transport")
+    if a.model:
+        _, cwd = configuration(config)
+        executable = a.model[0]
+        if os.sep in executable:
+            found = shutil.which(Path(cwd) / executable)
+        else:
+            search_path = os.pathsep.join(str(Path(cwd) / entry) for entry in os.get_exec_path())
+            found = shutil.which(executable, path=search_path)
+        if not found:
+            p.error(f"--model executable not found or not executable: {executable}")
     learning = learning_choice(a.learning)
     if not config:
         run.mkdir(parents=True, exist_ok=True)
@@ -92,10 +109,16 @@ def main():
             params.pop("model", None)
         elif a.codex:
             params["model"] = [sys.executable, str(HERE / "integrations" / "codex_model.py")]
+        if a.model:
+            params.pop("model", None)
+            params["prompt_model"] = a.model
+            params["workdir"] = str(Path.cwd())
         with config.open("x") as f:
             json.dump(params, f, indent=2)
     args = ["--goal-file", a.goal_file] if a.goal_file else ["--", goal]
-    core("start", "--config", config, "--steps", a.steps or 4, "--run", run, "--learning", learning, *args, quiet=True)
+    model = ["--prompt-model", json.dumps(a.model)] if a.config and a.model else []
+    core("start", "--config", config, "--steps", a.steps or 4, "--run", run, "--learning", learning,
+         *model, *args, quiet=True)
     print(f"Run directory: {run.resolve()}", file=sys.stderr)
     core("drive", run)
 

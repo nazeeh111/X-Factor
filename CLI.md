@@ -17,6 +17,8 @@ A standalone `--native` command emits the next JSON packet for the active host. 
 
 ## Standalone models and project tools
 
+For a model that accepts a prompt on stdin, start with `./research "Your question" --model YOUR_COMMAND`. The driver supplies the prompt and the request ID. Add `--config project.json` **before** `--model` to use a project checker or tool. [Model connection guide](docs/connect.md)
+
 Use `./research --config project.json --goal-file objective.md --run RUN` for a project-selected command. The core sends one JSON object on stdin and expects one on stdout. A config can register a model, source notes, checker and optional tool commands. Paths resolve from the config's working directory.
 
 ```json

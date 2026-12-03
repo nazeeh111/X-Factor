@@ -38,6 +38,8 @@ LearnHarness uses prediction followed by explanation and practice, with linked r
 
 Understand-Anything pairs a guided tour with drill-down to the underlying code and relationships. X Factor uses the same navigation pattern with a chronological recap and links to specific attempt and recheck records. A flat sequence serves the current run model. [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything#3-explore-the-dashboard)
 
+In the offline notebook, a recorded change of approach can serve as a practice exercise. Read the cited source observations and earlier checker outcomes, propose a discriminating test, then reveal the recorded rationale and test. The linked evidence comes from the committed decision and describes what was observed at that point. The recorded decision is feedback on the historical reasoning. The notebook offers this exercise during milestone learning or with a completed recap. It needs no network, model call, or learner response. [Understand-Anything tour design](https://github.com/Egonex-AI/Understand-Anything/blob/main/understand-anything-plugin/agents/tour-builder.md) · [LearnHarness fork practice design](https://github.com/1unarzDev/learn_harness/blob/main/docs/architecture.md#7-practice--strengthening-not-assessment-owner-ruling-2026-09-29)
+
 Practice followed by corrective feedback informs pacing. The cited study tested prose recall after multiple-choice practice. X Factor has no measured learning outcomes. [Butler, Karpicke and Roediger, 2008](https://learninglab.psych.purdue.edu/downloads/2008/2008_Butler_Karpicke_Roediger_JEPLMC.pdf)
 
 ## Test your prediction

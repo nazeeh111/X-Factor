@@ -1,8 +1,28 @@
-# Outcome journeys: baseline and release candidate
+# CLI journey benchmark
 
-The release candidate adds working initial learning choices, distinct automatic delivery schedules and readable evidence-grounded checkpoints. Existing external model/checker wiring, exact-goal preservation and evidence-drift detection also passed the common baseline cases. These are synthetic integration and artifact observations, **not measured human learning gains, field effectiveness, discovery rates or a speedup**.
+[All benchmark results](../README.md)
 
-The [protocol](PROTOCOL.md) was frozen before reading the developing implementation. Baseline: `ea549557f652dd57b7d2c7dff15b60c6b0f0c7c7`. The final candidate was an isolated copy of runtime files from working tree HEAD `e069adfeee2a0bc270be7292940390d146c23c05`; that HEAD alone does not identify its uncommitted changes. The [source manifest](results/candidate-source-manifest.json) identifies the tested files. Its runtime hashes stayed unchanged throughout the final main replay. The baseline was extracted with `git archive`; neither test project depended on installed Python packages or a network model.
+The December 3 release passed **95/95 assertions across 65 CLI calls** with scripted model and checker processes. Both the earlier release and the candidate passed **19/19 assertions** on the shared default cases. The later release adds working learning-mode selection, timed checkpoints and evidence-linked lessons. The study covers nine preregistered behavior criteria. Human learning and live-model research quality remain unmeasured by this replay. [Preregistered protocol](PROTOCOL.md) · [Compact results](results/summary.json)
+
+## What the replay shows
+
+- **Resume.** The candidate preserved the exact goal and made no duplicate model call on 15/15 resume fixtures. The final terminal controls also verified that the learning choice persists and that an unchanged finished run does not repeat a lesson.
+- **Evidence drift.** Changes to a checker withdrew the previously verified result in both the report and the lesson on 5/5 candidate fixtures. A successful explicit recheck restored verification.
+- **Delivery.** The off, throughout, end and both modes delivered 0/0, 2/0, 0/1 and 2/1 milestones/recaps, respectively, on the same two-round fixture. Throughout and both delivered the first checkpoint before the second model invocation.
+- **Teaching.** The candidate's prose identified what was checked and gave a certificate-specific exercise. It offered limited worked explanation. [Checkpoint excerpts](results/illustrative-checkpoints.md) · [Worked guidance](results/worked-guidance.md)
+
+## Replay the release
+
+From the repository root, use Python 3 and a fresh output directory. Expect 65 calls and 95 passing assertions with the tested release runtime. The original run used Python 3.14.7 on macOS with the standard library and no network model.
+
+```sh
+python3 evaluation/journeys/replay.py --repo . --output evaluation/journeys/.work/replay-release --label release
+```
+
+For an exact historical runtime, run from a checkout of [`27aff0f`](https://github.com/nazeeh111/X-Factor/commit/27aff0f09c47f0f6d804439c02a0c1822f72f06b). Its files match the [release runtime hashes](results/release-runtime.json). The preregistered baseline was archived from [`ea54955`](https://github.com/nazeeh111/X-Factor/commit/ea549557f652dd57b7d2c7dff15b60c6b0f0c7c7). The earlier candidate was an isolated working-tree copy based on `e069adf` with uncommitted changes identified by the [candidate source manifest](results/candidate-source-manifest.json). The main candidate replay verified that the source hashes stayed unchanged. The shipping runtime repeated the 65-call replay and the terminal and timing controls. [Replay environment](results/environment.json)
+
+<details>
+<summary>Outcome matrix and controls</summary>
 
 | Preregistered outcome | Baseline observation | Pinned candidate observation |
 | --- | --- | --- |
@@ -18,7 +38,7 @@ The [protocol](PROTOCOL.md) was frozen before reading the developing implementat
 
 The main replay contains 25 baseline calls and 65 final candidate calls. On common default cases, both pass all 19 integration assertions. Twelve baseline mode requests are unsupported, not failed research attempts. The candidate passes all 95 integration assertions across the expanded matrix. These totals exclude qualitative rubric judgments and do not combine into a performance score. [Compact results](results/summary.json), [normalized checkpoint excerpts](results/illustrative-checkpoints.md), environment and source manifest are public. Exact commands, outputs, exit statuses, wall times and first-pass failures are retained locally under ignored `.work/`; replay regenerates them. Wall times are resource logs, not a speed comparison between unequal workloads. Environment: Python 3.14.7 on macOS, standard library, deterministic external subprocesses, no network model calls.
 
-## Interpretation and remaining limits
+### Interpretation and remaining limits
 
 The intended behavior serves both hands-off users (off, closed stdin, bounded execution, resumable goal) and learners (early choice, checked milestones, recap, optional exercise). The benchmark confirms those mechanics in the consuming CLI. It does not test a representative novice population or active-model research quality.
 
@@ -28,7 +48,7 @@ The initial candidate passed the mechanical checks but had three consequential d
 
 The separate [plug-in example](../../examples/plug-in/README.md) was copied into a fresh project directory and invoked through the real candidate front door. Its model adapter requested the external route-search capability; an independent checker certified the synthetic minimum of 7 after two rounds. The documented repository test also passed and rejected a feasible cost-8 route presented as optimal and a changed objective. This is deterministic model-adapter/tool/checker integration, not an inference-model benchmark. Its full copied-project transcript is retained under ignored `.work/`. The [prior-finding recovery control](../transfer/README.md) is a separate evaluation and is not included in the journey scores.
 
-## Technical failures and controls
+### Technical failures and controls
 
 - The first baseline fixture used absolute `evidence_files` paths. The engine rejected them before checker execution. The fixture was repaired to config-relative `checker.py` for both versions; original failed commands are retained in `baseline-results-*`.
 - The first pseudo-terminal inherited `CODEX_THREAD_ID`, so it correctly took the host/noninteractive route without asking. The standalone terminal control removes only that variable. A subsequent test-driver prompt detector looked for `learning` while the actual prompt said `learn`; it timed out at 30 seconds. The detector was repaired to wait for `Choose`. Those exploratory failures are retained; neither is scored as a product defect.
@@ -36,7 +56,10 @@ The separate [plug-in example](../../examples/plug-in/README.md) was copied into
 - The copied plug-in regression script assumes the repository layout and could not locate `research` outside it. The copied project itself ran successfully; the regression was then run using its documented repository command. This distinguishes config portability from regression-script portability.
 - The baseline archive inherits a parent Git directory if queried directly. Its revision is supplied explicitly to the replay; it is not inferred from the enclosing checkout.
 
-## Replay
+</details>
+
+<details>
+<summary>Replay the baseline and individual controls</summary>
 
 Use fresh output directories; existing directories are deliberately refused. Keep generated work under this evaluation's ignored `.work/` directory.
 
@@ -44,7 +67,7 @@ Use fresh output directories; existing directories are deliberately refused. Kee
 mkdir -p evaluation/journeys/.work/baseline
 git archive ea549557f652dd57b7d2c7dff15b60c6b0f0c7c7 | tar -x -C evaluation/journeys/.work/baseline
 python3 evaluation/journeys/replay.py --repo evaluation/journeys/.work/baseline --output evaluation/journeys/.work/replay-baseline --label baseline --revision ea549557f652dd57b7d2c7dff15b60c6b0f0c7c7
-python3 evaluation/journeys/replay.py --repo . --output evaluation/journeys/.work/replay-candidate --label candidate
+python3 evaluation/journeys/replay.py --repo . --output evaluation/journeys/.work/replay-release --label release
 python3 evaluation/journeys/terminal.py --repo . --output evaluation/journeys/.work/replay-terminal
 python3 evaluation/journeys/timing.py --repo . --output evaluation/journeys/.work/replay-timing
 python3 -S examples/plug-in/test.py
@@ -52,8 +75,8 @@ python3 -S examples/plug-in/test.py
 
 For the baseline timing/terminal controls, point `--repo` to the extracted baseline and use `--baseline` with `timing.py`. Public excerpts normalize local paths. Replay retains exact paths and process metadata locally for diagnosis.
 
-## Shipping version
+</details>
 
-The same 65-command replay on a clean copy of the final runtime passed all 95 assertions. The terminal and delivery-timing controls also passed. The nine preregistered criteria concern observable behavior. The 95 assertions test those criteria across fixtures and modes; they are not 95 independent scientific problems. [Tested runtime hashes](results/release-runtime.json)
+## Learning with a live host
 
 The final release also exercised a user-supplied alternative certificate with the same trusted route verifier, preserving the original run byte for byte. This provides actual checker feedback on a prediction. A generic verifier may still have little to say about *why* its result holds. Explanatory depth depends on the supplied evidence, the verifier's diagnostics and the teaching model. The copied plug-in regression now passes with an explicit `X_FACTOR_ROOT`. A separate native field test documents the initial choice and the actual explanations delivered to a simulated researcher. [Plug-in walkthrough](../../examples/plug-in/README.md) · [Native learning journey](../../examples/learning-journey/README.md)

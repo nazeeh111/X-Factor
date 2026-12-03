@@ -1,0 +1,163 @@
+import json
+import os
+from pathlib import Path
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+MODEL = """
+import json
+from pathlib import Path
+import sys
+import time
+
+intro, data = sys.stdin.read().split("\\n\\n", 1)
+assert "only one JSON object" in intro
+packet = json.loads(data)
+assert "request_id" not in packet and "request_id," not in packet["instructions"]
+assert packet["objective"] == "Check the café count"
+assert sys.argv[1:] == ["--profile", "spaces ; $()"]
+if Path("pause").exists():
+    Path("started").touch()
+    time.sleep(30)
+if Path("malformed").exists():
+    print("not JSON")
+    sys.exit(0)
+if Path("retry").exists():
+    sys.exit(75)
+
+answer = {"strategy": "Test the single value", "claim": "The count is one", "certificate": 1}
+coverage = {"status": "unavailable", "detail": "Local fixture has no source access."}
+if packet.get("research_check", {}).get("required") == "intake":
+    answer["research_check"] = {
+        "phase": "intake", "scope": "Fixture only", "sources": [],
+        "coverage": {area: coverage for area in ("literature", "status", "overlap")},
+    }
+elif "count" in packet.get("capabilities", {}) and not packet["previous"]:
+    answer["tool_call"] = {"name": "count", "input": {}}
+elif "count" in packet.get("capabilities", {}):
+    assert packet["previous"][-1]["check"]["observation"] == {"count": 1}
+print(json.dumps(answer))
+"""
+
+
+class PromptModel(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.cwd = Path(temp.name)
+        self.run = self.cwd / "run"
+        (self.cwd / "model script.py").write_text(MODEL)
+        self.start = [
+            sys.executable, str(ROOT / "research"), "Check the café count",
+            "--run", str(self.run), "--steps", "2", "--learning", "off",
+        ]
+        self.model = ["--model", sys.executable, "model script.py", "--profile", "spaces ; $()"]
+
+    def cli(self, command, status=0):
+        result = subprocess.run(command, cwd=self.cwd, capture_output=True, text=True, timeout=10)
+        if status:
+            self.assertEqual(result.returncode, status, result.stderr)
+            return result.stderr
+        self.assertEqual(result.returncode, 0, result.stderr)
+        return json.loads(result.stdout)
+
+    def state(self):
+        return json.loads((self.run / "state.json").read_text())
+
+    def resume(self, status=0):
+        return self.cli([sys.executable, str(ROOT / "research"), "--resume", str(self.run)], status)
+
+    def config(self, **values):
+        config = self.cwd / "check.json"
+        config.write_text(json.dumps(values))
+        return ["--config", str(config)]
+
+    def test_plain_command_keeps_live_intake_and_needs_independent_checker(self):
+        result = self.cli(self.start + self.model)
+        self.assertEqual(result["status"], "exhausted")
+        first, last = self.state()["history"]
+        self.assertEqual(first["research"]["assessment"]["phase"], "intake")
+        self.assertTrue(first["check"]["research_checkpoint"])
+        self.assertEqual(last["check"]["detail"], "No independent verifier configured")
+        self.assertEqual(self.state()["config"]["prompt_model"], self.model[1:])
+
+    def test_existing_config_supplies_only_trusted_tools_and_checker(self):
+        (self.cwd / "tool.py").write_text('print("{\\"count\\": 1}")')
+        (self.cwd / "check.py").write_text(
+            'import json, sys\n'
+            'r = json.load(sys.stdin)["response"]\n'
+            'assert r["certificate"] == 1 and r["request_id"].endswith("-2")\n'
+            'print(json.dumps({"status": "verified", "detail": "Certificate equals one"}))\n'
+        )
+        options = self.config(
+            model=["unused-legacy-command"],
+            verifier=[sys.executable, "check.py"],
+            capabilities={"count": {"argv": [sys.executable, "tool.py"], "description": "Fixture count"}},
+        )
+        result = self.cli(self.start + options + self.model)
+        self.assertEqual(result["status"], "verified")
+        self.assertEqual(result["completed"], 2)
+        self.assertEqual(result["latest"]["detail"], "Certificate equals one")
+
+    def test_missing_executable_fails_before_creating_run(self):
+        result = self.cli(self.start + ["--model", "./no-such-model"], status=2)
+        self.assertIn("executable not found", result)
+        self.assertFalse(self.run.exists())
+
+    def test_malformed_stdout_is_retained_and_never_checked(self):
+        (self.cwd / "malformed").touch()
+        result = self.cli(self.start + self.model)
+        self.assertEqual(result["status"], "exhausted")
+        for entry in self.state()["history"]:
+            self.assertEqual(entry["origin"], "invalid model output")
+            self.assertEqual(entry["check"]["status"], "unresolved")
+            self.assertEqual((self.run / entry["check"]["raw_output"]).read_bytes(), b"not JSON\n")
+
+    def test_timeout_keeps_original_request_pending(self):
+        marker = self.cwd / "pause"
+        marker.touch()
+        stderr = self.cli(self.start + self.config(timeout=0.5) + self.model, status=1)
+        self.assertIn("timed out", stderr)
+        pending = self.state()["pending"]["request_id"]
+        self.assertEqual(self.state()["history"], [])
+        marker.unlink()
+        self.resume()
+        self.assertEqual(self.state()["history"][0]["response"]["request_id"], pending)
+
+    def test_exit_75_keeps_original_request_pending(self):
+        marker = self.cwd / "retry"
+        marker.touch()
+        self.cli(self.start + self.model, status=1)
+        pending = self.state()["pending"]["request_id"]
+        self.assertEqual(self.state()["history"], [])
+        marker.unlink()
+        self.resume()
+        self.assertEqual(self.state()["history"][0]["response"]["request_id"], pending)
+
+    def test_interrupt_keeps_original_request_pending(self):
+        marker = self.cwd / "pause"
+        marker.touch()
+        with subprocess.Popen(self.start + self.model, cwd=self.cwd, start_new_session=True,
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE) as proc:
+            try:
+                deadline = time.monotonic() + 5
+                while not (self.cwd / "started").exists() and time.monotonic() < deadline:
+                    time.sleep(.02)
+                self.assertTrue((self.cwd / "started").exists())
+                # Simulate terminal Ctrl-C reaching the entire process group.
+                os.killpg(proc.pid, signal.SIGINT)
+                _, stderr = proc.communicate(timeout=5)
+                self.assertEqual(proc.returncode, 130, stderr)
+            finally:
+                if proc.poll() is None:
+                    os.killpg(proc.pid, signal.SIGKILL)
+        pending = self.state()["pending"]["request_id"]
+        self.assertEqual(self.state()["history"], [])
+        marker.unlink()
+        self.resume()
+        self.assertEqual(self.state()["history"][0]["response"]["request_id"], pending)

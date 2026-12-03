@@ -150,6 +150,45 @@ def lesson_html(objective, check, response, label, teaching=None):
     )
 
 
+def decision_html(change, number, history, assessed_sources, practice):
+    evidence = []
+    for ref in change["evidence"]:
+        if type(ref) is int and 1 <= ref < number:
+            anchor, title = f"attempt-{ref}", f"Attempt {ref}"
+            check = history[ref - 1]["check"]
+            context = f"Checker at that attempt · {check['status']}. {check['detail']}"
+        elif isinstance(ref, str) and ref in assessed_sources:
+            anchor, source = assessed_sources[ref]
+            title = source["title"]
+            observation = source.get("observation") or source.get("status")
+            context = f"Model-reported source observation · {observation}" if observation else ""
+        else:
+            continue
+        detail = f"<p>{e(learning.excerpt(context, 500))}</p>" if practice and context else ""
+        evidence.append(f'<li><a href="#{anchor}">{e(title)}</a>{detail}</li>')
+    references = "<ul>" + "".join(evidence) + "</ul>" if evidence else ""
+    record = (
+        "<dl>"
+        + field("Transition", f"{change['previous'].capitalize()} → {change['mode']}")
+        + field("Reason", change["rationale"])
+        + field("Next test", change["next_test"])
+        + "</dl>"
+    )
+    heading = f'<h3 id="decision-{number}" tabindex="-1">Change of approach</h3>'
+    if not practice or not references:
+        return heading + record + references
+    if change["previous"] == "focused":
+        question = "Which assumption or method would you change given the cited evidence?"
+    else:
+        question = "Which precise claim or special case would you test given the cited evidence?"
+    return (
+        heading + "<p>Read what this decision cited.</p>" + references
+        + f"<p>{question} What result would distinguish your proposal from the previous approach?</p>"
+        + "<details><summary>Compare with the recorded research decision</summary>"
+        + record + "</details>"
+    )
+
+
 def render(state, check, exported_at):
     history = state["history"]
     pathway, intake, pending_novelty, _ = research_policy.current(state)
@@ -225,6 +264,7 @@ def render(state, check, exported_at):
         body.append('<section aria-labelledby="history"><h2 id="history">Attempt history</h2>')
         body.append("<p>Each entry preserves the assessment recorded at the time.</p>")
     assessed_sources = {}
+    practice_decisions = learning.during(state) or bool(recap)
     for number, entry in enumerate(history, 1):
         response, original = entry["response"], entry["check"]
         body += [
@@ -236,23 +276,9 @@ def render(state, check, exported_at):
         if assessment:
             body.append(assessment_html(assessment, number))
             for index, source in enumerate(assessment["sources"], 1):
-                assessed_sources[source["url"]] = (f"source-{number}-{index}", source["title"])
+                assessed_sources[source["url"]] = (f"source-{number}-{index}", source)
         if change := research.get("pathway"):
-            body += [
-                f'<h3 id="decision-{number}" tabindex="-1">Change of approach</h3>',
-                "<dl>",
-                field("Transition", f"{change['previous'].capitalize()} → {change['mode']}"),
-                field("Reason", change["rationale"]),
-                field("Next test", change["next_test"]),
-                "</dl><ul>",
-            ]
-            for ref in change["evidence"]:
-                if type(ref) is int and 1 <= ref < number:
-                    body.append(f'<li><a href="#attempt-{ref}">Attempt {ref}</a></li>')
-                elif isinstance(ref, str) and ref in assessed_sources:
-                    anchor, title = assessed_sources[ref]
-                    body.append(f'<li><a href="#{anchor}">{e(title)}</a></li>')
-            body.append("</ul>")
+            body.append(decision_html(change, number, history, assessed_sources, practice_decisions))
 
         body += [
             "<details><summary>Submitted strategy and candidate</summary><dl>",

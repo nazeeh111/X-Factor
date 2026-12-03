@@ -126,6 +126,35 @@ class NotebookTest(unittest.TestCase):
         self.assertIn("A sample meets the bound", history)
         self.assertNotIn("Learning milestone", page)
         self.assertNotIn("Learning recap", page)
+        self.assertNotIn("Compare with the recorded research decision", page)
+
+    def test_decision_practice_uses_only_cited_historical_evidence(self):
+        self.state["history"][0]["research"]["assessment"]["sources"][0]["observation"] = (
+            "The prior argument assumed equal lengths."
+        )
+        self.state["history"][0]["research"]["assessment"]["sources"].append(
+            {"title": "Other source", "url": "https://example.org/other",
+             "observation": "Unrelated observation."}
+        )
+        self.write_state()
+        self.evidence.write_text("changed", encoding="utf-8")
+        result = self.export()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        page = self.path.read_text(encoding="utf-8")
+        exercise = page.split('id="decision-2"', 1)[1].split("</details>", 1)[0]
+        prompt, answer = exercise.split("<details>", 1)
+        self.assertIn('href="#attempt-1"', prompt)
+        self.assertIn("Checker at that attempt · unresolved. The original test failed.", prompt)
+        self.assertIn('href="#source-1-1"', prompt)
+        self.assertIn("Model-reported source observation · The prior argument assumed equal lengths.", prompt)
+        self.assertIn("Which assumption or method would you change", prompt)
+        self.assertNotIn("Unrelated observation.", prompt)
+        self.assertNotIn("A sample meets the bound.", exercise)
+        self.assertNotIn(self.unsafe_url, page)
+        self.assertNotIn("The original method excluded a case.", prompt)
+        self.assertIn("The original method excluded a case.", answer)
+        self.assertIn("Check that case.", answer)
+        self.assertIn("Needs recheck", page)
 
     def test_committed_snapshot_can_exceed_protocol_message_limit(self):
         self.state["history"][0]["response"]["certificate"] = "x" * (1024 * 1024)
