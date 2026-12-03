@@ -1,0 +1,41 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,booktabs}
+\title{Compensated accumulation for signed pulse replays}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\section{Results and Discussion}
+\label{sec:results}
+
+Does compensation reduce accumulation error, and does it recover the exact count on every trace? For release~A, compensated binary64 summation improved four of the eight synthetic replays and recovered the exact integer total on all eight. Ordinary left-to-right summation was exact on four. Both methods processed the same inputs in trace order, starting at zero and rounding each operation to nearest with ties to even. Every input was exactly representable in binary64. The compensated method followed Kahan's technique of carrying an estimate of the preceding rounding error into the next update \cite{kahan1965}.
+
+The reference was computed independently by arbitrary-precision integer addition. Each trace contained a calibration pair of magnitude $A=2^{54}$ counts and either 2, 4, 8, or 12 positive unit pulses. The pair cancels in integer arithmetic, so the reference equals the number of unit pulses. Table~\ref{tab:trace-totals} reports the totals. The ordinary method's absolute errors were 2, 4, 8, and 12 counts on S01--S04 and zero on C01--C04. With equal weight for each trace, its mean absolute error was 3.25 counts and its maximum was 12. Both statistics were zero for compensation, which tied ordinary summation on the four controls. An independent integer implementation of the binary64 rounding lattice agreed with the native binary64 results on every trace.
+
+\begin{table}[htbp]
+\centering
+\caption{Release~A replay totals in counts.}
+\label{tab:trace-totals}
+\begin{tabular}{lrrr}
+\toprule
+Trace & Exact integer & Ordinary & Compensated \\
+\midrule
+S01 & 2 & 0 & 2 \\
+S02 & 4 & 0 & 4 \\
+S03 & 8 & 0 & 8 \\
+S04 & 12 & 0 & 12 \\
+C01 & 2 & 2 & 2 \\
+C02 & 4 & 4 & 4 \\
+C03 & 8 & 8 & 8 \\
+C04 & 12 & 12 & 12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each pulse count, the paired traces hold the pulse multiset fixed and vary the position of the negative calibration pulse. In S01, both unit pulses arrive while the ordinary running sum is $A$. The next binary64 number above $A$ is $A+4$, so each addition of one rounds back to $A$. In the compensated recurrence, the first update leaves a correction of one count. The second forms an adjusted input of two, and the tie at $A+2$ rounds back to $A$, leaving a correction of two counts. That correction makes the final adjusted input $-A+2$, yielding two. In C01, both methods cancel the calibration pair before adding the unit pulses and return two directly.
+
+The exact matches establish accuracy for these eight deterministic synthetic traces. The outcome depends on the sizes and order of the inputs, and release~A supplies no general exactness guarantee. When exact pulse accounting is required across input orders, integer accumulation with sufficient range for every intermediate total provides that guarantee for these signed integral updates.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

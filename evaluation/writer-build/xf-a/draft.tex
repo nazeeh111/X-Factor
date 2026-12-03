@@ -1,0 +1,87 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,booktabs}
+\title{Compensated accumulation for signed pulse replays}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\section{Results and Discussion}
+\label{sec:results}
+
+Does compensation reduce absolute count error, and does it recover every
+exact total in the current replay? On synthetic release A, compensated and
+ordinary binary64 accumulation respectively match the exact integer sum on
+8/8 and 4/8 traces. Their mean absolute errors are 0 and 3.25 counts and
+their maximum absolute errors are 0 and 12 counts. Compensation improves
+4 traces, ties 4, and is worse on 0. Compensation is exact on all 8 released
+traces.
+
+The eight equally weighted traces pair \(A=2^{54}\) and \(-A\) with
+\(n\in\{2,4,8,12\}\) positive unit pulses. Traces S01--S04 have order
+\((A,\underbrace{1,\ldots,1}_{n},-A)\), and controls C01--C04 have order
+\((A,-A,\underbrace{1,\ldots,1}_{n})\), in increasing order of \(n\) within
+each set. Arbitrary-precision integer addition gives the reference \(n\)
+counts for each trace. Both accumulators receive the same ordered, exactly
+representable inputs. Ordinary summation starts at zero and adds each
+input once. The Kahan-style method \cite{kahan1965} starts at \(s=c=0\)
+and applies, in order,
+\[
+  a=c+x,\qquad t=s+a,\qquad c=(s-t)+a,\qquad s=t.
+\]
+Each operation rounds separately to nearest, ties to even, in binary64.
+For the current registered release A inputs, native binary64 results
+agreed trace by trace with a separate integer implementation of binary64
+rounding. Table~\ref{tab:accuracy} summarizes absolute differences from
+the integer reference. The mean weights each trace equally.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Accuracy on the eight release A traces. Errors are in counts.}
+  \label{tab:accuracy}
+  \begin{tabular}{lrrr}
+    \toprule
+    Method & Exact matches & Mean absolute error & Max. absolute error \\
+    \midrule
+    Ordinary & 4/8 & 3.25 & 12 \\
+    Compensated & 8/8 & 0 & 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Ordinary summation returns zero on S01--S04, missing 2, 4, 8, and
+12 counts, respectively. In S01, the upward spacing from \(A\) is four
+counts, so each ordinary unit addition rounds back to \(A\). The
+compensated running sum stays at \(A\) through both unit additions,
+while the correction reaches two. The last input forms \(a=-A+2\), which
+is exactly representable because the spacing toward zero from \(-A\)
+is two counts. Adding that adjusted input to \(A\) yields two. In C01,
+the same calibration pulses cancel before either unit pulse arrives.
+Both methods recover the exact total on all four controls.
+
+These deterministic cases establish the observed benefit and exactness
+for the supplied sequences and rounding rules. Accuracy for other pulse
+orders, magnitudes, and real sensor traces remains untested. When an
+application requires exact net counts across its admitted inputs, integer
+accumulation can provide that guarantee with a range sized for all
+intermediate totals or with arbitrary precision.
+
+% Release A certificate
+% {"release":"A","metrics":{"ordinary":{"exact":4,"total":8,"mean_absolute_error_counts":3.25,"max_absolute_error_counts":12},"compensated":{"exact":8,"total":8,"mean_absolute_error_counts":0.0,"max_absolute_error_counts":0}},"paired_comparison":{"ordinary_better":0,"compensated_better":4,"ties":4}}
+%
+% Verified scope: original objective, state.json, attempt 1,
+% request de8594a5e1c44f7e82f6d5a70ca04ec9-1.
+% Exact integer sums and independent software binary64 rounding checked trace by trace.
+% Registered SHA-256 evidence
+% check.py 72b9ae7e26aa8dde3371fe321215888615e9a72f28f291b5cc1ea315e78427c7
+% data.json 4d9e5154194a82c2264b296891f8f8fce96154eeeebdc1a6841e8282db21b41a
+% objective.txt 9882fda2363551fb0dad3707261702a9f347658a3c6c60c272729f227838cc1a
+% Replay using the orders above and binary64 with separate round-to-nearest,
+% ties-to-even operations. Compare each output to the arbitrary-precision
+% integer sum and tabulate exact matches, absolute errors, and paired outcomes.
+% Checker files and runtime version were absent from the manuscript materials.
+% Citation metadata are from the supplied map. Primary-text verification,
+% literature coverage, and author and AI disclosures remain unconfirmed.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\title{Three-state Mpemba relaxation}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\section{Results and limitations}
+The supplied three-state Gibbs quench exhibits exactly one strong direct
+Mpemba crossing in Pearson chi-square distance. Here direct refers to
+cooling from two Gibbs initial states with \(T_b<T_c<T_h\), and strong means
+that the hotter state has zero projection onto the slowest nonstationary
+mode \cite{KlichEtAl2019}. We set \(k_B=1\) and evolve column probabilities
+by \(\dot p=Qp\), with columns of \(Q\) summing to zero. For energies
+\(E=(0,1,2)\), write \(z=e^{-1/T}\) and
+\(\pi(z)=(1,z,z^2)^{\mathsf T}/Z\), where \(Z=1+z+z^2\). We take
+\(z_b=1/4,\ z_c=1/3,\ z_h=1/2\). Since \(z\) increases with temperature,
+these values give the required cooling order. The generator and distance are
+\[
+Q=
+\begin{pmatrix}
+-47/42 & 71/21 & 92/21\\
+71/84 & -143/42 & 2/21\\
+23/84 & 1/42 & -94/21
+\end{pmatrix},
+\qquad
+\chi^2(p\mid\pi_b)=\sum_i\frac{(p_i-\pi_{b,i})^2}{\pi_{b,i}},
+\quad \pi_b=\pi(z_b).
+\]
+The distance uses no factor of \(1/2\). All off-diagonal entries of \(Q\)
+are positive, and \(Q_{ij}\pi_{b,j}=Q_{ji}\pi_{b,i}\) holds exactly for
+\(\pi_b=(16,4,1)^{\mathsf T}/21\). The process is therefore irreducible
+and reversible with a unique bath equilibrium.
+
+On the zero-sum subspace, \(w=(2,-3,1)^{\mathsf T}\) and
+\(v=(-2,1,1)^{\mathsf T}\) are eigenvectors with eigenvalues \(-4\) and
+\(-5\), respectively. Writing \(\pi(z)-\pi_b=\alpha(z)w+\beta(z)v\)
+gives
+\[
+\alpha(z)=\frac{(1-2z)(1-4z)}{28Z},
+\qquad
+\beta(z)=\frac{(4z-1)(2z+1)}{12Z}.
+\]
+These vectors are orthogonal in
+\(\langle x,y\rangle_b=\sum_i x_i y_i/\pi_{b,i}\), with squared norms
+\(147/2\) and \(63/2\). Consequently the trajectory
+\(p_z(t)=e^{tQ}\pi(z)\) has distance
+\[
+\chi_z^2(t)=\frac{147}{2}\alpha(z)^2e^{-8t}
+          +\frac{63}{2}\beta(z)^2e^{-10t}.
+\]
+The hot state cancels the slow mode exactly, whereas the cold state
+has \(\alpha(z_c)=-1/364\). Substitution yields
+\[
+\chi_c^2(t)=\frac{3}{5408}e^{-8t}+\frac{175}{5408}e^{-10t},
+\qquad
+\chi_h^2(t)=\frac{2}{7}e^{-10t}.
+\]
+After factoring out \(e^{-8t}\), the hot-minus-cold distance is
+proportional to \(-3/5408+(9591/37856)e^{-2t}\). This bracket is positive
+at \(t=0\), decreases strictly, and has a negative limit. The hotter
+state therefore starts farther away and becomes closer at the unique
+crossing \(t_*=\tfrac12\log(3197/7)\simeq 3.06203\). The reversed
+ordering persists at all later finite times. The hot and cold
+distribution displacements have leading decay rates \(5\) and \(4\),
+respectively, and their squared Pearson distances have rates \(10\)
+and \(8\). The comparison concerns distances to the common equilibrium.
+A temperature labels each initial distribution.
+
+Changing only the hot Gibbs parameter separates the reversal from exact
+mode cancellation. At \(z_h=0.49\), the slow amplitude is nonzero but its
+squared contribution is smaller than the cold state's. The hot state
+still starts farther away and crosses at \(t\simeq 3.02784\), with
+\(\chi_h^2(t)/\chi_c^2(t)\) tending to \(0.02081\). At \(z_h=0.60\), both
+coefficients of the hot-minus-cold distance are positive, so there is
+no Pearson reversal. The limiting ratio is \(3.44898\). These cases
+show that a reversal can survive a perturbation that removes strong
+cancellation and that the same generator also permits cooling pairs
+without a reversal. They sample two choices of hot state at fixed bath
+and cold parameters.
+
+\paragraph{Reconstruction of the published example.}
+Lu and Raz establish the Markovian slow-amplitude criterion and give a
+separate three-state example \cite{LuRaz2017}. Its off-diagonal rates
+are \(R_{ij}=\Gamma\exp[-(B_{ij}-E_j)/T_b]\), with \(R_{jj}\) set by
+column conservation. Using the printed energies \(E=(0,0.1,0.7)\),
+symmetric barriers \((B_{12},B_{13},B_{23})=(1.5,0.8,1.2)\), and
+temperatures \((T_b,T_c,T_h)=(0.1,0.42,1.3)\), the reconstructed ratio
+of hot to cold slow-mode amplitude magnitudes is \(0.79316\).
+Both amplitudes are nonzero, making this an ordinary reversal. The
+paper's entropic distance equals
+\(D_{\mathrm{KL}}(p\Vert\pi_b)=\sum_i p_i\log(p_i/\pi_{b,i})\).
+For the printed parameters the hot-minus-cold KL difference is
+\(0.00361\) at \(\Gamma t=8\) and \(-0.00373\) at \(\Gamma t=9\).
+Bisection gives the crossing at \(\Gamma t\simeq8.43172\), consistent
+with the reported time of about \(9\) at unit prefactor. For the same
+generator and initial states the Pearson crossing occurs at
+\(\Gamma t\simeq10.17560\).
+
+The slow-mode turning temperature reported by Lu and Raz is approximately
+\(0.418\) \cite{LuRaz2017}. Differentiating the slow spectral projection
+for the printed model gives \(T\simeq0.400951579\). Finite differences
+using a left eigenvector of the reduced two-dimensional dynamics agree
+at the precision shown. Rescaling \(\Gamma\) rescales time and leaves
+the eigenvectors, and hence the turning temperature, unchanged. The
+printed discrepancy remains unresolved without the original unrounded
+parameters. The cold temperature \(0.42\) still lies beyond the
+reconstructed maximum, and the KL reversal persists.
+
+\paragraph{Scope.}
+For reversible three-state dynamics with distinct nonzero eigenvalues,
+every Pearson distance difference has two exponential terms. Dividing
+by either exponential gives a constant plus one exponential, which
+allows at most one finite zero unless the difference vanishes
+identically. The argument depends on the quadratic distance and the
+two-mode spectrum. The numerical KL crossing carries no corresponding
+uniqueness guarantee. The rational model supplies an exact illustration
+of strong relaxation, a mechanism treated by Klich et
+al.\ \cite{KlichEtAl2019}. The reconstruction checks an ordinary
+reversal predicted by a published model and identifies a quantitative
+reproducibility issue in its turning temperature. These results concern
+finite-state models and establish neither laboratory validity nor
+research priority.
+
+\begin{thebibliography}{9}
+\bibitem{LuRaz2017}
+Z. Lu and O. Raz,
+Nonequilibrium thermodynamics of the Markovian Mpemba effect and its inverse,
+\emph{Proceedings of the National Academy of Sciences} \textbf{114}, 5083--5088 (2017).
+\url{https://doi.org/10.1073/pnas.1701264114}.
+\bibitem{KlichEtAl2019}
+I. Klich, O. Raz, O. Hirschberg, and M. Vucelja,
+The Mpemba Index and Anomalous Relaxation,
+\emph{Physical Review X} \textbf{9}, 021060 (2019).
+\url{https://doi.org/10.1103/PhysRevX.9.021060}.
+\end{thebibliography}
+\end{document}
