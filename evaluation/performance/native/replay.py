@@ -91,8 +91,8 @@ def normalize_public(source, destination):
     if sha256(data).hexdigest() != PUBLIC_SHA256:
         raise ValueError("public incumbent SHA-256 mismatch")
     original = json.loads(data)["edges"]
-    if len(original) != 683:
-        raise ValueError("public incumbent must contain 683 edges")
+    if len(original) != 682:
+        raise ValueError("public incumbent must contain 682 edges")
     dense = set()
     for u, v in original:
         if type(u) is not int or type(v) is not int or not 0 <= min(u, v) <= max(u, v) < 256:
