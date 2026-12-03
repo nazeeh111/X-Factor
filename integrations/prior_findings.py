@@ -2,12 +2,15 @@
 import re
 from collections import Counter
 
+WORD = re.compile(r"[^\W_]+")
+STOPWORDS = {
+    "a", "an", "the", "of", "on", "to", "for", "and", "in", "is", "what",
+    "find", "prove", "determine", "problem", "show", "with", "that", "this",
+}
+
 
 def terms(text):
-    return set(re.findall(r"[^\W_]+", text.casefold())) - {
-        "a", "an", "the", "of", "on", "to", "for", "and", "in", "is", "what",
-        "find", "prove", "determine", "problem", "show", "with", "that", "this",
-    }
+    return set(WORD.findall(text.casefold())) - STOPWORDS
 
 
 def checked_attempts(peer):
@@ -21,24 +24,27 @@ def checked_attempts(peer):
 
 def related_findings(peers, objective):
     query = terms(objective)
+    if not query:
+        return []
     candidates = []
     frequency = Counter()
     for path, peer in peers:
         try:
             goal = peer["objective"]
-            vocabulary = terms(goal)
+            # The ranker only uses terms shared with the query.
+            shared_objective = query.intersection(WORD.findall(goal.casefold()))
             matches = []
             for number, attempt, check in checked_attempts(peer):
                 finding = (check.get("verified_claim") or check["detail"])[:800]
-                shared = query & (vocabulary | terms(finding))
+                shared = shared_objective | query.intersection(WORD.findall(finding.casefold()))
                 if shared:
                     matches.append((shared, number, finding, check["status"], attempt["response"]))
-            if not matches and (query & vocabulary):
+            if not matches and shared_objective:
                 last = peer["history"][-1]
                 number = len(peer["history"])
                 latest = next((r["check"] for r in reversed(peer.get("rechecks", []))
                                if r["attempt"] == number), last["check"])
-                matches.append((query & vocabulary, number, latest["detail"][:800],
+                matches.append((shared_objective, number, latest["detail"][:800],
                                 latest["status"], last["response"]))
             if matches:
                 frequency.update(set.union(*(row[0] for row in matches)))

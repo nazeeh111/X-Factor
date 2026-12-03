@@ -294,8 +294,9 @@ def prompt(root, state):
         raise ValueError("run is " + state["status"])
     refreshing = (state["pending"] and research_policy.pending_expired(state["pending"])
                   and not (root / "response.json").exists())
+    scoped = claim_check_previews(root)
     if state["pending"] and not refreshing:
-        return state["pending"]
+        return dict(state["pending"], **scoped)
     history = state["history"]
     recent = []
     for attempt, entry in enumerate(history[-4:], max(1, len(history) - 3)):
@@ -308,11 +309,17 @@ def prompt(root, state):
     strategy = "Pin the statement, check its status, and test the cheapest decisive conjecture."
     if recent:
         strategy = "Pursue the next discriminating test suggested by the verifier feedback."
+        if recent[-1]["check"]["status"] in {"partial", "conditional"}:
+            strategy = ("Identify the implication the last check leaves open. Compare improving the "
+                        "candidate with changing what the available check can distinguish. Choose the "
+                        "cheaper decisive experiment and preserve its independently checkable result.")
     if len(recent) >= 2 and all(h["check"]["status"] == "unresolved" and
                                 "observation" not in h["check"] for h in recent[-2:]):
         strategy = "Reconstruct the question independently. Switch representation or search for a counterexample and explain why this differs from earlier attempts."
     if len(recent) >= 2 and recent[-1]["check"]["status"] in {"partial", "conditional"} and recent[-1]["check"] == recent[-2]["check"]:
-        strategy = "Two checks established the same limited result. Identify the missing implication and test a different route to it."
+        strategy = ("Two checks established the same limited result. Test whether the limitation is "
+                    "in the candidate, the assumptions, or the certificate format. Try a different "
+                    "representation or independently check a decomposition covering the remaining cases.")
     earlier = [dict(strategy=h["response"]["strategy"][:200], finding=h["check"]["detail"][:300])
                for h in history[:-4][-16:]]
     revision = len(state.get("configuration_history", []))
@@ -366,7 +373,7 @@ def prompt(root, state):
         packet["learning"] = learning.REQUEST
     state["pending"] = packet
     save(root / "state.json", state)
-    return packet
+    return dict(packet, **scoped)
 
 
 def verify(state, response):
@@ -380,6 +387,83 @@ def verify(state, response):
             raise ValueError("verification inputs changed during the check")
         check["evidence_sha256"] = before
     return check
+
+
+def claim_check_current(record):
+    hashes = record["check"]["evidence_sha256"]
+    try:
+        return hashes == evidence_snapshot(verification_root(record), list(hashes))
+    except (OSError, ValueError):
+        return False
+
+
+def check_claim(root, state, args):
+    if not 1 <= args.attempt <= len(state["history"]):
+        raise ValueError("check-claim requires a recorded attempt number")
+    submission = read(args.certificate)
+    if submission.keys() - {"request_id", "certificate", "objective"} or "certificate" not in submission:
+        raise ValueError("supply request_id and certificate, with an optional objective")
+    request_id = state["history"][args.attempt - 1]["response"]["request_id"]
+    if submission.get("request_id") != request_id:
+        raise ValueError("certificate request_id does not match the selected attempt")
+    if submission.get("objective", state["objective"]) != state["objective"]:
+        raise ValueError("certificate objective does not match the original objective")
+
+    cfg, cwd = configuration(args.config)
+    verifier = cfg.get("verifier")
+    if not isinstance(verifier, list) or not verifier or not all(isinstance(arg, str) for arg in verifier):
+        raise ValueError("check-claim requires a configured verifier argv")
+    files = cfg.get("evidence_files")
+    if not isinstance(files, list) or not files:
+        raise ValueError("check-claim requires declared evidence_files")
+    evidence_root = cfg.get("evidence_root", ".")
+    if not isinstance(evidence_root, str):
+        raise ValueError("evidence_root must be a path")
+    config = dict(verifier=verifier, evidence_files=files, evidence_root=evidence_root,
+                  timeout=cfg.get("timeout", 60))
+    response = dict(request_id=request_id, certificate=submission["certificate"])
+    record = dict(scope="supplementary claim", attempt=args.attempt, objective=state["objective"],
+                  cwd=cwd, config=config, response=response)
+    identifier = hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()
+    path = root / "claim-checks" / f"{identifier}.json"
+    if path.exists():
+        with path.open() as source:
+            saved = json.load(source)
+        if all(saved[key] == value for key, value in record.items()) and claim_check_current(saved):
+            return dict(saved, source=str(path))
+
+    check = verify(record, response)
+    claim = check.get("verified_claim")
+    if check["status"] == "unresolved" or not isinstance(claim, str) or not claim.strip():
+        raise ValueError("supplementary verifier did not establish a claim: " + check["detail"][:800])
+    record.update(check=check, checked_at=time.time())
+    path.parent.mkdir(exist_ok=True)
+    save(path, record)
+    return dict(record, source=str(path))
+
+
+def claim_check_previews(root):
+    sources = sorted((root / "claim-checks").glob("*.json"),
+                     key=lambda path: (path.stat().st_mtime_ns, path.name), reverse=True)
+    if not sources:
+        return {}
+    recent = []
+    for path in sources[:6]:
+        with path.open() as source:
+            record = json.load(source)
+        check = record["check"]
+        item = dict(scope=record["scope"], attempt=record["attempt"],
+                    request_id=record["response"]["request_id"], source=str(path))
+        if claim_check_current(record):
+            claim = check["verified_claim"]
+            item.update(status=check["status"], verified_claim=claim[:800])
+            if len(claim) > 800:
+                item["claim_is_preview"] = True
+        else:
+            item["status"] = "needs_recheck"
+            item["detail"] = "A declared verification input changed or is missing."
+        recent.append(item)
+    return {"supplementary_checks": {"count": len(sources), "recent": recent}}
 
 
 def validate_response(response):
@@ -539,15 +623,18 @@ def main():
     p.add_argument("--prompt-model", help=argparse.SUPPRESS)
     p.add_argument("--steps", type=int, default=8)
     p.add_argument("--learning", choices=learning.MODES, default="off")
-    for name in ["next", "submit", "drive", "status", "extend", "report", "equip", "recheck"]:
+    for name in ["next", "submit", "drive", "status", "extend", "report", "equip", "recheck", "check-claim"]:
         p = sub.add_parser(name)
         p.add_argument("run", type=Path)
         if name == "drive":
             p.add_argument("--learning", choices=learning.MODES)
         if name == "submit":
             p.add_argument("response", type=Path)
-        if name == "equip":
+        if name in {"equip", "check-claim"}:
             p.add_argument("--config", type=Path, required=True)
+        if name == "check-claim":
+            p.add_argument("--attempt", type=int, required=True)
+            p.add_argument("--certificate", type=Path, required=True)
         if name == "extend":
             p.add_argument("steps", type=int)
     args = parser.parse_args()
@@ -562,6 +649,9 @@ def main():
         else:
             with path.open() as f:
                 state = json.load(f)
+        if args.cmd == "check-claim":
+            print(json.dumps(check_claim(root, state, args), indent=2, ensure_ascii=False))
+            return
         checkpoint = root / "response.json"
         if checkpoint.exists() and state["history"] and research_response(read(checkpoint)) == state["history"][-1]["response"]:
             checkpoint.unlink()
@@ -641,6 +731,15 @@ def main():
             for record in state.get("rechecks", []):
                 print(f"\n## Independent recheck of attempt {record['attempt']}\n")
                 print(record["check"]["status"] + " — " + record["check"]["detail"])
+            scoped = claim_check_previews(root).get("supplementary_checks")
+            if scoped:
+                print(f"\n## Supplementary claim checks ({scoped['count']})")
+                for item in scoped["recent"]:
+                    statement = item.get("verified_claim", item.get("detail"))
+                    if item.get("claim_is_preview"):
+                        statement += "…"
+                    print(f"\n- Attempt {item['attempt']} ({item['status']}) — {statement}")
+                    print(f"  Record: `{item['source']}`")
             return
         elif args.cmd == "equip":
             cfg, cwd = configuration(args.config)
@@ -686,7 +785,7 @@ def main():
         if result is None:
             latest = latest_check(state)
             result = dict(run=str(root), status=state["status"], completed=len(state["history"]),
-                          steps=state["steps"], latest=latest)
+                          steps=state["steps"], latest=latest, **claim_check_previews(root))
         print(json.dumps(result, indent=2, ensure_ascii=False))
 
 

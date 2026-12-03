@@ -38,6 +38,15 @@ The verifier receives the original objective and response and returns a JSON obj
 
 The optional `--codex` adapter needs a separately working, signed-in Codex CLI. `--mailbox DIR` instead waits for replies from a connected host on the existing file adapter. The CLI help and [adapter source](integrations/mailbox.py) show these interfaces. A native chat requires neither adapter.
 
+If a different checker can establish a narrower result, attach that result to the saved attempt. A trusted config supplies `verifier` and its relative `evidence_files`, including the checker and the data it uses. The proof JSON contains the attempt's `request_id` and the checker's `certificate` payload.
+
+```sh
+python3 xfactor.py check-claim RUN --attempt N \
+  --config checker.json --certificate proof.json
+```
+
+The checker receives the exact original objective. Status, report and the next research packet show recent supplementary checks and their source records. A changed input withdraws the finding pending recheck. Repeating the command with unchanged inputs reuses the record. The primary verdict keeps its original scope.
+
 ## Live sources and research pathways
 
 New standard research runs request a live intake before candidate verification. A supplied trusted config opts in with `live_research: true`. The established cube witness retains its offline exact-check path. Old pending packets retain their original contract.
