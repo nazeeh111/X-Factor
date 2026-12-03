@@ -21,6 +21,9 @@ python3 xfactor.py report research-runs/first
 
 Expect `verified` and the exact cube identity. New investigations use the active model and its authorized tools, or a model command of your choice. Use a fresh run directory for another question. [Native and command interfaces](CLI.md)
 
+
+Stack+ users can stage the pinned skill, engine and examples together from the [Stack+ selection catalog](https://github.com/nazeeh111/Stack-Plus/blob/main/docs/stackplus-selections.md#run-an-x-factor-investigation).
+
 ## How it chooses the next step
 
 | When the evidence shows… | The model’s next action |
