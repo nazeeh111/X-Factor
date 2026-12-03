@@ -1,0 +1,38 @@
+name: Native Q8 exchange verification
+
+on:
+  push:
+    branches:
+      - 'experiment/native-exchange-*'
+  workflow_dispatch:
+    inputs:
+      verify_public_case:
+        description: Verify the pinned public Q8 case after the research freeze
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  native-exchange:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VERIFY_PUBLIC_CASE: ${{ inputs.verify_public_case }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cross-check and time the bounded exchange
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--iterations 15)
+          if [[ "$VERIFY_PUBLIC_CASE" == true ]]; then
+            args+=(--public-case .validation/frontier/q8-incumbent.json)
+          fi
+          python3 evaluation/performance/native/replay.py "${args[@]}" | tee native-exchange-results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-exchange-results
+          path: native-exchange-results.json
+          if-no-files-found: error
