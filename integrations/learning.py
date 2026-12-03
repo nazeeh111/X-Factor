@@ -1,0 +1,232 @@
+"""Render evidence-linked lessons from a committed investigation snapshot."""
+
+import json
+from pathlib import Path
+import re
+from urllib.parse import urlsplit
+
+from integrations.three_cubes import target
+
+MODES = ("off", "throughout", "end", "both")
+NOTE_FIELDS = ("intuition", "self_explanation", "next_test", "answer")
+REQUEST = {
+    "field": "learning_note",
+    "instructions": (
+        "After preparing the research response, you may include a separate learning_note object "
+        "with short text fields intuition, self_explanation, next_test, and optional answer. "
+        "Explain one task-specific concept and pose one question inviting the learner to explain "
+        "the reasoning before reading its answer. Suggest one concrete test. Phrase the answer "
+        "in terms of what the proposed evidence could establish and where its scope ends. "
+        "The checker has not run yet, so make no claims about its ruling. "
+        "Omitting this object does not change the research submission."
+    ),
+}
+
+
+def mode(state):
+    return state.get("learning", "off")
+
+
+def during(state):
+    return mode(state) in {"throughout", "both"}
+
+
+def at_end(state):
+    return mode(state) in {"end", "both"}
+
+
+def note(raw):
+    if not isinstance(raw, dict):
+        return {}
+    return {key: value.strip()[:700] for key in NOTE_FIELDS
+            if isinstance(value := raw.get(key), str) and value.strip()}
+
+
+def excerpt(value, limit=900):
+    return "".join(character if character.isprintable() else " "
+                   for character in str(value))[:limit]
+
+
+def links(state, response):
+    seen = set()
+    supplied = state["config"].get("sources")
+    sources = supplied if isinstance(supplied, list) else []
+    for source in sources + response.get("sources", []):
+        url = source.get("url") if isinstance(source, dict) else source
+        if not isinstance(url, str) or url in seen or not re.fullmatch(r'https?://[^\s<>()\x00-\x1f\x7f]+', url):
+            continue
+        try:
+            if not urlsplit(url).hostname:
+                continue
+        except ValueError:
+            continue
+        seen.add(url)
+        yield f"<{url}>"
+
+
+def witness_exercise(objective, check, certificate):
+    if check["status"] not in {"verified", "partial", "conditional"}:
+        return None
+    if isinstance(certificate, dict) and certificate:
+        field, value = next(iter(certificate.items()))
+        location = f"the `{excerpt(field, 100)}` field"
+    elif isinstance(certificate, list) and certificate:
+        location, value = "the first certificate entry", certificate[0]
+    elif type(certificate) is int:
+        location, value = "the submitted integer certificate", certificate
+    else:
+        return None
+
+    n = target(objective) if isinstance(certificate, list) else None
+    if (n is not None and len(certificate) == 3 and all(type(x) is int for x in certificate)
+            and check.get("verified_claim") == f"There exist three integers whose cubes sum to {n}."
+            and sum(x**3 for x in certificate) == n):
+        first, _, _ = certificate
+        difference = 3 * first**2 + 3 * first + 1
+        return (
+            "For an existence statement, one triple suffices. The integer cubes can cancel even when the entries are large.",
+            f"If you replace the first entry {first} with {first + 1} and keep the other two fixed, how does the sum change? Which equality must still hold?",
+            f"Predict the change by expanding `({first} + 1)^3 - ({first})^3`, then compare the new sum with {n}.",
+            f"Only the first cube changes. The difference is `3a² + 3a + 1` at `a = {first}`, "
+            f"which is {difference}. The new sum is {n + difference}, so this changed triple does not certify the target {n}.",
+        )
+    shown = excerpt(json.dumps(value, ensure_ascii=False), 140)
+    mutation = f"replace {location} {shown} with {value + 1}" if type(value) is int else f"change {location}, currently {shown}"
+    return (
+        "The certificate gives the checker concrete inputs. The checked statement sets the scope of the conclusion.",
+        f"If you {mutation} and leave the rest fixed, which relation in the recorded assessment must still hold?",
+        "Work out the changed input to that relation, then replay the checker on a separate candidate if you want to test your prediction.",
+        f"The checker reported: {excerpt(check['detail'], 400)} That finding used {location} = {shown}. "
+        "Changing that input produces a different certificate. Its verdict is unknown until it is checked.",
+    )
+
+
+def exercise(objective, check, response):
+    witness = witness_exercise(objective, check, response.get("certificate"))
+    if witness:
+        return witness
+    status = check.get("status")
+    claim = excerpt(check.get("verified_claim") or response.get("claim", "the stated objective"), 350)
+    if status == "verified":
+        return (
+            "The certificate and checker connect a concrete piece of evidence to a claim. Its wording sets the scope of the conclusion.",
+            f"Explain how the certificate supports the claim about {claim!r}. Which assumption would you need to check first?",
+            "Recompute one relation from the certificate or trace one implication against the original objective.",
+            "Compare the recomputed relation or implication with the exact checker statement. Its conclusion is limited to that statement and its assumptions.",
+        )
+    if status in {"partial", "conditional"}:
+        return (
+            "A result can constrain the objective while leaving a case, an assumption, or an implication open.",
+            f"Given the recorded assessment about {claim!r}, name one case or inference needed to settle the whole objective.",
+            "Choose one uncovered case or hypothesis and design a check whose result would distinguish the narrower claim from the full objective.",
+            "State the scope recorded by the checker, then identify a specific untested case or unverified hypothesis connecting that scope to the full objective.",
+        )
+    if "observation" in check:
+        return (
+            "A tool observation can guide a conjecture. A separate certificate is needed to establish what the observation suggests.",
+            "Which part of the observation could become a checkable claim, and what evidence would the checker need?",
+            "Formulate a claim with a stated scope and recompute a decisive example independently.",
+            "Codify the observation as a candidate and identify the exact scope the proposed certificate could support.",
+        )
+    return (
+        "A research attempt exposes assumptions and testable consequences even when it yields no checked result.",
+        "What is one finding that would distinguish this candidate from a plausible alternative?",
+        "Choose the smallest example or implication that would separate the two possibilities.",
+        "State both predictions for the same test. A decisive observation needs to agree with one prediction and conflict with the other.",
+    )
+
+
+def lesson(root, state, latest, *, kind, attempt=None, answers=False, stop=None):
+    history = state["history"]
+    if attempt is not None and (kind != "milestone" or not 1 <= attempt <= len(history)):
+        raise ValueError("--attempt requires a committed milestone attempt number")
+    number = len(history) if attempt is None else attempt
+    historical = number < len(history)
+    entry = history[number - 1] if number else {}
+    response = entry.get("response", {})
+    check = (entry["check"] if historical else latest) or {
+        "status": "unresolved", "detail": "No attempt has been committed yet."
+    }
+
+    title = "Learning milestone" if kind == "milestone" else "Learning recap"
+    if kind == "milestone" and number:
+        title += f" · attempt {number}"
+    state_uri = (Path(root).resolve() / "state.json").as_uri()
+    evidence = state_uri + (f"#/history/{number - 1}" if number else "")
+    run_status = "needs_recheck" if state["status"] == "verified" and check.get("needs_recheck") else state["status"]
+    lines = [f"## {title}", "", f"**Objective** — {excerpt(state['objective'])}", "",
+             f"**Checkpoint** — {number} committed attempt{'s' if number != 1 else ''}. "
+             + ("Historical snapshot." if historical else f"Run state: {run_status}.")]
+    if stop:
+        lines.extend(["", f"**Stop condition** — {stop}"])
+    elif kind == "recap" and run_status == "active":
+        lines.extend(["", "**Progress recap** — Investigation still open."])
+
+    if kind == "recap" and history:
+        lines.extend(["", "**Investigation so far**", ""])
+        indices = range(len(history))
+        if len(history) > 8:
+            # Preserve both ends, the most recent scientific outcomes and pathway changes.
+            selected = {0, len(history) - 1}
+            newest = {}
+            for i, item in enumerate(history):
+                newest[item["check"]["status"]] = i
+                pathway = item.get("research", {}).get("pathway", {})
+                if pathway.get("mode"):
+                    newest[pathway["mode"]] = i
+            selected.update(newest.values())
+            indices = sorted(selected)
+            lines.append(f"Showing {len(indices)} turning points from {len(history)} attempts. "
+                         "The complete history is available in the research notebook.")
+        for position in indices:
+            index, item = position + 1, history[position]
+            past = item["check"]
+            finding = excerpt(past.get("verified_claim", past["detail"]), 350)
+            lines.append(f"- [Attempt {index}]({state_uri}#/history/{index - 1}) "
+                         f"recorded {past['status']} — {finding}")
+
+    label = "Historical assessment" if historical else "Current assessment"
+    lines.extend(["", f"**{label}** — {check['status']}. {excerpt(check['detail'])}",
+                  f"[Checkpoint record]({evidence})"])
+    if check.get("verified_claim"):
+        lines.extend(["", f"**Checker statement** — {excerpt(check['verified_claim'])}"])
+    for idx, record in reversed(list(enumerate(state.get("rechecks", [])))):
+        if not historical and record["attempt"] == number and record["check"] == check:
+            lines.append(f"[Independent recheck]({state_uri}#/rechecks/{idx})")
+            break
+    if check.get("evidence_sha256"):
+        for name, digest in check["evidence_sha256"].items():
+            source = (Path(state["cwd"]) / name).absolute().as_uri() if not historical else evidence
+            lines.extend(["", f"[{excerpt(name, 300)}]({source}) · SHA-256 `{digest}`"])
+    if response.get("claim") and "verified_claim" not in check and entry.get("origin") != "invalid model output":
+        lines.extend(["", f"**Candidate claim (unchecked)** — {excerpt(response['claim'])}"])
+    if response.get("certificate") is not None:
+        certificate = excerpt(json.dumps(response["certificate"], ensure_ascii=False), 500)
+        lines.extend(["", f"**Submitted certificate excerpt** — {certificate}"])
+    if "observation" in check:
+        observation = excerpt(json.dumps(check["observation"], ensure_ascii=False), 500)
+        lines.extend(["", f"**Recorded tool observation** — {observation}"])
+    sources = list(links(state, response))
+    if sources:
+        lines.extend(["", "**Source links (recorded context)** — " + ", ".join(sources)])
+
+    intuition, question, next_test, answer = exercise(state["objective"], check, response)
+    lines.extend(["", f"**Intuition** — {intuition}"])
+    teaching = entry.get("teaching") or {}
+    if teaching.get("intuition"):
+        lines.append(f"Teaching suggestion (unchecked) — {excerpt(teaching['intuition'])}")
+    lines.extend(["", f"**Explain it yourself** — {question}"])
+    if teaching.get("self_explanation"):
+        lines.append(f"Optional model-generated exercise — {excerpt(teaching['self_explanation'])}")
+    lines.extend(["", f"**Next test** — {next_test}"])
+    if teaching.get("next_test"):
+        lines.append(f"Model-generated test idea (unchecked) — {excerpt(teaching['next_test'])}")
+    elif response.get("next_action"):
+        lines.append(f"Recorded research suggestion (unchecked) — {excerpt(response['next_action'])}")
+    if answers:
+        lines.extend(["", f"**Worked guidance** — {answer}"])
+        if teaching.get("answer"):
+            lines.append(f"Model-generated answer (unchecked) — {excerpt(teaching['answer'])}")
+    else:
+        lines.extend(["", "Replay with `--answers` to see worked guidance."])
+    return "\n".join(lines) + "\n"

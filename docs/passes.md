@@ -1,16 +1,48 @@
-# Optional learning and proof simplification
+# Learning and optional proof simplification
 
-Use these native host commands only when the caller requests a pass. Each is a read-only operation on the investigation. The host can answer from a packet in its current context. Normal research commands continue on the original run and its existing budget. Learning reads the last committed checkpoint, including while a model call is in progress.
-
-## Learning at the caller’s pace
+## Choose when to learn
 
 ```sh
+./research "Sum of three cubes for 42" --learning both
+./research --resume RUN
+```
+
+A new interactive terminal investigation asks for a choice once. Use the numbered options or type their names. Chat hosts should ask before starting unless the caller chose a schedule already, then pass it explicitly. An explicit flag bypasses the terminal question. Unattended launches default to `off`.
+
+| Mode | Automatic lessons |
+| --- | --- |
+| `off` | None |
+| `throughout` | A milestone as each round or independent recheck is committed |
+| `end` | A recap at a verified result, exhausted budget, interruption, or recoverable research stop |
+| `both` | Milestones and the recap |
+
+The run saves its schedule independently of the model and verifier settings. Resume and equip carry it forward. `./research --resume RUN --learning MODE` is an explicit change for the same investigation. A pending request keeps its existing instructions until it is resolved. Runs without a saved schedule behave as `off`.
+
+The CLI prints automatic lessons on stderr and leaves research JSON on stdout. A native request that is waiting for a model response is an ordinary handoff. Replay a finished run with the lesson command below. For chat, surface the lesson to the caller from the tool output or render it with the commands below. A successful subprocess or saved checkpoint alone does not establish that a host showed a lesson.
+
+## Replay and work at your pace
+
+```sh
+python3 integrations/passes.py lesson RUN
+python3 integrations/passes.py lesson RUN --kind milestone --attempt 2 --answers
 python3 integrations/passes.py learn RUN --pace guided
 ```
 
-Choose `hints` for an intuition and a small prompt, `guided` to work through one check at a time with feedback, or `answers` for worked solutions to earlier checks. Follow the caller’s requested pace and continue autonomous research without waiting on a learner exercise. When verification is incomplete, teach from the supported piece and say where the evidence stops. Recompute requested exercise answers from the definitions or check them against the certificate. A learner’s response and a host’s tutoring explanation have no bearing on the checker’s verdict.
+`lesson` renders readable Markdown from the last committed checkpoint, including during an in-progress model call. Replay a particular attempt with `--kind milestone --attempt N`. The default recap for an active investigation summarizes progress so far. If a process loses its output or is terminated before printing, replay is available from committed evidence. A run without a committed attempt shows that boundary and an exercise based on the objective.
 
-Practice followed by corrective feedback informs the pacing design. The cited experiments studied prose recall after multiple-choice practice. X Factor has no measured learning outcomes. [Butler, Karpicke and Roediger, 2008](https://learninglab.psych.purdue.edu/downloads/2008/2008_Butler_Karpicke_Roediger_JEPLMC.pdf)
+Start with the intuition, explain the reasoning in your own words, and compare with worked guidance when requested. Each lesson links to the relevant run records and includes a next test. Check status and certificate excerpts come from the investigation. Model-proposed explanations, exercises, answers and next tests are labeled as unchecked. A lesson may use a partial result or an observed example while identifying the gap to the objective. Answers are hidden by default. For interactive tutoring, the existing host-oriented `learn` packet supports `hints`, `guided`, and `answers`. In `guided` mode offer feedback on one exercise at a time and keep research moving while the learner decides whether to respond.
+
+Scheduled runs can request optional teaching text in the same research round. The checker receives the research response with the teaching field removed. The renderer supplies an exercise from the checkpoint when a model leaves the teaching field out. Off mode requests no teaching and performs no extra inference. Replay uses the committed record and needs no model invocation.
+
+LearnHarness uses prediction followed by explanation and practice, with linked reasoning records. X Factor borrows the self-explanation prompt and deferred feedback. Learner responses are optional and do not affect the research loop. [LearnHarness](https://github.com/amosblomqvist/learnharness#how-it-works)
+
+Understand-Anything pairs a guided tour with drill-down to the underlying code and relationships. X Factor uses the same navigation pattern with a chronological recap and links to specific attempt and recheck records. A flat sequence serves the current run model. [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything#3-explore-the-dashboard)
+
+Practice followed by corrective feedback informs pacing. The cited study tested prose recall after multiple-choice practice. X Factor has no measured learning outcomes. [Butler, Karpicke and Roediger, 2008](https://learninglab.psych.purdue.edu/downloads/2008/2008_Butler_Karpicke_Roediger_JEPLMC.pdf)
+
+## Test your prediction
+
+For a numeric or structured witness, write a proposed alternative as one JSON value in a new file. Run `python3 integrations/passes.py lesson RUN --try-certificate alternative.json` to execute the same trusted verifier once on the latest verified objective. The lesson prints its actual verdict and explanation alongside the original record. Replacing the route cost 7 with 8 in the plug-in example fails the route-sum condition. The run stays byte-identical. This optional operation needs current registered evidence and can cost as much as a verifier call. Standard lessons use the committed snapshot without running a checker. [Executable example](../examples/plug-in/test.py)
 
 ## Proof simplification
 

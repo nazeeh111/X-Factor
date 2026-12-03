@@ -50,6 +50,17 @@ A focused response can finish in one round when it includes the live intake and 
 
 ## Learning and proof simplification
 
+On a new interactive investigation, choose **Just investigate**, **As we go**, **At the end**, or **As we go and at the end**. A native host asks in chat. An interactive terminal asks on stderr and accepts a number or a schedule name. A supplied preference skips the question. Closed stdin defaults to hands-off, and a resumed run keeps its choice. Use `./research --resume RUN --learning both` to change it explicitly.
+
+```sh
+./research --goal-file objective.md --learning end --run research-runs/study
+python3 integrations/passes.py lesson research-runs/study --kind recap
+```
+
+Scheduled lessons use stderr so model packets on stdout remain valid JSON. The default transport exposes those packets to the active host independently of provider. For an unattended command model supply a trusted config. Select `--codex` explicitly to launch the Codex CLI. [Runnable external adapter and checker](examples/plug-in/README.md)
+
+For a readable offline snapshot, run `python3 integrations/notebook.py RUN --output notebook.html` and open the file in a browser. The notebook separates current evidence from historical assessments and connects pathway decisions to the corresponding attempts. Choose a new output path. Review the contents before sharing a private investigation.
+
 Ask the native researcher for a hint, a guided explanation, or a worked answer. The host uses `python3 integrations/passes.py learn RUN --pace guided` with the chosen pace (`hints`, `guided` or `answers`). This produces an instruction packet grounded in the actual state. The host explains what the evidence shows and may offer an exercise. The research loop can continue independently.
 
 Ask for a simpler proof after verification. The host runs `python3 integrations/passes.py simplify RUN`, obtains the basis, and submits an alternative certificate to `python3 integrations/passes.py check-simplification RUN -`. The trusted verifier must check both certificates for the same stated claim and evidence, and measure a strict reduction in the same named unit. The accepted alternative is a companion. The original stays in the run. If the checker cannot establish the comparison, retain the original. [Checker contract and limitations](docs/passes.md) · [Worked example](examples/passes/README.md)
@@ -60,4 +71,4 @@ The driver commits a pending response before it invokes the checker. After an in
 
 Use `python3 xfactor.py equip RUN --config FILE` to attach a reviewed verifier or replace a trusted configuration. Retain settings such as the live-research policy and selected tools. A pending request can be invalidated, so retrieve the current request ID after equipping. Use `recheck RUN` to verify the latest saved certificate without another model call. Declared evidence files are hashed before and after verification. A changed or missing tracked input withdraws current verification credit until recheck.
 
-A saved configuration records its working directory. After moving or copying a run, equip a configuration pointing to the intended destination before rechecking. Keep blind trials in separate collections and turn off sibling memory via `memory: false`. Related runs can supply leads; a certificate needs a fresh check under the current objective and verifier before reuse.
+A saved configuration records its working directory. After moving or copying a run, equip a configuration pointing to the intended destination before rechecking. Keep blind trials in separate collections and turn off sibling memory via `memory: false`. A live run can surface a scoped finding from a matching earlier attempt even if that investigation ended on a failed approach. Its record path and attempt number let the model inspect the original certificate. Recheck it against the current objective and assumptions before granting it credit.

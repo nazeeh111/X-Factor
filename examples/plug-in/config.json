@@ -1,0 +1,13 @@
+{
+  "model": ["python3", "replay_adapter.py"],
+  "verifier": ["python3", "check.py"],
+  "evidence_files": ["objective.txt", "network.json", "check.py"],
+  "capabilities": {
+    "route_search": {
+      "argv": ["python3", "search.py"],
+      "description": "Compute a route and distance labels for the supplied network. Input {}."
+    }
+  },
+  "timeout": 10,
+  "memory": false
+}

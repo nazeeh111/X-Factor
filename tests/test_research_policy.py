@@ -194,7 +194,8 @@ class ResearchProtocol(unittest.TestCase):
         self.start()
         first = self.packet()
         self.assertEqual(first["research_check"]["required"], "intake")
-        self.assertEqual(first["related"][0]["prior_claim"], "Fixture claim")
+        self.assertEqual(first["related"][0]["prior_claim"], "Exact fixture")
+        self.assertEqual(first["related"][0]["evidence"]["status"], "unresolved")
 
     def test_command_research_and_legacy_adapters(self):
         adapter = self.folder / "adapter.py"

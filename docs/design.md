@@ -1,5 +1,9 @@
 # Design decisions
 
+**Progress that survives a failed branch.** A live investigation can retrieve earlier partial and conditional findings from open sibling runs. The model gets the prior checker’s exact scope, attempt and record, with an explicit requirement to revalidate. A later negative recheck supersedes the earlier finding. Retrieval uses words from both the objective and the checked statement; a shared term that is rare among the matching investigations counts more. In a controlled two-run replay this recovered a finite result obscured by a later unsuccessful induction. The new objective remained open. [Comparison and replay](../evaluation/transfer/README.md)
+
+**Learning as a choice about timing.** LearnHarness uses learner explanation and prerequisite checks. Understand-Anything uses guided tours of relationships in a project. X Factor applies those ideas to the relationships between question, attempt, source and verifier. It asks for a schedule once, shows lessons only at the chosen times and can export the trace as a navigable offline document. The model, user interface and verifier remain independently replaceable. [LearnHarness](https://github.com/1unarzDev/learn_harness) · [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) · [Journey benchmark](../evaluation/journeys/README.md)
+
 X Factor keeps one investigation record with the original goal, attempts, observations and checker findings. The host model can use its normal tools. The Python core handles checkpointing, structured exchanges, evidence hashes and replay.
 
 | Research mechanism | What transfers to a single capable model | Evidence that would justify more machinery |

@@ -2,7 +2,6 @@
 """Start an X Factor investigation or resume a checkpoint."""
 import argparse
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
@@ -10,6 +9,7 @@ import uuid
 from integrations.three_cubes import target
 from integrations.prior_work import cube_evidence
 from integrations.catalog import lookup
+from integrations.learning import MODES
 
 HERE = Path(__file__).resolve().parent
 CORE = HERE / "xfactor.py"
@@ -18,6 +18,22 @@ RUNS = Path.cwd() / "research-runs"
 def core(*args, quiet=False):
     return subprocess.run([sys.executable, str(CORE), *map(str, args)], check=True,
                           stdout=subprocess.DEVNULL if quiet else None)
+
+def learning_choice(explicit):
+    if explicit is not None:
+        return explicit
+    if not (sys.stdin.isatty() and sys.stderr.isatty()):
+        return "off"
+    print("How would you like to learn during this investigation?\n"
+          "  1. Off\n  2. Throughout\n  3. At the end\n  4. Both", file=sys.stderr)
+    choices = dict(zip(("1", "2", "3", "4"), MODES))
+    while True:
+        print("Choose 1–4 or type off/throughout/end/both [off]: ", end="", file=sys.stderr, flush=True)
+        choice = sys.stdin.readline().strip().lower()
+        if choice in MODES or choice in choices or not choice:
+            return choices.get(choice, choice or "off")
+        print("Enter 1, 2, 3, or 4, or a schedule name.", file=sys.stderr)
+
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -29,15 +45,16 @@ def main():
     p.add_argument("--run", type=Path)
     p.add_argument("--config", type=Path, help="Trusted JSON config with argv and evidence")
     p.add_argument("--steps", type=int, help="Maximum model rounds (default 4)")
+    p.add_argument("--learning", choices=MODES, help="Learning schedule. A new interactive run asks once.")
     transport = p.add_mutually_exclusive_group()
-    transport.add_argument("--native", action="store_true", help="Emit requests for the active host model (default inside Codex)")
+    transport.add_argument("--native", action="store_true", help="Emit requests for the active host model (default)")
     transport.add_argument("--mailbox", type=Path, help="Drive automatically through a connected host responder")
     transport.add_argument("--codex", action="store_true", help="Launch the configured read-only Codex CLI for each step")
     a = p.parse_args()
     if a.resume:
         if a.run or a.catalog or a.config or a.native or a.mailbox or a.codex or a.steps is not None:
             p.error("--resume uses the saved run settings")
-        core("drive", a.resume)
+        core("drive", a.resume, *(["--learning", a.learning] if a.learning else []))
         return
     if a.steps is not None and a.steps < 1:
         p.error("--steps must be positive")
@@ -52,6 +69,7 @@ def main():
     config = a.config
     if config and (a.native or a.mailbox or a.codex):
         p.error("A custom config chooses its own model transport")
+    learning = learning_choice(a.learning)
     if not config:
         run.mkdir(parents=True, exist_ok=True)
         config = run / "runtime.json"
@@ -72,17 +90,23 @@ def main():
             params["model"] = [sys.executable, str(HERE / "integrations" / "mailbox.py"), "request", str(a.mailbox.resolve())]
         elif a.native:
             params.pop("model", None)
-        elif a.codex or ("model" not in params and not os.environ.get("CODEX_THREAD_ID")):
+        elif a.codex:
             params["model"] = [sys.executable, str(HERE / "integrations" / "codex_model.py")]
         with config.open("x") as f:
             json.dump(params, f, indent=2)
     args = ["--goal-file", a.goal_file] if a.goal_file else ["--", goal]
-    core("start", "--config", config, "--steps", a.steps or 4, "--run", run, *args, quiet=True)
+    core("start", "--config", config, "--steps", a.steps or 4, "--run", run, "--learning", learning, *args, quiet=True)
     print(f"Run directory: {run.resolve()}", file=sys.stderr)
     core("drive", run)
 
 if __name__ == "__main__":
     try:
         main()
+    except KeyboardInterrupt:
+        sys.exit(130)
+    except subprocess.CalledProcessError as exc:
+        if exc.returncode == 130:
+            sys.exit(130)
+        sys.exit(str(exc))
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         sys.exit(str(exc))

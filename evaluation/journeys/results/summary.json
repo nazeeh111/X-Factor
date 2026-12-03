@@ -1,0 +1,54 @@
+{
+  "baseline_revision": "ea549557f652dd57b7d2c7dff15b60c6b0f0c7c7",
+  "candidate_identity": "candidate-source-manifest.json",
+  "candidate_source_unchanged_during_main_replay": true,
+  "scope": "synthetic integration and artifact rubric; no measured learner efficacy",
+  "common_default": {
+    "baseline_assertions_passed": 19,
+    "candidate_assertions_passed": 19,
+    "assertions": 19
+  },
+  "candidate_expanded": {
+    "assertions": 95,
+    "passed": 95,
+    "calls": 65
+  },
+  "baseline": {
+    "calls": 25,
+    "unsupported_mode_requests": 12
+  },
+  "timing": {
+    "off": {
+      "milestones": 0,
+      "recaps": 0,
+      "first_milestone_before_second_model": false
+    },
+    "throughout": {
+      "milestones": 2,
+      "recaps": 0,
+      "first_milestone_before_second_model": true
+    },
+    "end": {
+      "milestones": 0,
+      "recaps": 1,
+      "first_milestone_before_second_model": false
+    },
+    "both": {
+      "milestones": 2,
+      "recaps": 1,
+      "first_milestone_before_second_model": true
+    }
+  },
+  "terminal": {
+    "initial_choice_before_work": true,
+    "saved_mode_changed_to_end": true,
+    "no_duplicate_finished_resume_lessons": true
+  },
+  "learning_depth": "basic certificate-specific exercise; worked explanation remains limited",
+  "plugin": {
+    "copied_project_verified_cost": 7,
+    "rounds": 2,
+    "documented_repository_regression_passed": true,
+    "copied_regression_script_portable": false
+  }
+}

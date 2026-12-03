@@ -15,6 +15,7 @@ import time
 import uuid
 
 import research_policy
+from integrations import learning
 
 LIMIT = 1024 * 1024
 STATUSES = {"verified", "partial", "conditional", "unresolved"}
@@ -118,7 +119,8 @@ def start(args, root):
         raise ValueError("supply an objective and positive step budget")
     state = dict(objective=goal, id=uuid.uuid4().hex, config=cfg,
                  cwd=cwd,
-                 steps=args.steps, history=[], pending=None, status="active")
+                 steps=args.steps, history=[], pending=None, status="active",
+                 learning=args.learning)
     save(root / "state.json", state)
     return state
 
@@ -191,6 +193,9 @@ def context(root, state):
     found = []
     if state["config"].get("memory", True) is False:
         return []
+    if state["config"].get("live_research") is True:
+        from integrations.prior_findings import related_findings
+        return related_findings(peer_records(root), state["objective"])
     for path, peer in peer_records(root):
         try:
             score = len(terms.intersection(re.findall(r"\w{4,}", peer["objective"].lower())))
@@ -327,6 +332,8 @@ def prompt(root, state):
         for attempt, entry in enumerate(earlier, max(1, len(history)-19)):
             entry["attempt"] = attempt
         research_policy.describe(state, packet)
+    if learning.mode(state) != "off":
+        packet["learning"] = learning.REQUEST
     state["pending"] = packet
     save(root / "state.json", state)
     return packet
@@ -376,7 +383,14 @@ def malformed_round(root, state, packet, failure):
     save(root / "state.json", state)
 
 
-def submit(root, state, response, origin="host submission"):
+def research_response(response):
+    if "learning_note" not in response:
+        return response
+    return {key: value for key, value in response.items() if key != "learning_note"}
+
+
+def submit(root, state, reply, origin="host submission"):
+    response = research_response(reply)
     request = response.get("request_id")
     if state["history"] and response == state["history"][-1]["response"]:
         return latest_check(state)
@@ -388,9 +402,9 @@ def submit(root, state, response, origin="host submission"):
     brief = validate_response(response)
     research, checkpoint_only = research_policy.submission(state, state["pending"], response, origin)
     path = root / "response.json"
-    if path.exists() and read(path) != response:
+    if path.exists() and read(path) != reply:
         raise ValueError("pending response differs from checkpoint")
-    save(path, response)
+    save(path, reply)
     check = dict(status="unresolved", detail="No independent verifier configured")
     if "tool_call" in response:
         call = response["tool_call"]
@@ -414,6 +428,10 @@ def submit(root, state, response, origin="host submission"):
     entry = dict(response=response, check=check, origin=origin, completed=time.time())
     if research:
         entry["research"] = research
+    if learning.mode(state) != "off":
+        teaching = learning.note(reply.get("learning_note"))
+        if teaching:
+            entry["teaching"] = teaching
     state["history"].append(entry)
     state["pending"] = None
     if check["status"] == "verified":
@@ -425,6 +443,50 @@ def submit(root, state, response, origin="host submission"):
     return check
 
 
+def show_lesson(root, state, kind, *, stop=None):
+    enabled = learning.during(state) if kind == "milestone" else learning.at_end(state)
+    if enabled:
+        try:
+            print(learning.lesson(root, state, latest_check(state), kind=kind, stop=stop),
+                  file=sys.stderr, flush=True)
+        except OSError:
+            # The committed checkpoint can be replayed even if stderr is unavailable.
+            pass
+
+
+def drive(root, state, checkpoint):
+    if state["status"] != "active":
+        if state["status"] == "needs_recheck":
+            show_lesson(root, state, "recap", stop="Verification inputs changed. Recheck the saved candidate.")
+        return None
+    attempts = len(state["history"])
+    revalidate_prior(root, state)
+    if len(state["history"]) > attempts:
+        show_lesson(root, state, "milestone")
+    while state["status"] == "active":
+        packet = prompt(root, state)
+        if checkpoint.exists():
+            response = read(checkpoint)
+            origin = "recovered checkpoint"
+        elif not state["history"] and state["config"].get("established") and state["config"].get("verifier"):
+            response = dict(state["config"]["established"], request_id=packet["request_id"])
+            origin = "established record"
+        elif state["config"].get("model"):
+            try:
+                response = invoke(state, "model", packet)
+            except RejectedModelOutput as exc:
+                malformed_round(root, state, packet, exc)
+                show_lesson(root, state, "milestone")
+                continue
+            origin = "model command"
+        else:
+            return packet
+        submit(root, state, response, origin)
+        show_lesson(root, state, "milestone")
+    show_lesson(root, state, "recap")
+    return None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -434,9 +496,12 @@ def main():
     p.add_argument("--run", type=Path, required=True)
     p.add_argument("--config", type=Path)
     p.add_argument("--steps", type=int, default=8)
+    p.add_argument("--learning", choices=learning.MODES, default="off")
     for name in ["next", "submit", "drive", "status", "extend", "report", "equip", "recheck"]:
         p = sub.add_parser(name)
         p.add_argument("run", type=Path)
+        if name == "drive":
+            p.add_argument("--learning", choices=learning.MODES)
         if name == "submit":
             p.add_argument("response", type=Path)
         if name == "equip":
@@ -456,20 +521,40 @@ def main():
             with path.open() as f:
                 state = json.load(f)
         checkpoint = root / "response.json"
-        if checkpoint.exists() and state["history"] and read(checkpoint) == state["history"][-1]["response"]:
+        if checkpoint.exists() and state["history"] and research_response(read(checkpoint)) == state["history"][-1]["response"]:
             checkpoint.unlink()
         result = None
+        if args.cmd == "drive" and args.learning is not None:
+            state["learning"] = args.learning
+            save(path, state)
         current = latest_check(state)
         if current and current.get("needs_recheck") and state["status"] == "verified":
             # Derived from live bytes. An explicit recheck records a new verdict.
             state["status"] = "needs_recheck"
-        if args.cmd in {"drive", "next"} and state["status"] == "active":
+        if args.cmd == "next" and state["status"] == "active":
+            attempts = len(state["history"])
             revalidate_prior(root, state)
+            if len(state["history"]) > attempts:
+                show_lesson(root, state, "milestone")
+                show_lesson(root, state, "recap")
         if args.cmd == "next" and state["status"] == "active":
             result = prompt(root, state)
         elif args.cmd == "submit":
             reply = parse(sys.stdin.buffer.read(LIMIT + 1)) if str(args.response) == "-" else read(args.response)
-            result = submit(root, state, reply)
+            attempts = len(state["history"])
+            try:
+                result = submit(root, state, reply)
+            except KeyboardInterrupt:
+                show_lesson(root, state, "recap", stop="Interrupted. Resume from the saved checkpoint.")
+                raise
+            except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+                if checkpoint.exists():
+                    show_lesson(root, state, "recap", stop="The attempt paused before a check was committed.")
+                raise
+            if len(state["history"]) > attempts:
+                show_lesson(root, state, "milestone")
+                if state["status"] != "active":
+                    show_lesson(root, state, "recap")
         elif args.cmd == "report":
             print("# Investigation\n\n" + state["objective"])
             print("\nRun status: " + state["status"])
@@ -538,6 +623,9 @@ def main():
             state.setdefault("rechecks", []).append(dict(attempt=len(state["history"]), revision=len(state.get("configuration_history", [])), check=result, time=time.time()))
             state["status"] = "verified" if result["status"] == "verified" else ("active" if len(state["history"]) < state["steps"] else "exhausted")
             save(path, state)
+            show_lesson(root, state, "milestone")
+            if state["status"] != "active":
+                show_lesson(root, state, "recap")
         elif args.cmd == "extend":
             if args.steps < 1 or state["status"] == "verified":
                 raise ValueError("extend requires positive steps and an open problem")
@@ -545,25 +633,14 @@ def main():
             state["status"] = "active"
             save(path, state)
         elif args.cmd == "drive":
-            while state["status"] == "active":
-                packet = prompt(root, state)
-                if checkpoint.exists():
-                    response = read(checkpoint)
-                    origin = "recovered checkpoint"
-                elif not state["history"] and state["config"].get("established") and state["config"].get("verifier"):
-                    response = dict(state["config"]["established"], request_id=packet["request_id"])
-                    origin = "established record"
-                elif state["config"].get("model"):
-                    try:
-                        response = invoke(state, "model", packet)
-                    except RejectedModelOutput as exc:
-                        malformed_round(root, state, packet, exc)
-                        continue
-                    origin = "model command"
-                else:
-                    result = packet
-                    break
-                submit(root, state, response, origin)
+            try:
+                result = drive(root, state, checkpoint)
+            except KeyboardInterrupt:
+                show_lesson(root, state, "recap", stop="Interrupted. Resume from the saved checkpoint.")
+                raise
+            except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+                show_lesson(root, state, "recap", stop="Research stopped on an error. Resume from the saved checkpoint when resolved.")
+                raise
         if result is None:
             latest = latest_check(state)
             result = dict(run=str(root), status=state["status"], completed=len(state["history"]),
@@ -574,5 +651,7 @@ def main():
 if __name__ == "__main__":
     try:
         main()
+    except KeyboardInterrupt:
+        sys.exit(130)
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
         sys.exit(str(exc))

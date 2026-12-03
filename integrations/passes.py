@@ -11,6 +11,7 @@ import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import xfactor
+from integrations import learning
 
 
 LEARNING = {
@@ -147,14 +148,43 @@ def run_pass(run, command, pace=None, proposal=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("learn", "simplify", "check-simplification"):
+    for name in ("learn", "lesson", "simplify", "check-simplification"):
         command = commands.add_parser(name)
         command.add_argument("run", type=Path)
         if name == "learn":
             command.add_argument("--pace", choices=LEARNING, default="guided")
+        if name == "lesson":
+            command.add_argument("--kind", choices=("milestone", "recap"), default="recap")
+            command.add_argument("--attempt", type=int, help="Replay a particular committed attempt")
+            command.add_argument("--answers", action="store_true", help="Include worked guidance")
+            command.add_argument("--try-certificate", type=Path, metavar="FILE",
+                                 help="Check an alternative JSON certificate for the latest verified finding")
         if name == "check-simplification":
             command.add_argument("proposal", type=Path, help="Path or - for stdin")
     args = parser.parse_args()
+    if args.command == "lesson":
+        path = args.run / "state.json"
+        snapshot = path.read_bytes()
+        state = json.loads(snapshot)
+        check = xfactor.latest_check(state)
+        output = learning.lesson(args.run, state, check, kind=args.kind,
+                                 attempt=args.attempt, answers=args.answers or bool(args.try_certificate))
+        if args.try_certificate:
+            if (args.attempt not in (None, len(state["history"])) or not check or
+                    check["status"] != "verified" or not check.get("evidence_sha256")):
+                raise ValueError("an alternative needs the current verified attempt and registered evidence")
+            with args.try_certificate.open("rb") as f:
+                alternative = xfactor.parse(b'{"certificate":' + f.read(xfactor.LIMIT + 1) + b'}')
+            if set(alternative) != {"certificate"}:
+                raise ValueError("expected one JSON certificate value")
+            reply = dict(state["history"][-1]["response"], certificate=alternative["certificate"])
+            trial = xfactor.verify(state, reply)
+            if trial.get("evidence_sha256") != check["evidence_sha256"] or path.read_bytes() != snapshot:
+                raise ValueError("run or evidence changed; repeat the comparison on a current snapshot")
+            output += (f"\n**Alternative certificate** — {trial['status']}. "
+                       f"{learning.excerpt(trial['detail'])}\nThe original run keeps its recorded verdict.\n")
+        print(output, end="")
+        return
     proposal = None
     if args.command == "check-simplification":
         proposal = (xfactor.parse(sys.stdin.buffer.read(xfactor.LIMIT + 1))

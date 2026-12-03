@@ -1,0 +1,15 @@
+{
+  "integrations/catalog.py": "bea5a3e8d8305e0b04b3320801a4bac338897854157ca04c62feb3dcb2f725e1",
+  "integrations/codex_model.py": "d6e65b225afa02b5859bff4121f59166568ac1b50b09359fe03479c2c70d3ab1",
+  "integrations/cube_search.py": "c33a32e1b9aa75f49c0d9c03fb9f9e8b98610ef95cf698cba13f073e66436356",
+  "integrations/learning.py": "911568127df4747adf3b4da0f93a7fa7183b2e0b99ae1522df7e699665791277",
+  "integrations/mailbox.py": "a295215ed3f85a2b09d16a59e202415fe11272a09930f2649c3f17af820c9046",
+  "integrations/notebook.py": "07c08ef9f927584e44f7ad40a00cd6415024994c986de7286ea253d2d744a52e",
+  "integrations/passes.py": "83fe843365147d8c6b7b978bf0bbb65c33584d2ae8a257b3b2286811ec1cbe5b",
+  "integrations/prior_findings.py": "1e8a988137b2593f2dc6851b1cb496ae98c8d098c52fc24b1b32d15ae9014894",
+  "integrations/prior_work.py": "cfb6e966e42474ba3b80a4a0ea8d61d0a4c5d3988f15b052a906b3635229c1fd",
+  "integrations/three_cubes.py": "241618bd54839672714a3ac4aea5d3f5b3be238614a4416bc8d39e910f85eeee",
+  "research": "be60ca2ae5f8fae7d56ba0adfcb091689aa5ffcbdfebf966296697b96c7037ef",
+  "research_policy.py": "9d8292463e5352a99292848787271aef9cea31096eb710ee01d877401a3f8b7f",
+  "xfactor.py": "426ff029aee79c70332ff53c93e7e396c4cc04f8b1b83f877e03802c8ac27a39"
+}
