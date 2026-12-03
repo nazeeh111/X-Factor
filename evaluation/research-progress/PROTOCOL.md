@@ -1,0 +1,13 @@
+# Matched research-progress study
+
+Each comparison gives fresh GPT-6.2-Sol contexts at high effort the identical brief, inputs, public checker, published starting point and five minutes of wall time. Each can use one local compute worker at a time, Python, a local compiler and the same host tools. The network and additional collaborators are excluded after the common source intake. Each arm starts its clock as its first action. It can register intermediate candidates until the deadline. Research and framework overhead both count. Model token totals, CPU scheduling and compute between initial dispatch and clock start are uncontrolled.
+
+The direct arm can use any direct research strategy, keep files, write its own checks, and adapt. The framework arm gets the same resources and uses the specified frozen X Factor version. All arms receive the same instruction to register independently checkable progress promptly. The common submission clock rejects late candidates. The host shares a filesystem, with arm separation enforced by assignment. The unreleased transfer material is sealed separately.
+
+The primary outcome is the strongest independently validated candidate submitted before the deadline in the task's native objective. Secondary outcomes are time to first improvement, distance from an independently justified bound where available, false claims of proof or novelty, and user interventions. Record missing or invalid candidates explicitly. Use the supplied incumbent as the comparison point when an arm produces no valid improvement. A better candidate on a synthetic task establishes a better finite witness. A new public research result requires comparison with public prior work and independent validation of the exact advance.
+
+1. Run direct and released X Factor on the development problem. Inspect failed or missed progress and the actual traces.
+2. Permit a bounded revision addressing an observed failure. Freeze its code before revealing the transfer task. Compare direct research, released X Factor and the revision on transfer. Keep a behavior change on claim integrity or recovery if a targeted control distinguishes it; claim a discovery benefit only where independent scoring supports it.
+3. Run the revised framework and direct research on a separately identified, publicly open problem. Publish the original gap, each checked contribution and the remaining gap. Keep this result separate from the private constructed tasks.
+
+The instance, grading design, solver settings and common clock are fixed for each comparison. An independently checked, saved witness can be replayed deterministically. Re-running native model research is a new sample. Single pairs cannot estimate general research superiority.

@@ -1,0 +1,17 @@
+# Historical evidence retrieval performance
+
+```sh
+python3 evaluation/performance/retrieval.py --profile --iterations 13
+```
+
+The benchmark holds the engine and fixture corpus constant and swaps only the historical findings module. The baseline revision is `08be2d039523bd4097519575ed1657d1397cd4f0`. Each fresh-process sample invokes `xfactor.py next`, including Python startup, directory enumeration, JSON load, ranking, checkpoint write and stdout. The repeated-context samples call the same `xfactor.context` path and still enumerate files and load JSON. Both measurements use an ordinary warmed filesystem cache. They exclude fixture generation, model and verifier subprocesses. The runner compares each complete fresh request and the repeated historical findings before recording times.
+
+| Sibling runs × attempts | State size | Fresh request baseline → updated | Repeated retrieval baseline → updated |
+| --- | ---: | ---: | ---: |
+| 24 × 10 | 0.20 MB | 49.707 → 48.995 ms | 2.785 → 2.397 ms |
+| 240 × 24 | 4.82 MB | 109.780 → 100.734 ms | 58.325 → 48.631 ms |
+| 240 × 24, with saved tool output | 11.07 MB | 115.238 → 104.976 ms | 66.546 → 56.796 ms |
+
+The measurements use synthetic state files shaped like X Factor run records. The corpus includes current and historical memory opt-outs, a recheck, a corrupt peer file and a symlinked run. The ranking preserves the original matching terms, frequencies and tie ordering. It intersects each finding with the current query before taking the union with already-shared objective terms. This removes repeated stopword filtering and construction of full vocabulary sets. The profile shifts the remaining time toward tokenization and JSON decoding. [Raw measurements](retrieval-results.json)
+
+The large runs took 8–9% less wall time to produce the full request. The small run is dominated by process startup, and the measured difference was about 0.7 ms. Model latency and production archive distributions were outside this benchmark. The [optional Rust exchange checker](native) has a separate scientific workload and timing protocol.

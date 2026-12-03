@@ -1,0 +1,26 @@
+{
+  "baseline": "08be2d039523bd4097519575ed1657d1397cd4f0",
+  "candidate_runtime_sha256": "0745731360d2f6709d4bc2e2600a9eba0139e1534a7ae39aabc8669aad544da4",
+  "files": {
+    ".agents/skills/x-factor/SKILL.md": "2f1e87dccdfb7616326ed976151106ee73995a6693f3b3e03b66d9dc9210a572",
+    "CLI.md": "376eadb790fe4fa437972d288e6e59ba20ceac394c8ac22219bd11383a8082a9",
+    "catalog/p-vs-np.json": "333769baddc46d0a9a65e40d1eaa4e78f7d21ca889358e966e4485d470f7a834",
+    "integrations/catalog.py": "eb3a65318efef2549260a1663cdaa656dba7e81dc7c852786cc35288d3b19fc1",
+    "integrations/codex_model.py": "d6e65b225afa02b5859bff4121f59166568ac1b50b09359fe03479c2c70d3ab1",
+    "integrations/cube_search.py": "c33a32e1b9aa75f49c0d9c03fb9f9e8b98610ef95cf698cba13f073e66436356",
+    "integrations/learning.py": "911568127df4747adf3b4da0f93a7fa7183b2e0b99ae1522df7e699665791277",
+    "integrations/mailbox.py": "a295215ed3f85a2b09d16a59e202415fe11272a09930f2649c3f17af820c9046",
+    "integrations/notebook.py": "46d98682d160838274cdeba4f623aae5e94c4e9d727e0299dde2ff7b48156b09",
+    "integrations/observations.py": "f5d613b80a6298a64f0ac9f1d2107e84d6565ae18d7a1251d2007b7ffe365e21",
+    "integrations/passes.py": "cbfaf4ae625b52e84dd00496df33f05e2cd79396a59e062a93bcc1c14bee6ef8",
+    "integrations/prior_findings.py": "f6b4e9c10018ba7cbb783e7dfb652f3383838b882fe1bdb9d060310cd61f08f4",
+    "integrations/prior_work.py": "cfb6e966e42474ba3b80a4a0ea8d61d0a4c5d3988f15b052a906b3635229c1fd",
+    "integrations/three_cubes.py": "241618bd54839672714a3ac4aea5d3f5b3be238614a4416bc8d39e910f85eeee",
+    "research": "bedaa72fce04a3333e366458c3873473b49efdaccac1618b15aa4ad60dc5131a",
+    "research_policy.py": "9d8292463e5352a99292848787271aef9cea31096eb710ee01d877401a3f8b7f",
+    "xfactor.py": "2cb6cdff8d38a61bc9eeb27328c446401f6c4319091c33857ee4282d1d702d11"
+  },
+  "frozen_unix": 1796337785.9346309,
+  "transfer_archive_sha256": "fdd24d32429fa6ad39005ecef3d0de5c2a5aed75ee5202d1bf9d5e54ff1dd633",
+  "replication_protocol_sha256": "5436e8d486b4ed8e83734b734c67f0629e7a72e8d5badc0ec5a972fbc82ac29b"
+}

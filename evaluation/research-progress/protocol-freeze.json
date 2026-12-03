@@ -1,0 +1,11 @@
+{
+  "frozen_unix": 1796337118.63647,
+  "baseline": "08be2d039523bd4097519575ed1657d1397cd4f0",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "high",
+  "arm_seconds": 300,
+  "sha256": {
+    "PROTOCOL.md": "64296da8dfdda92f931665c28ebe084937686a9aa65d23180da2b060943f44b4",
+    "trial.py": "41fdeb0b86ed217bab67a910a5bcf306a2bc56ef109a0a04f59f3459d4a04162"
+  }
+}

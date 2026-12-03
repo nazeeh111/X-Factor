@@ -1,0 +1,10 @@
+r=0 states 1 max_singly_enabled=0 coverage_prunes=1 dependency_prunes=0 last_edge_tables=0 result=EXCLUDED
+r=1 states 1 0 max_singly_enabled=0 coverage_prunes=1 dependency_prunes=0 last_edge_tables=0 result=EXCLUDED
+r=2 states 1 0 0 max_singly_enabled=0 coverage_prunes=1 dependency_prunes=0 last_edge_tables=0 result=EXCLUDED
+r=3 states 1 0 0 1133 max_singly_enabled=2 coverage_prunes=1133 dependency_prunes=0 last_edge_tables=0 result=EXCLUDED
+r=4 states 1 0 0 1133 12207 max_singly_enabled=4 coverage_prunes=13340 dependency_prunes=0 last_edge_tables=0 result=EXCLUDED
+r=5 states 1 0 0 1133 12238 32972 max_singly_enabled=4 coverage_prunes=46324 dependency_prunes=0 last_edge_tables=0 result=EXCLUDED
+r=6 states 1 0 0 1133 12307 41677 189038 max_singly_enabled=5 coverage_prunes=242798 dependency_prunes=75 last_edge_tables=0 result=EXCLUDED
+r=7 states 1 0 0 1133 12307 43915 269471 1981968 max_singly_enabled=7 coverage_prunes=2294232 dependency_prunes=819 last_edge_tables=0 result=EXCLUDED
+r=8 states 1 0 0 1133 12307 43935 281335 2289139 11031648 max_singly_enabled=7 coverage_prunes=13591904 dependency_prunes=5209 last_edge_tables=0 result=EXCLUDED
+r=9 states 1 0 0 1133 12307 43935 281683 2343700 13972720 78672611 max_singly_enabled=7 coverage_prunes=94874014 dependency_prunes=70626 last_edge_tables=0 result=EXCLUDED
