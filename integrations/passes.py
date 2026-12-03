@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+from urllib.parse import urlsplit
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -41,6 +42,66 @@ def learning_packet(state, check, pace):
             "Learner answers and teaching feedback never supply research verification.",
         ],
     }
+
+
+def review_sources(state, response):
+    config = state["config"]
+    sources = {}
+    records = [config.get("sources", []), (config.get("brief") or {}).get("sources", [])]
+    for entry in state["history"]:
+        assessment = entry.get("research", {}).get("assessment")
+        if assessment:
+            records.append(assessment["sources"])
+    records.append(response.get("sources", []))
+    for group in records:
+        if not isinstance(group, list):
+            continue
+        for source in group:
+            record = source if isinstance(source, dict) else {"url": source}
+            url = record.get("url")
+            if not isinstance(url, str) or any(c.isspace() or not c.isprintable() for c in url):
+                continue
+            try:
+                address = urlsplit(url)
+                if (address.scheme not in {"http", "https"} or not address.hostname
+                        or "." not in address.hostname or address.username is not None):
+                    continue
+            except ValueError:
+                continue
+            document = address._replace(query="", fragment="").geturl()
+            metadata = sources.setdefault(url, {"url": document})
+            if document != url:
+                metadata["shortened_locator"] = True
+            metadata.update((key, record[key]) for key in ("title", "version", "accessed_on", "checked_on")
+                            if isinstance(record.get(key), str) and record[key].strip())
+    return list(sources.values())
+
+
+def review_packet(path, snapshot, state):
+    history = state["history"]
+    response = history[-1]["response"] if history else {}
+    if not response.get("claim") or response.get("certificate") is None:
+        raise ValueError("a committed candidate with a proposition and certificate is required")
+    files = state["config"].get("evidence_files", [])
+    root = xfactor.verification_root(state)
+    recorded = (xfactor.recorded_check(state) or {}).get("evidence_sha256")
+    try:
+        evidence = xfactor.evidence_snapshot(root, files)
+        if recorded is not None and evidence != recorded:
+            raise ValueError("recorded evidence changed")
+        packet = {
+            "objective": state["objective"],
+            "proposition": response["claim"],
+            "certificate": response["certificate"],
+            "sources": review_sources(state, response),
+            "evidence_sha256": evidence,
+        }
+        canonical = json.dumps(packet, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+        if xfactor.evidence_snapshot(root, files) != evidence or path.read_bytes() != snapshot:
+            raise ValueError("snapshot changed")
+    except (OSError, ValueError) as exc:
+        raise ValueError("review inputs are missing, out of scope, or changed; inspect the current run") from exc
+    return dict(packet, basis=hashlib.sha256(canonical.encode("utf-8")).hexdigest())
 
 
 def proof_basis(state, check):
@@ -112,7 +173,10 @@ def run_pass(run, command, pace=None, proposal=None):
     # Engine state is published by atomic replacement. The drive lock can be
     # held across provider calls, so readers use the last committed snapshot.
     path = run / "state.json"
-    state = json.loads(path.read_bytes())
+    snapshot = path.read_bytes()
+    state = json.loads(snapshot)
+    if command == "review":
+        return review_packet(path, snapshot, state)
     check = xfactor.latest_check(state)
     if command == "learn":
         return learning_packet(state, check, pace)
@@ -148,7 +212,7 @@ def run_pass(run, command, pace=None, proposal=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("learn", "lesson", "simplify", "check-simplification"):
+    for name in ("learn", "lesson", "review", "simplify", "check-simplification"):
         command = commands.add_parser(name)
         command.add_argument("run", type=Path)
         if name == "learn":

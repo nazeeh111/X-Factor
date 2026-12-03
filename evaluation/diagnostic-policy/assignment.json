@@ -1,0 +1,10 @@
+{
+  "submission-1.md": {
+    "workflow": "X Factor",
+    "sha256": "198224dff3037584ad091473e330bea360fa2189bc95108978640578adafdeab"
+  },
+  "submission-2.md": {
+    "workflow": "Direct",
+    "sha256": "840b6bf20b306fc15140caae85f4d5ae4e29278e4cf0d9d5ab5939b258ccbc73"
+  }
+}

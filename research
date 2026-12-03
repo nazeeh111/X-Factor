@@ -96,9 +96,11 @@ def main():
             params.update(card)
         if not card and target(goal) is None:
             params["request_brief"] = True
-        if target(goal) is not None:
+        if target(goal) is not None and not (card and "workdir" in card):
             params.setdefault("reuse_verified", True)
             params["verifier"] = [sys.executable, str(HERE / "integrations" / "three_cubes.py")]
+            params["evidence_root"] = str(HERE)
+            params["evidence_files"] = ["integrations/three_cubes.py"]
             params.update(cube_evidence(goal))
             params["capabilities"] = {"cube_search": {"argv":[sys.executable, str(HERE / "integrations" / "cube_search.py")],
                                        "description":"Search all integer triples in [-radius,radius], 0 <= radius <= 500. Input {radius: integer}."}}
@@ -112,7 +114,10 @@ def main():
         if a.model:
             params.pop("model", None)
             params["prompt_model"] = a.model
-            params["workdir"] = str(Path.cwd())
+            if "workdir" in params:
+                params["prompt_workdir"] = str(Path.cwd())
+            else:
+                params["workdir"] = str(Path.cwd())
         with config.open("x") as f:
             json.dump(params, f, indent=2)
     args = ["--goal-file", a.goal_file] if a.goal_file else ["--", goal]

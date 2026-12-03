@@ -1,4 +1,5 @@
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -36,6 +37,37 @@ class ResearchInterface(unittest.TestCase):
         received = self.cmd("research","--native","--goal-file",goal,"--run",self.run)
         self.assertEqual(received["objective"].encode(),raw)
         self.assertEqual(received["brief_origin"],"project catalog")
+
+    def test_established_run_detects_a_changed_bundled_checker(self):
+        checkout = self.root / "checkout"
+        checkout.mkdir()
+        for name in ("research", "xfactor.py", "research_policy.py"):
+            shutil.copy2(ROOT / name, checkout / name)
+        shutil.copytree(ROOT / "integrations", checkout / "integrations")
+        subprocess.run([sys.executable, checkout / "research", "Sum of three cubes for 42",
+                        "--learning", "off", "--run", self.run], check=True, capture_output=True)
+        checker = checkout / "integrations" / "three_cubes.py"
+        with checker.open("a") as stream:
+            stream.write("\n# Revised since the original check.\n")
+        self.assertTrue(self.cmd("xfactor.py", "status", self.run)["latest"]["needs_recheck"])
+        self.assertEqual(self.cmd("xfactor.py", "recheck", self.run)["status"], "verified")
+
+    def test_project_card_owns_its_checker_and_evidence_directory(self):
+        catalog = self.root / "catalog"
+        catalog.mkdir()
+        goal = "Sum of three cubes for 42"
+        (catalog / "card.json").write_text(json.dumps({
+            "names": [goal], "brief": {"statement": goal}, "config": "tools.json",
+        }))
+        (catalog / "tools.json").write_text(json.dumps({
+            "verifier": [sys.executable, "project_check.py"], "evidence_files": ["project_check.py"],
+        }))
+        (catalog / "project_check.py").write_text('print(\'{"status":"unresolved","detail":"Project rules"}\')')
+        self.cmd("research", goal, "--catalog", catalog, "--native", "--run", self.run)
+        state = json.loads((self.run / "state.json").read_text())
+        self.assertEqual(Path(state["cwd"]), catalog.resolve())
+        self.assertEqual(state["config"]["verifier"][-1], "project_check.py")
+        self.assertNotIn("established", state["config"])
 
     def test_equip_invalidates_request_and_rechecks_original(self):
         goal = "Represent 36 as a sum of three integer cubes."

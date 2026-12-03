@@ -15,7 +15,7 @@ import time
 import uuid
 
 import research_policy
-from integrations import learning
+from integrations import learning, observations
 
 LIMIT = 1024 * 1024
 STATUSES = {"verified", "partial", "conditional", "unresolved"}
@@ -85,7 +85,8 @@ def invoke(state, role, packet, argv=None):
     else:
         payload = json.dumps(packet).encode()
     with tempfile.TemporaryFile() as output:
-        proc = subprocess.run(argv, input=payload, cwd=state["cwd"],
+        cwd = cfg.get("prompt_workdir", state["cwd"]) if direct else state["cwd"]
+        proc = subprocess.run(argv, input=payload, cwd=cwd,
                               stdout=output, timeout=cfg.get("timeout", 60))
         size = output.tell()
         output.seek(0)
@@ -170,11 +171,15 @@ def recorded_check(state):
     return state["history"][-1]["check"]
 
 
+def verification_root(state):
+    return Path(state["cwd"]) / state["config"].get("evidence_root", ".")
+
+
 def latest_check(state):
     check = recorded_check(state)
     if check and check.get("evidence_sha256"):
         try:
-            current = evidence_snapshot(state["cwd"], list(check["evidence_sha256"]))
+            current = evidence_snapshot(verification_root(state), list(check["evidence_sha256"]))
             if current == check["evidence_sha256"]:
                 return check
             detail = "The contents of a recorded verification input changed."
@@ -292,11 +297,14 @@ def prompt(root, state):
     if state["pending"] and not refreshing:
         return state["pending"]
     history = state["history"]
-    recent = [dict(strategy=h["response"]["strategy"], claim=h["response"]["claim"][:1000],
-                   check=h["check"], next_action=h["response"].get("next_action"))
-              for h in history[-4:]]
-    if recent:
-        recent[-1]["check"] = latest_check(state)
+    recent = []
+    for attempt, entry in enumerate(history[-4:], max(1, len(history) - 3)):
+        response = entry["response"]
+        latest = attempt == len(history)
+        check = latest_check(state) if latest else entry["check"]
+        recent.append(dict(strategy=response["strategy"], claim=response["claim"][:1000],
+                           check=observations.project(entry, check, attempt, latest),
+                           next_action=response.get("next_action")))
     strategy = "Pin the statement, check its status, and test the cheapest decisive conjecture."
     if recent:
         strategy = "Pursue the next discriminating test suggested by the verifier feedback."
@@ -333,9 +341,17 @@ def prompt(root, state):
         packet["instructions"] += " Preserve the original objective. Refresh dated open status at the primary source."
     elif state["config"].get("request_brief"):
         packet["instructions"] += " Include a brief object. Its statement, prior_status and as_of are nonempty strings; assumptions, sources and success_criteria are JSON arrays. Distinguish a source-reported status from your inference."
-    available = capabilities(state)
+    available = {k: v["description"] for k, v in capabilities(state).items()}
+    saved = observations.capability(state["config"], history)
+    if saved:
+        packet["recorded_observations"] = saved
+        available[saved["tool"]] = (
+            "Read original tool data only when needed. Input {attempt, page} to retrieve a 1-based "
+            "page of JSON text, or {catalog_page} for older recorded attempt numbers. "
+            "An observation_is_summary preview contains only the start of the original JSON."
+        )
     if available:
-        packet["capabilities"] = {k: v["description"] for k, v in available.items()}
+        packet["capabilities"] = available
         packet["instructions"] += " To run a listed research tool, include tool_call with name and input (object). Its observation will be available next round. Submit the final certificate in a separate round."
     if state.get("preflight", {}).get("check"):
         prior = state["preflight"]
@@ -355,12 +371,12 @@ def prompt(root, state):
 
 def verify(state, response):
     files = state["config"].get("evidence_files", [])
-    before = evidence_snapshot(state["cwd"], files)
+    before = evidence_snapshot(verification_root(state), files)
     check = invoke(state, "verifier", dict(objective=state["objective"], response=response))
     if check.get("status") not in STATUSES or not isinstance(check.get("detail"), str):
         raise ValueError("invalid verifier result")
     if before:
-        if evidence_snapshot(state["cwd"], files) != before:
+        if evidence_snapshot(verification_root(state), files) != before:
             raise ValueError("verification inputs changed during the check")
         check["evidence_sha256"] = before
     return check
@@ -422,10 +438,21 @@ def submit(root, state, reply, origin="host submission"):
     check = dict(status="unresolved", detail="No independent verifier configured")
     if "tool_call" in response:
         call = response["tool_call"]
-        spec = capabilities(state).get(call.get("name")) if isinstance(call, dict) and isinstance(call.get("name"), str) else None
-        if spec and isinstance(call.get("input"), dict):
+        name = call.get("name") if isinstance(call, dict) else None
+        query = call.get("input") if isinstance(call, dict) else None
+        recall_tool = state["pending"].get("recorded_observations", {}).get("tool")
+        spec = capabilities(state).get(name) if isinstance(name, str) and name != recall_tool else None
+        if recall_tool and name == recall_tool and isinstance(query, dict):
             try:
-                observation = invoke(state, "capability", {"objective": state["objective"], "input": call["input"]}, spec["argv"])
+                observation = observations.read(state["history"], query)
+            except ValueError as exc:
+                check = dict(status="unresolved", detail=str(exc))
+            else:
+                check = dict(status="unresolved", detail="Read from a recorded tool observation.",
+                             observation=observation, observation_replay=True)
+        elif spec and isinstance(query, dict):
+            try:
+                observation = invoke(state, "capability", {"objective": state["objective"], "input": query}, spec["argv"])
             except (OSError, ValueError, subprocess.SubprocessError) as exc:
                 reason = f"exit {exc.returncode}" if isinstance(exc, subprocess.CalledProcessError) else type(exc).__name__
                 check = {"status":"unresolved", "detail":f"Research tool {call['name']} failed ({reason}). Inspect the tool or change approach."}

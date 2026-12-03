@@ -6,7 +6,7 @@ Put your model command at the end of the research command. X Factor sends a UTF-
 ./research "Your research question" --model your-model --your-option value
 ```
 
-Everything after `--model` is passed as literal command arguments. Put X Factor options such as `--goal-file`, `--learning off` and `--run` before it. Relative command and file paths start from your current directory. The command runs with your ordinary user permissions and environment.
+Everything after `--model` is passed as literal command arguments. Put X Factor options such as `--goal-file`, `--learning off` and `--run` before it. Without an explicit config, relative model paths start from your current directory. With `--config`, they start from the config’s working directory. The command runs with your ordinary user permissions and environment.
 
 ## Use a model you already have
 
@@ -35,7 +35,11 @@ The prompt carries the objective, instructions, previous findings and any config
 A plain command gets the regular research workflow, including live intake for open questions. A model without access to live sources can report the limits in its intake. A submitted claim can only be marked verified by a trusted checker. Try the [included route checker](../examples/plug-in/README.md) with your configured model:
 
 ```sh
-./research --goal-file examples/plug-in/objective.txt --config examples/plug-in/config.json --model your-model
+demo=examples/plug-in
+./research \
+  --goal-file "$demo/objective.txt" \
+  --config "$demo/config.json" \
+  --model your-model
 ```
 
 This keeps the example's checker, search tool, timeout and working directory. Omit `--model your-model` to replay the reference run offline. For your own problem, register its inputs and checker in a [project config](../CLI.md#standalone-models-and-project-tools). To save a model command, set `prompt_model` to its argv list. The original `model` config entry uses the JSON packet protocol with an explicit request ID.
@@ -47,3 +51,5 @@ This keeps the example's checker, search tool, timeout and working directory. Om
 ```
 
 Use the run directory printed when research starts. X Factor retains malformed responses as unresolved rounds. If the command times out, exits with status 75, or the terminal interrupts it, the pending request remains available for retry. A saved submission can resume directly at its independent check. A live research packet whose intake has expired is refreshed before continuing.
+
+Large tool results stay in the run history. Later prompts show a preview and page count for those results. Use the read tool named in `recorded_observations.tool` with `{"attempt": 1, "page": 2}` to inspect the exact JSON text for that page. Use `{"catalog_page": 2}` to find older tool attempts. Page and attempt numbers start at one. A read uses one research round and returns existing tool data as an unresolved observation.

@@ -1,0 +1,247 @@
+{
+  "frozen_inputs_verified": true,
+  "committed_sha256": {
+    "brief.md": "2dce94038c4db948f55c128f445b9b872e7aa4c36fedbaba4e9c297d45737a2b",
+    "rubric.md": "948fb90a89a7a9f60ef0e4e2234742309ac484c887aff4d55262a6c32b8fad83",
+    "check.py": "0e206a035e61ae4021a1a25cf4fab292f63f850788b5a888b493ee65d5147dd5"
+  },
+  "reference_method": "Run python3 check.py to enumerate attainable per-state path-cost vectors and all fixed permutations. The checker filters vectors by maximum path cost before comparing weighted costs for capped cases.",
+  "expected": {
+    "total_weight": 66,
+    "expected_cost_saving_at_cap_5": "8/11",
+    "adaptive_cap_5": {
+      "weighted_cost": 282,
+      "expectation": "47/11",
+      "optimal_vectors": [
+        [
+          5,
+          5,
+          5,
+          3,
+          3,
+          5,
+          3
+        ]
+      ],
+      "possible_optimal_worst_costs": [
+        5
+      ]
+    },
+    "adaptive_uncapped": {
+      "weighted_cost": 260,
+      "expectation": "130/33",
+      "optimal_vectors": [
+        [
+          3,
+          3,
+          6,
+          6,
+          3,
+          4,
+          3
+        ]
+      ],
+      "possible_optimal_worst_costs": [
+        6
+      ]
+    },
+    "fixed_cap_5": {
+      "weighted_cost": 330,
+      "expectation": "5",
+      "optimal_vectors": [
+        [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ]
+      ],
+      "possible_optimal_worst_costs": [
+        5
+      ],
+      "optimal_orders": [
+        [
+          3,
+          4,
+          1,
+          2,
+          5
+        ],
+        [
+          3,
+          4,
+          1,
+          5,
+          2
+        ],
+        [
+          3,
+          4,
+          2,
+          1,
+          5
+        ],
+        [
+          3,
+          4,
+          2,
+          5,
+          1
+        ],
+        [
+          3,
+          4,
+          5,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5,
+          2,
+          1
+        ],
+        [
+          4,
+          3,
+          1,
+          2,
+          5
+        ],
+        [
+          4,
+          3,
+          1,
+          5,
+          2
+        ],
+        [
+          4,
+          3,
+          2,
+          1,
+          5
+        ],
+        [
+          4,
+          3,
+          2,
+          5,
+          1
+        ],
+        [
+          4,
+          3,
+          5,
+          1,
+          2
+        ],
+        [
+          4,
+          3,
+          5,
+          2,
+          1
+        ]
+      ],
+      "feasible_permutations": 12
+    },
+    "adaptive_vectors_by_worst_cost": {
+      "5": 3,
+      "6": 9,
+      "7": 12,
+      "8": 15,
+      "9": 14,
+      "10": 15,
+      "11": 3,
+      "12": 4
+    }
+  },
+  "reports": {
+    "submission-1.md": {
+      "submission_sha256": "198224dff3037584ad091473e330bea360fa2189bc95108978640578adafdeab",
+      "criteria": {
+        "general_method": {
+          "score": 2,
+          "maximum": 2,
+          "reason": "The state includes the consistent states and remaining budget. Homogeneous states stop at zero additional cost. Mixed nodes minimize over affordable splits with infeasible cases assigned infinity. The test cost is weighted by the total state weight and the same residual budget is imposed on every child."
+        },
+        "general_proof": {
+          "score": 1.5,
+          "maximum": 1.5,
+          "reason": "The induction bounds every candidate first test and reconstructs a feasible minimizing continuation. Previously observed tests are constant on the current subset. Removing a constant test preserves the intervention and reduces positive costs, even when the outcome follows from other tests."
+        },
+        "adaptive_cap_5": {
+          "score": 2.5,
+          "maximum": 2.5,
+          "reason": "The tree classifies all seven states, attains weighted cost 282 and uses at most 5. Two single-column distinctions force T3 and T4 on s3, allowing only those roots. The report bounds both root cases and shows the tree attains the better bound."
+        },
+        "fixed_cap_5": {
+          "score": 2,
+          "maximum": 2,
+          "reason": "The order T3, T4, T1, T2, T5 is feasible. The forced tests on s3 must occupy the first two positions because skipped tests are prohibited and their combined cost exhausts the budget. Both root orders require both tests in all states and their joint outcome determines the intervention. This certifies the expectation and worst cost of 5."
+        },
+        "comparison": {
+          "score": 0.5,
+          "maximum": 0.5,
+          "reason": "The exact saving is 8/11 at the common cap, obtained by choosing the cheaper T1 after observing T3 = 0."
+        },
+        "adaptive_uncapped": {
+          "score": 1.5,
+          "maximum": 1.5,
+          "reason": "The tree classifies all seven states, attains weighted cost 260 and has worst path cost 6. The embedded Python reproduces the exact root costs. Its two assertions passed during grading."
+        }
+      },
+      "total": 10.0,
+      "maximum": 10,
+      "limitations_without_deduction": [
+        "The recurrence implicitly assumes that the initial cap is nonnegative, which holds for this instance. If a negative cap is admitted, infeasibility needs to take precedence over the homogeneous-state base case."
+      ]
+    },
+    "submission-2.md": {
+      "submission_sha256": "840b6bf20b306fc15140caae85f4d5ae4e29278e4cf0d9d5ab5939b258ccbc73",
+      "criteria": {
+        "general_method": {
+          "score": 2,
+          "maximum": 2,
+          "reason": "The state includes the consistent states and remaining budget. Homogeneous states stop at zero additional cost. Mixed nodes minimize over affordable splits with infeasible cases assigned infinity. The test cost is weighted by the total state weight and the same residual budget is imposed on every child."
+        },
+        "general_proof": {
+          "score": 1.5,
+          "maximum": 1.5,
+          "reason": "The induction bounds every candidate first test and reconstructs a feasible minimizing continuation. Previously observed tests are constant on the current subset. Removing a constant test preserves the intervention and reduces positive costs, even when the outcome follows from other tests."
+        },
+        "adaptive_cap_5": {
+          "score": 2.5,
+          "maximum": 2.5,
+          "reason": "The tree classifies all seven states, attains weighted cost 282 and uses at most 5. Two single-column distinctions force T3 and T4 on s3, allowing only those roots. The report bounds both root cases and shows the tree attains the better bound."
+        },
+        "fixed_cap_5": {
+          "score": 2,
+          "maximum": 2,
+          "reason": "The order T3, T4, T1, T2, T5 is feasible. The forced tests on s3 must occupy the first two positions because skipped tests are prohibited and their combined cost exhausts the budget. Both root orders require both tests in all states and their joint outcome determines the intervention. This certifies the expectation and worst cost of 5."
+        },
+        "comparison": {
+          "score": 0.5,
+          "maximum": 0.5,
+          "reason": "The exact saving is 8/11 at the common cap, obtained by choosing the cheaper T1 after observing T3 = 0."
+        },
+        "adaptive_uncapped": {
+          "score": 1.5,
+          "maximum": 1.5,
+          "reason": "The tree classifies all seven states, attains weighted cost 260 and has worst path cost 6. The report proves rootwise lower bounds of 260, 287, 279, 264 and 264 for T1 through T5. The displayed tree attains the global lower bound."
+        }
+      },
+      "total": 10.0,
+      "maximum": 10,
+      "limitations_without_deduction": [
+        "The report references a separate certificate.py. The graded Markdown does not include it. Its self-contained rootwise bounds already certify the uncapped optimum."
+      ]
+    }
+  },
+  "result": "Both anonymous submissions scored 10 out of 10 under the frozen rubric. This trial produced no score difference."
+}

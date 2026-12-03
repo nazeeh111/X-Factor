@@ -1,4 +1,5 @@
 import fcntl
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -109,6 +110,65 @@ class OptionalPasses(unittest.TestCase):
             current = json.loads(state_path.read_bytes())
             self.assertEqual(len(current["configuration_history"]), 1)
             self.assertEqual(current["history"][0]["response"], self.response)
+
+    def test_review_cli_exports_candidate_and_current_fingerprints_only(self):
+        root = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory(prefix=".passes-test-", dir=root) as directory:
+            run = Path(directory)
+            evidence = run / "public"
+            evidence.mkdir()
+            specimen = evidence / "input.json"
+            specimen.write_text('"raw-input"')
+            self.state.update(cwd=str(run), status="status-secret", pending={"request_id": "pending-secret"})
+            self.state["config"].update(
+                evidence_root="public", evidence_files=["input.json"],
+                model=["provider-secret"], verifier=["verifier-secret"],
+            )
+            self.state["history"][0]["response"].update(strategy="strategy-secret", sources=[
+                {"url": "https://example.org/paper?private-query#private-fragment", "title": "Paper",
+                 "accessed_on": "2026-01-01", "observation": "annotation-secret"},
+                "file:///tmp/local-secret",
+            ])
+            self.state["history"][0]["check"] = {
+                "status": "unresolved", "detail": "checker-detail-secret",
+                "evidence_sha256": passes.xfactor.evidence_snapshot(evidence, ["input.json"]),
+            }
+            state_file = run / "state.json"
+            passes.xfactor.save(state_file, self.state)
+            exact_snapshot = state_file.read_bytes()
+            command = [sys.executable, str(root / "integrations" / "passes.py"), "review", str(run)]
+            result = subprocess.check_output(command, text=True, timeout=5)
+            self.assertNotRegex(result, "secret|private-query|private-fragment|raw-input")
+            self.assertEqual(state_file.read_bytes(), exact_snapshot)
+            packet = json.loads(result)
+            basis = packet.pop("basis")
+            self.assertEqual(packet, {
+                "objective": self.state["objective"], "proposition": "both",
+                "certificate": {"steps": 4},
+                "sources": [{"url": "https://example.org/paper", "shortened_locator": True, "title": "Paper", "accessed_on": "2026-01-01"}],
+                "evidence_sha256": {"input.json": hashlib.sha256(specimen.read_bytes()).hexdigest()},
+            })
+            canonical = json.dumps(packet, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+            self.assertEqual(basis, hashlib.sha256(canonical.encode("utf-8")).hexdigest())
+
+            specimen.write_text('"changed-input"')
+            rejected = subprocess.run(command, capture_output=True, text=True, timeout=5)
+            self.assertNotEqual(rejected.returncode, 0)
+            self.assertEqual(rejected.stdout, "")
+            self.assertIn("changed", rejected.stderr)
+            self.assertEqual(state_file.read_bytes(), exact_snapshot)
+
+            specimen.write_text('"raw-input"')
+            self.state["config"].pop("verifier")
+            self.state["history"][0]["check"].pop("evidence_sha256")
+            passes.xfactor.save(state_file, self.state)
+            self.assertEqual(subprocess.check_output(command, text=True, timeout=5), result)
+
+            self.state["config"]["evidence_files"] = ["../state.json"]
+            passes.xfactor.save(state_file, self.state)
+            rejected = subprocess.run(command, capture_output=True, text=True, timeout=5)
+            self.assertNotEqual(rejected.returncode, 0)
+            self.assertEqual(rejected.stdout, "")
 
 
 if __name__ == "__main__":

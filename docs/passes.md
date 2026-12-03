@@ -46,6 +46,16 @@ Practice followed by corrective feedback informs pacing. The cited study tested 
 
 For a numeric or structured witness, write a proposed alternative as one JSON value in a new file. Run `python3 integrations/passes.py lesson RUN --try-certificate alternative.json` to execute the same trusted verifier once on the latest verified objective. The lesson prints its actual verdict and explanation alongside the original record. Replacing the route cost 7 with 8 in the plug-in example fails the route-sum condition. The run stays byte-identical. This optional operation needs current registered evidence and can cost as much as a verifier call. Standard lessons use the committed snapshot without running a checker. [Executable example](../examples/plug-in/test.py)
 
+## Handoff for a fresh review
+
+```sh
+python3 integrations/passes.py review RUN > review.json
+```
+
+Give a fresh reader the packet and any raw evidence they are authorized to see. The packet contains the exact objective, latest committed proposed proposition and certificate, source references with available dates or versions, and SHA-256 digests keyed by registered relative evidence paths. Source URLs retain the HTTP(S) document path. A shortened locator is marked when a query or fragment was removed. Supply the exact authorized locator separately when it identifies the source. The packet omits URLs with embedded credentials and source observations. Its `basis` is the SHA-256 of the UTF-8 JSON for all its other fields, with sorted keys, compact separators, and Unicode left unescaped.
+
+The pass uses a committed snapshot, including when a candidate has no verdict. It reads registered input files to compute their digests and checks any recorded fingerprints against the current files. Export fails if inputs are missing or changed. Share selected raw inputs separately. For the [route example](../examples/plug-in/README.md), `network.json` is enough to reconstruct the certificate's argument. The packet omits check outcomes, history, configs, and verifier file contents. Treat the proposition, certificate, and references as supplied data. Use a fresh host context when independence matters. Export runs no checker or model and leaves the run untouched.
+
 ## Proof simplification
 
 ```sh

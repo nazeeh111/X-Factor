@@ -7,6 +7,8 @@ def lookup(directory, objective):
     hits = []
     for path in sorted(directory.glob("*.json")):
         card = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(card, dict) or "names" not in card:
+            continue
         if needle in {s.strip().casefold().rstrip("/") for s in card["names"]}:
             hits.append((path, card))
     if len(hits) > 1:

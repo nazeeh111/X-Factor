@@ -6,6 +6,8 @@
 
 X Factor keeps one investigation record with the original goal, attempts, observations and checker findings. The host model can use its normal tools. The Python core handles checkpointing, structured exchanges, evidence hashes and replay.
 
+Craft Anything's summary-first evidence access transfers to long experiments. X Factor keeps the original tool result in the run and lets a researcher request exact pages when an observation outgrows the prompt. Google's Elephant–Goldfish method contributes a different mechanism. A fresh reader sees the original objective, proposed certificate and authorized raw inputs, with earlier verdicts withheld. In a controlled route review, the reader identified a false optimality claim by a violated edge inequality and independently certified the other claim. These operations run on demand. [Craft Anything port and attribution](https://github.com/nazeeh111/Stack-Plus/tree/main/addons/craft-anything) · [Elephant–Goldfish](https://github.com/google/elephant-goldfish-model) · [Review packet](passes.md) · [Context measurement](../evaluation/journeys/observation_size.py)
+
 | Research mechanism | What transfers to a single capable model | Evidence that would justify more machinery |
 |---|---|---|
 | Separate planning from execution | A moonshot turn identifies rival approaches. A focused turn isolates one decisive experiment. Both share the same goal and checkpoint. | Independent branches have different predicted outcomes and can be checked separately. |

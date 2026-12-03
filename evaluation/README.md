@@ -2,15 +2,14 @@
 
 ## Research quality
 
-**Both workflows solved all three held-out tasks. Direct research finished sooner.**
+**Both workflows earned full marks. Direct research finished sooner in both comparisons.**
 
-| Same model, same three tasks | Direct research | X Factor |
+| Matched comparison | Direct research | X Factor |
 |---|---:|---:|
-| Independently graded answers | 30/30 | 30/30 |
-| Work directory created → report written | 89.6 seconds | 227.7 seconds |
-| User interventions | 0 | 0 |
+| Three tasks across estimation and scheduling | 30/30 · 89.6 s | 30/30 · 227.7 s |
+| Fresh diagnostic-policy problem | 10/10 · ≈152 s | 10/10 · ≈208 s |
 
-The tasks covered sensor recovery, thermal inference, and scheduling under uncertainty. Each workflow had one fresh model context and the same 15-minute allowance. Both hit the scoring ceiling, so these results cannot distinguish their ability to make new discoveries. The time measure excludes startup and final validation. [Version tested](https://github.com/nazeeh111/X-Factor/commit/ea549557f652dd57b7d2c7dff15b60c6b0f0c7c7)
+Each comparison used the same model and time allowance for both workflows. Neither required user intervention. For the three-task set, timing ran from work-directory creation to report writing. For the later problem, timing was researcher-reported. Both comparisons reached the scoring ceiling. A frontier research advantage remains unmeasured. [Three-task engine](https://github.com/nazeeh111/X-Factor/commit/ea549557f652dd57b7d2c7dff15b60c6b0f0c7c7) · [Diagnostic problem, reports, blind grades and replay](diagnostic-policy/README.md)
 
 <details>
 <summary>Task results, grading design and independent checks</summary>
@@ -30,6 +29,8 @@ The custodian committed the prompts and rubric before revealing the tasks and wi
 ## Workflow reliability
 
 When the driver was interrupted after the model returned an answer, it resumed without calling the model again. Changing a registered input withdrew the earlier verification. The **95 assertions across 65 CLI calls** test nine workflow behaviors with scripted fixtures. [Reliability tests and results](journeys/README.md)
+
+Four large tool results previously consumed **942,279 bytes** in the next CLI packet. The same packet fell to **5,125 bytes** with observation previews. After four more rounds, the model retrieved the exact final 1,843 serialized characters of the oldest result. This measures packet bytes on one fixture. [Reproduce the measurement](journeys/observation_size.py)
 
 ## Prior finding recovery
 

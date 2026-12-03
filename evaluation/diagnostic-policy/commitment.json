@@ -1,0 +1,8 @@
+{
+  "wall_start_utc": "2026-12-03T22:03:47.020765+00:00",
+  "sha256": {
+    "brief.md": "2dce94038c4db948f55c128f445b9b872e7aa4c36fedbaba4e9c297d45737a2b",
+    "rubric.md": "948fb90a89a7a9f60ef0e4e2234742309ac484c887aff4d55262a6c32b8fad83",
+    "check.py": "0e206a035e61ae4021a1a25cf4fab292f63f850788b5a888b493ee65d5147dd5"
+  }
+}
