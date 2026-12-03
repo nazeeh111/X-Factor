@@ -1,0 +1,20 @@
+{
+  "strategy": "Each domino balances the two colors. An exact tiling would transport zero balance along a permutation from its cells to the board, contradicting the board's nonzero balance.",
+  "claim": "Neither diagonally truncated board admits an exact domino tiling.",
+  "certificate": "nonzero (Eq.trans (Eq.symm (perm_balance covers)) (tiled_balance ds))",
+  "sources": ["https://www-formal.stanford.edu/jmc/toughnut/toughnut.html", "https://www.cl.cam.ac.uk/~lp15/papers/Reports/mutil.pdf"],
+  "next_action": "Check that the kernel accepts the proof for both diagonal choices under the selected axiom policy.",
+  "research_check": {
+    "phase": "intake",
+    "scope": "Web search for mutilated chessboard John McCarthy Lawrence Paulson Isabelle domino tiling opposite corners, followed by primary-source review of the standard 8 × 8 formulation.",
+    "coverage": {
+      "literature": {"status": "checked", "detail": "Read McCarthy's standard parity proof and Paulson's primary paper on the Isabelle proof."},
+      "status": {"status": "checked", "detail": "The impossibility result and formal verification in Isabelle were already established."},
+      "overlap": {"status": "limited", "detail": "The primary Isabelle proof overlaps the mathematical result. The search did not inventory all Lean transcriptions or unpublished work."}
+    },
+    "sources": [
+      {"url":"https://www-formal.stanford.edu/jmc/toughnut/toughnut.html","title":"A Tough Nut for Proof Procedures","version":"Stanford web edition","accessed_on":"2026-12-03","observation":"Exhibits the same-color deletion and imbalance argument."},
+      {"url":"https://www.cl.cam.ac.uk/~lp15/papers/Reports/mutil.pdf","title":"A Simple Formalization and Proof for the Mutilated Chess Board","version":"2001","accessed_on":"2026-12-03","observation":"Reports an independently checked Isabelle formalization of the diagonal deletion result."}
+    ]
+  }
+}

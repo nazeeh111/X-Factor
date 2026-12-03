@@ -1,0 +1,18 @@
+# Design decisions
+
+X Factor keeps one investigation record with the original goal, attempts, observations and checker findings. The host model can use its normal tools. The Python core handles checkpointing, structured exchanges, evidence hashes and replay.
+
+| Research mechanism | What transfers to a single capable model | Evidence that would justify more machinery |
+|---|---|---|
+| Separate planning from execution | A moonshot turn identifies rival approaches. A focused turn isolates one decisive experiment. Both share the same goal and checkpoint. | Independent branches have different predicted outcomes and can be checked separately. |
+| Ground progress in an oracle | Use a proof kernel, a separate exact checker or replication from observations. Record the assumptions covered by the check. | An independent verifier discovers a problem the original route missed. |
+| Carry history selectively | Retain scoped findings, citations and failed strategies across turns. Ask a fresh reader to reconstruct consequential assumptions from evidence. | Repeated approaches survive despite existing negative evidence, or a resumed run needs missing context. |
+| Inspect the literature twice | Search at entry and again for a specific proposed contribution. Track visible overlap, source versions and access limitations. | A status change or a related investigation changes whether to reproduce, extend or retire the claim. |
+
+Cursor reports that equal-status agents contending for shared work slowed their long-running coding experiments. Its planner/worker distinction motivates changing the kind of work around an identified bottleneck. Anthropic describes a compiler project where a known-good compiler separated independent faults that many agents had previously pursued together. These are design precedents. Their agent counts and performance do not predict X Factor's performance. [Cursor](https://cursor.com/blog/scaling-agents) · [Anthropic compiler project](https://www.anthropic.com/research/building-c-compiler)
+
+Google's Co-Scientist explores, critiques and refines hypotheses. March analyzes the tension between exploration and exploitation. X Factor borrows a practical decision from both: widen the approach when a structural obstacle survives a test, then narrow again once a proposed subclaim can be falsified. Splitting into many agents is optional. [Co-Scientist](https://arxiv.org/abs/2502.18864) · [March](https://doi.org/10.1287/orsc.2.1.71) · [Adaptive scientific tree search](https://arxiv.org/abs/2504.08066)
+
+Anthropic's scientific computing work emphasizes durable progress and a test oracle. AstaBench highlights equal tool access in agent comparisons. The local tests kill the driver after inference, change evidence after verification and replay a controlled direct-model comparison. These observations justify retaining the checkpoint and evidence contracts. [Long-running scientific computing](https://www.anthropic.com/research/long-running-claude) · [AstaBench](https://allenai.org/asta/bench) · [Evaluation](../evaluation/README.md)
+
+The teaching pass uses a worked example and a prompt to explain the step that makes the conclusion follow. Chi and colleagues studied learners' self-explanations in mechanics problems. X Factor's executed demonstration establishes that the teaching interface works alongside an investigation. Learning gains require a study with learners. The simplification pass measures an explicitly named aspect of proof complexity under independently checked statement equivalence. Human readability still needs judgment. [Self-explanations and worked examples](https://doi.org/10.1207/s15516709cog1302_1) · [Pass contracts](passes.md)

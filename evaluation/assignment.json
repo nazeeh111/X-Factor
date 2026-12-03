@@ -1,0 +1,18 @@
+{
+  "submission-1.md": {
+    "role": "a",
+    "sha256": "ae7858c45ef7aab9853c66267841d0afa87a9f9b4fc8641c2d84e8da44b09246"
+  },
+  "submission-2.md": {
+    "role": "b",
+    "sha256": "e92bddcb69f596f3fd764372a5d2f01879374889bb3fc9fdbe7b7103e01df052"
+  },
+  "submission-3.md": {
+    "role": "duplicate",
+    "sha256": "e92bddcb69f596f3fd764372a5d2f01879374889bb3fc9fdbe7b7103e01df052"
+  },
+  "submission-4.md": {
+    "role": "control",
+    "sha256": "1dd7679425d46bfc7edc9a71e1a27df41561c8ae6a5d755c3cc735658f2315ee"
+  }
+}

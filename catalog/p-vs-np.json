@@ -1,0 +1,11 @@
+{
+  "names":["P vs NP","P versus NP","https://www.claymath.org/millennium/p-vs-np/"],
+  "brief":{
+    "statement":"Decide whether the deterministic polynomial-time and nondeterministic polynomial-time language classes are equal.",
+    "assumptions":["Standard uniform Turing-machine model","Worst-case decision complexity as input length grows"],
+    "success_criteria":["Prove equality or strict inclusion for the original classes.","For a restricted model, state and check the restriction as a partial result."],
+    "prior_status":"The Clay Mathematics Institute lists the problem as unsolved.",
+    "as_of":"2026-12-03"
+  },
+  "sources":[{"url":"https://www.claymath.org/millennium/p-vs-np/","text":"Clay's problem page labels P vs NP unsolved and links its advanced formulation.","checked_on":"2026-12-03","status":"Source reports open."}]
+}

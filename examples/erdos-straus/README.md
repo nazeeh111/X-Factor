@@ -1,0 +1,9 @@
+# Sharp search bounds on a finite Erdős–Straus domain
+
+The original question asks whether every integer n ≥ 2 has positive integer denominators satisfying 4/n = 1/x + 1/y + 1/z. This investigation began from the problem's source link. At the December 3, 2026 literature check, the general question remained open. [Original problem](https://mathworld.wolfram.com/Erdos-StrausConjecture.html) · [Dated sources](sources.md) · [Overlapping investigations](status-update.md)
+
+On all **179,468 primes below 100 million** in the six residual classes modulo 840, the largest minimum shift d = 4x − p, with x the smallest denominator, was **107**. Restricting the search to at most two changed prime exponents gave a sharp cutoff of **151**. Both were attained at p = 8,803,369. Earlier work had reported that unrestricted extremum and a support-two cutoff on a smaller domain. Priority for the extended finite records is unestablished.
+
+For a fixed x and d the original equation gives (dy−px)(dz−px) = (px)². Each side of the product must be a positive divisor of (px)². The checker sieves the prime domain independently, verifies the positive witnesses by cross multiplication and exhausts all smaller shifts at the extremal primes. An independently written reviewer calculation reproduced the extrema. Reducing a verified sharp bound fails the verifier.
+
+Run `python3 replay.py` here with Python 3.10+ and a C++17 compiler supporting 128-bit integers. It rebuilds both witness streams from the published generators, then invokes the Python checker against the original objective and [certificate](candidate_extended.json). The expected disposition is partial. Source review, generator and checker were prepared with model assistance. [Prior depth study](https://arxiv.org/abs/1001.1100) · [Prior support-window study](https://aixiv.online/pdf/2611.00365v1)

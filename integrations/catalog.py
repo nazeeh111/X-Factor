@@ -1,0 +1,23 @@
+"""Find exact aliases in an explicitly trusted directory of project problem cards."""
+import json
+from pathlib import Path
+
+def lookup(directory, objective):
+    needle = objective.strip().casefold().rstrip("/")
+    hits = []
+    for path in sorted(directory.glob("*.json")):
+        card = json.loads(path.read_text(encoding="utf-8"))
+        if needle in {s.strip().casefold().rstrip("/") for s in card["names"]}:
+            hits.append((path, card))
+    if len(hits) > 1:
+        raise ValueError("Ambiguous catalog match: " + ", ".join(str(p) for p,_ in hits))
+    if not hits:
+        return None
+    path, card = hits[0]
+    result = {"brief":card["brief"], "sources":card.get("sources", []), "catalog_source":str(path.resolve())}
+    if "config" in card:
+        cfg = (path.parent / card["config"]).resolve()
+        other = json.loads(cfg.read_text(encoding="utf-8"))
+        result = {**other, **result, "sources":result["sources"]+other.get("sources", []),
+                  "workdir":str(cfg.parent)}
+    return result

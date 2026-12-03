@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+research-runs/
+.validation/
+tests/.runs/
+.passes-replay-*/
+.passes-test-*/

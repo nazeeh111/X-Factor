@@ -1,0 +1,63 @@
+# Run an investigation
+
+The core uses the Python standard library and POSIX file locking. Use Python 3.10+ for the full test and example suite. A host with model and source tools supplies research capability. The bundled smoke test works offline.
+
+## Native agent
+
+Open this repository or a staged Stack+ X Factor package as a project. Explicitly ask the host to run [the skill](.agents/skills/x-factor/SKILL.md) on the problem. The agent runs the following commands on your behalf. The positional argument accepts an exact name, URL or a complete objective. A UTF-8 file preserves original line endings and wording.
+
+```sh
+./research --native --goal-file objective.md --run research-runs/problem
+python3 xfactor.py status research-runs/problem
+python3 xfactor.py report research-runs/problem
+./research --resume research-runs/problem
+```
+
+A standalone `--native` command emits the next JSON packet for the active host. The model submits a response with `python3 xfactor.py submit RUN -` on stdin and obtains the next packet with `next RUN`. The user does not need to move these packets. Native research uses the host's existing grants and selected model. The model starts a new run only for a new investigation.
+
+## Standalone models and project tools
+
+Use `./research --config project.json --goal-file objective.md --run RUN` for a project-selected command. The core sends one JSON object on stdin and expects one on stdout. A config can register a model, source notes, checker and optional tool commands. Paths resolve from the config's working directory.
+
+```json
+{
+  "model": ["my-research-model"],
+  "verifier": ["python3", "verify.py"],
+  "evidence_files": ["verify.py", "observations.csv"],
+  "live_research": true,
+  "timeout": 120,
+  "memory": true
+}
+```
+
+Replace the example command and files with your project's trusted tools. A model response echoes `request_id` and supplies `strategy`, `claim`, `certificate`, `sources` and `next_action`. For a new research brief the packet specifies required fields and types. A configured capability has a name, description and argv. The model requests it via `tool_call` with `name` and an `input` object. Its observation feeds the next round. Each model round uses one attempt.
+
+The verifier receives the original objective and response and returns a JSON object with `status` and `detail`. Use `verified` only when the certificate establishes the required claim. Use `partial`, `conditional` or `unresolved` for the corresponding limits. Include a precise `verified_claim` when available. The report distinguishes the checker finding from model prose. Commands run with the caller's permissions. Choose side-effect-free verifiers and retry-safe capabilities.
+
+The optional `--codex` adapter needs a separately working, signed-in Codex CLI. `--mailbox DIR` instead waits for replies from a connected host on the existing file adapter. The CLI help and [adapter source](integrations/mailbox.py) show these interfaces. A native chat requires neither adapter.
+
+## Live sources and research pathways
+
+New standard research runs request a live intake before candidate verification. A supplied trusted config opts in with `live_research: true`. The established cube witness retains its offline exact-check path. Old pending packets retain their original contract.
+
+Use the host to open authoritative sources. Record a `research_check` with phase `intake`, bounded scope, and coverage of `literature`, `status`, and `overlap`. For each area report `status` and `detail`. The choices are `checked`, `limited`, `unavailable`, and `not_applicable`. Sources include `url`, `title`, publication date or `version`, `accessed_on` and the relevant `observation`. Distinguish an open entry from a new preprint, an accepted resolution, and an unverified claim. If the network or a registry is unavailable, record the attempted route and uncertainty. A search record is the model's dated observation. Its structure alone cannot establish scientific truth or priority.
+
+Before describing a contribution as novel, set `novelty_review` to the **exact proposed claim**, repeat the targeted source checks, and record a phase `novelty` assessment for that candidate. The engine binds a structured review to its candidate. Free-form model prose still requires review. A negative search supports a scoped account of what was found.
+
+Every new live investigation starts focused. The model may submit `pathway_change` with `to`, `trigger`, evidence references, rationale and a concrete `next_test`. Frontier scale or a structural bottleneck can justify moonshot research. A falsifiable subclaim can bring the investigation back to focused work. Switching preserves the original goal and attempt budget. An open investigation can use `python3 xfactor.py extend RUN N` for additional justified attempts. [Executed example](examples/live-review/README.md)
+
+A focused response can finish in one round when it includes the live intake and a certificate accepted by an already configured verifier. A pathway change or pending novelty review keeps the investigation open. An old intake is refreshed on resume when its recording date precedes the previous UTC day. Repeating a novelty request reopens that specific claim for a fresh check.
+
+## Learning and proof simplification
+
+Ask the native researcher for a hint, a guided explanation, or a worked answer. The host uses `python3 integrations/passes.py learn RUN --pace guided` with the chosen pace (`hints`, `guided` or `answers`). This produces an instruction packet grounded in the actual state. The host explains what the evidence shows and may offer an exercise. The research loop can continue independently.
+
+Ask for a simpler proof after verification. The host runs `python3 integrations/passes.py simplify RUN`, obtains the basis, and submits an alternative certificate to `python3 integrations/passes.py check-simplification RUN -`. The trusted verifier must check both certificates for the same stated claim and evidence, and measure a strict reduction in the same named unit. The accepted alternative is a companion. The original stays in the run. If the checker cannot establish the comparison, retain the original. [Checker contract and limitations](docs/passes.md) · [Worked example](examples/passes/README.md)
+
+## Recovery, evidence and isolation
+
+The driver commits a pending response before it invokes the checker. After an interruption, `drive` recovers the committed answer. If the model was interrupted before returning it, another call may be necessary; adapters can use the stable request ID for idempotency. An ordinary nonzero model exit or malformed answer consumes an attempt and leaves a bounded copy of adapter stdout. A temporary exit of 75 or timeout keeps the request pending.
+
+Use `python3 xfactor.py equip RUN --config FILE` to attach a reviewed verifier or replace a trusted configuration. Retain settings such as the live-research policy and selected tools. A pending request can be invalidated, so retrieve the current request ID after equipping. Use `recheck RUN` to verify the latest saved certificate without another model call. Declared evidence files are hashed before and after verification. A changed or missing tracked input withdraws current verification credit until recheck.
+
+A saved configuration records its working directory. After moving or copying a run, equip a configuration pointing to the intended destination before rechecking. Keep blind trials in separate collections and turn off sibling memory via `memory: false`. Related runs can supply leads; a certificate needs a fresh check under the current objective and verifier before reuse.

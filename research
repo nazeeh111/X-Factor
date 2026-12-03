@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Start an X Factor investigation or resume a checkpoint."""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import uuid
+from integrations.three_cubes import target
+from integrations.prior_work import cube_evidence
+from integrations.catalog import lookup
+
+HERE = Path(__file__).resolve().parent
+CORE = HERE / "xfactor.py"
+RUNS = Path.cwd() / "research-runs"
+
+def core(*args, quiet=False):
+    return subprocess.run([sys.executable, str(CORE), *map(str, args)], check=True,
+                          stdout=subprocess.DEVNULL if quiet else None)
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    group = p.add_mutually_exclusive_group(required=True)
+    group.add_argument("objective", nargs="?", help="Problem name, URL or full objective")
+    group.add_argument("--goal-file", type=Path, help="UTF-8 objective, preserved verbatim")
+    group.add_argument("--resume", type=Path, help="Resume a run using its original settings")
+    p.add_argument("--catalog", type=Path, help="Trusted directory of named problem cards")
+    p.add_argument("--run", type=Path)
+    p.add_argument("--config", type=Path, help="Trusted JSON config with argv and evidence")
+    p.add_argument("--steps", type=int, help="Maximum model rounds (default 4)")
+    transport = p.add_mutually_exclusive_group()
+    transport.add_argument("--native", action="store_true", help="Emit requests for the active host model (default inside Codex)")
+    transport.add_argument("--mailbox", type=Path, help="Drive automatically through a connected host responder")
+    transport.add_argument("--codex", action="store_true", help="Launch the configured read-only Codex CLI for each step")
+    a = p.parse_args()
+    if a.resume:
+        if a.run or a.catalog or a.config or a.native or a.mailbox or a.codex or a.steps is not None:
+            p.error("--resume uses the saved run settings")
+        core("drive", a.resume)
+        return
+    if a.steps is not None and a.steps < 1:
+        p.error("--steps must be positive")
+    run = a.run or RUNS / uuid.uuid4().hex
+    goal = a.goal_file.read_bytes().decode("utf-8") if a.goal_file else a.objective
+    if not goal.strip():
+        p.error("The objective must contain text")
+    if (run / "state.json").exists():
+        p.error("Run already exists. Use --resume or choose another directory.")
+    if a.catalog and (a.config or not a.catalog.is_dir()):
+        p.error("Choose a readable catalog directory or a config file")
+    config = a.config
+    if config and (a.native or a.mailbox or a.codex):
+        p.error("A custom config chooses its own model transport")
+    if not config:
+        run.mkdir(parents=True, exist_ok=True)
+        config = run / "runtime.json"
+        params = {"timeout": 300}
+        card = lookup(a.catalog or (HERE / "catalog"), goal)
+        if card:
+            params.update(card)
+        if not card and target(goal) is None:
+            params["request_brief"] = True
+        if target(goal) is not None:
+            params.setdefault("reuse_verified", True)
+            params["verifier"] = [sys.executable, str(HERE / "integrations" / "three_cubes.py")]
+            params.update(cube_evidence(goal))
+            params["capabilities"] = {"cube_search": {"argv":[sys.executable, str(HERE / "integrations" / "cube_search.py")],
+                                       "description":"Search all integer triples in [-radius,radius], 0 <= radius <= 500. Input {radius: integer}."}}
+        params.setdefault("live_research", not params.get("established"))
+        if a.mailbox:
+            params["model"] = [sys.executable, str(HERE / "integrations" / "mailbox.py"), "request", str(a.mailbox.resolve())]
+        elif a.native:
+            params.pop("model", None)
+        elif a.codex or ("model" not in params and not os.environ.get("CODEX_THREAD_ID")):
+            params["model"] = [sys.executable, str(HERE / "integrations" / "codex_model.py")]
+        with config.open("x") as f:
+            json.dump(params, f, indent=2)
+    args = ["--goal-file", a.goal_file] if a.goal_file else ["--", goal]
+    core("start", "--config", config, "--steps", a.steps or 4, "--run", run, *args, quiet=True)
+    print(f"Run directory: {run.resolve()}", file=sys.stderr)
+    core("drive", run)
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        sys.exit(str(exc))

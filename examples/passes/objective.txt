@@ -1,0 +1,1 @@
+Prove that deleting either diagonally opposite pair of corners from an 8 × 8 chessboard leaves a board that cannot be tiled exactly by horizontally or vertically adjacent dominoes.

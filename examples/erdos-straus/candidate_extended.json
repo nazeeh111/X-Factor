@@ -1,0 +1,57 @@
+{
+  "kind": "finite-shift-and-window-v1",
+  "cutoffs": {
+    "kind": "finite-shift-cutoffs-v1",
+    "exclusive_prime_limit": 100000000,
+    "modulus": 840,
+    "restricted_support": 2,
+    "classes": {
+      "1": {
+        "count": 30061,
+        "any_shift": 59,
+        "any_prime": 10051441,
+        "two_shift": 63,
+        "two_prime": 7559161
+      },
+      "121": {
+        "count": 29900,
+        "any_shift": 59,
+        "any_prime": 806521,
+        "two_shift": 83,
+        "two_prime": 22605361
+      },
+      "169": {
+        "count": 29898,
+        "any_shift": 107,
+        "any_prime": 8803369,
+        "two_shift": 151,
+        "two_prime": 8803369
+      },
+      "289": {
+        "count": 29907,
+        "any_shift": 51,
+        "any_prime": 28556089,
+        "two_shift": 51,
+        "two_prime": 28556089
+      },
+      "361": {
+        "count": 29828,
+        "any_shift": 63,
+        "any_prime": 90108841,
+        "two_shift": 71,
+        "two_prime": 90108841
+      },
+      "529": {
+        "count": 29874,
+        "any_shift": 59,
+        "any_prime": 14872729,
+        "two_shift": 67,
+        "two_prime": 22399969
+      }
+    }
+  },
+  "support_one_exception_prime": 1977361,
+  "exception_least_support_one_shift": 2379,
+  "support_one_success_cutoff": 1583,
+  "support_one_success_record_prime": 86505409
+}

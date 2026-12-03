@@ -1,0 +1,50 @@
+{
+  "Q1": {
+    "qualifying": 199,
+    "minimum": 10,
+    "minimizers": [
+      [
+        "02",
+        "24",
+        "15",
+        "03",
+        "14"
+      ],
+      [
+        "02",
+        "13",
+        "24",
+        "25"
+      ],
+      [
+        "02",
+        "24",
+        "15",
+        "03",
+        "25"
+      ]
+    ]
+  },
+  "Q2": {
+    "moment_determinant": "3/200",
+    "k_over_L_range": [
+      "6/35",
+      "8/5"
+    ],
+    "recovered_C": "25/24"
+  },
+  "Q3": {
+    "feasible_counts": [
+      1247,
+      1603
+    ],
+    "common_schedules": 1025,
+    "common_prefixes": 47,
+    "adaptive": 39,
+    "fixed": 35,
+    "informed": [
+      42,
+      42
+    ]
+  }
+}

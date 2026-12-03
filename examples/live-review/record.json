@@ -1,0 +1,234 @@
+{
+  "objective": "P vs NP",
+  "steps": 5,
+  "rounds": [
+    {
+      "mode": "focused",
+      "required": "intake",
+      "response": {
+        "strategy": "Live problem intake",
+        "claim": "Clay lists the standard oracle-free P vs NP question as unsolved on the access date.",
+        "certificate": "P and NP concern uniform worst-case polynomial-time language decision. Equality requires every NP language to be in P; strict inclusion requires an NP language outside P. Oracle models and verifier formalizations have distinct assumptions.",
+        "sources": [
+          "https://www.claymath.org/millennium-problems/",
+          "https://www.claymath.org/library/monographs/MPPc.pdf#page=84",
+          "https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations%20of%20the%20P%3DNP%20Question%20%28Original%29.pdf#page=1",
+          "https://github.com/neardws/p-vs-np-lean"
+        ],
+        "next_action": "Determine exactly which prospective proof mechanism the opposite oracle worlds obstruct.",
+        "research_check": {
+          "phase": "intake",
+          "scope": "Web searches for Clay P versus NP Cook, Baker Gill Solovay 1975 relativizations, and P vs NP relativization/algebrization GitHub work. Opened Clay's registry and Cook statement, the 1975 article, and a Lean investigation's project README.",
+          "coverage": {
+            "literature": {
+              "status": "checked",
+              "detail": "Cook matched the catalog statement. BGS changes the computational model via a shared arbitrary oracle and exhibits both outcomes."
+            },
+            "status": {
+              "status": "checked",
+              "detail": "P vs NP appears in Clay's unsolved section."
+            },
+            "overlap": {
+              "status": "limited",
+              "detail": "Public search surfaced overlapping Lean work. The README distinguishes its oracle separation from its unfinished oracle-free target. Two search leads for VP vs VNP preprint repositories could not be opened. Public web indexing and this sample do not resolve all active work."
+            }
+          },
+          "sources": [
+            {
+              "url": "https://www.claymath.org/millennium-problems/",
+              "title": "Clay Millennium Prize Problems",
+              "version": "registry as viewed",
+              "observation": "P vs NP appears in the Unsolved problems section.",
+              "accessed_on": "2026-12-03"
+            },
+            {
+              "url": "https://www.claymath.org/library/monographs/MPPc.pdf#page=84",
+              "title": "Stephen Cook, The P versus NP Problem",
+              "version": "official problem description, §1",
+              "observation": "Asks whether each nondeterministic polynomial-time language has a deterministic polynomial-time decider in the standard Turing-machine model.",
+              "accessed_on": "2026-12-03"
+            },
+            {
+              "url": "https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations%20of%20the%20P%3DNP%20Question%20%28Original%29.pdf#page=1",
+              "title": "Baker, Gill and Solovay, Relativizations of the P =? NP Question",
+              "version": "SIAM Journal on Computing 4(4), December 1975",
+              "observation": "Theorems 1 and 3 give opposite answers with recursive oracles under polynomial-bounded query machines. An arbitrary-oracle argument for either answer would contradict one of these worlds.",
+              "accessed_on": "2026-12-03"
+            },
+            {
+              "url": "https://github.com/neardws/p-vs-np-lean",
+              "title": "p-vs-np-lean",
+              "version": "repository README as viewed",
+              "observation": "Documents a verifier-based model with a BGS separation result, a pending full collapse lemma and an intentional sorry for the oracle-free separation. Build and model equivalence were outside this pass.",
+              "accessed_on": "2026-12-03"
+            }
+          ]
+        }
+      },
+      "check": {
+        "status": "unresolved",
+        "detail": "Intake assessment recorded. Submit a candidate in a subsequent round.",
+        "research_checkpoint": true
+      }
+    },
+    {
+      "mode": "focused",
+      "required": null,
+      "response": {
+        "strategy": "Test whether an arbitrary-oracle-preserving proof route can decide the problem",
+        "claim": "A proof of either answer that remains valid with the same arbitrary membership oracle supplied to both classes contradicts a BGS oracle world.",
+        "certificate": "For equality, the universal relativized conclusion is contradicted by BGS Theorem 3. For strict inclusion it is contradicted by BGS Theorem 1. For a changed route consider a stronger oracle interface (algebrization), syntactic access to a succinct representation, or a fixed-model lower bound with no transfer. The cheapest discriminator is to test exactly what information unrestricted membership-query access leaves hidden.",
+        "sources": [
+          "https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations%20of%20the%20P%3DNP%20Question%20%28Original%29.pdf#page=1"
+        ],
+        "next_action": "Search for the strength and assumptions of the deterministic membership-query lower bound used in the separating oracle.",
+        "pathway_change": {
+          "to": "moonshot",
+          "trigger": "structural_bottleneck",
+          "rationale": "The opposite oracle worlds rule out using a uniformly relativizing proof on the original question. Compare the interface cost of plain queries, access to low-degree extensions, and access to a formula representation.",
+          "next_test": "Test whether arbitrary adaptive membership queries alone can distinguish empty from singleton n-bit oracle slices with fewer than 2^n queries. Compare against what extra representations would reveal.",
+          "evidence": [
+            1,
+            "https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations%20of%20the%20P%3DNP%20Question%20%28Original%29.pdf#page=1"
+          ]
+        }
+      },
+      "check": {
+        "status": "unresolved",
+        "detail": "No independent verifier configured"
+      }
+    },
+    {
+      "mode": "moonshot",
+      "required": null,
+      "response": {
+        "strategy": "Compare what the oracle interface reveals and isolate a finite subclaim",
+        "claim": "The all-negative path of a deterministic oracle procedure gives a concrete test for the membership-only route.",
+        "certificate": "BGS §3, Theorem 3 uses a fresh length with more n-bit strings than queries and adds an unqueried string on the rejecting branch. A low-degree extension can answer off-Boolean points and the same transcript argument does not control those responses. A public formula representation permits syntactic inspection and also falls outside this transcript model. Restrict attention to the exact deterministic finite query problem.",
+        "sources": [
+          "https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations%20of%20the%20P%3DNP%20Question%20%28Original%29.pdf#page=1",
+          "https://www.scottaaronson.com/papers/alg.pdf",
+          "https://homepages.cwi.nl/~rdewolf/publ/other/tcs.pdf"
+        ],
+        "next_action": "Refresh literature, status and public overlap for the exact promise and worst-case deterministic access before assessing the candidate.",
+        "novelty_review": "For each integer n >= 0, an exact deterministic algorithm with adaptive membership-only access to an unknown subset S of {0,1}^n promised to have size at most one needs exactly 2^n queries in the worst case to decide whether S is empty.",
+        "pathway_change": {
+          "to": "focused",
+          "trigger": "falsifiable_subclaim",
+          "rationale": "Theorem 3's transcript obstruction identifies a finite proof obligation with an observable failure condition. An unqueried point must be able to change the result while preserving every query answer.",
+          "next_test": "Trace the empty and a hidden singleton against the same exact deterministic strategy, then check that exhaustive querying attains the bound. Compare the bound to the explicitly encoded empty/singleton variants.",
+          "evidence": [
+            2,
+            "https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations%20of%20the%20P%3DNP%20Question%20%28Original%29.pdf#page=1"
+          ]
+        }
+      },
+      "check": {
+        "status": "unresolved",
+        "detail": "Novelty review awaits a scoped assessment of the exact candidate.",
+        "research_checkpoint": true
+      }
+    },
+    {
+      "mode": "focused",
+      "required": "novelty",
+      "response": {
+        "strategy": "Candidate-specific literature, status and overlap pass",
+        "claim": "The candidate is a rederivation of the deterministic black-box obstruction already used in BGS. No novelty claim is supported or needed.",
+        "certificate": "The BGS sparse construction uses a hidden unqueried string. A closely related public Lean result for the exact-one location task has the smaller tight bound because it may infer the last address. Clay still lists the original problem as unsolved.",
+        "sources": [
+          "https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations%20of%20the%20P%3DNP%20Question%20%28Original%29.pdf#page=6",
+          "https://homepages.cwi.nl/~rdewolf/publ/other/tcs.pdf#page=1",
+          "https://quantum-atlas-ai.github.io/qatlib/docs/Qatlib/Papers/GroverSearch97/MainResults/ClassicalComparison.html",
+          "https://github.com/neardws/p-vs-np-lean/blob/main/PvsNP/QueryDiag.lean",
+          "https://www.claymath.org/millennium-problems/"
+        ],
+        "next_action": "Write both directions of the finite bound and verify the contrast with a succinct input description and the exact-one promise.",
+        "research_check": {
+          "phase": "novelty",
+          "candidate": "For each integer n >= 0, an exact deterministic algorithm with adaptive membership-only access to an unknown subset S of {0,1}^n promised to have size at most one needs exactly 2^n queries in the worst case to decide whether S is empty.",
+          "scope": "Fresh web queries for unstructured search promised zero or one marked item, deterministic exact worst-case queries, arXiv unique search, and GitHub BGS all-zero transcripts. Reopened Clay's registry and the BGS proof and opened the decision-tree survey, Qatlib theorem statement, and public BGS Lean source.",
+          "coverage": {
+            "literature": {
+              "status": "checked",
+              "detail": "BGS Theorem 3 contains the transcript obstruction. Adaptive coordinate queries reduce the candidate to the OR decision on the promised family of Hamming weight at most one."
+            },
+            "status": {
+              "status": "checked",
+              "detail": "The finite assertion has an elementary matching lower and upper bound. Clay's registry still lists the distinct oracle-free P vs NP objective as unsolved."
+            },
+            "overlap": {
+              "status": "limited",
+              "detail": "Qatlib's public theorem shown in generated docs covers the adjacent exact-one location task. The public p-vs-np-lean source overlaps BGS diagonalization. These sources and current indexed results do not enumerate ongoing or unpublished work."
+            }
+          },
+          "sources": [
+            {
+              "url": "https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations%20of%20the%20P%3DNP%20Question%20%28Original%29.pdf#page=6",
+              "title": "Baker, Gill and Solovay, Relativizations of the P =? NP Question",
+              "version": "December 1975, §3, Theorem 3",
+              "observation": "Chooses a fresh length with fewer queries than strings and adds a single unqueried string if necessary, preserving the run. This is the lower-bound mechanism of the candidate.",
+              "accessed_on": "2026-12-03"
+            },
+            {
+              "url": "https://homepages.cwi.nl/~rdewolf/publ/other/tcs.pdf#page=1",
+              "title": "Buhrman and de Wolf, Complexity Measures and Decision Tree Complexity",
+              "version": "Theoretical Computer Science 288, 2002, §1",
+              "observation": "Describes adaptive coordinate queries, the same access model on the 2^n bits describing the oracle slice.",
+              "accessed_on": "2026-12-03"
+            },
+            {
+              "url": "https://quantum-atlas-ai.github.io/qatlib/docs/Qatlib/Papers/GroverSearch97/MainResults/ClassicalComparison.html",
+              "title": "Qatlib Classical query comparisons for singleton search",
+              "version": "generated Lean documentation as viewed",
+              "observation": "Its deterministic bound is 2^n minus one for locating a guaranteed singleton. The existence decision here must distinguish the empty slice, so guessing an unqueried final location cannot decide it.",
+              "accessed_on": "2026-12-03"
+            },
+            {
+              "url": "https://github.com/neardws/p-vs-np-lean/blob/main/PvsNP/QueryDiag.lean",
+              "title": "p-vs-np-lean QueryDiag.lean",
+              "version": "main branch as viewed",
+              "observation": "Public BGS query-diagonalization code overlaps the mechanism. The Lean project was inspected in-browser without building or comparing its full model to Cook's.",
+              "accessed_on": "2026-12-03"
+            },
+            {
+              "url": "https://www.claymath.org/millennium-problems/",
+              "title": "Clay Millennium Prize Problems",
+              "version": "registry as viewed",
+              "observation": "P vs NP appears in the Unsolved problems section.",
+              "accessed_on": "2026-12-03"
+            }
+          ]
+        }
+      },
+      "check": {
+        "status": "unresolved",
+        "detail": "No independent verifier configured"
+      }
+    },
+    {
+      "mode": "focused",
+      "required": null,
+      "response": {
+        "strategy": "Prove the finite query bound and compare the original quantifiers",
+        "claim": "For each integer n >= 0, an exact deterministic algorithm with adaptive membership-only access to an unknown subset S of {0,1}^n promised to have size at most one needs exactly 2^n queries in the worst case to decide whether S is empty.",
+        "certificate": "Run any exact deterministic procedure on S empty. If it stops after fewer than 2^n total queries, choose an unqueried n-bit string u. The oracle S={u} returns the same answer sequence, by induction on the deterministic queries, so the output remains the same for two different correct answers. Enumerating all 2^n points attains the bound, including the single zero-bit point for n=0. With a guaranteed singleton, locating it requires only 2^n-1 in the worst case because the last point can be inferred. With an explicit canonical encoding of an empty set or the singleton string, a representation tag already decides emptiness. The unknown input slice and membership-only access are essential. This reproduces the finite black-box obstruction underlying Baker–Gill–Solovay, rather than deciding the oracle-free language-class question.",
+        "sources": [
+          "https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations%20of%20the%20P%3DNP%20Question%20%28Original%29.pdf#page=1",
+          "https://www.claymath.org/millennium-problems/",
+          "https://quantum-atlas-ai.github.io/qatlib/docs/Qatlib/Papers/GroverSearch97/MainResults/ClassicalComparison.html"
+        ],
+        "next_action": "For a specified candidate reduction to SAT, pin its exact access to the formula and identify the first step whose correctness depends on its syntax. A claimed separation based only on the finite query bound has no established transfer to standard polynomial-time algorithms."
+      },
+      "check": {
+        "status": "unresolved",
+        "detail": "No independent verifier configured"
+      }
+    }
+  ],
+  "final": {
+    "status": "exhausted",
+    "mode": "focused",
+    "completed": 5
+  }
+}

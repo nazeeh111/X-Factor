@@ -1,0 +1,5 @@
+{
+  "verifier": ["python3", "check.py"],
+  "evidence_files": ["check.py", "Board.lean.in", "objective.txt", "lean-toolchain"],
+  "memory": false
+}

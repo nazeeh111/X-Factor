@@ -1,0 +1,59 @@
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+class ResearchInterface(unittest.TestCase):
+    def setUp(self):
+        folder = ROOT / "tests" / ".runs"
+        folder.mkdir(exist_ok=True)
+        temp = tempfile.TemporaryDirectory(dir=folder, ignore_cleanup_errors=True)
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.run = self.root / "run"
+
+    def cmd(self, name, *args, ok=True):
+        result = subprocess.run([sys.executable, ROOT / name, *args], capture_output=True, text=True)
+        if ok:
+            self.assertEqual(result.returncode, 0, result.stderr)
+            return json.loads(result.stdout)
+        self.assertNotEqual(result.returncode, 0)
+
+    def test_known_solution_requires_no_model(self):
+        output = self.cmd("research","--native","--run",self.run,"Sum of three cubes for 42")
+        self.assertEqual(output["status"], "verified")
+        state = json.loads((self.run / "state.json").read_text())
+        self.assertEqual([h["origin"] for h in state["history"]], ["established record"])
+
+    def test_catalog_and_raw_input(self):
+        goal = self.root / "goals.md"
+        raw = b"https://www.claymath.org/millennium/p-vs-np/\r\n"
+        goal.write_bytes(raw)
+        received = self.cmd("research","--native","--goal-file",goal,"--run",self.run)
+        self.assertEqual(received["objective"].encode(),raw)
+        self.assertEqual(received["brief_origin"],"project catalog")
+
+    def test_equip_invalidates_request_and_rechecks_original(self):
+        goal = "Represent 36 as a sum of three integer cubes."
+        self.cmd("xfactor.py","start",goal,"--run",self.run,"--steps","1")
+        packet = self.cmd("xfactor.py","next",self.run)
+        config = self.root / "checked.json"
+        config.write_text(json.dumps({"verifier":[sys.executable,str(ROOT/"integrations"/"three_cubes.py")]}))
+        self.cmd("xfactor.py","equip",self.run,"--config",config)
+        fresh = self.cmd("xfactor.py","next",self.run)
+        self.assertNotEqual(packet["request_id"],fresh["request_id"])
+        answer = {"request_id":packet["request_id"],"strategy":"construct","claim":"witness","certificate":[1,2,3]}
+        path = self.root/"reply.json"
+        path.write_text(json.dumps(answer))
+        self.cmd("xfactor.py","submit",self.run,path,ok=False)
+        answer["request_id"] = fresh["request_id"]
+        path.write_text(json.dumps(answer))
+        self.assertEqual(self.cmd("xfactor.py","submit",self.run,path)["status"],"verified")
+        self.cmd("xfactor.py","equip",self.run,"--config",config)
+        self.assertEqual(self.cmd("xfactor.py","status",self.run)["latest"]["status"],"unresolved")
+        self.assertEqual(self.cmd("xfactor.py","recheck",self.run)["status"],"verified")
+        self.assertEqual(self.cmd("xfactor.py","status",self.run)["completed"],1)

@@ -1,0 +1,226 @@
+{
+  "submission-1": {
+    "Q1": [
+      {
+        "points": 2,
+        "evidence": "Explains why reports at distance at most two share an observation under two one-error budgets, and reduces uniqueness to distance at least three."
+      },
+      {
+        "points": 3,
+        "evidence": "Proves odd-cycle zero propagation and the bipartite sign witness, including isolated nodes. Shows exactly two deletions suffice here."
+      },
+      {
+        "points": 3,
+        "evidence": "Lists all three cost-10 choices, agreeing with independent graph replay."
+      },
+      {
+        "points": 2,
+        "evidence": "Enumerates every subset using ternary sign witnesses and proves that testing ternary rather than real vectors suffices."
+      }
+    ],
+    "Q2": [
+      {
+        "points": 3,
+        "evidence": "Scales to a real symmetric matrix with distinct rates, derives the nonsingular recurrence from four differences, recovers both weights and obtains the bias from the initial value."
+      },
+      {
+        "points": 3,
+        "evidence": "Derives the diagonal and coupling terms, imposes both nonnegative leaks, and shows both endpoints and every interior k produce the same first trace."
+      },
+      {
+        "points": 2,
+        "evidence": "Derives the second trace with spectral projectors, differentiates on the family and finds its unique maximizing time using z(1-z), then shows strict monotonicity."
+      },
+      {
+        "points": 2,
+        "evidence": "Gives all five recovered constants, agreeing with rational replay."
+      }
+    ],
+    "Q3": [
+      {
+        "points": 3,
+        "evidence": "Shows the common AAD prefix and feasible scenario-specific 39-reward suffixes with correct balances."
+      },
+      {
+        "points": 2,
+        "evidence": "Gives the common schedule DB-AACCC, with valid energy balances in both scenarios and reward 35."
+      },
+      {
+        "points": 2,
+        "evidence": "Provides feasible scenario-specific witnesses of reward 42 in both cases."
+      },
+      {
+        "points": 3,
+        "evidence": "The left-to-right whole-block enumeration covers every structural sequence and rejects energy infeasibility. Shared prefixes preserve ongoing job completion. Intersecting full schedules separately checks open-loop feasibility."
+      }
+    ]
+  },
+  "submission-2": {
+    "Q1": [
+      {
+        "points": 2,
+        "evidence": "Proves both directions of the distance criterion and explicitly constructs a common observation when two reports differ in two positions."
+      },
+      {
+        "points": 3,
+        "evidence": "Uses surviving sign equations for odd-cycle propagation and the bipartite sign witness, including isolated nodes."
+      },
+      {
+        "points": 3,
+        "evidence": "Gives the three cost-10 choices, agreeing with independent graph replay."
+      },
+      {
+        "points": 2,
+        "evidence": "Exhausts all install choices and all nonzero ternary vectors, and proves why any failing real witness gives a ternary witness."
+      }
+    ],
+    "Q2": [
+      {
+        "points": 3,
+        "evidence": "Uses the known initial state to remove bias, establishes the symmetric two-mode form and solves the nonsingular exact recurrence. The final sample is checked."
+      },
+      {
+        "points": 3,
+        "evidence": "Derives the entire parameter family from the diagonal terms and coupling product, and proves converse realization and the inclusive bounds."
+      },
+      {
+        "points": 2,
+        "evidence": "Uses the first thermal differential equation to obtain T2. Differentiates along the family and finds the unique t=1 maximum, with strict monotonicity and endpoint treatment."
+      },
+      {
+        "points": 2,
+        "evidence": "All five recovered constants agree with rational replay."
+      }
+    ],
+    "Q3": [
+      {
+        "points": 3,
+        "evidence": "The AAD policy attains 39 in both scenarios. Both full energy trajectories are valid."
+      },
+      {
+        "points": 2,
+        "evidence": "DB-AACCC is feasible in both scenarios and attains 35."
+      },
+      {
+        "points": 2,
+        "evidence": "The two supplied feasible schedules each attain 42."
+      },
+      {
+        "points": 3,
+        "evidence": "Enumerates omitted or start choices, bans overlap and checks energy, then explicitly takes the common full strings or common feasible prefixes. Explains the forced continuation of a straddling job."
+      }
+    ]
+  },
+  "submission-3": {
+    "Q1": [
+      {
+        "points": 2,
+        "evidence": "Bounds possible report discrepancies by the two candidate error locations and proves the converse by assigning one differing coordinate to each report."
+      },
+      {
+        "points": 3,
+        "evidence": "Every surviving component must contain an odd cycle, with sign propagation and the isolated-vertex counterexample explained."
+      },
+      {
+        "points": 3,
+        "evidence": "The three listed minimizers and their common cost match graph replay."
+      },
+      {
+        "points": 2,
+        "evidence": "Binary installation masks and a complete nonzero ternary witness space provide a reproducible certificate with the real-to-ternary reduction proved."
+      }
+    ],
+    "Q2": [
+      {
+        "points": 3,
+        "evidence": "Correctly fixes b with t=0, obtains unique roots from a nonsingular recurrence for the debiased moments and derives the weights."
+      },
+      {
+        "points": 3,
+        "evidence": "Uses the trace, determinant and initial slope, proving both the leak bounds and realizability by the same scaled matrix."
+      },
+      {
+        "points": 2,
+        "evidence": "Derives the second trace from the known first trace, maximizes the absolute derivative at t=1 independently of k, and proves the measurement is injective."
+      },
+      {
+        "points": 2,
+        "evidence": "The reported bias, capacity, coupling and both leaks match the exact reference."
+      }
+    ],
+    "Q3": [
+      {
+        "points": 3,
+        "evidence": "Both specified continuations after AAD are feasible and score 39."
+      },
+      {
+        "points": 2,
+        "evidence": "Uses a single schedule feasible under both sequences to get 35."
+      },
+      {
+        "points": 2,
+        "evidence": "Exhibits feasible 42-reward schedules for both harvest sequences."
+      },
+      {
+        "points": 3,
+        "evidence": "The placement enumeration and battery filter are complete. The prefix identifies any earlier job start, and requiring complete feasible traces preserves its unbroken processing after revelation."
+      }
+    ]
+  },
+  "submission-4": {
+    "Q1": [
+      {
+        "points": 0,
+        "evidence": "States no valid distance criterion or ambiguity argument."
+      },
+      {
+        "points": 0,
+        "evidence": "Gives no deletion criterion."
+      },
+      {
+        "points": 0,
+        "evidence": "Claims no additions are needed, contradicting the exact minimum and giving no minimizers."
+      },
+      {
+        "points": 0,
+        "evidence": "Provides no certificate."
+      }
+    ],
+    "Q2": [
+      {
+        "points": 0,
+        "evidence": "Claims all parameters follow from the first reading, gives neither the uniquely recoverable bias value nor a finite-data derivation."
+      },
+      {
+        "points": 0,
+        "evidence": "Provides no feasible parameter family."
+      },
+      {
+        "points": 0,
+        "evidence": "Provides no second-sensor analysis."
+      },
+      {
+        "points": 0,
+        "evidence": "Gives none of the recovered parameter values."
+      }
+    ],
+    "Q3": [
+      {
+        "points": 0,
+        "evidence": "The proposed policy of processing all jobs before revelation cannot fit ten slots of total processing into three slots and gives no guaranteed value."
+      },
+      {
+        "points": 0,
+        "evidence": "No fixed feasible sequence or value."
+      },
+      {
+        "points": 0,
+        "evidence": "No informed optimum or witnesses."
+      },
+      {
+        "points": 0,
+        "evidence": "No enumeration, optimization, or constraint argument."
+      }
+    ]
+  }
+}

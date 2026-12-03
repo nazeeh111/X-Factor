@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="framework-title framework-desc" id="framework-root">
+  <title id="framework-title">X Factor research framework</title>
+  <desc id="framework-desc">Focused research switches to moonshot research when evidence reveals a structural obstacle, returns to focused work on a testable subclaim, and sends candidate evidence to an independent verifier that checks it against the original question.</desc>
+  <defs>
+      <style>#framework-root .diagram-container { overflow-x: auto; }</style>
+  </defs>
+  <rect width="1280" height="640" fill="#1A221E"/>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="68" y="117" fill="#FAF1DF" font-family="Georgia, serif" font-size="70" letter-spacing="-2">X Factor</text>
+    <text x="1212" y="112" text-anchor="end" fill="#D5DFD7" font-size="35">Autonomous research framework</text>
+
+    <path d="M68 228v-44h1144v388H68V228" fill="none" stroke="#718479" stroke-width="2"/>
+    <rect x="91" y="164" width="320" height="40" fill="#1A221E"/>
+    <text x="105" y="196" fill="#D5DFD7" font-size="32" font-weight="bold">Original question</text>
+
+    <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M333 310H949m-13-8 13 8-13 8" stroke="#E39880"/>
+      <path d="M947 367H331m13-8-13 8 13 8" stroke="#AFC2B5"/>
+      <path d="M554 482H738m-13-8 13 8-13 8" stroke="#E7D9BD"/>
+    </g>
+
+    <rect x="108" y="276" width="220" height="124" rx="8" fill="#E7D9BD"/>
+    <rect x="952" y="276" width="220" height="124" rx="8" fill="#283730" stroke="#819389" stroke-width="2"/>
+    <text x="218" y="351" fill="#1A221E" text-anchor="middle" font-size="42" font-weight="bold">Focused</text>
+    <text x="1062" y="351" fill="#FAF1DF" text-anchor="middle" font-size="40" font-weight="bold">Moonshot</text>
+
+    <text x="640" y="286" fill="#E39880" text-anchor="middle" font-size="33" font-weight="bold">Structural obstacle</text>
+    <text x="640" y="412" fill="#D5DFD7" text-anchor="middle" font-size="33">Testable subclaim</text>
+
+    <path d="M108 437h1064" stroke="#607067"/>
+    <text x="524" y="494" fill="#FAF1DF" text-anchor="end" font-size="35" font-weight="bold">Evidence</text>
+    <text x="767" y="494" fill="#FAF1DF" font-size="35" font-weight="bold">Independent verification</text>
+    <text x="767" y="535" fill="#D5DFD7" font-size="29">Against the original question</text>
+  </g>
+</svg>
