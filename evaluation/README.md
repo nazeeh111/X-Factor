@@ -6,7 +6,7 @@ Compare the verified result first. The frontier trials below separate new bounds
 
 How far does the same model get on an open problem? In two five-minute trials, each investigator started with the same 191-edge path through the binary 9-cube. The primary task was to tighten the bound on the longest possible path. A second task asked how few initial flips could be fixed while still proving that no longer extension exists.
 
-Each cell gives the first and second trial in order. Smaller is better in both columns.
+Each cell gives the first and second trial. Smaller is better. AutoResearch used Udit Goenka's classic single-agent loop. [Pinned baseline and settings](discovery-and-transfer/baseline.json)
 
 | Workflow | Global upper bound | Fixed flips |
 | --- | ---: | ---: |
@@ -15,6 +15,8 @@ Each cell gives the first and second trial in order. Smaller is better in both c
 | AutoResearch | **250** / **250** | 89 / 90 |
 
 X Factor’s 85-flip proof ruled out the largest family of extensions in these trials. For the unrestricted problem, a post-trial literature audit found that published data already imply **247**. Every timed upper bound was weaker. A separate five-dimensional kissing-number comparison left all four arms at **[40, 43]**. [Protocol, proofs and sealed submissions](discovery-and-transfer/README.md#x-discoverybench)
+
+A fresh three-minute trial on the open constant-weight code problem A(22,10,8) also tied. Both workflows returned the published 25-word code. The independently reproduced upper bound is 33. CPU time was not isolated. [Sealed witnesses and offline replay](discovery-and-transfer/constant-weight/README.md)
 
 ## X-HarnessBench
 
