@@ -54,7 +54,7 @@ def read_sources(main, includes):
         if source.suffix.lower() not in {".tex", ".sty", ".cls"}:
             continue
         content = re.sub(r"(?<!\\)%[^\n]*", "", files[name].decode("utf-8"))
-        if PLACEHOLDER.search(content):
+        if source.suffix.lower() == ".tex" and PLACEHOLDER.search(content):
             raise ValueError(f"Unresolved manuscript placeholder in {name}")
         for paths in re.findall(r"\\graphicspath\s*\{((?:\s*\{[^{}]*\}\s*)+)\}", content):
             graphics.extend(re.findall(r"\{([^{}]+)\}", paths))
@@ -115,10 +115,12 @@ def compile_source(build, main, engine):
             value = execute(["kpsewhich", "-var-value=" + variable], build, env).strip()
             if value:
                 roots.append(Path(value).resolve())
+        configuration = {Path(name).resolve() for name in
+                         execute(["kpsewhich", "--all", "texmf.cnf"], build, env).splitlines()}
         for row in (build / (job + ".fls")).read_text(errors="replace").splitlines():
             if row.startswith("INPUT "):
                 file = (build / row[6:]).resolve()
-                if not any(file.is_relative_to(root) for root in roots):
+                if file not in configuration and not any(file.is_relative_to(root) for root in roots):
                     raise ValueError(f"Manuscript uses an input outside its archive or TeX distribution: {file}")
     final_log = log.read_text(errors="replace")
     problem = UNRESOLVED.search(final_log)

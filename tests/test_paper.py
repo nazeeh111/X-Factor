@@ -52,6 +52,16 @@ class PaperDelivery(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "placeholder"):
             paper.read_sources(self.main, [])
 
+    def test_unused_template_placeholders_are_allowed(self):
+        (self.source / "venue.sty").write_text(r"\ProvidesPackage{venue}\newcommand{\todo}[1]{[TODO] #1}")
+        self.main.write_text(self.content.replace(r"\title", r"\usepackage{venue}\title"))
+        result = self.build()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        (self.source / "proof.tex").write_text(r"\todo{unwritten proof}")
+        self.out = self.root / "draft"
+        self.assertNotEqual(self.build().returncode, 0)
+        self.assertFalse(self.out.exists())
+
     def test_clean_compile_preserves_bytes_and_output_on_retry(self):
         result = self.build()
         self.assertEqual(result.returncode, 0, result.stderr)
