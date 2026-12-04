@@ -144,9 +144,7 @@ def main():
         card = lookup(a.catalog or (HERE / "catalog"), goal)
         if card:
             params.update(card)
-        if not card and target(goal) is None:
-            params["request_brief"] = True
-        if target(goal) is not None and not (card and "workdir" in card):
+        elif target(goal) is not None:
             params.setdefault("reuse_verified", True)
             params["verifier"] = [sys.executable, str(HERE / "integrations" / "three_cubes.py")]
             params["evidence_root"] = str(HERE)
@@ -154,6 +152,8 @@ def main():
             params.update(cube_evidence(goal))
             params["capabilities"] = {"cube_search": {"argv":[sys.executable, str(HERE / "integrations" / "cube_search.py")],
                                        "description":"Search all integer triples in [-radius,radius], 0 <= radius <= 500. Input {radius: integer}."}}
+        else:
+            params["request_brief"] = True
         params.setdefault("live_research", not params.get("established"))
         if a.mailbox:
             params["model"] = [sys.executable, str(HERE / "integrations" / "mailbox.py"), "request", str(a.mailbox.resolve())]

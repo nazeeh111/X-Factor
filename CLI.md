@@ -71,6 +71,8 @@ Every new live investigation starts focused. The model may submit `pathway_chang
 
 A focused response can finish in one round when it includes the live intake and a certificate accepted by an already configured verifier. A pathway change or pending novelty review keeps the investigation open. An old intake is refreshed on resume when its recording date precedes the previous UTC day. Repeating a novelty request reopens that specific claim for a fresh check.
 
+A matching project problem card supplies the investigation’s statement and assumptions. Only a checker configured for that card can certify its full objective. A signed-integer identity inherited by older card-based runs is shown as a subclaim when the engine reopens them.
+
 ## Research involvement
 
 Research involvement controls how the investigator communicates with the operator. Choose `autonomous` for ordinary unattended research, `updates` for brief progress on stderr, or `consult` for those updates and a pause when a consequential choice needs the operator. A saved run keeps its mode. Learning has its own setting.

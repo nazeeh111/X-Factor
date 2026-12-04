@@ -23,3 +23,16 @@ def lookup(directory, objective):
         result = {**other, **result, "sources":result["sources"]+other.get("sources", []),
                   "workdir":str(cfg.parent)}
     return result
+
+def inherited_checker(config):
+    """Recognize the bundled fallback once injected into a card without a checker."""
+    root = config.get("evidence_root")
+    files = config.get("evidence_files")
+    verifier = config.get("verifier")
+    return bool(config.get("catalog_source") and isinstance(root, str)
+                and files == ["integrations/three_cubes.py"]
+                and isinstance(verifier, list) and len(verifier) == 2
+                and verifier[1] == str(Path(root) / files[0])
+                and config.get("reuse_verified") is True
+                and ("workdir" not in config or
+                     ("prompt_model" in config and "prompt_workdir" not in config)))

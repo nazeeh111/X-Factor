@@ -21,7 +21,7 @@ import time
 import uuid
 
 import research_policy
-from integrations import involvement, learning, observations
+from integrations import catalog, involvement, learning, observations
 
 LIMIT = 1024 * 1024
 STATUSES = {"verified", "partial", "conditional", "unresolved"}
@@ -360,17 +360,22 @@ def equip(root, state, config, cwd):
 def restore_state(state):
     """Recover the checker scope of older live runs from their configuration revisions."""
     revisions = state.get("configuration_history", [])
-    for index, previous in enumerate(revisions):
-        following = revisions[index + 1] if index + 1 < len(revisions) else state
-        config = following["config"]
+    for index, revision in enumerate([*revisions, state]):
+        config = revision["config"]
         if "verifier_scope" in config:
             continue
-        equipped_scope(config, previous["config"])
+        if catalog.inherited_checker(config):
+            config["verifier_scope"] = "claim"
+        elif index:
+            equipped_scope(config, revisions[index - 1]["config"])
         if config.get("verifier_scope") != "claim":
             continue
-        end = following.get("attempts", len(state["history"]))
-        checks = [entry["check"] for entry in state["history"][previous["attempts"]:end]]
-        checks.extend(r["check"] for r in state.get("rechecks", []) if r["revision"] == index + 1)
+        start = revisions[index - 1]["attempts"] if index else 0
+        end = revision.get("attempts", len(state["history"]))
+        checks = [entry["check"] for entry in state["history"][start:end]]
+        checks.extend(r["check"] for r in state.get("rechecks", []) if r["revision"] == index)
+        if "check" in revision.get("preflight", {}):
+            checks.append(revision["preflight"]["check"])
         for check in checks:
             if check["status"] == "verified":
                 check["verifier_scope"] = "claim"

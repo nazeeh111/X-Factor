@@ -38,6 +38,44 @@ class ResearchInterface(unittest.TestCase):
         self.assertEqual(received["objective"].encode(),raw)
         self.assertEqual(received["brief_origin"],"project catalog")
 
+    def test_project_card_controls_the_scope_of_a_recognized_problem(self):
+        name = "Sum of three cubes for 42"
+        brief = {
+            "statement": "Decide whether three nonnegative integer cubes can sum to 42.",
+            "assumptions": ["Each integer is nonnegative."],
+            "success_criteria": ["Give a nonnegative witness or exclude all such triples."],
+            "sources": [], "prior_status": "Unchecked", "as_of": "2026-12-04",
+        }
+        catalog = self.root / "catalog"
+        catalog.mkdir()
+        (catalog / "problem.json").write_text(json.dumps({"names": [name], "brief": brief}))
+        packet = self.cmd("research", "--native", "--run", self.run, "--catalog", catalog, name)
+        state = json.loads((self.run / "state.json").read_text())
+        self.assertEqual(state["history"], [])
+        self.assertEqual(state["config"]["brief"], brief)
+        self.assertEqual(packet["objective"], name)
+        self.assertEqual(packet["brief_origin"], "project catalog")
+        self.assertEqual(packet["research_check"]["required"], "intake")
+        self.assertNotIn("established", state["config"])
+        self.assertNotIn("verifier", state["config"])
+
+    def test_old_fallback_certificate_remains_a_subclaim_on_resume(self):
+        name = "Sum of three cubes for 42"
+        self.cmd("research", "--native", "--run", self.run, name)
+        path = self.run / "state.json"
+        state = json.loads(path.read_text())
+        state["config"].update(
+            catalog_source=str(self.root / "card.json"),
+            brief={"statement": "Require all three integers to be nonnegative."})
+        path.write_text(json.dumps(state))
+        restored = self.cmd("xfactor.py", "status", self.run)
+        self.assertEqual(restored["status"], "active")
+        self.assertEqual(restored["latest"]["verifier_scope"], "claim")
+        self.assertLess(min(state["history"][0]["response"]["certificate"]), 0)
+        manuscript = self.cmd("integrations/manuscript.py", self.run)
+        self.assertEqual(manuscript["primary"]["verifier_scope"], "claim")
+        self.assertEqual(self.cmd("research", "--resume", self.run)["objective"], name)
+
     def test_established_run_detects_a_changed_bundled_checker(self):
         checkout = self.root / "checkout"
         checkout.mkdir()
