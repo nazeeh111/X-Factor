@@ -19,7 +19,8 @@ SUPPORTED = {"partial", "conditional", "verified"}
 FUNCTION_WORDS = set("at by from into as when where how who which why can could does do did may "
                      "would should will be been was were are has have had an any its their these those".split())
 DIAGNOSTIC_GENERIC = FUNCTION_WORDS | set("failed failure rejected invalid error unresolved check checked "
-                                          "candidate certificate attempt method test result".split())
+                                          "candidate certificate attempt method test result construct study "
+                                          "investigate evaluate analyze compute classify understand".split())
 
 
 def registered(check, config):
@@ -64,14 +65,17 @@ def checked_attempts(peer):
         position, check, revision = latest.get(number, (None, attempt["check"], None))
         if check["status"] in SUPPORTED:
             yield number, attempt, check, None, None
-        elif check["status"] == "unresolved" and number in supported:
+            continue
+        if check["status"] != "unresolved":
+            continue
+        if number in supported:
             prior, earlier_revision = supported[number]
             claim = prior.get("verified_claim")
             if (isinstance(claim, str) and claim.strip() and registered(prior, configuration(earlier_revision))
                     and registered(check, configuration(revision))):
                 yield number, attempt, check, position, claim[:800]
-        elif (check["status"] == "unresolved" and "evidence_sha256" in check
-              and registered(check, peer.get("config", {}))):
+                continue
+        if "evidence_sha256" in check and registered(check, peer.get("config", {})):
             yield number, attempt, check, position, None
 
 
@@ -116,8 +120,12 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None)
                             or not shared_objective - DIAGNOSTIC_GENERIC):
                         continue
                     finding = check["detail"][:800]
-                    shared = query & terms(finding)
-                    if len(shared - shared_objective - DIAGNOSTIC_GENERIC) < 2:
+                    finding_terms = terms(finding)
+                    shared = query & finding_terms
+                    # When the route is named in the goal, prefer an independent subject word as its anchor.
+                    subject = terms(goal) - DIAGNOSTIC_GENERIC
+                    anchors = subject - finding_terms or subject
+                    if len(shared - DIAGNOSTIC_GENERIC) < 2 or not query & anchors:
                         continue
                     receipt = attempt_receipt(peer, number)
                     if receipt["evidence_status"] != "current" or receipt["effective_check"] != check:
@@ -172,6 +180,12 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None)
     ranked = []
     for path, matches in candidates:
         best = max(matches, key=match_rank)
+        # On an equal topic score, direct checker wording can distinguish a diagnostic from a goal-only hit.
+        best_score = match_rank(best)[0]
+        if any(m[1].get("kind") == "candidate_diagnostic" and match_rank(m)[0] == best_score for m in matches):
+            tied = (m for m in matches if match_rank(m)[0] == best_score)
+            best = max(tied, key=lambda m: (len((query & terms(m[1]["prior_claim"])) - DIAGNOSTIC_GENERIC),
+                                            match_rank(m)[1:]))
         ranked.append((match_rank(best)[:2], str(path), best[1], matches))
     ranked.sort(key=lambda row: row[:2], reverse=True)
     leads = [row[2] for row in ranked[:3]]

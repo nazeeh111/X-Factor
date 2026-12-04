@@ -38,16 +38,14 @@ class CheckedProgress(unittest.TestCase):
         response = dict(request_id=self.packet()["request_id"], strategy="measure", claim="feasible")
         return xfactor.submit(self.root, self.state, dict(response, **fields))
 
-    def test_native_first_packet_identifies_what_can_improve_without_numeric_checker(self):
+    def test_native_first_packet_preserves_the_budget_without_a_numeric_checker(self):
         raw = subprocess.check_output([
             sys.executable, str(ROOT / "research"), "--native", "--run", str(self.root / "native"),
             "--learning", "off", "--involvement", "autonomous", "Prove a qualitative implication",
         ], cwd=self.root)
         packet = json.loads(raw)
-        self.assertIn("favored family", packet["opportunity_test"])
-        self.assertIn("independently check an exclusion", packet["opportunity_test"])
         self.assertNotIn("checked_progress", packet)
-        self.assertEqual(self.packet()["opportunity_test"], packet["opportunity_test"])
+        self.assertNotIn("opportunity_test", packet)
         self.assertEqual(packet["remaining"], json.loads((self.root / "native/state.json").read_text())["steps"])
 
     def test_equipped_live_run_checks_a_ready_candidate_at_intake(self):
@@ -56,7 +54,7 @@ class CheckedProgress(unittest.TestCase):
             area: {"status": "unavailable", "detail": "Offline fixture."}
             for area in ("literature", "status", "overlap")
         })
-        self.assertIn("opportunity_test", self.packet())
+        self.assertEqual(self.packet()["research_check"]["required"], "intake")
         self.submit(certificate={"weights": [1, 1]}, research_check=intake)
         self.assertEqual(self.packet()["checked_progress"]["best"], dict(attempt=1, value=2))
         self.assertEqual(self.packet()["remaining"], self.state["steps"] - 1)

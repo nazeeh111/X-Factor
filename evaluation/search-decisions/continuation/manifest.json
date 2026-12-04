@@ -1,0 +1,57 @@
+{
+  "candidate_commit": "7a07e9c4acb6995159c75523b8e28d93c2623480",
+  "candidate_tree": "2f99fe0d200fdd13f99865149af3a6c9062a1636",
+  "clock_sha256": "f7bc657a926fc9285b0826b8b6b3581ba00a03f2ebac91968ac35af10c535ae8",
+  "common_at_intake_and_close": {
+    "PRIOR.md": "b389297033ea7b2b4974931befddcdcf40702a4c1048d5773dbc58fd71c24a60",
+    "archive-config.json": "1b827a4fe55d1bbacc72f9600d59d2e846a21c6340dbe0f5cd9e166a76c7a338",
+    "archive.py": "92e957a8ffa7ed6cf115576567556d3bd0bfd92abb6307e20f377c178863d071",
+    "budget.py": "ca612b8fdb62448f9b27905695cec2410707cb7733146c85e51ac3b8d312f43c",
+    "check.py": "a627fa004f19a75a0a30bdff2900f2551c5ad49ce00420d599310e68d000a996",
+    "collection/prior/.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "collection/prior/claim-checks/1bb7528fbd1e1432d1d3efa27f0cc754401f6a354edaf78e36824e13eef553de.json": "0ea4a943ba7e7a71eb5bf5c88bedfc0e6031643d06448cf6d3f146b784a1dc64",
+    "collection/prior/state.json": "0db49e84b8b71130d123e4fd574a1ef45709679f277e701de81845e086d1c165",
+    "config.json": "c6c3030fbb9db4d75e7509acd23fc486cf723b98c0b757ed40f6ec48cbf44531",
+    "exact.py": "937ecc4b37befd3869fdf27d796c50f3a29327b3776fd09ea8c882611861134c",
+    "incumbent.json": "cd8e9df690bba42ad76790f881f5455b5cdb3dc6c2a626fcfd69008c42bff944",
+    "native-five-through-seven.json": "3329eef41d555bfb5d5bf653bf251aff8e15d1544e8340602ba47bada473e424",
+    "native-through-four.json": "727fe98144abd2ffcd7b5d9c7b38c40f2c49112c9e6520c8513615764b4e7093",
+    "native.py": "01d955366de15ed577fd45c6447f505d3715ef3633b15e5356b2eaf8442731e5",
+    "objective.txt": "b239ce70a2d03414f32954d0cfed9e2e2d6759b98d7f48574d6230392d553a1b",
+    "shells.json": "1355c66dfd738a81040a0b6e27a0de32269d9cae9b5466e0b30cb9b374689656"
+  },
+  "windows": [
+    {
+      "slot": "B",
+      "workflow": "cue-off",
+      "start_utc": 1796364626.5480561,
+      "final_seconds": 337.8586,
+      "limit_seconds": 360,
+      "closed_seconds": 338.175585269928
+    },
+    {
+      "slot": "C",
+      "workflow": "cue-on",
+      "start_utc": 1796364971.695699,
+      "final_seconds": 353.9043,
+      "limit_seconds": 360,
+      "closed_seconds": 354.24833250045776
+    },
+    {
+      "slot": "A",
+      "workflow": "direct",
+      "start_utc": 1796365331.646264,
+      "final_seconds": 107.5592,
+      "limit_seconds": 360,
+      "closed_seconds": 349.79649448394775
+    }
+  ],
+  "sha256": {
+    "inputs.zip": "b60b2938ef2caf726e97575a205f5d34cb6603a85a9d4bdbe8605637be2aff58",
+    "snapshots.zip": "b88b7788cae523b399d954a3f31ed15897f4360aac6402b2bee919091406a13b",
+    "protocol.json": "f070603fa0b7497649105bed01170e0385b17a1e0f2dcd2db238092d463988ea",
+    "score.py": "ed3bc71a0b93c789ea4146d50da89f54a750d6b5d3e3e2e49e2ed749ba7f4567",
+    "results.json": "7d1cd2108143f9412b5579df234cd0b70180e481b6548d235ac174a832780618",
+    "relabelings.json": "8f695a6815ff9e942f08e4640d0d6ab80bcd5bdb6d0933e6383486271026a202"
+  }
+}

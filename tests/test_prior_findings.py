@@ -2,6 +2,7 @@ import hashlib
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 import xfactor
 from integrations.prior_findings import related_findings
@@ -59,6 +60,16 @@ class PriorFindings(unittest.TestCase):
             pairs = [(path, peer)]
             query = "Understand periodic seed parity normalization in the Toeplitz investigation."
 
+            reader = {"objective": query, "config": {"live_research": True}}
+            repeated = dict(peer, history=[peer["history"][0]] * 16)
+            with mock.patch.object(xfactor, "peer_records", return_value=[(path, repeated)]):
+                for expected in (True, False):
+                    with mock.patch.object(xfactor, "evidence_snapshot", wraps=xfactor.evidence_snapshot) as snapshot:
+                        self.assertEqual(bool(xfactor.context(path.parent / "reader", reader)), expected)
+                        self.assertEqual(snapshot.call_count, 1)
+                    evidence.write_text("changed since previous packet")
+            evidence.write_text("checker version 1")
+
             def leads(question=query):
                 return related_findings(pairs, question, attempt_receipt=xfactor.attempt_receipt)
 
@@ -69,6 +80,27 @@ class PriorFindings(unittest.TestCase):
             self.assertEqual(lead["sources"], [])
             self.assertNotIn("unchecked", str(lead))
             self.assertEqual(leads("Periodic seed parity normalization in plant genomes"), [])
+            genome = "Construct a periodic seed for genome alignment with parity normalization."
+            self.assertFalse(any(item.get("kind") == "candidate_diagnostic" for item in leads(genome)))
+            peer["objective"] = "Study periodic seed parity normalization for a Toeplitz witness."
+            self.assertEqual(leads()[0]["kind"], "candidate_diagnostic")
+            self.assertFalse(any(item.get("kind") == "candidate_diagnostic" for item in leads(genome)))
+            # At equal direct relevance, the ordinary supported finding keeps precedence.
+            scalar = peer["history"][1]["check"]
+            scalar["detail"] = check["detail"]
+            self.assertEqual(leads()[0]["attempt"], 2)
+            scalar["detail"] = "Toeplitz scalar result."
+            peer["objective"] = "Construct a Toeplitz sign witness"
+            initial = dict(check, status="partial", detail="The candidate has the required dimension.")
+            peer["history"][0]["check"] = initial
+            peer["rechecks"] = [{"attempt": 1, "revision": 0, "check": check}]
+            revised, = leads()
+            self.assertEqual((revised["kind"], revised["recheck"], revised["prior_claim"]),
+                             ("candidate_diagnostic", 1, check["detail"]))
+            initial["verified_claim"] = "The sign entries have the required dimension."
+            self.assertEqual(leads()[0]["kind"], "withdrawn_finding")
+            peer.pop("rechecks")
+            peer["history"][0]["check"] = check
             self.assertEqual(leads("Toeplitz candidate failed the parity test")[0]["prior_claim"], "Toeplitz scalar result.")
             self.assertEqual(leads("Does the Toeplitz unchecked marker recur?")[0]["prior_claim"], "Toeplitz scalar result.")
             peer["history"].pop()  # No later finding should cause the generic fallback to disclose this check.

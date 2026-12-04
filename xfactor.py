@@ -3,6 +3,7 @@
 import argparse
 from bisect import bisect_left, bisect_right
 from fractions import Fraction
+from functools import partial
 import fcntl
 import hashlib
 import heapq
@@ -433,7 +434,8 @@ def context(root, state):
         return []
     if state["config"].get("live_research") is True:
         from integrations.prior_findings import related_findings
-        return related_findings(peer_records(root), state["objective"], related_claim_checks, attempt_receipt)
+        receipt = partial(attempt_receipt, snapshots={})
+        return related_findings(peer_records(root), state["objective"], related_claim_checks, receipt)
     terms = set(re.findall(r"\w{4,}", state["objective"].lower()))
     found = []
     for path, peer in peer_records(root):
@@ -605,7 +607,7 @@ def attempt_checks(state):
     return saved
 
 
-def attempt_receipt(state, attempt):
+def attempt_receipt(state, attempt, snapshots=None):
     if not 1 <= attempt <= len(state["history"]):
         raise ValueError("Choose an existing research attempt.")
     response = state["history"][attempt - 1]["response"]
@@ -617,7 +619,7 @@ def attempt_receipt(state, attempt):
         status = "superseded"
         effective = {"status": "unresolved", "detail": "This certificate awaits a check with the selected verifier."}
     else:
-        effective = current_evidence(check, owner)
+        effective = current_evidence(check, owner, snapshots)
         if effective.get("needs_recheck"):
             status = "stale"
         elif (check.get("evidence_sha256")
@@ -808,9 +810,6 @@ def prompt(root, state):
         # Related evidence can drift or become private while this request is pending.
         scoped["related"] = context(root, state)
     history = state["history"]
-    native = not any(state["config"].get(key) for key in ("model", "prompt_model", "established"))
-    if (live or native) and (not history or history[-1]["check"].get("research_checkpoint")):
-        scoped["opportunity_test"] = research_policy.OPPORTUNITY_TEST
     if state["pending"] and not refreshing:
         packet = dict(state["pending"], **scoped)
         # A checkpointed response keeps its request ID while its verifier retries.
