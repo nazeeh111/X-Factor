@@ -30,6 +30,8 @@ Project setup verifies the local registration and saves your choices. To run res
 
 In a fresh Codex host trial, the agent installed from an offline mirror, saved **results only** and **consult**, and paused when two feasible designs required the owner to choose a priority. Six independent checker controls passed. A second run kept the two preferences and started without the earlier decision. The three user replies in this trial were simulated. [Trial receipt](../evaluation/journeys/results/project-setup.json) · [Repeatable setup tests](../tests/test_setup.py)
 
+For a native investigation with a verifier configuration, use `./research --native --config verifier.json --run research-runs/first --goal-file objective.txt`. The verifier, its working directory, and its evidence files come from the configuration. An explicitly configured model command requires its own transport choice.
+
 ## Run a model command
 
 These examples run from the X Factor checkout. To use your installed project’s preferences from its root, invoke `./.x-factor/engine/research` with the same arguments.

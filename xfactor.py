@@ -169,6 +169,8 @@ def start(args, root):
     if (root / "state.json").exists():
         raise ValueError("run already exists")
     cfg, cwd = configuration(args.config)
+    if getattr(args, "native", False) and (cfg.get("model") or "prompt_model" in cfg):
+        raise ValueError("--native requires a configuration without a model or prompt_model command")
     if args.prompt_model is not None:
         cfg.pop("model", None)
         cfg["prompt_model"] = json.loads(args.prompt_model)
@@ -1271,7 +1273,9 @@ def main():
     p.add_argument("--goal-file", type=Path)
     p.add_argument("--run", type=Path, required=True)
     p.add_argument("--config", type=Path)
-    p.add_argument("--prompt-model", help=argparse.SUPPRESS)
+    transport = p.add_mutually_exclusive_group()
+    transport.add_argument("--prompt-model", help=argparse.SUPPRESS)
+    transport.add_argument("--native", action="store_true", help="Use the active host with a model-free configuration")
     p.add_argument("--steps", type=int, default=8)
     p.add_argument("--learning", choices=learning.MODES, default="off")
     p.add_argument("--involvement", choices=involvement.MODES, default="autonomous")

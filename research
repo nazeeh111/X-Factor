@@ -92,7 +92,7 @@ def main():
     if a.catalog and (a.config or not a.catalog.is_dir()):
         p.error("Choose a readable catalog directory or a config file")
     config = a.config
-    if config and (a.native or a.mailbox or a.codex):
+    if config and (a.mailbox or a.codex):
         p.error("A custom config chooses its own model transport")
     if a.model:
         _, cwd = configuration(config)
@@ -143,6 +143,8 @@ def main():
             json.dump(params, f, indent=2)
     args = ["--goal-file", a.goal_file] if a.goal_file else ["--", goal]
     model = ["--prompt-model", json.dumps(a.model)] if a.config and a.model else []
+    if a.config and a.native:
+        model = ["--native"]
     core("start", "--config", config, "--steps", a.steps or 4, "--run", run, "--learning", learning,
          "--involvement", involvement, *model, *args, quiet=True)
     print(f"Run directory: {run.resolve()}", file=sys.stderr)
