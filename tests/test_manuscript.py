@@ -52,6 +52,31 @@ class ManuscriptExport(unittest.TestCase):
     def export(self, *flags):
         return self.cli("integrations/manuscript.py", self.run_dir, *flags)
 
+    def start_measurements(self, **settings):
+        checker = "count_measurements.py"
+        measurements = self.directory / "measurements.json"
+        measurements.write_text("[1, 1, 1, 1]")
+        (self.directory / checker).write_text('''import json
+from pathlib import Path
+import sys
+
+request = json.load(sys.stdin)
+rows = json.loads(Path("measurements.json").read_text())
+valid = (request["objective"] == Path("objective.txt").read_text()
+         and request["response"].get("certificate") == {"rows": len(rows)}
+         and all(type(row) is int and row in (0, 1) for row in rows))
+if valid:
+    count = sum(rows)
+    print(json.dumps({"status": "verified", "detail": f"Private checker diagnostic {count}",
+                      "verified_claim": f"{count}/{len(rows)} registered measurements are positive."}))
+else:
+    print(json.dumps({"status": "unresolved", "detail": "The witness does not match the current measurements."}))
+''')
+        self.start(objective="Count positive entries in the registered binary measurements.\n",
+                   verifier=[sys.executable, checker], evidence_files=[checker, "measurements.json", "objective.txt"],
+                   **settings)
+        return measurements
+
     def assessment(self, phase, sources, **fields):
         return dict(phase=phase, scope="Test registry and indexed papers", sources=sources,
                     coverage={area: {"status": "checked", "detail": "Tested within the named index."}
@@ -138,6 +163,71 @@ class ManuscriptExport(unittest.TestCase):
             self.assertEqual(primary["evidence_sha256"], {})
             self.assertNotIn(STATEMENT, output)
             self.assertNotIn("certificate", primary)
+
+    def test_same_candidate_revision_carries_the_previous_checker_statement(self):
+        measurements = self.start_measurements()
+        request = self.submit(certificate={"rows": 4})
+        original = json.loads(self.export())["primary"]
+        self.cli("xfactor.py", "recheck", self.run_dir)
+        self.assertNotIn("primary_revisions", json.loads(self.export()))
+
+        measurements.write_text("[1, 1, 1, 0]")
+        stale = json.loads(self.export())
+        self.assertIsNone(stale["primary"]["statement"])
+        self.assertNotIn("primary_revisions", stale)
+        self.cli("xfactor.py", "recheck", self.run_dir)
+        self.cli("xfactor.py", "recheck", self.run_dir)
+
+        before = self.state.read_bytes()
+        output = self.export()
+        packet = json.loads(output)
+        self.assertEqual(packet["primary"]["statement"], "3/4 registered measurements are positive.")
+        self.assertEqual(packet["primary"]["record"], dict(original["record"], recheck=3))
+        previous, = packet["primary_revisions"]
+        self.assertEqual(previous["statement"], "4/4 registered measurements are positive.")
+        self.assertEqual(previous["record"], dict(path="state.json", attempt=1, recheck=1,
+                                                 request_id=request))
+        self.assertEqual(previous["evidence_status"], "historical")
+        self.assertEqual(previous["evidence_sha256"], original["evidence_sha256"])
+        self.assertEqual(previous["checker_status"], "verified")
+        self.assertCountEqual(previous["changed_fields"], ["verified_claim", "evidence_sha256"])
+        self.assertNotEqual(previous["evidence_sha256"], packet["primary"]["evidence_sha256"])
+        for private in ("Private checker diagnostic 4", "Private strategy text", "Unchecked claim payload"):
+            self.assertNotIn(private, output)
+        self.assertNotIn("certificate", previous)
+        self.assertEqual(self.export(), output)
+        self.assertEqual(self.state.read_bytes(), before)
+
+        measurements.write_text("[1, 1, 1, 0]\n")
+        self.cli("xfactor.py", "recheck", self.run_dir)
+        revalidated = json.loads(self.export())
+        self.assertEqual(revalidated["primary_revisions"], [previous])
+        self.assertEqual(revalidated["primary"]["statement"], packet["primary"]["statement"])
+        self.assertNotEqual(revalidated["primary"]["evidence_sha256"], packet["primary"]["evidence_sha256"])
+
+    def test_prior_distinct_candidate_is_historical_and_requires_selection(self):
+        measurements = self.start_measurements(verifier_scope="claim")
+        request = self.submit(certificate={"rows": 4})
+        measurements.write_text("[1, 0, 1, 0, 0]")
+        self.cli("xfactor.py", "recheck", self.run_dir)
+        rejected = json.loads(self.export())
+        self.assertIsNone(rejected["primary"]["statement"])
+        self.assertEqual(rejected["primary_revisions"][0]["evidence_status"], "historical")
+        self.submit(certificate={"rows": 5})
+        ordinary = self.export()
+        selected = json.loads(self.export("--prior-attempt", "1"))
+        self.assertNotIn("4/4", ordinary)
+        self.assertNotIn("primary_revisions", selected)
+        previous, = selected["prior_findings"]
+        self.assertEqual(previous["record"], dict(path="state.json", attempt=1, request_id=request))
+        self.assertEqual(previous["statement"], "4/4 registered measurements are positive.")
+        self.assertEqual(previous["evidence_status"], "historical")
+        self.assertEqual(previous["verifier_scope"], "claim")
+        self.assertEqual(previous["later_check"],
+                         dict(checker_status="unresolved", record=dict(previous["record"], recheck=1),
+                              evidence_sha256=rejected["primary"]["evidence_sha256"]))
+        self.assertNotIn("changed_fields", previous)
+        self.assertEqual(selected["primary"], json.loads(ordinary)["primary"])
 
     def test_supplementary_receipt_cannot_close_the_original_objective(self):
         self.start()

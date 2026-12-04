@@ -214,7 +214,10 @@ def current_evidence(check, state, snapshots=None):
                     raise current
             if current == check["evidence_sha256"]:
                 return check
-            detail = "The contents of a recorded verification input changed."
+            changed = sorted(name for name in files if current[name] != check["evidence_sha256"][name])
+            return {"status": "unresolved", "needs_recheck": True,
+                    "detail": "The contents of a recorded verification input changed. Inspect the inputs and recheck the saved candidate.",
+                    "changed_inputs": changed[:8], "changed_input_count": len(changed)}
         except (OSError, ValueError) as exc:
             detail = str(exc)
         return {"status": "unresolved", "needs_recheck": True,
@@ -437,6 +440,23 @@ def unchanged_finding(previous, current):
             == {k: v for k, v in current.items() if k != "detail"})
 
 
+def check_timeline(state, attempt):
+    """Saved assessments of one submitted candidate, in the order they were recorded."""
+    if type(attempt) is not int or not 1 <= attempt <= len(state["history"]):
+        raise ValueError("Choose an existing research attempt.")
+    records = [({"attempt": attempt}, state["history"][attempt - 1]["check"])]
+    for number, record in enumerate(state.get("rechecks", []), 1):
+        if record["attempt"] == attempt:
+            records.append(({"attempt": attempt, "recheck": number}, record["check"]))
+    return records
+
+
+def changed_check_fields(before, after):
+    """Differences in verdict, statement, scope or registered evidence for the same candidate."""
+    return [field for field in ("status", "verified_claim", "verifier_scope", "evidence_sha256")
+            if before.get(field) != after.get(field)]
+
+
 def attempt_checks(state):
     """Locate the last applicable saved verdict and the revision owning its evidence."""
     revisions = state.get("configuration_history", []) + [state]
@@ -466,11 +486,24 @@ def recent_checks(state, saved_check=None):
     for attempt, entry in enumerate(history[-4:], max(1, len(history) - 3)):
         latest = attempt == len(history)
         response = entry["response"]
-        check, owner = saved_check(attempt)
-        check = current_evidence(check, owner, snapshots)
-        recent.append(dict(strategy=response["strategy"], claim=response["claim"][:1000],
-                           check=observations.project(entry, check, attempt, latest),
-                           next_action=response.get("next_action")))
+        saved, owner = saved_check(attempt)
+        check = current_evidence(saved, owner, snapshots)
+        item = dict(strategy=response["strategy"], claim=response["claim"][:1000],
+                    check=observations.project(entry, check, attempt, latest),
+                    next_action=response.get("next_action"))
+        if state.get("rechecks") and check is saved:
+            timeline = check_timeline(state, attempt)
+            if len(timeline) > 1 and timeline[-1][1] is saved:
+                for locator, prior in reversed(timeline[:-1]):
+                    fields = changed_check_fields(prior, saved)
+                    if fields:
+                        item["revised_from"] = {
+                            "historical_record": locator,
+                            "historical_check": observations.assessment_preview(observations.assessment(prior)),
+                            "current_record": timeline[-1][0], "changed_fields": fields,
+                        }
+                        break
+        recent.append(item)
     return recent
 
 
@@ -509,7 +542,8 @@ def outdated_packet(state, recorded):
     if prior and packet.get("prior_recheck", {}).get("check") != current_evidence(prior, state):
         return True
     return (research_policy.pending_expired(packet)
-            or [r["check"] for r in previous] != [r["check"] for r in recent]
+            or [(r["check"], r.get("revised_from")) for r in previous]
+            != [(r["check"], r.get("revised_from")) for r in recent]
             or packet.get("earlier", []) != earlier
             or packet.get("earlier_evidence_to_revalidate", []) != retained
             or packet.get("recorded_attempts", {}).get("latest_attempt") != observations.latest_record(state["history"])
@@ -910,6 +944,11 @@ def main():
         result = None
         if args.cmd == "drive" and args.learning is not None:
             state["learning"] = args.learning
+            if state["pending"]:
+                if args.learning == "off":
+                    state["pending"].pop("learning", None)
+                else:
+                    state["pending"]["learning"] = learning.REQUEST
             save(path, state)
         current = latest_check(state)
         if current and current.get("needs_recheck") and state["status"] == "verified":

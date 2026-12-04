@@ -47,6 +47,69 @@ def excerpt(value, limit=900):
                    for character in str(value))[:limit]
 
 
+def correction(state, attempt, check):
+    # xfactor imports this module to render scheduled lessons.
+    from xfactor import changed_check_fields, check_timeline
+
+    if not attempt or not check or check.get("needs_recheck"):
+        return None
+    timeline = check_timeline(state, attempt)
+    if len(timeline) < 2 or timeline[-1][1] is not check:
+        return None
+
+    after, _ = timeline[-1]
+    for before, earlier in reversed(timeline[:-1]):
+        fields = changed_check_fields(earlier, check)
+        if not fields:
+            continue
+        if earlier["status"] == check["status"] == "unresolved":
+            return None
+        old = earlier.get("evidence_sha256", {})
+        new = check.get("evidence_sha256", {})
+
+        def record(locator, finding):
+            return {"locator": locator, "finding": {
+                key: excerpt(finding[key], 500)
+                for key in ("status", "detail", "verified_claim", "verifier_scope") if key in finding
+            }}
+
+        changed_inputs = sum(old.get(name) != new.get(name) for name in old.keys() | new.keys())
+        return {"before": record(before, earlier), "after": record(after, check),
+                "changed_fields": fields, "changed_inputs": changed_inputs}
+    return None
+
+
+def correction_exercise(comparison):
+    before, after = (comparison[side]["finding"] for side in ("before", "after"))
+    if comparison["changed_fields"] == ["evidence_sha256"]:
+        title = "How the assessment was revalidated"
+        question = "What did the checker need to establish again after the registered inputs changed?"
+    else:
+        title = "Why the assessment changed"
+        question = "What conclusion does the newer check support, and what would need more evidence?"
+
+    def summary(finding):
+        scope = " (claim scope)" if finding.get("verifier_scope") == "claim" else ""
+        statement = f" {finding['verified_claim']}" if finding.get("verified_claim") else ""
+        return f"{finding['status']}{scope}. {finding['detail']}{statement}"
+
+    answer = f"Earlier assessment — {summary(before)} Latest recheck — {summary(after)}"
+    count = comparison["changed_inputs"]
+    if count:
+        answer += f" {count} registered input{'s' if count != 1 else ''} changed between the records."
+    if after["status"] == "unresolved":
+        answer += " Applying the earlier conclusion to the current inputs needs a supporting check."
+    elif after["status"] in {"partial", "conditional"} or after.get("verifier_scope") == "claim":
+        answer += " Use the latest check's stated scope when drawing a conclusion about the objective."
+    return title, question, answer
+
+
+def state_anchor(locator):
+    if "recheck" in locator:
+        return f"#/rechecks/{locator['recheck'] - 1}"
+    return f"#/history/{locator['attempt'] - 1}"
+
+
 def links(state, response):
     seen = set()
     supplied = state["config"].get("sources")
@@ -147,6 +210,7 @@ def lesson(root, state, latest, *, kind, attempt=None, answers=False, stop=None)
     check = (entry["check"] if historical else latest) or {
         "status": "unresolved", "detail": "No attempt has been committed yet."
     }
+    comparison = None if historical else correction(state, number, check)
 
     title = "Learning milestone" if kind == "milestone" else "Learning recap"
     if kind == "milestone" and number:
@@ -212,9 +276,21 @@ def lesson(root, state, latest, *, kind, attempt=None, answers=False, stop=None)
     if sources:
         lines.extend(["", "**Source links (recorded context)** — " + ", ".join(sources)])
 
+    if comparison:
+        title, question, answer = correction_exercise(comparison)
+        before, after = (state_uri + state_anchor(comparison[side]["locator"]) for side in ("before", "after"))
+        lines.extend(["", f"**{title}**", "These records assessed the same saved candidate.",
+                      f"[Earlier assessment]({before}) · [Latest recheck]({after})", "",
+                      f"**Explain it yourself** — {question}"])
+        if answers:
+            lines.extend(["", f"**Worked guidance** — {answer}"])
+        else:
+            lines.extend(["", "Replay with `--answers` to see worked guidance."])
+        return "\n".join(lines) + "\n"
+
     intuition, question, next_test, answer = exercise(state["objective"], check, response)
     lines.extend(["", f"**Intuition** — {intuition}"])
-    teaching = entry.get("teaching") or {}
+    teaching = (entry.get("teaching") or {}) if check is entry.get("check") else {}
     if teaching.get("intuition"):
         lines.append(f"Teaching suggestion (unchecked) — {excerpt(teaching['intuition'])}")
     lines.extend(["", f"**Explain it yourself** — {question}"])

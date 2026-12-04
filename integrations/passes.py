@@ -24,7 +24,7 @@ LEARNING = {
 
 def learning_packet(state, check, pace):
     history = state["history"]
-    return {
+    packet = {
         "pass": "learning",
         "objective": state["objective"],
         "attempt": len(history),
@@ -42,6 +42,13 @@ def learning_packet(state, check, pace):
             "Learner answers and teaching feedback never supply research verification.",
         ],
     }
+    if comparison := learning.correction(state, len(history), check):
+        packet["correction"] = comparison
+        packet["instructions"].append(
+            "Guide the learner through the two checker records for the same candidate. Use the earlier finding "
+            "as historical context and the latest recheck for the supported scope."
+        )
+    return packet
 
 
 def review_sources(state, response):

@@ -12,7 +12,7 @@ Open this repository in Codex and ask the question as you would normally. A name
 
 Other agents with project skills can select `x-factor` and use the same prompt. The framework uses the model and tools already available in the host.
 
-Choose explanations as you go, at the end, both, or neither. Your model can pursue a focused test, switch to moonshot research when a method stalls, and resume from the last checked result.
+Choose **Just investigate** for results only, or receive explanations as you go, at the end, or both. Your model can pursue a focused test, switch to moonshot research when a method stalls, and resume from the last checked result.
 
 From a terminal, use `./research "Your question" --model YOUR_COMMAND`.
 

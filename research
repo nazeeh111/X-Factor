@@ -28,7 +28,7 @@ def learning_choice(explicit):
     if not (sys.stdin.isatty() and sys.stderr.isatty()):
         return "off"
     print("How would you like to learn during this investigation?\n"
-          "  1. Off\n  2. Throughout\n  3. At the end\n  4. Both", file=sys.stderr)
+          "  1. Off (just the result)\n  2. Throughout\n  3. At the end\n  4. Both", file=sys.stderr)
     choices = dict(zip(("1", "2", "3", "4"), MODES))
     while True:
         print("Choose 1–4 or type off/throughout/end/both [off]: ", end="", file=sys.stderr, flush=True)
