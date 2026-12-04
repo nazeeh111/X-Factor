@@ -1,0 +1,23 @@
+{
+  "framework-first": {
+    "status": "active",
+    "budget": 60,
+    "attempts": 3,
+    "replay_record_calls": 0,
+    "registered_supplementary_receipts": 0
+  },
+  "released-second": {
+    "status": "active",
+    "budget": 60,
+    "attempts": 5,
+    "replay_record_calls": 0,
+    "registered_supplementary_receipts": 1
+  },
+  "candidate-second": {
+    "status": "active",
+    "budget": 60,
+    "attempts": 5,
+    "replay_record_calls": 0,
+    "registered_supplementary_receipts": 1
+  }
+}

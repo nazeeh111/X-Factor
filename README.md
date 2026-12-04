@@ -1,20 +1,22 @@
 # <img src="docs/media/masthead.svg" width="860" alt="X Factor">
 
-X Factor is an autonomous research framework for algorithmic discovery, mathematical proof, and computational science. Give your model an open problem. It searches prior work, tests competing conjectures, and builds a research record another investigator can challenge or reproduce.
+X Factor is an autonomous research framework for algorithmic discovery, mathematical proof, and computational science. Give your model an open problem. It searches for earlier resolutions, tests competing conjectures, and preserves the evidence a fresh investigator needs to reproduce a result or challenge it.
 
 [Benchmarks](evaluation/README.md) · [Learning](docs/learning.md) · [Manuscripts](docs/passes.md#manuscript-handoff) · [CLI](CLI.md)
 
 ## Start an investigation
 
-Clone or download this repository, open it as a project in your coding agent, and use this prompt.
+Open this repository in Codex and ask the question as you would normally. A name, link, or full research brief is enough.
 
-> Run the X Factor skill on [your research question].
+> Solve [conjecture name].
 
-The agent uses your current model and tools. Choose explanations during research, at the end, both, or neither. Resume in the same run.
+Other agents with project skills can select `x-factor` and use the same prompt. The framework uses the model and tools already available in the host.
+
+Choose explanations as you go, at the end, both, or neither. Your model can pursue a focused test, switch to moonshot research when a method stalls, and resume from the last checked result.
 
 From a terminal, use `./research "Your question" --model YOUR_COMMAND`.
 
-[Project skill](.agents/skills/x-factor/SKILL.md) · [Use with Stack+](https://github.com/nazeeh111/Stack-Plus/blob/main/docs/stackplus-selections.md#run-an-x-factor-investigation) · [Connect a model](docs/connect.md)
+[Use with Stack+](https://github.com/nazeeh111/Stack-Plus/blob/main/docs/stackplus-selections.md#run-an-x-factor-investigation) · [Connect a model](docs/connect.md) · [Run the offline example](examples/plug-in/README.md)
 
 Ask to practice a finding and the tutor responds to your reasoning, from a prerequisite to a fresh transfer problem. Ask for a paper and the writer works from the latest checked claims, source record, and reproducible inputs.
 

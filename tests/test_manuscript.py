@@ -57,6 +57,23 @@ class ManuscriptExport(unittest.TestCase):
                     coverage={area: {"status": "checked", "detail": "Tested within the named index."}
                               for area in ("literature", "status", "overlap")}, **fields)
 
+    def test_background_review_tracks_refresh_without_rebinding_primary(self):
+        self.start(live_research=True)
+        today = datetime.now(timezone.utc).date().isoformat()
+        sources = [dict(url="https://records.test/earlier-theorem", title="Earlier theorem",
+                        version="v1", accessed_on=today, observation="A broader result may imply this claim.")]
+        wider = "Every instance satisfies this broader research statement."
+        self.submit(research_check=self.assessment("intake", sources), novelty_review=wider)
+        self.submit(research_check=self.assessment("novelty", sources, candidate=wider))
+        self.submit(novelty_review=wider)
+        default = json.loads(self.export())
+        self.assertNotIn(wider, json.dumps(default))
+        chosen = json.loads(self.export("--review-attempt", "2"))
+        previous = chosen["literature"]["background_assessments"][0]
+        self.assertEqual((previous["candidate"], previous["review_status"]), (wider, "refresh_pending"))
+        self.assertEqual(chosen["primary"], default["primary"])
+        self.assertEqual(chosen["literature"]["exact_claim_reviews"], [])
+
     def test_verified_check_and_exact_literature_binding(self):
         self.start(live_research=True, sources=["https://reader:secret@records.test/paper"])
         today = datetime.now(timezone.utc).date().isoformat()
@@ -91,6 +108,18 @@ class ManuscriptExport(unittest.TestCase):
         self.assertEqual([source["url"] for source in json.loads(exact)["sources"]], locations)
         for private in (different, "Unchecked claim payload", "Private strategy text", "reader:secret", str(self.directory)):
             self.assertNotIn(private, output + exact)
+        self.assertEqual(packet["literature"]["other_review_attempts"], [2])
+        self.assertNotIn("background_assessments", packet["literature"])
+        annotated = json.loads(self.export("--review-attempt", "2"))
+        self.assertEqual(annotated["primary"], primary)
+        self.assertEqual(annotated["literature"]["exact_claim_reviews"], reviews)
+        self.assertEqual([r["candidate"] for r in annotated["literature"]["background_assessments"]],
+                         [different])
+        invalid = subprocess.run([sys.executable, ROOT / "integrations/manuscript.py",
+                                  self.run_dir, "--review-attempt", "1"], text=True, capture_output=True)
+        self.assertNotEqual(invalid.returncode, 0)
+        self.assertIn("completed novelty assessment", invalid.stderr)
+        self.assertEqual(before, self.state.read_bytes())
         self.assertNotIn("?id=1", output)
 
     def test_registered_input_drift_and_removal_withdraw_the_checked_statement(self):

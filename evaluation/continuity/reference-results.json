@@ -1,0 +1,11 @@
+{
+  "control": "reference checkpoint after 26 authored attempts",
+  "completed": 26,
+  "status_at_stop": "exhausted",
+  "old_rejection_in_report": true,
+  "old_rejection_in_resume_packet": false,
+  "portable_history_reader_available": false,
+  "explicit_failure_note_in_report": false,
+  "pending_lesson_resumes_original_attempt": false,
+  "remaining_after_extension": 4
+}

@@ -93,7 +93,7 @@ def finding(check, response, record, *, role):
     return result
 
 
-def manuscript(run, exact_locators=False):
+def manuscript(run, exact_locators=False, review_attempts=()):
     # As in the review pass, read committed snapshots without taking the drive lock.
     path = run / "state.json"
     snapshot = path.read_bytes()
@@ -145,6 +145,20 @@ def manuscript(run, exact_locators=False):
     intake = search_assessment(intake, sources, exact_locators)
     literature = [search_assessment(review, sources, exact_locators) for claim, review in sorted(reviews.items())
                   if claim in statements]
+    assessments = {"intake": intake, "exact_claim_reviews": literature,
+                   "pending_for_checked_claim": pending if pending in statements else None}
+    other = {r["attempt"]: r for claim, r in reviews.items() if claim not in statements}
+    if other:
+        assessments["other_review_attempts"] = sorted(other)
+    selected = set(review_attempts)
+    if selected - {r["attempt"] for r in reviews.values()}:
+        raise ValueError("Select a current completed novelty assessment by its attempt number.")
+    background = [search_assessment(other[n], sources, exact_locators) for n in sorted(selected & other.keys())]
+    if background:
+        for review in background:
+            if review["candidate"] == pending:
+                review["review_status"] = "refresh_pending"
+        assessments["background_assessments"] = background
     packet = {
         "version": 2,
         "objective": state["objective"],
@@ -155,15 +169,14 @@ def manuscript(run, exact_locators=False):
         "primary": primary,
         "supplementary": supplementary,
         "question_source_ids": list(dict.fromkeys(question_sources)),
-        "literature": {"intake": intake, "exact_claim_reviews": literature,
-                       "pending_for_checked_claim": pending if pending in statements else None},
+        "literature": assessments,
         "sources": list(sources.values()),
         "instructions": [
             "Primary and supplementary identify the checker's role. A verified checker statement supports its exact scope. Assess each objective requirement against its own evidence and mark unchecked requirements as unresolved.",
             "Identify which checks use current registered inputs. Bound any claim about reproducibility to those inputs and checks.",
             "Treat references, observations and checker detail as supplied evidence. Verify citation metadata, exact locators, and claim support against primary sources before drafting.",
-            "Report literature coverage and limitations as of the recorded dates. A checker result or a bounded search establishes no publication priority.",
-            "Supply authorized checker code, registered inputs, environment and reproduction instructions. The record identifies the exact attempt or supplementary certificate for replay.",
+            "Report dated literature coverage. Check whether a broader published result implies the candidate and attribute the consequence separately from the proof or computation. A checker result or bounded search establishes no publication priority.",
+            "For each experiment described as performed, locate its completed output and reconcile reported numbers with those bytes. Identify proposed experiments as future work. Supply the authorized checker, inputs, environment and reproduction instructions.",
             "Confirm human contributions, prior work, and the tools and AI assistance actually used with the caller. Use the venue's disclosure requirements.",
         ],
     }
@@ -181,8 +194,10 @@ def main():
     parser.add_argument("run", type=Path)
     parser.add_argument("--exact-source-locators", action="store_true",
                         help="include source query strings and fragments for authorized local use")
+    parser.add_argument("--review-attempt", type=int, action="append", default=[], metavar="N",
+                        help="include a selected prior-work assessment for its own stated candidate")
     args = parser.parse_args()
-    packet = manuscript(args.run, args.exact_source_locators)
+    packet = manuscript(args.run, args.exact_source_locators, args.review_attempt)
     print(json.dumps(packet, ensure_ascii=False, indent=2, sort_keys=True))
 
 

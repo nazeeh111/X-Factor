@@ -141,7 +141,8 @@ class ObservationContext(unittest.TestCase):
             "response = json.load(sys.stdin)['response']\n"
             "expected = {}\n"
             "if expected is not None and response.get('certificate') == expected:\n"
-            "    print(json.dumps(dict(status='verified', detail='Superseded old statement')))\n"
+            "    print(json.dumps(dict(status='verified', detail='Original checker diagnostic',\n"
+            "                          verified_claim='Superseded old statement', private_note='PRIVATE')))\n"
             "else:\n"
             "    print(json.dumps(dict(status='unresolved', detail='Rejected by the exact witness checker')))\n"
         )
@@ -154,30 +155,29 @@ class ObservationContext(unittest.TestCase):
             "assert tool in packet['capabilities']\n"
             "observation = packet['previous'][-1]['check'].get('observation', {})\n"
             "remaining = packet['remaining']\n"
-            "if remaining == 6:\n"
+            "if remaining == 5:\n"
             "    assert 'CAFÉ saddle route' not in str(packet) and 'Superseded old statement' not in str(packet)\n"
             "    query = dict(records_page=1, search='cafe\\u0301 decomposition')\n"
-            "elif remaining == 5:\n"
+            "elif remaining == 4:\n"
             "    assert [item['attempt'] for item in observation['records']] == [2]\n"
             "    query = dict(attempt=observation['records'][0]['attempt'], page=1, record='attempt')\n"
-            "elif remaining == 4:\n"
+            "elif remaining == 3:\n"
             "    record = json.loads(observation['json_text'])\n"
             "    assert record['strategy'] == 'CAFÉ saddle route'\n"
             "    assert record['next_action'] == 'Use an independent decomposition'\n"
             "    assert record['effective_check']['status'] == 'unresolved'\n"
             "    query = dict(records_page=1, search='rejected exact witness checker recoverable')\n"
-            "elif remaining == 3:\n"
+            "elif remaining == 2:\n"
             "    assert [item['attempt'] for item in observation['records']] == [1]\n"
             "    assert observation['records'][0]['recorded_status'] == 'unresolved'\n"
-            "    query = dict(attempt=observation['records'][0]['attempt'], page=1, record='attempt')\n"
-            "elif remaining == 2:\n"
-            "    record = json.loads(observation['json_text'])\n"
-            "    assert record['recorded_check']['status'] == 'verified'\n"
-            "    assert record['effective_check']['status'] == 'unresolved'\n"
-            "    assert 'PRIVATE' not in str(record)\n"
-            "    query = dict(attempt=observation['attempt'], page=1, record='certificate')\n"
+            "    query = dict(attempt=observation['records'][0]['attempt'], page=1, record='certificate')\n"
             "else:\n"
             f"    assert json.loads(observation['json_text']) == {witness!r}\n"
+            "    assert observation['recorded_check'] == dict(status='verified', verifier_scope='claim',\n"
+            "                                                 verified_claim='Superseded old statement')\n"
+            "    assert observation['effective_check'] == dict(status='unresolved',\n"
+            "                                                  detail='Rejected by the exact witness checker')\n"
+            "    assert 'PRIVATE' not in str(observation)\n"
             "    answer['claim'] = 'Recovered the original witness and the failed route'\n"
             "    query = None\n"
             "if query is not None:\n"
@@ -188,7 +188,7 @@ class ObservationContext(unittest.TestCase):
         self.config.write_text(json.dumps(dict(model=[sys.executable, "fresh_model.py"],
                                                verifier=[sys.executable, "check.py"], verifier_scope="claim",
                                                evidence_files=["check.py"], memory=False)))
-        self.start(steps=29)
+        self.start(steps=28)
         self.assertEqual(self.submit(strategy="Recoverable witness route", certificate=witness,
                                      sources=[{"url": "https://example.net", "proposal": "PRIVATE"}],
                                      proposal={"notes": "PRIVATE"}, learning_note="PRIVATE")["status"], "verified")
@@ -204,7 +204,7 @@ class ObservationContext(unittest.TestCase):
         for _ in range(17):
             self.submit()
         outcome = self.engine("drive", self.run)
-        self.assertEqual(outcome["completed"], 29)
+        self.assertEqual(outcome["completed"], 28)
         self.assertEqual(self.history()[-1]["response"]["claim"], "Recovered the original witness and the failed route")
 
     def test_record_catalog_and_exact_unicode_pages(self):
@@ -227,9 +227,14 @@ class ObservationContext(unittest.TestCase):
         self.assertEqual(self.engine("submit", self.run, "-", input=json.dumps(reply)), check)
         first = check["observation"]
         self.assertGreater(first["pages"], 1)
+        self.assertEqual(first["effective_check"], {"status": "unresolved", "detail": "No independent verifier configured"})
+        self.assertNotIn("recorded_check", first)
         parts = [first]
         for page in range(2, first["pages"] + 1):
-            parts.append(self.submit(tool, dict(query, page=page))["observation"])
+            part = self.submit(tool, dict(query, page=page))["observation"]
+            self.assertNotIn("effective_check", part)
+            self.assertNotIn("recorded_check", part)
+            parts.append(part)
         self.assertTrue(all(len(part["json_text"]) <= 4096 for part in parts))
         payload = "".join(part["json_text"] for part in parts)
         self.assertEqual(json.loads(payload), certificate)
@@ -259,7 +264,9 @@ class ObservationContext(unittest.TestCase):
     def test_record_detail_uses_the_evidence_of_its_own_checker_revision(self):
         evidence = self.root / "meter.json"
         evidence.write_text("{}")
-        (self.root / "partial.py").write_text('print(\'{"status":"partial","detail":"Bound from meter"}\')\n')
+        explanation = "Bound from meter" + " Ω" * 300
+        verdict = json.dumps({"status": "partial", "detail": explanation})
+        (self.root / "partial.py").write_text(f"print({verdict!r})\n")
         self.config.write_text(json.dumps(dict(verifier=[sys.executable, "partial.py"], evidence_files=["meter.json"])))
         self.start()
         self.submit(certificate=4)
@@ -271,8 +278,20 @@ class ObservationContext(unittest.TestCase):
         packet = self.packet()
         tool = packet["recorded_attempts"]["tool"]
         self.assertEqual(packet["earlier_evidence_to_revalidate"], [
-            {"attempt": 1, "finding": "Bound from meter", "historical_status": "partial"},
+            {"attempt": 1, "finding": explanation, "historical_status": "partial"},
         ])
+        query = {"attempt": 1, "page": 1, "record": "certificate"}
+        before = self.submit(tool, query)["observation"]
+        self.assertEqual(before["effective_check"]["status"], "partial")
+        self.assertNotIn("recorded_check", before)
+        evidence.write_text('{"changed":true}')
+        changed = self.submit(tool, query)["observation"]
+        self.assertEqual(changed["effective_check"]["status"], "unresolved")
+        self.assertTrue(changed["effective_check"]["needs_recheck"])
+        self.assertEqual(changed["recorded_check"]["status"], "partial")
+        self.assertTrue(changed["recorded_check"]["detail_is_preview"])
+        self.assertEqual(changed["recorded_check"]["detail"], explanation[:512])
+        self.assertEqual(changed["json_text"], before["json_text"])
         evidence.unlink()
         catalog = self.submit(tool, {"records_page": 1, "search": "bound from meter"})["observation"]
         self.assertEqual([(item["attempt"], item["recorded_status"]) for item in catalog["records"]], [(1, "partial")])

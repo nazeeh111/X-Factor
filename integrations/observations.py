@@ -119,6 +119,18 @@ def assessment(check):
     return result
 
 
+def assessment_preview(check):
+    preview = dict(check)
+    field = "detail"
+    if preview.get("verified_claim"):
+        preview.pop("detail", None)
+        field = "verified_claim"
+    if len(preview.get(field, "")) > PREVIEW_CHARS:
+        preview[field] = preview[field][:PREVIEW_CHARS]
+        preview[field + "_is_preview"] = True
+    return preview
+
+
 def search_text(value):
     return unicodedata.normalize("NFC", value).casefold()
 
@@ -175,7 +187,14 @@ def read_record(history, query, saved_check, effective_check):
         certificate = response.get("certificate")
         if certificate is None:
             raise ValueError("no certificate at that attempt")
-        return page_json(certificate, page, attempt=attempt, record=kind)
+        result = page_json(certificate, page, attempt=attempt, record=kind)
+        if page == 1:
+            effective = assessment(effective_check(attempt))
+            original = assessment(entry["check"])
+            result["effective_check"] = assessment_preview(effective)
+            if effective != original:
+                result["recorded_check"] = assessment_preview(original)
+        return result
     value = text_fields(response, "request_id", "strategy", "claim", "next_action")
     value["has_certificate"] = response.get("certificate") is not None
     value["sources"] = [text_fields(source, "url", "title", "version", "accessed_on", "observation")

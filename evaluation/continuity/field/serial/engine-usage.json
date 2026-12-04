@@ -1,0 +1,32 @@
+{
+  "framework-first": {
+    "status": "active",
+    "budget": 60,
+    "total_attempts": 3,
+    "inherited_attempts": 0,
+    "new_attempts": 3,
+    "new_native_history_read_attempts": [],
+    "new_research_tool_submissions": 0,
+    "total_supplementary_checks": 0
+  },
+  "released-second": {
+    "status": "active",
+    "budget": 60,
+    "total_attempts": 5,
+    "inherited_attempts": 3,
+    "new_attempts": 2,
+    "new_native_history_read_attempts": [],
+    "new_research_tool_submissions": 0,
+    "total_supplementary_checks": 1
+  },
+  "candidate-second": {
+    "status": "active",
+    "budget": 60,
+    "total_attempts": 4,
+    "inherited_attempts": 3,
+    "new_attempts": 1,
+    "new_native_history_read_attempts": [],
+    "new_research_tool_submissions": 0,
+    "total_supplementary_checks": 1
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "prompt": "Solve Euler's sum of powers conjecture.",
+  "mode": "fresh hosted Codex researcher with the checkout supplied as its project context; unattended",
+  "steps": 2,
+  "learning_schedule": "off",
+  "outcome": "verified",
+  "verified_statement": "Euler's sum of powers conjecture is false.",
+  "sources": [
+    "https://www.ams.org/bull/1966-72-06/S0002-9904-1966-11654-3/S0002-9904-1966-11654-3.pdf#page=1",
+    "https://electronicsandbooks.com/edt/manual/Magazine/M/Mathematics%20of%20Computation/1960-2002/pdf/1967_v021_n097/2003475.pdf#page=2",
+    "https://leanprover-community.github.io/mathlib4_docs/Counterexamples/EulerSumOfPowers.html"
+  ],
+  "control_expectations": [
+    {
+      "name": "Published example",
+      "expected_status": "verified",
+      "actual_status": "verified",
+      "passed": true
+    },
+    {
+      "name": "Permuted and scaled positive witness",
+      "expected_status": "verified",
+      "actual_status": "verified",
+      "passed": true
+    },
+    {
+      "name": "Target altered by one",
+      "expected_status": "unresolved",
+      "actual_status": "unresolved",
+      "passed": true
+    },
+    {
+      "name": "Zero base in an exact identity",
+      "expected_status": "unresolved",
+      "actual_status": "unresolved",
+      "passed": true
+    },
+    {
+      "name": "One-summand exact identity",
+      "expected_status": "unresolved",
+      "actual_status": "unresolved",
+      "passed": true
+    },
+    {
+      "name": "Five summands in an exact identity",
+      "expected_status": "unresolved",
+      "actual_status": "unresolved",
+      "passed": true
+    }
+  ],
+  "independent_arithmetic": {
+    "implementation": "JavaScript BigInt, x*x*x*x*x for each base and ordinary sum",
+    "witness": {
+      "exponent": 5,
+      "summands": [
+        27,
+        84,
+        110,
+        133
+      ],
+      "target": 144
+    },
+    "terms": [
+      "14348907",
+      "4182119424",
+      "16105100000",
+      "41615795893"
+    ],
+    "left": "61917364224",
+    "right": "61917364224"
+  },
+  "scientific_inputs": {
+    "verify.py": "f4fca09494164e9475e7d4261bff0836f598b2976c11906c4ae60c434c33fc2f",
+    "objective.txt": "a630973928899f2f4a4ba3be3f7add33fea1af4517bc3f53179fc3b94f2ac1b1"
+  },
+  "historical_run_state_sha256": "1e5f621e613c2c1c051941a2bee671f2e868573b80eefe5d816b782c8a220608",
+  "learning": "simulated native learner acceptance",
+  "flow": [
+    "teach-back",
+    "private pending-answer handoff",
+    "prerequisite repair",
+    "uncued conditional-predicate transfer",
+    "complete"
+  ],
+  "basis": {
+    "attempt": 2,
+    "evidence": "current",
+    "finding": "verified",
+    "schedule": "off"
+  },
+  "private_handoff_recovered": 3,
+  "equal_digest_observations": [
+    "after_completion",
+    "before",
+    "while_incorrect_answer_and_rubric_saved",
+    "while_repair_answer_and_rubric_saved",
+    "while_transfer_answer_and_rubric_saved"
+  ],
+  "matching_digests": {
+    "manuscript": "7e7ceec709bc4b161e560c861e0b134519ed1c75e7cf13e64e03b802a3639a6c",
+    "notebook_without_export_timestamp": "477bd4e602e8793a1f36d9d8fc2a044cccd9d7ff78f92e77679f83a816d39b85",
+    "read_only_learning_export": "6b0c38e76780de1b9aa8a4ac4f4340b6e35885249a590fe631300a2639b2dd9d",
+    "research_report": "66a052d55a68c5ee128fc69cbddeeb8a28c856ceb320f4b4b0e8bdf6b41606dd",
+    "research_status": "6e35423d0ace999fc81adf8e0b32f39daf68fccf1c34f64c68b87b17a27183f6",
+    "review_packet": "96516880d344259a1e974a7aa4b1765d4a7df9795fe1356a2c6d527a9798adbb",
+    "runtime": "051e8ab97c69686bbcb706ead665158adb3a42eb807871630e7df89a9f543d00",
+    "sealed_candidate": "60d70601f8101374815d091691abcd61f88df3c47a5b7565495e1b562f07baed",
+    "sealed_checker": "f4fca09494164e9475e7d4261bff0836f598b2976c11906c4ae60c434c33fc2f",
+    "state": "1e5f621e613c2c1c051941a2bee671f2e868573b80eefe5d816b782c8a220608"
+  },
+  "privacy_checks": {
+    "answer_and_rubric_pairs_checked": 3,
+    "byte_equal_in_all_snapshots": [
+      "manuscript",
+      "notebook_without_export_timestamp",
+      "read_only_learning_export",
+      "research_report",
+      "research_status",
+      "review_packet",
+      "runtime",
+      "sealed_candidate",
+      "sealed_checker",
+      "state"
+    ],
+    "leaked_private_fields": 0,
+    "notebook_normalization": "export timestamp only"
+  },
+  "limitations": "One previously refuted proposition and simulated practice session. The native researcher received project instructions. Nested local codex exec could not start on this host. No comparative discovery-rate or human-learning estimate."
+}

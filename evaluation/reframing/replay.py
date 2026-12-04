@@ -48,16 +48,15 @@ def submit(engine, run, packet, reply):
     return cli(engine, "submit", run, "-", reply=dict(reply, request_id=packet["request_id"]))
 
 
-def released_runtime(baseline, directory, receipt):
-    files = receipt["released_runtime_sha256"]
+def pinned_runtime(baseline, directory, commit, files, option):
     if baseline is None:
         try:
             archive = subprocess.check_output(
-                ["git", "archive", receipt["released_commit"], *files], cwd=REPO,
+                ["git", "archive", commit, *files], cwd=REPO,
                 stderr=subprocess.PIPE,
             )
         except (FileNotFoundError, subprocess.CalledProcessError) as error:
-            raise SystemExit("The released commit is unavailable locally. Supply --baseline CHECKOUT.") from error
+            raise SystemExit(f"Commit {commit} is unavailable. Supply {option} CHECKOUT.") from error
         with tarfile.open(fileobj=io.BytesIO(archive)) as source:
             for name in files:
                 target = directory / name
@@ -67,7 +66,7 @@ def released_runtime(baseline, directory, receipt):
         baseline = directory
     for name, expected in files.items():
         path = baseline / name
-        require(path.is_file() and sha256(path) == expected, f"Released runtime mismatch: {name}")
+        require(path.is_file() and sha256(path) == expected, f"Runtime mismatch for {commit}: {name}")
     return baseline / "xfactor.py"
 
 
@@ -142,24 +141,36 @@ def replay_arm(engine, run, packet, expected):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", type=Path, help="Path to a checkout of the released commit.")
+    parser.add_argument("--evaluated", type=Path, help="Checkout of the historically evaluated candidate.")
     args = parser.parse_args()
     receipt = read_json(HERE / "receipts.json")
     with tempfile.TemporaryDirectory() as tmp:
         directory = Path(tmp)
         engines = {
-            "released": released_runtime(args.baseline, directory / "released", receipt),
-            "candidate": REPO / "xfactor.py",
+            "released": pinned_runtime(args.baseline, directory / "released", receipt["released_commit"],
+                                       receipt["released_runtime_sha256"], "--baseline"),
+            "candidate": pinned_runtime(args.evaluated, directory / "evaluated", receipt["evaluated_commit"],
+                                        receipt["evaluated_runtime_sha256"], "--evaluated"),
         }
         runs = {arm: directory / "runs" / arm for arm in engines}
         seed(engines["released"], runs["released"], receipt)
         shutil.copytree(runs["released"], runs["candidate"])
+        current_run = directory / "runs/current"
+        shutil.copytree(runs["released"], current_run)
         packets = {arm: cli(engine, "next", runs[arm]) for arm, engine in engines.items()}
         differences = check_packets(packets, receipt)
         outcomes = {
             arm: replay_arm(engine, runs[arm], packets[arm], receipt["arms"][arm])
             for arm, engine in engines.items()
         }
-        print(json.dumps({"packet_differences": differences, "matched_outcomes": outcomes}, indent=2))
+        current_engine = REPO / "xfactor.py"
+        current_packet = cli(current_engine, "next", current_run)
+        changes = sorted(k for k in current_packet.keys() | packets["candidate"].keys()
+                         if current_packet.get(k) != packets["candidate"].get(k))
+        current = replay_arm(current_engine, current_run, current_packet, receipt["arms"]["candidate"])
+        require(current == outcomes["candidate"], "Current runtime changed the recorded scientific outcome.")
+        print(json.dumps({"packet_differences": differences, "matched_outcomes": outcomes,
+                          "current_packet_changes": changes, "current_replay": current}, indent=2))
 
 
 if __name__ == "__main__":

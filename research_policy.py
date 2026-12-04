@@ -162,6 +162,12 @@ def describe(state, packet):
         " To switch, submit pathway_change with to, trigger, rationale, next_test and evidence (prior attempt"
         " numbers or source URLs from an assessment). Explain how the evidence changes your next test."
     )
+    if phase == "novelty":
+        packet["instructions"] += (
+            " Search equivalent formulations and stronger published results that could imply the candidate."
+            " In the nearest source observation, identify the specialization or the hypothesis that prevents it."
+            " Credit a known consequence separately from an alternative proof or new certificate."
+        )
     locator = packet["objective"].strip()
     if is_source_url(locator):
         packet["research_check"]["objective_url"] = locator

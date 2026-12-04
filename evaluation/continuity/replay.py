@@ -10,15 +10,22 @@ from fixture import BASE_CLAIM, FAILURE_NOTE, PRIVATE_RESPONSE, PRIVATE_RUBRIC, 
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-CORE = [sys.executable, str(ROOT / "xfactor.py")]
 FIXTURE = HERE / "fixture.py"
 OBJECTIVE = "Classify finite integer lists invariant under reversing their order."
+
+
+def require(condition, detail):
+    if not condition:
+        raise ValueError(detail)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", type=Path, required=True, help="New local directory for retained control evidence")
+    parser.add_argument("--reference", type=Path, help="Inspect the same checkpoint on an earlier checkout")
     args = parser.parse_args()
+    engine = args.reference.resolve() if args.reference else ROOT
+    core = [sys.executable, str(engine / "xfactor.py")]
     work = args.work.resolve()
     work.mkdir(parents=True, exist_ok=False)
     run = work / "run"
@@ -37,7 +44,7 @@ def main():
         return response
 
     def cli(*values, **kwargs):
-        return json.loads(command(CORE, *values, **kwargs).stdout)
+        return json.loads(command(core, *values, **kwargs).stdout)
 
     def reply(**fields):
         packet = cli("next", run)
@@ -53,7 +60,7 @@ def main():
                              coverage={k: {"status": "not_applicable", "detail": "Neutral local process fixture."}
                                        for k in ("literature", "status", "overlap")}))
     reply(strategy="Check one reversible list", claim=BASE_CLAIM, certificate={"items": [1, 2, 1]})
-    passes = [sys.executable, str(ROOT / "integrations" / "passes.py")]
+    passes = [sys.executable, str(engine / "integrations" / "passes.py")]
     def practice(*values, payload=None):
         return json.loads(command(passes, "practice", run, *values, payload=payload).stdout)
     draft = practice("--start-local")
@@ -62,7 +69,7 @@ def main():
         question="Why is the checked list invariant?", rubric=PRIVATE_RUBRIC))
     practice("--answer", "-", payload=dict(question_id=quiz["question_id"],
                                           response=PRIVATE_RESPONSE, uncertain=True))
-    assert PRIVATE_RESPONSE in json.dumps(practice("--handoff"))
+    require(PRIVATE_RESPONSE in json.dumps(practice("--handoff")), 'Private tutor handoff lost the submitted answer')
     reply(strategy="Try a universal reversal argument", claim="Every integer list may be reversible.",
           certificate={"items": [1, 2, 4]}, next_action="Discard this rejected generalization.")
     reply(pathway_change=dict(to="moonshot", trigger="structural_bottleneck", evidence=[3],
@@ -75,30 +82,47 @@ def main():
                              next_test="Check a residual bounded list."))
     reply()
     packet = cli("next", run)
-    report = command(CORE, "report", run).stdout
-    assert BASE_CLAIM in json.dumps(packet)
-    assert REJECTION in report
+    report = command(core, "report", run).stdout
+    require(BASE_CLAIM in json.dumps(packet), 'Missing old scoped finding')
+    require(REJECTION in report, 'Missing recorded refutation')
 
     params["model"] = [sys.executable, str(FIXTURE), "model"]
     config.write_text(json.dumps(params))
     cli("equip", run, "--config", config)
     pending = cli("next", run)
-    stopped = command(CORE, "drive", run, succeeds=False)
-    assert stopped.returncode != 0
-    assert cli("status", run)["completed"] == 25
-    assert cli("next", run) == pending
-    command([sys.executable, str(ROOT / "research")], "--resume", run)
+    stopped = command(core, "drive", run, succeeds=False)
+    require(stopped.returncode != 0, 'Expected a retryable model stop')
+    require(cli("status", run)["completed"] == 25, 'A retry consumed an attempt')
+    require(cli("next", run) == pending, 'The pending request changed before retry')
+    command([sys.executable, str(engine / "research")], "--resume", run)
     calls = [json.loads(line) for line in (work / "calls.jsonl").read_text().splitlines()]
-    assert len(calls) == 2 and calls[0] == calls[1]
+    require(len(calls) == 2 and calls[0] == calls[1], 'Provider calls did not receive the same request')
     status = cli("status", run)
-    assert status["status"] == "exhausted" and status["completed"] == 26
-    report = command(CORE, "report", run).stdout
-    assert FAILURE_NOTE in report
+    require(status["status"] == "exhausted" and status["completed"] == 26, 'Run did not exhaust its 26-attempt budget')
+    report = command(core, "report", run).stdout
     cli("extend", run, 4)
     extended = cli("next", run)
-    assert extended["objective"] == OBJECTIVE
-    assert extended["remaining"] == 4 and extended["pathway"]["mode"] == "focused"
-    assert FAILURE_NOTE in json.dumps(extended)
+    if args.reference:
+        # Measure available interfaces at an identical authored stop, even on releases
+        # that cannot perform the subsequent portable reads or continue the lesson.
+        handoff = subprocess.run([*passes, "practice", str(run), "--handoff"],
+                                 capture_output=True, text=True)
+        summary = {"control": "reference checkpoint after 26 authored attempts",
+                   "completed": status["completed"], "status_at_stop": status["status"],
+                   "old_rejection_in_report": REJECTION in report,
+                   "old_rejection_in_resume_packet": REJECTION in json.dumps(extended),
+                   "portable_history_reader_available": "recorded_attempts" in extended,
+                   "explicit_failure_note_in_report": FAILURE_NOTE in report,
+                   "pending_lesson_resumes_original_attempt": handoff.returncode == 0 and
+                       json.loads(handoff.stdout)["evidence"]["attempt"] == 2,
+                   "remaining_after_extension": extended["remaining"]}
+        (work / "results.json").write_text(json.dumps(summary, indent=2) + "\n")
+        print(json.dumps(summary, indent=2))
+        return
+    require(FAILURE_NOTE in report, "Safe failure note missing from report")
+    require(extended["objective"] == OBJECTIVE, 'Original objective changed')
+    require(extended["remaining"] == 4 and extended["pathway"]["mode"] == "focused", 'Extension did not preserve budget and focused pathway')
+    require(FAILURE_NOTE in json.dumps(extended), 'Safe failure note missing on resume')
     # The fresh packet supplies the read interface and the earlier positive attempt.
     # Recover the forgotten negative route by searching scientific records, not run files.
     read_tool = extended["recorded_attempts"]["tool"]
@@ -109,27 +133,35 @@ def main():
     catalog = retrieve({"records_page": 1, "search": "universal reversal"})
     rejected = next(record["attempt"] for record in catalog["records"]
                     if record["recorded_status"] == "unresolved" and record["has_certificate"])
-    old = json.loads(retrieve({"attempt": rejected, "page": 1, "record": "attempt"})["json_text"])
-    assert old["effective_check"]["detail"] == REJECTION
-    negative_certificate = json.loads(retrieve({"attempt": rejected, "page": 1,
-                                              "record": "certificate"})["json_text"])
+    rejected_page = retrieve({"attempt": rejected, "page": 1, "record": "certificate"})
+    require(rejected_page["effective_check"]["detail"] == REJECTION, 'Rejection missing from the original certificate page')
+    negative_certificate = json.loads(rejected_page["json_text"])
     positive_certificate = json.loads(retrieve({"attempt": positive, "page": 1,
                                               "record": "certificate"})["json_text"])
-    assert negative_certificate == {"items": [1, 2, 4]}
-    assert positive_certificate == {"items": [1, 2, 1]}
-    assert cli("status", run)["completed"] == 30
-    exports = report + json.dumps(extended) + json.dumps(calls) + command(CORE, "report", run).stdout
-    assert all(marker not in exports for marker in (PRIVATE_RESPONSE, PRIVATE_RUBRIC, RAW_LOG))
+    require(negative_certificate == {"items": [1, 2, 4]}, 'Wrong counterexample certificate')
+    require(positive_certificate == {"items": [1, 2, 1]}, 'Wrong positive certificate')
+    require(cli("status", run)["completed"] == 29, 'Unexpected number of charged retrieval attempts')
+    require(cli("next", run)["remaining"] == 1, 'Recovered evidence consumed the remaining research round')
+    before_practice = (run / "state.json").read_bytes()
+    resumed_tutor = practice("--handoff")
+    require(resumed_tutor["evidence"]["attempt"] == 2 and
+            resumed_tutor["learner"]["response"] == PRIVATE_RESPONSE,
+            "Private practice did not resume its original checked question")
+    require((run / "state.json").read_bytes() == before_practice,
+            "Reading the pending lesson changed the research record")
+    exports = report + json.dumps(extended) + json.dumps(calls) + command(core, "report", run).stdout
+    require(all(marker not in exports for marker in (PRIVATE_RESPONSE, PRIVATE_RUBRIC, RAW_LOG)), 'Private tutoring data or raw logs reached a research surface')
     result = dict(control="synthetic fresh-process continuity", committed_attempts_before_recovery=26,
-                  committed_attempts_including_recovery=30,
+                  committed_attempts_including_recovery=29,
                   elapsed_seconds=round(time.monotonic() - started, 3),
                   old_scoped_finding_in_packet=True, old_rejection_in_report=True,
                   same_id_retry_calls=2, retry_packets_equal=True, retry_consumed_attempts=0,
                   failed_experiment_note_durable=True, exhausted_at_budget=True,
                   extended_remaining=4, pathway_after_extension="focused",
-                  fresh_packet_history_reads=4, recovered_old_rejection_attempt=rejected,
+                  fresh_packet_history_reads=3, remaining_after_recovery=1, recovered_old_rejection_attempt=rejected,
                   recovered_certificates=[negative_certificate, positive_certificate],
                   private_practice_and_raw_logs_excluded=True,
+                  learner_resumed_original_checked_attempt=2,
                   limit="Numbered local control, not multi-day performance or mathematical discovery.")
     (work / "results.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))

@@ -1,0 +1,22 @@
+{
+  "cold_isolated_copy": "passed",
+  "controls_passed": 6,
+  "duplicated_row_rejected": "passed",
+  "incumbent_removal_sets_excluded": 18545215,
+  "near129_removal_sets_excluded": 67599,
+  "row_order_and_whitespace_invariance": "passed",
+  "runtime": {
+    "compiler": "c++",
+    "machine": "arm64",
+    "python": "3.14.7",
+    "system": "Darwin"
+  },
+  "tested_sources_sha256": {
+    "LICENSE": "2c27b079fc943566eb7b6785a60161a3e4c112a88fe9c6f2661b0297190bc786",
+    "README.md": "2522a565a48a49572544f30bbd572e6ed323f72cbd45436fd6db2d6f7c595165",
+    "degree_screen.cpp": "397eca63d5ff1fb1ff33094c06896b661cc9f210db666a42c83f2912cc69afd3",
+    "replay.py": "79d9dc3776b75d0e12b97987cdc4f5ca1742c4b1e6353473be5e8e404292be8a"
+  },
+  "transient_build_cleanup": "passed",
+  "valid_but_unpinned_family_rejected": "passed"
+}
