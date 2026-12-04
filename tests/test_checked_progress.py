@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest import mock
 
@@ -103,6 +104,41 @@ class CheckedProgress(unittest.TestCase):
         recalled = self.packet()["checked_progress"]
         self.assertEqual(recalled["best"], progress["best"])
         self.assertEqual((recalled["latest"], recalled["relationship"]), (dict(attempt=9, value=None), "unmeasured"))
+
+    def test_primary_and_supplementary_receipts_share_one_fresh_snapshot_per_packet(self):
+        # The receipt statements and expected digests can differ even when they
+        # depend on the same input files.
+        source = self.checker.read_text().replace(
+            "detail='Feasible weights',", "detail='Feasible weights', verified_claim='Measured ' + str(sum(weights)),")
+        self.checker.write_text(source)
+        self.submit(certificate={"weights": [3]})
+        config = self.root / "claim-config.json"
+        config.write_text(json.dumps(self.config))
+        certificate = self.root / "candidate.json"
+        request = self.state["history"][0]["response"]["request_id"]
+
+        def check_claim(weight):
+            certificate.write_text(json.dumps(dict(request_id=request, certificate={"weights": [weight]})))
+            args = SimpleNamespace(attempt=1, config=config, certificate=certificate)
+            xfactor.check_claim(self.root, self.state, args)
+
+        check_claim(3)
+        self.checker.write_text(source + "# revised input\n")
+        check_claim(5)
+
+        def statuses():
+            with mock.patch.object(xfactor, "evidence_snapshot", wraps=xfactor.evidence_snapshot) as snapshot:
+                packet = self.packet()
+                self.assertEqual(snapshot.call_count, 1)
+            recent = packet["supplementary_checks"]["recent"]
+            return (packet["previous"][-1]["check"]["status"], {item.get("verified_claim") for item in recent
+                    if item["status"] == "partial"}, sum(item["status"] == "needs_recheck" for item in recent))
+
+        self.assertEqual(statuses(), ("unresolved", {"Measured 5"}, 1))
+        self.checker.unlink()
+        self.assertEqual(statuses(), ("unresolved", set(), 2))
+        self.checker.write_text(source)
+        self.assertEqual(statuses(), ("partial", {"Measured 3"}, 1))
 
     def test_rational_scores_compare_exactly_and_equivalent_ratios_tie(self):
         denominator = 10**21
