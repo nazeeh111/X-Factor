@@ -1,25 +1,27 @@
 # <img src="docs/media/masthead.svg" width="860" alt="X Factor">
 
-X Factor is an autonomous research framework for mathematical proof, algorithm design and computational science. Give your agent a conjecture, a paper link or an engineering question. It checks prior work, tests candidate solutions and records exactly what the evidence supports.
+**An autonomous research framework for open problems.** Give your model a question in mathematics, physics, algorithms or engineering. X Factor checks what is known, tests possible answers and saves the strongest result it can verify.
 
-## Use it in your project
+## Start an investigation
 
-Open your project in an AI agent that can edit files and run local commands. Paste this request.
+Paste this into an AI agent that can edit files and run commands in your project.
 
 ```text
 Install this in my project.
 https://github.com/nazeeh111/X-Factor
 ```
 
-In a fresh project, interactive setup asks two questions and saves your answers.
+Setup remembers two choices.
 
 - **When should I explain?** Just the result, as we go, at the end, or both.
 - **When should I involve you?** Work independently, send checked updates, or consult me on consequential decisions.
 
-Then send the question in your own words. You can ask for a hint or a worked explanation whenever you want one. [Setup and model connections](docs/connect.md#set-up-x-factor-in-a-project) · [Learning guide](docs/learning.md)
+Then send your problem. A name or paper link is enough. [Setup guide](docs/connect.md#set-up-x-factor-in-a-project) · [Learning guide](docs/learning.md)
 
-## Follow the evidence
+## What you get
 
-Resume an investigation and recover its best verified bound, even if a later attempt did worse. When a registered input changes, X Factor flags the affected finding for rechecking. A manuscript handoff carries the result, its assumptions and the certificate a reviewer can inspect. [Benchmarks](evaluation/README.md) · [Manuscript handoff](docs/passes.md#manuscript-handoff) · [Run a checked example](examples/plug-in/README.md)
+Ask for a proof, a reproducible experiment, a working implementation or a paper for a particular audience. For a LaTeX paper, you receive editable source and a compiled PDF. [Prepare a paper](docs/paper.md)
 
-[CLI reference](CLI.md) · [Use with Stack+](https://github.com/nazeeh111/Stack-Plus/blob/main/docs/stackplus-selections.md#run-an-x-factor-investigation) · [MIT license](LICENSE)
+Resume from the best checked result, see what remains open, or inspect why an approach failed. You can also request a simpler proof and have a fresh reviewer check it against the original statement and assumptions. [Research workflow](docs/passes.md)
+
+[Run a checked example](examples/plug-in/README.md) · [Research evaluations](evaluation/README.md) · [CLI reference](CLI.md) · [Stack+ integration](https://github.com/nazeeh111/Stack-Plus/blob/main/docs/stackplus-selections.md#run-an-x-factor-investigation) · [MIT license](LICENSE)
