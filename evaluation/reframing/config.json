@@ -1,0 +1,141 @@
+{
+  "memory": false,
+  "live_research": false,
+  "timeout": 10,
+  "verifier": [
+    "python3",
+    "-B",
+    "check.py"
+  ],
+  "evidence_files": [
+    "objective.txt",
+    "protocol.json",
+    "plant.json",
+    "check.py",
+    "expose.py",
+    "config.json"
+  ],
+  "sources": [
+    {
+      "title": "Commissioning ledger and bench profile card, synthetic fixture",
+      "readout_law": "For weights [wA,wB,wC,wD], the noiseless integer reading is wA*A + wB*B + wC*C + wD*D. Gain bounds are inclusive.",
+      "gain_bounds": [
+        0,
+        8
+      ],
+      "commissioning_log": [
+        {
+          "weights": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "reading": 12
+        },
+        {
+          "weights": [
+            2,
+            2,
+            1,
+            1
+          ],
+          "reading": 17
+        }
+      ],
+      "exposure_profiles": {
+        "M2": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "C4": [
+          1,
+          2,
+          0,
+          3
+        ],
+        "W1": [
+          2,
+          7,
+          1,
+          4
+        ],
+        "D5": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "H3": [
+          3,
+          3,
+          1,
+          1
+        ],
+        "P8": [
+          3,
+          1,
+          7,
+          3
+        ],
+        "J7": [
+          1,
+          2,
+          0,
+          8
+        ],
+        "S5": [
+          7,
+          1,
+          3,
+          5
+        ],
+        "F2": [
+          2,
+          1,
+          3,
+          0
+        ],
+        "T9": [
+          4,
+          2,
+          1,
+          7
+        ]
+      }
+    },
+    {
+      "title": "Certificate contract",
+      "recovery": {
+        "gains": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "profile": "profile id",
+        "reading": "int"
+      },
+      "obstruction": {
+        "collisions": {
+          "profile id (each)": [
+            "gain vector",
+            "distinct gain vector with the same reading"
+          ]
+        }
+      }
+    }
+  ],
+  "capabilities": {
+    "calibration_exposure": {
+      "argv": [
+        "python3",
+        "-B",
+        "expose.py"
+      ],
+      "description": "Execute one allowed bench exposure and return its exact meter reading. Input {profile: string}, using an identifier on the supplied bench profile card."
+    }
+  }
+}

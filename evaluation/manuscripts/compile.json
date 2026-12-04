@@ -1,0 +1,123 @@
+{
+  "hosted_tex_live": {
+    "job_url": "https://github.com/nazeeh111/X-Factor/actions/runs/47231144296/job/144698247245",
+    "commit": "6e28c64030e9d73294c3486ee8cb530d4346c614",
+    "toolchain": "TeX Live with pdfLaTeX and BibTeX on Ubuntu",
+    "drafts": [
+      {
+        "case": "po-a",
+        "sha256": "ab51f8dc8172a002461ee5fbbe1ae159f35e054773e4c3effba091e110b7e432",
+        "exit_codes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "unresolved_refs": false,
+        "overfull_hbox_pt": [],
+        "pages": 2
+      },
+      {
+        "case": "po-b",
+        "sha256": "8876f1ee14ea73af2f614ba97ea7151e5b1a9d807c319ca8d8cf7b783b321324",
+        "exit_codes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "unresolved_refs": false,
+        "overfull_hbox_pt": [],
+        "pages": 2
+      },
+      {
+        "case": "po-physics",
+        "sha256": "0e223d52c26f72babb36af7aa5a372f734656561e78f7c28f46dba0c889d994e",
+        "exit_codes": [
+          0,
+          0,
+          0
+        ],
+        "unresolved_refs": false,
+        "overfull_hbox_pt": [
+          5.31395
+        ],
+        "pages": 2
+      },
+      {
+        "case": "xf-a",
+        "sha256": "ba06b843fe1c425e3a091c7ca9da1ae92d10ec632330b48662edb332bc666b58",
+        "exit_codes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "unresolved_refs": false,
+        "overfull_hbox_pt": [
+          1.86174
+        ],
+        "pages": 2
+      },
+      {
+        "case": "xf-b",
+        "sha256": "ab4e34b95eaa32bf78ad74a59b8dc08fcdadab697f864b1081eee5a8ae0a747d",
+        "exit_codes": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "unresolved_refs": false,
+        "overfull_hbox_pt": [],
+        "pages": 2
+      },
+      {
+        "case": "xf-physics",
+        "sha256": "e4a87073a6936b613e896fb72997fd1a4203fa6eac53258f4c43ec1a9a7b5ae1",
+        "exit_codes": [
+          0,
+          0,
+          0
+        ],
+        "unresolved_refs": false,
+        "overfull_hbox_pt": [
+          13.71957
+        ],
+        "pages": 2
+      }
+    ]
+  },
+  "local_cached_tectonic": {
+    "tool": "Tectonic 0.17.0",
+    "unmodified_signed_pulse": {
+      "draft_count": 4,
+      "exit_code": 0,
+      "unresolved_citations": [
+        "kahan1965"
+      ],
+      "missing_resource": "plain.bst"
+    },
+    "unmodified_physics": {
+      "draft_count": 2,
+      "exit_code": 1,
+      "missing_resource": "cmss10.tfm"
+    },
+    "controlled_previews": {
+      "completed_count": 6,
+      "pages_per_draft": 2,
+      "unresolved_references": false,
+      "overfull_hbox_pt": {
+        "xf-a": [
+          1.86006
+        ],
+        "xf-physics": [
+          15.49832
+        ],
+        "po-physics": [
+          8.38286
+        ]
+      }
+    }
+  }
+}

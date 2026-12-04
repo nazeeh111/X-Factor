@@ -1,0 +1,15 @@
+{
+  "precision_digits": 90,
+  "normalized_polynomial_coefficients_x_0_6_7": [
+    "1.0000000000000000E+0",
+    "1.2579302222081131E-1",
+    "-5.8921774095250189E+0"
+  ],
+  "turning_point_T": "0.4009515789584141",
+  "printed_model_turning_point_bracket": [
+    "0.4009515789584141039316826",
+    "0.4009515789584141039316836"
+  ],
+  "derivative_numerator_at_reported_T": "-7.4108070759171569E-2",
+  "left_eigenvector_max_residual": "2.000E-91"
+}

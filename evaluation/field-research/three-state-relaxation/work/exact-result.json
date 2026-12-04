@@ -1,0 +1,41 @@
+{
+  "status": "verified",
+  "detail": "Exact rational modal weights and crossing.",
+  "verified_claim": "The supplied reversible three-state Gibbs quench has the strong direct Mpemba effect and exactly one strict crossing in Pearson chi-square distance.",
+  "evidence": {
+    "outcome": "strong",
+    "bath": [
+      "16/21",
+      "4/21",
+      "1/21"
+    ],
+    "cold": [
+      "9/13",
+      "3/13",
+      "1/13"
+    ],
+    "hot": [
+      "4/7",
+      "2/7",
+      "1/7"
+    ],
+    "mode_rates": [
+      "4",
+      "5"
+    ],
+    "chi_squared_weights": {
+      "cold": [
+        "3/5408",
+        "175/5408"
+      ],
+      "hot": [
+        "0",
+        "2/7"
+      ]
+    },
+    "initial_hot_minus_cold": "4785/18928",
+    "slow_cold_minus_hot": "3/5408",
+    "crossing_log_argument": "3197/7",
+    "crossing_log_multiplier": "1/2"
+  }
+}

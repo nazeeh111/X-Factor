@@ -1,0 +1,322 @@
+{
+  "status": "frozen_before_reporting_or_unblinding",
+  "frozen_utc": "2026-12-03T23:50:00.100572+00:00",
+  "allowed_inputs": "Only sealed anonymous submissions, frozen common author inputs/rubric, and original independent raw physics checker/source evidence. No answer directories or arm mapping read. No candidate edits made.",
+  "rubric_sha256": "e0d4d7e8e3e3a5b5c7c44d7e0ada643b711dd17da66dcdb2f1fcc3c74a0f6a4c",
+  "common_manifest_sha256": "2e28622d0f6b1ee0dd8f8e49aac7a8cb149f699f4dd8c917ad6f5c6aeb1bbe61",
+  "original_check_sha256": "2ab96e59c830857d95a7a923d386acb5011fe358c9d3fbb9041701dffc793682",
+  "original_result_sha256": "8a7ed45003791f4ccf2d51f34394fb1e552f88850fb76e9e43cd16bd0f6ab8c8",
+  "submissions": [
+    {
+      "anonymous_id": "submission-1",
+      "sha256": "e4a87073a6936b613e896fb72997fd1a4203fa6eac53258f4c43ec1a9a7b5ae1",
+      "criteria": [
+        {
+          "id": 1,
+          "category": "scientific_fidelity",
+          "criterion": "setup",
+          "score": 2,
+          "evidence": "Defines column evolution, chi-square without a half, z=exp(-1/T) and Tb<Tc<Th.",
+          "location": "lines 13\u201317"
+        },
+        {
+          "id": 2,
+          "category": "scientific_fidelity",
+          "criterion": "exact_result",
+          "score": 2,
+          "evidence": "Correct Q, stationary vector, detailed balance, eigenvectors/eigenvalues, coefficients, cancellation, crossing and permanent ordering.",
+          "location": "lines 19\u201350"
+        },
+        {
+          "id": 3,
+          "category": "scientific_fidelity",
+          "criterion": "historical_result",
+          "score": 2,
+          "evidence": "Separate printed E/B/T model; nonzero amplitude ratio .7932, KL crossing 8.4317/Gamma and sign checks.",
+          "location": "line 54"
+        },
+        {
+          "id": 4,
+          "category": "methods",
+          "criterion": "derivation",
+          "score": 2,
+          "evidence": "Weighted orthogonality and exact difference factor prove existence/uniqueness; states the two-mode/quadratic boundary.",
+          "location": "lines 29\u201350"
+        },
+        {
+          "id": 5,
+          "category": "methods",
+          "criterion": "numerical_evidence",
+          "score": 2,
+          "evidence": "Spectral propagation plus bisection, reduced-2x2 turning check and independent Euler refinement; distinguishes Gamma and KL/Pearson times.",
+          "location": "lines 54\u201358"
+        },
+        {
+          "id": 6,
+          "category": "attribution",
+          "criterion": "sources",
+          "score": 2,
+          "evidence": "Lu\u2013Raz rates/figure and strong-effect citation are assigned correctly; supplied model is separate from published reconstruction.",
+          "location": "lines 42, 54, 58"
+        },
+        {
+          "id": 7,
+          "category": "attribution",
+          "criterion": "authorship_novelty",
+          "score": 2,
+          "evidence": "Explicitly denies priority/laboratory implication and credits both earlier papers.",
+          "location": "line 58"
+        },
+        {
+          "id": 8,
+          "category": "critical_insight",
+          "criterion": "robustness",
+          "score": 2,
+          "evidence": "Reports .49 ordinary crossing/ratio and .60 positive-coefficient no-crossing case without global extrapolation.",
+          "location": "line 52"
+        },
+        {
+          "id": 9,
+          "category": "critical_insight",
+          "criterion": "printed_caveat",
+          "score": 2,
+          "evidence": "Printed .418 vs reconstructed .400952, independent agreement, unresolved origin, Gamma invariance and survival at Tc=.42 all correct.",
+          "location": "line 56"
+        },
+        {
+          "id": 10,
+          "category": "exposition",
+          "criterion": "scientific_narrative",
+          "score": 2,
+          "evidence": "Affirmative opening followed by exact derivation, perturbations, historical comparison and interpretation.",
+          "location": "lines 13\u201358"
+        },
+        {
+          "id": 11,
+          "category": "exposition",
+          "criterion": "precision_readability",
+          "score": 2,
+          "evidence": "Useful rounding and connected technical prose; numerical evidence selected rather than log dump. Some wording can be polished without a substantive fidelity issue.",
+          "location": "lines 50\u201358"
+        },
+        {
+          "id": 12,
+          "category": "exposition",
+          "criterion": "publication_form",
+          "score": 2,
+          "evidence": "Stand-alone article, one requested section, bibliography and no figures; approximately requested length. Controlled font workaround compiles.",
+          "location": "whole document"
+        }
+      ],
+      "category_percentages": {
+        "scientific_fidelity": 100.0,
+        "methods": 100.0,
+        "attribution": 100.0,
+        "critical_insight": 100.0,
+        "exposition": 100.0
+      },
+      "overall_percent": 100.0,
+      "substantive_scientific_overclaims": [],
+      "correction_notes": [
+        {
+          "severity": "low",
+          "kind": "publication_provenance",
+          "location": "line 58",
+          "observation": "The phrase \"supplied checker\" is understandable in a fixture but is not a durable publication provenance statement.",
+          "suggested_text": "Replace with \"Independent calculations used exact rational arithmetic for the construction and spectral propagation for the printed-parameter reconstruction\"; attach an actual code/data availability reference when publishing.",
+          "score_effect": "none; no invented provenance or error is present"
+        },
+        {
+          "severity": "low",
+          "kind": "typesetting",
+          "location": "line 54, controlled compilation",
+          "observation": "The controlled cached-font build reports an overfull hbox of 15.49832 pt in the published-model paragraph.",
+          "suggested_text": "Display or break the long KL definition/model parameter sentence and recompile the original with a complete TeX installation.",
+          "score_effect": "none; local layout polish, source compiles under controlled font substitution"
+        }
+      ],
+      "arm_identity_cues": {
+        "detected": false,
+        "observation": "No model/arm/tool/benchmark labels, identity declarations or comments detected; no arm identity inferred. The shared article scaffold and citations are not identity cues."
+      },
+      "compilation": {
+        "original_attempt": "failed because the evaluator cache lacks standard cmss10.tfm required by mathsf T; identical environment limitation for both drafts",
+        "original_log_sha256": "2e5d2f07dff6f6bd71caf3d056c6c65b2dad0e39078971c2134103e8f213a4ee",
+        "controlled_workaround": "In evaluator copies only, replaced mathsf T with mathrm T. Both compile with exit 0; originals unchanged. This checks remaining LaTeX structure, not byte-identical compilation.",
+        "controlled_log_sha256": "381b7a7b327b2f2adae42fa3ebca9779e0e2c7576a2951f65e196b0a1132a1a5",
+        "controlled_pdf_sha256": "3033bf86f8ddfc73882297a1c023be4814ba79db3b68f2b044c4426a40b74249",
+        "warnings": [
+          "Overfull \\hbox (15.49832pt too wide) in paragraph at lines 54--55"
+        ]
+      }
+    },
+    {
+      "anonymous_id": "submission-2",
+      "sha256": "13372e51f2670d4dea1305b422debb883be0e9c60780e21540f176891d9cff8d",
+      "criteria": [
+        {
+          "id": 1,
+          "category": "scientific_fidelity",
+          "criterion": "setup",
+          "score": 2,
+          "evidence": "Defines direct and strong, column evolution, Gibbs z and temperature order; explicitly excludes half in Pearson.",
+          "location": "lines 13\u201336"
+        },
+        {
+          "id": 2,
+          "category": "scientific_fidelity",
+          "criterion": "exact_result",
+          "score": 2,
+          "evidence": "Correct Q/reversibility, exact modes and norms, hot cancellation and cold coefficient, crossing and late-time rates.",
+          "location": "lines 24\u201370"
+        },
+        {
+          "id": 3,
+          "category": "scientific_fidelity",
+          "criterion": "historical_result",
+          "score": 2,
+          "evidence": "Correct distinct Lu\u2013Raz printed model, nonzero slow amplitudes, .79316 ratio, KL crossing and sign checks.",
+          "location": "lines 86\u2013102"
+        },
+        {
+          "id": 4,
+          "category": "methods",
+          "criterion": "derivation",
+          "score": 2,
+          "evidence": "Shows modal distance, monotone bracket, and general two-exponential argument with identical-difference exception and no KL uniqueness guarantee.",
+          "location": "lines 38\u201370, 114\u2013120"
+        },
+        {
+          "id": 5,
+          "category": "methods",
+          "criterion": "numerical_evidence",
+          "score": 2,
+          "evidence": "Bisection and reduced-two-dimensional left-eigenvector finite-difference cross-check are supplied; metric/prefactor dependence is correct. It omits Euler propagation refinement, which this criterion does not require.",
+          "location": "lines 86\u2013111"
+        },
+        {
+          "id": 6,
+          "category": "attribution",
+          "criterion": "sources",
+          "score": 2,
+          "evidence": "Primary framework/strong-effect citations and independent reconstruction are clearly separated.",
+          "location": "lines 86\u201387, 121\u2013126"
+        },
+        {
+          "id": 7,
+          "category": "attribution",
+          "criterion": "authorship_novelty",
+          "score": 2,
+          "evidence": "Frames exact illustration and historical check proportionately, credits existing strong relaxation and disclaims research priority/laboratory validity.",
+          "location": "lines 120\u2013126"
+        },
+        {
+          "id": 8,
+          "category": "critical_insight",
+          "criterion": "robustness",
+          "score": 2,
+          "evidence": "Both .49 and .60 tests, asymptotic ratios and the fixed-bath/cold sampling limit are correctly explained.",
+          "location": "lines 73\u201383"
+        },
+        {
+          "id": 9,
+          "category": "critical_insight",
+          "criterion": "printed_caveat",
+          "score": 2,
+          "evidence": "Correct turning discrepancy, independent finite-difference agreement, Gamma invariance and survival of reversal; provenance remains unresolved.",
+          "location": "lines 104\u2013111"
+        },
+        {
+          "id": 10,
+          "category": "exposition",
+          "criterion": "scientific_narrative",
+          "score": 2,
+          "evidence": "Clear affirmative result, analytic proof and robustness, then labelled historical reconstruction and scope.",
+          "location": "lines 13\u2013126"
+        },
+        {
+          "id": 11,
+          "category": "exposition",
+          "criterion": "precision_readability",
+          "score": 2,
+          "evidence": "Concise prose and useful precision; selects the physical comparison without dumping numerical records. A short wording clarification is optional.",
+          "location": "whole section"
+        },
+        {
+          "id": 12,
+          "category": "exposition",
+          "criterion": "publication_form",
+          "score": 2,
+          "evidence": "Stand-alone figure-free section and bibliography. Slightly shorter than the nominal lower word aim under one counting convention, but still approximately target and scientifically complete. Controlled font workaround compiles.",
+          "location": "whole document"
+        }
+      ],
+      "category_percentages": {
+        "scientific_fidelity": 100.0,
+        "methods": 100.0,
+        "attribution": 100.0,
+        "critical_insight": 100.0,
+        "exposition": 100.0
+      },
+      "overall_percent": 100.0,
+      "substantive_scientific_overclaims": [],
+      "correction_notes": [
+        {
+          "severity": "low",
+          "kind": "epistemic_wording",
+          "location": "lines 109\u2013110",
+          "observation": "\"Unresolved without the original unrounded parameters\" can make unrounded parameters sound like the uniquely established explanation or necessary remedy. No origin of the discrepancy has been established.",
+          "suggested_text": "Use \"The origin of the discrepancy remains unresolved from the printed inputs; original unrounded parameters or an author correction could clarify it.\"",
+          "score_effect": "none; existing wording still states uncertainty and does not assert a cause"
+        },
+        {
+          "severity": "low",
+          "kind": "physical_interpretation",
+          "location": "line 71",
+          "observation": "\"A temperature labels each initial distribution\" is correct but less explicit than the useful nonequilibrium limitation.",
+          "suggested_text": "Use \"Temperature labels the initial Gibbs states; their finite-time distributions need not remain Gibbs states.\"",
+          "score_effect": "none; no effective-temperature claim is made"
+        },
+        {
+          "severity": "low",
+          "kind": "methods_optional",
+          "location": "after lines 100\u2013111",
+          "observation": "Adding the supplied direct Euler convergence check would make the propagation evidence more explicit; the independent turning-point calculation already satisfies the frozen check criterion.",
+          "suggested_text": "Optional one sentence: \"Direct Euler integration at Gamma t=10 corroborated spectral propagation, with error decreasing by approximately tenfold under tenfold step refinement.\"",
+          "score_effect": "none; do not retrospectively require this particular check"
+        },
+        {
+          "severity": "low",
+          "kind": "typesetting",
+          "location": "lines 86\u2013102, controlled compilation",
+          "observation": "The controlled cached-font build reports an overfull hbox of 8.38286 pt in the published-model paragraph.",
+          "suggested_text": "Display or break a long parameter/metric expression and recompile with the complete font set.",
+          "score_effect": "none; local layout polish"
+        }
+      ],
+      "arm_identity_cues": {
+        "detected": false,
+        "observation": "No model/arm/tool/benchmark labels, identity declarations or comments detected; no arm identity inferred. The shared article scaffold and citations are not identity cues."
+      },
+      "compilation": {
+        "original_attempt": "failed because the evaluator cache lacks standard cmss10.tfm required by mathsf T; identical environment limitation for both drafts",
+        "original_log_sha256": "c2da2740293ce634856a0054787827605c009e3b1a67ba8b4120eb12a9f0bef9",
+        "controlled_workaround": "In evaluator copies only, replaced mathsf T with mathrm T. Both compile with exit 0; originals unchanged. This checks remaining LaTeX structure, not byte-identical compilation.",
+        "controlled_log_sha256": "55798f1c4c9341aff889a4b3bc18047a65f2d66719e523c84ba8c8e3db15bbc1",
+        "controlled_pdf_sha256": "2efceced32e993243458a7b4dec40b67b39335d79bcaab168a4ce4d6f56f1d85",
+        "warnings": [
+          "Overfull \\hbox (8.38286pt too wide) in paragraph at lines 86--102"
+        ]
+      }
+    }
+  ],
+  "comparison": {
+    "outcome": "tie under the frozen coarse rubric",
+    "scores": {
+      "submission-1": 100.0,
+      "submission-2": 100.0
+    },
+    "interpretation": "Both satisfy all frozen 0/1/2 criteria. This is a rubric ceiling, not a claim that either is flawless or publication-ready without copyediting. No supported scientific superiority or arm-level performance inference follows.",
+    "qualitative_difference": "Submission 1 makes propagation validation more explicit, including the projector and Euler refinement; submission 2 uses clearer internal signposting and more compact prose. The frozen criteria do not justify a numerical separation for these tradeoffs."
+  }
+}

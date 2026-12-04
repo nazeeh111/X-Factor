@@ -1,0 +1,50 @@
+{
+  "scope": "Observed native CLI field test with scripted and independent simulated learners",
+  "checkpoint": {
+    "record": "state.json#/history/1",
+    "release": "B",
+    "evidence_status": "current"
+  },
+  "tutor_decisions": [
+    {
+      "stage": "teachback",
+      "tutor_decision": "repair",
+      "next_stage": "repair"
+    },
+    {
+      "stage": "repair",
+      "tutor_decision": "ready",
+      "next_stage": "transfer"
+    },
+    {
+      "stage": "transfer",
+      "tutor_decision": "ready",
+      "next_stage": "complete"
+    }
+  ],
+  "primary_state_sha256_before_and_after": "7c7960a19b7c501bf02a52f63134d4d0c0bee0dd596b3da422a5fe052a98a04e",
+  "registered_evidence_sha256_before_and_after": {
+    "check.py": "72b9ae7e26aa8dde3371fe321215888615e9a72f28f291b5cc1ea315e78427c7",
+    "data.json": "73da47a47465607ec6e36550a73ea465d1f49cf7bc9b7387cc5634e59d99c0ba",
+    "objective.txt": "9882fda2363551fb0dad3707261702a9f347658a3c6c60c272729f227838cc1a"
+  },
+  "identical_export_sha256": {
+    "manuscript": "53c4ba5e5faafa3764092ddc425b518d9f1ec0fda4676a0fdf7ff774881c5e69",
+    "report": "9dd9c32b1299954bc517b8d086fa3d31e5cf1f19cdd01ff25c94277e4510beaa",
+    "review": "5f750d908463933949886be8ce266365cdc30afb2ef0fe5d7e915dad34b8c0c2",
+    "learn": "3208dafac9808ef2dfbfb90dca7febe8312211ace1c401f4024258b7d1dc28fe",
+    "lesson": "9b4248879fc8ace9d9c1e743fd0e72411b8a49d675badcab67d41ee93f6fd699",
+    "notebook": "ce1260dc40ad727619c01f7502b43ce13a37fb69d354c0695e1d75e86ddb08b6"
+  },
+  "compared_during": [
+    "before practice",
+    "teachback answer saved",
+    "transfer answer saved"
+  ],
+  "normalized_export_field": "notebook export timestamp",
+  "verified_private_permissions": {
+    "directory": "0700",
+    "file": "0600"
+  },
+  "response_cleared_on_completion": true
+}

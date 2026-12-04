@@ -1,0 +1,14 @@
+{
+  "verifier": ["python3", "checker.py", "--xfactor"],
+  "evidence_files": ["checker.py", "exact_witness.json"],
+  "capabilities": {
+    "replicate_lu_raz": {
+      "argv": ["python3", "replicate_lu_raz.py", "--precision", "60"],
+      "description": "Recompute Lu–Raz (2017) Fig. 2 cooling from the published inputs at 60 decimal digits. Return mode rates, initial KL values and a numerical crossing bracket. Uses the fixed bundled source inputs."
+    }
+  },
+  "timeout": 300,
+  "live_research": true,
+  "request_brief": true,
+  "memory": false
+}

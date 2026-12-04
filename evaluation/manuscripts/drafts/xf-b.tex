@@ -1,0 +1,87 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,booktabs}
+\title{Compensated accumulation for signed pulse replays}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\section{Results and Discussion}
+\label{sec:results}
+
+Does compensation reduce count error, and does it recover every exact
+total? On synthetic release B, compensated and ordinary binary64 accumulation respectively match the exact integer sum on 6/8 and 4/8 traces. Their mean absolute errors are 0.25 and 2.75 counts and their maximum absolute errors are 1 and 12 counts. Compensation improves 2 traces, ties 6, and is worse on 0. Compensation is inexact on 2 released traces. The release restores acquisition ordering on S01 and S02 without changing the values or integer totals, superseding release A's 8/8 compensated exact matches.
+
+Each trace contains \(A=2^{54}\), \(-A\), and \(n\) positive unit
+pulses. Define \(U_n\) as a sequence of \(n\) ones. The corrected S01 and
+S02 orders are \((1,A,-A,U_{n-1})\) for \(n=2,4\), respectively.
+S03 and S04 retain \((A,U_n,-A)\) for \(n=8,12\). Controls C01--C04
+use \((A,-A,U_n)\) for \(n=2,4,8,12\). Arbitrary-precision integer
+addition gives the reference \(n\) counts. Both methods start at zero
+and receive the same exactly representable inputs in the listed order.
+Ordinary summation adds each input once. The Kahan-style method
+\cite{kahan1965} starts with \(s=c=0\) and applies
+\[
+  a=c+x,\qquad t=s+a,\qquad c=(s-t)+a,\qquad s=t.
+\]
+Each arithmetic operation rounds separately in binary64 to nearest,
+ties to even. On the registered release B inputs, native binary64 and
+a separate integer implementation of binary64 rounding agreed trace
+by trace. The mean absolute error weights each trace equally.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Absolute errors in counts on the release B traces.}
+  \label{tab:errors}
+  \begin{tabular}{lrr}
+    \toprule
+    Trace & Ordinary & Compensated \\
+    \midrule
+    S01 & 1 & 1 \\
+    S02 & 1 & 1 \\
+    S03 & 8 & 0 \\
+    S04 & 12 & 0 \\
+    C01--C04 (each) & 0 & 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+In S01, adding \(A\) after the first unit gives \(t=A\). The
+compensated update rounds \(1-A\), the midpoint between \(-A\) and
+\(-A+2\), to \(-A\). Adding \(a=A\) then leaves a zero correction.
+The calibration pulses cancel and the last unit leaves both methods
+at one count, against an exact total of two. The same opening loses
+one count in S02. By contrast, the unit pulses in S03 and S04 arrive
+between the calibration pulses, and compensation recovers both totals
+(Table~\ref{tab:errors}).
+
+The order correction shows why replay validation must preserve event
+order. These eight deterministic synthetic traces provide an accuracy
+comparison for the stated orders and rounding rules. Other pulse
+orders, real sensor data, and timing remain untested. For exact net
+counts across all admissible streams, an integer accumulator needs
+enough range for every intermediate total or arbitrary precision.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

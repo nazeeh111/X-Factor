@@ -1,0 +1,18 @@
+{
+  "source": "https://github.com/the-omega-institute/trureturing/pull/17892",
+  "energy_unit": "ln(16)",
+  "bath_inverse_temperature": "1",
+  "energy_multipliers": [0, 1, 2, 64],
+  "bath_base": "1/16",
+  "g": ["0", "1", "2/3", "8/15"],
+  "down_rate_coefficients_for_1_mu_r": [
+    ["47/48", "-1", "-112/25"],
+    ["3/2", "-3/2", "-128/25"],
+    ["31/20", "-15/8", "0"],
+    ["1", "0", "0"],
+    ["3/5", "0", "0"],
+    ["1/10", "0", "0"]
+  ],
+  "initial_hot_base": "1023/1024",
+  "initial_cooler_base": "127/128"
+}

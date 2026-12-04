@@ -20,5 +20,11 @@ jobs:
         run: |
           python3 evaluation/research-progress/replay.py
           python3 evaluation/research-progress/replay_claim.py
+      - name: Reproduce the field investigations
+        run: python3 -B -S evaluation/field-research/replay.py
+      - name: Replay the frozen manuscript and learning practice evidence
+        run: |
+          python3 -B -S evaluation/manuscripts/replay.py
+          python3 -B -S evaluation/learning-practice/replay.py
       - name: Compare Rust and Python certificates
         run: python3 evaluation/performance/native/replay.py --iterations 1

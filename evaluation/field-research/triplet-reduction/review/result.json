@@ -1,0 +1,79 @@
+{
+  "status": "PASS: all mathematical decisions use exact rational arithmetic",
+  "fixture_sha256": "c9ac7497651e954179fd0ca3b6f7470522358bc035b5111f7318b103760efe34",
+  "attribution_from_fixture": "https://github.com/the-omega-institute/trureturing/pull/17892",
+  "rate_count_positive": 12,
+  "minimum_down_rate": "1/10",
+  "spectrum": {
+    "factor": "t(t+1)(t^2+s*t+p)",
+    "s_exact": "3935534105930503382568126466945446425976494534517934712015464973091724800825250249148010479602350819034934101025293303965812440209568916086518823839793677839/857890210517420861293056755744577185812937547426966420027781001750634745361744054869161664768498375765204903450622139609175597029388011266456815298402058240",
+    "p_exact": "125445585840956796966726577367815711731025020021571941454807373144995288989292925974292353839943416836657413105413529784594736258236772185074982802035655236884769051118842128614837474321695895410955340906455120681095655936189314400172203230513999795482465332904044305622410308603276860778020921577894600203317839/23957539495495595148889551144417862481799281763480514268752581808456168046787497316753565425134594385400486532646594039296294056294241360298579732399151430565312889849398629951374836766944272789963906544061807375669669791433784449925882906559454694046608056757397352400956308254847621297865403437485737902080000",
+    "s_approx": 4.587456597222222,
+    "p_approx": 5.23616316544287,
+    "q_minus_one_approx": 1.6487065682206479,
+    "discriminant_approx": 0.10010536962620956,
+    "other_root_brackets": [
+      "(-2.452,-2.451)",
+      "(-2.136,-2.135)"
+    ],
+    "all_four_eigenvalues_distinct_exact": true
+  },
+  "triplets": [
+    {
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "k_approx": 2.4689160844289506,
+      "branch": "k>1",
+      "upper_margin_approx": -0.48080857944139194,
+      "lower_margin_approx": -0.9119734432234432,
+      "both_margins_strictly_negative_exact": true
+    },
+    {
+      "levels": [
+        1,
+        2,
+        4
+      ],
+      "k_approx": 2.0866565294557686,
+      "branch": "k>1",
+      "upper_margin_approx": -0.025203182234432235,
+      "lower_margin_approx": -0.510279304029304,
+      "both_margins_strictly_negative_exact": true
+    },
+    {
+      "levels": [
+        1,
+        3,
+        4
+      ],
+      "k_approx": 1.0860048676081424,
+      "branch": "k>1",
+      "upper_margin_approx": -0.0673921130952381,
+      "lower_margin_approx": -0.0943924565018315,
+      "both_margins_strictly_negative_exact": true
+    },
+    {
+      "levels": [
+        2,
+        3,
+        4
+      ],
+      "k_approx": 0.6588235294117647,
+      "branch": "k<1",
+      "upper_margin_approx": -0.4375,
+      "lower_margin_approx": -0.0625,
+      "both_margins_strictly_negative_exact": true
+    }
+  ],
+  "overlap_H_approx": {
+    "bath": 0.0,
+    "cooler_supplied": 0.48929785675730775,
+    "hot_supplied": 0.4890370868783024,
+    "infinite_temperature_boundary": 0.48894993894993893
+  },
+  "hot_maximum": "proved in 0<beta_in<1 by exact interior-versus-both-endpoints comparison",
+  "proof_scope": "finite-temperature rational witness; no author implementation or formalization audited"
+}

@@ -1,0 +1,86 @@
+{
+  "hot_off_cancellation": {
+    "status": "rejected",
+    "detail": "The exact data do not certify the strong claim.",
+    "evidence": {
+      "outcome": "weak_only",
+      "bath": [
+        "16/21",
+        "4/21",
+        "1/21"
+      ],
+      "cold": [
+        "9/13",
+        "3/13",
+        "1/13"
+      ],
+      "hot": [
+        "10000/17301",
+        "4900/17301",
+        "2401/17301"
+      ],
+      "mode_rates": [
+        "4",
+        "5"
+      ],
+      "chi_squared_weights": {
+        "cold": [
+          "3/5408",
+          "175/5408"
+        ],
+        "hot": [
+          "384/33258289",
+          "8781696/33258289"
+        ]
+      },
+      "initial_hot_minus_cold": "20786756599/89930413456",
+      "slow_cold_minus_hot": "97698195/179860826912",
+      "crossing_log_argument": "126660217/296955",
+      "crossing_log_multiplier": "1/2"
+    }
+  },
+  "hot_beyond_weak_region": {
+    "status": "rejected",
+    "detail": "The exact data do not certify the strong claim.",
+    "evidence": {
+      "outcome": "no_reversal",
+      "bath": [
+        "16/21",
+        "4/21",
+        "1/21"
+      ],
+      "cold": [
+        "9/13",
+        "3/13",
+        "1/13"
+      ],
+      "hot": [
+        "25/49",
+        "15/49",
+        "9/49"
+      ],
+      "mode_rates": [
+        "4",
+        "5"
+      ],
+      "chi_squared_weights": {
+        "cold": [
+          "3/5408",
+          "175/5408"
+        ],
+        "hot": [
+          "3/1568",
+          "121/224"
+        ]
+      },
+      "initial_hot_minus_cold": "8433/16562",
+      "slow_cold_minus_hot": "-45/33124",
+      "crossing_log_argument": null,
+      "crossing_log_multiplier": null
+    }
+  },
+  "nonreversible_column_mutation": {
+    "status": "rejected",
+    "detail": "The generator violates detailed balance at the Gibbs bath."
+  }
+}

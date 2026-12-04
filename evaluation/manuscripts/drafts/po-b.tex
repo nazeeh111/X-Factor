@@ -1,0 +1,41 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,booktabs}
+\title{Compensated accumulation for signed pulse replays}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\section{Results and Discussion}
+\label{sec:results}
+
+On release~B, Kahan-style compensation reduced binary64 accumulation error and recovered the exact count on six of eight synthetic replays. Ordinary left-to-right summation was exact on four. Compensation improved two traces and tied on the other six. Both methods started at zero and processed the same ordered, exactly representable inputs, rounding each operation to nearest with ties to even. The compensated method carries a correction to the next update following Kahan's technique \cite{kahan1965}. With running sum $s$ and initial correction $c=0$, it computes $a=c+x$, $t=s+a$, and $c=(s-t)+a$ before setting $s=t$.
+
+The reference uses independent arbitrary-precision integer addition. Each trace contains a calibration pair of magnitude $A=2^{54}$ counts, so the pair cancels in integer arithmetic and the reference equals the number of positive unit pulses. Table~\ref{tab:trace-totals} reports the totals. The ordinary absolute errors on S01--S04 were 1, 1, 8, and 12 counts. Compensation yielded errors of 1, 1, 0, and 0 counts on these traces. Both methods had zero error on C01--C04. Across the eight equally weighted cases, compensation reduced the mean absolute error from 2.75 to 0.25 counts and the maximum from 12 to 1 count. A separate integer implementation of the binary64 rounding lattice agreed with the native binary64 results on all eight traces.
+
+\begin{table}[htbp]
+\centering
+\caption{Release~B replay totals in counts.}
+\label{tab:trace-totals}
+\begin{tabular}{lrrr}
+\toprule
+Trace & Exact integer & Ordinary & Compensated \\
+\midrule
+S01 & 2 & 1 & 1 \\
+S02 & 4 & 3 & 3 \\
+S03 & 8 & 0 & 8 \\
+S04 & 12 & 0 & 12 \\
+C01 & 2 & 2 & 2 \\
+C02 & 4 & 4 & 4 \\
+C03 & 8 & 8 & 8 \\
+C04 & 12 & 12 & 12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Release~B restores the firing order on S01 and S02 without changing their pulse values or references. In S01, the order is $[1,A,-A,1]$. Adding $A$ to the running sum of one rounds to $A$. The correction update first evaluates $1-A$, which lies midway between $-A$ and $-A+2$ and rounds to $-A$. Adding $A$ then leaves zero correction. The calibration pulses cancel and the last unit pulse brings the computed total to one count against a reference of two. S02 also loses the leading unit. In S03 and S04, the calibration pulses bracket all unit updates. Ordinary summation rounds each unit addition back to $A$, whereas compensation carries the rounding corrections forward and recovers both totals. In the controls, both methods cancel the calibration pair before accumulating the unit pulses.
+
+These deterministic cases show that preserving recorded order matters when validating exact counts. Compensation improves accuracy on this replay set, and the two residual deficits rule out exactness across all supplied traces. For signed integral pulses, integer accumulation with enough range for every intermediate total provides exact net counts.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

@@ -10,6 +10,9 @@ import unittest
 ENGINE = Path(__file__).resolve().parents[1] / "xfactor.py"
 AREAS = ("literature", "status", "overlap")
 SOURCE = "https://example.org/preprint"
+OBJECTIVE_URL = "https://reports.example/recurrence?revision=2&case=positive#theorem-1"
+UNRELATED_URL = "https://reports.example/recurrence?revision=3&case=negative#theorem-2"
+NARROW_OBSERVATION = "Theorem 1 covers positive starting values through 128. Larger values are outside its scope."
 
 
 def assessment(phase="intake", available=True):
@@ -68,6 +71,19 @@ class ResearchProtocol(unittest.TestCase):
     def start(self, steps=8):
         self.engine("start", "Example investigation", "--config", self.config,
                     "--steps", steps, "--run", self.run)
+
+    def start_source(self):
+        objective = self.folder / "objective.txt"
+        objective.write_bytes(f" {OBJECTIVE_URL}\r\n".encode())
+        result = subprocess.run(
+            [sys.executable, str(ENGINE.with_name("research")), "--native", "--learning", "off",
+             "--goal-file", str(objective), "--run", str(self.run)], text=True, capture_output=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        packet = json.loads(result.stdout)
+        self.assertEqual(packet["objective"], objective.read_bytes().decode())
+        self.assertEqual(packet["research_check"]["objective_url"], OBJECTIVE_URL)
+        return packet
 
     def packet(self):
         return json.loads(self.engine("next", self.run).stdout)
@@ -167,6 +183,79 @@ class ResearchProtocol(unittest.TestCase):
         self.assertEqual(packet["research_check"]["latest_intake"]["coverage"]["status"]["status"],
                          "unavailable")
         self.assertEqual(json.loads(self.submit(packet, certificate=42).stdout)["status"], "verified")
+
+    def test_source_intake_rejects_substitution_and_records_narrow_scope(self):
+        first = self.start_source()
+        review = assessment()
+        review["sources"][0]["url"] = UNRELATED_URL
+        denied = self.submit(first, research_check=review, success=False)
+        self.assertIn("exact requested_url", denied.stderr)
+
+        target = dict(status="opened", requested_url=OBJECTIVE_URL, url=UNRELATED_URL)
+        review["objective_source"] = target
+        denied = self.submit(first, research_check=review, success=False)
+        self.assertIn("observed redirect", denied.stderr)
+
+        target["url"] = OBJECTIVE_URL
+        denied = self.submit(first, research_check=review, success=False)
+        self.assertIn("dated intake source", denied.stderr)
+        self.assertEqual(first, self.packet())
+
+        review["sources"].append(dict(review["sources"][0], url=OBJECTIVE_URL,
+                                      version="revision 2", observation=NARROW_OBSERVATION))
+        for altered in (OBJECTIVE_URL.partition("#")[0], OBJECTIVE_URL.replace("revision=2", "revision=3")):
+            target["requested_url"] = altered
+            denied = self.submit(first, research_check=review, success=False)
+            self.assertIn("exact requested_url", denied.stderr)
+        target["requested_url"] = OBJECTIVE_URL
+        result = json.loads(self.submit(first, research_check=review).stdout)
+        self.assertEqual(result["status"], "unresolved")
+        self.assertTrue(result["research_checkpoint"])
+        latest = self.packet()["research_check"]["latest_intake"]
+        self.assertEqual(latest["objective_source"], target)
+        self.assertEqual(latest["sources"][1], review["sources"][1])
+        self.assertIn(NARROW_OBSERVATION, self.engine("report", self.run).stdout)
+
+    def test_source_intake_preserves_reported_redirect_and_version(self):
+        first = self.start_source()
+        review = assessment()
+        redirected = "https://archive.example/recurrence-v2.pdf#page=4"
+        review["sources"][0].update(url=redirected, version="revision 2", observation=NARROW_OBSERVATION)
+        target = dict(status="opened", requested_url=OBJECTIVE_URL, url=redirected,
+                      detail="The requested revision and theorem redirected to the revision 2 PDF, page 4.")
+        self.submit(first, research_check=dict(review, objective_source=target))
+        latest = self.packet()["research_check"]["latest_intake"]
+        self.assertEqual(latest["objective_source"], target)
+        self.assertEqual(latest["sources"], review["sources"])
+
+    def test_source_intake_requires_a_specific_access_limitation(self):
+        first = self.start_source()
+        review = assessment()
+        target = dict(status="unavailable", requested_url=OBJECTIVE_URL)
+        review["objective_source"] = target
+        denied = self.submit(first, research_check=review, success=False)
+        self.assertIn("attempted route and limitation", denied.stderr)
+
+        target["detail"] = "Opened the assigned URL and reached a login page. The revision and theorem are unconfirmed."
+        self.submit(first, research_check=review)
+        checkpoint = self.packet()["research_check"]
+        self.assertIsNone(checkpoint["required"])
+        self.assertEqual(checkpoint["latest_intake"]["objective_source"], target)
+        self.assertEqual(checkpoint["latest_intake"]["sources"], review["sources"])
+
+    def test_saved_source_packet_retains_its_original_contract(self):
+        first = self.start_source()
+        state_path = self.run / "state.json"
+        state = json.loads(state_path.read_text())
+        del state["pending"]["research_check"]["objective_url"]
+        state_path.write_text(json.dumps(state))
+
+        reply = self.submit(first, research_check=assessment())
+        self.assertTrue(json.loads(reply.stdout)["research_checkpoint"])
+        checkpoint = self.packet()["research_check"]
+        self.assertIsNone(checkpoint["required"])
+        self.assertNotIn("objective_source", checkpoint["latest_intake"])
+        self.assertIn("Model-reported intake", self.engine("report", self.run).stdout)
 
     def test_bad_and_stale_source_dates(self):
         self.start()

@@ -1,0 +1,102 @@
+{
+  "interval": {
+    "instance": "ta32js",
+    "operations": 450,
+    "job_precedence_checks": 420,
+    "machine_pair_checks": 6525,
+    "machine_workloads": [
+      1593,
+      1646,
+      1492,
+      1620,
+      1692,
+      1222,
+      1624,
+      1562,
+      1548,
+      1774,
+      1620,
+      1525,
+      1417,
+      1391,
+      1480
+    ],
+    "bottleneck_machines_zero_indexed": [
+      9
+    ],
+    "lower": 1774,
+    "upper": 1783
+  },
+  "negative_controls": [
+    "machine 10 conflict between jobs 0 and 20",
+    "job precedence violated at job 0 step 1",
+    "claimed makespan differs from maximum finish 1783"
+  ],
+  "restriction": {
+    "target": 1782,
+    "only_one_machine_changes": {
+      "tested": 15,
+      "survivors": []
+    },
+    "only_two_machines_change": {
+      "tested": 105,
+      "survivors": [
+        {
+          "machines": [
+            3,
+            5
+          ],
+          "relaxed_floor": 1782
+        },
+        {
+          "machines": [
+            3,
+            11
+          ],
+          "relaxed_floor": 1782
+        },
+        {
+          "machines": [
+            4,
+            10
+          ],
+          "relaxed_floor": 1781
+        },
+        {
+          "machines": [
+            5,
+            10
+          ],
+          "relaxed_floor": 1782
+        },
+        {
+          "machines": [
+            6,
+            10
+          ],
+          "relaxed_floor": 1782
+        },
+        {
+          "machines": [
+            10,
+            11
+          ],
+          "relaxed_floor": 1779
+        }
+      ]
+    }
+  },
+  "search": {
+    "center_makespan": 1783,
+    "depth": 2,
+    "candidates": 95250,
+    "acyclic": 94786,
+    "cyclic": 464,
+    "ties": 1351,
+    "strict_improvements": 0,
+    "best_makespan": 1783,
+    "best_improving_moves": [],
+    "seconds_on_this_run": 9.769
+  },
+  "seconds_on_this_replay": 9.798
+}

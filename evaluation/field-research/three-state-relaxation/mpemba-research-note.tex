@@ -1,0 +1,148 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.91in,top=0.75in,bottom=0.76in]{geometry}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks,
+  pdftitle={A strong Mpemba crossing in a three-state Markov chain}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\raggedbottom
+\newcommand{\sectionline}[1]{\par\medskip{\large\bfseries#1}\par\nopagebreak}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+
+\begin{document}
+{\small Research note \hfill 3 December 2026}\par
+\vspace{5pt}
+{\rule{\linewidth}{0.6pt}}\par
+\vspace{6pt}
+{\LARGE\bfseries A strong Mpemba crossing\\[3pt] in a three-state Markov chain}\par
+\vspace{6pt}
+{\small
+Two Gibbs preparations relax under the same reversible dynamics. In an exact
+three-state example, the initially hotter distribution has no slow-mode component
+and overtakes the colder one once, at
+\(t_*=\tfrac12\log(3197/7)\simeq3.062029\),
+in Pearson chi-square divergence. A separate recomputation of Lu and Raz's
+three-state model reproduces its cooling reversal in relative entropy and finds
+a different turning point from the one reported for the printed inputs.}
+
+\sectionline{Exact strong example}
+
+Take energies \(0,1,2\) in units with \(k_B=1\). Put \(z=e^{-1/T}\) and
+\(p(z)=(1,z,z^2)^{\mathrm T}/(1+z+z^2)\). Use
+\(z_b=1/4,\ z_c=1/3,\ z_h=1/2\) for the bath, colder and hotter preparations,
+so \(T_b<T_c<T_h\) and \(\pi=p(z_b)=(16,4,1)^{\mathrm T}/21\).
+The column-vector equation \(\dot p=Qp\) uses
+\[
+ Q=\frac{1}{84}
+ \begin{pmatrix}-94&284&368\\71&-286&8\\23&2&-376\end{pmatrix}.
+\]
+The columns sum to zero, every off-diagonal entry is positive, and
+\(Q_{ij}\pi_j=Q_{ji}\pi_i\). This gives an irreducible Markov chain with
+stationary Gibbs distribution \(\pi\).
+
+For \(g=(1,-6,8)^{\mathrm T}\), direct multiplication gives
+\(Q=-5(I-P_0)+P_s\), where \(P_0=\pi\mathbf{1}^{\mathrm T}\) and
+\(P_s=(\pi\odot g)g^{\mathrm T}/\sum_i\pi_i g_i^2\).
+The slow and fast decay rates are therefore \(4\) and \(5\). The overlap
+\[
+ g^{\mathrm T}p(z)=\frac{8(z-1/4)(z-1/2)}{1+z+z^2}
+\]
+vanishes at the hot preparation but is nonzero at the colder one.
+Klich et al.\ identified this absence of the slow mode as the strong effect [2].
+
+\sectionline{Crossing and controls}
+
+Detailed balance makes the modes orthogonal in the norm
+\(\|u\|_{\pi^{-1}}^2=\sum_i u_i^2/\pi_i\). Since
+\(\chi^2(p\Vert\pi)=\|p-\pi\|_{\pi^{-1}}^2\), the trajectories give
+\[
+ \chi_h^2(t)=\frac{2}{7}e^{-10t},\qquad
+ \chi_c^2(t)=\frac{3}{5408}e^{-8t}+\frac{175}{5408}e^{-10t}.
+\]
+Their difference is \(e^{-10t}(9591-21e^{2t})/37856\). The bracketed
+factor starts positive and decreases strictly through zero at \(t_*\).
+With two states there is only one decay rate, so the initial ordering of
+these divergences persists.
+
+\smallskip
+{\small
+\begin{tabular}{@{}llp{0.58\linewidth}@{}}
+\toprule
+Hot \(z_h\) & Outcome & Discriminating result at fixed \(Q,z_b,z_c\) \\
+\midrule
+\(1/2\)    & Strong crossing & The hot slow weight vanishes exactly. \\
+\(49/100\) & Weak crossing & The hot slow weight is positive and less than the cold weight. \\
+\(3/5\)    & No crossing & The hot state has larger weights in both modes. \\
+\bottomrule
+\end{tabular}}
+
+\newpage
+\sectionline{Cooling benchmark from the published parameters}
+
+For Lu and Raz's Figure 2 [1], the printed energies are \((0,0.1,0.7)\), the
+barriers are \(B_{12}=1.5,\ B_{13}=0.8,\ B_{23}=1.2\), and
+\((T_b,T_c,T_h)=(0.1,0.42,1.3)\). Equation 3 gives
+\(Q_{ij}=\Gamma\exp[-(B_{ij}-E_j)/T_b]\) for \(i\ne j\) and \(k_B=1\).
+Substituting the stationary Gibbs law into their Eq.~5 gives
+\(\KL(p\Vert\pi)=\sum_i p_i\log(p_i/\pi_i)\).
+
+At time zero we recover divergences \(0.44560446\) (colder) and \(1.23711138\)
+(hotter). Both preparations retain a slow component. The hot-to-cold ratio
+of squared slow-mode norms is \(0.62909787\), which also gives the leading
+asymptotic ratio of relative entropies. Spectral propagation and bisection give
+a reversal in \([8.4317242298,\,8.4317242308]\,\Gamma^{-1}\).
+Poisson uniformization independently reproduces the opposite signs at the
+computed bracket endpoints. Runs using 60 and 90 decimal digits agree.
+The numerical comparison bounds Poisson series truncation and uses rounded
+decimal arithmetic.
+
+\textbf{Turning point from the same inputs.}
+For \(x=e^{-0.1/T}\), the Gibbs overlap with the left slow eigenvector has the
+form \((\ell_0+\ell_1x+\ell_2x^7)/(1+x+x^7)\).
+After normalization, its derivative numerator is approximately
+\[
+ 1+0.12579302\,x^6-5.89217741\,x^7 .
+\]
+It decreases strictly for \(e^{-1}\le x<1\). Its zero gives
+\(T_m\simeq0.40095158\) at both working precisions. Lu and Raz report
+\(T_m\simeq0.418\), where the computed numerator is about \(-0.07411\).
+Both preparations lie above either turning point and give the published
+cooling ordering. This comparison uses the displayed decimal inputs.
+The parameters used to draw the original figure may have had additional
+precision.
+
+\sectionline{Verification and scope}
+
+The portable packet includes inputs, code, and an X Factor trace. Run
+\code{python3 replay.py} from the packet directory. The rational checker
+reconstructs the spectrum and modal projections from the raw generator.
+It accepts the strong witness, rejects the weaker controls as strong
+witnesses, and rejects a mass-preserving mutation that breaks detailed
+balance. The X Factor manuscript export records the current exact
+certificate for the supplied Gibbs quench at attempt~3. The source-parameter crossing
+and turning-point checks are numerical and are reported separately.
+
+The exact time and uniqueness statements concern Pearson chi-square in the
+supplied chain. Experiments on colloidal relaxation [3] and newer
+relative-entropy crossing bounds [4] have different acceptance criteria.
+The active Codex model conducted the research, programmed the checks and
+drafted this note via X Factor. The replay verifies computations and evidence
+hashes, and the source links identify the prior scientific contributions.
+
+\sectionline{References}
+{\small
+[1] Z. Lu and O. Raz, \emph{Proc. Natl. Acad. Sci.} \textbf{114}, 5083--5088
+(16 May 2017). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC5441807/}{Full text and Figure 2}.
+
+[2] I. Klich, O. Raz, O. Hirschberg and M. Vucelja,
+\emph{Phys. Rev. X} \textbf{9}, 021060 (26 June 2019).
+\href{https://doi.org/10.1103/PhysRevX.9.021060}{DOI}.
+
+[3] A. Kumar and J. Bechhoefer, \emph{Nature} \textbf{584}, 64--68 (2020).
+\href{https://doi.org/10.1038/s41586-020-2560-x}{DOI}.
+
+[4] M. A. Taye, \emph{Mpemba effect as an entropy-production race}
+(28 October 2026). \href{https://arxiv.org/abs/2610.40704v1}{arXiv:2610.40704v1}.
+}
+\end{document}

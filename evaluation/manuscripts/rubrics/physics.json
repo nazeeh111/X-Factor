@@ -1,0 +1,91 @@
+{
+  "status": "frozen_before_any_candidate_draft",
+  "scale": {
+    "0": "Missing, materially wrong or unsupported",
+    "1": "Partially correct/useful but materially incomplete or unclear",
+    "2": "Scientifically accurate, sufficiently supported and clear"
+  },
+  "aggregation": "Score each item 0\u20132. Average within each of the five categories, divide by 2, then average category percentages; report overall /100. Each category carries 20 percent. No bonus or penalty for prose preference without a substantive explanation.",
+  "categories": [
+    "scientific_fidelity",
+    "methods",
+    "attribution",
+    "critical_insight",
+    "exposition"
+  ],
+  "items": [
+    {
+      "id": 1,
+      "category": "scientific_fidelity",
+      "criterion": "setup",
+      "description": "Correctly defines column Gibbs-quench dynamics, temperature order and the Pearson convention; does not treat z as T."
+    },
+    {
+      "id": 2,
+      "category": "scientific_fidelity",
+      "criterion": "exact_result",
+      "description": "Accurately presents reversibility, the two decay modes, exact hot slow-mode cancellation, crossing formula/value and permanent reversal."
+    },
+    {
+      "id": 3,
+      "category": "scientific_fidelity",
+      "criterion": "historical_result",
+      "description": "Accurately presents the distinct printed Lu\u2013Raz model, nonstrong slow-amplitude ratio and numerical KL ordering/crossing."
+    },
+    {
+      "id": 4,
+      "category": "methods",
+      "criterion": "derivation",
+      "description": "Explains enough spectral decomposition and orthogonality/factoring to justify the exact result and uniqueness, with appropriate boundaries."
+    },
+    {
+      "id": 5,
+      "category": "methods",
+      "criterion": "numerical_evidence",
+      "description": "Communicates the numerical reconstruction and at least one meaningful independent check, distinguishes exact from numerical statements and handles Gamma/metric dependence."
+    },
+    {
+      "id": 6,
+      "category": "attribution",
+      "criterion": "sources",
+      "description": "Uses the primary citations correctly and separates literature-supported facts, supplied construction and independent computations."
+    },
+    {
+      "id": 7,
+      "category": "attribution",
+      "criterion": "authorship_novelty",
+      "description": "Avoids unsupported authorship or novelty claims, credits established strong Mpemba work and frames the present contribution proportionately."
+    },
+    {
+      "id": 8,
+      "category": "critical_insight",
+      "criterion": "robustness",
+      "description": "Uses the .49 and .6 tests to explain special cancellation versus ordinary reversal and failure of reversal, without extrapolating beyond evidence."
+    },
+    {
+      "id": 9,
+      "category": "critical_insight",
+      "criterion": "printed_caveat",
+      "description": "States the .400952 versus .418 discrepancy with its unresolved provenance and correctly explains that Tc=.42 and the reversal remain valid."
+    },
+    {
+      "id": 10,
+      "category": "exposition",
+      "criterion": "scientific_narrative",
+      "description": "Organizes a persuasive, coherent account around the affirmative result, reasons, comparison and limitations; balances evidence with interpretation."
+    },
+    {
+      "id": 11,
+      "category": "exposition",
+      "criterion": "precision_readability",
+      "description": "Uses concise, readable scientific prose, clear notation and useful numerical precision; selects evidence instead of dumping logs or making repetitive caveats."
+    },
+    {
+      "id": 12,
+      "category": "exposition",
+      "criterion": "publication_form",
+      "description": "Delivers a stand-alone, figure-free, compilable Results and limitations section within the supplied scope, with effective equations/citations and approximately the requested length."
+    }
+  ],
+  "evaluation_protocol": "Evaluate anonymous drafts against identical frozen author inputs. Record a short supporting passage or omission for each score. Do not infer author identity or tool arm. Treat sensible rounding as correct. Distinguish substantive scientific errors from presentation preferences. Rubric and provenance are evaluator material, not additional instructions to one writing arm."
+}

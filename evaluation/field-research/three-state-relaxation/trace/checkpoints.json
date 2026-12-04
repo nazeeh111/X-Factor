@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "artifact": "Scientific checkpoints; excludes host conversation records",
+  "objective": "Mpemba effect in Markovian relaxation",
+  "exact_check": "exact-check.json",
+  "numerical_benchmark": "numerical-benchmark.json",
+  "input_sha256": {
+    "checker.py": "2b333f131ee33612f03ccfea0fe1ceaa2b056e27b797595591fcbb194351a067",
+    "config.json": "dc97ad24279446782ba83611ca682ae77c2bb9fdd148e88eef3baf0fa28d308b",
+    "control-results.json": "d54c52dd21af06d73b5ad7e142206f5dbdfc9ae14f7bf14c1d589a2049ee8086",
+    "exact-result.json": "499ca2660062ed1d525289968451ea5091d15fdf5109d7a39752b43ca5b3ba72",
+    "exact_witness.json": "b4a3541dd048fcd3b17de08920823fa2a8cd8dfc9d57303ca6742b6ffeba9d8c",
+    "lu-raz-result-90.json": "49376e8aa028f88b45335f10993c1ac8434ec56367b95946179d98fa7f3d826a",
+    "lu-raz-result.json": "4aca6e50f5131f0116894b0c7bbf15337d0ca59965c790b3b372617a58045efd",
+    "lu-raz-turning-point-90.json": "ed414b2c95c2a248a76145657b70d4892f346a6f44706a7bf8170d0b5e39ad52",
+    "lu-raz-turning-point.json": "d09bf25d6ee0583061dcdc3d65a3386bf91f30a71519b6cce13d9746720496ac",
+    "lu_raz_fig2.json": "6863ce59b65ac6d5b68fa6c2dfa4104c885f8e1f3a223d75673900b74ae577aa",
+    "replicate_lu_raz.py": "55d687144ac0b39c602eba44f05a39324c4ab6446e6acfd291db3fe280014e93",
+    "turning_point_lu_raz.py": "d0a062afab3d5cbc7dbb03867b2e0477abf7297e107b7db6a7d6401ab56538a1"
+  },
+  "replay_scope": "Independent numerical replay and a separately authored optional engine contract check. Neither reconstructs the original host conversation."
+}

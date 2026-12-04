@@ -1,0 +1,35 @@
+# Practice from a checked result
+
+Ask the native X Factor host to practice a finding with you. The host offers one short prediction or teach-back, reads your reasoning, and gives feedback tied to the actual checker record. A gap or expressed uncertainty leads to a simpler prerequisite exercise. A supported response leads to a new problem that uses the idea in a different situation. You can stop after any feedback and resume later. In transfer, the prompt supplies the problem facts and leaves you to choose which idea applies.
+
+The session starts only after you agree to save your practice locally. This choice applies whether scheduled lessons are off, throughout, end, or both. Choose the [regular lesson](passes.md#replay-and-work-at-your-pace) for a read-only replay. Practice needs a current primary finding marked verified, partial, or conditional, or a current supplementary claim from an investigation that remains open. Changed registered evidence blocks feedback and continuation until the evidence is checked again. If the checked basis changes, clear the old practice session and start from the new record.
+
+LearnHarness ties quiz answers to particular questions and uses the responses to adapt its teaching. Its practice pathway separately reveals a worked solution at feedback time. The 1unarzDev fork uses concluded practice encounters as input to later review scheduling. X Factor uses the current research checkpoint and the latest practice step for local continuity. Tutor feedback describes the submitted response. It measures no retention or mastery. [LearnHarness architecture](https://github.com/amosblomqvist/learnharness/blob/main/docs/architecture.md#teaching-and-practice) · [LearnHarness teaching methodology](https://github.com/amosblomqvist/learnharness/blob/main/docs/teaching-methodology.md) · [Fork review design](https://github.com/1unarzDev/learn_harness/blob/main/docs/review-plan.md)
+
+## Native host handoff
+
+Run `python3 integrations/passes.py practice RUN` to see the learner-facing step. If the caller chooses local practice, run this sequence. Each JSON input accepts a filename or `-` for stdin.
+
+| Command arguments after `practice RUN` | What the host does |
+| --- | --- |
+| `--start-local` | Read the tutor packet and author one exercise from the finding, certificate, and exact checker scope. Add `--claim ID` to use a supplementary receipt under `RUN/claim-checks/`. |
+| `--exercise -` | Send `question_id`, `concept`, `intuition`, `question`, and a private `rubric`. Present only the learner packet's intuition and question. Leave intuition empty in transfer. |
+| `--answer -` | Send the current `question_id`, the learner's opportunity to explain in `response`, and boolean `uncertain`. An uncertain learner can submit an empty response. Read the tutor packet privately. |
+| `--feedback -` | Send the same `question_id`, a `decision` of `ready` or `repair`, learner-facing `feedback`, and a `focus` for the next reasoning step. Point to the relevant checker condition or use a fresh check when warranted. |
+| `--continue` | After the learner chooses to continue, request the next exercise. A supported transfer completes the session. |
+| `--handoff` | Recover a pending tutor packet after interruption. |
+| `--forget` | Remove the saved practice session, including any saved answer. |
+
+A session stores the active exercise, response and feedback in `RUN/.learner-practice/session.json` with owner-only permissions. Advancing discards the prior response and retains the concept and focus for the next prompt. The practice command uses local committed research snapshots and writes only in its private directory. Normal research, peer memory, manuscript packets, and notebooks read their usual research records. The tutor handoff is private and can carry the submitted response. Keep it out of exports and run logs.
+
+## Verify the interaction
+
+Run the replay from the repository root.
+
+```sh
+python3 -m unittest discover -s tests -p test_practice.py -v
+```
+
+The replay starts with the route plug-in's checked minimum cost of 7. The simulated learner treats a cost-8 route as proof of a minimum. The alternate-certificate checker rejects the violated bound from B to T. Tutor feedback sends the learner to a single-edge inequality, then to an uncued parcel-routing problem with revised costs. The learner's route and edge labels verify on that second data set at cost 9. The replay checks all four schedules, evidence drift, supplementary practice, response privacy, and byte-identical primary run state during practice. [Checked route plug-in](../examples/plug-in/README.md) · [Executable replay](../tests/test_practice.py)
+
+The synthetic signed-pulse field test follows a rounding misconception through prerequisite work and an uncued transfer. It compares the manuscript and other research exports while answers are saved privately. [Signed-pulse field test and replay](../evaluation/learning-practice/README.md)

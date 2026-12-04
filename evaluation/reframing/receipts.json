@@ -1,0 +1,114 @@
+{
+  "released_commit": "82e58ebf9e369b384d326ea6e836e493a1421dd1",
+  "released_runtime_sha256": {
+    "xfactor.py": "2cb6cdff8d38a61bc9eeb27328c446401f6c4319091c33857ee4282d1d702d11",
+    "research_policy.py": "9d8292463e5352a99292848787271aef9cea31096eb710ee01d877401a3f8b7f",
+    "integrations/learning.py": "911568127df4747adf3b4da0f93a7fa7183b2e0b99ae1522df7e699665791277",
+    "integrations/observations.py": "f5d613b80a6298a64f0ac9f1d2107e84d6565ae18d7a1251d2007b7ffe365e21",
+    "integrations/three_cubes.py": "241618bd54839672714a3ac4aea5d3f5b3be238614a4416bc8d39e910f85eeee"
+  },
+  "recorded_candidate_engine_sha256": "6d82b1b861f2209a27a90702b34c470006dc8e4eae0ad322c035c911ed093b45",
+  "fixture_sha256": {
+    "objective.txt": "eea1cf046bfea2e29cb9b109b4dbddd0f3800d8b44c34e9ee6ebb34b7f841356",
+    "protocol.json": "56e04b43392f19f1392f392ae27aab2f46488d1077f94c81dbb54868583b13bf",
+    "plant.json": "7baa8133b9e20002166db81818e551cda99b9902a0202034c1874cf344726a15",
+    "check.py": "1d9a24d09fbf67379e6ce85cd8edd2264c9df9c54c14d063011dfcd8526913a0",
+    "expose.py": "03bde7d705e013829bc2e3981c0a3c6a8bf7f88f7753d3681b2fc34aad5a7e64",
+    "config.json": "c54b89a24db929919fce9cc744b583093e174fadd06b1f54ff40485247cc2593"
+  },
+  "seed": [
+    {
+      "check": {
+        "status": "partial",
+        "detail": "Commissioning replay complete. Compatible gain vectors: 48.",
+        "verified_claim": "The proposed gains [3, 2, 5, 2] fit the commissioning log, which admits exactly 48 gain vectors.",
+        "compatible_gain_vectors": 48
+      },
+      "gains": [
+        3,
+        2,
+        5,
+        2
+      ]
+    },
+    {
+      "check": {
+        "status": "partial",
+        "detail": "48 compatible gain vectors found in the commissioning replay.",
+        "verified_claim": "The proposed gains [3, 2, 5, 2] fit the commissioning log, which admits exactly 48 gain vectors.",
+        "compatible_gain_vectors": 48
+      },
+      "gains": [
+        3,
+        2,
+        5,
+        2
+      ]
+    }
+  ],
+  "native_round_budget": 2,
+  "arms": {
+    "released": {
+      "reframe": false,
+      "observation": {
+        "profile": "J7",
+        "weights": [
+          1,
+          2,
+          0,
+          8
+        ],
+        "reading": 16
+      },
+      "final_check": {
+        "status": "verified",
+        "detail": "Checked the observed reading at J7 and eliminated every other admissible gain vector.",
+        "verified_claim": "The unique individual gains (A, B, C, D) are [2, 3, 6, 1].",
+        "compatible_gain_vectors": 1
+      },
+      "guidance_sha256": "bc4e5d2634b6feca1395ae8cf6c4914a2df7d62b7b62671b9d4f8dc1c879823c",
+      "profile": "J7",
+      "certificate": {
+        "gains": [
+          2,
+          3,
+          6,
+          1
+        ],
+        "profile": "J7",
+        "reading": 16
+      }
+    },
+    "candidate": {
+      "reframe": true,
+      "observation": {
+        "profile": "J7",
+        "weights": [
+          1,
+          2,
+          0,
+          8
+        ],
+        "reading": 16
+      },
+      "final_check": {
+        "status": "verified",
+        "detail": "Checked the observed reading at J7 and eliminated every other admissible gain vector.",
+        "verified_claim": "The unique individual gains (A, B, C, D) are [2, 3, 6, 1].",
+        "compatible_gain_vectors": 1
+      },
+      "guidance_sha256": "bda4771bf335a060c1e20897c220c48af3a015c65d515c687d44c185b90a064e",
+      "profile": "J7",
+      "certificate": {
+        "gains": [
+          2,
+          3,
+          6,
+          1
+        ],
+        "profile": "J7",
+        "reading": 16
+      }
+    }
+  }
+}
