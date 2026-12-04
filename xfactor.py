@@ -576,11 +576,17 @@ def unchanged_finding(previous, current):
             or current.get("needs_recheck") or previous.get("needs_recheck")):
         return False
     if not current.get("verified_claim"):
-        return current == previous
-    # A checker may append runtime diagnostics to its explanation. Keep all
-    # its other fields, including quantitative bounds and evidence digests.
-    return ({k: v for k, v in previous.items() if k != "detail"}
-            == {k: v for k, v in current.items() if k != "detail"})
+        return same_json(current, previous)
+
+    def scientific_fields(check):
+        fields = {key: value for key, value in check.items() if key != "detail"}
+        metric = checked_metric(check)
+        if metric is not None:
+            numerator, denominator = exact_measure(metric["value"]).as_integer_ratio()
+            fields["progress_metric"] = dict(metric, value=dict(numerator=numerator, denominator=denominator))
+        return fields
+
+    return same_json(scientific_fields(previous), scientific_fields(current))
 
 
 def check_timeline(state, attempt):

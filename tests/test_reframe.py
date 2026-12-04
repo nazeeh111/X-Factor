@@ -69,6 +69,18 @@ class ReframeTests(unittest.TestCase):
                 previous = dict(self.finding, **{field: value})
                 self.assertNotIn("reframe", self.packet(previous, current))
 
+    def test_repeated_exact_metric_uses_its_value_and_preserves_other_checker_fields(self):
+        def measured(value, **other):
+            metric = dict(name="loss", scope="fixed observations", direction="min", value=value)
+            return dict(self.finding, progress_metric=metric, **other)
+
+        half = measured(dict(numerator=1, denominator=2))
+        same = measured(dict(numerator=2, denominator=4))
+        self.assertIn("reframe", self.packet(half, same))
+        self.assertNotIn("reframe", self.packet(half, measured(dict(numerator=1, denominator=3))))
+        self.assertNotIn("reframe", self.packet(measured(1, assumptions={"mask": True}),
+                                                  measured(1, assumptions={"mask": 1})))
+
     def test_legacy_findings_keep_exact_equality_rule(self):
         for status in ("partial", "conditional"):
             with self.subTest(status=status):
