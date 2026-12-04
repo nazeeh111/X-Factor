@@ -23,3 +23,9 @@ python3 audit/grade.py
 ```
 
 The archive includes the preregistration, shared inputs, timestamped witnesses and both search implementations. Its README gives the commands to recompute the deeper exclusion, gap constructions and native research receipts. The historical native replay uses revision `d2eac802f29c1787022478df6b4bd4107797acd7`. The frozen verifier would classify a 149-point valid set as partial progress; neither arm reached that case.
+
+For the direct researcher’s original search commands, recreate its working filename first. From the extracted `arms/u` directory, run:
+
+```sh
+cp deposits/61e999ea65037ac46f8bf25b8776f94d9fef22e49ed4aa4778ffe5fc55a215c6.json single.json
+```
