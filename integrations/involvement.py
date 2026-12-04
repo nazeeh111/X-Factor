@@ -5,8 +5,11 @@ import re
 
 MODES = ("autonomous", "updates", "consult")
 REQUEST = {
-    "question": "One concise decision that would materially change the next research test or route.",
-    "choices": [{"id": "short-id", "label": "A distinct feasible action within the existing scope"}],
+    "question": "What would you like the remaining measurement to tell you?",
+    "choices": [
+        {"id": "repeat", "label": "Repeat the first measurement to see how consistently it holds"},
+        {"id": "new-case", "label": "Measure a second case to see whether the finding carries over"},
+    ],
 }
 
 
@@ -45,10 +48,10 @@ def proposal(value):
     return dict(question=question.strip(), choices=result)
 
 
-def offer(state, request_id, proposed, basis):
+def offer(state, request_id, proposed, basis, matches):
     for answer in state.get("operator_decisions", {}).values():
-        if (not answer.get("expired") and answer.get("basis") == basis
-                and proposed["question"] == answer["question"] and proposed["choices"] == answer["choices"]):
+        if (not answer.get("expired") and proposed["question"] == answer["question"]
+                and proposed["choices"] == answer["choices"] and matches(answer)):
             return
     state["pending_decision"] = dict(proposed, id=request_id + "-decision", basis=basis)
 
@@ -59,14 +62,14 @@ def current_answer(state):
                  if answer["attempt"] == len(state["history"]) and not answer.get("expired")), None)
 
 
-def expire(state, basis):
+def expire(state, matches):
     changed = False
     pending = waiting(state)
-    if pending and pending.get("basis") != basis:
+    if pending and not matches(pending):
         state.pop("pending_decision")
         changed = True
     answer = current_answer(state)
-    if answer and answer.get("basis") != basis:
+    if answer and not matches(answer):
         answer["expired"] = True
         changed = True
     return changed

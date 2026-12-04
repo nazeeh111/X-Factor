@@ -8,9 +8,9 @@ import unittest
 
 ENGINE = Path(__file__).resolve().parents[1] / "xfactor.py"
 OBJECTIVE = "Check the registered sample with an exact independent test."
-DECISION = {"question": "Which authorized test should take the remaining round?", "choices": [
-    {"id": "enumerate", "label": "Enumerate the four measured cases"},
-    {"id": "reduce", "label": "Reduce the sample to its two symmetric cases"},
+DECISION = {"question": "What would you like the remaining sample check to show?", "choices": [
+    {"id": "enumerate", "label": "Check each case so I can see the four individual results"},
+    {"id": "reduce", "label": "Group the symmetric cases so I can understand their shared pattern"},
 ]}
 
 
@@ -64,7 +64,7 @@ class ResearchInvolvement(unittest.TestCase):
         reply = self.reply(request, decision=DECISION)
         handoff, stderr = self.cli("submit", "-", payload=reply)
         self.assertEqual((handoff["status"], handoff["completed"]), ("awaiting_decision", 1))
-        self.assertIn("waiting for an operator decision", stderr)
+        self.assertIn("Waiting for your choice.", stderr)
         decision = handoff["decision"]
         self.assertEqual(decision["choices"], DECISION["choices"])
         saved = self.path.read_bytes()
@@ -78,7 +78,7 @@ class ResearchInvolvement(unittest.TestCase):
             self.assertNotEqual(self.command("drive", self.run_dir, *flags).returncode, 0)
         self.assertEqual(self.path.read_bytes(), saved)
 
-        chosen, _ = self.cli("drive", "--decide", decision["id"], "enumerate")
+        chosen = json.loads(subprocess.check_output([*handoff["resume_argv"], "enumerate"], text=True))
         self.assertEqual(chosen["operator_decision"]["choice"], DECISION["choices"][0])
         self.assertEqual(chosen["objective"], OBJECTIVE)
         self.assertIn("existing permissions", chosen["instructions"])
@@ -89,6 +89,15 @@ class ResearchInvolvement(unittest.TestCase):
         following, _ = self.cli("next")
         self.assertNotIn("operator_decision", following)
         self.assertNotIn("decision", json.loads(self.path.read_bytes())["history"][0]["response"])
+
+    def test_model_packet_example_can_be_rendered_by_a_host(self):
+        self.start("consult")
+        request, _ = self.cli("next")
+        example = request["consultation"]
+        handoff, _ = self.cli("submit", "-", payload=self.reply(request, decision=example))
+        self.assertEqual(handoff["status"], "awaiting_decision")
+        self.assertEqual(handoff["decision"]["choices"], example["choices"])
+        self.assertEqual(handoff["decision"]["question"], example["question"])
 
     def test_external_model_stops_and_retries_the_answered_round(self):
         model = self.root / "model.py"
@@ -137,6 +146,48 @@ print(json.dumps(dict(status=status, detail="Checked independently.")))
         self.assertEqual(retried["operator_decision"]["choice"], DECISION["choices"][1])
         self.assertEqual(self.cli("drive", *flags), (finished, ""))
         self.assertEqual(len(log.read_text().splitlines()), 3)
+
+    def test_later_packets_recover_only_the_latest_applicable_preference(self):
+        outcome = self.root / "verdict.json"
+        check = dict(status="partial", verified_claim="Two samples passed.", detail="Counted independently.",
+                     assumptions=["calibrated"])
+        outcome.write_text(json.dumps(check))
+        checker = ("import json, sys; from pathlib import Path; reply=json.load(sys.stdin)['response']; "
+                   "assert not {'decision', 'operator_decision', 'previous_operator_decision'} & reply.keys(); "
+                   "print(Path('verdict.json').read_text())")
+        self.start("consult", steps=6, verifier=[sys.executable, "-c", checker])
+        first, _ = self.cli("next")
+        question, _ = self.cli("submit", "-", payload=self.reply(first, certificate={}, decision=DECISION))
+        first_id = question["decision"]["id"]
+        second, _ = self.cli("drive", "--decide", first_id, "enumerate")
+        self.cli("submit", "-", payload=self.reply(second, certificate={}))
+        third, _ = self.cli("next")
+        self.assertNotIn("operator_decision", third)
+        self.assertEqual(third["previous_operator_decision"], second["operator_decision"])
+        self.assertEqual(self.cli("next")[0], third)
+        quiet, _ = self.cli("drive", "--involvement", "updates")
+        self.assertNotIn("previous_operator_decision", quiet)
+        third, _ = self.cli("drive", "--involvement", "consult")
+        follow_up = dict(DECISION, question="What should the next set of samples show?")
+        question, _ = self.cli("submit", "-", payload=self.reply(
+            third, certificate={}, decision=follow_up, previous_operator_decision=third["previous_operator_decision"]))
+        second_id = question["decision"]["id"]
+        fourth, _ = self.cli("drive", "--decide", second_id, "reduce")
+        self.assertNotIn("previous_operator_decision", fourth)
+        self.cli("submit", "-", payload=self.reply(fourth, certificate={}))
+        fifth, _ = self.cli("next")
+        self.assertEqual(fifth["previous_operator_decision"], fourth["operator_decision"])
+        self.assertNotEqual(first_id, fifth["previous_operator_decision"]["id"])
+
+        outcome.write_text(json.dumps(dict(check, assumptions=["uncalibrated"])))
+        self.cli("recheck", "--attempt", "3")
+        self.assertNotEqual(self.command("submit", self.run_dir, "-", payload=self.reply(fifth)).returncode, 0)
+        revised, _ = self.cli("next")
+        self.assertNotEqual(revised["request_id"], fifth["request_id"])
+        self.assertNotIn("operator_decision", revised)
+        self.assertNotIn("previous_operator_decision", revised)
+        history = json.loads(self.path.read_bytes())["history"]
+        self.assertTrue(all("previous_operator_decision" not in item["response"] for item in history))
 
     def test_switching_away_from_consult_releases_the_pause(self):
         self.start("consult")
@@ -210,6 +261,41 @@ print(json.dumps(dict(status=status, detail="Checked independently.")))
         next_packet, _ = self.cli("next")
         self.assertEqual(next_packet["previous"][-1]["check"]["verified_claim"], check["verified_claim"])
         self.assertNotIn("operator_decision", next_packet)
+
+    def test_revised_scientific_terms_expire_a_choice(self):
+        sample = self.root / "sample"
+        sample.write_text("fixed measurement")
+        outcome = self.root / "verdict.json"
+        checker = "from pathlib import Path; print(Path('verdict.json').read_text())"
+        for field in ("assumptions", "progress_metric", "feasible"):
+            with self.subTest(field=field):
+                self.run_dir = self.root / field
+                self.path = self.run_dir / "state.json"
+                metric = dict(name="loss", scope="sample", direction="min",
+                              value=dict(numerator=1, denominator=2))
+                baseline = dict(status="conditional", detail="First measurement.", verified_claim="Bound found.",
+                                assumptions={"mode": 1}, progress_metric=metric, feasible=True)
+                outcome.write_text(json.dumps(baseline))
+                self.start("consult", verifier=[sys.executable, "-c", checker], evidence_files=[sample.name])
+                packet, _ = self.cli("next")
+                reply = self.reply(packet, certificate={}, decision=DECISION)
+                handoff, _ = self.cli("submit", "-", payload=reply)
+                decision_id = handoff["decision"]["id"]
+                equivalent = dict(baseline, detail="Replayed measurement.",
+                                  progress_metric=dict(metric, value=dict(numerator=2, denominator=4)))
+                outcome.write_text(json.dumps(equivalent))
+                self.assertEqual(self.cli("recheck")[0]["progress_metric"], equivalent["progress_metric"])
+                self.assertEqual(self.cli("status")[0]["decision"]["id"], decision_id)
+                if field == "progress_metric":
+                    self.cli("drive", "--decide", decision_id, "reduce")
+                revised = dict(assumptions={"mode": True}, feasible=False,
+                               progress_metric=dict(metric, value=dict(numerator=1, denominator=3)))
+                outcome.write_text(json.dumps(dict(equivalent, **{field: revised[field]})))
+                self.cli("recheck", "--attempt", "1")
+                self.assertEqual(self.cli("status")[0]["status"], "active")
+                refused = self.command("drive", self.run_dir, "--decide", decision_id, "reduce")
+                self.assertNotEqual(refused.returncode, 0)
+                self.assertNotIn("operator_decision", self.cli("next")[0])
 
     def test_configuration_change_expires_pending_choice(self):
         _, decision_id, _ = self.partial_consultation()

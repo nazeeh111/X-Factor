@@ -26,8 +26,8 @@ MODES = {"learning": learning.MODES, "involvement": involvement.MODES}
 QUESTIONS = {
     "learning": ("How would you like to learn during research?",
                  ("Off (just the result)", "Throughout (as we go)", "At the end", "Both")),
-    "involvement": ("How involved would you like to be in research decisions?",
-                    ("Let X Factor run independently", "Send me updates", "Ask me about consequential choices")),
+    "involvement": ("How involved would you like to be in the research?",
+                    ("Let X Factor run independently", "Send me updates", "Ask me when you need me to choose")),
 }
 
 
@@ -115,6 +115,9 @@ def ask(name):
         answers.update({"just the result": "off", "results only": "off",
                         "as we go": "throughout", "as work progresses": "throughout",
                         "as we go and at the end": "both", "as work progresses and at the end": "both"})
+    else:
+        answers.update({"ask me about consequential choices": "consult",
+                        "consult me on consequential decisions": "consult"})
     while True:
         print(f"Choose 1–{len(choices)} or type a choice [{choices[0]}]: ", end="", file=sys.stderr, flush=True)
         answer = input().strip().casefold()
@@ -229,7 +232,7 @@ def main():
                               help="Project-relative skill discovery directory (default: .agents/skills)")
     registration.add_argument("--host", choices=HOST_SKILLS, help=argparse.SUPPRESS)
     parser.add_argument("--learning", choices=MODES["learning"], help="Teaching schedule for new investigations")
-    parser.add_argument("--involvement", choices=MODES["involvement"], help="Research participation for new investigations")
+    parser.add_argument("--involvement", choices=MODES["involvement"], help="Work independently (autonomous), send updates (updates), or ask when you need me to choose (consult)")
     args = parser.parse_args()
     project = args.project or preference_root(Path.cwd()) or Path.cwd()
     folder = HOST_SKILLS[args.host].parent if args.host else args.skills_dir

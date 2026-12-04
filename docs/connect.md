@@ -2,7 +2,7 @@
 
 ## Set up X Factor in a project
 
-To install from the public repository, give the repository URL to your coding host and ask it to install X Factor in the current project. Before running setup for someone in chat, check the existing project preferences. Ask only about missing preferences. Establish when they want explanations and when they want to participate in decisions. Pass their choices to setup in the same call. For a new project, place the checkout at `.x-factor/engine` so the terminal invocation below works. [X Factor repository](https://github.com/nazeeh111/X-Factor)
+To install from the public repository, give the repository URL to your coding host and ask it to install X Factor in the current project. Before running setup for someone in chat, check the existing project preferences. Ask only about missing preferences. Ask when they want explanations and how involved they want to be in the research. Pass their choices to setup in the same call. For a new project, place the checkout at `.x-factor/engine` so the terminal invocation below works. [X Factor repository](https://github.com/nazeeh111/X-Factor)
 
 ```sh
 mkdir -p .x-factor
@@ -18,7 +18,14 @@ For an offline setup with a trusted checkout already available, run its local se
 python3 /path/to/X-Factor/integrations/setup.py --project /path/to/project
 ```
 
-The first terminal setup asks two independent questions. You can enter a number, a displayed choice such as “At the end”, or its mode name. Select a teaching schedule of `off`, `throughout`, `end`, or `both`. Select research participation of `autonomous`, `updates`, or `consult`. Consultation pauses to ask about consequential choices within the investigation. For unattended setup, the defaults are `off` and `autonomous`. A host that has already collected the choices can pass both flags in one call.
+The first terminal setup asks two questions. You can enter a number, the displayed choice, or its mode name.
+
+- **When do you want explanations?** Choose just the result (`off`), as we go (`throughout`), at the end (`end`), or both (`both`).
+- **How involved would you like to be?** Let X Factor work independently (`autonomous`), send you progress updates (`updates`), or send updates and ask when it needs you to choose (`consult`).
+
+With “Ask me when you need me to choose,” X Factor handles routine work and pauses when your preference would change what it tries next. For example, “Both designs fit. Which matters more to you, a faster response or using less memory?”
+
+Unattended setup defaults to `off` and `autonomous`. A host that has already collected your choices can pass both flags in one call.
 
 ```sh
 python3 .x-factor/engine/integrations/setup.py --project . --learning end --involvement updates
@@ -28,7 +35,7 @@ The first interactive investigation also asks both questions and saves the answe
 
 Project setup verifies the local registration and saves your choices. To run research with live inference, use the active model in your coding host or supply a working model command below. Model access and authentication come from that existing setup.
 
-In a fresh host trial, the agent installed from an offline mirror, saved **results only** and **consult**, and paused when two feasible designs required the owner to choose a priority. Six independent checker controls passed. A second run kept the two preferences and started without the earlier decision. The three user replies in this trial were simulated. [Trial receipt](../evaluation/journeys/results/project-setup.json) · [Repeatable setup tests](../tests/test_setup.py)
+In a fresh host trial, the agent installed from an offline mirror, saved the `off` and `consult` settings, and paused when two feasible designs required the owner to choose a priority. Six independent checker controls passed. A second run kept the two preferences and started without the earlier decision. The three user replies in this trial were simulated. [Trial receipt](../evaluation/journeys/results/project-setup.json) · [Repeatable setup tests](../tests/test_setup.py)
 
 For a native investigation with a verifier configuration, use `./research --native --config verifier.json --run research-runs/first --goal-file objective.txt`. The verifier, its working directory, and its evidence files come from the configuration. An explicitly configured model command requires its own transport choice.
 

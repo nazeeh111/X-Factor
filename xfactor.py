@@ -277,6 +277,7 @@ def latest_check(state, snapshots=None):
 
 
 def decision_basis(state, check):
+    """Return the stored digest and a predicate for decisions issued against this finding."""
     check = check or {}
     evidence_files = state["config"].get("evidence_files", [])
     inputs = check.get("evidence_sha256", {})
@@ -291,7 +292,18 @@ def decision_basis(state, check):
     if check.get("status") in {"partial", "conditional"} and not check.get("verified_claim"):
         premise["detail"] = check["detail"]
     revision = len(state.get("configuration_history", []))
-    return hashlib.sha256(json.dumps([revision, premise, inputs], sort_keys=True).encode()).hexdigest()
+    basis = hashlib.sha256(json.dumps([revision, premise, inputs], sort_keys=True).encode()).hexdigest()
+
+    def matches(decision):
+        if decision.get("basis") != basis:
+            return False
+        # The issuing attempt also preserves conditions and measurements omitted
+        # from the stored digest, including in saved runs from earlier releases.
+        attempt = decision.get("attempt", len(state["history"]))
+        original = state["history"][attempt - 1]["check"]
+        return original is check or same_json(scientific_fields(original), scientific_fields(check))
+
+    return basis, matches
 
 
 def expire_decision(root, state, current=None):
@@ -299,7 +311,8 @@ def expire_decision(root, state, current=None):
         return False
     if current is None:
         current = latest_check(state)
-    if not involvement.expire(state, decision_basis(state, current)):
+    _, matches = decision_basis(state, current)
+    if not involvement.expire(state, matches):
         return False
     packet = state["pending"] or {}
     if "operator_decision" in packet and involvement.answer_for_next_packet(state) is None:
@@ -577,16 +590,18 @@ def unchanged_finding(previous, current):
         return False
     if not current.get("verified_claim"):
         return same_json(current, previous)
-
-    def scientific_fields(check):
-        fields = {key: value for key, value in check.items() if key != "detail"}
-        metric = checked_metric(check)
-        if metric is not None:
-            numerator, denominator = exact_measure(metric["value"]).as_integer_ratio()
-            fields["progress_metric"] = dict(metric, value=dict(numerator=numerator, denominator=denominator))
-        return fields
-
     return same_json(scientific_fields(previous), scientific_fields(current))
+
+
+def scientific_fields(check):
+    fields = dict(check)
+    if check.get("verified_claim"):
+        fields.pop("detail", None)
+    metric = checked_metric(check)
+    if metric is not None:
+        numerator, denominator = exact_measure(metric["value"]).as_integer_ratio()
+        fields["progress_metric"] = dict(metric, value=dict(numerator=numerator, denominator=denominator))
+    return fields
 
 
 def check_timeline(state, attempt):
@@ -849,6 +864,22 @@ def reframe_attempts(state, recent, saved_check, snapshots):
     return None
 
 
+def previous_operator_decision(state, saved_check, snapshots):
+    if involvement.mode(state) != "consult":
+        return None
+    answer = next(reversed(state.get("operator_decisions", {}).values()), None)
+    if not answer or answer.get("expired") or answer["attempt"] >= len(state["history"]):
+        return None
+    check, owner = saved_check(answer["attempt"])
+    if owner is not state:
+        return None
+    effective = current_evidence(check, owner, snapshots)
+    _, matches = decision_basis(state, effective)
+    if matches(answer):
+        return {key: answer[key] for key in ("id", "question", "choice")}
+    return None
+
+
 def history_context(root, state, snapshots):
     history = state["history"]
     saved_check = attempt_checks(state)
@@ -873,14 +904,14 @@ def history_context(root, state, snapshots):
             break
     progress = progress_context(root, state, saved_check, snapshots)
     reframe = reframe_attempts(state, recent, saved_check, snapshots)
-    return recent, earlier, retained, progress, reframe
+    return recent, earlier, retained, progress, reframe, previous_operator_decision(state, saved_check, snapshots)
 
 
 def outdated_packet(state, recorded):
     packet = state["pending"]
     if not packet:
         return False
-    recent, earlier, retained, progress, reframe = recorded
+    recent, earlier, retained, progress, reframe, previous_decision = recorded
     previous = packet.get("previous", [])
     prior = state.get("preflight", {}).get("check")
     if prior and packet.get("prior_recheck", {}).get("check") != current_evidence(prior, state):
@@ -888,6 +919,7 @@ def outdated_packet(state, recorded):
     return (research_policy.pending_expired(packet)
             or ("consultation" in packet) != (involvement.mode(state) == "consult")
             or packet.get("operator_decision") != involvement.answer_for_next_packet(state)
+            or packet.get("previous_operator_decision") != previous_decision
             or [(r["check"], r.get("revised_from"), r.get("historical_check")) for r in previous]
             != [(r["check"], r.get("revised_from"), r.get("historical_check")) for r in recent]
             or any(packet.get(key) != progress.get(key) for key in ("checked_progress", "recheck_candidate"))
@@ -911,7 +943,7 @@ def prompt(root, state):
         save(root / "state.json", state)
     snapshots = {}
     recorded = history_context(root, state, snapshots)
-    recent, earlier, retained, progress, reframe = recorded
+    recent, earlier, retained, progress, reframe, previous_decision = recorded
     refreshing = (outdated_packet(state, recorded) and not (root / "response.json").exists())
     scoped = claim_check_previews(root, state, snapshots)
     live = state["config"].get("live_research") is True
@@ -923,6 +955,8 @@ def prompt(root, state):
         packet = dict(state["pending"], **scoped)
         # A checkpointed response keeps its request ID while its verifier retries.
         if (root / "response.json").exists():
+            if not previous_decision:
+                packet.pop("previous_operator_decision", None)
             packet["previous"] = recent
             if live:
                 for attempt, entry in enumerate(recent, max(1, len(history) - 3)):
@@ -1013,14 +1047,20 @@ def prompt(root, state):
     if involvement.mode(state) == "consult":
         packet["consultation"] = involvement.REQUEST
         packet["instructions"] += (
-            " When only the caller can resolve a consequential research fork, include decision with a short "
-            "question and 2 to 4 distinct choices with id and label. Offer feasible routes within the original "
-            "objective and existing permissions. Continue independently when the evidence can resolve the fork.")
+            " Choose research methods yourself. Include decision only when an unanswered user preference "
+            "would change what you investigate next. Ask one plain question about that tradeoff. Give 2 to 4 "
+            "choices with id and label. Each label should say what the user would learn or gain within the "
+            "original objective and existing permissions. The consultation field illustrates the format.")
     if answer := involvement.answer_for_next_packet(state):
         packet["operator_decision"] = answer
         packet["instructions"] += (
             " Apply the operator's choice to the research direction within the original objective and existing "
             "permissions. Use independent evidence for all scientific conclusions.")
+    elif previous_decision:
+        packet["previous_operator_decision"] = previous_decision
+        packet["instructions"] += (
+            " The previous_operator_decision records an earlier preference in this run. Use it when still "
+            "relevant. Its original choice grants no new permissions or evidence.")
     state["pending"] = packet
     save(root / "state.json", state)
     return dict(packet, **scoped)
@@ -1216,7 +1256,7 @@ def malformed_round(root, state, packet, failure):
 
 
 def research_response(response):
-    annotations = {"learning_note", "decision", "operator_decision"}
+    annotations = {"learning_note", "decision", "operator_decision", "previous_operator_decision"}
     if not response.keys() & annotations:
         return response
     return {key: value for key, value in response.items() if key not in annotations}
@@ -1310,7 +1350,7 @@ def submit(root, state, reply, origin="host submission"):
     state["status"] = after_check(state, check)
     if consulting and involvement.mode(state) == "consult" and state["status"] == "active":
         if proposed := involvement.proposal(reply.get("decision")):
-            involvement.offer(state, request, proposed, decision_basis(state, check))
+            involvement.offer(state, request, proposed, *decision_basis(state, check))
     save(root / "state.json", state)
     path.unlink()
     return check
@@ -1353,13 +1393,16 @@ def show_update(state, *, recheck=None):
         milestones.append(f"recorded {pathway['mode']} pathway")
     if state["status"] == "exhausted":
         milestones.append("attempt budget exhausted")
-    if recheck is None and involvement.waiting(state):
-        milestones.append("waiting for an operator decision")
-    if milestones:
+    waiting = recheck is None and involvement.waiting(state)
+    if milestones or waiting:
         label = "Recheck of attempt" if recheck is not None else "Attempt"
         try:
-            message = f"X Factor {label} {len(history)} — " + ", ".join(milestones)
-            print(message if message.endswith((".", "?", "!", "…")) else message + ".", file=sys.stderr, flush=True)
+            message = ", ".join(milestones)
+            if message and not message.endswith((".", "?", "!", "…")):
+                message += "."
+            if waiting:
+                message = (message + " Waiting for your choice.").strip()
+            print(f"X Factor {label} {len(history)} — {message}", file=sys.stderr, flush=True)
         except OSError:
             pass
 
@@ -1404,7 +1447,7 @@ def drive(root, state, checkpoint):
     return None
 
 
-def main(argv=None):
+def main(argv=None, *, return_external_decision=False):
     parser = argparse.ArgumentParser(prog="xfactor.py", description=__doc__)
     sub = parser.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("start")
@@ -1520,9 +1563,11 @@ def main(argv=None):
                 if state["status"] != "active":
                     show_lesson(root, state, "recap")
             decision = involvement.waiting(state)
-            if (decision and decision["id"] == reply.get("request_id", "") + "-decision"
-                    and decision["basis"] == decision_basis(state, latest_check(state))):
-                result = None
+            if decision and decision["id"] == reply.get("request_id", "") + "-decision":
+                check = latest_check(state)
+                _, matches = decision_basis(state, check)
+                if matches(decision):
+                    result = None
         elif args.cmd == "report":
             print("# Investigation\n\n" + state["objective"])
             print("\nRun status: " + ("awaiting_decision" if involvement.waiting(state) else state["status"]))
@@ -1661,7 +1706,9 @@ def main(argv=None):
         if result is None:
             if decision := involvement.waiting(state):
                 result = dict(run=str(root), status="awaiting_decision", completed=len(state["history"]),
-                              steps=state["steps"], decision={key: decision[key] for key in ("id", "question", "choices")})
+                              steps=state["steps"], decision={key: decision[key] for key in ("id", "question", "choices")},
+                              resume_argv=[sys.executable, str(Path(__file__).resolve()), "drive", str(root),
+                                           "--decide", decision["id"]])
             else:
                 result = dict(run=str(root), status=state["status"], completed=len(state["history"]),
                               steps=state["steps"], latest=latest_check(state, snapshots), **claim_check_previews(root, state, snapshots))
@@ -1671,6 +1718,9 @@ def main(argv=None):
                 result.setdefault("objective", state["objective"])
                 if (result.get("latest") or {}).get("needs_recheck") and (saved := recorded_check(state))["status"] == "unresolved":
                     result["historical_latest"] = observations.assessment_preview(observations.assessment(saved))
+        if (return_external_decision and args.cmd == "drive" and involvement.waiting(state)
+                and (state["config"].get("model") or "prompt_model" in state["config"])):
+            return result
         print(json.dumps(result, indent=2, ensure_ascii=False))
 
 

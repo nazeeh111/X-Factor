@@ -5,6 +5,7 @@ from contextlib import redirect_stdout
 import json
 import os
 from pathlib import Path
+import shlex
 import shutil
 import subprocess
 import sys
@@ -19,8 +20,53 @@ from xfactor import configuration, main as engine_main
 HERE = Path(__file__).resolve().parent
 RUNS = Path.cwd() / "research-runs"
 
-def core(*args):
-    engine_main(list(map(str, args)))
+def core(*args, **options):
+    return engine_main(list(map(str, args)), **options)
+
+
+def shell_argument(value):
+    if value.isprintable():
+        return shlex.quote(value)
+    # Keep control characters in unusual paths off the terminal, even when copied into a shell.
+    return "$'" + "".join(f"\\x{byte:02x}" for byte in os.fsencode(value)) + "'"
+
+
+def ask_decision(decision):
+    print(decision["question"], file=sys.stderr)
+    choices = decision["choices"]
+    answers = {choice["label"].casefold(): choice["id"] for choice in choices}
+    numbers = {str(n): choice["id"] for n, choice in enumerate(choices, 1)}
+    numbered = numbers.keys().isdisjoint(answers)
+    for number, choice in enumerate(choices, 1):
+        bullet = f"{number}." if numbered else "•"
+        print(f"  {bullet} {choice['label']}", file=sys.stderr)
+    prompt = "Type a listed answer: "
+    if numbered:
+        answers.update(numbers)
+        prompt = f"Choose 1–{len(choices)} or type a listed answer: "
+    while True:
+        print(prompt, end="", file=sys.stderr, flush=True)
+        answer = input().strip().casefold()
+        if answer in answers:
+            return answers[answer]
+        print("Please choose one of the listed answers.", file=sys.stderr)
+
+
+def drive(run, *overrides):
+    interactive = (sys.stdin.isatty() and sys.stderr.isatty() and sys.stdout.isatty()
+                   and "--decide" not in overrides)
+    while handoff := core("drive", run, *overrides, return_external_decision=interactive):
+        decision = handoff["decision"]
+        try:
+            choice = ask_decision(decision)
+        except (EOFError, KeyboardInterrupt) as stop:
+            resume = f"{shell_argument(str(HERE / 'research'))} --resume {shell_argument(handoff['run'])}"
+            print(f"\nQuestion saved. To answer later, run {resume}", file=sys.stderr)
+            if isinstance(stop, KeyboardInterrupt):
+                raise
+            print(json.dumps(handoff, indent=2))
+            return
+        overrides = ("--decide", decision["id"], choice)
 
 def main():
     if sys.argv[1:2] == ["--setup"]:
@@ -37,7 +83,7 @@ def main():
     p.add_argument("--steps", type=int, help="Maximum model rounds (default 4)")
     p.add_argument("--learning", choices=MODES, help="Learning schedule. A new interactive run asks once.")
     p.add_argument("--involvement", choices=INVOLVEMENT_MODES,
-                   help="Choose hands-off research, progress updates, or consultation at consequential decisions")
+                   help="Work independently, send updates, or ask me which research step to take")
     p.add_argument("--decide", nargs=2, metavar=("DECISION_ID", "CHOICE"),
                    help="Answer a pending research decision on resume")
     transport = p.add_mutually_exclusive_group()
@@ -59,7 +105,7 @@ def main():
             overrides += ["--involvement", a.involvement]
         if a.decide:
             overrides += ["--decide", *a.decide]
-        core("drive", a.resume, *overrides)
+        drive(a.resume, *overrides)
         return
     if a.decide:
         p.error("--decide answers an existing --resume RUN decision")
@@ -131,8 +177,8 @@ def main():
     with redirect_stdout(None):
         core("start", "--config", config, "--steps", a.steps or 4, "--run", run, "--learning", learning,
              "--involvement", involvement, *model, *args)
-    print(f"Run directory: {run.resolve()}", file=sys.stderr)
-    core("drive", run)
+    print(f"Run directory: {shell_argument(str(run.resolve()))}", file=sys.stderr)
+    drive(run)
 
 if __name__ == "__main__":
     try:
