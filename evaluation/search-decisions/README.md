@@ -1,4 +1,15 @@
-# Does earlier feedback change the next discovery?
+# Direct research and X Factor on two open problems
+
+Direct research produced the smallest convolution bound by less than two ten-billionths. On the matrix problem, all three investigators found the same determinant up to transposition. The revised loop retained better earlier witnesses in a controlled test, but it did not beat direct research on either scientific endpoint.
+
+## Matched results
+
+| Verified endpoint | Direct research | Released X Factor | Revised loop |
+| --- | ---: | ---: | ---: |
+| 37-bin convolution bound, lower is better | 1.5223530023866 | 1.5223530024688 | 1.5223530025785 |
+| Order-23 Toeplitz determinant divided by 2²², higher is better | 596,461,294 | 596,461,294 | 596,461,294 |
+
+The first row is rounded for display. Ranking uses [exact fractions](results.json). The second row is an exact integer rescaling shared by every 23-by-23 sign determinant. All six investigators submitted within their windows. Scientific setup and searches ran on one shared host with a single worker per investigator. No human supplied scientific decisions during the windows.
 
 Two specialists selected and checked the problems independently of the framework developer. The task identities were withheld until the [candidate was frozen](https://github.com/nazeeh111/X-Factor/commit/5abcc30ccc82e76c9f02b42dbe1d8c8eefd08585). Each problem had three fresh investigators using the same model, high reasoning effort and a five-minute allowance. Direct research could write code, save witnesses, and change methods. The two X Factor investigators used their assigned native workflow.
 
@@ -9,15 +20,6 @@ The LABS100 researcher spent a long round exploring one incumbent's neighborhood
 Other ties had different causes. Both telemetry investigators reached the exact optimum. Both sorting-network investigators excluded the same fixed prefix while leaving unrestricted alternatives open. On the cube graph, a counting lemma made deeper work in the existing family productive. These observations motivated an early feasibility test before an expensive search. They give no basis for switching methods merely because several attempts failed. [Prior scientific comparisons](../research-progress/README.md)
 
 A separate replay tested the loss of a good candidate across rounds. With lower-is-better checked residuals `8, 5, 6, 7, 8, 9, 10, 10`, the released next packet displayed `8, 9, 10, 10`. The candidate located attempt 2 at 5 and withdrew the comparison when the source data changed. This establishes a retrieval improvement; the research comparison below tests scientific outcomes.
-
-## Matched results
-
-| Verified endpoint | Direct research | Released X Factor | Revised loop |
-| --- | ---: | ---: | ---: |
-| 37-bin convolution bound, lower is better | 1.5223530023866 | 1.5223530024688 | 1.5223530025785 |
-| Order-23 Toeplitz determinant divided by 2²², higher is better | 596,461,294 | 596,461,294 | 596,461,294 |
-
-The first row is rounded for display. Ranking uses [exact fractions](results.json). The second row is an exact integer rescaling shared by every 23-by-23 sign determinant. All six investigators submitted within their windows. Scientific setup and searches ran on one shared host with a single worker per investigator. No human supplied scientific decisions during the windows.
 
 ## What the evidence supports
 
