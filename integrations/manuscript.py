@@ -93,8 +93,11 @@ def finding(check, response, record, *, role):
                   record=record, evidence_status=evidence_status, evidence_sha256=fingerprints)
     if role in {"primary", "best_comparable"} and check.get("verifier_scope") in {"claim", "objective"}:
         result["verifier_scope"] = check["verifier_scope"]
-    if statement is not None and response.get("certificate") is not None:
-        result["certificate"] = response["certificate"]
+    if statement is not None:
+        if "assumptions" in check:
+            result["assumptions"] = check["assumptions"]
+        if response.get("certificate") is not None:
+            result["certificate"] = response["certificate"]
     return result
 
 
@@ -109,6 +112,8 @@ def historical_finding(history, locator, check, statement):
                   evidence_sha256=check.get("evidence_sha256", {}))
     if check.get("verifier_scope") in {"claim", "objective"}:
         result["verifier_scope"] = check["verifier_scope"]
+    if "assumptions" in check:
+        result["assumptions"] = check["assumptions"]
     return result
 
 
@@ -170,8 +175,6 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
         best.pop("detail")
         best.update(metric=saved["progress_metric"], certificate=submission["certificate"],
                     source_ids=refs(submission.get("sources", [])))
-        if "assumptions" in saved:
-            best["assumptions"] = saved["assumptions"]
 
     question_sources = refs(config.get("sources", [])) + refs(brief.get("sources", []))
     _, intake, pending, reviews = research_policy.current(state)

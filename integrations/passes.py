@@ -296,21 +296,15 @@ def compare(state, check, basis, proposal):
         return {"decision": "retain", "detail": "The trusted verifier could not recheck the baseline."}
     statement = baseline.get("verified_claim")
     unit, cost = complexity(baseline)
-    if (baseline["status"] != "verified" or baseline.get("evidence_sha256") != check["evidence_sha256"]
-            or not isinstance(statement, str) or not statement.strip() or statement != check.get("verified_claim")
-            or (unit, cost) != complexity(check)):
+    if (baseline["status"] != "verified" or not isinstance(statement, str) or not statement.strip()
+            or xfactor.changed_check_fields(check, baseline) or (unit, cost) != complexity(check)):
         return {"decision": "retain", "detail": "The trusted verifier did not supply a matching baseline and complexity measure."}
     try:
         result = xfactor.verify(state, revised)
     except (OSError, ValueError, subprocess.SubprocessError):
         return {"decision": "retain", "detail": "The trusted verifier could not check the replacement."}
     new_unit, new_cost = complexity(result)
-    comparable = (
-        result["status"] == "verified"
-        and result.get("evidence_sha256") == baseline["evidence_sha256"]
-        and result.get("verified_claim") == statement
-        and new_unit == unit
-    )
+    comparable = new_unit == unit and not xfactor.changed_check_fields(baseline, result)
     receipt = {
         "basis": basis,
         "baseline_check": baseline,

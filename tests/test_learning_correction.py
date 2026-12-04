@@ -171,6 +171,32 @@ class LearningCorrection(unittest.TestCase):
         self.assertEqual(packet["checkpoint_record"], "state.json#/rechecks/0")
         self.assertNotIn("correction", packet)
 
+    def test_worked_answer_explains_a_premise_change_at_constant_result(self):
+        checker = self.work / "check.py"
+        checker.write_text(CHECKER.replace("print(json.dumps(finding))",
+            "finding['assumptions'] = [Path('premise.txt').read_text()]\nprint(json.dumps(finding))"))
+        prior = "Old operating envelope"
+        current = "Corrected operating envelope"
+        premise = self.work / "premise.txt"
+        premise.write_text(prior)
+        config = json.loads(self.config.read_text())
+        config["evidence_files"].append(premise.name)
+        self.config.write_text(json.dumps(config))
+        self.start("off")
+        premise.write_text(current)
+        rechecked = self.command("xfactor.py", "recheck", self.run)
+        self.assertEqual(rechecked.stderr, "")
+        state = self.state.read_bytes()
+        hidden = self.command("integrations/passes.py", "lesson", self.run).stdout
+        self.assertNotIn(prior, hidden)
+        self.assertNotIn(current, hidden)
+        lesson = self.command("integrations/passes.py", "lesson", self.run, "--answers").stdout
+        worked = lesson.split("**Worked guidance**", 1)[1]
+        self.assertIn(prior, worked)
+        self.assertIn(current, worked)
+        self.assertEqual(worked.count("The full sum is 9."), 1)
+        self.assertEqual(self.state.read_bytes(), state)
+
     def test_revalidation_distinguishes_input_changes_from_verdict_changes(self):
         self.start("end")
         self.rows.write_text("[3, 2, 4]")

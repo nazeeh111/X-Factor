@@ -174,6 +174,7 @@ def start(args, root):
         raise ValueError("--native requires a configuration without a model or prompt_model command")
     if args.prompt_model is not None:
         cfg.pop("model", None)
+        cfg.pop("prompt_workdir", None)
         cfg["prompt_model"] = json.loads(args.prompt_model)
     goal = args.objective
     if args.goal_file:
@@ -271,8 +272,8 @@ def current_evidence(check, state, snapshots=None):
     return check
 
 
-def latest_check(state):
-    return current_evidence(recorded_check(state), state)
+def latest_check(state, snapshots=None):
+    return current_evidence(recorded_check(state), state, snapshots)
 
 
 def decision_basis(state, check):
@@ -620,8 +621,12 @@ def check_timeline(state, attempt):
 
 def changed_check_fields(before, after):
     """Differences in verdict, statement, scope or registered evidence for the same candidate."""
-    return [field for field in ("status", "verified_claim", "verifier_scope", "evidence_sha256")
-            if before.get(field) != after.get(field)]
+    changed = [field for field in ("status", "verified_claim", "verifier_scope", "evidence_sha256")
+               if before.get(field) != after.get(field)]
+    if ("assumptions" in before) != ("assumptions" in after) or (
+            "assumptions" in before and not same_json(before["assumptions"], after["assumptions"])):
+        changed.append("assumptions")
+    return changed
 
 
 def attempt_checks(state):
@@ -835,10 +840,9 @@ def recent_checks(state, saved_check=None, snapshots=None):
     return recent
 
 
-def history_context(root, state):
+def history_context(root, state, snapshots):
     history = state["history"]
     saved_check = attempt_checks(state)
-    snapshots = {}
     recent = recent_checks(state, saved_check, snapshots)
     older = history[:-4]
     earlier = []
@@ -893,10 +897,11 @@ def prompt(root, state):
         raise ValueError("run is " + state["status"])
     if expire_decision(root, state):
         save(root / "state.json", state)
-    recorded = history_context(root, state)
+    snapshots = {}
+    recorded = history_context(root, state, snapshots)
     recent, earlier, retained, progress = recorded
     refreshing = (outdated_packet(state, recorded) and not (root / "response.json").exists())
-    scoped = claim_check_previews(root)
+    scoped = claim_check_previews(root, snapshots)
     live = state["config"].get("live_research") is True
     if live:
         # Related evidence can drift or become private while this request is pending.
@@ -1030,12 +1035,9 @@ def verify(state, response):
     return check
 
 
-def claim_check_current(record):
-    hashes = record["check"]["evidence_sha256"]
-    try:
-        return hashes == evidence_snapshot(verification_root(record), list(hashes))
-    except (OSError, ValueError):
-        return False
+def claim_check_current(record, snapshots=None):
+    check = record["check"]
+    return isinstance(check.get("evidence_sha256"), dict) and current_evidence(check, record, snapshots) is check
 
 
 def check_claim(root, state, args):
@@ -1082,18 +1084,20 @@ def check_claim(root, state, args):
     return dict(record, source=str(path))
 
 
-def claim_check_previews(root):
+def claim_check_previews(root, snapshots=None):
     sources = sorted((root / "claim-checks").glob("*.json"),
                      key=lambda path: (path.stat().st_mtime_ns, path.name), reverse=True)
     if not sources:
         return {}
+    if snapshots is None:
+        snapshots = {}
     recent = []
     for path in sources[:6]:
         record = read_record(path)
         check = record["check"]
         item = dict(scope=record["scope"], attempt=record["attempt"],
                     request_id=record["response"]["request_id"], source=str(path))
-        if claim_check_current(record):
+        if claim_check_current(record, snapshots):
             claim = check["verified_claim"]
             item.update(status=check["status"], verified_claim=claim[:800])
             if len(claim) > 800:
@@ -1170,7 +1174,7 @@ def submit(root, state, reply, origin="host submission"):
         raise ValueError("A research decision is pending. Use drive --decide or change the involvement mode.")
     if not state["pending"] or request != state["pending"]["request_id"]:
         raise ValueError("stale or missing request_id")
-    if not (root / "response.json").exists() and outdated_packet(state, history_context(root, state)):
+    if not (root / "response.json").exists() and outdated_packet(state, history_context(root, state, {})):
         prompt(root, state)
         raise ValueError("the request evidence or intake changed; retrieve the refreshed request")
     brief = validate_response(response)
@@ -1325,8 +1329,8 @@ def drive(root, state, checkpoint):
     return None
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(argv=None):
+    parser = argparse.ArgumentParser(prog="xfactor.py", description=__doc__)
     sub = parser.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("start")
     p.add_argument("objective", nargs="?")
@@ -1361,7 +1365,7 @@ def main():
             p.add_argument("--certificate", type=Path, required=True)
         if name == "extend":
             p.add_argument("steps", type=int)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     root = args.run.resolve()
     if args.cmd == "start":
         root.mkdir(parents=True, exist_ok=True)
@@ -1387,7 +1391,7 @@ def main():
                 checkpoint.unlink()
         result = None
         drive_due = True
-        current = latest_check(state)
+        current = latest_check(state) if state["status"] == "verified" or args.cmd in {"report", "recheck"} else None
         if args.cmd != "submit" and expire_decision(root, state, current):
             save(path, state)
         if args.cmd == "drive" and args.decide:
@@ -1577,15 +1581,17 @@ def main():
             except (OSError, ValueError, KeyError, subprocess.SubprocessError):
                 show_lesson(root, state, "recap", stop="Research stopped on an error. Resume from the saved checkpoint when resolved.")
                 raise
+        # Share live file digests only within this summary, after any tool or verifier returned.
+        snapshots = {}
         if result is None:
             if decision := involvement.waiting(state):
                 result = dict(run=str(root), status="awaiting_decision", completed=len(state["history"]),
                               steps=state["steps"], decision={key: decision[key] for key in ("id", "question", "choices")})
             else:
                 result = dict(run=str(root), status=state["status"], completed=len(state["history"]),
-                              steps=state["steps"], latest=latest_check(state), **claim_check_previews(root))
+                              steps=state["steps"], latest=latest_check(state, snapshots), **claim_check_previews(root, snapshots))
         if args.cmd == "status" or (args.cmd in {"submit", "drive", "next"} and state["status"] != "active"):
-            result.update(progress_context(root, state))
+            result.update(progress_context(root, state, snapshots=snapshots))
             if "latest" in result and args.cmd in {"drive", "next", "status"}:
                 result.setdefault("objective", state["objective"])
                 if (result.get("latest") or {}).get("needs_recheck") and (saved := recorded_check(state))["status"] == "unresolved":

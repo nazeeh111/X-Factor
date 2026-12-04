@@ -68,10 +68,12 @@ def correction(state, attempt, check):
         new = check.get("evidence_sha256", {})
 
         def record(locator, finding):
-            return {"locator": locator, "finding": {
-                key: excerpt(finding[key], 500)
-                for key in ("status", "detail", "verified_claim", "verifier_scope") if key in finding
-            }}
+            preview = {key: excerpt(finding[key], 500)
+                       for key in ("status", "detail", "verified_claim", "verifier_scope") if key in finding}
+            if "assumptions" in fields and "assumptions" in finding:
+                premises = json.dumps(finding["assumptions"], ensure_ascii=False, sort_keys=True)
+                preview["assumptions"] = excerpt(premises, 500) + ("…" if len(premises) > 500 else "")
+            return {"locator": locator, "finding": preview}
 
         changed_inputs = sum(old.get(name) != new.get(name) for name in old.keys() | new.keys())
         return {"before": record(before, earlier), "after": record(after, check),
@@ -94,6 +96,13 @@ def correction_exercise(comparison):
         return f"{finding['status']}{scope}. {finding['detail']}{statement}"
 
     answer = f"Earlier assessment — {summary(before)} Latest recheck — {summary(after)}"
+    if "assumptions" in comparison["changed_fields"]:
+        premises = (f"Earlier premises — {before.get('assumptions', 'unspecified')}. "
+                    f"Current premises — {after.get('assumptions', 'unspecified')}.")
+        if set(comparison["changed_fields"]) <= {"assumptions", "evidence_sha256"}:
+            answer = f"{premises} Current assessment — {summary(after)}"
+        else:
+            answer += " " + premises
     count = comparison["changed_inputs"]
     if count:
         answer += f" {count} registered input{'s' if count != 1 else ''} changed between the records."

@@ -182,6 +182,47 @@ else:
         self.assertNotIn("best_comparable", stale)
         self.assertEqual(stale["literature"]["exact_claim_reviews"], [])
 
+    def test_conditional_findings_carry_the_checker_premises_on_each_revision(self):
+        premises = self.directory / "premises.json"
+        initial = ["Both trajectories have zero forcing."]
+        corrected = ["Both trajectories have identical forcing."]
+        premises.write_text(json.dumps(initial))
+        checker = self.directory / "gain.py"
+        checker.write_text(
+            "import json, sys\nfrom pathlib import Path\n"
+            "gain = json.load(sys.stdin)['response']['certificate']\n"
+            "print(json.dumps(dict(status='conditional', detail='Registered scalar servo', "
+            "verified_claim=f'The difference gain is {gain}.', "
+            "assumptions=json.loads(Path('premises.json').read_text()), "
+            "progress_metric=dict(name='gain', scope='scalar servo', direction='min', value=gain))))\n")
+        self.start(objective="Minimize the difference gain.",
+                   verifier=[sys.executable, checker.name], evidence_files=[checker.name, premises.name])
+        first = self.submit(certificate=1)
+        self.submit(certificate=2)
+        supplement = self.directory / "supplement.json"
+        supplement.write_text(json.dumps(dict(request_id=first, certificate=3)))
+        self.cli("xfactor.py", "check-claim", self.run_dir, "--attempt", "1",
+                 "--config", self.config, "--certificate", supplement)
+
+        original = json.loads(self.export("--prior-attempt", "1"))
+        for finding in (original["primary"], original["best_comparable"], original["supplementary"][0],
+                        original["prior_findings"][0]):
+            self.assertEqual(finding["assumptions"], initial)
+        premises.write_text(json.dumps(corrected))
+        stale = json.loads(self.export())
+        self.assertNotIn("best_comparable", stale)
+        for finding in (stale["primary"], stale["supplementary"][0]):
+            self.assertIsNone(finding["statement"])
+            self.assertNotIn("assumptions", finding)
+        self.cli("xfactor.py", "recheck", self.run_dir)
+        current = json.loads(self.export())
+        self.assertEqual(current["primary"]["statement"], original["primary"]["statement"])
+        self.assertEqual(current["primary"]["assumptions"], corrected)
+        historical, = current["primary_revisions"]
+        self.assertEqual(historical["assumptions"], initial)
+        self.assertIn("assumptions", historical["changed_fields"])
+        self.assertNotIn("certificate", historical)
+
     def test_registered_input_drift_and_removal_withdraw_the_checked_statement(self):
         self.start()
         self.submit(certificate=CERTIFICATE)

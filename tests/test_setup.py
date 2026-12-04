@@ -110,6 +110,13 @@ class ProjectSetup(unittest.TestCase):
         self.assertNotIn("Choose a listed number", output)
         self.assertEqual(setup.project_preferences(self.project), {"learning": "end", "involvement": "updates"})
 
+    def test_learning_menu_accepts_project_and_first_run_wording(self):
+        for text, mode in (("Just the result", "off"), ("Results only", "off"), ("As we go", "throughout"),
+                           ("As work progresses", "throughout"), ("As we go and at the end", "both"),
+                           ("As work progresses and at the end", "both")):
+            with self.subTest(text=text), patch("builtins.input", side_effect=[text]), patch("sys.stderr"):
+                self.assertEqual(setup.ask("learning"), mode)
+
     def test_native_accepts_verifier_configuration_and_rejects_a_model_command(self):
         checker = self.project / "checker.py"
         checker.write_text('import json; print(json.dumps({"status":"partial","detail":"Checked."}))')
