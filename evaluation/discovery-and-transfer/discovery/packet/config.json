@@ -1,0 +1,7 @@
+{
+  "verifier": ["python3", "-B", "check.py"],
+  "verifier_scope": "claim",
+  "memory": false,
+  "live_research": false,
+  "evidence_files": ["incumbent.json", "GOAL.txt", "BRIEF.md", "check.py"]
+}

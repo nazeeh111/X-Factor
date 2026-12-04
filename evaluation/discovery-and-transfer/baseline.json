@@ -1,0 +1,34 @@
+{
+  "project": "uditgoenka/autoresearch",
+  "commit": "3b18f5e030bb55a46ba4bab3b397e2bf49465cb0",
+  "source": "https://github.com/uditgoenka/autoresearch",
+  "declared_version": "2.3.01",
+  "license": "MIT",
+  "variant": "Native Codex classic metric loop, upstream --no-fork, no evals or chain",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "36fe186f404fa529a4c290a5c671e0dd07162be0c3270c02e1cdc831e97bf127",
+      "git_blob": "faeff86b0a3a8ebf9cbc42e825a3f3b7034cd893",
+      "size": 1068
+    },
+    {
+      "path": ".agents/skills/autoresearch/SKILL.md",
+      "sha256": "ce52bbfbcea8dec832a2c610ac424f404ddc3cbbb14e9e3338905b52264360ff",
+      "git_blob": "65479478ade89ae39aff1a3b930d5f72cd827bef",
+      "size": 10174
+    },
+    {
+      "path": ".agents/skills/autoresearch/autoresearch.md",
+      "sha256": "686e5c3afe0e92416d350487463bafa1961c49cb503aef0ee60d049ec4d791fe",
+      "git_blob": "13c4e825e26adf4241df087c49cd8ef364744aa3",
+      "size": 6532
+    },
+    {
+      "path": ".agents/skills/autoresearch/references/behavior-preserving-optimization.md",
+      "sha256": "94c99e38430aa6d206dcc143c1c8a9a885eae9cd270da38da5bd2a2140921208",
+      "git_blob": "d3271cf2789c6112f58f75cb02788aa997a87f3e",
+      "size": 2692
+    }
+  ]
+}

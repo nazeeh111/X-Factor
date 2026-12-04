@@ -1,0 +1,1 @@
+Determine exactly what the measurements identify about the response of this finite discrete-energy ensemble. Find the sharp minimum and maximum response with attaining populations, the total number of compatible population histograms, and the count and response range conditional on each possible occupation of the highest energy level.

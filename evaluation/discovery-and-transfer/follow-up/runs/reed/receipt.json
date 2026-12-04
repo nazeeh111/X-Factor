@@ -1,0 +1,25 @@
+{
+  "start_mono": 80784.062933333,
+  "start_utc_unix": 1796406723.1291,
+  "seconds": 240,
+  "closed_seconds": 232.38376450000214,
+  "submissions": [
+    {
+      "seconds": 195.00239610671997,
+      "sha256": "12ea1b93ac48435f1d4c8ccd73b373f6503b39023d8202e97ab9ea559ae7ed20"
+    },
+    {
+      "seconds": 226.08073019981384,
+      "sha256": "26e4edb04e3b9785559c936f582932ea763f51dfcd24747766fcd3156ed06b90"
+    }
+  ],
+  "last": "26e4edb04e3b9785559c936f582932ea763f51dfcd24747766fcd3156ed06b90",
+  "artifacts": {
+    "events.jsonl": "0237514ebd7754aa58a0b0a67ed56d0faa96d6819fd7175ae7b3093de0c832c7",
+    "evidence/best41_unverified.txt": "615cfda5ea986334d04caa56618233117bc833a35fcf2b7b2f4b6d7caf0b82fa",
+    "evidence/numerical.md": "aa14c14afe51763ee21c18fb529b84be8503b44ff0fa70b60d46e9d6dd2c0aa8",
+    "evidence/prepare.py": "e7cf6993dded29324ac2365832b5a719edd9bf6246e5000105d1e1388c1b175d",
+    "evidence/proof.md": "fcc5f699935b31e059128e7052ed7b8d1fcd5d1caac3fa2439b95b5fdf180f5e",
+    "evidence/search.cpp": "78d22aca37adc50a47ff56f8091685b6f5ab563e972b51df278f16d43ce9aece"
+  }
+}

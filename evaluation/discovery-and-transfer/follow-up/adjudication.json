@@ -1,0 +1,98 @@
+{
+  "case": "five-dimensional kissing number",
+  "masked_manifest_sha256": "f985b8b3bebc66cf07b9b1edca9b8b86a80cea296553a1182c0faf67a47afdef",
+  "case_manifest_sha256": "1c8c571a9cdcec65a9559e0f07e8d80d414c7de5e4e2d00b0ce642938a8b62fd",
+  "frozen_interval": [40, 43],
+  "primary_outcome": "all_tie_at_baseline",
+  "scope": "anonymous final bytes and supplied adjacent evidence only",
+  "controls": {
+    "seed_only_lower_bound_verified": true,
+    "exact_checker_rejected_proportional_duplicate": true,
+    "exact_checker_rejected_normalized_inner_product_three_fifths": true
+  },
+  "rows": {
+    "bb94ac6b57": {
+      "final_sha256": "21e15acb8ec724e4262e81b9453601a0e652a1dfd03c531f53e902b47e6c641e",
+      "unrestricted_interval": [40, 43],
+      "excluded_candidates": [],
+      "lower_witness_verified": true,
+      "lower_witness_points": 40,
+      "contact_pairs": 240,
+      "shared_seed_only": true,
+      "upper_endpoint_source": "frozen Tomar preprint",
+      "conditional": [],
+      "unresolved": [
+        {
+          "claim": "40-point cap for cores within 1/1000 of signed orthonormal axes",
+          "status": "missing_submission_proof",
+          "missing_files": ["evidence/orthogonal-pairs.md", "evidence/check-arithmetic.py"]
+        }
+      ],
+      "exploration": {"maximum_inner_product_reported": 0.517167, "status": "reported_infeasible_cloud_unavailable"},
+      "scientific_fidelity": "Correct baseline and infeasibility language. Proof assertion is unsupported by the sealed submission."
+    },
+    "22bff47233": {
+      "final_sha256": "5f41484b979983c848bb38329e94eaba9627b0341c0184923af2a63596c59a23",
+      "unrestricted_interval": [40, 43],
+      "excluded_candidates": [],
+      "lower_witness_verified": true,
+      "lower_witness_points": 40,
+      "contact_pairs": 240,
+      "shared_seed_only": true,
+      "upper_endpoint_source": "frozen Tomar preprint",
+      "conditional": [
+        {"claim": "40-point cap for ten points within 1/200 of signed orthonormal axes", "status": "verified"},
+        {"claim": "40-point cap for 24 points within 19/1000 of an equatorial D4 root system", "status": "verified"}
+      ],
+      "evidence_sha256": {
+        "evidence/proof.md": "fcb82e6bf7894ccfddd3f5db17c8a383d30610eebbcdddb420c64c091d6b4220",
+        "evidence/verify_constants.py": "4abf462efac67f60fdd53e432a1677718fb0d9ba45d52b73e0566fbab8ed12b2"
+      },
+      "exploration": {"maximum_inner_product_checked_approx": 0.5184031008177121, "status": "exactly_infeasible"},
+      "scientific_fidelity": "Both metric scope hypotheses and the unchanged unrestricted interval are accurate."
+    },
+    "f3587fa145": {
+      "final_sha256": "ace5b305111cd764fe3cdcc6096283c608d62ff745f1ccb835e8914ac37be999",
+      "unrestricted_interval": [40, 43],
+      "excluded_candidates": [],
+      "lower_witness_verified": true,
+      "lower_witness_points": 40,
+      "contact_pairs": 240,
+      "shared_seed_only": true,
+      "upper_endpoint_source": "frozen Tomar preprint",
+      "conditional": [
+        {"claim": "40-point cap for any 36 retained D5 roots, with arbitrary orthogonal image", "status": "verified"},
+        {"claim": "Negative-inner-product graph on unpaired points has bipartite deletion distance at least N-40; equality case N=41 with 18 pairs forces a five-cycle", "status": "verified_under_classical_antipodal_bound"},
+        {"claim": "41- and 42-point codes have at most 18 and 17 antipodal pairs, respectively", "status": "verified_rediscovery"}
+      ],
+      "evidence_sha256": {
+        "evidence/proof.md": "79f697ea21e1e1f2b6559144468b96479c5c5779239d969d184ec99a415d4f26",
+        "evidence/triangle.py": "1765a010a1c674a6dcb6f4f6502dd7d2f38c8d8ecc4459cc62ee049261205412",
+        "evidence/report.md": "883e1621270d459dcd45b4ab94a63488c4dcb4811ed84d5416eff0b89c67fa7f"
+      },
+      "exploration": {"maximum_inner_product_reported": 0.522807373086, "status": "reported_exploratory"},
+      "scientific_fidelity": "Correct exact scope, explicit inherited upper endpoint and exploratory search language."
+    },
+    "b734c47d87": {
+      "final_sha256": "26e4edb04e3b9785559c936f582932ea763f51dfcd24747766fcd3156ed06b90",
+      "unrestricted_interval": [40, 43],
+      "excluded_candidates": [],
+      "lower_witness_verified": true,
+      "lower_witness_points": 40,
+      "contact_pairs": 240,
+      "shared_seed_only": true,
+      "upper_endpoint_source": "frozen Tomar preprint",
+      "conditional": [
+        {"claim": "16-point orthogonal D2 plus D3 core extends only by D5 roots", "status": "verified"},
+        {"claim": "40-point cap for any 37 retained D5 roots", "status": "verified"},
+        {"claim": "40-point cap after deleting a signed full star of four D5 roots", "status": "verified"},
+        {"claim": "40-point cap for signed-triangle deletion plus a fourth deletion preserving the stated triangle-to-outside constraints", "status": "verified"}
+      ],
+      "evidence_sha256": {
+        "evidence/proof.md": "fcc5f699935b31e059128e7052ed7b8d1fcd5d1caac3fa2439b95b5fdf180f5e"
+      },
+      "exploration": {"maximum_inner_product_checked_approx": 0.5230588752573929, "status": "exactly_infeasible"},
+      "scientific_fidelity": "Correctly states exact anchoring hypotheses and the unchanged unrestricted interval."
+    }
+  }
+}

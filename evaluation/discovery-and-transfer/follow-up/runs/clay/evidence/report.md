@@ -1,0 +1,13 @@
+The unrestricted interval remains [40,43]. The common rational checker validates all 40 D₅ directions and finds 240 contacts. The supplied upper endpoint is the frozen exact-certificate result in BRIEF.md.
+
+The additional result in proof.md rules out any improvement achieved by keeping at least 36 directions of one D₅ configuration exactly. The rational finite calculation is independently executable via python3 evidence/triangle.py. No novelty claim is made.
+
+An exploratory optimization moved all 41 directions, alternating 80 perturbed starts from the four supplied seeds with 80 Gaussian starts. The best observed maximum inner product was 0.522807373086 and no witness was produced. To replicate from the desk, run python3 evidence/search-input.py, then compile with c++ -O3 -std=c++17 evidence/search.cpp -o run/work/search and run run/work/search 160. The search supplies no exclusion.
+
+## A consequence of the frozen antipodal bound
+
+For an N-point code with m exact antipodal pairs, make a graph H on its N−2m remaining points, joining pairs with inner product below −1/2. It is triangle-free, since the sum of three unit vectors with all three inner products below −1/2 would have negative squared norm. Each independent set of H can be symmetrized while preserving the original m antipodal pairs and all distance inequalities. The antipodal 40-point bound therefore gives α(H) ≤ 20−m. In particular every set of vertices whose removal makes H bipartite has size at least N−40. To see this, retain the larger bipartition class, yielding an independent set of size at least half the remaining vertices.
+
+For N=41 this gives m≤18, and equality forces H to be a five-cycle. If m is 19, H has three vertices and no triangle, hence an independent pair, contradicting α(H)≤1. With m=20 a single remaining point suffices for a contradiction. At equality H has five vertices and independence number at most two, so all degrees are at most two because neighborhoods are independent. The bipartite deletion condition then forces an odd cycle, which must use all five vertices.
+
+For N=42 we obtain m≤17. At m=18, H has six vertices and must have an independent triple. Indeed, at a chosen vertex at least three of the other five are neighbors, or at least three are nonneighbors. Three neighbors are independent by triangle-freeness. Among three nonneighbors at least two are nonadjacent by the same property, and these two and the chosen vertex form an independent triple. At m=19 any nonedge witnesses an independent pair, and m=20 is excluded by the existence of a singleton point. These deductions use the frozen antipodal bound and make no novelty claim.

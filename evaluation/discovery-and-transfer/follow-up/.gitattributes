@@ -1,0 +1,2 @@
+# Preserve the exact bytes of the sealed numerical file.
+runs/reed/evidence/best41_unverified.txt -whitespace
