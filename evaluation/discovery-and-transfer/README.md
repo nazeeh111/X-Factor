@@ -1,6 +1,6 @@
 # Research progress with the same model
 
-**No workflow established a new unrestricted bound on either open problem.** The hypercube study started from a published upper bound of 255. After the clocks stopped, a recheck found that a different result in the cited paper already implies **at most 247**. AutoResearch reached 250 twice, direct reached 250 once, and X Factor reached 254 twice. These valid proofs measure performance against the supplied starting point. The new comparison does not establish that X Factor improves mathematical discovery rates. [Literature-derived 247 bound](discovery/literature-bound.md) · [First post-trial derivation](discovery/prior-work-recheck.md) · [Check the counting arithmetic](discovery/prior_bound.py)
+**No workflow established a new unrestricted bound on either open problem.** The hypercube study started from a published upper bound of 255. After the clocks stopped, a recheck found that a different result in the cited paper already implies **at most 247**. Udit Goenka’s AutoResearch (classic single-agent mode) reached 250 twice, direct reached 250 once, and X Factor reached 254 twice. These valid proofs measure performance against the supplied starting point. The new comparison does not establish that X Factor improves mathematical discovery rates. [Literature-derived 247 bound](discovery/literature-bound.md) · [First post-trial derivation](discovery/prior-work-recheck.md) · [Check the counting arithmetic](discovery/prior_bound.py)
 
 ## X-DiscoveryBench
 

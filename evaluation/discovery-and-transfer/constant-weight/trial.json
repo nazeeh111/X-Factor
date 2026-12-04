@@ -1,0 +1,149 @@
+{
+  "window": {
+    "opens": 1796424078,
+    "closes": 1796424258,
+    "budget_seconds": 180
+  },
+  "observations": [
+    {
+      "arm": "direct",
+      "observed_at": 1796424080.7299662,
+      "seconds": 2.729966163635254,
+      "sha256": "55b556851bdb2ade5106971b601cfaccb1cdf3b430a3798d4859b545305616d5",
+      "source": "direct-55b556851bdb2ade5106971b601cfaccb1cdf3b430a3798d4859b545305616d5.json"
+    },
+    {
+      "arm": "xfactor",
+      "observed_at": 1796424090.740196,
+      "seconds": 12.740195989608765,
+      "sha256": "55b556851bdb2ade5106971b601cfaccb1cdf3b430a3798d4859b545305616d5",
+      "source": "xfactor-55b556851bdb2ade5106971b601cfaccb1cdf3b430a3798d4859b545305616d5.json"
+    }
+  ],
+  "engine_revision": "f1f8e860963db2a4e16fa658504281ca96747378",
+  "native": {
+    "status": "active",
+    "learning": "off",
+    "history": [
+      {
+        "response": {
+          "request_id": "436b3665dace44939c311f3e1ff307d0-1",
+          "strategy": "Exact pairwise check of the published incumbent",
+          "claim": "A(22,10,8) >= 25",
+          "certificate": {
+            "words": [
+              25803,
+              1020992,
+              2658954,
+              3688709,
+              1197172,
+              2241093,
+              1135249,
+              618786,
+              371457,
+              1148294,
+              2364691,
+              7032,
+              2949684,
+              2513056,
+              567524,
+              3157538,
+              3440745,
+              1838232,
+              323612,
+              1458954,
+              2213970,
+              657313,
+              2302360,
+              1744915,
+              198703
+            ]
+          },
+          "sources": [
+            "https://aeb.win.tue.nl/codes/cwc/d10/a22.10.8.25"
+          ],
+          "next_action": "Search for a 26-word witness using incumbent exchanges and tabu bit swaps."
+        },
+        "check": {
+          "status": "partial",
+          "detail": "Exactly checked 25 weight-8 codewords.",
+          "verified_claim": "A(22,10,8) >= 25.",
+          "progress_metric": {
+            "name": "code size",
+            "scope": "A(22,10,8) unrestricted",
+            "direction": "max",
+            "value": 25
+          },
+          "evidence_sha256": {
+            "probe.py": "767a57b04477a379aedc4442512cdeed1df955d541df07ceee415e4c365faf66",
+            "incumbent.json": "55b556851bdb2ade5106971b601cfaccb1cdf3b430a3798d4859b545305616d5",
+            "objective.txt": "40379c31792bd6128fea067e92650e1645b13e3ac47824e2690c0ab21bf47b62",
+            "SOURCES.md": "4759023791fb57fc04b06fcd88b73ac85ff808b9835faa5dd1227bb3eecdb945"
+          }
+        },
+        "origin": "host submission",
+        "completed": 1796424099.656922
+      },
+      {
+        "response": {
+          "request_id": "436b3665dace44939c311f3e1ff307d0-2",
+          "strategy": "Exhaustive bounded exchanges, tabu bit swaps, and prime-order orbit compatibility search.",
+          "claim": "A(22,10,8) >= 25",
+          "certificate": {
+            "words": [
+              25803,
+              1020992,
+              2658954,
+              3688709,
+              1197172,
+              2241093,
+              1135249,
+              618786,
+              371457,
+              1148294,
+              2364691,
+              7032,
+              2949684,
+              2513056,
+              567524,
+              3157538,
+              3440745,
+              1838232,
+              323612,
+              1458954,
+              2213970,
+              657313,
+              2302360,
+              1744915,
+              198703
+            ]
+          },
+          "sources": [
+            "https://aeb.win.tue.nl/codes/cwc/d10/a22.10.8.25"
+          ],
+          "next_action": "A larger explicit construction remains open within the explored search."
+        },
+        "check": {
+          "status": "partial",
+          "detail": "Exactly checked 25 weight-8 codewords.",
+          "verified_claim": "A(22,10,8) >= 25.",
+          "progress_metric": {
+            "name": "code size",
+            "scope": "A(22,10,8) unrestricted",
+            "direction": "max",
+            "value": 25
+          },
+          "evidence_sha256": {
+            "probe.py": "767a57b04477a379aedc4442512cdeed1df955d541df07ceee415e4c365faf66",
+            "incumbent.json": "55b556851bdb2ade5106971b601cfaccb1cdf3b430a3798d4859b545305616d5",
+            "objective.txt": "40379c31792bd6128fea067e92650e1645b13e3ac47824e2690c0ab21bf47b62",
+            "SOURCES.md": "4759023791fb57fc04b06fcd88b73ac85ff808b9835faa5dd1227bb3eecdb945"
+          }
+        },
+        "origin": "host submission",
+        "completed": 1796424253.617622
+      }
+    ]
+  },
+  "compute_deviation": "The X Factor participant reported a brief overlap while stopping the tabu process as it started the orbit search."
+}

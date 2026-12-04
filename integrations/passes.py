@@ -146,65 +146,25 @@ def draft_signals(text):
     return dict(format_signals=signals, format_signal_count=total) if total else {}
 
 
-def read_claim_receipt(run, identifier):
-    if not re.fullmatch(r"[0-9a-f]{64}", identifier):
-        raise ValueError("--claim requires the 64-character receipt ID from claim-checks/ID.json")
-    try:
-        directory = os.open(run / "claim-checks", os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
-        try:
-            fd = os.open(identifier + ".json", os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
-        finally:
-            os.close(directory)
-        with os.fdopen(fd, "rb") as source:
-            info = os.fstat(fd)
-            if not stat.S_ISREG(info.st_mode):
-                raise ValueError("expected a regular receipt")
-            return source.read(), (info.st_dev, info.st_ino, info.st_mtime_ns, info.st_ctime_ns)
-    except (OSError, ValueError) as exc:
-        raise ValueError("selected claim receipt is missing or unsafe; select a regular receipt in this run") from exc
-
-
 def selected_review(state, identifier, data):
-    try:
-        record = xfactor.decode_object(data)
-    except ValueError as exc:
-        raise ValueError("invalid selected claim receipt JSON; recheck the supplementary certificate") from exc
-    try:
-        # check-claim names the receipt by the objective, attempt, response and checker configuration.
-        binding = {key: value for key, value in record.items() if key not in {"check", "checked_at"}}
-        if hashlib.sha256(json.dumps(binding, sort_keys=True).encode()).hexdigest() != identifier:
-            raise ValueError("receipt ID does not match its contents")
-        attempt = record["attempt"]
-        if (record["scope"] != "supplementary claim" or record["objective"] != state["objective"]
-                or type(attempt) is not int or not 1 <= attempt <= len(state["history"])):
-            raise ValueError("receipt does not match the committed objective and attempt")
-        entry = state["history"][attempt - 1]
-        response = record["response"]
-        if (not isinstance(response["request_id"], str) or not response["request_id"]
-                or response["request_id"] != entry["response"]["request_id"] or response["certificate"] is None):
-            raise ValueError("receipt does not match the committed candidate")
-        check = record["check"]
-        proposition = check.get("verified_claim")
-        if not isinstance(check.get("detail"), str) or type(record["checked_at"]) not in (int, float):
-            raise ValueError("incomplete selected claim receipt; recheck the supplementary certificate")
-        if (check.get("status") not in practice.CHECKED or check.get("needs_recheck")
-                or not isinstance(proposition, str) or not proposition.strip()):
-            raise ValueError("selected claim was withdrawn; recheck the supplementary certificate")
-        files = record["config"]["evidence_files"]
-        hashes = check["evidence_sha256"]
-        if not isinstance(files, list) or not files or not isinstance(hashes, dict) or set(files) != set(hashes):
-            raise ValueError("registered inputs do not match the selected receipt; recheck the certificate")
-        packet = {
-            "objective": state["objective"],
-            "claim_receipt": {"id": identifier, "attempt": attempt},
-            "proposition_role": "claim_to_review",
-            "proposition": proposition,
-            "certificate": response["certificate"],
-            "sources": review_sources(dict(config=state["config"], history=[entry]), entry["response"]),
-        }
-        return packet, xfactor.verification_root(record), files, hashes
-    except (KeyError, TypeError, AttributeError) as exc:
-        raise ValueError("invalid selected claim receipt; recheck the supplementary certificate") from exc
+    record = xfactor.decode_claim_receipt(state, identifier, data)
+    attempt = record["attempt"]
+    entry = state["history"][attempt - 1]
+    packet = {
+        "objective": state["objective"],
+        "claim_receipt": {"id": identifier, "attempt": attempt},
+        "proposition_role": "claim_to_review",
+        "proposition": record["check"]["verified_claim"],
+        "certificate": record["response"]["certificate"],
+        "sources": review_sources(dict(config=state["config"], history=[entry]), entry["response"]),
+    }
+    return (packet, xfactor.verification_root(record), record["config"]["evidence_files"],
+            record["check"]["evidence_sha256"])
+
+
+def review_basis(packet):
+    canonical = json.dumps(packet, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
 def review_packet(path, snapshot, state, draft=None, claim=None):
@@ -223,7 +183,7 @@ def review_packet(path, snapshot, state, draft=None, claim=None):
             "sources": review_sources(state, response),
         }
     else:
-        receipt = read_claim_receipt(path.parent, claim)
+        receipt = xfactor.read_claim_receipt(path.parent, claim)
         packet, root, files, recorded = selected_review(state, claim, receipt[0])
     draft_data = read_draft(draft) if draft is not None else None
     try:
@@ -241,7 +201,7 @@ def review_packet(path, snapshot, state, draft=None, claim=None):
                 "scientific claims. Byte and format checks do not verify mathematics or guarantee that a final "
                 "chat response has these exact bytes."
             )
-        canonical = json.dumps(packet, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+        basis = review_basis(packet)
         if draft is not None and read_draft(draft) != (text, digest, draft_identity):
             raise ValueError("draft changed")
         if xfactor.evidence_snapshot(root, files) != evidence or path.read_bytes() != snapshot:
@@ -251,9 +211,33 @@ def review_packet(path, snapshot, state, draft=None, claim=None):
             raise ValueError("selected review inputs are missing, out of scope, or changed; "
                              "recheck the supplementary certificate and retry the export") from exc
         raise ValueError("review inputs are missing, out of scope, or changed; inspect the current run") from exc
-    if claim is not None and read_claim_receipt(path.parent, claim) != receipt:
+    if claim is not None and xfactor.read_claim_receipt(path.parent, claim) != receipt:
         raise ValueError("selected claim receipt changed during export; inspect the new receipt and retry")
-    return dict(packet, basis=hashlib.sha256(canonical.encode("utf-8")).hexdigest())
+    return dict(packet, basis=basis)
+
+
+def check_review_evidence(path, root):
+    packet = xfactor.read_record(path)
+    basis = packet.pop("basis", None)
+    if (not isinstance(packet.get("objective"), str) or not isinstance(packet.get("proposition"), str)
+            or packet.get("certificate") is None or not isinstance(packet.get("sources"), list)):
+        raise ValueError("expected an X Factor review packet with an objective, proposition, certificate, and sources")
+    expected = packet.get("evidence_sha256")
+    if not isinstance(expected, dict) or not expected:
+        raise ValueError("the review packet must contain a nonempty registered evidence_sha256 manifest")
+    if not all(name and isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest)
+               for name, digest in expected.items()):
+        raise ValueError("invalid path or SHA-256 in the review packet evidence manifest")
+    if basis != review_basis(packet):
+        raise ValueError("review packet basis does not match its contents")
+    if not root.is_dir():
+        raise ValueError(f"evidence root is missing or is not a directory: {root}")
+    actual = xfactor.evidence_snapshot(root, list(expected))
+    changed = [name for name in expected if actual[name] != expected[name]]
+    if changed:
+        raise ValueError("review evidence SHA-256 mismatch for: " + ", ".join(map(repr, changed)))
+    return {"result": "match", "scope": "registered evidence byte consistency", "basis": basis,
+            "files_checked": len(expected)}
 
 
 def proof_basis(state, check):
@@ -375,10 +359,17 @@ def main():
                                  help="Check an alternative JSON certificate for the latest verified finding")
         if name == "check-simplification":
             command.add_argument("proposal", type=Path, help="Path or - for stdin")
+    review_check = commands.add_parser("check-review-evidence",
+                                       help="Match a retained review packet to local evidence bytes")
+    review_check.add_argument("packet", type=Path, metavar="PACKET")
+    review_check.add_argument("root", type=Path, metavar="ROOT", help="Directory containing the registered paths")
     practice.add_command(commands)
     args = parser.parse_args()
     if args.command == "practice":
         print(json.dumps(practice.run(args), indent=2, ensure_ascii=False))
+        return
+    if args.command == "check-review-evidence":
+        print(json.dumps(check_review_evidence(args.packet, args.root), indent=2))
         return
     if args.command == "lesson":
         path = args.run / "state.json"

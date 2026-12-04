@@ -175,6 +175,27 @@ class ProjectSetup(unittest.TestCase):
             (project / "investigations" / ".git").mkdir()
             self.assertEqual(setup.run_preferences(nested), {})
 
+    def test_unconfigured_flags_unattended_and_home_do_not_initialize_defaults(self):
+        with patch.object(setup, "ask", side_effect=AssertionError("Unexpected preference question")):
+            self.assertEqual(setup.run_preferences(self.project, interactive=False), {})
+            self.assertEqual(setup.run_preferences(self.project, learning="both", interactive=True), {"learning": "both"})
+            with patch.object(Path, "home", return_value=self.project):
+                self.assertEqual(setup.run_preferences(self.project, interactive=True), {})
+        self.assertFalse(self.preferences.exists())
+
+    def test_unregistered_profile_is_inherited_and_setup_uses_nearest_root(self):
+        with patch.object(setup, "ask", side_effect=["end", "updates"]):
+            prefs = setup.run_preferences(self.project, interactive=True)
+        folder = self.project / "subdir"
+        folder.mkdir()
+        self.assertFalse(self.registration.exists())
+        self.assertEqual(setup.run_preferences(folder), prefs)
+        raw = subprocess.check_output([sys.executable, ROOT / "research", "--setup", "--host", "claude-code"],
+                                      cwd=folder, stdin=subprocess.DEVNULL, text=True)
+        self.assertEqual(json.loads(raw)["project"], str(self.project))
+        self.assertTrue((self.project / ".claude/skills/x-factor").is_symlink())
+        self.assertFalse((folder / ".x-factor").exists())
+
     def test_explicit_run_settings_can_bypass_an_unsupported_project_profile(self):
         with tempfile.TemporaryDirectory() as directory:
             project = Path(directory)
@@ -225,6 +246,45 @@ class ProjectSetup(unittest.TestCase):
         self.assertEqual(self.preferences.stat().st_ino, settings.st_ino)
         self.assertEqual(self.registration.lstat().st_ino, agents_registration.st_ino)
         self.assertEqual(claude_skill.lstat().st_ino, claude_registration.st_ino)
+
+    def test_custom_project_skill_directories_share_one_profile(self):
+        for directory in ("skills", ".orbital lab/plugins/research/skills", "."):
+            with self.subTest(directory=directory):
+                installed = self.cli("--skills-dir", directory, "--learning", "end", "--involvement", "consult")
+                target = self.project / installed["skill"]
+                self.assertEqual(target, self.project / directory / "x-factor")
+                self.assertEqual(target.resolve(), (ROOT / setup.SKILL).resolve())
+                saved = self.preferences.stat()
+                link = target.lstat()
+                self.assertEqual(self.cli("--skills-dir", directory), installed)
+                self.assertEqual(target.lstat().st_ino, link.st_ino)
+                self.assertEqual(self.preferences.stat().st_ino, saved.st_ino)
+        nested = self.project / "cases" / "one"
+        nested.mkdir(parents=True)
+        run = nested / "trial"
+        subprocess.run([sys.executable, ROOT / "research", "--native", "--run", run, "Count the observations"],
+                       cwd=nested, stdin=subprocess.DEVNULL, capture_output=True, check=True)
+        state = json.loads((run / "state.json").read_text())
+        self.assertEqual((state["learning"], state["involvement"]), ("end", "consult"))
+        self.assertFalse(self.registration.exists())
+        self.assertFalse((nested / setup.PREFERENCES).exists())
+
+    def test_custom_registration_refuses_escape_and_conflicts(self):
+        outside = self.project.parent / "elsewhere"
+        outside.mkdir()
+        (self.project / "alias").symlink_to(outside, target_is_directory=True)
+        for directory in ("", str(outside), "../elsewhere", "unused/../../elsewhere", "alias/sub/folder"):
+            with self.subTest(directory=directory):
+                self.cli("--skills-dir", directory, succeeds=False)
+                self.assertFalse(self.preferences.exists())
+                self.assertEqual(list(outside.iterdir()), [])
+        occupied = self.project / "unrelated/skills/x-factor"
+        occupied.mkdir(parents=True)
+        (occupied / "SKILL.md").write_text("Another local skill.\n")
+        self.assertIn("different entry", self.cli("--skills-dir", "unrelated/skills", succeeds=False))
+        self.assertFalse(self.preferences.exists())
+        self.assertEqual((occupied / "SKILL.md").read_text(), "Another local skill.\n")
+        self.cli("--host", "codex", "--skills-dir", "skills", succeeds=False)
 
     def test_conflicting_host_skill_preserves_other_registration_and_preferences(self):
         self.cli("--host", "codex", "--involvement", "updates")

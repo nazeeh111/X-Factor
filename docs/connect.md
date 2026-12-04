@@ -7,10 +7,10 @@ To install from the public repository, give the repository URL to your coding ho
 ```sh
 mkdir -p .x-factor
 git clone https://github.com/nazeeh111/X-Factor .x-factor/engine
-./.x-factor/engine/research --setup --host codex
+./.x-factor/engine/research --setup
 ```
 
-Select the host that will load the skill. Use `--host claude-code` for `.claude/skills/x-factor` and `--host codex` or `--host opencode` for `.agents/skills/x-factor`. Leaving out `--host` uses the latter path. Both registrations can point to the same trusted checkout and share the project's preferences. [Claude Code skill locations](https://code.claude.com/docs/en/skills#choose-where-skills-load) · [Codex skill locations](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) · [OpenCode skill discovery](https://opencode.ai/docs/skills/#discovery)
+Setup registers `x-factor` in the project's `.agents/skills` directory. If your host discovers skills elsewhere, pass `--skills-dir DIR` with that project-relative directory. For example, `--skills-dir tools/skills` registers `tools/skills/x-factor`. Multiple registrations can share one checkout and the same project choices. Hosts with command execution can use the native launcher directly. A standalone model can connect through the command interface below.
 
 For an offline setup with a trusted checkout already available, run its local setup script. This also works with a standalone X Factor checkout or a checkout staged by Stack+.
 
@@ -24,11 +24,11 @@ The first terminal setup asks two independent questions. You can enter a number,
 python3 .x-factor/engine/integrations/setup.py --project . --learning end --involvement updates
 ```
 
-Launching from a subdirectory uses the nearest registered project or Git worktree. A nested Git project has its own settings. Setup saves version 1 preferences in `.x-factor/preferences.json` for new runs and reports the skill path it registered. Rerun setup without the preference flags to keep the saved choices and recognize an existing registration of the same checkout. To update preferences offline, run setup from that checkout again with the flag for the choice you want to change. Existing project instructions, other skills, and active runs retain their settings. If the skill name is already occupied or a preferences file uses an unsupported schema, inspect the existing entry before retrying.
+The first interactive investigation also asks both questions and saves the answers in `.x-factor/preferences.json`. From a subdirectory, setup and new runs use the nearest existing X Factor profile, registered project or Git worktree. A nested Git project has its own settings. With no project marker, your working directory becomes the project. In the home directory or filesystem root, use `--setup --project PATH` to choose where to save defaults. One-run flags take precedence over saved choices. When a run supplies a preference flag, any unspecified choice uses its saved value or the default. Unattended runs use the same fallback. Both leave a new profile uninitialized until interactive first use or explicit setup. Ending input during first-use questions cancels the launch before saving a profile. Setup reports the skill path it registered. Rerun setup without the preference flags to keep the saved choices and recognize an existing registration of the same checkout. To update preferences offline, run setup from that checkout again with the flag for the choice you want to change. Existing project instructions, other skills, and active runs retain their settings. If the skill name is already occupied or a preferences file uses an unsupported schema, inspect the existing entry before retrying.
 
 Project setup verifies the local registration and saves your choices. To run research with live inference, use the active model in your coding host or supply a working model command below. Model access and authentication come from that existing setup.
 
-In a fresh Codex host trial, the agent installed from an offline mirror, saved **results only** and **consult**, and paused when two feasible designs required the owner to choose a priority. Six independent checker controls passed. A second run kept the two preferences and started without the earlier decision. The three user replies in this trial were simulated. [Trial receipt](../evaluation/journeys/results/project-setup.json) · [Repeatable setup tests](../tests/test_setup.py)
+In a fresh host trial, the agent installed from an offline mirror, saved **results only** and **consult**, and paused when two feasible designs required the owner to choose a priority. Six independent checker controls passed. A second run kept the two preferences and started without the earlier decision. The three user replies in this trial were simulated. [Trial receipt](../evaluation/journeys/results/project-setup.json) · [Repeatable setup tests](../tests/test_setup.py)
 
 For a native investigation with a verifier configuration, use `./research --native --config verifier.json --run research-runs/first --goal-file objective.txt`. The verifier, its working directory, and its evidence files come from the configuration. An explicitly configured model command requires its own transport choice.
 

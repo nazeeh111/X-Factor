@@ -1,22 +1,41 @@
 # Research benchmarks
 
-Two questions guide the evaluation. Each study publishes the starting evidence, scientific grading rules, and every arm’s result.
+Compare the verified result first. The frontier trials below separate new bounds from previously known results. The recovery trials check what a second researcher can reproduce.
 
 ## X-DiscoveryBench
 
-Can the same model get further on an open problem with X Factor? Two matched blocks compare direct research, X Factor and AutoResearch. The primary score is the independently established global bound. No arm improved the unrestricted bounds supported by earlier work. X Factor proved the strongest fixed-prefix result in one of two hypercube blocks. [Open-problem comparison](discovery-and-transfer/README.md#x-discoverybench)
+How far does the same model get on an open problem? In two five-minute trials, each investigator started with the same 191-edge path through the binary 9-cube. The primary task was to tighten the bound on the longest possible path. A second task asked how few initial flips could be fixed while still proving that no longer extension exists.
+
+Each cell gives the first and second trial. Smaller is better. AutoResearch used Udit Goenka's classic single-agent loop. [Pinned baseline and settings](discovery-and-transfer/baseline.json)
+
+| Workflow | Global upper bound | Fixed flips |
+| --- | ---: | ---: |
+| X Factor | 254 / 254 | **85** / 87 |
+| Direct | **250** / 254 | 97 / **86** |
+| AutoResearch | **250** / **250** | 89 / 90 |
+
+X Factor’s 85-flip proof ruled out the largest family of extensions in these trials. For the unrestricted problem, a post-trial literature audit found that published data already imply **247**. Every timed upper bound was weaker. A separate five-dimensional kissing-number comparison left all four arms at **[40, 43]**. [Protocol, proofs and sealed submissions](discovery-and-transfer/README.md#x-discoverybench)
+
+A fresh three-minute trial on the open constant-weight code problem A(22,10,8) also tied. Both workflows returned the published 25-word code. The independently reproduced upper bound is 33. CPU time was not isolated. [Sealed witnesses and offline replay](discovery-and-transfer/constant-weight/README.md)
 
 ## X-HarnessBench
 
-Does progress survive a change of problem family, model version, budget and context? Each investigator tackles the same corrected inverse problem. A fresh session takes over after 90 seconds. Both workflows returned the complete numerical answer at the short budget. A missing closing receipt limits one final artifact assessment. [Transfer and recovery](discovery-and-transfer/README.md#x-harnessbench)
+Can a fresh session finish an interrupted investigation after a measurement changes? Across two model versions, X Factor and direct research each recovered the full answer within 90 seconds. Both found **18,225 compatible histograms**, the sharp range **58–68**, and all 17 conditional rows. The complete answers survived the handoff. One direct successor’s missing closing receipt leaves its final evidence bundle unconfirmed. [Recovery results and independent checks](discovery-and-transfer/README.md#x-harnessbench)
 
-## Earlier evidence
+## Constructive search
 
-The calibration restart benchmark produced four exact answers for each workflow, with direct research faster overall. A separate constructive benchmark produced an optimum tie and a stronger direct network construction. [Calibration results](restart-benchmark/README.md) · [Constructive results](constructive-search/README.md)
+**In three minutes, X Factor found the unique optimum among 551 trillion feasible experimental designs.** Direct research found the same design under the same budget. An independent exact calculation established optimality after the submissions were sealed. On the companion network problem, direct research finished three cost units ahead. [Constructive benchmark and optimality proof](constructive-search/README.md)
 
-- **Continuity.** Interrupt a run, recover a construction with its exclusion, or withdraw a finding after evidence changes. [Checkpoint recovery](continuity/README.md) · [Transfer after correction](transfer/README.md) · [Companion findings](search-decisions/continuation/transfer.py)
-- **Strategy.** See which proposed experiment distinguishes the competing explanations. [Reframing study](reframing/README.md)
-- **Learning.** An incorrect prediction triggered a prerequisite exercise, and a fresh simulated learner solved the transfer problem. Human retention is unmeasured. [Practice interaction](learning-practice/README.md)
-- **Installation and runtime.** Reproduce a first run, model connection or timed checker. [Research journeys](journeys/README.md) · [Runtime measurements](performance/README.md)
+## Context efficiency
 
-[Field investigations without a matched baseline](field-research/README.md) · [Previous matched studies](earlier-studies.md)
+On a control with four large tool results, the next request was **5,379 bytes** with the current engine and **942,279 bytes** with the earlier inline-output engine. Four rounds later, the researcher could still retrieve the exact 1,843-character tail of the oldest result. This measures request size on the same fixture. [Replay the comparison](journeys/observation_size.py) · [Original measurements](earlier-studies.md)
+
+## Replay the evidence
+
+From the repository root, this command checks the experimental-design optimum against the submitted witness.
+
+```sh
+python3 -B -S evaluation/constructive-search/check_ceiling.py
+```
+
+[Research criteria and supporting tests](../docs/research-criteria.md) · [Earlier matched comparisons](earlier-studies.md) · [Calibration restart](restart-benchmark/README.md) · [Learning and practice](learning-practice/README.md) · [Runtime measurements](performance/README.md) · [Field investigations](field-research/README.md)

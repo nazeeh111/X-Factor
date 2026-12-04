@@ -22,18 +22,6 @@ RUNS = Path.cwd() / "research-runs"
 def core(*args):
     engine_main(list(map(str, args)))
 
-def learning_choice(explicit):
-    if explicit is not None:
-        return explicit
-    if not (sys.stdin.isatty() and sys.stderr.isatty()):
-        return "off"
-    from integrations.setup import ask
-    try:
-        return ask("learning")
-    except EOFError:
-        return "off"
-
-
 def main():
     if sys.argv[1:2] == ["--setup"]:
         setup = str(HERE / "integrations" / "setup.py")
@@ -99,9 +87,10 @@ def main():
         if not found:
             p.error(f"--model executable not found or not executable: {executable}")
     from integrations.setup import run_preferences
-    preferences = {} if a.learning and a.involvement else run_preferences(Path.cwd())
-    learning = learning_choice(a.learning or preferences.get("learning"))
-    involvement = a.involvement or preferences.get("involvement", "autonomous")
+    preferences = run_preferences(Path.cwd(), learning=a.learning, involvement=a.involvement,
+                                  interactive=sys.stdin.isatty() and sys.stderr.isatty())
+    learning = preferences.get("learning", "off")
+    involvement = preferences.get("involvement", "autonomous")
     if not config:
         run.mkdir(parents=True, exist_ok=True)
         config = run / "runtime.json"
@@ -148,6 +137,8 @@ def main():
 if __name__ == "__main__":
     try:
         main()
+    except EOFError:
+        sys.exit("Preference setup stopped. Run again to choose your project defaults.")
     except KeyboardInterrupt:
         sys.exit(130)
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:

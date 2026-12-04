@@ -339,6 +339,39 @@ else:
         (self.run_dir / receipt_path).unlink()
         self.assertEqual(json.loads(self.export())["supplementary"], [])
 
+    def test_misbound_supplementary_certificate_is_withdrawn_until_rechecked(self):
+        self.start()
+        request_id = self.submit()
+        proof = self.directory / "proof.json"
+        proof.write_text(json.dumps(dict(request_id=request_id, certificate=CERTIFICATE)))
+        cmd = ("check-claim", self.run_dir, "--attempt", "1", "--config", self.config, "--certificate", proof)
+        receipt = json.loads(self.cli("xfactor.py", *cmd))
+        path = Path(receipt.pop("source"))
+        receipt["response"]["certificate"]["cost"] = 6
+        path.write_text(json.dumps(receipt))
+        draft = self.directory / "draft.md"
+        draft.write_text("The optimum in the registered fixture is 6.\n")
+
+        for command in (("integrations/manuscript.py", self.run_dir),
+                        ("integrations/passes.py", "review", self.run_dir, "--claim", path.stem, "--draft", draft),
+                        ("integrations/passes.py", "practice", self.run_dir, "--start-local", "--claim", path.stem)):
+            with self.subTest(command=command):
+                result = subprocess.run([sys.executable, ROOT / command[0], *command[1:]],
+                                        text=True, capture_output=True)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, "")
+                self.assertIn("receipt ID does not match its contents", result.stderr)
+        for command in ("next", "status"):
+            packet = json.loads(self.cli("xfactor.py", command, self.run_dir))
+            self.assertEqual(packet["supplementary_checks"]["recent"], [])
+        self.assertNotIn(STATEMENT, self.cli("xfactor.py", "report", self.run_dir))
+
+        repaired = json.loads(self.cli("xfactor.py", *cmd))
+        self.assertEqual(Path(repaired["source"]), path)
+        scoped, = json.loads(self.export())["supplementary"]
+        self.assertEqual((scoped["statement"], scoped["certificate"]), (STATEMENT, CERTIFICATE))
+        self.assertEqual(scoped["evidence_status"], "current")
+
     def test_primary_statement_covers_one_requirement_of_a_broader_objective(self):
         objective = "Certify the shortest route and reproduce the benchmark timing from the source."
         benchmark = "Independently reproduce the source timing."

@@ -74,18 +74,33 @@ def project_preferences(project: Path | str) -> dict[str, str]:
     return {name: saved[name] for name in MODES}
 
 
-def run_preferences(workdir):
-    """Find the closest research project without crossing a nested Git project or the home directory."""
+def preference_root(workdir):
+    """Find the nearest existing profile, registered skill, or Git worktree."""
     start = Path(workdir).resolve()
-    if (start / PREFERENCES).exists() or (start / PREFERENCES).is_symlink():
-        return project_preferences(start)
     for directory in (start, *start.parents):
         if directory == Path.home() or directory == directory.parent:
+            if directory == start and (directory / PREFERENCES).is_file():
+                return directory
             break
-        if ((directory / ".git").exists() or (directory / SKILL).exists()
-                or (directory / ".claude/skills/x-factor").exists()):
-            return project_preferences(directory)
-    return {}
+        settings = directory / PREFERENCES
+        if (settings.exists() or settings.is_symlink() or (directory / ".git").exists()
+                or (directory / SKILL).exists() or (directory / ".claude/skills/x-factor").exists()):
+            return directory
+    return None
+
+
+def run_preferences(workdir, *, learning=None, involvement=None, interactive=False):
+    """Apply run overrides and initialize project defaults on a first interactive launch."""
+    explicit = {"learning": learning, "involvement": involvement}
+    if all(explicit.values()):
+        return explicit
+    project = preference_root(workdir)
+    saved = project_preferences(project) if project is not None else {}
+    if interactive and not saved and not any(explicit.values()):
+        project = project or Path(workdir).resolve()
+        if project != Path.home() and project != project.parent:
+            return setup_project(project, interactive=True, skills_dir=None)
+    return {**saved, **{name: value for name, value in explicit.items() if value is not None}}
 
 
 def ask(name):
@@ -109,9 +124,15 @@ def ask(name):
         print("Choose a listed number or mode.", file=sys.stderr)
 
 
-def skill_registered(destination, source):
-    local_directory(destination.parent.parent)
-    local_directory(destination.parent)
+def skill_directories(project, destination, *, create=False):
+    directory = project
+    for part in destination.parent.relative_to(project).parts:
+        directory = directory / part
+        local_directory(directory, create=create)
+
+
+def skill_registered(project, destination, source):
+    skill_directories(project, destination)
     try:
         destination.lstat()
     except FileNotFoundError:
@@ -139,8 +160,7 @@ def install(project, source, destination, registered, current, chosen):
                 out.flush()
                 os.fsync(out.fileno())
         if not registered:
-            local_directory(destination.parent.parent, create=True)
-            local_directory(destination.parent, create=True)
+            skill_directories(project, destination, create=True)
             target = os.path.relpath(source, destination.parent) if source.is_relative_to(project) else source
             destination.symlink_to(target, target_is_directory=True)
             link = destination
@@ -160,20 +180,27 @@ def install(project, source, destination, registered, current, chosen):
             temporary.unlink(missing_ok=True)
 
 
-def setup_project(project, *, learning=None, involvement=None, interactive=False, host="codex"):
-    if host not in HOST_SKILLS:
-        raise ValueError(f"Unsupported skill host {host!r}.")
+def setup_project(project, *, learning=None, involvement=None, interactive=False, skills_dir=SKILL.parent, host=None):
     project = Path(project).resolve(strict=True)
-    destination = project / HOST_SKILLS[host]
+    if host is not None:
+        if host not in HOST_SKILLS or skills_dir != SKILL.parent:
+            raise ValueError("Choose a supported host shortcut or a project-relative skills directory.")
+        skills_dir = HOST_SKILLS[host].parent
+    destination = None
+    if skills_dir is not None:
+        directory = Path(skills_dir)
+        if not str(skills_dir) or directory.is_absolute() or ".." in directory.parts:
+            raise ValueError("The skills directory must be project-relative with no '..' components.")
+        destination = project / directory / SKILL.name
     explicit = {"learning": learning, "involvement": involvement}
-    source = (ENGINE / SKILL).resolve(strict=True)
-    if not (source / "SKILL.md").is_file():
+    source = (ENGINE / SKILL).resolve()
+    if destination is not None and not (source / "SKILL.md").is_file():
         raise ValueError("This checkout is missing its X Factor skill.")
     initial = project_preferences(project)
     directory = os.open(project, os.O_RDONLY | os.O_DIRECTORY)
     try:
         fcntl.flock(directory, fcntl.LOCK_EX)
-        registered = skill_registered(destination, source)
+        registered = destination is None or skill_registered(project, destination, source)
         current = project_preferences(project)
         chosen = {}
         for name, values in MODES.items():
@@ -196,19 +223,24 @@ def setup_project(project, *, learning=None, involvement=None, interactive=False
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--project", type=Path, default=Path.cwd(), help="Existing project directory (default: current directory)")
-    parser.add_argument("--host", choices=HOST_SKILLS, default="codex", help="Local skill host (default: codex)")
+    parser.add_argument("--project", type=Path, help="Existing project directory (default: nearest project or current directory)")
+    registration = parser.add_mutually_exclusive_group()
+    registration.add_argument("--skills-dir", default=str(SKILL.parent), metavar="DIR",
+                              help="Project-relative skill discovery directory (default: .agents/skills)")
+    registration.add_argument("--host", choices=HOST_SKILLS, help=argparse.SUPPRESS)
     parser.add_argument("--learning", choices=MODES["learning"], help="Teaching schedule for new investigations")
     parser.add_argument("--involvement", choices=MODES["involvement"], help="Research participation for new investigations")
     args = parser.parse_args()
+    project = args.project or preference_root(Path.cwd()) or Path.cwd()
+    folder = HOST_SKILLS[args.host].parent if args.host else args.skills_dir
     try:
-        chosen = setup_project(args.project, learning=args.learning, involvement=args.involvement,
-                               interactive=sys.stdin.isatty() and sys.stderr.isatty(), host=args.host)
+        chosen = setup_project(project, learning=args.learning, involvement=args.involvement,
+                               interactive=sys.stdin.isatty() and sys.stderr.isatty(), skills_dir=folder)
     except (EOFError, KeyboardInterrupt):
         parser.exit(1, "Setup stopped. Run setup again when you are ready.\n")
     except (OSError, ValueError) as error:
         parser.exit(1, f"Setup failed. {error}\n")
-    print(json.dumps({"project": str(args.project.resolve()), "skill": str(HOST_SKILLS[args.host]), **chosen}, indent=2))
+    print(json.dumps({"project": str(project.resolve()), "skill": str(Path(folder) / SKILL.name), **chosen}, indent=2))
 
 
 if __name__ == "__main__":

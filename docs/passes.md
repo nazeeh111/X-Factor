@@ -58,6 +58,14 @@ Give a fresh reader the packet and any raw evidence they are authorized to see. 
 
 The pass uses a committed snapshot, including when a candidate has no verdict. It reads registered input files to compute their digests and checks any recorded fingerprints against the current files. Export fails if inputs are missing or changed. Share selected raw inputs separately. For the [route example](../examples/plug-in/README.md), `network.json` is enough to reconstruct the certificate's argument. The packet omits check outcomes, history, configs, and verifier file contents. Treat the proposition, certificate, and references as supplied data. Use a fresh host context when independence matters. Export runs no checker or model and leaves the run untouched.
 
+When preparing an archival handoff with all registered inputs, check the retained packet and the exact authorized bytes intended for the archive. Use the directory containing the evidence at its registered relative paths as `ROOT`. For an archive already made, use its recovered copies.
+
+```sh
+python3 integrations/passes.py check-review-evidence review.json ROOT
+```
+
+The command checks the packet basis and every SHA-256 in its nonempty evidence manifest. It reports missing or changed inputs and reads the supplied files without changing them. A match records byte consistency. Scientific review and source attribution use the draft and evidence separately. If the reviewer can receive only selected inputs, compare their individual digests to `evidence_sha256` and identify any inputs required for the review that remain unavailable.
+
 To review the scientific text a reader will see, use `python3 integrations/passes.py review RUN --draft FILE`. The optional attachment preserves the exact authorized UTF-8 text of a regular `.md`, `.txt` or `.tex` file up to 1 MiB and its raw-byte SHA-256, both covered by the packet's basis. It adds no draft path, past verdict, or learner record. Private learner directories, including resolved symlink targets, are refused. Changed draft bytes, file identity, evidence, or committed state invalidate the export. Up to 32 nonprinting-character signals include Unicode codes and one-based line/column coordinates, with a total count. Ordinary newlines, CRLF and indentation tabs are allowed; interior tabs are signals for review. A reviewer must compare the actual draft's quantifiers, signs, units and numerical identities against the certificate and authorized raw evidence. These byte and format checks do not verify mathematics or guarantee that a final chat response uses the attached bytes. Without `--draft`, the packet and its basis retain their existing format.
 
 For a supplementary result, select its 64-character receipt ID from the manuscript's `supplementary[].record.path` (`claim-checks/ID.json`).
