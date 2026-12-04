@@ -48,9 +48,9 @@ class LearningCorrection(unittest.TestCase):
         self.assertEqual(result.returncode == 0, success, result.stdout + result.stderr)
         return result
 
-    def start(self, schedule):
+    def start(self, schedule, *options):
         self.command("xfactor.py", "start", "--run", self.run, "--config", self.config,
-                     "Certify the total of three sensor rows.", "--learning", schedule)
+                     "Certify the total of three sensor rows.", "--learning", schedule, *options)
         request = json.loads(self.command("xfactor.py", "next", self.run).stdout)
         verdict = self.command("xfactor.py", "submit", self.run, "-", payload={
             "request_id": request["request_id"], "certificate": {"total": 9, "prefix": 5},
@@ -109,6 +109,7 @@ class LearningCorrection(unittest.TestCase):
             self.assertNotIn(secret, page)
         with self.subTest(surface="read-only native tutoring"):
             packet = json.loads(self.command("integrations/passes.py", "learn", self.run).stdout)
+            self.assertEqual(packet["checkpoint_record"], "state.json#/rechecks/0")
             self.assertEqual(packet["correction"]["before"]["locator"], {"attempt": 1})
             self.assertEqual(packet["correction"]["after"]["locator"], {"attempt": 1, "recheck": 1})
             self.assertNotIn(secret, json.dumps(packet))
@@ -121,6 +122,35 @@ class LearningCorrection(unittest.TestCase):
             self.assertEqual(corrected["after"]["finding"]["status"], "partial")
             self.assertNotIn(secret, json.dumps(draft))
         self.assertEqual(self.state.read_bytes(), committed)
+
+    def test_recap_keeps_an_earlier_recheck_with_its_own_attempt(self):
+        settings = json.loads(self.config.read_text())
+        settings["verifier_scope"] = "claim"
+        self.config.write_text(json.dumps(settings))
+        self.start("both", "--steps", "3")
+
+        def submit(total):
+            request = json.loads(self.command("xfactor.py", "next", self.run).stdout)
+            return self.command("xfactor.py", "submit", self.run, "-", payload={
+                "request_id": request["request_id"], "certificate": {"total": total, "prefix": 5},
+                "strategy": "Check the full sum and the two-row prefix.", "claim": f"The full sum is {total}."})
+
+        submit(8)
+        self.rows.write_text("[2, 3, 7]")
+        self.command("xfactor.py", "recheck", self.run, "--attempt", "1")
+        recap = submit(12).stderr.split("## Learning recap", 1)[1]
+        self.assertIn("The full sum is 12.", recap.split("[Checkpoint record]", 1)[0])
+        earlier = next(line for line in recap.splitlines() if line.startswith("- [Attempt 1]"))
+        self.assertIn("#/rechecks/0", earlier)
+        self.assertIn("The first two rows sum to 5.", earlier)
+        self.assertNotIn("The full sum is 9.", recap)
+        self.assertNotIn("Explain it yourself", recap)
+
+        self.rows.write_text("[2, 4, 7]")
+        replay = self.command("integrations/passes.py", "lesson", self.run).stdout
+        earlier = next(line for line in replay.splitlines() if line.startswith("- [Attempt 1]"))
+        self.assertIn("unresolved", earlier)
+        self.assertNotIn("sum to 5", earlier)
 
     def test_results_only_and_live_drift(self):
         self.start("off")
@@ -138,6 +168,7 @@ class LearningCorrection(unittest.TestCase):
         self.rows.write_text("[2, 4, 7]")
         packet = json.loads(self.command("integrations/passes.py", "learn", self.run).stdout)
         self.assertTrue(packet["finding"]["needs_recheck"])
+        self.assertEqual(packet["checkpoint_record"], "state.json#/rechecks/0")
         self.assertNotIn("correction", packet)
 
     def test_revalidation_distinguishes_input_changes_from_verdict_changes(self):

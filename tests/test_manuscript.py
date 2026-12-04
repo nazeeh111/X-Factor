@@ -164,6 +164,17 @@ else:
             self.assertNotIn(STATEMENT, output)
             self.assertNotIn("certificate", primary)
 
+    def test_latest_submission_keeps_its_recheck_locator_after_an_earlier_recheck(self):
+        self.start_measurements(verifier_scope="claim")
+        self.submit(certificate={"rows": 5})
+        latest_request = self.submit(certificate={"rows": 4})
+        self.cli("xfactor.py", "recheck", self.run_dir)
+        self.cli("xfactor.py", "recheck", self.run_dir, "--attempt", "1")
+        primary = json.loads(self.export())["primary"]
+        self.assertEqual(primary["record"]["request_id"], latest_request)
+        self.assertEqual((primary["record"]["attempt"], primary["record"]["recheck"]), (2, 1))
+        self.assertEqual(primary["statement"], "4/4 registered measurements are positive.")
+
     def test_same_candidate_revision_carries_the_previous_checker_statement(self):
         measurements = self.start_measurements()
         request = self.submit(certificate={"rows": 4})

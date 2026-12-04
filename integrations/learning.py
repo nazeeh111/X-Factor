@@ -110,6 +110,19 @@ def state_anchor(locator):
     return f"#/history/{locator['attempt'] - 1}"
 
 
+def assessment_anchor(state, number, check):
+    if not number:
+        return ""
+    from xfactor import check_timeline, recorded_check
+
+    saved = recorded_check(state) if check and check.get("needs_recheck") else check
+    for locator, finding in reversed(check_timeline(state, number)):
+        if finding is saved:
+            return state_anchor(locator)
+    # A changed configuration can leave this submitted attempt awaiting a recheck.
+    return state_anchor({"attempt": number})
+
+
 def links(state, response):
     seen = set()
     supplied = state["config"].get("sources")
@@ -199,7 +212,62 @@ def exercise(objective, check, response):
     )
 
 
-def lesson(root, state, latest, *, kind, attempt=None, answers=False, stop=None):
+def recap_history(state, history, state_uri):
+    from xfactor import attempt_receipt, changed_check_fields
+
+    # The opening assessment already covers the latest submission and its rechecks.
+    corrections = {}
+    for position, record in enumerate(state.get("rechecks", [])):
+        attempt = record["attempt"]
+        if attempt == len(state["history"]):
+            continue
+        original = history[attempt - 1]["check"]
+        checked = record["check"]
+        if (attempt in corrections or changed_check_fields(original, checked)
+                or (not checked.get("verified_claim") and original["detail"] != checked["detail"])):
+            corrections[attempt] = position
+
+    lines = ["", "**Investigation so far**", ""]
+    indices = range(len(history))
+    if len(history) > 8:
+        # Keep both ends, the most recent scientific outcomes, changes of approach and correction.
+        newest = {}
+        for i, item in enumerate(history):
+            newest[item["check"]["status"]] = i
+            pathway = item.get("research", {}).get("pathway", {})
+            if pathway.get("mode"):
+                newest[pathway["mode"]] = i
+        selected = {0, len(history) - 1, *newest.values()}
+        if corrections:
+            selected.add(max(corrections, key=corrections.get) - 1)
+        indices = sorted(selected)
+        lines.append(f"Showing {len(indices)} turning points from {len(history)} attempts. "
+                     "The complete history is available in the research notebook.")
+
+    snapshots = {}
+    for position in indices:
+        attempt = position + 1
+        entry = history[position]
+        link = f"[Attempt {attempt}]({state_uri}#/history/{position})"
+        if attempt in corrections:
+            record = f"[Independent recheck]({state_uri}#/rechecks/{corrections[attempt]})"
+            if entry["response"].get("certificate") is None:
+                lines.append(f"- {link} · {record}. This submission has no saved certificate.")
+                continue
+            receipt = attempt_receipt(state, attempt, snapshots)
+            checked = receipt["effective_check"]
+            scope = " (scoped claim)" if checked.get("verifier_scope") == "claim" else ""
+            label = f"{record} · {checked['status']}{scope}"
+        else:
+            checked = entry["check"]
+            label = f"recorded {checked['status']}"
+        statement = excerpt(checked.get("verified_claim") or checked["detail"], 350)
+        lines.append(f"- {link} {label} — {statement}")
+    return lines
+
+
+def lesson(root, state, latest, *, kind, attempt=None, answers=False, stop=None, replay=False):
+    replay = replay or answers
     history = state["history"]
     if attempt is not None and (kind != "milestone" or not 1 <= attempt <= len(history)):
         raise ValueError("--attempt requires a committed milestone attempt number")
@@ -217,75 +285,71 @@ def lesson(root, state, latest, *, kind, attempt=None, answers=False, stop=None)
         title += f" · attempt {number}"
     state_uri = (Path(root).resolve() / "state.json").as_uri()
     evidence = state_uri + (f"#/history/{number - 1}" if number else "")
+    assessment_record = state_uri + assessment_anchor(state, number, check)
     run_status = "needs_recheck" if state["status"] == "verified" and check.get("needs_recheck") else state["status"]
-    lines = [f"## {title}", "", f"**Objective** — {excerpt(state['objective'])}", "",
-             f"**Checkpoint** — {number} committed attempt{'s' if number != 1 else ''}. "
-             + ("Historical snapshot." if historical else f"Run state: {run_status}.")]
+    label = "Historical assessment" if historical else "Current assessment"
+    statement = check.get("verified_claim") or check["detail"]
+    scope = " (scoped claim)" if check.get("verifier_scope") == "claim" else ""
+    lines = [f"## {title}", "", f"**{label}** — {check['status']}{scope}. {excerpt(statement)}"]
+    if statement != check["detail"]:
+        lines.append(excerpt(check["detail"]))
+    if scope and check["status"] == "verified":
+        lines.append("The broader objective still needs its own check.")
+    records = f"[Checkpoint record]({assessment_record})"
+    if "observation" in check and not replay:
+        records += f" · [Open the tool observation]({assessment_record}/check/observation)"
+    lines.append(records)
+    if replay or kind == "recap":
+        limit = 900 if replay else 200
+        objective = excerpt(state["objective"], limit).strip()
+        if len(state["objective"]) > limit:
+            objective += "…"
+        lines.extend(["", f"[Objective]({state_uri}#/objective) — {objective}"])
+    lines.extend(["", f"**Checkpoint** — {number} committed attempt{'s' if number != 1 else ''}. "
+                  + ("Historical snapshot." if historical else f"Run state: {run_status}.")])
     if stop:
         lines.extend(["", f"**Stop condition** — {stop}"])
     elif kind == "recap" and run_status == "active":
         lines.extend(["", "**Progress recap** — Investigation still open."])
 
-    if kind == "recap" and history:
-        lines.extend(["", "**Investigation so far**", ""])
-        indices = range(len(history))
-        if len(history) > 8:
-            # Preserve both ends, the most recent scientific outcomes and pathway changes.
-            selected = {0, len(history) - 1}
-            newest = {}
-            for i, item in enumerate(history):
-                newest[item["check"]["status"]] = i
-                pathway = item.get("research", {}).get("pathway", {})
-                if pathway.get("mode"):
-                    newest[pathway["mode"]] = i
-            selected.update(newest.values())
-            indices = sorted(selected)
-            lines.append(f"Showing {len(indices)} turning points from {len(history)} attempts. "
-                         "The complete history is available in the research notebook.")
-        for position in indices:
-            index, item = position + 1, history[position]
-            past = item["check"]
-            finding = excerpt(past.get("verified_claim", past["detail"]), 350)
-            lines.append(f"- [Attempt {index}]({state_uri}#/history/{index - 1}) "
-                         f"recorded {past['status']} — {finding}")
+    timeline = history[:-1] if kind == "recap" and not replay and entry.get("check") is check else history
+    if kind == "recap" and timeline:
+        lines.extend(recap_history(state, timeline, state_uri))
 
-    label = "Historical assessment" if historical else "Current assessment"
-    lines.extend(["", f"**{label}** — {check['status']}. {excerpt(check['detail'])}",
-                  f"[Checkpoint record]({evidence})"])
-    if check.get("verifier_scope") == "claim" and check["status"] == "verified":
-        lines.extend(["", "This checker verified the statement below. The broader objective still needs its own check."])
-    if check.get("verified_claim"):
-        lines.extend(["", f"**Checker statement** — {excerpt(check['verified_claim'])}"])
-    for idx, record in reversed(list(enumerate(state.get("rechecks", [])))):
-        if not historical and record["attempt"] == number and record["check"] == check:
-            lines.append(f"[Independent recheck]({state_uri}#/rechecks/{idx})")
-            break
-    if check.get("evidence_sha256"):
-        for name, digest in check["evidence_sha256"].items():
-            source = (Path(state["cwd"]) / name).absolute().as_uri() if not historical else evidence
-            lines.extend(["", f"[{excerpt(name, 300)}]({source}) · SHA-256 `{digest}`"])
-    if response.get("claim") and "verified_claim" not in check and entry.get("origin") != "invalid model output":
-        lines.extend(["", f"**Candidate claim (unchecked)** — {excerpt(response['claim'])}"])
-    if response.get("certificate") is not None:
-        certificate = excerpt(json.dumps(response["certificate"], ensure_ascii=False), 500)
-        lines.extend(["", f"**Submitted certificate excerpt** — {certificate}"])
-    if "observation" in check:
-        observation = excerpt(json.dumps(check["observation"], ensure_ascii=False), 500)
-        lines.extend(["", f"**Recorded tool observation** — {observation}"])
-    sources = list(links(state, response))
-    if sources:
-        lines.extend(["", "**Source links (recorded context)** — " + ", ".join(sources)])
+    if replay:
+        if check.get("evidence_sha256"):
+            from xfactor import verification_root
 
+            for name, digest in check["evidence_sha256"].items():
+                source = (verification_root(state) / name).absolute().as_uri() if not historical else evidence
+                lines.extend(["", f"[{excerpt(name, 300)}]({source}) · SHA-256 `{digest}`"])
+        if response.get("claim") and "verified_claim" not in check and entry.get("origin") != "invalid model output":
+            lines.extend(["", f"**Candidate claim (unchecked)** — {excerpt(response['claim'])}"])
+        if response.get("certificate") is not None:
+            certificate = excerpt(json.dumps(response["certificate"], ensure_ascii=False), 500)
+            lines.extend(["", f"**Submitted certificate excerpt** — {certificate}"])
+        if "observation" in check:
+            observation = excerpt(json.dumps(check["observation"], ensure_ascii=False), 500)
+            lines.extend(["", f"**Recorded tool observation** — {observation}"])
+        sources = list(links(state, response))
+        if sources:
+            lines.extend(["", "**Source links (recorded context)** — " + ", ".join(sources)])
+
+    recap_only = kind == "recap" and not replay
     if comparison:
         title, question, answer = correction_exercise(comparison)
         before, after = (state_uri + state_anchor(comparison[side]["locator"]) for side in ("before", "after"))
         lines.extend(["", f"**{title}**", "These records assessed the same saved candidate.",
-                      f"[Earlier assessment]({before}) · [Latest recheck]({after})", "",
-                      f"**Explain it yourself** — {question}"])
+                      f"[Earlier assessment]({before}) · [Latest recheck]({after})"])
+        if not recap_only:
+            lines.extend(["", f"**Explain it yourself** — {question}"])
         if answers:
             lines.extend(["", f"**Worked guidance** — {answer}"])
-        else:
+        elif not recap_only:
             lines.extend(["", "Replay with `--answers` to see worked guidance."])
+        return "\n".join(lines) + "\n"
+
+    if recap_only:
         return "\n".join(lines) + "\n"
 
     intuition, question, next_test, answer = exercise(state["objective"], check, response)
@@ -294,13 +358,14 @@ def lesson(root, state, latest, *, kind, attempt=None, answers=False, stop=None)
     if teaching.get("intuition"):
         lines.append(f"Teaching suggestion (unchecked) — {excerpt(teaching['intuition'])}")
     lines.extend(["", f"**Explain it yourself** — {question}"])
-    if teaching.get("self_explanation"):
+    if replay and teaching.get("self_explanation"):
         lines.append(f"Optional model-generated exercise — {excerpt(teaching['self_explanation'])}")
-    lines.extend(["", f"**Next test** — {next_test}"])
-    if teaching.get("next_test"):
-        lines.append(f"Model-generated test idea (unchecked) — {excerpt(teaching['next_test'])}")
-    elif response.get("next_action"):
-        lines.append(f"Recorded research suggestion (unchecked) — {excerpt(response['next_action'])}")
+    if replay:
+        lines.extend(["", f"**Next test** — {next_test}"])
+        if teaching.get("next_test"):
+            lines.append(f"Model-generated test idea (unchecked) — {excerpt(teaching['next_test'])}")
+        elif response.get("next_action"):
+            lines.append(f"Recorded research suggestion (unchecked) — {excerpt(response['next_action'])}")
     if answers:
         lines.extend(["", f"**Worked guidance** — {answer}"])
         if teaching.get("answer"):

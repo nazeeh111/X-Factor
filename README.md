@@ -18,14 +18,8 @@ On first interactive install, your agent asks two questions and saves your answe
 - **When would you like to learn?** Just the result, as we go, at the end, or both.
 - **When should I involve you?** Work independently, send checked updates, or ask about consequential decisions.
 
-You can choose a quiet run with a final lesson, or follow the research closely with no lessons. [Project setup](docs/connect.md#set-up-x-factor-in-a-project)
+Then send the problem name, link, or full brief. “Solve [conjecture name]” is enough. Ask “why?” for an explanation or “give me a hint” to work through the idea. The agent remembers your project choices.
 
-Then send your problem name, source link, or full brief. “Solve [conjecture name]” is enough. Your agent uses its existing tools and resumes from the last check. In a checkout of this repository, Codex can start investigating immediately. Other skill-aware hosts can select `x-factor`.
-
-From a terminal in a project installed by the instructions above, use `./.x-factor/engine/research "Your question" --model YOUR_COMMAND`.
-
-[Use with Stack+](https://github.com/nazeeh111/Stack-Plus/blob/main/docs/stackplus-selections.md#run-an-x-factor-investigation) · [Connect a model](docs/connect.md) · [Run the offline example](examples/plug-in/README.md)
-
-Ask “What has been checked so far?” for the current result and its evidence. Resume the investigation after an interruption, practice a finding with the tutor, or request a manuscript from the checked record.
+[Project setup](docs/connect.md#set-up-x-factor-in-a-project) · [Use with Stack+](https://github.com/nazeeh111/Stack-Plus/blob/main/docs/stackplus-selections.md#run-an-x-factor-investigation) · [Run the offline example](examples/plug-in/README.md)
 
 [Research criteria](docs/research-criteria.md) · [Design notes](docs/design.md) · [MIT license](LICENSE)

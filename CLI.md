@@ -114,6 +114,14 @@ For a configured tool that makes a deposit, creates a job, or otherwise changes 
 
 Use `python3 xfactor.py equip RUN --config FILE` to attach a reviewed verifier or replace a trusted configuration. Retain settings such as the live-research policy and selected tools. A pending request can be invalidated, so retrieve the current request ID after equipping. Use `recheck RUN` to verify the latest saved certificate without another model call. Declared evidence files are hashed before and after verification. A changed or missing tracked input withdraws current verification credit until recheck. When files remain readable, the stale verdict names up to eight changed inputs and reports the total. After a recheck changes a recent candidate’s verdict, statement, scope or registered inputs, the next model packet links its current and historical assessments under `previous[].revised_from`.
 
+If changed registered inputs withdraw all comparable measurements, `research --resume RUN` and `status RUN` return a `recheck_candidate` with the strongest historical value from the most recent comparable input snapshot. Inspect the changed inputs, then run the returned `recheck_command` to recheck that original witness in place. From the engine directory the same operation takes this form.
+
+```bash
+python3 xfactor.py recheck RUN --attempt 2
+```
+
+Use the indicated attempt number. The verifier receives the original response and request ID. A successful recheck records its verdict without spending a model round. On an earlier attempt it updates that certificate’s receipt and current ranking. The latest submission still determines the run’s status. You can recheck a stored attempt while a native request is unanswered. Fetch the current packet afterwards. Recover a response already saved for checking before rechecking another attempt.
+
 Use this command to attach a reviewed configuration and recheck the latest saved certificate in one call.
 
 ```sh

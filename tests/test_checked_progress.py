@@ -1,4 +1,5 @@
 import json
+import shlex
 from pathlib import Path
 import subprocess
 import sys
@@ -189,3 +190,105 @@ class CheckedProgress(unittest.TestCase):
                 check = self.submit(certificate=cert)
             self.assertNotIn("progress_metric", check)
             self.assertNotIn("checked_progress", self.packet())
+
+    def test_native_restart_rechecks_the_buried_witness_on_the_new_inputs(self):
+        run = self.root / "run with spaces"
+        factor = self.root / "factor"
+        factor.write_text("2")
+        self.checker.write_text(
+            "import json, pathlib, sys\n"
+            "r = json.load(sys.stdin)['response']\n"
+            "w = r['certificate']['weight']\n"
+            "v = w * int(pathlib.Path('factor').read_text())\n"
+            "c = dict(status='unresolved', detail='Weight must be positive')\n"
+            "if w > 0: c = dict(status='partial', detail='Measured candidate', progress_metric=dict("
+            "name='cost', scope='example family', direction='min', value=v))\n"
+            "print(json.dumps(c))\n")
+        cfg = self.root / "config.json"
+        cfg.write_text(json.dumps(dict(self.config, evidence_files=[self.checker.name, factor.name])))
+        objective = "Find a minimum-cost feasible construction."
+
+        def call(program, *args, payload=None, fail=False):
+            proc = subprocess.run([sys.executable, ROOT / program, *map(str, args)], text=True,
+                                  capture_output=True, input=json.dumps(payload) if payload else None)
+            if fail:
+                self.assertNotEqual(proc.returncode, 0)
+                return proc.stderr
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            return json.loads(proc.stdout)
+
+        packet = call("research", "--native", "--run", run, "--steps", "8", "--config", cfg, objective)
+        replies = []
+        for weight in (11, 3, 6, 8, 7, 10, -1):
+            replies.append(dict(request_id=packet["request_id"], strategy="measure", claim="candidate",
+                                certificate={"weight": weight}))
+            call("xfactor.py", "submit", run, "-", payload=replies[-1])
+            packet = call("research", "--resume", run)
+        self.assertEqual(packet["checked_progress"]["best"], {"attempt": 2, "value": 6})
+        self.assertNotIn("recheck_candidate", packet)
+        factor.write_text("3")
+        stale = call("research", "--resume", run)
+        hint = stale["recheck_candidate"]
+        self.assertEqual(hint["historical_best"], {"attempt": 2, "value": 6})
+        self.assertEqual((hint["changed_inputs"], hint["request_id"]), (["factor"], replies[1]["request_id"]))
+        self.assertNotIn("checked_progress", stale)
+        self.assertTrue(stale["previous"][-1]["check"]["needs_recheck"])
+        self.assertEqual(stale["previous"][-1]["historical_check"]["detail"], "Weight must be positive")
+
+        # Direct reconstruction baseline independently reruns every original witness on the new inputs.
+        scores = []
+        for number, reply in enumerate(replies, 1):
+            raw = subprocess.check_output([sys.executable, self.checker], cwd=self.root, text=True,
+                                          input=json.dumps(dict(objective=objective, response=reply)))
+            if metric := json.loads(raw).get("progress_metric"):
+                scores.append((metric["value"], number))
+        expected, winner = min(scores)
+        self.assertEqual(winner, hint["historical_best"]["attempt"])
+        checkpoint = run / "response.json"
+        checkpoint.write_text(json.dumps(dict(request_id=stale["request_id"], strategy="pending", claim="candidate")))
+        self.assertIn("outstanding", call("xfactor.py", "recheck", run, "--attempt", winner, fail=True))
+        self.assertTrue(checkpoint.exists())
+        checkpoint.unlink()
+        for invalid in (0, -1, len(replies) + 1):
+            self.assertIn("existing research attempt", call("xfactor.py", "recheck", run, "--attempt", invalid, fail=True))
+        command = shlex.split(hint["recheck_command"])
+        self.assertEqual(command[-2:], ["--attempt", str(winner)])
+        verdict = json.loads(subprocess.check_output(command, cwd=self.root, text=True))
+        self.assertEqual(verdict["progress_metric"]["value"], expected)
+        resumed = call("research", "--resume", run)
+        self.assertNotEqual(resumed["request_id"], stale["request_id"])
+        self.assertEqual((resumed["objective"], resumed["remaining"]), (objective, 1))
+        self.assertNotIn("recheck_candidate", resumed)
+        self.assertEqual(resumed["checked_progress"]["best"], dict(attempt=winner, value=expected))
+        self.assertEqual(resumed["checked_progress"]["relationship"], "unmeasured")
+        self.assertEqual(resumed["previous"][-1]["check"], stale["previous"][-1]["check"])
+        receipt = call("xfactor.py", "status", run, "--attempt", winner)
+        self.assertEqual((receipt["certificate"], receipt["request_id"], receipt["evidence_status"]),
+                         (replies[winner - 1]["certificate"], hint["request_id"], "current"))
+        self.assertEqual(receipt["effective_check"], verdict)
+        # A recheck of an older witness can establish the most recently checked snapshot.
+        factor.write_text("4")
+        again = call("research", "--resume", run)
+        self.assertEqual(again["recheck_candidate"]["historical_best"], dict(attempt=winner, value=expected))
+        self.assertNotIn("checked_progress", again)
+        factor.write_text("3")
+        resumed = call("research", "--resume", run)
+        # An exhausted run may have nonconsecutive rechecks on both sides of a configuration change.
+        last = dict(replies[-1], request_id=resumed["request_id"])
+        call("xfactor.py", "submit", run, "-", payload=last)
+        cfg.write_text(json.dumps(dict(self.config, evidence_files=[self.checker.name, factor.name], timeout=10)))
+        latest = call("xfactor.py", "recheck", run, "--config", cfg)
+        self.assertEqual(latest["detail"], "Weight must be positive")
+        call("xfactor.py", "recheck", run, "--attempt", winner)
+        terminal = call("research", "--resume", run)
+        self.assertEqual((terminal["objective"], terminal["status"], terminal["completed"]), (objective, "exhausted", 8))
+        self.assertEqual(terminal["latest"], latest)
+        self.assertEqual(terminal["checked_progress"]["best"], dict(attempt=winner, value=expected))
+        self.assertEqual(call("xfactor.py", "status", run, "--attempt", 3)["evidence_status"], "superseded")
+        self.assertEqual(call("xfactor.py", "status", run, "--attempt", winner)["evidence_status"], "current")
+        factor.write_text("5")
+        terminal = call("research", "--resume", run)
+        self.assertTrue(terminal["latest"]["needs_recheck"])
+        self.assertEqual(terminal["historical_latest"]["detail"], "Weight must be positive")
+        self.assertEqual(terminal["recheck_candidate"]["historical_best"], dict(attempt=winner, value=expected))
+        self.assertNotIn("checked_progress", terminal)

@@ -134,7 +134,11 @@ def main():
     rejected = next(record["attempt"] for record in catalog["records"]
                     if record["recorded_status"] == "unresolved" and record["has_certificate"])
     rejected_page = retrieve({"attempt": rejected, "page": 1, "record": "certificate"})
-    require(rejected_page["effective_check"]["detail"] == REJECTION, 'Rejection missing from the original certificate page')
+    require(rejected_page["recorded_check"]["detail"] == REJECTION,
+            'Rejection missing from the original certificate page')
+    require(rejected_page["effective_check"]["status"] == "unresolved" and
+            rejected_page["effective_check"].get("needs_recheck") is True,
+            'Previous assessment lacks its current recheck requirement')
     negative_certificate = json.loads(rejected_page["json_text"])
     positive_certificate = json.loads(retrieve({"attempt": positive, "page": 1,
                                               "record": "certificate"})["json_text"])
