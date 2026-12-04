@@ -2,7 +2,7 @@
 
 ## Set up X Factor in a project
 
-To install from the public repository, give the repository URL to your coding host and ask it to install X Factor in the current project. The host can clone the engine into a stable location and run setup from your project directory. [X Factor repository](https://github.com/nazeeh111/X-Factor)
+To install from the public repository, give the repository URL to your coding host and ask it to install X Factor in the current project. Before running setup for someone in chat, check the existing project preferences. Ask only about missing preferences. Establish when they want explanations and when they want to participate in decisions. Pass their choices to setup in the same call. For a new project, place the checkout at `.x-factor/engine` so the terminal invocation below works. [X Factor repository](https://github.com/nazeeh111/X-Factor)
 
 ```sh
 mkdir -p .x-factor
@@ -31,6 +31,8 @@ Project setup verifies the local registration and saves your choices. To run res
 In a fresh Codex host trial, the agent installed from an offline mirror, saved **results only** and **consult**, and paused when two feasible designs required the owner to choose a priority. Six independent checker controls passed. A second run kept the two preferences and started without the earlier decision. The three user replies in this trial were simulated. [Trial receipt](../evaluation/journeys/results/project-setup.json) · [Repeatable setup tests](../tests/test_setup.py)
 
 ## Run a model command
+
+These examples run from the X Factor checkout. To use your installed project’s preferences from its root, invoke `./.x-factor/engine/research` with the same arguments.
 
 Put your model command at the end of the research command. X Factor sends a UTF-8 prompt on standard input and expects one JSON object on standard output.
 

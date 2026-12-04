@@ -1,0 +1,13 @@
+{
+  "LICENSE": "b7ff37cecc3222e7e1e954ea2b020bd5fe49350c04be0ee5f8e648c92d4fda17",
+  "SKILL.md": "86fcb6391ee1b6a458f6a0f2414122b2f0b8a82c774167400f254b06fafbf91c",
+  "SOURCE.json": "451dd8a99594a59aa66e258c004a90b62124b2a920836ca7533492711edcf7e1",
+  "agents/openai.yaml": "df7e88a615b61a8fa106fa3fc5c0a625a58b1f672bf59ac5e56b4fe84654d415",
+  "references/autoresearch.md": "bb13759c32acdbce89669f661a5ef96a57be6bd51a3ca4a3181c3689c08d6b11",
+  "references/capability-cards.json": "a08ff9ca64c1e0c68f01f851163c935625bbfd7443cca401fb534f5e540335f3",
+  "references/method-families.md": "0b4ba3447190bc3ff00eb9b793532eded718db2eb7d48ea8d119fa9cc7229d5b",
+  "scripts/capabilities.py": "7067f88dde14a1a0148d1178aa65d18bc0155aa768a9c85c37c028c4e54e868a",
+  "scripts/opencode_eligibility.py": "5e017cc573dc5c40e7cd1634d5037eeb739852e171f1db13a44f3cc10ae625e6",
+  "scripts/project_find.py": "b02818c87351abaaf74d7d9c91c79b1249c35e208d163507a5a0380a7a77a49d",
+  "scripts/staged_shelf.py": "eacfb7cb9081b742ad41d5d6a7663392ce4937fa5ca6f501cf188ebf5477d77b"
+}

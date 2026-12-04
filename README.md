@@ -1,27 +1,26 @@
 # <img src="docs/media/masthead.svg" width="860" alt="X Factor">
 
-X Factor is an autonomous research framework for algorithmic discovery, mathematical proof, and computational science. Give your model an open problem. It searches for earlier resolutions, tests competing conjectures, and preserves the evidence a fresh investigator needs to reproduce a result or challenge it.
+X Factor is an autonomous research framework for algorithmic discovery, mathematical proof, and computational science. Give your model a conjecture, a source link, or an experimental question. It checks what is already known, tests competing explanations, and saves the strongest result it can verify along with what remains open.
 
 [Benchmarks](evaluation/README.md) · [Learning](docs/learning.md) · [Manuscripts](docs/passes.md#manuscript-handoff) · [CLI](CLI.md)
 
-## Use it in your research project
+## Start an investigation
 
-Paste this into a coding agent that has access to your project.
+Open your project in your coding agent and paste this instruction.
 
-> Install https://github.com/nazeeh111/X-Factor in this project.
+```text
+Install this in my project.
+https://github.com/nazeeh111/X-Factor
+```
 
-During setup, choose when you want explanations and when you want to hear from the investigator. **Just the result** and **hands-off** give you autonomous research with no lessons. You can also follow checked milestones, weigh in on consequential decisions, or learn at the end. Your choices stay with the project.
+Your agent asks once how you want to follow the work. Choose **just the result** for no lessons, or learn as it goes, at the end, or both. Separately, let it work hands-off, send checked updates, or consult you on consequential choices. [Project setup for the installing agent](docs/connect.md#set-up-x-factor-in-a-project)
 
-Then ask your question as you would normally.
+Then send your problem name, source link, or full brief. “Solve [conjecture name]” is enough. Your agent uses its existing tools and resumes from the last check. In a checkout of this repository, Codex can start investigating immediately. Other skill-aware hosts can select `x-factor`.
 
-> Solve [conjecture name].
-
-A name, link, or full brief is enough. If you already opened this repository in Codex, you can start here directly. Other skill-aware hosts can select `x-factor`. The investigator uses your existing model and tools and can resume from its last check.
-
-From a terminal, use `./research "Your question" --model YOUR_COMMAND`.
+From a terminal in a project installed by the instructions above, use `./.x-factor/engine/research "Your question" --model YOUR_COMMAND`.
 
 [Use with Stack+](https://github.com/nazeeh111/Stack-Plus/blob/main/docs/stackplus-selections.md#run-an-x-factor-investigation) · [Connect a model](docs/connect.md) · [Run the offline example](examples/plug-in/README.md)
 
-Ask to practice a finding and the tutor responds to your reasoning, from a prerequisite to a fresh transfer problem. Ask for a paper and the writer works from the latest checked claims, source record, and reproducible inputs.
+Ask “What has been checked so far?” for the current result and its evidence. Resume the investigation after an interruption, practice a finding with the tutor, or request a manuscript from the checked record.
 
 [Research criteria](docs/research-criteria.md) · [Design notes](docs/design.md) · [MIT license](LICENSE)

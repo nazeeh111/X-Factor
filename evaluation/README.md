@@ -1,52 +1,30 @@
 # Research benchmarks
 
-## Correcting a scientific result
+How much does the framework add when a capable model can already investigate directly? The comparisons below score the scientific result or written artifact. Each detailed study includes its common inputs, resource limits and independent checks.
 
-An edge weight changed sign in one study. A temperature reading changed in another. For each problem, two fresh investigators had the same prior checkpoint, model, tools and 210 seconds to establish the corrected result and identify which earlier claims survived.
+## Frontier research
 
-| Corrected problem | Direct research | X Factor |
-| --- | ---: | ---: |
-| Signed diffusion on a network | 100/100 · 78.3 s | 100/100 · 110.4 s |
-| Constrained thermal inversion | 100/100 · 64.2 s | 100/100 · 134.0 s |
+**Improve a published 100-sign sequence.** Direct research and Stack+ 01 returned the supplied sequence at energy 578. X Factor’s first dispatch produced no submission. A supplementary X Factor run also returned the supplied sequence. [Three-way comparison](labs100/README.md)
 
-Both workflows recovered the exact scientific answers and earned full credit on the optional follow-up explanations. Direct research finished faster in both pairs. An independent review found damaged notation in the timed Markdown, including in submissions with perfect numerical scores. The two cases are now public replay fixtures. [Problems, grading and replay](revisions/README.md)
+**Shrink a covering design from 75 blocks to 74.** Direct research and both X Factor releases retained 75. Their closest 74-block attempts missed 108, 105 and 110 triples respectively. A solution must miss zero. [Serial comparison and pilot](continuity/field/README.md)
 
-## Resuming an open covering-design problem
+**Tighten a bound in five minutes.** X Factor excluded deletions through radius 9 on the cube graph, direct through 8. Both produced a 51-comparator sorting network. On weighted packing, direct obtained the tighter upper bound, 3,234 against 3,353. [Problems, certificates and resources](research-progress/README.md#five-minute-research-comparisons)
 
-Could a fresh researcher improve a published 75-block design? All three workflows retained 75 as their best complete covering. Their closest 74-block attempts differed.
+**Find the shortest ruler with 14 marks prescribed.** Both proved span 757. The unrestricted 29-mark problem stayed between 587 and 623. Direct research excluded a larger neighborhood around its incumbent. [Proof and independent checks](golomb-rulers/README.md)
 
-| Workflow | Complete blocks | Triples missed with 74 blocks |
-| --- | ---: | ---: |
-| Direct research | 75 | 108 |
-| X Factor · previous release | 75 | 105 |
-| X Factor · candidate | 75 | 110 |
+These are individual trials with different endpoints. The results do not estimate an overall probability of solving an open problem.
 
-A 74-block solution must miss **zero** triples out of 98,770. Each path used the same model and two eight-minute windows. Both X Factor continuations resumed identical files. This is one serial comparison. The original pilot had overlapping windows and is reported separately. [Receipts, pilot and replay](continuity/field/README.md) · [Controlled recovery test](continuity/README.md)
+## Corrections and research writing
 
-## Five-minute research comparisons
+**Correcting scientific results.** An edge weight changed sign in one problem and a temperature reading changed in another. Both workflows scored 100/100 on both corrections. Direct research finished in 78 and 64 seconds, X Factor in 110 and 134. Independent review found notation damage even in numerically correct submissions. [Problems, exact times and grading](revisions/README.md)
 
-Each pair used the same model, reasoning setting, local inputs and wall allowance. Direct researchers could write code, save work and change methods. The public problems have one pair each. Token counts and CPU use were unmeasured. [Protocol and submissions](research-progress/README.md#what-was-held-fixed)
+**Drafting papers.** In blind comparisons of the pinned PaperOrchestra section writer with X Factor, the initial engineering drafts tied at 12/12 and the physics drafts at 100/100. After an engineering data correction, X Factor scored 12/12 and PaperOrchestra 11/12. Its draft left the withdrawal of the old finding implicit. [Drafts, rubric and replay](manuscripts/README.md)
 
-| Checked endpoint | Direct | X Factor |
-| --- | ---: | ---: |
-| Cube graph · excluded deletion radius, larger is stronger | 8 | 9 |
-| Sorting network · feasible comparators, fewer is better | 51 | 51 |
-| Golomb ruler · minimum span with 14 prescribed marks | 757 | 757 |
-| Weighted packing · certified upper bound, lower is stronger | 3,234 | 3,353 |
-| Telemetry · certified optimum, two pairs | 109 | 109 |
+## What else can be tested?
 
-The cube and sorting problems stayed open. The unrestricted 29-mark ruler remained between 587 and 623. Direct research excluded a larger neighborhood around its incumbent ruler. Both packing constructions reached 3,073. [Graph, sorting and finite-task evidence](research-progress/README.md#five-minute-research-comparisons) · [Golomb proof and independent checks](golomb-rulers/README.md)
+- **Recovery and memory.** Interrupt an investigation, change its evidence and ask a new researcher what still holds. [Checkpoint recovery](continuity/README.md) · [Transfer after correction](transfer/README.md)
+- **Adaptation.** Inspect whether competing explanations lead a researcher to a different, discriminating experiment. [Reframing comparison](reframing/README.md)
+- **Learning.** An incorrect prediction triggered a prerequisite exercise. A fresh simulated learner solved the transfer problem. Human retention remains unmeasured. [Practice interaction](learning-practice/README.md)
+- **Operation.** Run the installation, model-adapter and performance checks. [Research journeys](journeys/README.md) · [Runtime measurements](performance/README.md)
 
-## Paper writing and learning
-
-| Blind manuscript score | PaperOrchestra | X Factor |
-| --- | ---: | ---: |
-| Initial engineering result | 12/12 | 12/12 |
-| After a data correction | 11/12 | 12/12 |
-| Physics results section | 100/100 | 100/100 |
-
-These three matched pairs evaluate the pinned PaperOrchestra section writer. Its corrected draft left the retirement of an earlier result implicit. [Drafts, rubric and replay](manuscripts/README.md)
-
-In a simulated lesson, an incorrect prediction triggered a prerequisite exercise. A fresh simulated learner solved the ensuing transfer problem. Human retention is unmeasured. [Teaching interaction](learning-practice/README.md) · [Resuming a lesson during research](continuity/README.md)
-
-[Unscored field investigations](field-research/README.md) · [Adaptation](reframing/README.md) · [Workflow reliability](journeys/README.md) · [Cross-run memory](transfer/README.md) · [Performance](performance/README.md) · [Earlier comparisons](earlier-studies.md)
+[Field investigations without a matched baseline](field-research/README.md) · [Earlier studies](earlier-studies.md)

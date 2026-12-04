@@ -1,6 +1,6 @@
 # What to check in a research run
 
-A convincing answer has to survive a change of investigator, a challenge to its assumptions and, sometimes, a correction to its inputs. Use the checks below to decide what the result supports.
+Start with the exact claim and its strongest independent check. For a study comparing research workflows, also ask what a strong researcher could achieve with the same model, tools and time.
 
 | Question | Where to look |
 | --- | --- |
@@ -12,6 +12,7 @@ A convincing answer has to survive a change of investigator, a challenge to its 
 | **Can another researcher take over?** Resume the run, recover positive and negative findings, and inspect changed inputs. Historical records retain their original scope. | [Interrupted field investigation](../evaluation/continuity/field/README.md) · [Checkpoint controls](../evaluation/continuity/README.md) |
 | **What happens after a correction?** Compare the original and effective checker statements and their evidence. Trace each number carried into a paper to its actual run and review equations in the delivered draft. A change of input bytes can leave a conclusion intact. | [Manuscript handoff](passes.md#manuscript-handoff) · [Data correction study](../evaluation/revisions/README.md) · [Matched writing study](../evaluation/manuscripts/README.md) |
 | **How do I participate?** Choose feedback and decisions separately from explanations. Hands-off research can run to completion. A learner can practice a checked idea privately while the investigation advances. | [Project setup](connect.md) · [Practice and transfer](learning.md) |
+| **Does extra machinery earn its cost?** Hold the model, tools, incumbent and deadline fixed. Score a scientific improvement even if it came from direct research. Track time, interventions and failure to submit alongside quality. | [Three-way frontier comparison](../evaluation/labs100/README.md) · [Matched corrected-data studies](../evaluation/revisions/README.md) |
 | **What does adoption cost?** Use a native host or a command that returns JSON. Try the checked example and inspect any optional compiler requirements for your chosen scientific replay. | [Model connections](connect.md) · [Offline first run](../examples/plug-in/README.md) · [Performance measurements](../evaluation/performance/README.md) |
 
 The published studies use specific tasks, model settings and resource limits. They support comparisons on those tasks. The general probability of solving a frontier problem, benefits across providers, and long-term human learning remain unmeasured.

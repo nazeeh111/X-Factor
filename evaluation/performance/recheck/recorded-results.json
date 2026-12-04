@@ -1,0 +1,31 @@
+{
+  "pairs": 20,
+  "baseline": "c8e2690",
+  "time_unit": "milliseconds",
+  "separate": {
+    "install_check_cli_invocations": 2,
+    "install_check_median_ms": 130.21,
+    "install_check_quartiles_ms": [
+      129.84,
+      130.21,
+      131.1
+    ],
+    "through_fresh_submit_cli_invocations": 4,
+    "through_fresh_submit_median_ms": 260.8
+  },
+  "combined": {
+    "install_check_cli_invocations": 1,
+    "install_check_median_ms": 73.37,
+    "install_check_quartiles_ms": [
+      73.08,
+      73.37,
+      74.05
+    ],
+    "through_fresh_submit_cli_invocations": 3,
+    "through_fresh_submit_median_ms": 195.0
+  },
+  "paired_median_improvements_ms": [
+    56.85,
+    65.53
+  ]
+}

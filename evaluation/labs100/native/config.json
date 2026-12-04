@@ -1,0 +1,16 @@
+{
+  "workdir": ".",
+  "verifier": [
+    "python3",
+    "adapter.py"
+  ],
+  "verifier_scope": "claim",
+  "evidence_files": [
+    "adapter.py",
+    "checker.py",
+    "baseline.json",
+    "OBJECTIVE.txt"
+  ],
+  "memory": false,
+  "live_research": true
+}

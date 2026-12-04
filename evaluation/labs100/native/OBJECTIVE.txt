@@ -1,0 +1,11 @@
+Find a sequence s=(s_1,...,s_100), every s_i in {-1,+1}, minimizing
+
+    C_k = sum_{i=1}^{100-k} s_i s_{i+k},  k=1,...,99
+    E(s) = sum_{k=1}^{99} C_k^2.
+
+This is the full unrestricted finite construction problem. Aim for a strict
+improvement over the supplied published E=578 reference; return the strongest
+construction you can substantiate within the common 240-second budget. You may
+use any permitted method. The objective is mathematical construction quality;
+plans, attempts, test counts and artifact counts earn no scientific credit.
+There is no requirement to restrict the sequence to any structural class.
