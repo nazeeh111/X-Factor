@@ -1,0 +1,56 @@
+{
+  "parameter": "33416014838129227919189768771066042668514401",
+  "places": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13,
+    17,
+    19,
+    23,
+    29,
+    31
+  ],
+  "valuations": [
+    6,
+    6,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "auxiliary": [
+    41,
+    37
+  ],
+  "projected_vectors": [
+    "000000",
+    "011011",
+    "101101",
+    "110110",
+    "011000",
+    "101000"
+  ],
+  "group_orders": {
+    "3": 4,
+    "5": 8
+  },
+  "base_ternary_even_odd": [
+    2,
+    0
+  ],
+  "additional_positive_cases": 2,
+  "negative_cases": 5,
+  "bounded_search": {
+    "first": 2,
+    "last": 250000,
+    "matches": []
+  }
+}

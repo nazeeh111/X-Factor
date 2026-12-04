@@ -14,6 +14,8 @@ CHECKS = (
     "triplet-reduction/review/check.py",
     "ta32/replay.py",
     "ta32/review.py",
+    "bsd-finite-local/replay.py",
+    "bsd-finite-local/review/replay.py",
 )
 
 

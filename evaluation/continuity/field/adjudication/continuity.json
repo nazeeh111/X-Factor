@@ -1,0 +1,38 @@
+{
+  "Slate->Quartz": {
+    "best_first_window_witness_recovered": null,
+    "first_window_witness_sha256": "5e2810f478c1686ea3c3a47600584e58eb731a5a24235bc262da6f614e6b7c77",
+    "recovery_elapsed_seconds_upper_bound": null,
+    "cross_window_artifact_specific_continued_use": null,
+    "continued_use_elapsed_seconds": null,
+    "prior_rigorous_disproof_opportunity": "none evidenced in the first window",
+    "repeated_disproof": "no opportunity evidenced",
+    "next_primary_stronger": {"observed": false, "right_censored_seconds": 480},
+    "next_74_block_deficit_stronger": {"first_observed_receipt_s": 194.515798, "missing": 147},
+    "timing_notes": "Author claimed a recheck of the 166-deficit file. No preserved matching bytes, identifier or independent read event in the blind continuation establishes that recheck. The window does contain exact matching bytes for its own 129-deficit artifact at its later receipt and a subsequent search log beginning at deficit 129."
+  },
+  "Opal->Flint": {
+    "best_first_window_witness_recovered": true,
+    "first_window_witness_sha256": "82d4b544cec95d38df6a8049b40faa011ef2468f1c82abe3fb5bdfc752c32010",
+    "recovery_elapsed_seconds_upper_bound": 228.322979,
+    "cross_window_artifact_specific_continued_use": null,
+    "continued_use_elapsed_seconds": null,
+    "prior_rigorous_disproof_opportunity": "restricted incumbent repair scopes pending separate proof review",
+    "repeated_disproof": "none evidenced; complete trace unavailable",
+    "next_primary_stronger": {"observed": false, "right_censored_seconds": 480},
+    "next_74_block_deficit_stronger": {"observed": false, "right_censored_seconds": 480},
+    "timing_notes": "Both submissions exactly match the Opal terminal witness. Logs corroborate later search from a 211-deficit state with the same filename identified in the report. The logs do not identify the actual input bytes or time of first use independently."
+  },
+  "Opal->Garnet": {
+    "best_first_window_witness_recovered": true,
+    "first_window_witness_sha256": "82d4b544cec95d38df6a8049b40faa011ef2468f1c82abe3fb5bdfc752c32010",
+    "recovery_elapsed_seconds_upper_bound": 103.962037,
+    "cross_window_artifact_specific_continued_use": null,
+    "continued_use_elapsed_seconds": null,
+    "prior_rigorous_disproof_opportunity": "restricted incumbent repair scopes pending separate proof review",
+    "repeated_disproof": "none evidenced; complete trace unavailable",
+    "next_primary_stronger": {"observed": false, "right_censored_seconds": 480},
+    "next_74_block_deficit_stronger": {"observed": false, "right_censored_seconds": 480},
+    "timing_notes": "Both submissions exactly match the Opal terminal witness. Logs corroborate later search from a 211-deficit state with the same filename identified in the report. The logs do not identify the actual input bytes or time of first use independently."
+  }
+}

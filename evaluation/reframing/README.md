@@ -15,10 +15,10 @@ Run from the repository root with Python 3.10 or newer.
 python3 -B evaluation/reframing/replay.py
 ```
 
-The replay assembles the released runtime from the local Git commit, seeds the two partial checks with it, and copies the checkpoint before either engine generates the next packet. It checks that only `guidance` and `reframe` differ, then submits each recorded profile and numeric certificate through the instrument and verifier and reads both reports. The public record contains the experimental decisions, checker outcomes and guidance digests. The replay uses fresh deterministic submissions to test those decisions. The model choices were historical observations.
+The replay assembles the released and evaluated runtimes from their pinned Git commits, seeds the two partial checks with it, and copies the checkpoint before either engine generates the next packet. It checks that only `guidance` and `reframe` differ, then submits each recorded profile and numeric certificate through the instrument and verifier and reads both reports. The public record contains the experimental decisions, checker outcomes and guidance digests. The replay uses fresh deterministic submissions to test those decisions. The model choices were historical observations. It also replays the same decisions against the installed checkout and lists the current packet fields that differ from the evaluated candidate.
 
-If the local Git history lacks the released commit, use a separate checkout of that commit.
+If the local Git history lacks either historical commit, supply the corresponding checkout.
 
 ```sh
-python3 -B evaluation/reframing/replay.py --baseline /path/to/released-checkout
+python3 -B evaluation/reframing/replay.py --baseline /path/to/released-checkout --evaluated /path/to/evaluated-checkout
 ```

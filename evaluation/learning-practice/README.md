@@ -23,3 +23,9 @@ python3 evaluation/learning-practice/replay.py
 ```
 
 The replay builds an isolated research run, verifies each release, rejects A's certificate against B, and submits the frozen simulated exchange to the native CLI. It compares all six research outputs before, during each of the three active answers, and after practice. It also tests that changed registered evidence blocks handoff and feedback while a response is pending, and that forgetting removes the completed session. The temporary workspace is removed at exit. The fresh run produces its own fingerprints because its identifiers, paths, and timestamps differ from the observed field run. [Replay source](replay.py)
+
+## Plain-prompt research and opt-in practice
+
+A fresh hosted Codex researcher received the project's instructions and one user message, “Solve Euler's sum of powers conjecture.” With learning off, it verified Lander and Parkin’s published fifth-power counterexample in two rounds. Six verifier controls passed, and a separate exact-integer calculation confirmed the identity. This exercises recognition of an existing resolution. [Original announcement](https://doi.org/10.1090/S0002-9904-1966-11654-3) · [Observed inputs and checks](plain-prompt.json)
+
+A subsequent simulated learner mistook an unsuccessful finite search for a counterexample. The tutor assigned a prerequisite exercise, then an uncued transfer requiring three eligibility checks. All three private handoffs recovered the pending response. Across five snapshots, ten scientific files and exports retained their digests after normalizing only the notebook export time. The response and rubric stayed out of the research-facing exports. [Practice observations](plain-prompt.json)

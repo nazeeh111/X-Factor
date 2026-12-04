@@ -48,7 +48,7 @@ class Practice(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout
 
-    def setup_run(self, name, certificate, edges=None, schedule="off"):
+    def setup_run(self, name, certificate, edges=None, schedule="off", *, scope=None):
         work = self.folder / name
         work.mkdir()
         for name in ("check.py", "objective.txt", "network.json"):
@@ -56,10 +56,11 @@ class Practice(unittest.TestCase):
         if edges is not None:
             (work / "network.json").write_text(json.dumps(edges))
         config = work / "config.json"
-        config.write_text(json.dumps({
-            "verifier": [sys.executable, "check.py"],
-            "evidence_files": ["network.json", "objective.txt", "check.py"],
-        }))
+        settings = {"verifier": [sys.executable, "check.py"],
+                    "evidence_files": ["network.json", "objective.txt", "check.py"]}
+        if scope:
+            settings["verifier_scope"] = scope
+        config.write_text(json.dumps(settings))
         run = work / "run"
         self.cli("xfactor.py", "start", "--run", run, "--config", config,
                  "--goal-file", work / "objective.txt", "--learning", schedule)
@@ -92,6 +93,51 @@ class Practice(unittest.TestCase):
         alternative = run.parent / "alternative.json"
         alternative.write_text(json.dumps(candidate))
         return self.cli("integrations/passes.py", "lesson", run, "--try-certificate", alternative)
+
+    def test_practice_follows_its_finding_while_research_advances(self):
+        for legacy in (False, True):
+            with self.subTest(legacy=legacy):
+                run, _ = self.setup_run(f"open-{legacy}", CERTIFICATE, scope="claim")
+                draft = self.practice(run, "--start-local")
+                quiz = self.exercise(run, draft, "Explain the bounds.", "Both bounds must match.")
+                private = run / ".learner-practice" / "session.json"
+                if legacy:
+                    old = json.loads(private.read_text())
+                    old.pop("attempt")
+                    private.write_text(json.dumps(old))
+
+                pending = json.loads(self.cli("xfactor.py", "next", run))
+                wrong = {"request_id": pending["request_id"], "strategy": "Try a longer route",
+                         "claim": "Test a different bound", "certificate": {}}
+                later = json.loads(self.cli("xfactor.py", "submit", run, "-", payload=wrong))
+                self.assertEqual(later["status"], "unresolved")
+                committed = (run / "state.json").read_bytes()
+                tutor = self.enter(run, "--answer", quiz, response="The bounds match.", uncertain=False)
+                self.assertEqual(tutor["evidence"], draft["evidence"])
+                self.assertEqual(tutor, self.practice(run, "--handoff"))
+                self.assertEqual(json.loads(private.read_text())["attempt"], 1)
+                self.assertEqual((run / "state.json").read_bytes(), committed)
+
+                self.practice(run, "--forget")
+                self.assertIn("Practice needs", self.practice(run, "--start-local", "--attempt", "2",
+                                                              succeeds=False))
+                restarted = self.practice(run, "--start-local", "--attempt", "1")
+                self.assertEqual(restarted["evidence"]["attempt"], 1)
+                (run.parent / "network.json").write_text("[]")
+                self.assertIn("needs rechecking", self.practice(run, "--handoff", succeeds=False))
+
+    def test_superseding_recheck_withdraws_an_in_progress_lesson(self):
+        run, _ = self.setup_run("withdrawn", CERTIFICATE, scope="claim")
+        self.practice(run, "--start-local", "--attempt", "1")
+        data = run.parent / "network.json"
+        original = data.read_bytes()
+        edges = json.loads(original)
+        edges[0][-1] += 1
+        data.write_text(json.dumps(edges))
+        rechecked = json.loads(self.cli("xfactor.py", "recheck", run))
+        self.assertEqual(rechecked["status"], "unresolved")
+        data.write_bytes(original)
+        self.assertIn("Practice needs", self.practice(run, "--handoff", succeeds=False))
 
     def test_misconception_repair_then_fresh_checked_transfer_and_private_resume(self):
         run, _ = self.setup_run("original", CERTIFICATE)

@@ -1,0 +1,37 @@
+{
+  "control": "synthetic fresh-process continuity",
+  "committed_attempts_before_recovery": 26,
+  "committed_attempts_including_recovery": 29,
+  "elapsed_seconds": 5.304,
+  "old_scoped_finding_in_packet": true,
+  "old_rejection_in_report": true,
+  "same_id_retry_calls": 2,
+  "retry_packets_equal": true,
+  "retry_consumed_attempts": 0,
+  "failed_experiment_note_durable": true,
+  "exhausted_at_budget": true,
+  "extended_remaining": 4,
+  "pathway_after_extension": "focused",
+  "fresh_packet_history_reads": 3,
+  "remaining_after_recovery": 1,
+  "recovered_old_rejection_attempt": 3,
+  "recovered_certificates": [
+    {
+      "items": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "items": [
+        1,
+        2,
+        1
+      ]
+    }
+  ],
+  "private_practice_and_raw_logs_excluded": true,
+  "learner_resumed_original_checked_attempt": 2,
+  "limit": "Numbered local control, not multi-day performance or mathematical discovery."
+}

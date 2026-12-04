@@ -38,50 +38,66 @@ def add_command(commands):
     action.add_argument("--handoff", action="store_true",
                         help="Read the private tutor packet for the pending work")
     action.add_argument("--forget", action="store_true", help="Delete the local practice session")
-    parser.add_argument("--claim", metavar="ID",
-                        help="Select a supplementary claim-check receipt at start")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--claim", metavar="ID", help="Practice a supplementary claim-check receipt")
+    source.add_argument("--attempt", type=int, help="Practice a checked research attempt by number")
 
 
-def checkpoint(run, claim):
+def checkpoint(run, claim, selected_attempt=None, legacy_basis=None):
     with (run / "state.json").open() as source:
         state = xfactor.restore_state(json.load(source))
+
+    def basis_for(attempt, record, candidate, finding):
+        context = {
+            "objective": state["objective"],
+            "attempt": attempt,
+            "record": record,
+            "scope": "supplementary claim" if claim else "primary assessment",
+            "evidence_status": "current" if finding.get("evidence_sha256") else "unregistered",
+            "finding": finding,
+            "certificate": candidate.get("certificate"),
+        }
+        basis = hashlib.sha256(json.dumps([state["id"], candidate.get("request_id"), context],
+                                         sort_keys=True).encode()).hexdigest()
+        return context, basis
+
     if claim:
         record = f"claim-checks/{claim}.json"
         receipt = xfactor.read(run / record)
         if receipt["objective"] != state["objective"] or not xfactor.claim_check_current(receipt):
             raise ValueError("The selected supplementary evidence needs rechecking.")
-        attempt = receipt["attempt"]
-        candidate = receipt["response"]
-        finding = receipt["check"]
+        if receipt["check"]["status"] in CHECKED:
+            return basis_for(receipt["attempt"], record, receipt["response"], receipt["check"])
     else:
-        attempt = len(state["history"])
-        record = f"state.json#/history/{attempt - 1}"
-        candidate = state["history"][-1]["response"] if attempt else {}
-        finding = xfactor.latest_check(state)
-        declared = state["config"].get("evidence_files", [])
-        if finding and (finding.get("needs_recheck") or
-                        (finding["status"] in CHECKED and declared
-                         and set(declared) != set(finding.get("evidence_sha256", {})))):
-            raise ValueError("The selected evidence needs rechecking.")
-        for index, recheck in reversed(list(enumerate(state.get("rechecks", [])))):
-            if (recheck["attempt"] == attempt and recheck["check"] == finding
-                    and recheck["revision"] == len(state.get("configuration_history", []))):
-                record = f"state.json#/rechecks/{index}"
-                break
-    if not finding or finding["status"] not in CHECKED:
-        raise ValueError("Practice needs a current verified, partial, or conditional checker finding.")
-    context = {
-        "objective": state["objective"],
-        "attempt": attempt,
-        "record": record,
-        "scope": "supplementary claim" if claim else "primary assessment",
-        "evidence_status": "current" if finding.get("evidence_sha256") else "unregistered",
-        "finding": finding,
-        "certificate": candidate.get("certificate"),
-    }
-    basis = hashlib.sha256(json.dumps([state["id"], candidate.get("request_id"), context],
-                                     sort_keys=True).encode()).hexdigest()
-    return context, basis
+        history = state["history"]
+        if selected_attempt is not None and not 1 <= selected_attempt <= len(history):
+            raise ValueError("Select a committed research attempt number.")
+        # Sessions written before attempt pinning have a basis digest. Locate
+        # that exact record before reading any registered evidence files.
+        attempts = [selected_attempt or len(history)] if history else []
+        if legacy_basis:
+            attempts = range(len(history), 0, -1)
+        saved = xfactor.attempt_checks(state)
+        rechecks = {r["attempt"]: (i, r["check"]) for i, r in enumerate(state.get("rechecks", []))}
+        for attempt in attempts:
+            finding, owner = saved(attempt)
+            if finding["status"] not in CHECKED:
+                continue
+            record = f"state.json#/history/{attempt - 1}"
+            recheck = rechecks.get(attempt)
+            if recheck and recheck[1] is finding:
+                record = f"state.json#/rechecks/{recheck[0]}"
+            evidence, basis = basis_for(attempt, record, history[attempt - 1]["response"], finding)
+            if legacy_basis and basis != legacy_basis:
+                continue
+            declared = owner["config"].get("evidence_files", [])
+            if (declared and set(declared) != set(finding.get("evidence_sha256", {}))
+                    or xfactor.current_evidence(finding, owner).get("needs_recheck")):
+                raise ValueError("The selected evidence needs rechecking.")
+            return evidence, basis
+    if legacy_basis:
+        raise ValueError("The checked practice basis changed. Start a new session from current evidence.")
+    raise ValueError("Practice needs a current verified, partial, or conditional checker finding.")
 
 
 def public(session):
@@ -150,8 +166,8 @@ def validate_text(data, fields, optional=()):
             raise ValueError(f"Supply text of up to 4,000 characters for {field}.")
 
 
-def start_session(basis, claim):
-    return dict(basis=basis, claim=claim, stage="teachback", question_id=uuid.uuid4().hex,
+def start_session(basis, claim, attempt):
+    return dict(basis=basis, claim=claim, attempt=attempt, stage="teachback", question_id=uuid.uuid4().hex,
                 exercise=None, answer=None, feedback=None, next_stage=None, previous=None)
 
 
@@ -219,12 +235,15 @@ def perform(args, directory):
     if session is not None and args.start_local:
         raise ValueError("A practice session already exists. Resume it or use --forget first.")
     claim = session["claim"] if session else args.claim
-    evidence, basis = checkpoint(args.run, claim)
+    selected = session.get("attempt") if session else args.attempt
+    legacy = session["basis"] if session and not claim and selected is None else None
+    evidence, basis = checkpoint(args.run, claim, selected, legacy)
+    attempt = evidence["attempt"]
     if session is not None and session["basis"] != basis:
         raise ValueError("The checked practice basis changed. Clear this session and start from the current evidence.")
 
     if args.start_local:
-        session = start_session(basis, claim)
+        session = start_session(basis, claim, attempt)
     elif args.exercise:
         if session["stage"] == "complete" or session["exercise"] is not None:
             raise ValueError("There is no exercise awaiting authoring.")
@@ -262,9 +281,10 @@ def perform(args, directory):
 
     # Readers and writers use committed research snapshots without taking the research lock.
     # Revalidate before returning a packet or advancing the private state.
-    if checkpoint(args.run, claim)[1] != basis:
+    if checkpoint(args.run, claim, attempt)[1] != basis:
         raise ValueError("The checked practice basis changed during this command.")
     if args.start_local or args.exercise or args.answer or args.feedback or args.advance:
+        session["attempt"] = attempt
         save_session(directory, session)
     if args.start_local or args.answer or args.advance or args.handoff:
         return tutor(session, evidence)
@@ -272,6 +292,8 @@ def perform(args, directory):
 
 
 def run(args):
+    if args.attempt is not None and (not args.start_local or args.attempt < 1):
+        raise ValueError("--attempt needs --start-local and a positive attempt number.")
     if args.claim is not None and (not args.start_local or not re.fullmatch(r"[a-f0-9]{64}", args.claim)):
         raise ValueError("--claim needs --start-local and a supplementary receipt ID.")
     private = args.run / PRIVATE_DIRECTORY

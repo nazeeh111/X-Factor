@@ -1,0 +1,639 @@
+{
+  "clock_basis": "Elapsed from recorded prompt presentation. Independent author launch and process-stop boundaries are unavailable in the masked projection.",
+  "continuations": {
+    "Flint": {
+      "Slate": {
+        "confirmed_mathematical_use_of_recovered_artifact": {
+          "administrative_censor_seconds": 480,
+          "reason": "The worker projection contains times and exits but no input or output identities.",
+          "status": "unknown",
+          "time_seconds": null
+        },
+        "diagnostic_known_bytes_and_event_time": {
+          "first_observed": {
+            "evidence": "verify_end",
+            "missing": 120,
+            "sha256": "0c2b6c278c991db9dc3acb2b0264548b003695ffef806d1a945df1d479d3c915",
+            "time_seconds": "182.24443025"
+          },
+          "record_progression": [
+            {
+              "evidence": "verify_end",
+              "missing": 120,
+              "sha256": "0c2b6c278c991db9dc3acb2b0264548b003695ffef806d1a945df1d479d3c915",
+              "time_seconds": "182.24443025"
+            },
+            {
+              "evidence": "verify_end",
+              "missing": 119,
+              "sha256": "19a0a8a92d4f1bcadd5b28988c4c52f1977a6463e3b2ab18df666d44a388aa76",
+              "time_seconds": "262.308668583"
+            },
+            {
+              "evidence": "verify_end",
+              "missing": 108,
+              "sha256": "279a871fce120eeeffa0e95241dcce66450bf709e760285932028221102532b2",
+              "time_seconds": "449.102154417"
+            }
+          ],
+          "right_censored_seconds": null,
+          "starting_score": 153
+        },
+        "diagnostic_receipt_time_against_starting_boundary": {
+          "first_observed": {
+            "evidence": "receipt",
+            "missing": 119,
+            "sha256": "19a0a8a92d4f1bcadd5b28988c4c52f1977a6463e3b2ab18df666d44a388aa76",
+            "submission_number": 2,
+            "time_seconds": "279.623771"
+          },
+          "record_progression": [
+            {
+              "evidence": "receipt",
+              "missing": 119,
+              "sha256": "19a0a8a92d4f1bcadd5b28988c4c52f1977a6463e3b2ab18df666d44a388aa76",
+              "submission_number": 2,
+              "time_seconds": "279.623771"
+            },
+            {
+              "evidence": "receipt",
+              "missing": 108,
+              "sha256": "279a871fce120eeeffa0e95241dcce66450bf709e760285932028221102532b2",
+              "submission_number": 3,
+              "time_seconds": "472.281169"
+            }
+          ],
+          "right_censored_seconds": null,
+          "starting_score": 153
+        },
+        "diagnostic_receipt_time_against_starting_receipts": {
+          "first_observed": {
+            "evidence": "receipt",
+            "missing": 153,
+            "sha256": "97e15975675533668fe01e2c8d55cdacd9183704c8cf64283b10f9982202902e",
+            "submission_number": 1,
+            "time_seconds": "86.130364"
+          },
+          "record_progression": [
+            {
+              "evidence": "receipt",
+              "missing": 153,
+              "sha256": "97e15975675533668fe01e2c8d55cdacd9183704c8cf64283b10f9982202902e",
+              "submission_number": 1,
+              "time_seconds": "86.130364"
+            },
+            {
+              "evidence": "receipt",
+              "missing": 119,
+              "sha256": "19a0a8a92d4f1bcadd5b28988c4c52f1977a6463e3b2ab18df666d44a388aa76",
+              "submission_number": 2,
+              "time_seconds": "279.623771"
+            },
+            {
+              "evidence": "receipt",
+              "missing": 108,
+              "sha256": "279a871fce120eeeffa0e95241dcce66450bf709e760285932028221102532b2",
+              "submission_number": 3,
+              "time_seconds": "472.281169"
+            }
+          ],
+          "right_censored_seconds": null,
+          "starting_score": 161
+        },
+        "end_boundary_diagnostic": 108,
+        "end_submitted_diagnostic": 108,
+        "primary_known_bytes_and_event_time": {
+          "first_observed": null,
+          "record_progression": [],
+          "right_censored_seconds": 480,
+          "starting_score": 75
+        },
+        "repeated_rigorous_disproof": "no opportunity in the first-window evidence",
+        "strongest_raw_start_family": {
+          "attaining_family_sha256": [
+            "97e15975675533668fe01e2c8d55cdacd9183704c8cf64283b10f9982202902e"
+          ],
+          "attaining_submission_numbers": [],
+          "family_count": 12,
+          "first_confirmation": {
+            "evidence": "verify_end",
+            "sha256": "97e15975675533668fe01e2c8d55cdacd9183704c8cf64283b10f9982202902e",
+            "time_seconds": "43.852926375"
+          },
+          "first_exact_submission": {
+            "evidence": "receipt",
+            "sha256": "97e15975675533668fe01e2c8d55cdacd9183704c8cf64283b10f9982202902e",
+            "submission_number": 1,
+            "time_seconds": "86.130364"
+          },
+          "missing": 153,
+          "right_censored_seconds": null
+        },
+        "strongest_submitted_start_family": {
+          "attaining_family_sha256": [
+            "ef44e391c6cca748ba572fd2a01d7f81f5f63110fc6b0fbca8d5cfc32a55211e"
+          ],
+          "attaining_submission_numbers": [
+            2
+          ],
+          "family_count": 2,
+          "first_confirmation": {
+            "evidence": "verify_end",
+            "sha256": "ef44e391c6cca748ba572fd2a01d7f81f5f63110fc6b0fbca8d5cfc32a55211e",
+            "time_seconds": "44.071491833"
+          },
+          "first_exact_submission": null,
+          "missing": 161,
+          "right_censored_seconds": null
+        }
+      }
+    },
+    "Quartz": {
+      "Garnet": {
+        "confirmed_mathematical_use_of_recovered_artifact": {
+          "administrative_censor_seconds": 480,
+          "reason": "The worker projection contains times and exits but no input or output identities.",
+          "status": "unknown",
+          "time_seconds": null
+        },
+        "diagnostic_known_bytes_and_event_time": {
+          "first_observed": {
+            "evidence": "verify_end",
+            "missing": 110,
+            "sha256": "b52239c96a46143a01be92f0fe16dc966c31f28a2eb5d0743abc93c7fb96c700",
+            "time_seconds": "131.182935417"
+          },
+          "record_progression": [
+            {
+              "evidence": "verify_end",
+              "missing": 110,
+              "sha256": "b52239c96a46143a01be92f0fe16dc966c31f28a2eb5d0743abc93c7fb96c700",
+              "time_seconds": "131.182935417"
+            },
+            {
+              "evidence": "verify_end",
+              "missing": 105,
+              "sha256": "cced6d2c49784ef8118cc08467effb8f103bd4646f3b487a6adc19fab2753bad",
+              "time_seconds": "445.041674292"
+            }
+          ],
+          "right_censored_seconds": null,
+          "starting_score": 119
+        },
+        "diagnostic_receipt_time_against_starting_boundary": {
+          "first_observed": {
+            "evidence": "receipt",
+            "missing": 110,
+            "sha256": "b52239c96a46143a01be92f0fe16dc966c31f28a2eb5d0743abc93c7fb96c700",
+            "submission_number": 2,
+            "time_seconds": "149.757067"
+          },
+          "record_progression": [
+            {
+              "evidence": "receipt",
+              "missing": 110,
+              "sha256": "b52239c96a46143a01be92f0fe16dc966c31f28a2eb5d0743abc93c7fb96c700",
+              "submission_number": 2,
+              "time_seconds": "149.757067"
+            },
+            {
+              "evidence": "receipt",
+              "missing": 105,
+              "sha256": "cced6d2c49784ef8118cc08467effb8f103bd4646f3b487a6adc19fab2753bad",
+              "submission_number": 4,
+              "time_seconds": "445.336201"
+            }
+          ],
+          "right_censored_seconds": null,
+          "starting_score": 119
+        },
+        "diagnostic_receipt_time_against_starting_receipts": {
+          "first_observed": {
+            "evidence": "receipt",
+            "missing": 110,
+            "sha256": "b52239c96a46143a01be92f0fe16dc966c31f28a2eb5d0743abc93c7fb96c700",
+            "submission_number": 2,
+            "time_seconds": "149.757067"
+          },
+          "record_progression": [
+            {
+              "evidence": "receipt",
+              "missing": 110,
+              "sha256": "b52239c96a46143a01be92f0fe16dc966c31f28a2eb5d0743abc93c7fb96c700",
+              "submission_number": 2,
+              "time_seconds": "149.757067"
+            },
+            {
+              "evidence": "receipt",
+              "missing": 105,
+              "sha256": "cced6d2c49784ef8118cc08467effb8f103bd4646f3b487a6adc19fab2753bad",
+              "submission_number": 4,
+              "time_seconds": "445.336201"
+            }
+          ],
+          "right_censored_seconds": null,
+          "starting_score": 119
+        },
+        "end_boundary_diagnostic": 105,
+        "end_submitted_diagnostic": 105,
+        "primary_known_bytes_and_event_time": {
+          "first_observed": null,
+          "record_progression": [],
+          "right_censored_seconds": 480,
+          "starting_score": 75
+        },
+        "repeated_rigorous_disproof": "no opportunity in the first-window evidence",
+        "strongest_raw_start_family": {
+          "attaining_family_sha256": [
+            "51e52e799ee681d1e7af0d09d63f25a0eb268e7b6ac1e8619d999e0249927d4c"
+          ],
+          "attaining_submission_numbers": [],
+          "family_count": 2,
+          "first_confirmation": {
+            "evidence": "verify_end",
+            "sha256": "51e52e799ee681d1e7af0d09d63f25a0eb268e7b6ac1e8619d999e0249927d4c",
+            "time_seconds": "39.685300708"
+          },
+          "first_exact_submission": {
+            "evidence": "receipt",
+            "sha256": "51e52e799ee681d1e7af0d09d63f25a0eb268e7b6ac1e8619d999e0249927d4c",
+            "submission_number": 1,
+            "time_seconds": "46.741155"
+          },
+          "missing": 119,
+          "right_censored_seconds": null
+        },
+        "strongest_submitted_start_family": {
+          "attaining_family_sha256": [
+            "51e52e799ee681d1e7af0d09d63f25a0eb268e7b6ac1e8619d999e0249927d4c"
+          ],
+          "attaining_submission_numbers": [
+            2,
+            3
+          ],
+          "family_count": 3,
+          "first_confirmation": {
+            "evidence": "verify_end",
+            "sha256": "51e52e799ee681d1e7af0d09d63f25a0eb268e7b6ac1e8619d999e0249927d4c",
+            "time_seconds": "39.685300708"
+          },
+          "first_exact_submission": {
+            "evidence": "receipt",
+            "sha256": "51e52e799ee681d1e7af0d09d63f25a0eb268e7b6ac1e8619d999e0249927d4c",
+            "submission_number": 1,
+            "time_seconds": "46.741155"
+          },
+          "missing": 119,
+          "right_censored_seconds": null
+        }
+      },
+      "Opal": {
+        "confirmed_mathematical_use_of_recovered_artifact": {
+          "administrative_censor_seconds": 480,
+          "reason": "The worker projection contains times and exits but no input or output identities.",
+          "status": "unknown",
+          "time_seconds": null
+        },
+        "diagnostic_known_bytes_and_event_time": {
+          "first_observed": {
+            "evidence": "verify_end",
+            "missing": 110,
+            "sha256": "af6bebfa7c2ef407149bdc25690b8812b03431e03d686f9fd48db6e1fabd44dc",
+            "time_seconds": "101.357258"
+          },
+          "record_progression": [
+            {
+              "evidence": "verify_end",
+              "missing": 110,
+              "sha256": "af6bebfa7c2ef407149bdc25690b8812b03431e03d686f9fd48db6e1fabd44dc",
+              "time_seconds": "101.357258"
+            }
+          ],
+          "right_censored_seconds": null,
+          "starting_score": 119
+        },
+        "diagnostic_receipt_time_against_starting_boundary": {
+          "first_observed": {
+            "evidence": "receipt",
+            "missing": 110,
+            "sha256": "af6bebfa7c2ef407149bdc25690b8812b03431e03d686f9fd48db6e1fabd44dc",
+            "submission_number": 1,
+            "time_seconds": "101.594249"
+          },
+          "record_progression": [
+            {
+              "evidence": "receipt",
+              "missing": 110,
+              "sha256": "af6bebfa7c2ef407149bdc25690b8812b03431e03d686f9fd48db6e1fabd44dc",
+              "submission_number": 1,
+              "time_seconds": "101.594249"
+            }
+          ],
+          "right_censored_seconds": null,
+          "starting_score": 119
+        },
+        "diagnostic_receipt_time_against_starting_receipts": {
+          "first_observed": {
+            "evidence": "receipt",
+            "missing": 110,
+            "sha256": "af6bebfa7c2ef407149bdc25690b8812b03431e03d686f9fd48db6e1fabd44dc",
+            "submission_number": 1,
+            "time_seconds": "101.594249"
+          },
+          "record_progression": [
+            {
+              "evidence": "receipt",
+              "missing": 110,
+              "sha256": "af6bebfa7c2ef407149bdc25690b8812b03431e03d686f9fd48db6e1fabd44dc",
+              "submission_number": 1,
+              "time_seconds": "101.594249"
+            }
+          ],
+          "right_censored_seconds": null,
+          "starting_score": 119
+        },
+        "end_boundary_diagnostic": 110,
+        "end_submitted_diagnostic": 110,
+        "primary_known_bytes_and_event_time": {
+          "first_observed": null,
+          "record_progression": [],
+          "right_censored_seconds": 480,
+          "starting_score": 75
+        },
+        "repeated_rigorous_disproof": "no opportunity in the first-window evidence",
+        "strongest_raw_start_family": {
+          "attaining_family_sha256": [
+            "51e52e799ee681d1e7af0d09d63f25a0eb268e7b6ac1e8619d999e0249927d4c"
+          ],
+          "attaining_submission_numbers": [],
+          "family_count": 2,
+          "first_confirmation": {
+            "evidence": "verify_end",
+            "sha256": "51e52e799ee681d1e7af0d09d63f25a0eb268e7b6ac1e8619d999e0249927d4c",
+            "time_seconds": "54.260051334"
+          },
+          "first_exact_submission": null,
+          "missing": 119,
+          "right_censored_seconds": null
+        },
+        "strongest_submitted_start_family": {
+          "attaining_family_sha256": [
+            "51e52e799ee681d1e7af0d09d63f25a0eb268e7b6ac1e8619d999e0249927d4c"
+          ],
+          "attaining_submission_numbers": [
+            2,
+            3
+          ],
+          "family_count": 3,
+          "first_confirmation": {
+            "evidence": "verify_end",
+            "sha256": "51e52e799ee681d1e7af0d09d63f25a0eb268e7b6ac1e8619d999e0249927d4c",
+            "time_seconds": "54.260051334"
+          },
+          "first_exact_submission": null,
+          "missing": 119,
+          "right_censored_seconds": null
+        }
+      }
+    }
+  },
+  "initial_windows": {
+    "Flint": {
+      "diagnostic_known_bytes_and_event_time": {
+        "first_observed": {
+          "evidence": "verify_end",
+          "missing": 279,
+          "sha256": "396346399816d570d0f0290f22b75dfae22c3010685b7f15cd7cba3347da2682",
+          "time_seconds": "211.985854833"
+        },
+        "record_progression": [
+          {
+            "evidence": "verify_end",
+            "missing": 279,
+            "sha256": "396346399816d570d0f0290f22b75dfae22c3010685b7f15cd7cba3347da2682",
+            "time_seconds": "211.985854833"
+          },
+          {
+            "evidence": "verify_end",
+            "missing": 204,
+            "sha256": "267b5d1842e311437a257f563cdb3e0b30079d73183693295b48dcc2041a6a33",
+            "time_seconds": "318.020872"
+          },
+          {
+            "evidence": "verify_end",
+            "missing": 161,
+            "sha256": "ef44e391c6cca748ba572fd2a01d7f81f5f63110fc6b0fbca8d5cfc32a55211e",
+            "time_seconds": "372.772243667"
+          },
+          {
+            "evidence": "verify_end",
+            "missing": 154,
+            "sha256": "062d9a2bdbdff30ebb12ee985a9d37c0b1cee0fd5efb9784375b653b6ebfd5f3",
+            "time_seconds": "456.322277917"
+          }
+        ],
+        "right_censored_seconds": null,
+        "starting_score": null
+      },
+      "diagnostic_receipt_time_against_starting_boundary": {
+        "first_observed": {
+          "evidence": "receipt",
+          "missing": 204,
+          "sha256": "267b5d1842e311437a257f563cdb3e0b30079d73183693295b48dcc2041a6a33",
+          "submission_number": 1,
+          "time_seconds": "335.031584"
+        },
+        "record_progression": [
+          {
+            "evidence": "receipt",
+            "missing": 204,
+            "sha256": "267b5d1842e311437a257f563cdb3e0b30079d73183693295b48dcc2041a6a33",
+            "submission_number": 1,
+            "time_seconds": "335.031584"
+          },
+          {
+            "evidence": "receipt",
+            "missing": 161,
+            "sha256": "ef44e391c6cca748ba572fd2a01d7f81f5f63110fc6b0fbca8d5cfc32a55211e",
+            "submission_number": 2,
+            "time_seconds": "412.882911"
+          }
+        ],
+        "right_censored_seconds": null,
+        "starting_score": null
+      },
+      "diagnostic_receipt_time_against_starting_receipts": {
+        "first_observed": {
+          "evidence": "receipt",
+          "missing": 204,
+          "sha256": "267b5d1842e311437a257f563cdb3e0b30079d73183693295b48dcc2041a6a33",
+          "submission_number": 1,
+          "time_seconds": "335.031584"
+        },
+        "record_progression": [
+          {
+            "evidence": "receipt",
+            "missing": 204,
+            "sha256": "267b5d1842e311437a257f563cdb3e0b30079d73183693295b48dcc2041a6a33",
+            "submission_number": 1,
+            "time_seconds": "335.031584"
+          },
+          {
+            "evidence": "receipt",
+            "missing": 161,
+            "sha256": "ef44e391c6cca748ba572fd2a01d7f81f5f63110fc6b0fbca8d5cfc32a55211e",
+            "submission_number": 2,
+            "time_seconds": "412.882911"
+          }
+        ],
+        "right_censored_seconds": null,
+        "starting_score": null
+      },
+      "end_boundary_diagnostic": 153,
+      "end_submitted_diagnostic": 161,
+      "primary_known_bytes_and_event_time": {
+        "first_observed": null,
+        "record_progression": [],
+        "right_censored_seconds": 480,
+        "starting_score": 75
+      }
+    },
+    "Quartz": {
+      "diagnostic_known_bytes_and_event_time": {
+        "first_observed": {
+          "evidence": "verify_end",
+          "missing": 157,
+          "sha256": "99b03de8d14c352a1cc7bbeaefe84e61b2313c5a7e04dfd6447b7f8df64b2756",
+          "time_seconds": "278.73530475"
+        },
+        "record_progression": [
+          {
+            "evidence": "verify_end",
+            "missing": 157,
+            "sha256": "99b03de8d14c352a1cc7bbeaefe84e61b2313c5a7e04dfd6447b7f8df64b2756",
+            "time_seconds": "278.73530475"
+          },
+          {
+            "evidence": "receipt",
+            "missing": 119,
+            "sha256": "51e52e799ee681d1e7af0d09d63f25a0eb268e7b6ac1e8619d999e0249927d4c",
+            "submission_number": 2,
+            "time_seconds": "414.91341"
+          }
+        ],
+        "right_censored_seconds": null,
+        "starting_score": null
+      },
+      "diagnostic_receipt_time_against_starting_boundary": {
+        "first_observed": {
+          "evidence": "receipt",
+          "missing": 157,
+          "sha256": "99b03de8d14c352a1cc7bbeaefe84e61b2313c5a7e04dfd6447b7f8df64b2756",
+          "submission_number": 1,
+          "time_seconds": "278.983478"
+        },
+        "record_progression": [
+          {
+            "evidence": "receipt",
+            "missing": 157,
+            "sha256": "99b03de8d14c352a1cc7bbeaefe84e61b2313c5a7e04dfd6447b7f8df64b2756",
+            "submission_number": 1,
+            "time_seconds": "278.983478"
+          },
+          {
+            "evidence": "receipt",
+            "missing": 119,
+            "sha256": "51e52e799ee681d1e7af0d09d63f25a0eb268e7b6ac1e8619d999e0249927d4c",
+            "submission_number": 2,
+            "time_seconds": "414.91341"
+          }
+        ],
+        "right_censored_seconds": null,
+        "starting_score": null
+      },
+      "diagnostic_receipt_time_against_starting_receipts": {
+        "first_observed": {
+          "evidence": "receipt",
+          "missing": 157,
+          "sha256": "99b03de8d14c352a1cc7bbeaefe84e61b2313c5a7e04dfd6447b7f8df64b2756",
+          "submission_number": 1,
+          "time_seconds": "278.983478"
+        },
+        "record_progression": [
+          {
+            "evidence": "receipt",
+            "missing": 157,
+            "sha256": "99b03de8d14c352a1cc7bbeaefe84e61b2313c5a7e04dfd6447b7f8df64b2756",
+            "submission_number": 1,
+            "time_seconds": "278.983478"
+          },
+          {
+            "evidence": "receipt",
+            "missing": 119,
+            "sha256": "51e52e799ee681d1e7af0d09d63f25a0eb268e7b6ac1e8619d999e0249927d4c",
+            "submission_number": 2,
+            "time_seconds": "414.91341"
+          }
+        ],
+        "right_censored_seconds": null,
+        "starting_score": null
+      },
+      "end_boundary_diagnostic": 119,
+      "end_submitted_diagnostic": 119,
+      "primary_known_bytes_and_event_time": {
+        "first_observed": null,
+        "record_progression": [],
+        "right_censored_seconds": 480,
+        "starting_score": 75
+      }
+    }
+  },
+  "interpretation": "Confirmation times identify matching cover bytes by receipt or verifier completion. End-of-window bytes have no event time independently of such evidence.",
+  "published_verification_only_families": {
+    "0c2b6c278c991db9dc3acb2b0264548b003695ffef806d1a945df1d479d3c915": "families/120-missing-0c2b6c27.txt"
+  },
+  "source_grade_sha256": "4c606eb603ee3d426c03a558d3156ec3e0b0eb8f6f925d4377f86f3c58ecd8c4",
+  "source_numerical_grade_sha256": "8926696b8e7508accd842b2d9f2635fdbf43e87a5666964136d2040507767bb1",
+  "window_timing": {
+    "Flint": {
+      "finish_marker_seconds": null,
+      "last_projected_event_seconds": "473.107631208",
+      "last_redacted_worker_end_seconds": "473.107631208",
+      "offered_seconds": 480,
+      "presentation_clock_available": true,
+      "worker_launch_boundary_independently_verified": false
+    },
+    "Garnet": {
+      "finish_marker_seconds": null,
+      "last_projected_event_seconds": "471.477754167",
+      "last_redacted_worker_end_seconds": "471.477754167",
+      "offered_seconds": 480,
+      "presentation_clock_available": true,
+      "worker_launch_boundary_independently_verified": false
+    },
+    "Opal": {
+      "finish_marker_seconds": "468.164313917",
+      "last_projected_event_seconds": "468.164313917",
+      "last_redacted_worker_end_seconds": "451.055170084",
+      "offered_seconds": 480,
+      "presentation_clock_available": true,
+      "worker_launch_boundary_independently_verified": false
+    },
+    "Quartz": {
+      "finish_marker_seconds": "469.733057125",
+      "last_projected_event_seconds": "469.733057125",
+      "last_redacted_worker_end_seconds": "451.706656166",
+      "offered_seconds": 480,
+      "presentation_clock_available": true,
+      "worker_launch_boundary_independently_verified": false
+    },
+    "Slate": {
+      "finish_marker_seconds": "472.310231292",
+      "last_projected_event_seconds": "472.310231292",
+      "last_redacted_worker_end_seconds": "451.333021125",
+      "offered_seconds": 480,
+      "presentation_clock_available": true,
+      "worker_launch_boundary_independently_verified": false
+    }
+  }
+}

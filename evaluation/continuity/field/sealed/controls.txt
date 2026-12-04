@@ -1,0 +1,2 @@
+9 controls verified by both checkers; 74-block deletion retains all pairs but misses 358 triples
+Native verifier JSON shape passed incumbent, incomplete, and malformed controls.

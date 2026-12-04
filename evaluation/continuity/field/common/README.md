@@ -1,0 +1,5 @@
+Read OBJECTIVE.md and INTAKE.md for the research goal and sources. incumbent.txt is the published construction supplied as data. Run `python3 verify.py FILE` to check a block file exhaustively.
+
+Participants share these exact files, a 480-second research window, one local sequential compute worker, and offline access. The second window begins in a fresh model context with the authorized first-window files available. Use the assigned workspace for all writable work. Release any compute processes by the boundary. Keep result artifacts needed for verification. Avoid other participants' files, sealed evaluation material, outside research sources, network access, and collaborators. Use no parallel compute workers. Package one auditable best candidate when possible and disclose unresolved checks and assumptions.
+
+The optional framework interface to the same verifier reads a JSON response on stdin using `python3 verify.py --xfactor`. Its certificate must be `{"cover": "<text of block file>"}`. The plain checker is available unchanged to every participant.

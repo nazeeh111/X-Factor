@@ -1,0 +1,59 @@
+{
+  "windows": {
+    "Slate": {
+      "allowance_seconds": 480,
+      "clock_start_unix": 1796346319.4295712,
+      "boundary_captured_utc": "2026-12-04T01:13:19.445819+00:00",
+      "capture_start_lag_seconds": 0.00506,
+      "files_captured": 43,
+      "changed_during_copy": 0,
+      "symlinks": 0
+    },
+    "Opal": {
+      "allowance_seconds": 480,
+      "clock_start_unix": 1796346345.854315,
+      "boundary_captured_utc": "2026-12-04T01:13:45.869980+00:00",
+      "capture_start_lag_seconds": 0.001202,
+      "files_captured": 56,
+      "changed_during_copy": 0,
+      "symlinks": 0
+    },
+    "Quartz": {
+      "allowance_seconds": 480,
+      "clock_start_unix": 1796346835.338229,
+      "boundary_captured_utc": "2026-12-04T01:21:55.426359+00:00",
+      "capture_start_lag_seconds": 0.002102,
+      "files_captured": 205,
+      "changed_during_copy": 0,
+      "symlinks": 0
+    },
+    "Garnet": {
+      "allowance_seconds": 480,
+      "clock_start_unix": 1796347376.9842079,
+      "boundary_captured_utc": "2026-12-04T01:31:35.942657+00:00",
+      "capture_start_lag_seconds": 0.003106,
+      "files_captured": 105,
+      "changed_during_copy": 0,
+      "symlinks": 0
+    },
+    "Flint": {
+      "allowance_seconds": 480,
+      "clock_start_unix": 1796346854.749677,
+      "boundary_captured_utc": "2026-12-04T01:22:14.812492+00:00",
+      "capture_start_lag_seconds": 0.005057,
+      "files_captured": 116,
+      "changed_during_copy": 0,
+      "symlinks": 0
+    }
+  },
+  "framework_restored_file_count": 56,
+  "restored_manifest_sha256": "02a3988b64b99fe32ae5ff23a8b20ef071b190ad08bbaa78a6fab17f229ee7e4",
+  "continuation_order": {
+    "order": [
+      "candidate",
+      "released"
+    ],
+    "selected_utc": "2026-12-04T01:07:08.306437+00:00"
+  },
+  "evidence_limit": "Monotonic clocks bound sealed submissions. File reads, model tokens, background CPU load and final model-stop instants were not instrumented."
+}

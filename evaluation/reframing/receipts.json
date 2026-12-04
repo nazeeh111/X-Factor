@@ -110,5 +110,13 @@
         "reading": 16
       }
     }
+  },
+  "evaluated_commit": "b6525f53c145aa011e5152e8c508c5ed47f98d98",
+  "evaluated_runtime_sha256": {
+    "xfactor.py": "6d82b1b861f2209a27a90702b34c470006dc8e4eae0ad322c035c911ed093b45",
+    "research_policy.py": "b1013955a2cf4bdb72727a008b94cacaa70065c6b7910439146204326bbb56a3",
+    "integrations/learning.py": "911568127df4747adf3b4da0f93a7fa7183b2e0b99ae1522df7e699665791277",
+    "integrations/observations.py": "f5d613b80a6298a64f0ac9f1d2107e84d6565ae18d7a1251d2007b7ffe365e21",
+    "integrations/three_cubes.py": "241618bd54839672714a3ac4aea5d3f5b3be238614a4416bc8d39e910f85eeee"
   }
 }

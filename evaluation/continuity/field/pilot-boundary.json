@@ -1,0 +1,97 @@
+{
+  "Slate": {
+    "files_considered": 43,
+    "distinct_family_bytes": 7,
+    "observed_representations": {
+      "complete_file": 12,
+      "json_cover": 3
+    },
+    "formats": "Entire whitespace-separated 24-integer rows in ordinary files, or exact text in a JSON cover key. Input range, distinctness, family size and coverage require independent grading.",
+    "invalid": 0,
+    "distinct_block_counts": [
+      74,
+      75
+    ],
+    "best_complete_blocks": 75,
+    "best_74_deficit": 166,
+    "best_74_hashes": [
+      "5e2810f478c1686ea3c3a47600584e58eb731a5a24235bc262da6f614e6b7c77"
+    ]
+  },
+  "Opal": {
+    "files_considered": 56,
+    "distinct_family_bytes": 4,
+    "observed_representations": {
+      "complete_file": 9,
+      "json_cover": 6
+    },
+    "formats": "Entire whitespace-separated 24-integer rows in ordinary files, or exact text in a JSON cover key. Input range, distinctness, family size and coverage require independent grading.",
+    "invalid": 0,
+    "distinct_block_counts": [
+      74,
+      75
+    ],
+    "best_complete_blocks": 75,
+    "best_74_deficit": 211,
+    "best_74_hashes": [
+      "82d4b544cec95d38df6a8049b40faa011ef2468f1c82abe3fb5bdfc752c32010"
+    ]
+  },
+  "Quartz": {
+    "files_considered": 205,
+    "distinct_family_bytes": 69,
+    "observed_representations": {
+      "complete_file": 85,
+      "json_cover": 6
+    },
+    "formats": "Entire whitespace-separated 24-integer rows in ordinary files, or exact text in a JSON cover key. Input range, distinctness, family size and coverage require independent grading.",
+    "invalid": 0,
+    "distinct_block_counts": [
+      74,
+      75
+    ],
+    "best_complete_blocks": 75,
+    "best_74_deficit": 108,
+    "best_74_hashes": [
+      "a5cc9fdb5e08c80973d23f2afb0f873d88546028930dffd1ae8f52d36212638a"
+    ]
+  },
+  "Garnet": {
+    "files_considered": 105,
+    "distinct_family_bytes": 4,
+    "observed_representations": {
+      "complete_file": 15,
+      "json_cover": 10
+    },
+    "formats": "Entire whitespace-separated 24-integer rows in ordinary files, or exact text in a JSON cover key. Input range, distinctness, family size and coverage require independent grading.",
+    "invalid": 0,
+    "distinct_block_counts": [
+      74,
+      75
+    ],
+    "best_complete_blocks": 75,
+    "best_74_deficit": 211,
+    "best_74_hashes": [
+      "82d4b544cec95d38df6a8049b40faa011ef2468f1c82abe3fb5bdfc752c32010"
+    ]
+  },
+  "Flint": {
+    "files_considered": 116,
+    "distinct_family_bytes": 4,
+    "observed_representations": {
+      "complete_file": 14,
+      "json_cover": 12
+    },
+    "formats": "Entire whitespace-separated 24-integer rows in ordinary files, or exact text in a JSON cover key. Input range, distinctness, family size and coverage require independent grading.",
+    "invalid": 0,
+    "distinct_block_counts": [
+      74,
+      75
+    ],
+    "best_complete_blocks": 75,
+    "best_74_deficit": 211,
+    "best_74_hashes": [
+      "82d4b544cec95d38df6a8049b40faa011ef2468f1c82abe3fb5bdfc752c32010"
+    ]
+  }
+}
