@@ -1276,7 +1276,8 @@ def show_update(state, *, recheck=None):
     if milestones:
         label = "Recheck of attempt" if recheck is not None else "Attempt"
         try:
-            print(f"X Factor {label} {len(history)} — " + ", ".join(milestones) + ".", file=sys.stderr, flush=True)
+            message = f"X Factor {label} {len(history)} — " + ", ".join(milestones)
+            print(message if message.endswith((".", "?", "!", "…")) else message + ".", file=sys.stderr, flush=True)
         except OSError:
             pass
 

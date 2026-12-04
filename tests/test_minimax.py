@@ -44,14 +44,15 @@ def verify(report, p):
             v = p.exact(a, s)
             raw = p.bounds(a, s)
             l, h = raw if raw is not None else (None, None)
-            assert (l, h) == (c["lower"], c["upper"])
+            assert (l, h) == (c["initial_lower"], c["initial_upper"])
             assert (l is None or l <= v) and (h is None or h >= v)
             if c["exact"] is not None:
                 assert c["exact"] == v
                 observed.add((a, s))
                 l = h = v
-            lows.append(l)
-            highs.append(h)
+            assert (l, h) == (c["lower"], c["upper"])
+            lows.append(c["lower"])
+            highs.append(c["upper"])
             actual.append(v)
         lower.append(max((v for v in lows if v is not None), default=None))
         upper.append(max(highs) if None not in highs else None)
@@ -99,6 +100,18 @@ class MinimaxTests(unittest.TestCase):
         self.assertTrue(done["complete"])
         self.assertEqual(done["winners"], ["0", "1"])
         self.assertEqual(done["exact_order"], [["1", "0"]])
+
+    def test_certificate_export_from_serialized_bounds(self):
+        problem = Table([[0, -2], [4, -1]], [[(-3, 5), (-2, -2)], [(-1, 9), (-1, -1)]])
+        report = json.loads(json.dumps(solve(problem)))
+        self.assertEqual(report["schema"], "finite-minimax-v2")
+        optimum = report["objective"]["upper"]
+        winner, loser = report["alternatives"]
+        self.assertTrue(all(c["upper"] <= optimum for c in winner["cells"]))
+        self.assertTrue(any(c["lower"] > optimum for c in loser["cells"]))
+        self.assertEqual([(c["lower"], c["upper"]) for c in winner["cells"]],
+                         [(0, 0), (-2, -2)])
+        self.assertEqual(len(problem.calls), report["exact_calls"])
 
     def test_validation(self):
         for raw in ((3, 2), (True, 5), (1,), 4, (None, 2.0)):

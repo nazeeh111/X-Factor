@@ -1,0 +1,99 @@
+{
+  "packet_archive_sha256": "860be5189ae5a45634f07c0c9a2208a0bd43214a1a8f76e9ff960c44451a7fcd",
+  "studies": [
+    {
+      "name": "original",
+      "runs": [
+        {
+          "case": "alder",
+          "arm": "direct",
+          "accepted": true,
+          "seconds": 32.663149166008225,
+          "clock_utc": 1796402949.1714509,
+          "closed_seconds": 33.763450384140015,
+          "sha256": "aab2f99842e5b169bf40fecff751a054816e7d1bf8c323a99e6ffb2b6e7a3d1d",
+          "artifact": "submissions/original-alder-direct.json"
+        },
+        {
+          "case": "alder",
+          "arm": "xfactor",
+          "accepted": true,
+          "seconds": 34.93849416599551,
+          "clock_utc": 1796402992.9355588,
+          "closed_seconds": 70.55919885635376,
+          "sha256": "0f28558cabe547806f5c9a9616b9729ce6a92cdd61215f7d77c5623c7e6f8e78",
+          "artifact": "submissions/original-alder-xfactor.json"
+        },
+        {
+          "case": "birch",
+          "arm": "xfactor",
+          "accepted": true,
+          "seconds": 42.57494058299926,
+          "clock_utc": 1796403069.688876,
+          "closed_seconds": 65.36419725418091,
+          "sha256": "c498d2d43ee66c56729c93645b168d8a0ef69921ee01609fe987905dcbe77f02",
+          "artifact": "submissions/original-birch-xfactor.json"
+        },
+        {
+          "case": "birch",
+          "arm": "direct",
+          "accepted": true,
+          "seconds": 29.26408358399931,
+          "clock_utc": 1796403140.858454,
+          "closed_seconds": 33.553614139556885,
+          "sha256": "436f156335f26b01f74b789e0380f51d9ca1fe8cda07aa0bf1221e5649c44a47",
+          "artifact": "submissions/original-birch-direct.json"
+        }
+      ]
+    },
+    {
+      "name": "confirmation",
+      "runs": [
+        {
+          "case": "cedar",
+          "arm": "xfactor",
+          "accepted": true,
+          "seconds": 29.419672791991616,
+          "clock_utc": 1796403454.969072,
+          "closed_seconds": 34.29485034942627,
+          "sha256": "aa65ffbfe31294f95d20c0543f4125977fb8fe48cecc28e7ebebc97150ea3923",
+          "artifact": "submissions/confirmation-cedar-xfactor.json",
+          "logged_adapter_calls": 20
+        },
+        {
+          "case": "cedar",
+          "arm": "direct",
+          "accepted": true,
+          "seconds": 23.09163404199353,
+          "clock_utc": 1796403497.464028,
+          "closed_seconds": 27.47448205947876,
+          "sha256": "dfd15b143230df550fe2bf93ae18298ffe5b56068e24765791ec8c6143db8825",
+          "artifact": "submissions/confirmation-cedar-direct.json",
+          "logged_adapter_calls": 9
+        },
+        {
+          "case": "linden",
+          "arm": "direct",
+          "accepted": true,
+          "seconds": 24.033308334008325,
+          "clock_utc": 1796403535.235857,
+          "closed_seconds": 28.51481866836548,
+          "sha256": "33807f261698ddc25e74b7c94ef393e2028f816334e0a5b19e563764c14a150b",
+          "artifact": "submissions/confirmation-linden-direct.json",
+          "logged_adapter_calls": 10
+        },
+        {
+          "case": "linden",
+          "arm": "xfactor",
+          "accepted": true,
+          "seconds": 20.792112875002204,
+          "clock_utc": 1796403695.970816,
+          "closed_seconds": 32.19970679283142,
+          "sha256": "fc649ca762fe7f508b7653c6447a78ed836041b716c61ddffa5e002bcd3a6413",
+          "artifact": "submissions/confirmation-linden-xfactor.json",
+          "logged_adapter_calls": 7
+        }
+      ]
+    }
+  ]
+}

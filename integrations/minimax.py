@@ -38,29 +38,22 @@ class _Row:
         self.cells = []
         for scenario in scenarios:
             lo, hi = _bounds(bounds(alt, scenario))
-            self.cells.append(dict(scenario=scenario, lower=lo, upper=hi, exact=None))
+            self.cells.append(dict(scenario=scenario, initial_lower=lo, initial_upper=hi,
+                                   lower=lo, upper=hi, exact=None))
         self.refresh()
 
     def refresh(self):
         self.lower = max((x for cell in self.cells
-                          if (x := _lower(cell)) is not None), default=None)
-        high = [_upper(cell) for cell in self.cells]
+                          if (x := cell["lower"]) is not None), default=None)
+        high = [cell["upper"] for cell in self.cells]
         self.upper = None if None in high else max(high)
 
     def choose_cell(self):
         # A cell bounded above by the row floor cannot change the row maximum.
         candidates = (cell for cell in self.cells if cell["exact"] is None and
-                      (_upper(cell) is None or self.lower is None or _upper(cell) > self.lower))
-        return max(candidates, key=lambda c: (_upper(c) is None, _upper(c),
-                                               _lower(c) is not None, _lower(c)))
-
-
-def _lower(cell):
-    return cell["exact"] if cell["exact"] is not None else cell["lower"]
-
-
-def _upper(cell):
-    return cell["exact"] if cell["exact"] is not None else cell["upper"]
+                      (cell["upper"] is None or self.lower is None or cell["upper"] > self.lower))
+        return max(candidates, key=lambda c: (c["upper"] is None, c["upper"],
+                                               c["lower"] is not None, c["lower"]))
 
 
 def solve(problem, budget=None):
@@ -97,7 +90,7 @@ def solve(problem, budget=None):
         if ((cell["lower"] is not None and value < cell["lower"]) or
                 (cell["upper"] is not None and value > cell["upper"])):
             raise ValueError(f"exact loss outside certified bounds for {row.alt!r}, {cell['scenario']!r}")
-        cell["exact"] = value
+        cell.update(lower=value, upper=value, exact=value)
         trace.append([row.alt, cell["scenario"]])
         row.refresh()
 
@@ -109,7 +102,7 @@ def solve(problem, budget=None):
         return "unresolved"
 
     return {
-        "schema": "finite-minimax-v1", "complete": not todo,
+        "schema": "finite-minimax-v2", "complete": not todo,
         "objective": {"lower": lo, "upper": hi},
         "winners": [r.alt for r in rows if status(r) == "winner"],
         "bound_calls": len(rows) * len(scenarios), "exact_calls": len(trace),

@@ -1,0 +1,98 @@
+{
+  "design": "D418",
+  "bound": 38317,
+  "witnesses": [
+    {
+      "design": "D418",
+      "sweep": "R563",
+      "score": 38317
+    },
+    {
+      "design": "D835",
+      "sweep": "R563",
+      "score": 39290
+    },
+    {
+      "design": "D197",
+      "sweep": "R652",
+      "score": 73997
+    },
+    {
+      "design": "D724",
+      "sweep": "R652",
+      "score": 57348
+    },
+    {
+      "design": "D445",
+      "sweep": "R563",
+      "score": 41647
+    },
+    {
+      "design": "D702",
+      "sweep": "R652",
+      "score": 73176
+    },
+    {
+      "design": "D812",
+      "sweep": "R790",
+      "score": 50626
+    },
+    {
+      "design": "D689",
+      "sweep": "R652",
+      "score": 42417
+    },
+    {
+      "design": "D456",
+      "sweep": "R790",
+      "score": 44950
+    },
+    {
+      "design": "D694",
+      "sweep": "R790",
+      "score": 58307
+    },
+    {
+      "design": "D363",
+      "sweep": "R790",
+      "score": 58572
+    },
+    {
+      "design": "D218",
+      "sweep": "R563",
+      "score": 39862
+    },
+    {
+      "design": "D418",
+      "sweep": "R652",
+      "score": 19029
+    },
+    {
+      "design": "D418",
+      "sweep": "R790",
+      "score": 24932
+    },
+    {
+      "design": "D418",
+      "sweep": "R595",
+      "lag": 1,
+      "zero": -7
+    },
+    {
+      "design": "D418",
+      "sweep": "R425",
+      "score": 4296
+    },
+    {
+      "design": "D418",
+      "sweep": "R548",
+      "lag": -2,
+      "zero": -8
+    },
+    {
+      "design": "D418",
+      "sweep": "R309",
+      "score": 2688
+    }
+  ]
+}

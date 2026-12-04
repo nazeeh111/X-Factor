@@ -35,7 +35,7 @@ In Python, use `from integrations.minimax import solve` followed by `report = so
 
 ## Checking the evidence table
 
-Each cell records its original bounds and its exact result, if evaluated. Replace the endpoints by the exact value for evaluated cells. Treat an unknown lower endpoint as negative infinity and an unknown upper endpoint as positive infinity. The following checks use only integer comparisons.
+In `finite-minimax-v2`, each cell’s `lower` and `upper` are its current certified endpoints. After an exact evaluation both equal `exact`. The fields `initial_lower` and `initial_upper` preserve the interval supplied by the adapter. Consumers can read the current endpoints directly to certify winners and find elimination witnesses without repeating exact calls. For archived `finite-minimax-v1` reports, consumers must use a non-null `exact` value for both endpoints. Treat an unknown lower endpoint as negative infinity and an unknown upper endpoint as positive infinity. The following checks use only integer comparisons.
 
 1. Check the full alternative and scenario membership against the intended problem. Independently check the adapter's scientific evidence for the cell intervals and observations.
 2. For every row, take the maximum lower endpoint and the maximum upper endpoint. These bound that alternative's worst loss. Take the minimum across rows separately for the two endpoints to recover the global objective interval.

@@ -20,7 +20,7 @@ When a recheck revises an earlier attempt, its recap entry links to the recheck 
 
 To follow the evidence, open **Assessment** in the notebook and choose **Latest submitted attempt** or **Recorded independent recheck**. Under **Submitted strategy and candidate**, the local command retrieves that attempt’s certificate and current checker assessment. To include a reviewed witness in the HTML, run `python3 integrations/notebook.py RUN --output study.html --include-certificate 2`, replacing 2 with its attempt number. The inline limit is 2 KiB per selected certificate. Scheduled exercises can also quote individual witness values. Structured source notes can link to the recorded HTTP(S) document. A shortened address is labeled when the export drops its query or fragment.
 
-A first-install test followed all four schedules through the same verified route problem. Results only delivered zero lessons. During research delivered two milestones, at the end delivered one recap, and both delivered all three. A synthetic learner then requested practice, fixed an incorrect step and completed an uncued transfer. These checks measure the teaching workflow. Human retention has yet to be measured.
+On the same checked route, the shorter learning flow cut scheduled teaching from 580 to 264 words for **both** and from 228 to 86 for **at the end**. Results only produced zero words of scheduled teaching in both versions. In a fresh install, a simulated user asked for a hint, then the full explanation, then switched future runs to end-only. The old research record stayed byte-identical. The practice replay checks uncued transfer on a second problem. Human retention is unmeasured.
 
 ## Native host handoff
 
