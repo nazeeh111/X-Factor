@@ -14,7 +14,7 @@ https://github.com/nazeeh111/X-Factor
 Setup remembers two choices.
 
 - **When should I explain?** Just the result, as we go, at the end, or both.
-- **When should I involve you?** Work independently, send checked updates, or consult me on consequential decisions.
+- **How involved would you like to be?** Work independently, send me updates, or ask me when you need me to choose.
 
 Then send your problem. A name or paper link is enough. [Setup guide](docs/connect.md#set-up-x-factor-in-a-project) · [Learning guide](docs/learning.md)
 
