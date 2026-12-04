@@ -328,6 +328,13 @@ def after_check(state, check):
     return "active" if len(state["history"]) < state["steps"] else "exhausted"
 
 
+def inherit_brief(config, previous):
+    if "brief" not in config and "brief" in previous:
+        config["brief"] = previous["brief"]
+        if "catalog_source" in previous:
+            config.setdefault("catalog_source", previous["catalog_source"])
+
+
 def equipped_scope(config, previous):
     if "verifier_scope" not in config and (
         config.get("live_research") is True or previous.get("live_research") is True
@@ -339,6 +346,7 @@ def equipped_scope(config, previous):
 def equipped_configuration(path, state):
     config, cwd = configuration(path)
     previous = state["config"]
+    inherit_brief(config, previous)
     if "live_research" in previous:
         config.setdefault("live_research", previous["live_research"])
     equipped_scope(config, previous)
@@ -362,9 +370,11 @@ def restore_state(state):
     revisions = state.get("configuration_history", [])
     for index, revision in enumerate([*revisions, state]):
         config = revision["config"]
+        if index:
+            inherit_brief(config, revisions[index - 1]["config"])
         if "verifier_scope" in config:
             continue
-        if catalog.inherited_checker(config):
+        if index == 0 and catalog.inherited_checker(config):
             config["verifier_scope"] = "claim"
         elif index:
             equipped_scope(config, revisions[index - 1]["config"])
@@ -922,6 +932,7 @@ def outdated_packet(state, recorded):
     if prior and packet.get("prior_recheck", {}).get("check") != current_evidence(prior, state):
         return True
     return (research_policy.pending_expired(packet)
+            or packet.get("brief") != (state["config"].get("brief") or state.get("model_brief"))
             or ("consultation" in packet) != (involvement.mode(state) == "consult")
             or packet.get("operator_decision") != involvement.answer_for_next_packet(state)
             or packet.get("previous_operator_decision") != previous_decision
@@ -1011,10 +1022,10 @@ def prompt(root, state):
         }
     if retained:
         packet["earlier_evidence_to_revalidate"] = retained
-    brief = state.get("model_brief") or state["config"].get("brief")
+    brief = state["config"].get("brief") or state.get("model_brief")
     if brief:
         packet["brief"] = brief
-        packet["brief_origin"] = "model interpretation" if state.get("model_brief") else "project catalog"
+        packet["brief_origin"] = "project catalog" if state["config"].get("brief") else "model interpretation"
         packet["instructions"] += " Preserve the original objective. Refresh dated open status at the primary source."
     elif state["config"].get("request_brief"):
         packet["instructions"] += " Include a brief object. Its statement, prior_status and as_of are nonempty strings; assumptions, sources and success_criteria are JSON arrays. Distinguish a source-reported status from your inference."

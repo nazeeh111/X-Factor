@@ -59,6 +59,32 @@ class ResearchInterface(unittest.TestCase):
         self.assertNotIn("established", state["config"])
         self.assertNotIn("verifier", state["config"])
 
+    def test_configured_scope_survives_a_model_interpretation_and_new_equipment(self):
+        def brief(statement):
+            return dict(statement=statement, assumptions=[statement], sources=[],
+                        success_criteria=[statement], prior_status="Unchecked", as_of="2026-12-04")
+        configured = brief("Bound the response on every allowed load.")
+        narrow = brief("Bound the response on the measured load.")
+        config = self.root / "settings.json"
+        config.write_text(json.dumps({"brief": configured}))
+        packet = self.cmd("research", "--native", "--run", self.run, "--config", config, "Find the bound.")
+        response = self.root / "candidate.json"
+        response.write_text(json.dumps(dict(request_id=packet["request_id"], strategy="Sample",
+                                            claim="One load passed", brief=narrow)))
+        self.cmd("xfactor.py", "submit", self.run, response)
+        self.assertEqual(self.cmd("xfactor.py", "next", self.run)["brief"], configured)
+
+        config.write_text(json.dumps({"memory": False}))
+        self.cmd("xfactor.py", "equip", self.run, "--config", config)
+        self.assertEqual(self.cmd("xfactor.py", "next", self.run)["brief"], configured)
+        manuscript = self.cmd("integrations/manuscript.py", self.run)
+        self.assertEqual(manuscript["question_scope"]["statement"], configured["statement"])
+
+        revised = brief("Bound the response at zero load.")
+        config.write_text(json.dumps({"brief": revised}))
+        self.cmd("xfactor.py", "equip", self.run, "--config", config)
+        self.assertEqual(self.cmd("xfactor.py", "next", self.run)["brief"], revised)
+
     def test_old_fallback_certificate_remains_a_subclaim_on_resume(self):
         name = "Sum of three cubes for 42"
         self.cmd("research", "--native", "--run", self.run, name)
