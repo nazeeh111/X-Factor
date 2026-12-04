@@ -110,6 +110,32 @@ class ProjectSetup(unittest.TestCase):
         self.assertNotIn("Choose a listed number", output)
         self.assertEqual(setup.project_preferences(self.project), {"learning": "end", "involvement": "updates"})
 
+    def test_native_accepts_verifier_configuration_and_rejects_a_model_command(self):
+        checker = self.project / "checker.py"
+        checker.write_text('import json; print(json.dumps({"status":"partial","detail":"Checked."}))')
+        cfg = {"verifier": [sys.executable, checker.name], "evidence_files": [checker.name], "memory": False}
+        config = self.project / "config.json"
+        config.write_text(json.dumps(cfg))
+        run = self.project / "native"
+        argv = [sys.executable, str(ROOT / "research"), "--native", "--config", str(config),
+                "--run", str(run), "Investigate the sample"]
+        out = subprocess.run(argv, cwd=self.project, stdin=subprocess.DEVNULL, capture_output=True, text=True, check=True)
+        packet = json.loads(out.stdout)
+        self.assertEqual(packet["objective"], "Investigate the sample")
+        reply = dict(request_id=packet["request_id"], strategy="measure", claim="candidate", certificate=1)
+        verdict = subprocess.check_output([sys.executable, str(ROOT / "xfactor.py"), "submit", str(run), "-"],
+                                          cwd=self.project, input=json.dumps(reply), text=True)
+        self.assertEqual(json.loads(verdict)["evidence_sha256"].keys(), {checker.name})
+        for key in ("model", "prompt_model"):
+            with self.subTest(key=key):
+                conflicting = self.project / key
+                argv[argv.index("--run") + 1] = str(conflicting)
+                config.write_text(json.dumps(dict(cfg, **{key: [sys.executable, "-c", "raise RuntimeError()"]})))
+                out = subprocess.run(argv, cwd=self.project, stdin=subprocess.DEVNULL, capture_output=True, text=True)
+                self.assertNotEqual(out.returncode, 0)
+                self.assertIn("--native requires", out.stderr)
+                self.assertFalse((conflicting / "state.json").exists())
+
     def test_launcher_uses_project_choices_only_for_new_runs(self):
         run = self.project / "sensor-run"
 
