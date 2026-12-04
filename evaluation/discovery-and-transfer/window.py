@@ -44,6 +44,18 @@ def run(desk, output, seconds):
             content = path.read_bytes()
             (output / name).write_bytes(content)
             artifacts[name] = hashlib.sha256(content).hexdigest()
+    evidence = desk / "evidence"
+    if evidence.is_dir() and not evidence.is_symlink():
+        for path in sorted(evidence.rglob("*")):
+            if (not path.is_file() or path.is_symlink() or not path.resolve().is_relative_to(evidence.resolve())
+                    or path.stat().st_mtime > utc + seconds):
+                continue
+            name = path.relative_to(desk)
+            dest = output / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            data = path.read_bytes()
+            dest.write_bytes(data)
+            artifacts[name.as_posix()] = hashlib.sha256(data).hexdigest()
     receipt = dict(clock, closed_seconds=min(seconds, time.monotonic()-start),
                    submissions=records, last=last, artifacts=artifacts)
     (output / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
