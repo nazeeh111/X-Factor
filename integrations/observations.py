@@ -1,10 +1,14 @@
-"""Present saved research tool output within the model's context budget."""
+"""Recall saved research data within the model's context budget."""
+import hashlib
 import json
+import unicodedata
 
 PAGE_CHARS = 4096
 INLINE_CHARS = 2048
 PREVIEW_CHARS = 512
 CATALOG_ENTRIES = 8
+RECORD_PREVIEW = 96
+SEARCH_CHARS = 160
 
 
 def original(entry):
@@ -43,23 +47,43 @@ def catalog(history, page):
             "catalog_pages": (len(attempts) + CATALOG_ENTRIES - 1) // CATALOG_ENTRIES}
 
 
-def capability(config, history):
-    first = catalog(history, 1)
-    if first["attempts"]:
-        name = "read_observation"
-        configured = config.get("capabilities", {})
-        suffix = 1
-        while name in configured:
-            suffix += 1
-            name = f"read_observation_{suffix}"
-        return dict(first, tool=name)
+def is_record(entry):
+    return not (entry["check"].get("observation_replay") or entry.get("origin") == "invalid model output")
+
+
+def latest_record(history):
+    return next((attempt for attempt in range(len(history), 0, -1) if is_record(history[attempt - 1])), None)
+
+
+def capability(config):
+    name = "read_observation"
+    configured = config.get("capabilities", {})
+    suffix = 1
+    while name in configured:
+        suffix += 1
+        name = f"read_observation_{suffix}"
+    return name
+
+
+def positive_int(value):
+    return type(value) is int and value > 0
+
+
+def page_json(value, page, **identity):
+    content = as_json(value)
+    pages = (len(content) + PAGE_CHARS - 1) // PAGE_CHARS
+    if page > pages:
+        kind = "record" if "record" in identity else "observation"
+        raise ValueError(f"{kind} page out of range (1–{pages})")
+    start = (page - 1) * PAGE_CHARS
+    result = dict(identity, page=page, pages=pages, json_text=content[start:start + PAGE_CHARS])
+    if "record" in identity and pages > 1:
+        result["sha256"] = hashlib.sha256(content.encode("ascii")).hexdigest()
+    return result
 
 
 def read(history, query):
     """Read an indexed observation from this run, with no path inputs."""
-    def positive_int(value):
-        return type(value) is int and value > 0
-
     if query.keys() == {"catalog_page"} and positive_int(query["catalog_page"]):
         page = query["catalog_page"]
         result = catalog(history, page)
@@ -72,9 +96,94 @@ def read(history, query):
     item = original(history[attempt - 1]) if attempt <= len(history) else None
     if item is None:
         raise ValueError("no original tool observation at that attempt")
-    text = as_json(item)
-    pages = (len(text) + PAGE_CHARS - 1) // PAGE_CHARS
-    if page > pages:
-        raise ValueError(f"observation page out of range (1–{pages})")
-    start = (page - 1) * PAGE_CHARS
-    return {"attempt": attempt, "page": page, "pages": pages, "json_text": text[start:start + PAGE_CHARS]}
+    return page_json(item, page, attempt=attempt)
+
+
+def text_fields(mapping, *keys):
+    return {key: mapping[key] for key in keys if isinstance(mapping.get(key), str)}
+
+
+def decisions(entry):
+    pathway = entry.get("research", {}).get("pathway", {})
+    if not pathway:
+        return {}
+    result = text_fields(pathway, "mode", "previous", "trigger", "rationale", "next_test")
+    result["evidence"] = [ref for ref in pathway.get("evidence", []) if type(ref) in (str, int)]
+    return result
+
+
+def assessment(check):
+    result = text_fields(check, "status", "detail", "verified_claim", "verifier_scope")
+    if check.get("needs_recheck") is True:
+        result["needs_recheck"] = True
+    return result
+
+
+def search_text(value):
+    return unicodedata.normalize("NFC", value).casefold()
+
+
+def record_catalog(history, page, search, saved_check):
+    terms = search_text(search).split()
+    matches = 0
+    results = []
+    start = (page - 1) * CATALOG_ENTRIES
+    for attempt in range(len(history), 0, -1):
+        entry = history[attempt - 1]
+        if not is_record(entry):
+            continue
+        response = entry["response"]
+        check, _ = saved_check(attempt)
+        check_text = text_fields(check, "verified_claim", "detail")
+        finding = check_text.get("verified_claim") or check_text["detail"]
+        if terms:
+            fields = text_fields(response, "strategy", "claim", "next_action")
+            pathway = text_fields(decisions(entry), "mode", "trigger", "rationale", "next_test")
+            haystack = search_text("\n".join([*fields.values(), *pathway.values(), *check_text.values()]))
+            if not all(term in haystack for term in terms):
+                continue
+        if start <= matches < start + CATALOG_ENTRIES:
+            results.append(dict(attempt=attempt, strategy=response["strategy"][:RECORD_PREVIEW],
+                                finding=finding[:RECORD_PREVIEW], recorded_status=check["status"],
+                                has_certificate=response.get("certificate") is not None))
+        matches += 1
+    pages = (matches + CATALOG_ENTRIES - 1) // CATALOG_ENTRIES
+    if page > max(1, pages):
+        raise ValueError("attempt catalog page out of range")
+    return {"records": results, "records_page": page, "records_pages": pages}
+
+
+def read_record(history, query, saved_check, effective_check):
+    """Expose scientific records and exact certificate values, without filesystem input."""
+    if query.keys() in ({"records_page"}, {"records_page", "search"}):
+        page = query["records_page"]
+        search = query.get("search", "")
+        if not positive_int(page) or ("search" in query and (
+                not isinstance(search, str) or not search.strip() or len(search) > SEARCH_CHARS)):
+            raise ValueError("use a positive records_page and optionally 1–160 characters of search text")
+        return record_catalog(history, page, search, saved_check)
+    if (query.keys() != {"attempt", "page", "record"}
+            or not positive_int(query["attempt"]) or not positive_int(query["page"])
+            or query["record"] not in ("attempt", "certificate")):
+        raise ValueError("use positive integer attempt and page and record 'attempt' or 'certificate'")
+    attempt, page, kind = query["attempt"], query["page"], query["record"]
+    if attempt > len(history) or not is_record(history[attempt - 1]):
+        raise ValueError("no scientific record at that attempt")
+    entry = history[attempt - 1]
+    response = entry["response"]
+    if kind == "certificate":
+        certificate = response.get("certificate")
+        if certificate is None:
+            raise ValueError("no certificate at that attempt")
+        return page_json(certificate, page, attempt=attempt, record=kind)
+    value = text_fields(response, "request_id", "strategy", "claim", "next_action")
+    value["has_certificate"] = response.get("certificate") is not None
+    value["sources"] = [text_fields(source, "url", "title", "version", "accessed_on", "observation")
+                        if isinstance(source, dict) else source for source in response.get("sources", [])
+                        if isinstance(source, (dict, str))]
+    pathway = decisions(entry)
+    if pathway:
+        value["pathway"] = pathway
+    value["recorded_check"] = assessment(entry["check"])
+    value["effective_check"] = assessment(effective_check(attempt))
+    return page_json(value, page, attempt=attempt, record=kind)

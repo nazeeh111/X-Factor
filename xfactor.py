@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Bounded, checkpointed model investigation with independently configured verifiers."""
 import argparse
+from bisect import bisect_left, bisect_right
 import fcntl
 import hashlib
 import heapq
@@ -71,6 +72,13 @@ class RejectedModelOutput(ValueError):
         self.size = size
 
 
+class ResearchToolFailure(subprocess.CalledProcessError):
+    """A capability explicitly selected a bounded note for the research record."""
+    def __init__(self, returncode, argv, note):
+        super().__init__(returncode, argv)
+        self.research_failure = note
+
+
 def invoke(state, role, packet, argv=None):
     cfg = state["config"]
     direct = role == "model" and "prompt_model" in cfg
@@ -93,6 +101,13 @@ def invoke(state, role, packet, argv=None):
         output.seek(0)
         data = output.read(LIMIT + 1)
         if role != "model":
+            if role == "capability" and proc.returncode:
+                try:
+                    note = parse(data).get("research_failure")
+                except (ValueError, RecursionError):
+                    note = None
+                if isinstance(note, str) and note.strip():
+                    raise ResearchToolFailure(proc.returncode, argv, note.strip()[:800])
             proc.check_returncode()
             return parse(data)
         if proc.returncode == 75:
@@ -179,8 +194,10 @@ def verification_root(state):
 
 
 def current_evidence(check, state, snapshots=None):
-    if check and check.get("evidence_sha256"):
+    if check and "evidence_sha256" in check:
         try:
+            if not isinstance(check["evidence_sha256"], dict):
+                raise ValueError("The recorded verification digests are invalid.")
             root = verification_root(state)
             files = list(check["evidence_sha256"])
             key = (root, tuple(sorted(files)))
@@ -188,8 +205,13 @@ def current_evidence(check, state, snapshots=None):
                 current = evidence_snapshot(root, files)
             else:
                 if key not in snapshots:
-                    snapshots[key] = evidence_snapshot(root, files)
+                    try:
+                        snapshots[key] = evidence_snapshot(root, files)
+                    except (OSError, ValueError) as exc:
+                        snapshots[key] = exc
                 current = snapshots[key]
+                if isinstance(current, (OSError, ValueError)):
+                    raise current
             if current == check["evidence_sha256"]:
                 return check
             detail = "The contents of a recorded verification input changed."
@@ -415,24 +437,36 @@ def unchanged_finding(previous, current):
             == {k: v for k, v in current.items() if k != "detail"})
 
 
-def recent_checks(state):
+def attempt_checks(state):
+    """Locate the last applicable saved verdict and the revision owning its evidence."""
+    revisions = state.get("configuration_history", []) + [state]
+    boundaries = [revision["attempts"] for revision in revisions[:-1]]
+    rechecks = {record["attempt"]: record for record in state.get("rechecks", [])}
+
+    def saved(attempt):
+        original_revision = bisect_left(boundaries, attempt)
+        final_revision = bisect_right(boundaries, attempt)
+        record = rechecks.get(attempt)
+        if record and record["revision"] == final_revision:
+            return record["check"], revisions[final_revision]
+        if original_revision != final_revision:
+            check = {"status": "unresolved", "detail": "The recorded candidate awaits a check under the selected configuration."}
+            return check, revisions[final_revision]
+        return state["history"][attempt - 1]["check"], revisions[original_revision]
+
+    return saved
+
+
+def recent_checks(state, saved_check=None):
     history = state["history"]
     recent = []
+    if saved_check is None:
+        saved_check = attempt_checks(state)
     snapshots = {}
-    revisions = state.get("configuration_history", [])
-    rechecks = {r["attempt"]: r for r in state.get("rechecks", [])}
     for attempt, entry in enumerate(history[-4:], max(1, len(history) - 3)):
         latest = attempt == len(history)
         response = entry["response"]
-        if latest:
-            check, owner = recorded_check(state), state
-        elif attempt in rechecks:
-            record = rechecks[attempt]
-            index = record["revision"]
-            check, owner = record["check"], revisions[index] if index < len(revisions) else state
-        else:
-            check = entry["check"]
-            owner = next((r for r in revisions if r["attempts"] >= attempt), state)
+        check, owner = saved_check(attempt)
         check = current_evidence(check, owner, snapshots)
         recent.append(dict(strategy=response["strategy"], claim=response["claim"][:1000],
                            check=observations.project(entry, check, attempt, latest),
@@ -440,16 +474,45 @@ def recent_checks(state):
     return recent
 
 
-def outdated_packet(state, recent):
+def history_context(state):
+    history = state["history"]
+    saved_check = attempt_checks(state)
+    recent = recent_checks(state, saved_check)
+    older = history[:-4]
+    earlier = []
+    for attempt, entry in enumerate(older[-16:], max(1, len(older) - 15)):
+        if not observations.is_record(entry):
+            continue
+        check, _ = saved_check(attempt)
+        earlier.append(dict(attempt=attempt, strategy=entry["response"]["strategy"][:200],
+                            historical_status=check["status"], finding=check["detail"][:300]))
+    retained = []
+    for attempt in range(len(older), 0, -1):
+        check, _ = saved_check(attempt)
+        if check["status"] not in {"partial", "conditional", "verified"}:
+            continue
+        finding = (check.get("verified_claim") or check["detail"])[:800]
+        if all(item["finding"] != finding for item in retained):
+            retained.append(dict(attempt=attempt, historical_status=check["status"], finding=finding))
+        if len(retained) == 3:
+            break
+    return recent, earlier, retained
+
+
+def outdated_packet(state, recorded):
     packet = state["pending"]
     if not packet:
         return False
+    recent, earlier, retained = recorded
     previous = packet.get("previous", [])
     prior = state.get("preflight", {}).get("check")
     if prior and packet.get("prior_recheck", {}).get("check") != current_evidence(prior, state):
         return True
     return (research_policy.pending_expired(packet)
             or [r["check"] for r in previous] != [r["check"] for r in recent]
+            or packet.get("earlier", []) != earlier
+            or packet.get("earlier_evidence_to_revalidate", []) != retained
+            or packet.get("recorded_attempts", {}).get("latest_attempt") != observations.latest_record(state["history"])
             or packet.get("verifier_scope") != packet_scope(state))
 
 
@@ -462,8 +525,9 @@ def packet_scope(state):
 def prompt(root, state):
     if state["status"] != "active":
         raise ValueError("run is " + state["status"])
-    recent = recent_checks(state)
-    refreshing = (outdated_packet(state, recent) and not (root / "response.json").exists())
+    recorded = history_context(state)
+    recent, earlier, retained = recorded
+    refreshing = (outdated_packet(state, recorded) and not (root / "response.json").exists())
     scoped = claim_check_previews(root)
     live = state["config"].get("live_research") is True
     if live:
@@ -488,8 +552,6 @@ def prompt(root, state):
         strategy = ("Two checks established the same limited result. Test whether the limitation is "
                     "in the candidate, the assumptions, or the certificate format. Try a different "
                     "representation or independently check a decomposition covering the remaining cases.")
-    earlier = [dict(strategy=h["response"]["strategy"][:200], finding=h["check"]["detail"][:300])
-               for h in history[:-4][-16:]]
     revision = len(state.get("configuration_history", []))
     request_suffix = f"-v{revision}" if revision else ""
     if refreshing:
@@ -508,15 +570,6 @@ def prompt(root, state):
             "checked_scope": recent[-1]["check"].get("verified_claim") or recent[-1]["check"]["detail"],
             "question": "Find a test that distinguishes the remaining explanations. State the predictions and what would make you abandon the current route.",
         }
-    retained = []
-    for attempt, h in reversed(list(enumerate(history[:-4], 1))):
-        check = h["check"]
-        if check["status"] in {"partial", "conditional", "verified"}:
-            finding = check.get("verified_claim", check["detail"])[:800]
-            if all(item["finding"] != finding for item in retained):
-                retained.append({"attempt": attempt, "historical_status": check["status"], "finding": finding})
-            if len(retained) == 3:
-                break
     if retained:
         packet["earlier_evidence_to_revalidate"] = retained
     brief = state.get("model_brief") or state["config"].get("brief")
@@ -527,14 +580,24 @@ def prompt(root, state):
     elif state["config"].get("request_brief"):
         packet["instructions"] += " Include a brief object. Its statement, prior_status and as_of are nonempty strings; assumptions, sources and success_criteria are JSON arrays. Distinguish a source-reported status from your inference."
     available = {k: v["description"] for k, v in capabilities(state).items()}
-    saved = observations.capability(state["config"], history)
-    if saved:
-        packet["recorded_observations"] = saved
-        available[saved["tool"]] = (
+    saved = observations.catalog(history, 1)
+    read_tool = observations.capability(state["config"])
+    if saved["attempts"]:
+        packet["recorded_observations"] = dict(saved, tool=read_tool)
+        available[read_tool] = (
             "Read original tool data only when needed. Input {attempt, page} to retrieve a 1-based "
             "page of JSON text, or {catalog_page} for older recorded attempt numbers. "
             "An observation_is_summary preview contains only the start of the original JSON."
         )
+    latest_record = observations.latest_record(history)
+    if latest_record:
+        packet["recorded_attempts"] = {"tool": read_tool, "latest_attempt": latest_record}
+        description = (
+            "Find past attempts with {records_page} or {records_page, search}. Catalog and earlier statuses are historical. "
+            "Read bounded JSON with {attempt, page, record} using record 'attempt' for the approach, "
+            "next action and effective check, or 'certificate' for the exact original certificate. Pages start at 1."
+        )
+        available[read_tool] = " ".join(filter(None, (available.get(read_tool), description)))
     if available:
         packet["capabilities"] = available
         packet["instructions"] += " To run a listed research tool, include tool_call with name and input (object). Its observation will be available next round. Submit the final certificate in a separate round."
@@ -543,8 +606,6 @@ def prompt(root, state):
         packet["prior_recheck"] = {"source": prior["source"], "check": current_evidence(prior["check"], state)}
     if live:
         for attempt, entry in enumerate(recent, max(1, len(history)-3)):
-            entry["attempt"] = attempt
-        for attempt, entry in enumerate(earlier, max(1, len(history)-19)):
             entry["attempt"] = attempt
         research_policy.describe(state, packet)
     if learning.mode(state) != "off":
@@ -691,7 +752,7 @@ def submit(root, state, reply, origin="host submission"):
         return latest_check(state)
     if not state["pending"] or request != state["pending"]["request_id"]:
         raise ValueError("stale or missing request_id")
-    if not (root / "response.json").exists() and outdated_packet(state, recent_checks(state)):
+    if not (root / "response.json").exists() and outdated_packet(state, history_context(state)):
         prompt(root, state)
         raise ValueError("the request evidence or intake changed; retrieve the refreshed request")
     brief = validate_response(response)
@@ -705,15 +766,26 @@ def submit(root, state, reply, origin="host submission"):
         call = response["tool_call"]
         name = call.get("name") if isinstance(call, dict) else None
         query = call.get("input") if isinstance(call, dict) else None
-        recall_tool = state["pending"].get("recorded_observations", {}).get("tool")
+        attempt_tool = state["pending"].get("recorded_attempts", {}).get("tool")
+        recall_tool = attempt_tool or state["pending"].get("recorded_observations", {}).get("tool")
         spec = capabilities(state).get(name) if isinstance(name, str) and name != recall_tool else None
-        if recall_tool and name == recall_tool and isinstance(query, dict):
+        if recall_tool and name == recall_tool:
+            record_query = isinstance(query, dict) and bool(query.keys() & {"records_page", "record"})
             try:
-                observation = observations.read(state["history"], query)
+                if not isinstance(query, dict):
+                    raise ValueError("recorded evidence queries must be objects")
+                if attempt_tool and record_query:
+                    saved_check = attempt_checks(state)
+                    def effective_check(attempt):
+                        return current_evidence(*saved_check(attempt))
+                    observation = observations.read_record(state["history"], query, saved_check, effective_check)
+                else:
+                    observation = observations.read(state["history"], query)
             except ValueError as exc:
-                check = dict(status="unresolved", detail=str(exc))
+                check = dict(status="unresolved", detail=str(exc), observation_replay=True)
             else:
-                check = dict(status="unresolved", detail="Read from a recorded tool observation.",
+                detail = "Read from the scientific record." if record_query else "Read from a recorded tool observation."
+                check = dict(status="unresolved", detail=detail,
                              observation=observation, observation_replay=True)
         elif spec and isinstance(query, dict):
             try:
@@ -721,6 +793,8 @@ def submit(root, state, reply, origin="host submission"):
             except (OSError, ValueError, subprocess.SubprocessError) as exc:
                 reason = f"exit {exc.returncode}" if isinstance(exc, subprocess.CalledProcessError) else type(exc).__name__
                 check = {"status":"unresolved", "detail":f"Research tool {call['name']} failed ({reason}). Inspect the tool or change approach."}
+                if isinstance(exc, ResearchToolFailure):
+                    check["detail"] += " Tool-reported failure (unverified): " + exc.research_failure
             else:
                 check = {"status":"unresolved", "detail":"Research tool returned an observation; submit a checked claim.", "observation":observation}
         else:
