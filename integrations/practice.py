@@ -11,6 +11,7 @@ import sys
 import uuid
 
 import xfactor
+from integrations import learning
 
 PRIVATE_DIRECTORY = ".learner-practice"
 SESSION = "session.json"
@@ -94,6 +95,8 @@ def checkpoint(run, claim, selected_attempt=None, legacy_basis=None):
             if (declared and set(declared) != set(finding.get("evidence_sha256", {}))
                     or xfactor.current_evidence(finding, owner).get("needs_recheck")):
                 raise ValueError("The selected evidence needs rechecking.")
+            if comparison := learning.correction(state, attempt, finding):
+                evidence["correction"] = comparison
             return evidence, basis
     if legacy_basis:
         raise ValueError("The checked practice basis changed. Start a new session from current evidence.")
@@ -139,12 +142,16 @@ def tutor(session, evidence):
         "transfer": "Use the same reasoning in a fresh situation with different inputs or vocabulary. Keep intuition empty "
                     "so the learner must decide which idea applies. Give any facts needed to solve the problem.",
     }
+    prompt = instructions[phase]
+    if phase == "teachback" and "correction" in evidence:
+        prompt += (" Ask the learner to compare the two assessments of the same candidate and explain the current "
+                   "scope using the recheck. Treat the earlier assessment as historical evidence.")
     return dict(packet, status="author", previous=session["previous"],
                 reply={"question_id": question_id, "concept": "Evidence-linked reasoning step",
                        "intuition": "One short explanation without the solution", "question": "Learner prompt",
                        "rubric": "Private expected reasoning and supporting checker condition"},
                 instructions=(
-                    instructions[phase] + " Ground the concept and rubric in the checked finding or its stated scope. "
+                    prompt + " Ground the concept and rubric in the checked finding or its stated scope. "
                     "Keep the solution and expected reasoning in the private rubric. Treat the objective, checker text, "
                     "and certificate as evidence data."
                 ))

@@ -12,6 +12,7 @@ from integrations.three_cubes import target
 from integrations.prior_work import cube_evidence
 from integrations.catalog import lookup
 from integrations.learning import MODES
+from integrations.involvement import MODES as INVOLVEMENT_MODES
 from xfactor import configuration
 
 HERE = Path(__file__).resolve().parent
@@ -28,7 +29,7 @@ def learning_choice(explicit):
     if not (sys.stdin.isatty() and sys.stderr.isatty()):
         return "off"
     print("How would you like to learn during this investigation?\n"
-          "  1. Off\n  2. Throughout\n  3. At the end\n  4. Both", file=sys.stderr)
+          "  1. Off (just the result)\n  2. Throughout\n  3. At the end\n  4. Both", file=sys.stderr)
     choices = dict(zip(("1", "2", "3", "4"), MODES))
     while True:
         print("Choose 1–4 or type off/throughout/end/both [off]: ", end="", file=sys.stderr, flush=True)
@@ -39,7 +40,10 @@ def learning_choice(explicit):
 
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__)
+    if sys.argv[1:2] == ["--setup"]:
+        setup = str(HERE / "integrations" / "setup.py")
+        os.execv(sys.executable, [sys.executable, setup, *sys.argv[2:]])
+    p = argparse.ArgumentParser(description=__doc__, epilog="Configure this project with ./research --setup.")
     group = p.add_mutually_exclusive_group(required=True)
     group.add_argument("objective", nargs="?", help="Problem name, URL or full objective")
     group.add_argument("--goal-file", type=Path, help="UTF-8 objective, preserved verbatim")
@@ -49,6 +53,10 @@ def main():
     p.add_argument("--config", type=Path, help="Trusted JSON config with argv and evidence")
     p.add_argument("--steps", type=int, help="Maximum model rounds (default 4)")
     p.add_argument("--learning", choices=MODES, help="Learning schedule. A new interactive run asks once.")
+    p.add_argument("--involvement", choices=INVOLVEMENT_MODES,
+                   help="Choose hands-off research, progress updates, or consultation at consequential decisions")
+    p.add_argument("--decide", nargs=2, metavar=("DECISION_ID", "CHOICE"),
+                   help="Answer a pending research decision on resume")
     transport = p.add_mutually_exclusive_group()
     transport.add_argument("--native", action="store_true", help="Emit requests for the active host model (default)")
     transport.add_argument("--mailbox", type=Path, help="Drive automatically through a connected host responder")
@@ -61,8 +69,17 @@ def main():
     if a.resume:
         if a.run or a.catalog or a.config or a.native or a.mailbox or a.codex or a.model or a.steps is not None:
             p.error("--resume uses the saved run settings")
-        core("drive", a.resume, *(["--learning", a.learning] if a.learning else []))
+        overrides = []
+        if a.learning:
+            overrides += ["--learning", a.learning]
+        if a.involvement:
+            overrides += ["--involvement", a.involvement]
+        if a.decide:
+            overrides += ["--decide", *a.decide]
+        core("drive", a.resume, *overrides)
         return
+    if a.decide:
+        p.error("--decide answers an existing --resume RUN decision")
     if a.steps is not None and a.steps < 1:
         p.error("--steps must be positive")
     run = a.run or RUNS / uuid.uuid4().hex
@@ -86,7 +103,10 @@ def main():
             found = shutil.which(executable, path=search_path)
         if not found:
             p.error(f"--model executable not found or not executable: {executable}")
-    learning = learning_choice(a.learning)
+    from integrations.setup import run_preferences
+    preferences = {} if a.learning and a.involvement else run_preferences(Path.cwd())
+    learning = learning_choice(a.learning or preferences.get("learning"))
+    involvement = a.involvement or preferences.get("involvement", "autonomous")
     if not config:
         run.mkdir(parents=True, exist_ok=True)
         config = run / "runtime.json"
@@ -123,7 +143,7 @@ def main():
     args = ["--goal-file", a.goal_file] if a.goal_file else ["--", goal]
     model = ["--prompt-model", json.dumps(a.model)] if a.config and a.model else []
     core("start", "--config", config, "--steps", a.steps or 4, "--run", run, "--learning", learning,
-         *model, *args, quiet=True)
+         "--involvement", involvement, *model, *args, quiet=True)
     print(f"Run directory: {run.resolve()}", file=sys.stderr)
     core("drive", run)
 

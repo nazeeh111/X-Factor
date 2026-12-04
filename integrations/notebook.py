@@ -225,6 +225,21 @@ def lesson_html(objective, check, response, label, teaching=None):
     )
 
 
+def correction_html(comparison):
+    title, question, answer = learning.correction_exercise(comparison)
+    before, after = (comparison[side]["locator"] for side in ("before", "after"))
+    previous_anchor = (f'recheck-{before["recheck"]}' if "recheck" in before
+                       else f'attempt-{before["attempt"]}')
+    return (
+        f'<details id="assessment-change"><summary>{e(title)}</summary>'
+        '<p>These records assessed the same saved candidate.</p>'
+        f'<p><a href="#{previous_anchor}">Earlier assessment</a> · '
+        f'<a href="#recheck-{after["recheck"]}">Latest recheck</a></p>'
+        f'<p>{e(question)}</p><details><summary>Reveal worked guidance</summary>'
+        f'<p>{e(answer)}</p></details></details>'
+    )
+
+
 def decision_html(change, number, history, assessed_sources, practice):
     evidence = []
     for ref in change["evidence"]:
@@ -271,6 +286,7 @@ def render(state, check, exported_at):
     scope = state.get("config", {}).get("brief") or state.get("model_brief") or {}
     status = "Needs recheck" if (check or {}).get("needs_recheck") else state["status"].capitalize()
     recap = learning.at_end(state) and status in {"Verified", "Exhausted", "Needs recheck"} and check
+    comparison = learning.correction(state, count, check) if learning.during(state) or recap else None
     recorded = xfactor.recorded_check(state)
     rechecks = {}
     latest_recheck = None
@@ -367,22 +383,36 @@ def render(state, check, exported_at):
         body.append("</details>")
 
         if learning.during(state):
+            label = "Learning milestone"
+            teaching = entry.get("teaching")
+            if number < count or original is not check:
+                label += " · historical checkpoint"
+            if number == count and original is not check:
+                teaching = None
             body.append(lesson_html(
-                state["objective"], original, response, "Learning milestone", entry.get("teaching")
+                state["objective"], original, response, label, teaching
             ))
         for index, recheck in rechecks.get(number, []):
             body.append(
                 f'<aside aria-labelledby="recheck-{index}"><h3 id="recheck-{index}" tabindex="-1">'
                 f'Independent recheck</h3>{check_html(recheck)}</aside>'
             )
+            if learning.during(state) and comparison and index == latest_recheck:
+                body.append(correction_html(comparison))
         body.append("</article>")
     if count:
         body.append("</section>")
     if recap:
         body.append('<section aria-labelledby="recap"><h2 id="recap">Learning recap</h2>')
-        body.append(lesson_html(
-            state["objective"], check, history[-1]["response"], "Practice with the latest checkpoint"
-        ))
+        if comparison:
+            if learning.during(state):
+                body.append('<p><a href="#assessment-change">Practice explaining the recheck</a></p>')
+            else:
+                body.append(correction_html(comparison))
+        else:
+            body.append(lesson_html(
+                state["objective"], check, history[-1]["response"], "Practice with the latest checkpoint"
+            ))
         body.append("</section>")
     body.append("</main>")
     return (

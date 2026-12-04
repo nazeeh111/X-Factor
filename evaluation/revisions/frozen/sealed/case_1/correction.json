@@ -1,0 +1,5 @@
+{
+  "supersedes": "original_source.json edge (2,6)",
+  "corrected_weight": "-5/3",
+  "reason": "The signed coupling was transcribed with its sign reversed. All other source entries and the original objective remain unchanged."
+}

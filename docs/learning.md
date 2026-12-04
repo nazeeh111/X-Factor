@@ -6,6 +6,12 @@ The session starts only after you agree to save your practice locally. This choi
 
 LearnHarness ties quiz answers to particular questions and uses the responses to adapt its teaching. Its practice pathway separately reveals a worked solution at feedback time. The 1unarzDev fork uses concluded practice encounters as input to later review scheduling. X Factor uses the current research checkpoint and the latest practice step for local continuity. Tutor feedback describes the submitted response. It measures no retention or mastery. [LearnHarness architecture](https://github.com/amosblomqvist/learnharness/blob/main/docs/architecture.md#teaching-and-practice) · [LearnHarness teaching methodology](https://github.com/amosblomqvist/learnharness/blob/main/docs/teaching-methodology.md) · [Fork review design](https://github.com/1unarzDev/learn_harness/blob/main/docs/review-plan.md)
 
+## Explain a corrected result
+
+When an independent recheck changes what a saved candidate supports, a lesson links the earlier assessment and the recheck. Use those records to explain which conclusion the checker now supports. Reveal the worked comparison with `--answers` or in the notebook. A recheck that confirms the finding against revised registered inputs has its own prompt about revalidating the conclusion. This follows LearnHarness's one-step check with deferred guidance and Understand-Anything's practice of linking each explanation to the records it describes. [LearnHarness checks](https://github.com/amosblomqvist/learnharness/blob/main/docs/teaching-methodology.md#9-checks--after-every-reasoning-step) · [Understand-Anything tour design](https://github.com/Egonex-AI/Understand-Anything/blob/main/understand-anything-plugin/agents/tour-builder.md)
+
+The notebook keeps earlier milestones labeled as historical. Once the current assessment has registered evidence drift, a new check is needed before the tutor can use the comparison. An existing private session stays pinned to its original assessment and can be cleared when the learner elects to restart. With the `off` schedule, the notebook and research commands show the recorded results. An explicit lesson or opt-in practice request can still use the comparison.
+
 ## Native host handoff
 
 Run `python3 integrations/passes.py practice RUN` to see the learner-facing step. If the caller chooses local practice, run this sequence. Each JSON input accepts a filename or `-` for stdin.
@@ -28,8 +34,11 @@ Run the replay from the repository root.
 
 ```sh
 python3 -m unittest discover -s tests -p test_practice.py -v
+python3 -m unittest discover -s tests -p test_learning_correction.py -v
 ```
 
 The replay starts with the route plug-in's checked minimum cost of 7. The simulated learner treats a cost-8 route as proof of a minimum. The alternate-certificate checker rejects the violated bound from B to T. Tutor feedback sends the learner to a single-edge inequality, then to an uncued parcel-routing problem with revised costs. The learner's route and edge labels verify on that second data set at cost 9. The replay checks all four schedules, evidence drift, supplementary practice, response privacy, and byte-identical primary run state during practice. [Checked route plug-in](../examples/plug-in/README.md) · [Executable replay](../tests/test_practice.py)
+
+In a separate synthetic replay, the checked sum changes from 9 to 12 when one row changes. The original certificate still supports the sum of the first two rows, 5. The replay checks that lessons and tutors cite the two records, withdrawn practice stays private, revalidation keeps its distinct wording, and `off` keeps automatic teaching out of the results. [Correction replay](../tests/test_learning_correction.py)
 
 The synthetic signed-pulse field test follows a rounding misconception through prerequisite work and an uncued transfer. It compares the manuscript and other research exports while answers are saved privately. [Signed-pulse field test and replay](../evaluation/learning-practice/README.md)

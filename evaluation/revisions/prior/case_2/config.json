@@ -1,0 +1,15 @@
+{
+  "verifier": [
+    "python3",
+    "check_prior.py"
+  ],
+  "verifier_scope": "claim",
+  "evidence_files": [
+    "check_prior.py",
+    "source.json",
+    "objective.txt",
+    "prior_checkpoint.md"
+  ],
+  "memory": false,
+  "live_research": false
+}

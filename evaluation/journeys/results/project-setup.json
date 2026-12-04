@@ -1,0 +1,41 @@
+{
+  "host": {
+    "client": "Codex desktop",
+    "model": "gpt-6.2-sol",
+    "reasoning": "high"
+  },
+  "source": "https://github.com/nazeeh111/X-Factor",
+  "transport": "An isolated offline Git URL rewrite to the local snapshot mirror.",
+  "tested_tree": "0818d552c4fe6b89aa6c8965d972b671f790aee1",
+  "prompted_choices": [
+    {
+      "question": "When would you like explanations alongside the research?",
+      "choice": "Results only"
+    },
+    {
+      "question": "How involved would you like to be in research decisions?",
+      "choice": "Ask me about consequential choices"
+    },
+    {
+      "question": "Both logger designs meet the hard limits. Which quantity should the deployment minimize?",
+      "choice": "latency"
+    }
+  ],
+  "checked": "With worst-case latency prioritized, T is the unique feasible optimum among the two measured loggers. T measures 7 ms and 48 KiB. Limits are 12 ms and 48 KiB. S measures 11 ms and 32 KiB.",
+  "independent_checker_controls": 6,
+  "scientific_rounds": 2,
+  "learning_notes": false,
+  "unsolicited_lessons": false,
+  "repeated_setup_kept_choices": true,
+  "next_run": {
+    "started_with_no_preference_flags": true,
+    "original_objective_preserved": true,
+    "distinct_request_id": true,
+    "learning": "off",
+    "involvement": "consult",
+    "consultation_schema_present": true,
+    "learning_schema_present": false,
+    "first_run_decision_inherited": false,
+    "completed_rounds": 0
+  }
+}

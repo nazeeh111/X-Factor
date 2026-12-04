@@ -1,5 +1,16 @@
 # Research benchmarks
 
+## Correcting a scientific result
+
+An edge weight changed sign in one study. A temperature reading changed in another. For each problem, two fresh investigators had the same prior checkpoint, model, tools and 210 seconds to establish the corrected result and identify which earlier claims survived.
+
+| Corrected problem | Direct research | X Factor |
+| --- | ---: | ---: |
+| Signed diffusion on a network | 100/100 · 78.3 s | 100/100 · 110.4 s |
+| Constrained thermal inversion | 100/100 · 64.2 s | 100/100 · 134.0 s |
+
+Both workflows recovered the exact scientific answers and earned full credit on the optional follow-up explanations. Direct research finished faster in both pairs. An independent review found damaged notation in the timed Markdown, including in submissions with perfect numerical scores. The two cases are now public replay fixtures. [Problems, grading and replay](revisions/README.md)
+
 ## Resuming an open covering-design problem
 
 Could a fresh researcher improve a published 75-block design? All three workflows retained 75 as their best complete covering. Their closest 74-block attempts differed.

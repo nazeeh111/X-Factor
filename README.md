@@ -4,15 +4,19 @@ X Factor is an autonomous research framework for algorithmic discovery, mathemat
 
 [Benchmarks](evaluation/README.md) · [Learning](docs/learning.md) · [Manuscripts](docs/passes.md#manuscript-handoff) · [CLI](CLI.md)
 
-## Start an investigation
+## Use it in your research project
 
-Open this repository in Codex and ask the question as you would normally. A name, link, or full research brief is enough.
+Paste this into a coding agent that has access to your project.
+
+> Install https://github.com/nazeeh111/X-Factor in this project.
+
+During setup, choose when you want explanations and when you want to hear from the investigator. **Just the result** and **hands-off** give you autonomous research with no lessons. You can also follow checked milestones, weigh in on consequential decisions, or learn at the end. Your choices stay with the project.
+
+Then ask your question as you would normally.
 
 > Solve [conjecture name].
 
-Other agents with project skills can select `x-factor` and use the same prompt. The framework uses the model and tools already available in the host.
-
-Choose explanations as you go, at the end, both, or neither. Your model can pursue a focused test, switch to moonshot research when a method stalls, and resume from the last checked result.
+A name, link, or full brief is enough. If you already opened this repository in Codex, you can start here directly. Other skill-aware hosts can select `x-factor`. The investigator uses your existing model and tools and can resume from its last check.
 
 From a terminal, use `./research "Your question" --model YOUR_COMMAND`.
 
@@ -20,4 +24,4 @@ From a terminal, use `./research "Your question" --model YOUR_COMMAND`.
 
 Ask to practice a finding and the tutor responds to your reasoning, from a prerequisite to a fresh transfer problem. Ask for a paper and the writer works from the latest checked claims, source record, and reproducible inputs.
 
-[Verification passes](docs/passes.md) · [Design notes](docs/design.md) · [MIT license](LICENSE)
+[Research criteria](docs/research-criteria.md) · [Design notes](docs/design.md) · [MIT license](LICENSE)

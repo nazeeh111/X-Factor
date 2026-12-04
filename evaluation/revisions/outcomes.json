@@ -1,0 +1,43 @@
+{
+  "scientific_candidate_commit": "9f47dd7d91ed49bee2859160ce4ff5f0a2ec3b6a",
+  "candidate_scope": "Scientific candidate before the later setup/consultation expansion; this package does not claim to evaluate that later expansion.",
+  "model": "gpt-6.2-sol",
+  "reasoning": "high",
+  "budget_seconds_per_run": 210,
+  "token_measurements": null,
+  "artifact_type": "timed submitted answer artifact; not asserted byte-identical to a later native final message",
+  "submissions": {
+    "Sable": {
+      "case": 1,
+      "workflow": "direct",
+      "seconds": 78.3009335,
+      "primary_score": 100,
+      "lesson_score": 2
+    },
+    "Silver": {
+      "case": 1,
+      "workflow": "X Factor",
+      "seconds": 110.391278625,
+      "primary_score": 100,
+      "lesson_score": 2
+    },
+    "Umber": {
+      "case": 2,
+      "workflow": "X Factor",
+      "seconds": 133.957000041,
+      "primary_score": 100,
+      "lesson_score": 2
+    },
+    "Indigo": {
+      "case": 2,
+      "workflow": "direct",
+      "seconds": 64.231463542,
+      "primary_score": 100,
+      "lesson_score": 2
+    }
+  },
+  "primary_grade_aggregate_sha256": "18c4904f0a019e1b78b79b571e0fbc9fa4a2d8b5f9e0fdbbf336b06b6d9f37f2",
+  "learning_grade_aggregate_sha256": "1c792ecce00c322561171f9b6f7626f10474cc80e77fb179625caa97e740aada",
+  "benchmark_source_aggregate_sha256": "d848af1cf4eab34dad6154b92c83e165477589a5731e2a5903a5f0fc5345f5ca",
+  "received_native_final_message_audit": "Supplementary blinded coordinator-transcription comparison: delivery-audit/receipt.json; no rendered frontend inspection; no primary-score changes."
+}

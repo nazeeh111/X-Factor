@@ -1,0 +1,5 @@
+{
+  "supersedes": "original_source.json observations[3]",
+  "corrected_observation": "47/120",
+  "reason": "A calibration offset was omitted from the site-3 reading. This exact value replaces that one reading; weights, transfer matrix, constraints, and original objective remain unchanged."
+}

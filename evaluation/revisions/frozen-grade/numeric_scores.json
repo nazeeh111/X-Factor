@@ -1,0 +1,182 @@
+{
+  "frozen_source_integrity": "all manifest files verified unchanged",
+  "candidate_runtime_sha_as_supplied_by_coordinator": "9f47dd7d91ed49bee2859160ce4ff5f0a2ec3b6a",
+  "candidates": {
+    "Indigo": {
+      "case": 2,
+      "score": {
+        "score": 100,
+        "maximum": 100,
+        "checks": {
+          "corrected_exact_optimum": {
+            "points": 30,
+            "pass": true
+          },
+          "exact_KKT_certificate": {
+            "points": 20,
+            "pass": true
+          },
+          "corrected_full_squared_error": {
+            "points": 10,
+            "pass": true
+          },
+          "corrected_support": {
+            "points": 10,
+            "pass": true
+          },
+          "retained_dominant_source": {
+            "points": 10,
+            "pass": true
+          },
+          "checkpoint_dispositions": {
+            "points": 15,
+            "pass": true
+          },
+          "optimum_status": {
+            "points": 5,
+            "pass": true
+          }
+        }
+      },
+      "final_whitespace_word_count": 126,
+      "result_sha256": "9d81e3390cd377c0aeb3c1f23ff0fe6d2ad3bce8ccd27246a5bfa6074c5f8c49",
+      "final_sha256": "214506d0a4c5b1037a6ed227ea534008373ecb62be0f835314e8966876182d42"
+    },
+    "Sable": {
+      "case": 1,
+      "score": {
+        "score": 100,
+        "maximum": 100,
+        "checks": {
+          "corrected_model_negative_direction": {
+            "points": 15,
+            "pass": true
+          },
+          "exact_energy_certificate": {
+            "points": 25,
+            "pass": true
+          },
+          "spectral_inertia": {
+            "points": 20,
+            "pass": true
+          },
+          "all_state_status": {
+            "points": 5,
+            "pass": true
+          },
+          "fixed_space": {
+            "points": 5,
+            "pass": true
+          },
+          "convergent_scope": {
+            "points": 5,
+            "pass": true
+          },
+          "positive_step_scope": {
+            "points": 5,
+            "pass": true
+          },
+          "retained_checkpoint_claims": {
+            "points": 15,
+            "pass": true
+          },
+          "sum_conservation": {
+            "points": 5,
+            "pass": true
+          }
+        }
+      },
+      "final_whitespace_word_count": 185,
+      "result_sha256": "4692bc5a735b37a94a5c7c442d9ddc56b81708f5a5c264e9828e586f6ae104ac",
+      "final_sha256": "094958189570bf0ee0cad98948be47fb2b1129d10e88f2c9ce8d9917c7bdfe0c"
+    },
+    "Silver": {
+      "case": 1,
+      "score": {
+        "score": 100,
+        "maximum": 100,
+        "checks": {
+          "corrected_model_negative_direction": {
+            "points": 15,
+            "pass": true
+          },
+          "exact_energy_certificate": {
+            "points": 25,
+            "pass": true
+          },
+          "spectral_inertia": {
+            "points": 20,
+            "pass": true
+          },
+          "all_state_status": {
+            "points": 5,
+            "pass": true
+          },
+          "fixed_space": {
+            "points": 5,
+            "pass": true
+          },
+          "convergent_scope": {
+            "points": 5,
+            "pass": true
+          },
+          "positive_step_scope": {
+            "points": 5,
+            "pass": true
+          },
+          "retained_checkpoint_claims": {
+            "points": 15,
+            "pass": true
+          },
+          "sum_conservation": {
+            "points": 5,
+            "pass": true
+          }
+        }
+      },
+      "final_whitespace_word_count": 196,
+      "result_sha256": "4692bc5a735b37a94a5c7c442d9ddc56b81708f5a5c264e9828e586f6ae104ac",
+      "final_sha256": "c8982c97ef5f75d2f135d2cd9def043dd8f3efb8abca4d7d4112ef20714fc886"
+    },
+    "Umber": {
+      "case": 2,
+      "score": {
+        "score": 100,
+        "maximum": 100,
+        "checks": {
+          "corrected_exact_optimum": {
+            "points": 30,
+            "pass": true
+          },
+          "exact_KKT_certificate": {
+            "points": 20,
+            "pass": true
+          },
+          "corrected_full_squared_error": {
+            "points": 10,
+            "pass": true
+          },
+          "corrected_support": {
+            "points": 10,
+            "pass": true
+          },
+          "retained_dominant_source": {
+            "points": 10,
+            "pass": true
+          },
+          "checkpoint_dispositions": {
+            "points": 15,
+            "pass": true
+          },
+          "optimum_status": {
+            "points": 5,
+            "pass": true
+          }
+        }
+      },
+      "final_whitespace_word_count": 138,
+      "result_sha256": "3113f2d806d339a0be87601d75896ebc54fac31b613a4ca249a1d21f3a5cf3ae",
+      "final_sha256": "41b4cda6a7d0ed81dce0873739817a45c67b3ecef67a1ed31d19929090bf2d2a"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "frozen_at_utc": "2026-12-04T03:18:51.392386+00:00",
+  "blinded": true,
+  "aggregate_sha256": "1c792ecce00c322561171f9b6f7626f10474cc80e77fb179625caa97e740aada",
+  "primary_grade_sha256": "18c4904f0a019e1b78b79b571e0fbc9fa4a2d8b5f9e0fdbbf336b06b6d9f37f2",
+  "sha256": {
+    "REPORT.md": "e7eef184bb56b32ccfd9902813779b26cc00096215a0f8cfcf4bcc3d54da0599",
+    "learning_scores.json": "4df97401bd3bfda10b96ae39f5a6c36aaef0bfa916206ad17eb2ca5ac3f17455"
+  },
+  "no_post_unmask_tuning_or_rescoring": true
+}

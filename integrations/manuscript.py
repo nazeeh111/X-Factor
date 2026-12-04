@@ -68,12 +68,17 @@ def search_assessment(record, sources, exact_locators):
     return result
 
 
-def finding(check, response, record, *, role):
-    check = check or {"status": "unresolved", "detail": "No attempt has been checked."}
+def checker_statement(check):
     statement = check.get("verified_claim")
     if (check.get("needs_recheck") or check["status"] not in {"verified", "partial", "conditional"}
             or not isinstance(statement, str) or not statement.strip()):
-        statement = None
+        return None
+    return statement
+
+
+def finding(check, response, record, *, role):
+    check = check or {"status": "unresolved", "detail": "No attempt has been checked."}
+    statement = checker_statement(check)
     scope = "unresolved"
     if statement is not None:
         scope = "checker_statement" if check["status"] == "verified" and role == "primary" else "scoped_claim"
@@ -93,7 +98,21 @@ def finding(check, response, record, *, role):
     return result
 
 
-def manuscript(run, exact_locators=False, review_attempts=()):
+def check_record(history, locator):
+    request_id = history[locator["attempt"] - 1]["response"].get("request_id")
+    return dict(locator, path="state.json", request_id=request_id)
+
+
+def historical_finding(history, locator, check, statement):
+    result = dict(record=check_record(history, locator),
+                  statement=statement, checker_status=check["status"], evidence_status="historical",
+                  evidence_sha256=check.get("evidence_sha256", {}))
+    if check.get("verifier_scope") in {"claim", "objective"}:
+        result["verifier_scope"] = check["verifier_scope"]
+    return result
+
+
+def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=()):
     # As in the review pass, read committed snapshots without taking the drive lock.
     path = run / "state.json"
     snapshot = path.read_bytes()
@@ -111,8 +130,8 @@ def manuscript(run, exact_locators=False, review_attempts=()):
 
     primary_record = None
     if latest:
-        primary_record = dict(path="state.json", attempt=len(history), request_id=response.get("request_id"),
-                              candidate_origin=latest.get("origin"))
+        primary_record = check_record(history, {"attempt": len(history)})
+        primary_record["candidate_origin"] = latest.get("origin")
         rechecks = state.get("rechecks", [])
         if rechecks and rechecks[-1]["check"] is xfactor.recorded_check(state):
             primary_record["recheck"] = len(rechecks)
@@ -180,6 +199,48 @@ def manuscript(run, exact_locators=False, review_attempts=()):
             "Confirm human contributions, prior work, and the tools and AI assistance actually used with the caller. Use the venue's disclosure requirements.",
         ],
     }
+    if primary_record and "recheck" in primary_record and not check.get("needs_recheck"):
+        # The predecessor is from the same submitted candidate. A different attempt need not
+        # concern the same result, and even a changed same-attempt check needs interpretation.
+        timeline = xfactor.check_timeline(state, len(history))
+        revision = None
+        for locator, previous in reversed(timeline[:-1]):
+            changes = xfactor.changed_check_fields(previous, check)
+            if not changes or (statement := checker_statement(previous)) is None:
+                continue
+            changed_finding = changes != ["evidence_sha256"]
+            if revision is None or changed_finding:
+                earlier = historical_finding(history, locator, previous, statement)
+                revision = dict(earlier, changed_fields=changes)
+            if changed_finding:
+                break
+        if revision is not None:
+            packet["primary_revisions"] = [revision]
+            packet["instructions"].append(
+                "Compare the historical checker result and input digests with the primary check. "
+                "Reconcile any affected draft claims with the current evidence and qualify historical numbers by their inputs.")
+    if prior_attempts:
+        prior_findings = []
+        for attempt in sorted(set(prior_attempts)):
+            if not 1 <= attempt < len(history):
+                raise ValueError("Select an earlier checked candidate by its attempt number.")
+            timeline = xfactor.check_timeline(state, attempt)
+            latest_locator, latest_check = timeline[-1]
+            for locator, previous in reversed(timeline):
+                if (statement := checker_statement(previous)) is not None:
+                    earlier = historical_finding(history, locator, previous, statement)
+                    if locator != latest_locator:
+                        earlier["later_check"] = dict(record=check_record(history, latest_locator),
+                                                      checker_status=latest_check["status"],
+                                                      evidence_sha256=latest_check.get("evidence_sha256", {}))
+                    prior_findings.append(earlier)
+                    break
+            else:
+                raise ValueError(f"Attempt {attempt} has no statement supported by its saved checks.")
+        packet["prior_findings"] = prior_findings
+        packet["instructions"].append(
+            "A selected prior finding describes the saved checker result for its own attempt. "
+            "Establish any relationship to the primary finding from the underlying evidence.")
     if (xfactor.latest_check(state) != check
             or any(receipt.read_bytes() != data or xfactor.claim_check_current(record) != current
                    for receipt, data, record, current in snapshots)
@@ -196,8 +257,10 @@ def main():
                         help="include source query strings and fragments for authorized local use")
     parser.add_argument("--review-attempt", type=int, action="append", default=[], metavar="N",
                         help="include a selected prior-work assessment for its own stated candidate")
+    parser.add_argument("--prior-attempt", type=int, action="append", default=[], metavar="N",
+                        help="include the latest historically supported statement for an earlier candidate")
     args = parser.parse_args()
-    packet = manuscript(args.run, args.exact_source_locators, args.review_attempt)
+    packet = manuscript(args.run, args.exact_source_locators, args.review_attempt, prior_attempts=args.prior_attempt)
     print(json.dumps(packet, ensure_ascii=False, indent=2, sort_keys=True))
 
 

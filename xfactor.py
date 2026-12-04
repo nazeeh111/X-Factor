@@ -17,7 +17,7 @@ import time
 import uuid
 
 import research_policy
-from integrations import learning, observations
+from integrations import involvement, learning, observations
 
 LIMIT = 1024 * 1024
 STATUSES = {"verified", "partial", "conditional", "unresolved"}
@@ -154,6 +154,8 @@ def start(args, root):
                  cwd=cwd,
                  steps=args.steps, history=[], pending=None, status="active",
                  learning=args.learning)
+    if args.involvement != "autonomous":
+        state["involvement"] = args.involvement
     save(root / "state.json", state)
     return state
 
@@ -214,7 +216,10 @@ def current_evidence(check, state, snapshots=None):
                     raise current
             if current == check["evidence_sha256"]:
                 return check
-            detail = "The contents of a recorded verification input changed."
+            changed = sorted(name for name in files if current[name] != check["evidence_sha256"][name])
+            return {"status": "unresolved", "needs_recheck": True,
+                    "detail": "The contents of a recorded verification input changed. Inspect the inputs and recheck the saved candidate.",
+                    "changed_inputs": changed[:8], "changed_input_count": len(changed)}
         except (OSError, ValueError) as exc:
             detail = str(exc)
         return {"status": "unresolved", "needs_recheck": True,
@@ -224,6 +229,39 @@ def current_evidence(check, state, snapshots=None):
 
 def latest_check(state):
     return current_evidence(recorded_check(state), state)
+
+
+def decision_basis(state, check):
+    check = check or {}
+    evidence_files = state["config"].get("evidence_files", [])
+    inputs = check.get("evidence_sha256", {})
+    if (not isinstance(inputs, dict) or not isinstance(evidence_files, list)
+            or not all(isinstance(item, str) for item in evidence_files) or set(evidence_files) != inputs.keys()):
+        try:
+            inputs = evidence_snapshot(verification_root(state), evidence_files)
+        except (OSError, ValueError):
+            inputs = None
+    fields = ("status", "verified_claim", "verifier_scope", "evidence_sha256", "needs_recheck")
+    premise = {key: check[key] for key in fields if key in check}
+    if check.get("status") in {"partial", "conditional"} and not check.get("verified_claim"):
+        premise["detail"] = check["detail"]
+    revision = len(state.get("configuration_history", []))
+    return hashlib.sha256(json.dumps([revision, premise, inputs], sort_keys=True).encode()).hexdigest()
+
+
+def expire_decision(root, state, current=None):
+    if not (involvement.waiting(state) or involvement.current_answer(state)):
+        return False
+    if current is None:
+        current = latest_check(state)
+    if not involvement.expire(state, decision_basis(state, current)):
+        return False
+    packet = state["pending"] or {}
+    if "operator_decision" in packet and involvement.answer_for_next_packet(state) is None:
+        # A checkpoint based on withdrawn authority must never be executed. Keep the stale
+        # request long enough for the ordinary refresh path to issue a different request ID.
+        (root / "response.json").unlink(missing_ok=True)
+    return True
 
 
 def after_check(state, check):
@@ -437,6 +475,23 @@ def unchanged_finding(previous, current):
             == {k: v for k, v in current.items() if k != "detail"})
 
 
+def check_timeline(state, attempt):
+    """Saved assessments of one submitted candidate, in the order they were recorded."""
+    if type(attempt) is not int or not 1 <= attempt <= len(state["history"]):
+        raise ValueError("Choose an existing research attempt.")
+    records = [({"attempt": attempt}, state["history"][attempt - 1]["check"])]
+    for number, record in enumerate(state.get("rechecks", []), 1):
+        if record["attempt"] == attempt:
+            records.append(({"attempt": attempt, "recheck": number}, record["check"]))
+    return records
+
+
+def changed_check_fields(before, after):
+    """Differences in verdict, statement, scope or registered evidence for the same candidate."""
+    return [field for field in ("status", "verified_claim", "verifier_scope", "evidence_sha256")
+            if before.get(field) != after.get(field)]
+
+
 def attempt_checks(state):
     """Locate the last applicable saved verdict and the revision owning its evidence."""
     revisions = state.get("configuration_history", []) + [state]
@@ -466,11 +521,24 @@ def recent_checks(state, saved_check=None):
     for attempt, entry in enumerate(history[-4:], max(1, len(history) - 3)):
         latest = attempt == len(history)
         response = entry["response"]
-        check, owner = saved_check(attempt)
-        check = current_evidence(check, owner, snapshots)
-        recent.append(dict(strategy=response["strategy"], claim=response["claim"][:1000],
-                           check=observations.project(entry, check, attempt, latest),
-                           next_action=response.get("next_action")))
+        saved, owner = saved_check(attempt)
+        check = current_evidence(saved, owner, snapshots)
+        item = dict(strategy=response["strategy"], claim=response["claim"][:1000],
+                    check=observations.project(entry, check, attempt, latest),
+                    next_action=response.get("next_action"))
+        if state.get("rechecks") and check is saved:
+            timeline = check_timeline(state, attempt)
+            if len(timeline) > 1 and timeline[-1][1] is saved:
+                for locator, prior in reversed(timeline[:-1]):
+                    fields = changed_check_fields(prior, saved)
+                    if fields:
+                        item["revised_from"] = {
+                            "historical_record": locator,
+                            "historical_check": observations.assessment_preview(observations.assessment(prior)),
+                            "current_record": timeline[-1][0], "changed_fields": fields,
+                        }
+                        break
+        recent.append(item)
     return recent
 
 
@@ -509,7 +577,10 @@ def outdated_packet(state, recorded):
     if prior and packet.get("prior_recheck", {}).get("check") != current_evidence(prior, state):
         return True
     return (research_policy.pending_expired(packet)
-            or [r["check"] for r in previous] != [r["check"] for r in recent]
+            or ("consultation" in packet) != (involvement.mode(state) == "consult")
+            or packet.get("operator_decision") != involvement.answer_for_next_packet(state)
+            or [(r["check"], r.get("revised_from")) for r in previous]
+            != [(r["check"], r.get("revised_from")) for r in recent]
             or packet.get("earlier", []) != earlier
             or packet.get("earlier_evidence_to_revalidate", []) != retained
             or packet.get("recorded_attempts", {}).get("latest_attempt") != observations.latest_record(state["history"])
@@ -525,6 +596,8 @@ def packet_scope(state):
 def prompt(root, state):
     if state["status"] != "active":
         raise ValueError("run is " + state["status"])
+    if expire_decision(root, state):
+        save(root / "state.json", state)
     recorded = history_context(state)
     recent, earlier, retained = recorded
     refreshing = (outdated_packet(state, recorded) and not (root / "response.json").exists())
@@ -610,6 +683,17 @@ def prompt(root, state):
         research_policy.describe(state, packet)
     if learning.mode(state) != "off":
         packet["learning"] = learning.REQUEST
+    if involvement.mode(state) == "consult":
+        packet["consultation"] = involvement.REQUEST
+        packet["instructions"] += (
+            " When only the caller can resolve a consequential research fork, include decision with a short "
+            "question and 2 to 4 distinct choices with id and label. Offer feasible routes within the original "
+            "objective and existing permissions. Continue independently when the evidence can resolve the fork.")
+    if answer := involvement.answer_for_next_packet(state):
+        packet["operator_decision"] = answer
+        packet["instructions"] += (
+            " Apply the operator's choice to the research direction within the original objective and existing "
+            "permissions. Use independent evidence for all scientific conclusions.")
     state["pending"] = packet
     save(root / "state.json", state)
     return dict(packet, **scoped)
@@ -740,16 +824,21 @@ def malformed_round(root, state, packet, failure):
 
 
 def research_response(response):
-    if "learning_note" not in response:
+    annotations = {"learning_note", "decision", "operator_decision"}
+    if not response.keys() & annotations:
         return response
-    return {key: value for key, value in response.items() if key != "learning_note"}
+    return {key: value for key, value in response.items() if key not in annotations}
 
 
 def submit(root, state, reply, origin="host submission"):
+    if expire_decision(root, state):
+        save(root / "state.json", state)
     response = research_response(reply)
     request = response.get("request_id")
     if state["history"] and response == state["history"][-1]["response"]:
         return latest_check(state)
+    if involvement.waiting(state):
+        raise ValueError("A research decision is pending. Use drive --decide or change the involvement mode.")
     if not state["pending"] or request != state["pending"]["request_id"]:
         raise ValueError("stale or missing request_id")
     if not (root / "response.json").exists() and outdated_packet(state, history_context(state)):
@@ -813,8 +902,12 @@ def submit(root, state, reply, origin="host submission"):
         if teaching:
             entry["teaching"] = teaching
     state["history"].append(entry)
+    consulting = "consultation" in state["pending"]
     state["pending"] = None
     state["status"] = after_check(state, check)
+    if consulting and involvement.mode(state) == "consult" and state["status"] == "active":
+        if proposed := involvement.proposal(reply.get("decision")):
+            involvement.offer(state, request, proposed, decision_basis(state, check))
     save(root / "state.json", state)
     path.unlink()
     return check
@@ -831,14 +924,53 @@ def show_lesson(root, state, kind, *, stop=None):
             pass
 
 
+def show_update(state, *, recheck=None):
+    if involvement.mode(state) == "autonomous":
+        return
+    history = state["history"]
+    entry = history[-1]
+    if recheck is None:
+        previous = history[-2]["check"] if len(history) > 1 else {}
+    else:
+        previous = recheck
+    check = latest_check(state)
+    milestones = []
+    changes = changed_check_fields(previous, check)
+    if changes and (check["status"] != "unresolved" or previous.get("status") not in {None, "unresolved"}):
+        scope = " (scoped claim)" if check.get("verifier_scope") == "claim" else ""
+        reference = f"recheck {len(state['rechecks'])}" if recheck is not None else f"attempt {len(history)}"
+        assessment = f"assessment {check['status']}{scope} [state.json, {reference}]"
+        statement = check.get("verified_claim")
+        if check["status"] != "unresolved" and isinstance(statement, str):
+            text = " ".join("".join(c if c.isprintable() else " " for c in statement).split())
+            if text:
+                assessment += " — " + (text if len(text) <= 240 else text[:239] + "…")
+        milestones.append(assessment)
+    if recheck is None and (pathway := entry.get("research", {}).get("pathway")):
+        milestones.append(f"recorded {pathway['mode']} pathway")
+    if state["status"] == "exhausted":
+        milestones.append("attempt budget exhausted")
+    if recheck is None and involvement.waiting(state):
+        milestones.append("waiting for an operator decision")
+    if milestones:
+        label = "Recheck of attempt" if recheck is not None else "Attempt"
+        try:
+            print(f"X Factor {label} {len(history)} — " + ", ".join(milestones) + ".", file=sys.stderr, flush=True)
+        except OSError:
+            pass
+
+
 def drive(root, state, checkpoint):
     if state["status"] != "active":
         if state["status"] == "needs_recheck":
             show_lesson(root, state, "recap", stop="Verification inputs changed. Recheck the saved candidate.")
         return None
+    if involvement.waiting(state):
+        return None
     attempts = len(state["history"])
     revalidate_prior(root, state)
     if len(state["history"]) > attempts:
+        show_update(state)
         show_lesson(root, state, "milestone")
     while state["status"] == "active":
         packet = prompt(root, state)
@@ -853,13 +985,17 @@ def drive(root, state, checkpoint):
                 response = invoke(state, "model", packet)
             except RejectedModelOutput as exc:
                 malformed_round(root, state, packet, exc)
+                show_update(state)
                 show_lesson(root, state, "milestone")
                 continue
             origin = "model command"
         else:
             return packet
         submit(root, state, response, origin)
+        show_update(state)
         show_lesson(root, state, "milestone")
+        if involvement.waiting(state):
+            return None
     show_lesson(root, state, "recap")
     return None
 
@@ -875,11 +1011,15 @@ def main():
     p.add_argument("--prompt-model", help=argparse.SUPPRESS)
     p.add_argument("--steps", type=int, default=8)
     p.add_argument("--learning", choices=learning.MODES, default="off")
+    p.add_argument("--involvement", choices=involvement.MODES, default="autonomous")
     for name in ["next", "submit", "drive", "status", "extend", "report", "equip", "recheck", "check-claim"]:
         p = sub.add_parser(name)
         p.add_argument("run", type=Path)
         if name == "drive":
             p.add_argument("--learning", choices=learning.MODES)
+            direction = p.add_mutually_exclusive_group()
+            direction.add_argument("--involvement", choices=involvement.MODES)
+            direction.add_argument("--decide", nargs=2, metavar=("DECISION_ID", "CHOICE"))
         if name == "submit":
             p.add_argument("response", type=Path)
         if name in {"equip", "check-claim"}:
@@ -908,20 +1048,41 @@ def main():
         if checkpoint.exists() and state["history"] and research_response(read(checkpoint)) == state["history"][-1]["response"]:
             checkpoint.unlink()
         result = None
+        drive_due = True
+        current = latest_check(state)
+        if expire_decision(root, state, current):
+            save(path, state)
+        if args.cmd == "drive" and args.decide:
+            recorded, drive_due = involvement.decide(state, *args.decide)
+            if recorded:
+                save(path, state)
+        if args.cmd == "drive" and args.involvement is not None:
+            if args.involvement == "autonomous":
+                state.pop("involvement", None)
+            else:
+                state["involvement"] = args.involvement
+            if args.involvement != "consult":
+                state.pop("pending_decision", None)
+            save(path, state)
         if args.cmd == "drive" and args.learning is not None:
             state["learning"] = args.learning
+            if state["pending"]:
+                if args.learning == "off":
+                    state["pending"].pop("learning", None)
+                else:
+                    state["pending"]["learning"] = learning.REQUEST
             save(path, state)
-        current = latest_check(state)
         if current and current.get("needs_recheck") and state["status"] == "verified":
             # Derived from live bytes. An explicit recheck records a new verdict.
             state["status"] = "needs_recheck"
-        if args.cmd == "next" and state["status"] == "active":
+        if args.cmd == "next" and state["status"] == "active" and not involvement.waiting(state):
             attempts = len(state["history"])
             revalidate_prior(root, state)
             if len(state["history"]) > attempts:
+                show_update(state)
                 show_lesson(root, state, "milestone")
                 show_lesson(root, state, "recap")
-        if args.cmd == "next" and state["status"] == "active":
+        if args.cmd == "next" and state["status"] == "active" and not involvement.waiting(state):
             result = prompt(root, state)
         elif args.cmd == "submit":
             reply = parse(sys.stdin.buffer.read(LIMIT + 1)) if str(args.response) == "-" else read(args.response)
@@ -936,12 +1097,15 @@ def main():
                     show_lesson(root, state, "recap", stop="The attempt paused before a check was committed.")
                 raise
             if len(state["history"]) > attempts:
+                show_update(state)
                 show_lesson(root, state, "milestone")
                 if state["status"] != "active":
                     show_lesson(root, state, "recap")
+            if involvement.waiting(state):
+                result = None
         elif args.cmd == "report":
             print("# Investigation\n\n" + state["objective"])
-            print("\nRun status: " + state["status"])
+            print("\nRun status: " + ("awaiting_decision" if involvement.waiting(state) else state["status"]))
             if current:
                 print("\nCurrent checker assessment: " + current["status"] + " — " + current["detail"])
                 if current.get("verifier_scope") == "claim":
@@ -1011,6 +1175,7 @@ def main():
             state.setdefault("configuration_history", []).append(old)
             state.update(config=cfg, cwd=cwd, pending=state["pending"] if checkpoint.exists() else None,
                          status="active" if len(state["history"]) < state["steps"] else "exhausted")
+            expire_decision(root, state)
             save(path, state)
         elif args.cmd == "recheck":
             if not state["history"] or not state["config"].get("verifier"):
@@ -1027,7 +1192,11 @@ def main():
                 _, intake, pending_review, _ = research_policy.current(state)
                 if research_policy.required(state, intake, pending_review) and not state["config"].get("established"):
                     state["status"] = "active" if len(state["history"]) < state["steps"] else "exhausted"
+            if state["status"] != "active":
+                state.pop("pending_decision", None)
+            expire_decision(root, state, result)
             save(path, state)
+            show_update(state, recheck=current or {})
             show_lesson(root, state, "milestone")
             if state["status"] != "active":
                 show_lesson(root, state, "recap")
@@ -1037,7 +1206,7 @@ def main():
             state["steps"] += args.steps
             state["status"] = "active"
             save(path, state)
-        elif args.cmd == "drive":
+        elif args.cmd == "drive" and drive_due:
             try:
                 result = drive(root, state, checkpoint)
             except KeyboardInterrupt:
@@ -1047,9 +1216,12 @@ def main():
                 show_lesson(root, state, "recap", stop="Research stopped on an error. Resume from the saved checkpoint when resolved.")
                 raise
         if result is None:
-            latest = latest_check(state)
-            result = dict(run=str(root), status=state["status"], completed=len(state["history"]),
-                          steps=state["steps"], latest=latest, **claim_check_previews(root))
+            if decision := involvement.waiting(state):
+                result = dict(run=str(root), status="awaiting_decision", completed=len(state["history"]),
+                              steps=state["steps"], decision={key: decision[key] for key in ("id", "question", "choices")})
+            else:
+                result = dict(run=str(root), status=state["status"], completed=len(state["history"]),
+                              steps=state["steps"], latest=latest_check(state), **claim_check_previews(root))
         print(json.dumps(result, indent=2, ensure_ascii=False))
 
 

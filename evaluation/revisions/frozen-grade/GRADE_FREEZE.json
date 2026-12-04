@@ -1,0 +1,17 @@
+{
+  "frozen_at_utc": "2026-12-04T03:18:03.922138+00:00",
+  "blinded": true,
+  "no_post_unmask_tuning_or_rescoring": true,
+  "aggregate_sha256": "18c4904f0a019e1b78b79b571e0fbc9fa4a2d8b5f9e0fdbbf336b06b6d9f37f2",
+  "sha256": {
+    "REPORT.md": "a821854fd0c915a1982b909215d9867107dece81ad41b015f8d62f3a20c86762",
+    "audit.json": "3f8474c3c8ef234ecad31247e6366e1d5d47f247acb9366fdbd0e746942a9f40",
+    "numeric_scores.json": "3c3b8f40b021b1dd2311ede4afdcb8694bfff89918f70c402f0c580b5cd2f5ec"
+  },
+  "primary_scores": {
+    "Indigo": 100,
+    "Sable": 100,
+    "Silver": 100,
+    "Umber": 100
+  }
+}
