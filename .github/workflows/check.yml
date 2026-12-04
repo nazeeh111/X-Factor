@@ -57,6 +57,15 @@ jobs:
           python3 -B -S evaluation/constructive-search/check_ceiling.py
           python3 -B -S evaluation/search-decisions/continuation/transfer.py --check
           python3 -B -S evaluation/manuscripts/writer-choice/replay.py
+      - name: Regrade the sealed frontier and transfer studies
+        run: |
+          python3 -m zipfile -e evaluation/discovery-and-transfer/grid-75/study.zip "$RUNNER_TEMP/grid-study"
+          (cd "$RUNNER_TEMP/grid-study/no-three-grid-75" && python3 audit/controls.py && python3 audit/grade.py)
+          python3 -m zipfile -e evaluation/discovery-and-transfer/inverse-problems/study.zip "$RUNNER_TEMP/transfer-study"
+          cd "$RUNNER_TEMP/transfer-study"
+          python3 scorer/restore_inputs.py
+          python3 scorer/audit.py
+          python3 scorer/replay.py answers/room-{p,q,r,s}/sealed-answer.json
       - name: Recover checked research and failed experiments in a fresh process
         run: |
           python3 -B -S evaluation/continuity/replay.py --work "$RUNNER_TEMP/continuity-control"

@@ -21,7 +21,7 @@ import time
 import uuid
 
 import research_policy
-from integrations import involvement, learning, observations
+from integrations import catalog, involvement, learning, observations
 
 LIMIT = 1024 * 1024
 STATUSES = {"verified", "partial", "conditional", "unresolved"}
@@ -328,6 +328,13 @@ def after_check(state, check):
     return "active" if len(state["history"]) < state["steps"] else "exhausted"
 
 
+def inherit_brief(config, previous):
+    if "brief" not in config and "brief" in previous:
+        config["brief"] = previous["brief"]
+        if "catalog_source" in previous:
+            config.setdefault("catalog_source", previous["catalog_source"])
+
+
 def equipped_scope(config, previous):
     if "verifier_scope" not in config and (
         config.get("live_research") is True or previous.get("live_research") is True
@@ -339,6 +346,7 @@ def equipped_scope(config, previous):
 def equipped_configuration(path, state):
     config, cwd = configuration(path)
     previous = state["config"]
+    inherit_brief(config, previous)
     if "live_research" in previous:
         config.setdefault("live_research", previous["live_research"])
     equipped_scope(config, previous)
@@ -360,17 +368,24 @@ def equip(root, state, config, cwd):
 def restore_state(state):
     """Recover the checker scope of older live runs from their configuration revisions."""
     revisions = state.get("configuration_history", [])
-    for index, previous in enumerate(revisions):
-        following = revisions[index + 1] if index + 1 < len(revisions) else state
-        config = following["config"]
+    for index, revision in enumerate([*revisions, state]):
+        config = revision["config"]
+        if index:
+            inherit_brief(config, revisions[index - 1]["config"])
         if "verifier_scope" in config:
             continue
-        equipped_scope(config, previous["config"])
+        if index == 0 and catalog.inherited_checker(config):
+            config["verifier_scope"] = "claim"
+        elif index:
+            equipped_scope(config, revisions[index - 1]["config"])
         if config.get("verifier_scope") != "claim":
             continue
-        end = following.get("attempts", len(state["history"]))
-        checks = [entry["check"] for entry in state["history"][previous["attempts"]:end]]
-        checks.extend(r["check"] for r in state.get("rechecks", []) if r["revision"] == index + 1)
+        start = revisions[index - 1]["attempts"] if index else 0
+        end = revision.get("attempts", len(state["history"]))
+        checks = [entry["check"] for entry in state["history"][start:end]]
+        checks.extend(r["check"] for r in state.get("rechecks", []) if r["revision"] == index)
+        if "check" in revision.get("preflight", {}):
+            checks.append(revision["preflight"]["check"])
         for check in checks:
             if check["status"] == "verified":
                 check["verifier_scope"] = "claim"
@@ -917,6 +932,7 @@ def outdated_packet(state, recorded):
     if prior and packet.get("prior_recheck", {}).get("check") != current_evidence(prior, state):
         return True
     return (research_policy.pending_expired(packet)
+            or packet.get("brief") != (state["config"].get("brief") or state.get("model_brief"))
             or ("consultation" in packet) != (involvement.mode(state) == "consult")
             or packet.get("operator_decision") != involvement.answer_for_next_packet(state)
             or packet.get("previous_operator_decision") != previous_decision
@@ -1006,10 +1022,10 @@ def prompt(root, state):
         }
     if retained:
         packet["earlier_evidence_to_revalidate"] = retained
-    brief = state.get("model_brief") or state["config"].get("brief")
+    brief = state["config"].get("brief") or state.get("model_brief")
     if brief:
         packet["brief"] = brief
-        packet["brief_origin"] = "model interpretation" if state.get("model_brief") else "project catalog"
+        packet["brief_origin"] = "project catalog" if state["config"].get("brief") else "model interpretation"
         packet["instructions"] += " Preserve the original objective. Refresh dated open status at the primary source."
     elif state["config"].get("request_brief"):
         packet["instructions"] += " Include a brief object. Its statement, prior_status and as_of are nonempty strings; assumptions, sources and success_criteria are JSON arrays. Distinguish a source-reported status from your inference."

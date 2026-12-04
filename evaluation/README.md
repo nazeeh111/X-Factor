@@ -18,9 +18,13 @@ X Factor’s 85-flip proof ruled out the largest family of extensions in these t
 
 A fresh three-minute trial on the open constant-weight code problem A(22,10,8) also tied. Both workflows returned the published 25-word code. The independently reproduced upper bound is 33. CPU time was not isolated. [Sealed witnesses and offline replay](discovery-and-transfer/constant-weight/README.md)
 
+On the 75 × 75 no-three-in-line problem, both arms retained 148 points and tied on every registered endpoint. In exploratory work, direct excluded improvements to the two-triple diagnostic through 10 deletions from the supplied seed. X Factor reached 11. An independent implementation confirmed depth 11 after the deadline. [Exact claim, limits and replay](discovery-and-transfer/grid-75/README.md)
+
 ## X-HarnessBench
 
 Can a fresh session finish an interrupted investigation after a measurement changes? Across two model versions, X Factor and direct research each recovered the full answer within 90 seconds. Both found **18,225 compatible histograms**, the sharp range **58–68**, and all 17 conditional rows. The complete answers survived the handoff. One direct successor’s missing closing receipt leaves its final evidence bundle unconfirmed. [Recovery results and independent checks](discovery-and-transfer/README.md#x-harnessbench)
+
+In two fresh transfer trials per condition, all four researchers recovered the correct solution sets and witnesses for four inverse problems. Automatic retrieval surfaced the relevant history; direct researchers found the same evidence in the shared files. [Transfer design and scientific answers](discovery-and-transfer/inverse-problems/README.md)
 
 ## Constructive search
 

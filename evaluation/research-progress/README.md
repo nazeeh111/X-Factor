@@ -60,3 +60,13 @@ The supplied packing interval was 2693–4088. The telemetry interval was 76–1
 Intervals show an achieved feasible value and a certified upper bound. Equal endpoints mean the submitted evidence establishes the optimum. Both packing arms found the same construction. The direct arm used an exhaustive split to certify 3234. X Factor's primary checker recorded only 3359 even though its research files contained a valid bound of 3353.
 
 That failure led to a runtime change. A second trusted checker can now register a result against a saved attempt while preserving the primary verdict. Replaying the same packing evidence exposed the 3353 bound in the research record and withdrew it when an input changed. The repair surfaced an existing result from the submitted files. [Reproduce the failure and repair](replay_claim.py)
+
+## When a known answer has the wrong domain
+
+A project card named “Sum of three cubes for 42” required nonnegative integers. An earlier launcher certified the project using the published signed witness, whose first integer is negative. A matching project card now takes precedence. Reopening an affected historical run retains the signed identity as a subclaim. The ordinary signed problem still recognizes the published solution. [Launcher regression](../../tests/test_frontdoor.py) · [Booker and Sutherland](https://arxiv.org/abs/2007.01209)
+
+The restricted problem has no solution. Every candidate integer is below 4, since the cube of 4 exceeds 42. None of the 64 ordered triples in that range works. Lean checked the full theorem quantified over natural numbers and reported only `propext` and `Quot.sound`. With the example’s Lean toolchain installed, run the following from the repository root. [Proof source](CatalogScope.lean)
+
+```sh
+(cd examples/passes && lean ../../evaluation/research-progress/CatalogScope.lean)
+```

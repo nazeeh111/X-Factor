@@ -59,3 +59,5 @@ python3 -B -S evaluation/discovery-and-transfer/follow-up/replay.py
 ```
 
 The second command includes exact enumeration of large prefix trees. Automated proof checks and hash-bound mathematical review establish different parts of the results. The study used two versions of one model family, one host and short budgets. Scientific submissions were graded under opaque IDs. Some supporting code made a workflow recognizable. The native host, tooling and cooperative single-thread limit were shared. Exact inference-token and CPU consumption were unmeasured. [Prospective rules](protocol.md) · [Model instructions](invocations.md) · [Input files, referee and replay options](REPLAY.md) · [Scores](results.json) · [Sealed evidence ZIP](evidence.zip)
+
+Additional held-out studies cover [local exclusions on a 75 × 75 grid](grid-75/README.md) and [cross-investigation transfer on two inverse-problem families](inverse-problems/README.md).
