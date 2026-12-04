@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -23,9 +24,7 @@ LIMIT = 1024 * 1024
 STATUSES = {"verified", "partial", "conditional", "unresolved"}
 
 
-def parse(data):
-    if len(data) > LIMIT:
-        raise ValueError("JSON exceeds 1 MiB")
+def decode_object(data):
     def unique(pairs):
         obj = {}
         for key, value in pairs:
@@ -43,15 +42,31 @@ def parse(data):
     return obj
 
 
+def parse(data):
+    if len(data) > LIMIT:
+        raise ValueError("JSON exceeds 1 MiB")
+    return decode_object(data)
+
+
 def read(path):
     with path.open("rb") as source:
         return parse(source.read(LIMIT + 1))
 
 
-def save(path, obj):
+def read_record(path):
+    # Persisted JSON can include engine-added fields and legacy indentation.
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, "rb") as source:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            raise ValueError("expected a regular JSON record")
+        return decode_object(source.read())
+
+
+def save(path, obj, *, compact=False):
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False, mode="w", encoding="utf-8") as out:
         try:
-            json.dump(obj, out, ensure_ascii=False, indent=2, allow_nan=False)
+            json.dump(obj, out, ensure_ascii=False, indent=None if compact else 2,
+                      separators=(",", ":") if compact else None, allow_nan=False)
             out.flush()
             os.fsync(out.fileno())
         except BaseException:
@@ -368,7 +383,7 @@ def related_claim_checks(path, peer, query):
         if source.is_symlink():
             continue
         try:
-            record = read(source)
+            record = read_record(source)
             if record["scope"] != "supplementary claim" or record["objective"] != peer["objective"]:
                 continue
             attempt = record["attempt"]
@@ -775,8 +790,7 @@ def check_claim(root, state, args):
     identifier = hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()
     path = root / "claim-checks" / f"{identifier}.json"
     if path.exists():
-        with path.open() as source:
-            saved = json.load(source)
+        saved = read_record(path)
         if all(saved[key] == value for key, value in record.items()) and claim_check_current(saved):
             return dict(saved, source=str(path))
 
@@ -786,7 +800,7 @@ def check_claim(root, state, args):
         raise ValueError("supplementary verifier did not establish a claim: " + check["detail"][:800])
     record.update(check=check, checked_at=time.time())
     path.parent.mkdir(exist_ok=True)
-    save(path, record)
+    save(path, record, compact=True)
     return dict(record, source=str(path))
 
 
@@ -797,8 +811,7 @@ def claim_check_previews(root):
         return {}
     recent = []
     for path in sources[:6]:
-        with path.open() as source:
-            record = json.load(source)
+        record = read_record(path)
         check = record["check"]
         item = dict(scope=record["scope"], attempt=record["attempt"],
                     request_id=record["response"]["request_id"], source=str(path))
@@ -869,9 +882,11 @@ def submit(root, state, reply, origin="host submission"):
     brief = validate_response(response)
     research, checkpoint_only = research_policy.submission(state, state["pending"], response, origin)
     path = root / "response.json"
-    if path.exists() and read(path) != reply:
-        raise ValueError("pending response differs from checkpoint")
-    save(path, reply)
+    if path.exists():
+        if read_record(path) != reply:
+            raise ValueError("pending response differs from checkpoint")
+    else:
+        save(path, reply, compact=True)
     check = dict(status="unresolved", detail="No independent verifier configured")
     if "tool_call" in response:
         call = response["tool_call"]
@@ -997,7 +1012,7 @@ def drive(root, state, checkpoint):
     while state["status"] == "active":
         packet = prompt(root, state)
         if checkpoint.exists():
-            response = read(checkpoint)
+            response = read_record(checkpoint)
             origin = "recovered checkpoint"
         elif not state["history"] and state["config"].get("established") and state["config"].get("verifier"):
             response = dict(state["config"]["established"], request_id=packet["request_id"])
@@ -1068,7 +1083,7 @@ def main():
             print(json.dumps(check_claim(root, state, args), indent=2, ensure_ascii=False))
             return
         checkpoint = root / "response.json"
-        if checkpoint.exists() and state["history"] and research_response(read(checkpoint)) == state["history"][-1]["response"]:
+        if checkpoint.exists() and state["history"] and research_response(read_record(checkpoint)) == state["history"][-1]["response"]:
             checkpoint.unlink()
         result = None
         drive_due = True
