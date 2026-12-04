@@ -75,6 +75,27 @@ else:
         self.cli("start", objective, "--run", run, "--config", settings)
         return self.cli("next", run)
 
+    def test_large_legacy_receipt_reaches_peer_and_practice(self):
+        self.checker.write_text("""import json, sys
+from pathlib import Path
+values = json.load(sys.stdin)["response"]["certificate"]
+weights = json.loads(Path("evidence/weights.json").read_text())
+valid = values == weights * 65000
+print(json.dumps({"status": "partial" if valid else "unresolved", "detail": "Checked every pair.",
+                  "verified_claim": "Every repeated pair has weight five."}))
+""")
+        self.envelope["certificate"] = [2, 3] * 65000
+        self.certificate.write_text(json.dumps(self.envelope, separators=(",", ":")))
+        receipt = Path(self.check_claim()["source"])
+        receipt.write_text(json.dumps(json.loads(receipt.read_text()), indent=2))
+        self.assertGreater(receipt.stat().st_size, 1024 * 1024)
+        lead, = self.follow_up("repeated", "Characterize the weight of a repeated pair.")["related"]
+        self.assertEqual(lead["record"], str(receipt))
+        self.assertEqual(lead["evidence"]["status"], "unresolved")
+        output = subprocess.check_output([sys.executable, ENGINE.parent / "integrations/passes.py",
+                                          "practice", self.run_dir, "--start-local", "--claim", receipt.stem])
+        self.assertIn("Every repeated pair has weight five.", output.decode())
+
     def test_related_live_run_receives_current_supplementary_claim_as_a_lead(self):
         objective = "Classify feasible witness bounds for cubic cells."
         before = self.follow_up("before", objective)

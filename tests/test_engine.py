@@ -25,6 +25,7 @@ class Commands(unittest.TestCase):
             self.assertEqual(p.returncode, 0, p.stderr)
             return json.loads(p.stdout)
         self.assertNotEqual(p.returncode, 0)
+        return p.stderr
 
     def test_manual_resume_duplicate_and_budget(self):
         self.cli("start", "Proof task", "--steps", "1", "--run", self.run_dir)
@@ -83,6 +84,83 @@ class Commands(unittest.TestCase):
         result = self.cli("drive", self.run_dir)
         self.assertEqual(result["previous"][0]["check"]["status"], "partial")
         self.assertNotEqual(result["request_id"], packet["request_id"])
+
+    def test_legacy_indented_checkpoint_resumes_and_cleans_up_after_commit(self):
+        cfg = self.base / "config.json"
+        checker = self.base / "check.py"
+        checker.write_text("raise SystemExit(75)")
+        cfg.write_text(json.dumps(dict(verifier=[sys.executable, checker.name])))
+        self.cli("start", "Count witnesses", "--run", self.run_dir, "--steps", "1", "--config", cfg)
+        packet = self.cli("next", self.run_dir)
+        reply = dict(request_id=packet["request_id"], strategy="count", claim="one per row",
+                     certificate=[0] * 150_000)
+        wire = json.dumps(reply, separators=(",", ":")).encode()
+        self.assertLess(len(wire), 300_200)
+        self.reply.write_bytes(wire)
+        self.cli("submit", self.run_dir, self.reply, ok=False)
+        checkpoint = self.run_dir / "response.json"
+        self.assertEqual(checkpoint.read_bytes(), wire)
+
+        legacy = json.dumps(reply, indent=2).encode()
+        self.assertGreater(len(legacy), 1024 * 1024)
+        checkpoint.write_bytes(legacy)
+        self.assertEqual(self.cli("next", self.run_dir), packet)
+        # The identical legacy file supplied via the external submission interface is oversized.
+        self.assertIn("JSON exceeds 1 MiB", self.cli("submit", self.run_dir, checkpoint, ok=False))
+        self.assertEqual(checkpoint.read_bytes(), legacy)
+        checkpoint.write_bytes(legacy.replace(b'"strategy":', b'"strategy": "bogus", "strategy":', 1))
+        self.assertIn("duplicate JSON key", self.cli("drive", self.run_dir, ok=False))
+        checkpoint.write_bytes(legacy)
+        checker.write_text(
+            'import json, sys\n'
+            'response = json.load(sys.stdin)["response"]\n'
+            'assert response["certificate"] == [0] * 150_000\n'
+            'print(json.dumps(dict(status="verified", detail="150000 witnesses")))\n'
+        )
+        result = self.cli("drive", self.run_dir)
+        self.assertEqual((result["status"], result["completed"]), ("verified", 1))
+        self.assertEqual(json.loads((self.run_dir / "state.json").read_bytes())["history"][0]["response"], reply)
+        self.assertFalse(checkpoint.exists())
+
+        # A process can stop after the state commit and before unlinking the response.
+        checkpoint.write_bytes(legacy)
+        self.assertEqual(self.cli("status", self.run_dir), result)
+        self.assertFalse(checkpoint.exists())
+
+    def test_prompt_model_at_wire_limit_reuses_augmented_checkpoint(self):
+        limit = 1024 * 1024
+        reply = dict(strategy="count", claim="full certificate", certificate="")
+        reply["certificate"] = "x" * (limit - len(json.dumps(reply, separators=(",", ":"))))
+        wire = json.dumps(reply, separators=(",", ":")).encode()
+        self.assertEqual(len(wire), limit)
+        self.reply.write_bytes(wire)
+        model = ('from pathlib import Path\nimport sys\n'
+                 'with Path("inferences").open("a") as log: print("call", file=log)\n'
+                 'sys.stdout.buffer.write(Path("reply.json").read_bytes())')
+        cfg = self.base / "config.json"
+        checker = self.base / "check.py"
+        checker.write_text("raise SystemExit(75)")
+        cfg.write_text(json.dumps(dict(prompt_model=[sys.executable, "-c", model],
+                                       verifier=[sys.executable, checker.name])))
+        self.cli("start", "Count bytes", "--run", self.run_dir, "--steps", "1", "--config", cfg)
+        packet = self.cli("next", self.run_dir)
+        self.cli("drive", self.run_dir, ok=False)
+        checkpoint = self.run_dir / "response.json"
+        self.assertGreater(checkpoint.stat().st_size, limit)
+        expected = dict(reply, request_id=packet["request_id"])
+        self.assertEqual(json.loads(checkpoint.read_bytes()), expected)
+        checker.write_text(
+            'import json, sys\nfrom pathlib import Path\n'
+            'response = json.load(sys.stdin)["response"]\n'
+            'assert response.pop("request_id")\n'
+            'assert response == json.loads(Path("reply.json").read_bytes())\n'
+            'print(json.dumps(dict(status="verified", detail="complete certificate")))\n'
+        )
+        self.assertEqual(self.cli("drive", self.run_dir)["status"], "verified")
+        entry, = json.loads((self.run_dir / "state.json").read_bytes())["history"]
+        self.assertEqual((entry["origin"], entry["response"]), ("recovered checkpoint", expected))
+        self.assertEqual((self.base / "inferences").read_text().splitlines(), ["call"])
+        self.assertFalse(checkpoint.exists())
 
     def test_recheck_with_config_retries_a_verifier_failure_without_a_duplicate_revision(self):
         cfg = self.base / "config.json"
