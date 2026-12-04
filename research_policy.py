@@ -3,12 +3,6 @@ from datetime import date, datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
 COVERAGE = ("literature", "status", "overlap")
-OPPORTUNITY_TEST = (
-    "Before expensive search, state exactly what would improve the best checked result or close its open gap. "
-    "Use a cheap bound, small instance or counterexample to test whether your favored family can do it. "
-    "If a restriction rules it out, probe a structurally different family with a distinct prediction, "
-    "or independently check an exclusion that narrows the remaining cases."
-)
 SOURCE_FIELDS = ("url", "title", "version", "observation")
 TRIGGERS = {
     "moonshot": {"structural_bottleneck", "frontier_scale"},
@@ -172,6 +166,8 @@ def describe(state, packet):
         packet["instructions"] += (
             " Search equivalent formulations and stronger published results that could imply the candidate."
             " In the nearest source observation, identify the specialization or the hypothesis that prevents it."
+            " For a claimed new construction, check whether a relabeling or symmetry gives a known witness."
+            " Record a map, a distinguishing invariant, or the remaining uncertainty."
             " Credit a known consequence separately from an alternative proof or new certificate."
         )
     locator = packet["objective"].strip()

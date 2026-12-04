@@ -35,6 +35,8 @@ jobs:
           python3 -B -S evaluation/search-decisions/replay.py
           python3 -B -S evaluation/search-decisions/replay_incumbent.py --check
           python3 -B -S evaluation/search-decisions/neighborhood/replay.py
+          python3 -B -S evaluation/search-decisions/continuation/replay.py
+          python3 -B -S evaluation/search-decisions/continuation/transfer.py --check
           python3 -B -S evaluation/manuscripts/writer-choice/replay.py
       - name: Recover checked research and failed experiments in a fresh process
         run: |

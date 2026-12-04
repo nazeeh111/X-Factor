@@ -128,6 +128,8 @@ class ResearchProtocol(unittest.TestCase):
         self.assertEqual(third["pathway"]["previous"], "moonshot")
         self.assertEqual(third["research_check"]["required"], "novelty")
         self.assertEqual(third["research_check"]["novelty_candidate"], "Exact candidate")
+        self.assertNotIn("relabeling or symmetry", first["instructions"])
+        self.assertIn("relabeling or symmetry", third["instructions"])
         novelty = assessment("novelty")
         self.submit(third, research_check=dict(novelty, candidate="Different candidate"), success=False)
         verdict = self.submit(third, research_check=dict(novelty, candidate="Exact candidate"),

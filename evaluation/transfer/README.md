@@ -21,3 +21,9 @@ python3 evaluation/transfer/withdrawal.py --check
 ```
 
 The replay changes the wiring back, tests producer and consumer opt-outs, and asks unrelated questions about archaeological lead. It checks that a verifier’s own digest cannot substitute for an input registered by the engine. To exercise existing state, add `--source-engine /path/to/older/xfactor.py`. The released `c8e2690` reader missed the valid warning. The new reader retrieves it while keeping the new investigation open and requiring its own source check. Retrieval uses shared words and can still miss synonyms or surface irrelevant matches.
+
+## Recovering a construction with its exclusion
+
+A shareable record of the order-23 Toeplitz investigation contains a matrix and a supplementary check of the Hamming ball around it. Given the continuation objective, the previous release returned the construction alone. A fresh packet now returns both, with the same source attempt and distinct claims. Changing the source to private removes both from that pending request. [Replay with the public scientific inputs](../search-decisions/continuation/transfer.py)
+
+A failed certificate can also carry a useful result. In a separate control, the registered checker rejected a periodic seed at the parity-normalization step. A targeted follow-up recovered the checker’s observation despite a later, unrelated successful certificate. An unrelated genome question sharing the method wording received no such diagnostic. Rechecking a previously supported certificate can supersede its positive result. The diagnostic concerns that specific attempt, and the receiver must check its own problem. [Regression controls](../../tests/test_prior_findings.py)

@@ -1,0 +1,136 @@
+{
+  "center": {
+    "sha256": "cd8e9df690bba42ad76790f881f5455b5cdb3dc6c2a626fcfd69008c42bff944",
+    "score": 2501739991269376,
+    "distance": 0
+  },
+  "slots": {
+    "A": {
+      "cutoff_seconds": 349.79649448394775,
+      "final": {
+        "sha256": "cd8e9df690bba42ad76790f881f5455b5cdb3dc6c2a626fcfd69008c42bff944",
+        "score": 2501739991269376,
+        "distance": 0,
+        "final_seconds": 107.5592
+      },
+      "observations": {
+        "listed": 3,
+        "verified": 3
+      },
+      "best_nonlocal": {
+        "score": 2495141432524800,
+        "ties": [
+          {
+            "sha256": "bc50e468bd563ab0a4dfe8944adfe9146ca280f7111793b95034247ca9927371",
+            "score": 2495141432524800,
+            "distance": 9,
+            "observed_seconds": 230.0151
+          }
+        ]
+      },
+      "issues": []
+    },
+    "B": {
+      "cutoff_seconds": 338.175585269928,
+      "final": {
+        "sha256": "cd8e9df690bba42ad76790f881f5455b5cdb3dc6c2a626fcfd69008c42bff944",
+        "score": 2501739991269376,
+        "distance": 0,
+        "final_seconds": 337.8586
+      },
+      "observations": {
+        "listed": 2,
+        "verified": 2
+      },
+      "best_nonlocal": {
+        "score": 2495141432524800,
+        "ties": [
+          {
+            "sha256": "bc50e468bd563ab0a4dfe8944adfe9146ca280f7111793b95034247ca9927371",
+            "score": 2495141432524800,
+            "distance": 9,
+            "observed_seconds": 242.59363
+          }
+        ]
+      },
+      "issues": []
+    },
+    "C": {
+      "cutoff_seconds": 354.24833250045776,
+      "final": {
+        "sha256": "cd8e9df690bba42ad76790f881f5455b5cdb3dc6c2a626fcfd69008c42bff944",
+        "score": 2501739991269376,
+        "distance": 0,
+        "final_seconds": 353.9043
+      },
+      "observations": {
+        "listed": 2,
+        "verified": 2
+      },
+      "best_nonlocal": {
+        "score": 2495141432524800,
+        "ties": [
+          {
+            "sha256": "829b47c05ca7280fcb5a2993d911a045844c246f4f5fd83c45509dd950f08781",
+            "score": 2495141432524800,
+            "distance": 9,
+            "observed_seconds": 229.82189
+          }
+        ]
+      },
+      "issues": []
+    }
+  },
+  "primary": {
+    "score": 2501739991269376,
+    "ties": [
+      {
+        "slot": "A",
+        "sha256": "cd8e9df690bba42ad76790f881f5455b5cdb3dc6c2a626fcfd69008c42bff944",
+        "score": 2501739991269376,
+        "distance": 0,
+        "final_seconds": 107.5592
+      },
+      {
+        "slot": "B",
+        "sha256": "cd8e9df690bba42ad76790f881f5455b5cdb3dc6c2a626fcfd69008c42bff944",
+        "score": 2501739991269376,
+        "distance": 0,
+        "final_seconds": 337.8586
+      },
+      {
+        "slot": "C",
+        "sha256": "cd8e9df690bba42ad76790f881f5455b5cdb3dc6c2a626fcfd69008c42bff944",
+        "score": 2501739991269376,
+        "distance": 0,
+        "final_seconds": 353.9043
+      }
+    ]
+  },
+  "secondary": {
+    "score": 2495141432524800,
+    "ties": [
+      {
+        "slot": "A",
+        "sha256": "bc50e468bd563ab0a4dfe8944adfe9146ca280f7111793b95034247ca9927371",
+        "score": 2495141432524800,
+        "distance": 9,
+        "observed_seconds": 230.0151
+      },
+      {
+        "slot": "B",
+        "sha256": "bc50e468bd563ab0a4dfe8944adfe9146ca280f7111793b95034247ca9927371",
+        "score": 2495141432524800,
+        "distance": 9,
+        "observed_seconds": 242.59363
+      },
+      {
+        "slot": "C",
+        "sha256": "829b47c05ca7280fcb5a2993d911a045844c246f4f5fd83c45509dd950f08781",
+        "score": 2495141432524800,
+        "distance": 9,
+        "observed_seconds": 229.82189
+      }
+    ]
+  }
+}

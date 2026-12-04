@@ -18,6 +18,9 @@ SUPPORTED = {"partial", "conditional", "verified"}
 # A second matching word supports transfer only when it identifies something about the subject.
 FUNCTION_WORDS = set("at by from into as when where how who which why can could does do did may "
                      "would should will be been was were are has have had an any its their these those".split())
+DIAGNOSTIC_GENERIC = FUNCTION_WORDS | set("failed failure rejected invalid error unresolved check checked "
+                                          "candidate certificate attempt method test result construct study "
+                                          "investigate evaluate analyze compute classify understand".split())
 
 
 def registered(check, config):
@@ -62,11 +65,18 @@ def checked_attempts(peer):
         position, check, revision = latest.get(number, (None, attempt["check"], None))
         if check["status"] in SUPPORTED:
             yield number, attempt, check, None, None
-        elif check["status"] == "unresolved" and position is not None and registered(check, configuration(revision)):
-            prior, earlier_revision = supported.get(number, ({}, None))
+            continue
+        if check["status"] != "unresolved":
+            continue
+        if number in supported:
+            prior, earlier_revision = supported[number]
             claim = prior.get("verified_claim")
-            if isinstance(claim, str) and claim.strip() and registered(prior, configuration(earlier_revision)):
+            if (isinstance(claim, str) and claim.strip() and registered(prior, configuration(earlier_revision))
+                    and registered(check, configuration(revision))):
                 yield number, attempt, check, position, claim[:800]
+                continue
+        if "evidence_sha256" in check and registered(check, peer.get("config", {})):
+            yield number, attempt, check, position, None
 
 
 def historical_lead(path, objective, number, finding, status, sources, **scope):
@@ -78,7 +88,7 @@ def historical_lead(path, objective, number, finding, status, sources, **scope):
     }
 
 
-def related_findings(peers, objective, supplementary=None):
+def related_findings(peers, objective, supplementary=None, attempt_receipt=None):
     query = terms(objective)
     if not query:
         return []
@@ -91,7 +101,7 @@ def related_findings(peers, objective, supplementary=None):
             shared_objective = query.intersection(WORD.findall(goal.casefold()))
             matches = []
             for number, attempt, check, recheck, retired in checked_attempts(peer):
-                if recheck is not None:
+                if retired is not None:
                     # Match on the checker's observations, never on an unchecked proposed method.
                     finding = check["detail"][:800]
                     shared = query & terms(finding + " " + retired)
@@ -104,6 +114,32 @@ def related_findings(peers, objective, supplementary=None):
                         )
                         matches.append((shared | shared_objective, lead))
                     continue
+                if check["status"] == "unresolved":
+                    response = attempt["response"]
+                    if (attempt_receipt is None or response.get("certificate") is None or "tool_call" in response
+                            or not shared_objective - DIAGNOSTIC_GENERIC):
+                        continue
+                    finding = check["detail"][:800]
+                    finding_terms = terms(finding)
+                    shared = query & finding_terms
+                    # When the route is named in the goal, prefer an independent subject word as its anchor.
+                    subject = terms(goal) - DIAGNOSTIC_GENERIC
+                    anchors = subject - finding_terms or subject
+                    if len(shared - DIAGNOSTIC_GENERIC) < 2 or not query & anchors:
+                        continue
+                    receipt = attempt_receipt(peer, number)
+                    if receipt["evidence_status"] != "current" or receipt["effective_check"] != check:
+                        continue
+                    lead = historical_lead(path, goal, number, finding, "unresolved", [],
+                                           kind="candidate_diagnostic", request_id=receipt["request_id"])
+                    if recheck is not None:
+                        lead["recheck"] = recheck
+                    lead["evidence"]["detail"] = (
+                        "The registered verifier returned this observation for the submitted certificate. "
+                        "Inspect that attempt before drawing a conclusion about other candidates."
+                    )
+                    matches.append((shared | shared_objective, lead))
+                    continue
                 finding = (check.get("verified_claim") or check["detail"])[:800]
                 shared = shared_objective | query.intersection(WORD.findall(finding.casefold()))
                 if shared:
@@ -115,9 +151,13 @@ def related_findings(peers, objective, supplementary=None):
                 number = len(peer["history"])
                 latest = next((r["check"] for r in reversed(peer.get("rechecks", []))
                                if r["attempt"] == number), last["check"])
-                lead = historical_lead(path, goal, number, latest["detail"][:800],
-                                       latest["status"], last["response"].get("sources", []))
-                matches.append((shared_objective, lead))
+                response = last["response"]
+                if (latest["status"] != "unresolved" or
+                        (response.get("certificate") is None and "tool_call" not in response
+                         and not peer.get("config", {}).get("verifier") and "evidence_sha256" not in latest)):
+                    lead = historical_lead(path, goal, number, latest["detail"][:800],
+                                           latest["status"], response.get("sources", []))
+                    matches.append((shared_objective, lead))
             if supplementary is not None:
                 for shared, source, record in supplementary(path, peer, query):
                     check = record["check"]
@@ -130,13 +170,41 @@ def related_findings(peers, objective, supplementary=None):
                 candidates.append((path, matches))
         except (KeyError, TypeError, AttributeError):
             continue
+
+    def match_rank(match):
+        # A ubiquitous search term should not outweigh a distinctive shared lemma.
+        lead = match[1]
+        return (sum(1 / frequency[word] for word in sorted(match[0])),
+                lead["evidence"]["historical_status"] != "unresolved", lead["attempt"], "scope" in lead)
+
     ranked = []
     for path, matches in candidates:
-        # A ubiquitous search term should not outweigh a distinctive shared lemma.
-        def score(match):
-            return sum(1 / frequency[word] for word in sorted(match[0]))
-        best = max(matches, key=lambda m: (score(m), m[1]["evidence"]["historical_status"] != "unresolved",
-                                           m[1]["attempt"], "scope" in m[1]))
-        lead = best[1]
-        ranked.append((score(best), lead["evidence"]["historical_status"] != "unresolved", str(path), lead))
-    return [row[-1] for row in sorted(ranked, key=lambda row: row[:3], reverse=True)[:3]]
+        best = max(matches, key=match_rank)
+        # On an equal topic score, direct checker wording can distinguish a diagnostic from a goal-only hit.
+        best_score = match_rank(best)[0]
+        if any(m[1].get("kind") == "candidate_diagnostic" and match_rank(m)[0] == best_score for m in matches):
+            tied = (m for m in matches if match_rank(m)[0] == best_score)
+            best = max(tied, key=lambda m: (len((query & terms(m[1]["prior_claim"])) - DIAGNOSTIC_GENERIC),
+                                            match_rank(m)[1:]))
+        ranked.append((match_rank(best)[:2], str(path), best[1], matches))
+    ranked.sort(key=lambda row: row[:2], reverse=True)
+    leads = [row[2] for row in ranked[:3]]
+    if len(leads) == 3:
+        return leads
+
+    # With one or two peer winners, there is room for one distinct primary/supplementary pair.
+    seen = {" ".join(lead["prior_claim"].casefold().split()) for lead in leads}
+    companions = []
+    for _, path, lead, matches in ranked:
+        if lead["evidence"]["historical_status"] not in SUPPORTED:
+            continue
+        for match in matches:
+            other = match[1]
+            if (other["attempt"] == lead["attempt"] and ("scope" in other) != ("scope" in lead)
+                    and other["evidence"]["historical_status"] in SUPPORTED
+                    and (query & terms(other["prior_claim"])) - FUNCTION_WORDS
+                    and " ".join(other["prior_claim"].casefold().split()) not in seen):
+                companions.append((match_rank(match)[:2], path, other))
+    if companions:
+        leads.append(max(companions, key=lambda row: row[:2])[2])
+    return leads
