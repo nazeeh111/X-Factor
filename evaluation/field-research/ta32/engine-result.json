@@ -1,0 +1,27 @@
+{
+  "objective": "https://github.com/ScheduleOpt/benchmarks/blob/main/jobshop/README.md#best-known-solutions",
+  "learning": "off",
+  "rounds": 4,
+  "run_status": "exhausted",
+  "primary_check": {
+    "status": "partial",
+    "detail": "Checked 450 operations, 420 job edges and 6525 same-machine pairs. Optimal makespan for the investigated benchmark remains unresolved.",
+    "verified_claim": "For the ta32js instance in the pinned ScheduleOpt source, the minimum makespan is at least 1774 and at most 1783.",
+    "evidence_sha256": {
+      "verify.py": "1fbb81820e3f5e3995d9e29d2263d3b7b167527d067391741d2507a182a3128d",
+      "ta32.txt": "2f51a55a21922c37c643aaa3a78fa4910782b77c46d7ff81818c2ac47d4f3732"
+    }
+  },
+  "supplementary_check": {
+    "scope": "supplementary claim",
+    "attempt": 4,
+    "status": "verified",
+    "verified_claim": "On ta32js, any schedule improving this 1783 witness while changing at most two machine sequences must change exactly one of these zero-indexed pairs, with the listed retained-arc makespan floors: (3,5)>= 1782, (3,11)>= 1782, (4,10)>= 1781, (5,10)>= 1782, (6,10)>= 1782, (10,11)>= 1779. The unrestricted optimum remains open."
+  },
+  "supplementary_negative_control": "Mutating the (3,5) relaxed lower bound from 1782 to 1780 was rejected by check-claim.",
+  "independent_source_input_check": {
+    "url": "https://github.com/tamy0612/JSPLIB/blob/master/instances/ta32",
+    "git_blob": "2d1960dc11424c5d95cbdef20f2e60acfbffdd75",
+    "matched_integer_count": 902
+  }
+}

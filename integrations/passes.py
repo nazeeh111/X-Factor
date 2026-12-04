@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import xfactor
-from integrations import learning
+from integrations import learning, practice
 
 
 LEARNING = {
@@ -225,7 +225,11 @@ def main():
                                  help="Check an alternative JSON certificate for the latest verified finding")
         if name == "check-simplification":
             command.add_argument("proposal", type=Path, help="Path or - for stdin")
+    practice.add_command(commands)
     args = parser.parse_args()
+    if args.command == "practice":
+        print(json.dumps(practice.run(args), indent=2, ensure_ascii=False))
+        return
     if args.command == "lesson":
         path = args.run / "state.json"
         snapshot = path.read_bytes()

@@ -1,0 +1,22 @@
+{
+  "precision_digits": 60,
+  "initial_cold_entropy": "4.4560445623859128E-1",
+  "initial_hot_entropy": "1.2371113752530648E+0",
+  "slow_and_fast_rates": [
+    "2.3567403313759584E-5",
+    "3.7494712252694639E-1"
+  ],
+  "slow_weight_hot_over_cold": "6.2909786523812085E-1",
+  "crossing_bracket": [
+    {
+      "time": "8.43172422982752323150634765625",
+      "hot_minus_cold": "6.0652763708878311E-12",
+      "poisson_tail_bound": "4.152E-31"
+    },
+    {
+      "time": "8.431724230758845806121826171875",
+      "hot_minus_cold": "-9.3665783655230033E-13",
+      "poisson_tail_bound": "4.152E-31"
+    }
+  ]
+}

@@ -14,6 +14,15 @@ def bounded_text(value, limit=2000):
     return isinstance(value, str) and bool(value.strip()) and len(value) <= limit
 
 
+def is_source_url(url):
+    try:
+        parsed = urlsplit(url)
+        return (parsed.scheme in ("http", "https") and parsed.hostname is not None
+                and not any(char.isspace() for char in url))
+    except ValueError:
+        return False
+
+
 def assessment(value):
     if not isinstance(value, dict) or value.get("phase") not in ("intake", "novelty"):
         raise ValueError("research_check requires an intake or novelty phase")
@@ -29,13 +38,8 @@ def assessment(value):
             bounded_text(source.get(key)) for key in SOURCE_FIELDS
         ):
             raise ValueError("source requires URL, title, date or version, and observation")
-        url = source["url"]
-        try:
-            parsed = urlsplit(url)
-            if parsed.scheme not in ("http", "https") or not parsed.hostname or any(char.isspace() for char in url):
-                raise ValueError("invalid URL")
-        except ValueError:
-            raise ValueError("source URL must be an absolute HTTP or HTTPS URL") from None
+        if not is_source_url(source["url"]):
+            raise ValueError("source URL must be an absolute HTTP or HTTPS URL")
         try:
             accessed = source["accessed_on"]
             if not isinstance(accessed, str) or date.fromisoformat(accessed).isoformat() != accessed:
@@ -62,6 +66,29 @@ def assessment(value):
     }
     if value["phase"] == "novelty":
         result["candidate"] = value["candidate"]
+    return result
+
+
+def objective_source(value, requested_url, sources):
+    if not isinstance(value, dict) or value.get("requested_url") != requested_url:
+        raise ValueError("intake objective_source must give the exact requested_url from the packet")
+    status = value.get("status")
+    detail = value.get("detail")
+    result = dict(requested_url=requested_url, status=status)
+    if status == "opened":
+        url = value.get("url")
+        if not any(source["url"] == url for source in sources):
+            raise ValueError("opened objective_source url must identify a dated intake source")
+        if url != requested_url and not bounded_text(detail):
+            raise ValueError("a changed objective_source url requires the observed redirect in detail")
+        result["url"] = url
+    elif status == "unavailable":
+        if not bounded_text(detail):
+            raise ValueError("unavailable objective_source requires the attempted route and limitation in detail")
+    else:
+        raise ValueError("objective_source status must be opened or unavailable")
+    if bounded_text(detail):
+        result["detail"] = detail
     return result
 
 
@@ -135,6 +162,19 @@ def describe(state, packet):
         " To switch, submit pathway_change with to, trigger, rationale, next_test and evidence (prior attempt"
         " numbers or source URLs from an assessment). Explain how the evidence changes your next test."
     )
+    locator = packet["objective"].strip()
+    if is_source_url(locator):
+        packet["research_check"]["objective_url"] = locator
+        packet["instructions"] += (
+            " For intake, open the objective_url through the host's available source tools and include"
+            " research_check.objective_source with requested_url equal to the entire objective_url,"
+            " including query and fragment. When opened, set status opened and url to its dated"
+            " source record. State the exact claim and scope actually observed in that record's"
+            " observation, including any limits. If the requested URL redirected to the assigned document,"
+            " keep both addresses and describe the observed redirect in detail, including any effect on version or scope."
+            " If the assigned document is inaccessible, set status unavailable and describe the"
+            " attempted route and uncertainty in detail. Related sources are separate evidence."
+        )
     if phase == "intake" and packet["research_check"]["enforced_intake"]:
         packet["instructions"] += (
             " Use this round for intake only. Submit a research_check, or request an available research"
@@ -142,7 +182,7 @@ def describe(state, packet):
         )
 
 
-def record(state, response):
+def record(state, response, objective_url=None):
     """Check protocol shape and references without endorsing model assertions."""
     pathway, intake, pending, novelty = current(state)
     result = {}
@@ -156,6 +196,10 @@ def record(state, response):
         result["novelty_review"] = request
     if check is not None:
         check = assessment(check)
+        if check["phase"] == "intake" and objective_url is not None:
+            check["objective_source"] = objective_source(
+                response["research_check"].get("objective_source"), objective_url, check["sources"]
+            )
         if check["phase"] == "novelty" and check["candidate"] not in (pending, request):
             raise ValueError("novelty assessment must match the exact requested candidate")
         today = datetime.now(timezone.utc).date()
@@ -209,7 +253,7 @@ def submission(state, packet, response, origin="model"):
     contract = packet.get("research_check")
     if contract is None or origin == "established record":
         return {}, None
-    research = record(state, response)
+    research = record(state, response, contract.get("objective_url"))
     check = research.get("assessment", {})
     if "tool_call" in response:
         return research, None

@@ -1,0 +1,87 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,booktabs}
+\title{Compensated accumulation for signed pulse replays}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\section{Results and Discussion}
+\label{sec:results}
+
+Does compensation reduce absolute count error, and does it recover every
+exact total in the current replay? On synthetic release A, compensated and
+ordinary binary64 accumulation respectively match the exact integer sum on
+8/8 and 4/8 traces. Their mean absolute errors are 0 and 3.25 counts and
+their maximum absolute errors are 0 and 12 counts. Compensation improves
+4 traces, ties 4, and is worse on 0. Compensation is exact on all 8 released
+traces.
+
+The eight equally weighted traces pair \(A=2^{54}\) and \(-A\) with
+\(n\in\{2,4,8,12\}\) positive unit pulses. Traces S01--S04 have order
+\((A,\underbrace{1,\ldots,1}_{n},-A)\), and controls C01--C04 have order
+\((A,-A,\underbrace{1,\ldots,1}_{n})\), in increasing order of \(n\) within
+each set. Arbitrary-precision integer addition gives the reference \(n\)
+counts for each trace. Both accumulators receive the same ordered, exactly
+representable inputs. Ordinary summation starts at zero and adds each
+input once. The Kahan-style method \cite{kahan1965} starts at \(s=c=0\)
+and applies, in order,
+\[
+  a=c+x,\qquad t=s+a,\qquad c=(s-t)+a,\qquad s=t.
+\]
+Each operation rounds separately to nearest, ties to even, in binary64.
+For the current registered release A inputs, native binary64 results
+agreed trace by trace with a separate integer implementation of binary64
+rounding. Table~\ref{tab:accuracy} summarizes absolute differences from
+the integer reference. The mean weights each trace equally.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Accuracy on the eight release A traces. Errors are in counts.}
+  \label{tab:accuracy}
+  \begin{tabular}{lrrr}
+    \toprule
+    Method & Exact matches & Mean absolute error & Max. absolute error \\
+    \midrule
+    Ordinary & 4/8 & 3.25 & 12 \\
+    Compensated & 8/8 & 0 & 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Ordinary summation returns zero on S01--S04, missing 2, 4, 8, and
+12 counts, respectively. In S01, the upward spacing from \(A\) is four
+counts, so each ordinary unit addition rounds back to \(A\). The
+compensated running sum stays at \(A\) through both unit additions,
+while the correction reaches two. The last input forms \(a=-A+2\), which
+is exactly representable because the spacing toward zero from \(-A\)
+is two counts. Adding that adjusted input to \(A\) yields two. In C01,
+the same calibration pulses cancel before either unit pulse arrives.
+Both methods recover the exact total on all four controls.
+
+These deterministic cases establish the observed benefit and exactness
+for the supplied sequences and rounding rules. Accuracy for other pulse
+orders, magnitudes, and real sensor traces remains untested. When an
+application requires exact net counts across its admitted inputs, integer
+accumulation can provide that guarantee with a range sized for all
+intermediate totals or with arbitrary precision.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

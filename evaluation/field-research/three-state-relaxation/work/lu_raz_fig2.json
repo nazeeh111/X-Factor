@@ -1,0 +1,10 @@
+{
+  "paper": "Lu and Raz, PNAS 114, 5083–5088 (2017), doi:10.1073/pnas.1701264114",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5441807/",
+  "location": "Eqs. 3–5, Example: A Three-State Model, Fig. 2, and first three-state paragraph under Sufficient Condition for the Markovian Mpemba Effect",
+  "accessed_on": "2026-12-03",
+  "units": "k_B=1, Gamma=1, time in Gamma^(-1)",
+  "energies": ["0", "0.1", "0.7"],
+  "barriers": {"12": "1.5", "13": "0.8", "23": "1.2"},
+  "temperatures": {"bath": "0.1", "cold": "0.42", "hot": "1.3"}
+}

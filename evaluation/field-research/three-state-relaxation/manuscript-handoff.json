@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "artifact": "Curated scientific evidence summary",
+  "objective": "Mpemba effect in Markovian relaxation",
+  "primary": {
+    "certificate": {
+      "case": "exact_witness.json"
+    },
+    "checker_status": "verified",
+    "detail": "Exact rational modal weights and crossing.",
+    "evidence_sha256": {
+      "checker.py": "2b333f131ee33612f03ccfea0fe1ceaa2b056e27b797595591fcbb194351a067",
+      "exact_witness.json": "b4a3541dd048fcd3b17de08920823fa2a8cd8dfc9d57303ca6742b6ffeba9d8c"
+    },
+    "evidence_status": "registered_snapshot",
+    "role": "primary",
+    "scope": "checker_statement",
+    "statement": "The supplied reversible three-state Gibbs quench has the strong direct Mpemba effect and exactly one strict crossing in Pearson chi-square distance.",
+    "record": "trace/exact-check.json",
+    "freshness_check": "replay.py compares the registered hashes with the current files"
+  },
+  "numerical_benchmark": {
+    "status": "reproducible numerical observation; separate from exact checker statement",
+    "metric": "relative entropy (Kullback–Leibler divergence)",
+    "inputs": "work/lu_raz_fig2.json",
+    "records": [
+      "work/lu-raz-result.json",
+      "work/lu-raz-result-90.json",
+      "work/lu-raz-turning-point.json",
+      "work/lu-raz-turning-point-90.json"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Lu and Raz, Nonequilibrium thermodynamics of the Markovian Mpemba effect and its inverse",
+      "publication": "PNAS 114, 5083–5088 (2017)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5441807/"
+    },
+    {
+      "title": "Klich, Raz, Hirschberg and Vucelja, Mpemba Index and Anomalous Relaxation",
+      "publication": "Physical Review X 9, 021060 (2019)",
+      "url": "https://journals.aps.org/prx/abstract/10.1103/PhysRevX.9.021060"
+    }
+  ],
+  "limitations": [
+    "The exact checker certifies one supplied three-state Gibbs quench and a unique Pearson chi-square crossing; it does not establish all requirements of the broad phenomenon name.",
+    "The published-parameter KL benchmark is numerical and separate from the rational certificate. Its observed reversal does not prove a unique KL crossing.",
+    "The printed-parameter turning temperature near 0.400952 differs from the source value near 0.418; the cause remains unresolved.",
+    "No general classification, publication priority, or novelty claim is established. Literature support and source attributions require their own review."
+  ],
+  "replay": "replay.py",
+  "independent_scientific_review": "review/REPORT.md"
+}

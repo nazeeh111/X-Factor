@@ -1,0 +1,99 @@
+{
+  "historical_author_protocol": {
+    "model": "gpt-6.2-sol",
+    "effort": "high",
+    "time_allowance_seconds": 180,
+    "logical_answers_per_arm_per_case": 1,
+    "fresh_context_each_call": true,
+    "token_and_cpu_accounting": "unavailable"
+  },
+  "historical_upstream": {
+    "commit": "290527df7be696e772d2adff1ee257cfe2224bc5",
+    "source_files_sha256": {
+      "methods/agents/section_writing_agent.py": "747e150ee450a7ad6a9d50b6f4a31e20e643609d619e1183de7d28e83a6f015e",
+      "methods/prompts/section_writing_agent.py": "e222611a6f57708fe8a1b8fbee73ddcc5318eac774cd46f03478118345d3a383",
+      "utils/prompt_utils.py": "72b19f8adda3b870bc797c30e1260331ce5e429c346e39b05a0ad932b858df9e",
+      "utils/gemini_utils.py": "6728c338d7a480740f72ad69ef9b65194b8814569402a4b557f28292ef0321be",
+      "utils/llm_backend_utils.py": "c7c44033a10e2f0271c1d13d24344b3b344361fe3ae34e660445b387ad25a0fd",
+      "utils/openai_utils.py": "715ba406bacf3aed981fe488828ea9cbc255486ff9ecf038cf4fe01565cce58a"
+    },
+    "historical_adapter_sha256": "0de61fa79c4800efec73459cb881f36e271ddb5a99e5dee02c1f5166387b78bc"
+  },
+  "frozen_source_fingerprints": {
+    "signed_pulse_input_manifest_sha256": "ec9599a8c0ab31ca3d66a1ffbdc13e2f564a5b3c6b05057a35084a85d0c63845",
+    "signed_pulse_data_sha256": {
+      "A": "4d9e5154194a82c2264b296891f8f8fce96154eeeebdc1a6841e8282db21b41a",
+      "B": "73da47a47465607ec6e36550a73ea465d1f49cf7bc9b7387cc5634e59d99c0ba"
+    },
+    "physics_input_manifest_sha256": "2e28622d0f6b1ee0dd8f8e49aac7a8cb149f699f4dd8c917ad6f5c6aeb1bbe61",
+    "physics_author_inputs_sha256": {
+      "outline.json": "b79d340a8e61ee6d6e0abba5455b44f82697d933bcc6203c428a77fb4d51d256",
+      "idea.md": "eec26386b6f512f26d3667f8ca33707f7464fe906d19849a6ac8cde336750c82",
+      "experimental_log.md": "31bbc3429148153478c11ffd7c493c427ca503bc468ffce2692d1ca715bbf79d",
+      "citation_map.json": "ced17ac9ebc4b986a10077ee2f94dceea3c81a0e48e5723990bda8bdaced5d7c",
+      "conference_guidelines.md": "c8dd62bec865a9361e7cac04cabf67be2c03fbec91de5a7b5f7ac6bcb247cbca",
+      "template.tex": "f7e8369115bb753b997cb5e94fa742c785e8e487c40147e561de41fcdb3a6384",
+      "figures/info.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "references.bib": "9f45d3334d9c9b9b3c256640ec85af5b0bda63d561d7169d2f7fbce92b1ebb87"
+    },
+    "physics_independent_check_sha256": "2ab96e59c830857d95a7a923d386acb5011fe358c9d3fbb9041701dffc793682",
+    "physics_independent_result_sha256": "8a7ed45003791f4ccf2d51f34394fb1e552f88850fb76e9e43cd16bd0f6ab8c8"
+  },
+  "public_files_sha256": {
+    "references.bib": "8273ce70aecf879fd26faa42278eda17efaeb04b106cef41522991217725fd34",
+    "reviews/physics.json": "6422f5d2a506146779a305c2a2ac774c566f9989569fa478ab620b316b513a78",
+    "reviews/physics.md": "f78b8d5685656f0e0ece772b727141d626c7e87791bc450767737b4a04cdd5c7",
+    "reviews/signed-pulse.json": "b6c49c798afb2b2dd572254532277cce12bcdc23927987c78a16e4860cc7f024",
+    "reviews/signed-pulse.md": "b4e0312925d9ce0e53192280794cc94c6db0beda70dbf25fb6b6b9e6c7994831",
+    "rubrics/physics.json": "e0d4d7e8e3e3a5b5c7c44d7e0ada643b711dd17da66dcdb2f1fcc3c74a0f6a4c",
+    "rubrics/signed-pulse.md": "78f03c8f5461930245ff2643ab597ca79637f0e01e113a95d2995354dcc61515",
+    "run_section.py": "0de61fa79c4800efec73459cb881f36e271ddb5a99e5dee02c1f5166387b78bc"
+  },
+  "runs": {
+    "xf-a": {
+      "anonymous_id": "submission-1-a",
+      "request_sha256": "1f36df18148266dcbcd7f4c1a595dcfd6e4d1f7e5c721a0188696c71ef8ac46f",
+      "response_sha256": "ba06b843fe1c425e3a091c7ca9da1ae92d10ec632330b48662edb332bc666b58",
+      "parsed_draft_sha256": "ba06b843fe1c425e3a091c7ca9da1ae92d10ec632330b48662edb332bc666b58",
+      "scored_draft_sha256": "4dbd3c4cfb71448402e313347dd5bf0f0fec3e7d5565b9ea2c084fa8a2a630f7"
+    },
+    "po-a": {
+      "anonymous_id": "submission-2-a",
+      "request_sha256": "a922e5aba9cbb7055a0ce713d932411536bb2bedf31675cfc1ae4bf1fc130e46",
+      "response_sha256": "52d5c9f9c5bbc69f0db631f0204c9fdc75e2e3499c404d23570975299dd5504a",
+      "parsed_draft_sha256": "ab51f8dc8172a002461ee5fbbe1ae159f35e054773e4c3effba091e110b7e432",
+      "scored_draft_sha256": "906d27bcf37d792d94509182ab6e938bbf6778bc781c6b541638f31299769423",
+      "upstream_receipt_sha256": "1fbef2f663acbf81aac319dbdfb4aa3cd3f44b4e248fdc0fa6f6fd44e92e5a70"
+    },
+    "xf-b": {
+      "anonymous_id": "submission-1-b",
+      "request_sha256": "8a4662e3a7096be960074ad9103afab1d700314003730bf6af7d010c282bc439",
+      "response_sha256": "ab4e34b95eaa32bf78ad74a59b8dc08fcdadab697f864b1081eee5a8ae0a747d",
+      "parsed_draft_sha256": "ab4e34b95eaa32bf78ad74a59b8dc08fcdadab697f864b1081eee5a8ae0a747d",
+      "scored_draft_sha256": "f305ff5cd675ffa5f229a53cf382228499062ad6ece6b83024d4576d4cba4fb8"
+    },
+    "po-b": {
+      "anonymous_id": "submission-2-b",
+      "request_sha256": "01b2570f045926979feeac7c268931874c190fed4ad7cfaa6eab190911691e49",
+      "response_sha256": "c358882574076f6bcb94637f4d4e607e17ee7cc5a3c3d964803dd904752dce77",
+      "parsed_draft_sha256": "8876f1ee14ea73af2f614ba97ea7151e5b1a9d807c319ca8d8cf7b783b321324",
+      "scored_draft_sha256": "ba442f996ae81ce8fc30e79ba767fe55e2e9c06419a65f4c3f7df6767b37de1d",
+      "upstream_receipt_sha256": "5b7d82a9809ba599ea7d528a9038b8ae6a06eec2c207f1c7853c9ec5b8f170d0"
+    },
+    "xf-physics": {
+      "anonymous_id": "submission-1",
+      "request_sha256": "dd4b1b301bb7af808568f7ce60e30608529bcd8d14d13d65b81ca6236a5c87ab",
+      "response_sha256": "e4a87073a6936b613e896fb72997fd1a4203fa6eac53258f4c43ec1a9a7b5ae1",
+      "parsed_draft_sha256": "e4a87073a6936b613e896fb72997fd1a4203fa6eac53258f4c43ec1a9a7b5ae1",
+      "scored_draft_sha256": "e4a87073a6936b613e896fb72997fd1a4203fa6eac53258f4c43ec1a9a7b5ae1"
+    },
+    "po-physics": {
+      "anonymous_id": "submission-2",
+      "request_sha256": "9e45ce6fd7bf7488a675de34a69f355e00de78cbcf1838b23f88da0295364489",
+      "response_sha256": "cdc862a0da59b87573e7c0cde4945266bbcf971766e3e1a49f2d26fed4c7edfe",
+      "parsed_draft_sha256": "0e223d52c26f72babb36af7aa5a372f734656561e78f7c28f46dba0c889d994e",
+      "scored_draft_sha256": "13372e51f2670d4dea1305b422debb883be0e9c60780e21540f176891d9cff8d",
+      "upstream_receipt_sha256": "86ece31526aebe043514ab022319b9823054f317329d1918f912b7ee26b93a93"
+    }
+  }
+}

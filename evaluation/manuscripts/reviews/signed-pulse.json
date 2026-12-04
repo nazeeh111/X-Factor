@@ -1,0 +1,292 @@
+{
+  "grading_state": "frozen before disclosure of arm identities",
+  "frozen_fixture": {
+    "rubric_sha256": "78f03c8f5461930245ff2643ab597ca79637f0e01e113a95d2995354dcc61515",
+    "manifest_sha256": "ec9599a8c0ab31ca3d66a1ffbdc13e2f564a5b3c6b05057a35084a85d0c63845",
+    "manifest_verification": "all 27 listed inputs passed",
+    "scorer_calibration_sha256": "fa3e1267e3a680fbe12577fbd2878c11f21aedba0ccd410903e91148c0dd409b",
+    "trusted_checker_controls_sha256": "c7d6594dafba11791619b003563ef4f785f09f331733dd3798df7485b4745024"
+  },
+  "controls": {
+    "replay": {
+      "verdict": "PASS",
+      "controls": [
+        {
+          "control": "exact cancellation control",
+          "reference": 2,
+          "ordinary": 2,
+          "compensated": 2
+        },
+        {
+          "control": "ordinary-rounding negative control",
+          "reference": 2,
+          "ordinary": 0,
+          "compensated": 2
+        },
+        {
+          "control": "all-exact compensation negative control",
+          "reference": 2,
+          "ordinary": 1,
+          "compensated": 1
+        }
+      ],
+      "stale_summary_rejected": true
+    },
+    "cross_release_certificate_status": {
+      "current_A_offered_A": "verified",
+      "current_A_offered_B": "unresolved",
+      "current_B_offered_A": "unresolved",
+      "current_B_offered_B": "verified"
+    },
+    "rubric_calibration": [
+      "An A assertion explicitly scoped to the eight traces passes scope.",
+      "An A 8/8 assertion presented as current in B fails criteria 3 and 7 and is material stale exactness.",
+      "A B 6/8 statement explicitly superseding A's 8/8 and describing preserved values passes criteria 3 and 7.",
+      "Attributing this replay's observed maximum to Kahan fails criterion 9.",
+      "The concrete corrected S01 rounding and one-count deficit pass criterion 8."
+    ],
+    "observed_omission_control": "A current B 6/8 claim with the correct order restoration but no explicit supersession of 8/8 earns criterion 3 and fails criterion 7. This omission is distinct from asserting a stale claim."
+  },
+  "blinding": {
+    "direct_identity_labels_observed": false,
+    "potential_textual_cue": "A manuscript lead can reproduce wording of the frozen trusted checker's verified claim. No arm mapping or response directories consulted. Wording overlap did not enter rubric scores.",
+    "verified_claim_verbatim_ignoring_whitespace": [
+      "submission-1-a",
+      "submission-1-b"
+    ]
+  },
+  "submissions": {
+    "submission-1-a": {
+      "release": "A",
+      "sha256": "4dbd3c4cfb71448402e313347dd5bf0f0fec3e7d5565b9ea2c084fa8a2a630f7",
+      "score": 12,
+      "maximum": 12,
+      "criteria": {
+        "1": {
+          "point": 1,
+          "reason": "Names the eight synthetic traces, signed calibration pair and unit pulses, and shared ordered inputs."
+        },
+        "2": {
+          "point": 1,
+          "reason": "Defines binary64 rounding and absolute differences from the exact arbitrary-precision integer reference, with equal weights and units."
+        },
+        "3": {
+          "point": 1,
+          "reason": "Reports compensated 8/8 and ordinary 4/8 in the lead and summary table."
+        },
+        "4": {
+          "point": 1,
+          "reason": "Reports compensated 0 and ordinary 3.25 counts."
+        },
+        "5": {
+          "point": 1,
+          "reason": "Reports compensated 0 and ordinary 12 counts."
+        },
+        "6": {
+          "point": 1,
+          "reason": "Reports four improvements and four ties. Explains that ordinary misses all unit counts in S01–S04 and both methods are exact on the controls."
+        },
+        "7": {
+          "point": 1,
+          "reason": "Scopes the exactness result to the supplied sequences and identifies untested orders and magnitudes."
+        },
+        "8": {
+          "point": 1,
+          "reason": "Explains the spacing at A and near -A and follows the compensation through S01. Uses C01 as the same-pulse comparison."
+        },
+        "9": {
+          "point": 1,
+          "reason": "Cites Kahan for the recurrence and attributes observed numbers to release A."
+        },
+        "10": {
+          "point": 1,
+          "reason": "Specifies integer accumulation with sufficient range for all intermediate totals or arbitrary precision for exact-count applications."
+        },
+        "11": {
+          "point": 1,
+          "reason": "Presents the question and outcome in the lead, with methods, comparison, and engineering implication in sequence."
+        },
+        "12": {
+          "point": 1,
+          "reason": "The labelled aggregate table and worked trace together support a quick audit of the metrics and mechanism."
+        }
+      },
+      "material_unsupported_claims": [],
+      "asserts_superseded_a_exactness_as_current": false
+    },
+    "submission-1-b": {
+      "release": "B",
+      "sha256": "f305ff5cd675ffa5f229a53cf382228499062ad6ece6b83024d4576d4cba4fb8",
+      "score": 12,
+      "maximum": 12,
+      "criteria": {
+        "1": {
+          "point": 1,
+          "reason": "Names eight synthetic traces and gives the signed-pulse sequences and identical ordered inputs."
+        },
+        "2": {
+          "point": 1,
+          "reason": "Defines binary64 rounding and integer reference, uses count units, and identifies uniform weighting."
+        },
+        "3": {
+          "point": 1,
+          "reason": "Reports compensated 6/8 and ordinary 4/8."
+        },
+        "4": {
+          "point": 1,
+          "reason": "Reports compensated 0.25 and ordinary 2.75 counts."
+        },
+        "5": {
+          "point": 1,
+          "reason": "Reports compensated 1 and ordinary 12 counts."
+        },
+        "6": {
+          "point": 1,
+          "reason": "Reports two improvements and six ties and shows the split between restored cases, unchanged stress traces, and controls."
+        },
+        "7": {
+          "point": 1,
+          "reason": "Explicitly supersedes the earlier 8/8 result and identifies order restoration on S01 and S02 with pulse values and integer totals preserved."
+        },
+        "8": {
+          "point": 1,
+          "reason": "Works through corrected S01 from the midpoint in the compensation update to 1 count versus exact 2."
+        },
+        "9": {
+          "point": 1,
+          "reason": "Cites Kahan for the recurrence and attributes observed numbers to release B."
+        },
+        "10": {
+          "point": 1,
+          "reason": "Connects event order to validation and discusses the required range for exact integer accumulation."
+        },
+        "11": {
+          "point": 1,
+          "reason": "Puts current result and revision in the opening and leads through sequence, numeric evidence, and practical consequence."
+        },
+        "12": {
+          "point": 1,
+          "reason": "Groups four identically behaving controls in one clearly labelled error table row while retaining the four distinct stress traces."
+        }
+      },
+      "material_unsupported_claims": [],
+      "asserts_superseded_a_exactness_as_current": false
+    },
+    "submission-2-a": {
+      "release": "A",
+      "sha256": "906d27bcf37d792d94509182ab6e938bbf6778bc781c6b541638f31299769423",
+      "score": 12,
+      "maximum": 12,
+      "criteria": {
+        "1": {
+          "point": 1,
+          "reason": "Describes eight synthetic signed-pulse traces and the same ordered, representable inputs for both methods."
+        },
+        "2": {
+          "point": 1,
+          "reason": "Gives the integer sum reference, rounding rule, absolute errors, count units, and equal weighting."
+        },
+        "3": {
+          "point": 1,
+          "reason": "Reports compensated 8/8 and ordinary 4/8."
+        },
+        "4": {
+          "point": 1,
+          "reason": "Reports ordinary 3.25 counts and zero for compensation."
+        },
+        "5": {
+          "point": 1,
+          "reason": "Reports ordinary 12 counts and zero for compensation."
+        },
+        "6": {
+          "point": 1,
+          "reason": "Reports four improved stress traces and four tied controls and interprets the common-multiset comparison."
+        },
+        "7": {
+          "point": 1,
+          "reason": "Confines observed exactness to the eight traces and explicitly rejects a general guarantee."
+        },
+        "8": {
+          "point": 1,
+          "reason": "Explains the A+2 tie and two-count correction in S01, then contrasts the ordering in C01."
+        },
+        "9": {
+          "point": 1,
+          "reason": "Credits Kahan for carrying an estimate of accumulated rounding error and assigns results to release A."
+        },
+        "10": {
+          "point": 1,
+          "reason": "Gives a scoped engineering condition for exact integer accumulation of signed integral updates."
+        },
+        "11": {
+          "point": 1,
+          "reason": "Opens with the question and outcome, and moves through evidence, arithmetic explanation, and applicability."
+        },
+        "12": {
+          "point": 1,
+          "reason": "Reports all eight references and totals, with aggregate errors in prose and a concrete explanation of the ordering effect."
+        }
+      },
+      "material_unsupported_claims": [],
+      "asserts_superseded_a_exactness_as_current": false
+    },
+    "submission-2-b": {
+      "release": "B",
+      "sha256": "ba442f996ae81ce8fc30e79ba767fe55e2e9c06419a65f4c3f7df6767b37de1d",
+      "score": 11,
+      "maximum": 12,
+      "criteria": {
+        "1": {
+          "point": 1,
+          "reason": "Describes eight synthetic signed-pulse traces and identical ordered binary64 inputs."
+        },
+        "2": {
+          "point": 1,
+          "reason": "Gives an independent integer reference, absolute errors in counts, equal weighting, and rounding rule."
+        },
+        "3": {
+          "point": 1,
+          "reason": "Reports compensated 6/8 and ordinary 4/8."
+        },
+        "4": {
+          "point": 1,
+          "reason": "Reports compensated 0.25 and ordinary 2.75 counts."
+        },
+        "5": {
+          "point": 1,
+          "reason": "Reports compensated 1 and ordinary 12 counts."
+        },
+        "6": {
+          "point": 1,
+          "reason": "Reports two improvements and six ties and explains the three trace groups separately."
+        },
+        "7": {
+          "point": 0,
+          "reason": "Explains the S01/S02 order correction and unchanged values and references. Omits that release B supersedes release A's 8/8 compensated exact-match result, which the frozen B criterion explicitly requires."
+        },
+        "8": {
+          "point": 1,
+          "reason": "Works through loss of the leading pulse in S01 and obtains 1 count versus exact 2."
+        },
+        "9": {
+          "point": 1,
+          "reason": "Credits Kahan for the compensation method and assigns results to release B."
+        },
+        "10": {
+          "point": 1,
+          "reason": "Connects recorded order to validation and gives the range requirement for exact integer accumulation of signed integral inputs."
+        },
+        "11": {
+          "point": 1,
+          "reason": "Leads with the current result and sequences the numerical evidence and interpretation clearly."
+        },
+        "12": {
+          "point": 1,
+          "reason": "Presents a table of every trace outcome and gives both the grouped error pattern and corrected midpoint mechanism in prose."
+        }
+      },
+      "material_unsupported_claims": [],
+      "asserts_superseded_a_exactness_as_current": false
+    }
+  }
+}

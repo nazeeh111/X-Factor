@@ -68,6 +68,93 @@ else:
         return self.cli("check-claim", self.run_dir, "--attempt", attempt,
                         "--config", self.config, "--certificate", self.certificate, failure=failure)
 
+    def follow_up(self, name, objective, **config):
+        run = self.base / name
+        settings = self.base / f"{name}.json"
+        settings.write_text(json.dumps({"live_research": True, **config}))
+        self.cli("start", objective, "--run", run, "--config", settings)
+        return self.cli("next", run)
+
+    def test_related_live_run_receives_current_supplementary_claim_as_a_lead(self):
+        objective = "Classify feasible witness bounds for cubic cells."
+        before = self.follow_up("before", objective)
+        self.assertEqual(before["related"], [])
+        registered = self.check_claim()
+
+        packet = self.follow_up("related", objective)
+        lead, = packet["related"]
+        self.assertEqual(lead["record"], registered["source"])
+        self.assertEqual(lead["prior_claim"], registered["check"]["verified_claim"])
+        self.assertEqual((lead["attempt"], lead["request_id"]), (2, self.envelope["request_id"]))
+        self.assertEqual(lead["scope"], "supplementary claim")
+        self.assertEqual(lead["evidence"]["historical_status"], "verified")
+        self.assertEqual(lead["evidence"]["status"], "unresolved")
+        self.assertEqual(packet["research_check"]["required"], "intake")
+        self.assertEqual(self.cli("status", self.base / "related")["completed"], 0)
+        resumed = self.cli("next", self.base / "before")
+        self.assertEqual(resumed["request_id"], before["request_id"])
+        self.assertEqual(resumed["related"], [lead])
+        pending = json.loads((self.base / "related" / "state.json").read_text())["pending"]
+        self.assertEqual(pending["related"], [])
+        self.assertEqual(self.follow_up("irrelevant", "Find spectral decay of Gaussian kernels.")["related"], [])
+        self.assertEqual(self.follow_up("receiver-off", objective, memory=False)["related"], [])
+
+        self.weights.write_text("[5, 7]")
+        self.assertEqual(self.follow_up("stale", objective)["related"], [])
+        resumed = self.cli("next", self.base / "related")
+        self.assertEqual(resumed["request_id"], packet["request_id"])
+        self.assertEqual(resumed["related"], [])
+        self.check_claim()
+        lead, = self.follow_up("rechecked", "Bound witness value in an integer relaxation.")["related"]
+        self.assertEqual(lead["prior_claim"], "A feasible witness has value 12.")
+
+    def test_related_supplementary_claim_respects_past_opt_out_in_either_run(self):
+        objective = "Bound the feasible witness in a cubic cell."
+        self.check_claim()
+        self.assertEqual(len(self.follow_up("disclosed", objective)["related"]), 1)
+        private = self.base / "private.json"
+        public = self.base / "public.json"
+        private.write_text(json.dumps({"memory": False}))
+        public.write_text(json.dumps({"memory": True}))
+        receiver = self.base / "receiver"
+        self.follow_up("receiver", objective, memory=False)
+        self.cli("equip", receiver, "--config", public)
+        self.assertEqual(self.cli("next", receiver)["related"], [])
+        self.cli("equip", self.run_dir, "--config", private)
+        self.assertEqual(self.follow_up("private-source", objective)["related"], [])
+        self.cli("equip", self.run_dir, "--config", public)
+        self.assertEqual(self.follow_up("past-private-source", objective)["related"], [])
+        self.assertEqual(self.cli("next", self.base / "disclosed")["related"], [])
+
+    def test_related_supplementary_claim_ignores_corrupt_misbound_and_symlinked_records(self):
+        objective = "Bound the feasible witness in a cubic cell."
+        source = Path(self.check_claim()["source"])
+        original = source.read_text()
+        source.write_text("{malformed record")
+        self.assertEqual(self.follow_up("corrupt", objective)["related"], [])
+
+        unrelated = json.loads(original)
+        unrelated["response"]["request_id"] = "different-run-2"
+        binding = {k: v for k, v in unrelated.items() if k not in ("check", "checked_at")}
+        digest = hashlib.sha256(json.dumps(binding, sort_keys=True).encode()).hexdigest()
+        source.with_name(f"{digest}.json").write_text(json.dumps(unrelated))
+        self.assertEqual(self.follow_up("misbound", objective)["related"], [])
+
+        private = self.run_dir / ".learner-practice"
+        private.mkdir()
+        sidecar = private / source.name
+        sidecar.write_text(original)
+        source.unlink()
+        self.assertEqual(self.follow_up("learner-only", objective)["related"], [])
+        source.symlink_to(sidecar)
+        self.assertEqual(self.follow_up("symlinked-file", objective)["related"], [])
+        source.unlink()
+        moved = self.base / "moved-claim-checks"
+        source.parent.rename(moved)
+        (moved / source.name).write_text(original)
+        source.parent.symlink_to(moved, target_is_directory=True)
+        self.assertEqual(self.follow_up("symlinked-directory", objective)["related"], [])
+
     def test_registered_claim_and_concurrent_repeat_leave_primary_run_untouched(self):
         pending = self.cli("next", self.run_dir)
         state_path = self.run_dir / "state.json"

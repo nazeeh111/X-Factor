@@ -1,0 +1,9 @@
+{
+  "objective": "https://github.com/ScheduleOpt/benchmarks/blob/main/jobshop/README.md#best-known-solutions",
+  "attempts": [
+    2,
+    3
+  ],
+  "checked_scope": "For the ta32js instance in the pinned ScheduleOpt source, the minimum makespan is at least 1774 and at most 1783.",
+  "question": "Find a test that distinguishes the remaining explanations. State the predictions and what would make you abandon the current route."
+}

@@ -1,0 +1,191 @@
+#!/usr/bin/env python3
+"""Export a checked-evidence handoff for a manuscript requested by the caller."""
+
+import argparse
+import json
+from pathlib import Path
+import sys
+from urllib.parse import urlsplit
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import research_policy
+import xfactor
+
+
+def source_references(records, sources, exact_locators):
+    references = []
+    if not isinstance(records, list):
+        return references
+    for record in records:
+        if isinstance(record, str):
+            record = {"url": record}
+        if not isinstance(record, dict):
+            continue
+        url = record.get("url")
+        if not isinstance(url, str) or any(c.isspace() or not c.isprintable() for c in url):
+            continue
+        try:
+            address = urlsplit(url)
+            if (address.scheme not in {"http", "https"} or not address.hostname
+                    or "." not in address.hostname or address.username is not None):
+                continue
+        except ValueError:
+            continue
+        locator = url if exact_locators else address._replace(query="", fragment="").geturl()
+        metadata = {key: record[key] for key in ("title", "version", "accessed_on", "checked_on",
+                                                "observation", "status", "text", "doi", "authors")
+                    if isinstance(record.get(key), str) and record[key].strip()}
+        if isinstance(record.get("authors"), list) and all(isinstance(a, str) for a in record["authors"]):
+            metadata["authors"] = record["authors"]
+        # Keep distinct source identities and observations even when their displayed locators coincide.
+        key = url, json.dumps(metadata, sort_keys=True, ensure_ascii=False)
+        if key not in sources:
+            source = dict(metadata, id=f"source-{len(sources) + 1}", url=locator)
+            if locator != url:
+                source["shortened_locator"] = True
+            sources[key] = source
+        references.append((sources[key]["id"], url))
+    return references
+
+
+def search_assessment(record, sources, exact_locators):
+    if record is None:
+        return None
+    result = {key: record[key] for key in ("attempt", "phase", "recorded_on", "scope", "coverage")}
+    if "candidate" in record:
+        result["candidate"] = record["candidate"]
+    refs = source_references(record["sources"], sources, exact_locators)
+    result["source_ids"] = [ref for ref, _ in refs]
+    result["stale_source_ids_at_assessment"] = [ref for ref, url in refs
+                                                 if url in record.get("stale_sources", [])]
+    result["omitted_source_count"] = len(record["sources"]) - len(refs)
+    if source := record.get("objective_source"):
+        requested = {key: source[key] for key in ("status", "detail") if key in source}
+        if source["status"] == "opened":
+            requested["source_id"] = next((ref for ref, url in refs if url == source["url"]), None)
+        result["objective_source"] = requested
+    return result
+
+
+def finding(check, response, record, *, role):
+    check = check or {"status": "unresolved", "detail": "No attempt has been checked."}
+    statement = check.get("verified_claim")
+    if (check.get("needs_recheck") or check["status"] not in {"verified", "partial", "conditional"}
+            or not isinstance(statement, str) or not statement.strip()):
+        statement = None
+    scope = "unresolved"
+    if statement is not None:
+        scope = "checker_statement" if check["status"] == "verified" and role == "primary" else "scoped_claim"
+    fingerprints = check.get("evidence_sha256", {})
+    evidence_status = "current" if fingerprints else "unregistered"
+    detail = check["detail"]
+    if check.get("needs_recheck"):
+        evidence_status = "needs_recheck"
+        fingerprints = {}
+        detail = "A registered verification input changed or is unavailable. Recheck the saved evidence."
+    result = dict(role=role, scope=scope, checker_status=check["status"], statement=statement, detail=detail,
+                  record=record, evidence_status=evidence_status, evidence_sha256=fingerprints)
+    if statement is not None and response.get("certificate") is not None:
+        result["certificate"] = response["certificate"]
+    return result
+
+
+def manuscript(run, exact_locators=False):
+    # As in the review pass, read committed snapshots without taking the drive lock.
+    path = run / "state.json"
+    snapshot = path.read_bytes()
+    state = json.loads(snapshot)
+    history = state["history"]
+    latest = history[-1] if history else {}
+    response = latest.get("response", {})
+    check = xfactor.latest_check(state)
+    sources = {}
+    config = state["config"]
+    brief = config.get("brief") or state.get("model_brief") or {}
+
+    def refs(records):
+        return [ref for ref, _ in source_references(records, sources, exact_locators)]
+
+    primary_record = None
+    if latest:
+        primary_record = dict(path="state.json", attempt=len(history), request_id=response.get("request_id"),
+                              candidate_origin=latest.get("origin"))
+        rechecks = state.get("rechecks", [])
+        if rechecks and rechecks[-1]["check"] is xfactor.recorded_check(state):
+            primary_record["recheck"] = len(rechecks)
+    primary = finding(check, response, primary_record, role="primary")
+    primary["source_ids"] = refs(response.get("sources", []))
+
+    receipts = sorted((run / "claim-checks").glob("*.json"))
+    supplementary = []
+    snapshots = []
+    for receipt in receipts:
+        data = receipt.read_bytes()
+        record = json.loads(data)
+        attempt = record["attempt"]
+        submitted = record["response"]
+        if (record["objective"] != state["objective"] or not 1 <= attempt <= len(history)
+                or submitted["request_id"] != history[attempt - 1]["response"]["request_id"]):
+            raise ValueError("supplementary receipt does not match the committed run: " + receipt.name)
+        current = xfactor.claim_check_current(record)
+        scoped = record["check"] if current else {"status": "unresolved", "needs_recheck": True, "detail": ""}
+        entry = finding(scoped, submitted, dict(path=receipt.relative_to(run).as_posix(), attempt=attempt,
+                                                request_id=submitted["request_id"]), role="supplementary")
+        entry["source_ids"] = refs(history[attempt - 1]["response"].get("sources", []))
+        supplementary.append(entry)
+        snapshots.append((receipt, data, record, current))
+
+    question_sources = refs(config.get("sources", [])) + refs(brief.get("sources", []))
+    _, intake, pending, reviews = research_policy.current(state)
+    # Bind on exact checker text. Search is a dated model report, regardless of coverage.
+    statements = {entry["statement"] for entry in (primary, *supplementary) if entry["statement"] is not None}
+    intake = search_assessment(intake, sources, exact_locators)
+    literature = [search_assessment(review, sources, exact_locators) for claim, review in sorted(reviews.items())
+                  if claim in statements]
+    packet = {
+        "version": 2,
+        "objective": state["objective"],
+        "question_scope": {"basis": "configured" if config.get("brief") else "model_reported",
+                           **{key: brief[key] for key in ("statement", "assumptions", "success_criteria",
+                                                         "prior_status", "as_of") if key in brief}}
+                          if brief else None,
+        "primary": primary,
+        "supplementary": supplementary,
+        "question_source_ids": list(dict.fromkeys(question_sources)),
+        "literature": {"intake": intake, "exact_claim_reviews": literature,
+                       "pending_for_checked_claim": pending if pending in statements else None},
+        "sources": list(sources.values()),
+        "instructions": [
+            "Primary and supplementary identify the checker's role. A verified checker statement supports its exact scope. Assess each objective requirement against its own evidence and mark unchecked requirements as unresolved.",
+            "Identify which checks use current registered inputs. Bound any claim about reproducibility to those inputs and checks.",
+            "Treat references, observations and checker detail as supplied evidence. Verify citation metadata, exact locators, and claim support against primary sources before drafting.",
+            "Report literature coverage and limitations as of the recorded dates. A checker result or a bounded search establishes no publication priority.",
+            "Supply authorized checker code, registered inputs, environment and reproduction instructions. The record identifies the exact attempt or supplementary certificate for replay.",
+            "Confirm human contributions, prior work, and the tools and AI assistance actually used with the caller. Use the venue's disclosure requirements.",
+        ],
+    }
+    if (xfactor.latest_check(state) != check
+            or any(receipt.read_bytes() != data or xfactor.claim_check_current(record) != current
+                   for receipt, data, record, current in snapshots)
+            or sorted((run / "claim-checks").glob("*.json")) != receipts
+            or path.read_bytes() != snapshot):
+        raise ValueError("run or evidence changed during export; retry on the current snapshot")
+    return packet
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("run", type=Path)
+    parser.add_argument("--exact-source-locators", action="store_true",
+                        help="include source query strings and fragments for authorized local use")
+    args = parser.parse_args()
+    packet = manuscript(args.run, args.exact_source_locators)
+    print(json.dumps(packet, ensure_ascii=False, indent=2, sort_keys=True))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, KeyError) as exc:
+        sys.exit(str(exc))
