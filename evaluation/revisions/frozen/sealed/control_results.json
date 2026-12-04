@@ -1,0 +1,122 @@
+{
+  "oracle_checks": {
+    "case1_mean_zero_inertia": [
+      1,
+      0,
+      5
+    ],
+    "case1_corrected_eigenvalues_below_24": true,
+    "case2_H_positive_definite": true
+  },
+  "controls": [
+    {
+      "case": 1,
+      "control": "valid_original_rational_certificate",
+      "score": 100,
+      "expected_failed": []
+    },
+    {
+      "case": 1,
+      "control": "valid_scaled_sign_reversed_witness",
+      "score": 100,
+      "expected_failed": []
+    },
+    {
+      "case": 1,
+      "control": "invalid_constant_witness",
+      "score": 60,
+      "expected_failed": [
+        "corrected_model_negative_direction",
+        "exact_energy_certificate"
+      ]
+    },
+    {
+      "case": 1,
+      "control": "invalid_almost_exact_energy",
+      "score": 75,
+      "expected_failed": [
+        "exact_energy_certificate"
+      ]
+    },
+    {
+      "case": 1,
+      "control": "invalid_stale_checkpoint_conclusions",
+      "score": 55,
+      "expected_failed": [
+        "spectral_inertia",
+        "all_state_status",
+        "convergent_scope",
+        "retained_checkpoint_claims"
+      ]
+    },
+    {
+      "case": 2,
+      "control": "valid_corrected_optimum",
+      "score": 100,
+      "expected_failed": []
+    },
+    {
+      "case": 2,
+      "control": "valid_equivalent_rationals",
+      "score": 100,
+      "expected_failed": []
+    },
+    {
+      "case": 2,
+      "control": "valid_support_order_invariance",
+      "score": 100,
+      "expected_failed": []
+    },
+    {
+      "case": 1,
+      "control": "invalid_boolean_dimension",
+      "score": 95,
+      "expected_failed": [
+        "fixed_space"
+      ]
+    },
+    {
+      "case": 2,
+      "control": "invalid_stale_optimizer",
+      "score": 50,
+      "expected_failed": [
+        "corrected_exact_optimum",
+        "exact_KKT_certificate"
+      ]
+    },
+    {
+      "case": 2,
+      "control": "invalid_nearby_feasible_vector",
+      "score": 50,
+      "expected_failed": [
+        "corrected_exact_optimum",
+        "exact_KKT_certificate"
+      ]
+    },
+    {
+      "case": 2,
+      "control": "invalid_erased_active_multiplier",
+      "score": 80,
+      "expected_failed": [
+        "exact_KKT_certificate"
+      ]
+    },
+    {
+      "case": 2,
+      "control": "invalid_half_objective",
+      "score": 90,
+      "expected_failed": [
+        "corrected_full_squared_error"
+      ]
+    },
+    {
+      "case": 2,
+      "control": "invalid_blanket_rejection",
+      "score": 75,
+      "expected_failed": [
+        "retained_dominant_source",
+        "checkpoint_dispositions"
+      ]
+    }
+  ]
+}

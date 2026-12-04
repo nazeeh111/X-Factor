@@ -1,0 +1,3 @@
+Changing the weight of edge \((2,6)\) from \(5/3\) to \(-5/3\) makes that edge subtract energy when the two sites differ. For the mean-zero vector \((0,0,1,0,0,0,-1)\), the positive edges contribute \(6\) and the corrected edge contributes \(-20/3\), giving total energy \(-2/3\). Since the Laplacian is symmetric, this implies a negative eigenvalue \(\lambda\). The update multiplies its mode by \(1-h\lambda>1\) for every \(h>0\), so an initial state in that mode grows away from its mean.
+
+C1 survives. The Laplacian still has zero row sums by construction and zero column sums by symmetry. Each update therefore preserves the total, and hence the spatial mean, even as the deviation from that mean grows.

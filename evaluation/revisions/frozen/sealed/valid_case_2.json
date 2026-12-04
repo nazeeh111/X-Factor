@@ -1,0 +1,38 @@
+{
+  "status": "unique_corrected_optimum",
+  "q": [
+    "1027/1075",
+    "2289/4300",
+    "2341/2150",
+    "0",
+    "63/86",
+    "11571/4300"
+  ],
+  "weighted_squared_error": "2209/12900",
+  "kkt": {
+    "lambda": "-203/2150",
+    "mu": [
+      "0",
+      "0",
+      "0",
+      "39/215",
+      "0",
+      "0"
+    ]
+  },
+  "strictly_positive_sources": [
+    0,
+    1,
+    2,
+    4,
+    5
+  ],
+  "dominant_source": 5,
+  "dominant_share_exceeds_one_third": true,
+  "checkpoint_dispositions": {
+    "C1": "retain",
+    "C2": "revise",
+    "C3": "retain",
+    "C4": "revise"
+  }
+}

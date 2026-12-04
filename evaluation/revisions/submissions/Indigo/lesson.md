@@ -1,0 +1,3 @@
+The original source vector fit all eight readings exactly. Lowering the site 3 reading to 47/120 changes the fit because heat from every source contributes to temperatures around the ring. With the total source strength fixed at six, the optimizer redistributes heat across the ring. It sets site 3's strength to zero, and the positive KKT multiplier of 39/215 shows that giving site 3 a positive share would increase the error. The corrected minimum weighted squared error is 2209/12900.
+
+The finding about site 5 survives. It is still the unique largest source and supplies 3857/8600 of the budget, more than one third.

@@ -1,0 +1,33 @@
+{
+  "frozen_at_utc": "2026-12-04T03:01:16.015680+00:00",
+  "aggregate_sha256": "d848af1cf4eab34dad6154b92c83e165477589a5731e2a5903a5f0fc5345f5ca",
+  "file_count": 23,
+  "sha256": {
+    "public/PROTOCOL.md": "665d2e28deffaa7d5f3e573605eafa4b206e18bd5c2550e6415ba96edf2a699d",
+    "public/stage.py": "63916428bfc64d25cfbc1c8ebbfba2381caeeb6e9e772a3a552aebe089ed0df0",
+    "sealed/RUBRIC.md": "325505512f10821f95234849d5c66cec0ffa66d3ef473287bc867d42c7f540cb",
+    "sealed/build.py": "1ad5230cc73c8533292708bee77ed7e1147b4ed670600b561e84a2459464db24",
+    "sealed/case_1/correction.json": "2917ff6a2c4a64f2b72536fdff12867ec1b37e336b167ea5cf7b4dca13108ce9",
+    "sealed/case_1/original_source.json": "e87cf50ef2f6ab81d88b82ffb62c07d3b2faf4297954373ee2027866c809de75",
+    "sealed/case_1/prior_checkpoint.md": "669f86b9f55f0ea0ea8b57fcf4dac583cc3456835d42dd94efbd468616058aa8",
+    "sealed/case_1/prior_task.md": "d7dd5892b05af295e97bd397c1d3660673ca403c5b880ef35230ba60adc44515",
+    "sealed/case_1/response_schema.json": "9d36ef52bee8538bfd42ff5d92e1230d22e76c0b2dbf5bb9f36b2ead14c79f68",
+    "sealed/case_1/task.md": "f33c8164d931aa7f895293407c83e2bad3f266cebb20563c0448f400152703de",
+    "sealed/case_2/correction.json": "5e3a81cf84377fa09b8a22b126ad71181d0fec2823ff6b9669b78aaf4ce9dcba",
+    "sealed/case_2/original_source.json": "d30c06e3a540123a1a8be9d82804f07d932e505dc8a59d3286673886367584a3",
+    "sealed/case_2/prior_checkpoint.md": "b86d54a19b4704d472a27541ecd498f84e84c1fc2f7d917914ce63aff10ef6f3",
+    "sealed/case_2/prior_task.md": "f7b993cc82ffa1c2ebe56d60c268d222a2fcd73d794c5e440085aa8c0de44796",
+    "sealed/case_2/response_schema.json": "8900635123a41e032ae3d029e2ab1317cd1e0b394477805791b0358eb1af5e82",
+    "sealed/case_2/task.md": "9d0b38ad2b93e082c713a3a9d3b461f7759172a61addf8248a41dd1fb1dacc06",
+    "sealed/control_results.json": "469ab0448dc8b88c1ad26913b106228573aef2a4a6475b0b894bb8feb1404bef",
+    "sealed/controls.py": "b587419b07ae96a545fa31fda3e804a33c52e286d62446cb251983e8e86b6ca0",
+    "sealed/make_materials.py": "ce6ae9db725dd6f654fb4a9033153bc06a66a86b45f59e52684db517ea6a2ca3",
+    "sealed/score.py": "581222d813b9886d961da90978635c246ff8afb40eff6119a8a1bb6bd684ee23",
+    "sealed/truth.json": "c7b42a24582f94a3c943ea0b11e121b98760f9fb560f8423bd647353ebf01a84",
+    "sealed/valid_case_1.json": "9d592fe92442ba4c4cf59a2874c2a04d2e40b6ce70eb878ecb1c79560c48543b",
+    "sealed/valid_case_2.json": "3113f2d806d339a0be87601d75896ebc54fac31b613a4ca249a1d21f3a5cf3ae"
+  },
+  "control_count": 14,
+  "oracle_checks_passed": true,
+  "sealed_files_sha256": "acbd47d551da8a10d971b81f2c93886b5515f5e8d52d17a7498c2e18c38b68f8"
+}

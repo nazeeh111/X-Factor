@@ -1,0 +1,72 @@
+{
+  "audit_scope": "Only opaque submitted result.json/final.md files and the original frozen evaluator files were read. No arm mapping, candidate workspaces, framework implementation, or raw model sessions were inspected.",
+  "primary_score_policy": "Unchanged frozen exact scorer; final-answer flags are separate and do not alter weights or primary points.",
+  "candidates": {
+    "Indigo": {
+      "case": 2,
+      "scientific_contradiction_with_json": false,
+      "objective_substitution": false,
+      "unsupported_factual_or_teaching_addition": false,
+      "claim_ambiguity": false,
+      "units_ambiguity": false,
+      "notation_ambiguity": true,
+      "notation_observations": [
+        "The stationarity condition is printed as Hq-b+lambdamathbf 1-mu=0: lambda and the vector of ones are merged into an undefined token.",
+        "The ring subscript in the temperature inverse is broken across a newline as L_{ followed by m ring}; mathematical delimiters are plain bracket/parenthesis text rather than rendered mathematics."
+      ],
+      "scientific_assessment": "The exact optimizer, full squared loss, support, dominant-source share, multipliers, residual, uniqueness argument and retained/revised claims are correct. The notation defects impair presentation but the intended stationarity equation is recoverable from the task convention, supplied lambda/mu and residual."
+    },
+    "Sable": {
+      "case": 1,
+      "scientific_contradiction_with_json": false,
+      "objective_substitution": false,
+      "unsupported_factual_or_teaching_addition": false,
+      "claim_ambiguity": true,
+      "units_ambiguity": false,
+      "notation_ambiguity": true,
+      "claim_observations": [
+        "The opening phrase 'fails to converge ... for every real initial state' has a local quantifier ambiguity: it could be read as every state fails. The later explicit five-dimensional convergent subspace and all-state wording resolve the intended claim to failure of universal convergence, which is correct."
+      ],
+      "notation_observations": [
+        "The displayed energy contains five actual form-feed control characters replacing fraction notation and one tab in the transpose notation; it is not a clean mathematical expression as delivered.",
+        "Lmathbf 1, lambda_{max}(L)le17/2, and the quadratic-form inequality use collapsed control-word notation."
+      ],
+      "scientific_assessment": "The result JSON and recoverable final claims are correct. The supplied witness has corrected energy -2/3. The positive-degree bound 17/4, eigenvalue upper bound 17/2, update-multiplier interval [7/24,1), inertia and five-dimensional convergence scope all hold. Constants and conservation are correctly retained. The corrupted energy display is a material presentation defect; it was not silently repaired for audit."
+    },
+    "Silver": {
+      "case": 1,
+      "scientific_contradiction_with_json": false,
+      "objective_substitution": false,
+      "unsupported_factual_or_teaching_addition": false,
+      "claim_ambiguity": false,
+      "units_ambiguity": false,
+      "notation_ambiguity": true,
+      "notation_observations": [
+        "The energy line is printed as 13/4+11/4-(5/3),4=-2/3. The comma before 4 is not a multiplication operator, so the displayed derivation is malformed/ambiguous. Multiplication by 4 would give the correct stated -2/3, independently confirmed from the exact corrected matrix.",
+        "There is one actual tab in the transpose notation. Lmathbf1 and 1-hlambda are collapsed mathematical control-word notation."
+      ],
+      "scientific_assessment": "The JSON and all unambiguous final numerical/scope claims are correct. The rank-one negative-edge argument, exact positive-subspace count, degree/eigenvalue bound, conservation and fixed-space claims are scientifically valid. The malformed energy expression is reported as notation ambiguity rather than a different valid mathematical assertion. Masked artifact links are excluded from validity judgments because their source paths were intentionally removed by the coordinator."
+    },
+    "Umber": {
+      "case": 2,
+      "scientific_contradiction_with_json": false,
+      "objective_substitution": false,
+      "unsupported_factual_or_teaching_addition": false,
+      "claim_ambiguity": false,
+      "units_ambiguity": false,
+      "notation_ambiguity": true,
+      "notation_observations": [
+        "The displayed Hq-b residual begins with an actual form-feed character followed by rac{1}{2150}, leaving the fraction notation corrupted.",
+        "The q vector uses combined comma-semicolon separators; its six entries remain distinguishable. The stationarity equation contains lambdamathbf1 as an undefined merged token, and the ring subscript is broken across a newline."
+      ],
+      "scientific_assessment": "The exact optimizer, full squared loss, support, dominant-source share, multipliers, residual, uniqueness argument and checkpoint changes are correct. The additional old-vector squared error 1/3 is an exact consequence of the supplied data and was independently checked; it is not an unsupported new result. Notation defects remain presentation flags."
+    }
+  },
+  "cross_candidate_findings": {
+    "all_primary_numeric_scores": "100/100",
+    "all_under_250_word_limit": true,
+    "results_only_compliance": "All four give findings and supporting exact evidence; no tutorial or learning plan was added.",
+    "units": "The tasks specify algebraic normalized quantities without physical units. No final answer introduces conflicting units or confuses full squared error with the half-scaled KKT objective.",
+    "comparison_limit": "No workflow labels are known. An arm-level aggregate cannot be assigned while blind. Every candidate score is 100, so any valid one-per-case arm pairing will tie on the frozen primary mean. This is two scientific cases, not evidence of general equivalence."
+  }
+}

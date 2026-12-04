@@ -1,0 +1,28 @@
+{
+  "status": "all_state_convergence_fails",
+  "total_sum_conserved": true,
+  "fixed_space_dimension": 1,
+  "inertia": [
+    1,
+    1,
+    5
+  ],
+  "mean_zero_convergent_dimension": 5,
+  "any_positive_step_restores_all_state_convergence": false,
+  "negative_energy_witness": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    -1
+  ],
+  "witness_energy": "-2/3",
+  "checkpoint_dispositions": {
+    "C1": "retain",
+    "C2": "revise",
+    "C3": "retain",
+    "C4": "revise"
+  }
+}

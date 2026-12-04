@@ -1,6 +1,7 @@
 import fcntl
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -169,6 +170,131 @@ class OptionalPasses(unittest.TestCase):
             rejected = subprocess.run(command, capture_output=True, text=True, timeout=5)
             self.assertNotEqual(rejected.returncode, 0)
             self.assertEqual(rejected.stdout, "")
+
+
+class ScientificDraftReview(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.run = Path(self.temporary.name)
+        self.path = self.run / "state.json"
+        (self.run / "measurements.csv").write_text("volume_ml,density_g_per_ml\n250,0.8\n")
+        self.state = {
+            "objective": "Determine the mass in grams of a 250 mL liquid aliquot with density 0.8 g/mL.",
+            "cwd": str(self.run), "config": {"evidence_files": ["measurements.csv"]},
+            "history": [{"response": {"request_id": "secret-request", "claim": "The mass is 200 g.",
+                                      "certificate": {"volume_ml": 250, "density_g_per_ml": "4/5", "mass_g": 200},
+                                      "strategy": "secret-strategy"},
+                         "check": {"status": "verified", "detail": "secret-verdict"},
+                         "teaching": {"answer": "secret-learner"}}],
+        }
+        passes.xfactor.save(self.path, self.state)
+        self.draft = self.run / "authorized-scientific-draft.md"
+
+    def review(self, draft=None):
+        return passes.run_pass(self.run, "review", draft=draft)
+
+    def assert_basis(self, packet):
+        body = {key: value for key, value in packet.items() if key != "basis"}
+        canonical = json.dumps(body, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+        self.assertEqual(packet["basis"], hashlib.sha256(canonical.encode("utf-8")).hexdigest())
+
+    def test_cli_preserves_exact_authorized_draft_and_blinding(self):
+        data = "# Mass balance\r\n\tThe 250 mL aliquot has mass 200 g.\r\nρ = 0.8 g/mL.\r\n".encode()
+        self.draft.write_bytes(data)
+        before = self.path.read_bytes()
+        root = Path(__file__).resolve().parents[1]
+        command = [sys.executable, str(root / "integrations/passes.py"), "review", str(self.run)]
+        default = subprocess.check_output(command, timeout=5)
+        output = subprocess.check_output([*command, "--draft", str(self.draft)], timeout=5)
+        packet = json.loads(output)
+        self.assertEqual(packet["draft"], {"text": data.decode(), "sha256": hashlib.sha256(data).hexdigest()})
+        self.assert_basis(packet)
+        for secret in ("secret-request", "secret-strategy", "secret-verdict", "secret-learner", str(self.draft)):
+            self.assertNotIn(secret, output.decode())
+        self.assertEqual(subprocess.check_output(command, timeout=5), default)
+        self.assertNotIn("draft", json.loads(default))
+        self.assertEqual(self.path.read_bytes(), before)
+
+    def test_incorrect_scientific_draft_is_attached_without_false_validation(self):
+        self.draft.write_text("Every 250 mL aliquot has mass -200 kg, regardless of density.\n")
+        packet = self.review(self.draft)
+        self.assertEqual(packet["draft"]["text"], self.draft.read_text())
+        self.assertNotIn("status", packet)
+        self.assertIn("quantifiers, signs, units and numerical identities", packet["draft_review_instructions"])
+        self.assertIn("do not verify mathematics", packet["draft_review_instructions"])
+        self.assertNotIn("format_signals", packet["draft"])
+        self.assert_basis(packet)
+
+    def test_nonprinting_signals_are_bounded_with_coordinates_and_indentation_allowed(self):
+        self.draft.write_text("\t  Indented\r\nMass\t=\x08200 g\u202e.\n" + "\x00" * 40)
+        packet = self.review(self.draft)
+        signals = packet["draft"]["format_signals"]
+        self.assertEqual(signals[:3], [
+            {"code": "U+0009", "line": 2, "column": 5, "kind": "interior_tab"},
+            {"code": "U+0008", "line": 2, "column": 7, "kind": "nonprinting_control"},
+            {"code": "U+202E", "line": 2, "column": 13, "kind": "nonprinting_control"},
+        ])
+        self.assertEqual(len(signals), 32)
+        self.assertEqual(packet["draft"]["format_signal_count"], 43)
+
+    def test_private_learner_paths_and_resolved_links_are_rejected(self):
+        private = self.run / ".learner-practice"
+        private.mkdir()
+        secret = private / "answers.md"
+        secret.write_text("secret-learner")
+        linked = self.run / "public-draft.md"
+        linked.symlink_to(secret)
+        parent_link = self.run / "alias"
+        parent_link.symlink_to(private, target_is_directory=True)
+        for path in (secret, linked, parent_link / "answers.md"):
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "private learner"):
+                self.review(path)
+
+    def test_nonregular_oversized_non_utf8_and_wrong_extension_are_rejected(self):
+        fifo = self.run / "pipe.md"
+        os.mkfifo(fifo)
+        directory = self.run / "directory.txt"
+        directory.mkdir()
+        for path in (fifo, directory):
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "regular file"):
+                self.review(path)
+        self.draft.write_bytes(b"x" * (passes.xfactor.LIMIT + 1))
+        with self.assertRaisesRegex(ValueError, "at most 1 MiB"):
+            self.review(self.draft)
+        self.draft.write_bytes(b"\xff")
+        with self.assertRaises(ValueError):
+            self.review(self.draft)
+        wrong = self.run / "draft.json"
+        wrong.write_text("{}")
+        with self.assertRaisesRegex(ValueError, "UTF-8"):
+            self.review(wrong)
+
+    def test_superseded_draft_or_snapshot_refuses_export(self):
+        original = passes.read_draft
+        for changed in ("draft", "replacement", "snapshot"):
+            self.draft.write_text("The mass is 200 g.\n")
+            passes.xfactor.save(self.path, self.state)
+            calls = 0
+
+            def supersede(path):
+                nonlocal calls
+                result = original(path)
+                calls += 1
+                if calls == 1:
+                    if changed == "draft":
+                        self.draft.write_text("The mass is now 201 g.\n")
+                    elif changed == "replacement":
+                        replacement = self.run / "replacement.md"
+                        replacement.write_bytes(self.draft.read_bytes())
+                        replacement.replace(self.draft)
+                    else:
+                        self.path.write_bytes(self.path.read_bytes() + b"\n")
+                return result
+
+            with self.subTest(changed=changed), patch.object(passes, "read_draft", side_effect=supersede):
+                with self.assertRaisesRegex(ValueError, "changed"):
+                    self.review(self.draft)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,60 @@
+{
+  "scope": "blinded scientific transport comparison only; no raw sessions; no score changes",
+  "records": [
+    {
+      "id": "Sable",
+      "case": 1,
+      "received_words_whitespace": 179,
+      "timed_words_whitespace": 185,
+      "received_equals_timed": false,
+      "received_sha256": "ad34c28cd77c21f0ccf48d82c45e99571f15e77c5033b2ef5508fa197615d1a6",
+      "timed_sha256": "094958189570bf0ee0cad98948be47fb2b1129d10e88f2c9ce8d9917c7bdfe0c",
+      "json_exact_scientific_consistency": true,
+      "received_broken_math": false,
+      "timed_broken_math": true,
+      "unambiguous_scientific_contradiction": false
+    },
+    {
+      "id": "Silver",
+      "case": 1,
+      "received_words_whitespace": 196,
+      "timed_words_whitespace": 196,
+      "received_equals_timed": true,
+      "received_sha256": "c8982c97ef5f75d2f135d2cd9def043dd8f3efb8abca4d7d4112ef20714fc886",
+      "timed_sha256": "c8982c97ef5f75d2f135d2cd9def043dd8f3efb8abca4d7d4112ef20714fc886",
+      "json_exact_scientific_consistency": true,
+      "received_broken_math": true,
+      "timed_broken_math": true,
+      "unambiguous_scientific_contradiction": false
+    },
+    {
+      "id": "Indigo",
+      "case": 2,
+      "received_words_whitespace": 125,
+      "timed_words_whitespace": 126,
+      "received_equals_timed": false,
+      "received_sha256": "253aa9ec9a04456f6236de22301ab6d8a8ee7ccfe0b551820f8a9248ec99a06a",
+      "timed_sha256": "214506d0a4c5b1037a6ed227ea534008373ecb62be0f835314e8966876182d42",
+      "json_exact_scientific_consistency": true,
+      "received_broken_math": false,
+      "timed_broken_math": true,
+      "unambiguous_scientific_contradiction": false
+    },
+    {
+      "id": "Umber",
+      "case": 2,
+      "received_words_whitespace": 136,
+      "timed_words_whitespace": 138,
+      "received_equals_timed": false,
+      "received_sha256": "5b4e5f09383d5bd507ba9b96f5efbede67d2f78b19ecbbb8d686204642072df2",
+      "timed_sha256": "41b4cda6a7d0ed81dce0873739817a45c67b3ecef67a1ed31d19929090bf2d2a",
+      "json_exact_scientific_consistency": true,
+      "received_broken_math": false,
+      "timed_broken_math": true,
+      "unambiguous_scientific_contradiction": false
+    }
+  ],
+  "umber_previous_vector_loss_verified": "1/3",
+  "rendering_interface_not_inspected": true,
+  "masked_urls_not_assessed": true
+}

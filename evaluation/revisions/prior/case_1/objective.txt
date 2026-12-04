@@ -1,0 +1,1 @@
+Original scientific objective: determine whether the explicit diffusion update u(k+1)=(I-hL)u(k), h=1/12, on the supplied seven-site network converges to the initial spatial mean for every real initial state. L is the symmetric weighted graph Laplacian, L_ii=sum_j w_ij and L_ij=-w_ij.

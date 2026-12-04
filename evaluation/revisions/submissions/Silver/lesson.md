@@ -1,0 +1,3 @@
+The correction changed the weight on edge (2, 6) from 5/3 to −5/3. For the mean-zero vector (0, 0, 1, 0, 0, 0, −1), the positive edges contribute 6 to the Laplacian energy, while the corrected edge contributes −20/3. The resulting energy, −2/3, proves that the symmetric Laplacian has a negative eigenvalue. For that eigenvalue λ, the update multiplies the corresponding mode by 1 − hλ > 1 for every positive h. An initial state in that mode therefore moves away from its initial mean.
+
+C1 survives. Every row of the corrected Laplacian still sums to zero, and symmetry gives zero column sums as well. Each update therefore preserves the total and the mean.

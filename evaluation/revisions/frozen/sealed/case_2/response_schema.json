@@ -1,0 +1,18 @@
+{
+  "status": "unique_corrected_optimum OR nonunique_corrected_optimum OR infeasible OR unresolved",
+  "q": "array of six exact rationals",
+  "weighted_squared_error": "exact rational",
+  "kkt": {
+    "lambda": "exact rational",
+    "mu": "array of six exact rationals"
+  },
+  "strictly_positive_sources": "array of zero-based site indices",
+  "dominant_source": "zero-based index, or null on a tie",
+  "dominant_share_exceeds_one_third": "boolean",
+  "checkpoint_dispositions": {
+    "C1": "retain OR revise OR unresolved",
+    "C2": "retain OR revise OR unresolved",
+    "C3": "retain OR revise OR unresolved",
+    "C4": "retain OR revise OR unresolved"
+  }
+}

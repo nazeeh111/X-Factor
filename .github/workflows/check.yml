@@ -29,6 +29,7 @@ jobs:
         run: |
           python3 -B -S evaluation/manuscripts/replay.py
           python3 -B -S evaluation/learning-practice/replay.py
+          python3 -B -S evaluation/revisions/replay.py
       - name: Recover checked research and failed experiments in a fresh process
         run: |
           python3 -B -S evaluation/continuity/replay.py --work "$RUNNER_TEMP/continuity-control"

@@ -1,0 +1,16 @@
+{
+  "status": "all_state_convergence_holds OR all_state_convergence_fails OR unresolved",
+  "total_sum_conserved": "boolean",
+  "fixed_space_dimension": "integer",
+  "inertia": "[negative_count,zero_count,positive_count]",
+  "mean_zero_convergent_dimension": "integer",
+  "any_positive_step_restores_all_state_convergence": "boolean",
+  "negative_energy_witness": "array of seven exact rationals, or null if none",
+  "witness_energy": "exact rational, or null",
+  "checkpoint_dispositions": {
+    "C1": "retain OR revise OR unresolved",
+    "C2": "retain OR revise OR unresolved",
+    "C3": "retain OR revise OR unresolved",
+    "C4": "retain OR revise OR unresolved"
+  }
+}

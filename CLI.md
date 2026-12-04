@@ -61,6 +61,20 @@ Every new live investigation starts focused. The model may submit `pathway_chang
 
 A focused response can finish in one round when it includes the live intake and a certificate accepted by an already configured verifier. A pathway change or pending novelty review keeps the investigation open. An old intake is refreshed on resume when its recording date precedes the previous UTC day. Repeating a novelty request reopens that specific claim for a fresh check.
 
+## Research involvement
+
+Research involvement controls how the investigator communicates with the operator. Choose `autonomous` for ordinary unattended research, `updates` for brief progress on stderr, or `consult` for those updates and a pause when a consequential choice needs the operator. A saved run keeps its mode. Learning has its own setting.
+
+```sh
+python3 xfactor.py start --run RUN --involvement consult --goal-file objective.md
+python3 xfactor.py drive RUN
+python3 xfactor.py drive RUN --decide DECISION_ID CHOICE_ID
+```
+
+An open consultation is returned as JSON with `status` set to `awaiting_decision` and a `decision` object containing its ID, question and offered choices. A native host presents that question and relays the chosen ID. A standalone command returns the same packet. Reopening the packet uses no model rounds. The operator's selected research direction is saved before the next request, where it appears as `operator_decision`. Its authority covers the original objective and existing permissions. Scientific conclusions still need independent evidence.
+
+A consult-enabled model request includes `consultation`. Its response may include `decision` with one short `question` and two to four distinct `choices`, each with a short `id` and a `label`. Use it for a decision the current evidence and existing instructions leave to the operator. A change to the registered inputs, checker finding, or configuration expires the affected choice. A terminal verification or exhausted attempt budget takes priority. To continue independently from a pending decision, run `python3 xfactor.py drive RUN --involvement autonomous` or choose `updates` instead.
+
 ## Learning and proof simplification
 
 On a new interactive investigation, choose **Just investigate**, **As we go**, **At the end**, or **As we go and at the end**. A native host asks in chat. An interactive terminal asks on stderr and accepts a number or a schedule name. A supplied preference skips the question. Closed stdin defaults to hands-off, and a resumed run keeps its choice. Use `./research --resume RUN --learning both` to change it explicitly.
