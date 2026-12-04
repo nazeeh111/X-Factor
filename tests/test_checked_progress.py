@@ -108,6 +108,7 @@ class CheckedProgress(unittest.TestCase):
     def test_primary_and_supplementary_receipts_share_one_fresh_snapshot_per_packet(self):
         # The receipt statements and expected digests can differ even when they
         # depend on the same input files.
+        self.state["cwd"] = str(self.root.resolve())  # Normal CLI configuration resolves the working directory.
         source = self.checker.read_text().replace(
             "detail='Feasible weights',", "detail='Feasible weights', verified_claim='Measured ' + str(sum(weights)),")
         self.checker.write_text(source)
