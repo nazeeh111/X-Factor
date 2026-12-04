@@ -87,6 +87,24 @@ class CheckedProgress(unittest.TestCase):
         self.assertEqual(recalled["best"], progress["best"])
         self.assertEqual((recalled["latest"], recalled["relationship"]), (dict(attempt=9, value=None), "unmeasured"))
 
+    def test_rational_scores_compare_exactly_and_equivalent_ratios_tie(self):
+        denominator = 10**21
+        self.assertEqual(float(denominator - 1) / denominator, 1.0)
+        values = [1, {"numerator": denominator - 1, "denominator": denominator},
+                  {"numerator": 2*(denominator - 1), "denominator": 2*denominator}, 1]
+        for i, value in enumerate(values):
+            check = dict(status="partial", detail="Checked a feasible witness.",
+                         progress_metric=dict(self.metric, value=value))
+            with mock.patch.object(xfactor, "invoke", return_value=check):
+                self.submit(certificate={"point": i})
+            progress = self.packet()["checked_progress"]
+            if i == 2:
+                self.assertEqual(progress["relationship"], "tied_best")
+        self.assertEqual(progress["best"], {"attempt": 2, "value": values[1]})
+        self.assertEqual(progress["relationship"], "worse_than_best")
+        for n, d in ((True, 2), (3, False), (2, 0), (1, -3), ("4", 5)):
+            self.assertIsNone(xfactor.exact_measure({"numerator": n, "denominator": d}))
+
     def test_scope_assumptions_direction_and_latest_recheck_bound_the_comparison(self):
         def measure(value, status="partial", assumptions=None, **metric):
             check = dict(status=status, detail="checked", progress_metric=dict(self.metric, value=value, **metric))

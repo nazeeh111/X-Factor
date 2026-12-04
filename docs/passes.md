@@ -60,6 +60,14 @@ The pass uses a committed snapshot, including when a candidate has no verdict. I
 
 To review the scientific text a reader will see, use `python3 integrations/passes.py review RUN --draft FILE`. The optional attachment preserves the exact authorized UTF-8 text of a regular `.md`, `.txt` or `.tex` file up to 1 MiB and its raw-byte SHA-256, both covered by the packet's basis. It adds no draft path, past verdict, or learner record. Private learner directories, including resolved symlink targets, are refused. Changed draft bytes, file identity, evidence, or committed state invalidate the export. Up to 32 nonprinting-character signals include Unicode codes and one-based line/column coordinates, with a total count. Ordinary newlines, CRLF and indentation tabs are allowed; interior tabs are signals for review. A reviewer must compare the actual draft's quantifiers, signs, units and numerical identities against the certificate and authorized raw evidence. These byte and format checks do not verify mathematics or guarantee that a final chat response uses the attached bytes. Without `--draft`, the packet and its basis retain their existing format.
 
+For a supplementary result, select its 64-character receipt ID from the manuscript's `supplementary[].record.path` (`claim-checks/ID.json`).
+
+```sh
+python3 integrations/passes.py review RUN --claim RECEIPT_ID --draft manuscript.md
+```
+
+The packet identifies the receipt and attempt in `claim_receipt`, presents the recorded statement as a `claim_to_review`, and includes that receipt's exact certificate and registered input digests. Provide the reviewer with the authorized input files matching those digests. In the [packing example](../evaluation/research-progress/README.md), the resource-price certificate gives 3359 and the supplementary conflict-clique certificate gives 3353. Select the clique receipt to review a manuscript reporting 3353. For several supplementary results, export one packet per selected receipt. The draft is optional.
+
 ## Proof simplification
 
 ```sh

@@ -2,6 +2,7 @@
 """Bounded, checkpointed model investigation with independently configured verifiers."""
 import argparse
 from bisect import bisect_left, bisect_right
+from fractions import Fraction
 import fcntl
 import hashlib
 import heapq
@@ -62,6 +63,15 @@ def read_record(path):
         return decode_object(source.read())
 
 
+def canonical_json(value):
+    """Ignore object member order while preserving the JSON types seen by adapters."""
+    return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def same_json(left, right):
+    return canonical_json(left) == canonical_json(right)
+
+
 def save(path, obj, *, compact=False):
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False, mode="w", encoding="utf-8") as out:
         try:
@@ -94,7 +104,7 @@ class ResearchToolFailure(subprocess.CalledProcessError):
         self.research_failure = note
 
 
-def invoke(state, role, packet, argv=None):
+def invoke(state, role, packet, argv=None, *, operation_id=None):
     cfg = state["config"]
     direct = role == "model" and "prompt_model" in cfg
     argv = cfg["prompt_model" if direct else role] if argv is None else argv
@@ -111,6 +121,7 @@ def invoke(state, role, packet, argv=None):
     with tempfile.TemporaryFile() as output:
         cwd = cfg.get("prompt_workdir", state["cwd"]) if direct else state["cwd"]
         proc = subprocess.run(argv, input=payload, cwd=cwd,
+                              env=dict(os.environ, X_FACTOR_OPERATION_ID=operation_id) if operation_id else None,
                               stdout=output, timeout=cfg.get("timeout", 60))
         size = output.tell()
         output.seek(0)
@@ -483,20 +494,66 @@ def revalidate_prior(root, state):
     save(root / "state.json", state)
 
 
-def capabilities(state):
+def capabilities(state, *, offered=()):
     result = {}
     for name, spec in state["config"].get("capabilities", {}).items():
         argv = spec["argv"]
         if not isinstance(argv, list) or not argv or not all(isinstance(a, str) for a in argv):
             raise ValueError(f"invalid capability {name}")
+        if "delivery" in spec and spec["delivery"] != "at_most_once":
+            raise ValueError(f"invalid delivery mode for capability {name}")
         executable = argv[0]
         if "/" in executable:
             available = os.access(Path(state["cwd"]) / executable, os.X_OK)
         else:
             available = shutil.which(executable) is not None
-        if available:
+        # A saved request may have a delivery receipt even if the executable disappeared.
+        if available or (name in offered and spec.get("delivery") == "at_most_once"):
             result[name] = spec
     return result
+
+
+def run_capability(root, state, request, name, spec, query):
+    guarded = spec.get("delivery") == "at_most_once"
+    identity = dict(run=state["id"], cwd=state["cwd"], capability=name, argv=spec["argv"], input=query)
+    if guarded:
+        identity["delivery"] = "at_most_once"
+    else:
+        identity["request_id"] = request
+    operation = hashlib.sha256(canonical_json(identity).encode("ascii")).hexdigest()
+    confirmed = {"status": "unresolved", "detail": "Research tool returned an observation; submit a checked claim."}
+    if guarded:
+        confirmed["operation_id"] = operation
+        uncertain = {"status": "unresolved", "operation_id": operation, "needs_reconciliation": True,
+                     "detail": f"The outcome of research tool {name} is unknown. "
+                               "Use a read-only lookup with the operation ID before taking further action."}
+        receipt = root / f"capability-{operation}.json"
+        try:
+            saved = read_record(receipt)
+        except FileNotFoundError:
+            # The run lock serializes callers. Persist intent before the child can cause an effect.
+            save(receipt, {"operation_id": operation, "status": "indeterminate"}, compact=True)
+        except (ValueError, RecursionError):
+            return uncertain
+        else:
+            if (saved.get("operation_id") == operation and saved.get("status") == "returned"
+                    and isinstance(saved.get("observation"), dict)):
+                return dict(confirmed, observation=saved["observation"])
+            return uncertain
+    try:
+        observation = invoke(state, "capability", {"objective": state["objective"], "input": query},
+                             spec["argv"], operation_id=operation)
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        reason = f"exit {exc.returncode}" if isinstance(exc, subprocess.CalledProcessError) else type(exc).__name__
+        check = uncertain if guarded else {
+            "status": "unresolved", "detail": f"Research tool {name} failed ({reason}). Inspect the tool or change approach."
+        }
+        if isinstance(exc, ResearchToolFailure):
+            check["detail"] += " Tool-reported failure (unverified): " + exc.research_failure
+        return check
+    if guarded:
+        save(receipt, {"operation_id": operation, "status": "returned", "observation": observation}, compact=True)
+    return dict(confirmed, observation=observation)
 
 
 def unchanged_finding(previous, current):
@@ -548,13 +605,51 @@ def attempt_checks(state):
     return saved
 
 
+def attempt_receipt(state, attempt):
+    if not 1 <= attempt <= len(state["history"]):
+        raise ValueError("Choose an existing research attempt.")
+    response = state["history"][attempt - 1]["response"]
+    if response.get("certificate") is None:
+        raise ValueError("No submitted certificate at that attempt.")
+    check, owner = attempt_checks(state)(attempt)
+    # A boundary attempt may have a synthetic unresolved verdict until the selected checker rechecks it.
+    if owner is not state or not any(saved is check for _, saved in check_timeline(state, attempt)):
+        status = "superseded"
+        effective = {"status": "unresolved", "detail": "This certificate awaits a check with the selected verifier."}
+    else:
+        effective = current_evidence(check, owner)
+        if effective.get("needs_recheck"):
+            status = "stale"
+        elif (check.get("evidence_sha256")
+              and set(owner["config"].get("evidence_files", [])) == check["evidence_sha256"].keys()):
+            status = "current"
+        else:
+            status = "unregistered"
+            effective = {"status": "unresolved", "detail": "The recorded digests do not cover the selected verifier’s registered inputs."}
+    result = dict(objective=state["objective"], attempt=attempt, request_id=response["request_id"],
+                  certificate=response["certificate"], evidence_status=status, effective_check=effective)
+    if status == "unregistered":
+        result["recorded_check"] = observations.assessment(check)
+    return result
+
+
+def exact_measure(value):
+    if type(value) is int:
+        return value
+    if isinstance(value, dict) and value.keys() == {"numerator", "denominator"}:
+        numerator, denominator = value["numerator"], value["denominator"]
+        if type(numerator) is int and type(denominator) is int and denominator > 0:
+            return Fraction(numerator, denominator)
+    return None
+
+
 def checked_metric(check):
     metric = check.get("progress_metric")
     if (check.get("status") in ("partial", "conditional", "verified")
             and isinstance(metric, dict) and metric.keys() == {"name", "scope", "direction", "value"}
             and research_policy.bounded_text(metric["name"], 120)
             and research_policy.bounded_text(metric["scope"], 500)
-            and metric["direction"] in ("min", "max") and type(metric["value"]) is int):
+            and metric["direction"] in ("min", "max") and exact_measure(metric["value"]) is not None):
         return metric
     return None
 
@@ -590,17 +685,18 @@ def checked_progress(state, saved_check, snapshots):
                 or json.dumps(check.get("assumptions"), sort_keys=True) != assumptions
                 or any(metric[k] != anchor[k] for k in ("name", "scope", "direction"))):
             continue
-        value = metric["value"]
+        value = exact_measure(metric["value"])
         # Scan newest first; on ties keep the earliest certificate establishing the bound.
-        if best is None or (value <= best["value"] if anchor["direction"] == "min" else value >= best["value"]):
-            best = {"attempt": attempt, "value": value}
+        if best is None or (value <= best_value if anchor["direction"] == "min" else value >= best_value):
+            best_value = value
+            best = {"attempt": attempt, "value": metric["value"]}
     if anchor is None:
         return None
     if latest_value is None:
         relationship = "unmeasured"
     elif best["attempt"] == len(history):
         relationship = "new_best"
-    elif best["value"] == latest_value:
+    elif best_value == exact_measure(latest_value):
         relationship = "tied_best"
     else:
         relationship = "worse_than_best"
@@ -872,7 +968,7 @@ def check_claim(root, state, args):
     path = root / "claim-checks" / f"{identifier}.json"
     if path.exists():
         saved = read_record(path)
-        if all(saved[key] == value for key, value in record.items()) and claim_check_current(saved):
+        if all(same_json(saved[key], value) for key, value in record.items()) and claim_check_current(saved):
             return dict(saved, source=str(path))
 
     check = verify(record, response)
@@ -946,13 +1042,29 @@ def research_response(response):
     return {key: value for key, value in response.items() if key not in annotations}
 
 
+def committed_attempt(state, response):
+    request = response.get("request_id")
+    if not isinstance(request, str) or (state["pending"] or {}).get("request_id") == request:
+        return None
+    history = state["history"]
+    for attempt in range(len(history), 0, -1):
+        if history[attempt - 1]["response"]["request_id"] == request:
+            return attempt
+    return None
+
+
 def submit(root, state, reply, origin="host submission"):
-    if expire_decision(root, state):
-        save(root / "state.json", state)
     response = research_response(reply)
     request = response.get("request_id")
-    if state["history"] and response == state["history"][-1]["response"]:
-        return latest_check(state)
+    attempt = committed_attempt(state, response)
+    if attempt is not None:
+        if not same_json(response, state["history"][attempt - 1]["response"]):
+            raise ValueError("response differs from the committed request")
+        if attempt == len(state["history"]):
+            return latest_check(state)
+        return current_evidence(*attempt_checks(state)(attempt))
+    if expire_decision(root, state):
+        save(root / "state.json", state)
     if involvement.waiting(state):
         raise ValueError("A research decision is pending. Use drive --decide or change the involvement mode.")
     if not state["pending"] or request != state["pending"]["request_id"]:
@@ -964,7 +1076,7 @@ def submit(root, state, reply, origin="host submission"):
     research, checkpoint_only = research_policy.submission(state, state["pending"], response, origin)
     path = root / "response.json"
     if path.exists():
-        if read_record(path) != reply:
+        if not same_json(read_record(path), reply):
             raise ValueError("pending response differs from checkpoint")
     else:
         save(path, reply, compact=True)
@@ -975,7 +1087,8 @@ def submit(root, state, reply, origin="host submission"):
         query = call.get("input") if isinstance(call, dict) else None
         attempt_tool = state["pending"].get("recorded_attempts", {}).get("tool")
         recall_tool = attempt_tool or state["pending"].get("recorded_observations", {}).get("tool")
-        spec = capabilities(state).get(name) if isinstance(name, str) and name != recall_tool else None
+        offered = state["pending"].get("capabilities", {})
+        spec = capabilities(state, offered=offered).get(name) if isinstance(name, str) and name != recall_tool else None
         if recall_tool and name == recall_tool:
             record_query = isinstance(query, dict) and bool(query.keys() & {"records_page", "record"})
             try:
@@ -995,15 +1108,7 @@ def submit(root, state, reply, origin="host submission"):
                 check = dict(status="unresolved", detail=detail,
                              observation=observation, observation_replay=True)
         elif spec and isinstance(query, dict):
-            try:
-                observation = invoke(state, "capability", {"objective": state["objective"], "input": query}, spec["argv"])
-            except (OSError, ValueError, subprocess.SubprocessError) as exc:
-                reason = f"exit {exc.returncode}" if isinstance(exc, subprocess.CalledProcessError) else type(exc).__name__
-                check = {"status":"unresolved", "detail":f"Research tool {call['name']} failed ({reason}). Inspect the tool or change approach."}
-                if isinstance(exc, ResearchToolFailure):
-                    check["detail"] += " Tool-reported failure (unverified): " + exc.research_failure
-            else:
-                check = {"status":"unresolved", "detail":"Research tool returned an observation; submit a checked claim.", "observation":observation}
+            check = run_capability(root, state, request, name, spec, query)
         else:
             check = {"status":"unresolved", "detail":"Unavailable capability or invalid input."}
     elif checkpoint_only:
@@ -1138,6 +1243,8 @@ def main():
             direction = p.add_mutually_exclusive_group()
             direction.add_argument("--involvement", choices=involvement.MODES)
             direction.add_argument("--decide", nargs=2, metavar=("DECISION_ID", "CHOICE"))
+        if name == "status":
+            p.add_argument("--attempt", type=int, metavar="N", help="Read a committed certificate and its effective checker result")
         if name == "submit":
             p.add_argument("response", type=Path)
         if name in {"equip", "recheck", "check-claim"}:
@@ -1160,16 +1267,22 @@ def main():
         else:
             with path.open() as f:
                 state = restore_state(json.load(f))
+        if args.cmd == "status" and args.attempt is not None:
+            print(json.dumps(attempt_receipt(state, args.attempt), indent=2, ensure_ascii=False))
+            return
         if args.cmd == "check-claim":
             print(json.dumps(check_claim(root, state, args), indent=2, ensure_ascii=False))
             return
         checkpoint = root / "response.json"
-        if checkpoint.exists() and state["history"] and research_response(read_record(checkpoint)) == state["history"][-1]["response"]:
-            checkpoint.unlink()
+        if checkpoint.exists() and state["history"]:
+            saved = research_response(read_record(checkpoint))
+            attempt = committed_attempt(state, saved)
+            if attempt is not None and same_json(saved, state["history"][attempt - 1]["response"]):
+                checkpoint.unlink()
         result = None
         drive_due = True
         current = latest_check(state)
-        if expire_decision(root, state, current):
+        if args.cmd != "submit" and expire_decision(root, state, current):
             save(path, state)
         if args.cmd == "drive" and args.decide:
             recorded, drive_due = involvement.decide(state, *args.decide)
@@ -1220,7 +1333,9 @@ def main():
                 show_lesson(root, state, "milestone")
                 if state["status"] != "active":
                     show_lesson(root, state, "recap")
-            if involvement.waiting(state):
+            decision = involvement.waiting(state)
+            if (decision and decision["id"] == reply.get("request_id", "") + "-decision"
+                    and decision["basis"] == decision_basis(state, latest_check(state))):
                 result = None
         elif args.cmd == "report":
             print("# Investigation\n\n" + state["objective"])
@@ -1288,7 +1403,7 @@ def main():
         elif args.cmd == "recheck":
             cfg, cwd = equipped_configuration(args.config, state) if args.config else (state["config"], state["cwd"])
             replacing = args.config is not None and (
-                state["pending"] is not None or cfg != state["config"] or cwd != state["cwd"]
+                state["pending"] is not None or not same_json(cfg, state["config"]) or cwd != state["cwd"]
             )
             if not state["history"] or not cfg.get("verifier"):
                 raise ValueError("recheck requires a recorded candidate and configured verifier")

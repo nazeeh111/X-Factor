@@ -1,0 +1,8 @@
+{
+  "upstream_entrypoint": "methods.agents.section_writing_agent.SectionWritingAgent.run",
+  "transport": "native host response handed across the upstream OpenAI SDK boundary",
+  "logical_model_requests": 1,
+  "request_sha256": "d1cb70872b131d032619a7bdfebcff47977350f2d29a761b6c540ca286070837",
+  "response_sha256": "e150d416950b47011535d931ecc3470be2f0f6da2e0bba1085e280222218c1c6",
+  "draft_sha256": "e150d416950b47011535d931ecc3470be2f0f6da2e0bba1085e280222218c1c6"
+}

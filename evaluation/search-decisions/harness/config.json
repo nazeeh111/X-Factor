@@ -1,0 +1,17 @@
+{
+  "verifier": [
+    "python3",
+    "-B",
+    "adapter.py"
+  ],
+  "verifier_scope": "claim",
+  "evidence_files": [
+    "checker.py",
+    "adapter.py",
+    "measure.txt",
+    "objective.txt",
+    "reference.txt"
+  ],
+  "memory": false,
+  "live_research": true
+}

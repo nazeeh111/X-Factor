@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import stat
 import subprocess
 import sys
@@ -144,26 +145,91 @@ def draft_signals(text):
     return dict(format_signals=signals, format_signal_count=total) if total else {}
 
 
-def review_packet(path, snapshot, state, draft=None):
-    history = state["history"]
-    response = history[-1]["response"] if history else {}
-    if not response.get("claim") or response.get("certificate") is None:
-        raise ValueError("a committed candidate with a proposition and certificate is required")
-    files = state["config"].get("evidence_files", [])
-    root = xfactor.verification_root(state)
-    recorded = (xfactor.recorded_check(state) or {}).get("evidence_sha256")
-    draft_data = read_draft(draft) if draft is not None else None
+def read_claim_receipt(run, identifier):
+    if not re.fullmatch(r"[0-9a-f]{64}", identifier):
+        raise ValueError("--claim requires the 64-character receipt ID from claim-checks/ID.json")
     try:
-        evidence = xfactor.evidence_snapshot(root, files)
-        if recorded is not None and evidence != recorded:
-            raise ValueError("recorded evidence changed")
+        directory = os.open(run / "claim-checks", os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            fd = os.open(identifier + ".json", os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
+        finally:
+            os.close(directory)
+        with os.fdopen(fd, "rb") as source:
+            info = os.fstat(fd)
+            if not stat.S_ISREG(info.st_mode):
+                raise ValueError("expected a regular receipt")
+            return source.read(), (info.st_dev, info.st_ino, info.st_mtime_ns, info.st_ctime_ns)
+    except (OSError, ValueError) as exc:
+        raise ValueError("selected claim receipt is missing or unsafe; select a regular receipt in this run") from exc
+
+
+def selected_review(state, identifier, data):
+    try:
+        record = xfactor.decode_object(data)
+    except ValueError as exc:
+        raise ValueError("invalid selected claim receipt JSON; recheck the supplementary certificate") from exc
+    try:
+        # check-claim names the receipt by the objective, attempt, response and checker configuration.
+        binding = {key: value for key, value in record.items() if key not in {"check", "checked_at"}}
+        if hashlib.sha256(json.dumps(binding, sort_keys=True).encode()).hexdigest() != identifier:
+            raise ValueError("receipt ID does not match its contents")
+        attempt = record["attempt"]
+        if (record["scope"] != "supplementary claim" or record["objective"] != state["objective"]
+                or type(attempt) is not int or not 1 <= attempt <= len(state["history"])):
+            raise ValueError("receipt does not match the committed objective and attempt")
+        entry = state["history"][attempt - 1]
+        response = record["response"]
+        if (not isinstance(response["request_id"], str) or not response["request_id"]
+                or response["request_id"] != entry["response"]["request_id"] or response["certificate"] is None):
+            raise ValueError("receipt does not match the committed candidate")
+        check = record["check"]
+        proposition = check.get("verified_claim")
+        if not isinstance(check.get("detail"), str) or type(record["checked_at"]) not in (int, float):
+            raise ValueError("incomplete selected claim receipt; recheck the supplementary certificate")
+        if (check.get("status") not in practice.CHECKED or check.get("needs_recheck")
+                or not isinstance(proposition, str) or not proposition.strip()):
+            raise ValueError("selected claim was withdrawn; recheck the supplementary certificate")
+        files = record["config"]["evidence_files"]
+        hashes = check["evidence_sha256"]
+        if not isinstance(files, list) or not files or not isinstance(hashes, dict) or set(files) != set(hashes):
+            raise ValueError("registered inputs do not match the selected receipt; recheck the certificate")
+        packet = {
+            "objective": state["objective"],
+            "claim_receipt": {"id": identifier, "attempt": attempt},
+            "proposition_role": "claim_to_review",
+            "proposition": proposition,
+            "certificate": response["certificate"],
+            "sources": review_sources(dict(config=state["config"], history=[entry]), entry["response"]),
+        }
+        return packet, xfactor.verification_root(record), files, hashes
+    except (KeyError, TypeError, AttributeError) as exc:
+        raise ValueError("invalid selected claim receipt; recheck the supplementary certificate") from exc
+
+
+def review_packet(path, snapshot, state, draft=None, claim=None):
+    if claim is None:
+        history = state["history"]
+        response = history[-1]["response"] if history else {}
+        if not response.get("claim") or response.get("certificate") is None:
+            raise ValueError("a committed candidate with a proposition and certificate is required")
+        files = state["config"].get("evidence_files", [])
+        root = xfactor.verification_root(state)
+        recorded = (xfactor.recorded_check(state) or {}).get("evidence_sha256")
         packet = {
             "objective": state["objective"],
             "proposition": response["claim"],
             "certificate": response["certificate"],
             "sources": review_sources(state, response),
-            "evidence_sha256": evidence,
         }
+    else:
+        receipt = read_claim_receipt(path.parent, claim)
+        packet, root, files, recorded = selected_review(state, claim, receipt[0])
+    draft_data = read_draft(draft) if draft is not None else None
+    try:
+        evidence = xfactor.evidence_snapshot(root, files)
+        if recorded is not None and evidence != recorded:
+            raise ValueError("recorded evidence changed")
+        packet["evidence_sha256"] = evidence
         if draft is not None:
             text, digest, draft_identity = draft_data
             packet["draft"] = dict(text=text, sha256=digest, **draft_signals(text))
@@ -180,7 +246,12 @@ def review_packet(path, snapshot, state, draft=None):
         if xfactor.evidence_snapshot(root, files) != evidence or path.read_bytes() != snapshot:
             raise ValueError("snapshot changed")
     except (OSError, ValueError) as exc:
+        if claim is not None:
+            raise ValueError("selected review inputs are missing, out of scope, or changed; "
+                             "recheck the supplementary certificate and retry the export") from exc
         raise ValueError("review inputs are missing, out of scope, or changed; inspect the current run") from exc
+    if claim is not None and read_claim_receipt(path.parent, claim) != receipt:
+        raise ValueError("selected claim receipt changed during export; inspect the new receipt and retry")
     return dict(packet, basis=hashlib.sha256(canonical.encode("utf-8")).hexdigest())
 
 
@@ -249,14 +320,14 @@ def compare(state, check, basis, proposal):
     return dict(receipt, decision="accept_companion", certificate=proposal["certificate"])
 
 
-def run_pass(run, command, pace=None, proposal=None, draft=None):
+def run_pass(run, command, pace=None, proposal=None, draft=None, claim=None):
     # Engine state is published by atomic replacement. The drive lock can be
     # held across provider calls, so readers use the last committed snapshot.
     path = run / "state.json"
     snapshot = path.read_bytes()
     state = xfactor.restore_state(json.loads(snapshot))
     if command == "review":
-        return review_packet(path, snapshot, state, draft)
+        return review_packet(path, snapshot, state, draft, claim)
     check = xfactor.latest_check(state)
     if command == "learn":
         return learning_packet(state, check, pace)
@@ -300,6 +371,7 @@ def main():
         if name == "review":
             command.add_argument("--draft", type=Path, metavar="FILE",
                                  help="Attach an authorized UTF-8 .md/.txt/.tex scientific draft")
+            command.add_argument("--claim", metavar="RECEIPT_ID", help="Review one supplementary claim-check receipt")
         if name == "lesson":
             command.add_argument("--kind", choices=("milestone", "recap"), default="recap")
             command.add_argument("--attempt", type=int, help="Replay a particular committed attempt")
@@ -340,7 +412,8 @@ def main():
     if args.command == "check-simplification":
         proposal = (xfactor.parse(sys.stdin.buffer.read(xfactor.LIMIT + 1))
                     if str(args.proposal) == "-" else xfactor.read(args.proposal))
-    result = run_pass(args.run, args.command, getattr(args, "pace", None), proposal, getattr(args, "draft", None))
+    result = run_pass(args.run, args.command, getattr(args, "pace", None), proposal,
+                      getattr(args, "draft", None), getattr(args, "claim", None))
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
 

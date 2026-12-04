@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "release1_counts": [
+    5,
+    3
+  ],
+  "release2_counts": [
+    4,
+    4
+  ],
+  "release2_peak_ms": [
+    13.75,
+    12.75
+  ],
+  "unchanged_total_ticks": 560,
+  "drift_before_recheck": "unresolved",
+  "malformed_witness": "unresolved",
+  "deterministic_R2_export": true
+}

@@ -21,8 +21,9 @@ def check(packet):
     term = packet["response"].get("certificate")
     if not isinstance(term, str) or len(term) > 512:
         return {"status": "unresolved", "detail": "Expected a bounded proof term."}
-    tokens = re.findall(r"[^ ()]+|[()]", term)
-    if not tokens or set(tokens) - TOKENS:
+    tokens = re.findall(r"[^\s()]+|[()]", term)
+    body = tokens[2:] if tokens[:2] == ["by", "exact"] else tokens
+    if not body or set(body) - TOKENS:
         return {"status": "unresolved", "detail": "Proof term uses syntax outside the fixed proof vocabulary."}
 
     lean = lean_command()
@@ -39,7 +40,17 @@ def check(packet):
         r"'Chessboard.no_tiling' depends on axioms: \[([^\]]*)\]", checked.stdout.strip()
     )
     if checked.returncode or not axiom_report or checked.stderr:
-        return {"status": "unresolved", "detail": "Lean did not accept the proof with the expected axiom report."}
+        detail = "Lean did not accept the proof with the expected axiom report."
+        if checked.returncode:
+            # Return the argument and types, omitting Lean's location and other output.
+            mismatch = re.search(
+                r"\n  ([^\n]+)\nhas type\n  ([^\n]+)\nbut is expected to have type\n  ([^\n]+)",
+                checked.stdout,
+            )
+            if mismatch and "/" not in mismatch[0] and "\\" not in mismatch[0]:
+                detail = (f"Lean did not accept the proof. {mismatch[1]} has type "
+                          f"{mismatch[2]}, expected {mismatch[3]}.")[:400]
+        return {"status": "unresolved", "detail": detail}
     axioms = set(axiom_report[1].split(", "))
     if axioms - {"propext", "Quot.sound"}:
         return {"status": "unresolved", "detail": "The proof requires axioms outside the fixed policy."}

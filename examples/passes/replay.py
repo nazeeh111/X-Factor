@@ -34,10 +34,19 @@ def main():
         for name in ("config.json", "objective.txt", "Board.lean.in", "check.py", "lean-toolchain"):
             shutil.copyfile(EXAMPLE / name, fixture / name)
         run = Path(temp) / "run"
-        call("xfactor.py", "start", "--run", run, "--config", fixture / "config.json",
-             "--goal-file", fixture / "objective.txt")
-        request = call("xfactor.py", "next", run)
+        request = call("research", "--run", run, "--config", fixture / "config.json",
+                       "--goal-file", fixture / "objective.txt", "--learning", "off",
+                       "--involvement", "autonomous")
         reply = json.loads((EXAMPLE / "baseline.json").read_text(encoding="utf-8"))
+        rejected = call("xfactor.py", "submit", run, "-", payload=dict(
+            reply, request_id=request["request_id"], certificate="by exact nonzero (tiled_balance ds)",
+        ))
+        assert rejected["status"] == "unresolved"
+        assert "balance (cells ds) = 0" in rejected["detail"]
+        assert "expected balance (board otherDiagonal) = 0" in rejected["detail"]
+        assert len(rejected["detail"]) <= 400 and "/" not in rejected["detail"]
+        request = call("research", "--resume", run)
+        assert request["previous"][-1]["check"]["detail"] == rejected["detail"]
         reply["request_id"] = request["request_id"]
         baseline = call("xfactor.py", "submit", run, "-", payload=reply)
         assert baseline["status"] == "verified", baseline
@@ -61,6 +70,11 @@ def main():
         assert accepted["replacement_check"]["proof_complexity"]["value"] == 8
         assert accepted["baseline_check"]["verified_claim"] == accepted["replacement_check"]["verified_claim"]
         assert accepted["baseline_check"]["detail"] == accepted["replacement_check"]["detail"]
+        wrapped = check("by\n  exact\n    " + SIMPLER)
+        assert wrapped["decision"] == "accept_companion", wrapped
+        assert wrapped["replacement_check"]["proof_complexity"]["value"] == 10
+        assert wrapped["replacement_check"]["verified_claim"] == accepted["replacement_check"]["verified_claim"]
+        assert wrapped["replacement_check"]["detail"] == accepted["replacement_check"]["detail"]
         ill_typed = check("nonzero (tiled_balance ds)")
         assert ill_typed["decision"] == "retain"
         assert ill_typed["replacement_check"]["status"] == "unresolved"
@@ -68,6 +82,10 @@ def main():
         assert equally_long["decision"] == "retain"
         assert equally_long["replacement_check"]["status"] == "verified"
         assert check("by sorry")["decision"] == "retain"
+        for invalid in ("by exact", "by exact by exact " + SIMPLER, "by exact sorry"):
+            rejected = call(fixture / "check.py", payload=dict(objective=request["objective"],
+                            response={"certificate": invalid}))
+            assert rejected["status"] == "unresolved" and "vocabulary" in rejected["detail"]
         assert (run / "state.json").read_bytes() == checkpoint
 
         template = fixture / "Board.lean.in"
@@ -90,6 +108,7 @@ def main():
         assert "Lean did not accept" in counterexample["detail"]
         assert (run / "state.json").read_bytes() == checkpoint
         print("Verified both proof terms (15 → 8 tokens) and exercised all three learning paces.")
+        print("Resumed with the Lean type mismatch, corrected the proof, and checked the 10-token wrapped form.")
         print("Retained the original after invalid, equally long, out-of-vocabulary and stale proposals.")
         print("Lean rejected the adjacent-corner theorem. Run state stayed byte-identical.")
 

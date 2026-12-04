@@ -1,0 +1,118 @@
+{
+  "center_sha256": "cd8e9df690bba42ad76790f881f5455b5cdb3dc6c2a626fcfd69008c42bff944",
+  "shells": [
+    {
+      "distance": 0,
+      "count": 1,
+      "maximum": 2501739991269376,
+      "maximizers": 1,
+      "greater_than_center": 0,
+      "equal_to_center": 1,
+      "flipped_offsets": []
+    },
+    {
+      "distance": 1,
+      "count": 45,
+      "maximum": 2495141432524800,
+      "maximizers": 1,
+      "greater_than_center": 0,
+      "equal_to_center": 0,
+      "flipped_offsets": [
+        -22
+      ]
+    },
+    {
+      "distance": 2,
+      "count": 990,
+      "maximum": 2320899768320000,
+      "maximizers": 1,
+      "greater_than_center": 0,
+      "equal_to_center": 0,
+      "flipped_offsets": [
+        -22,
+        22
+      ]
+    },
+    {
+      "distance": 3,
+      "count": 14190,
+      "maximum": 2403474704695296,
+      "maximizers": 1,
+      "greater_than_center": 0,
+      "equal_to_center": 0,
+      "flipped_offsets": [
+        -22,
+        -13,
+        10
+      ]
+    },
+    {
+      "distance": 4,
+      "count": 148995,
+      "maximum": 2204745737437184,
+      "maximizers": 1,
+      "greater_than_center": 0,
+      "equal_to_center": 0,
+      "flipped_offsets": [
+        -22,
+        -13,
+        10,
+        18
+      ]
+    },
+    {
+      "distance": 5,
+      "count": 1221759,
+      "maximum": 1895930987020288,
+      "maximizers": 1,
+      "greater_than_center": 0,
+      "equal_to_center": 0,
+      "flipped_offsets": [
+        -22,
+        -13,
+        10,
+        18,
+        22
+      ]
+    },
+    {
+      "distance": 6,
+      "count": 8145060,
+      "maximum": 1855834795540480,
+      "maximizers": 1,
+      "greater_than_center": 0,
+      "equal_to_center": 0,
+      "flipped_offsets": [
+        -22,
+        -20,
+        -13,
+        -7,
+        3,
+        16
+      ]
+    },
+    {
+      "distance": 7,
+      "count": 45379620,
+      "maximum": 1947028372324352,
+      "maximizers": 1,
+      "greater_than_center": 0,
+      "equal_to_center": 0,
+      "flipped_offsets": [
+        -13,
+        -12,
+        -9,
+        -3,
+        0,
+        11,
+        14
+      ]
+    }
+  ],
+  "receipt_sha256": {
+    "modular-prefix.tsv": "b1586694aeca1ee88d0ae62d895f0abe868f427b19b7f3fb0d300f5fcce8b248",
+    "modular-suffix.tsv": "7f0e53663e1cd6bc4ce0390aa9cedc8e2c6be535f579ba66fa42ff5922c47b66",
+    "native-five-through-seven.json": "3329eef41d555bfb5d5bf653bf251aff8e15d1544e8340602ba47bada473e424",
+    "native-through-four.json": "727fe98144abd2ffcd7b5d9c7b38c40f2c49112c9e6520c8513615764b4e7093"
+  }
+}

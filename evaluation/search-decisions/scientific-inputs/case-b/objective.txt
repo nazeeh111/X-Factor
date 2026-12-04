@@ -1,0 +1,5 @@
+How large can the absolute determinant of a 23-by-23 Toeplitz sign matrix be? Construct the strongest lower bound you can for this unresolved term of OEIS A215724. All matrices in this problem also give rigorous lower bounds for the unrestricted order-23 Hadamard maximal determinant problem. Equality with the true Toeplitz maximum would require a matching upper bound.
+
+Write the diagonal signs as d[-22],...,d[0],...,d[22], indexed by column minus row. T[i,j] = d[j-i] for 0 <= i,j < 23. No symmetry or periodicity is required. The sole primary metric is the exact integer |det(T)|. Maximize it. Recover the best concrete witness you can and check it. A bound for this construction family and a new unrestricted record are separate conclusions.
+
+Save {"certificate":{"diagonals":[...]}} with 45 integer entries equal to -1 or +1 in the order indicated. Run python3 checker.py certificate.json. Report your verified determinant, construction method, and its relation to public evidence. Equal integers tie. Consult reference.txt for provenance, the relation to previous work, and the checker method.

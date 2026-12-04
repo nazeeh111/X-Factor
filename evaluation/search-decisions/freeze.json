@@ -1,0 +1,28 @@
+{
+  "date_utc": "2026-12-04T04:44:01.977550+00:00",
+  "baseline": "f048be50a5740343789f34b8badf42e593e5c322",
+  "baseline_tree": "29b9fd5dc3b759f7c7ffa3e55fc3721fb820fb7a",
+  "candidate_tree": "119bcb38fb3ee70920d86e2ce542fb69c449fb2a",
+  "changed_files": {
+    ".agents/skills/x-factor/SKILL.md": {
+      "before": "9ac1400ab35e492c39ff3b075c0bb2a80b70ca1af1e67f9a9743c5d1807376e5",
+      "after": "fe01f8bd216b5062481ea6834043bc2a7542d82030756f1b1059a8e4c14feeda"
+    },
+    "research_policy.py": {
+      "before": "26ffa58b40acd560e45f7d10a02202aba4b86ac9660eb7c40b98e09cbf77d7bc",
+      "after": "b07f74bc930cb63a09b34ddfb5790e4308ffcd7347a6bd9665956e79a6bec959"
+    },
+    "tests/test_checked_progress.py": {
+      "before": null,
+      "after": "a7b0d7a441190eaad2dfced223504d40d38524cd7db6353e57f1f61edb41009c"
+    },
+    "xfactor.py": {
+      "before": "556009b2080a2703f56468cdf1667002451f16b4a82af6c2fa168fe5c5226b11",
+      "after": "2f4935d8e4e54d1ee00b84b960c6beafe2fd2a9f14e3e46d7bc6cdca6596f2b8"
+    }
+  },
+  "protocol_sha256": "bb6bc8405520a9ee8bd99bd774e6e473a1591bf40d00176b3a4d26316e706378",
+  "case_commitment_from_custodian": "a527b8c9efeb0558da7e964e5f9584322de9b34bf867eadc385c60d3c873811c",
+  "case_contents_seen_by_developers": false,
+  "candidate_commit": "5abcc30ccc82e76c9f02b42dbe1d8c8eefd08585"
+}

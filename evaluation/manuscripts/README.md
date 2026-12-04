@@ -1,5 +1,7 @@
 # Manuscript writing comparison
 
+The [newer writer-choice comparison](writer-choice/README.md) holds the prior draft fixed and separates the evidence handoff from the section-writing prompt.
+
 Each row compares one frozen results section per arm.
 
 | Case | X Factor | PaperOrchestra |

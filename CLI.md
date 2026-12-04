@@ -38,6 +38,14 @@ The verifier receives the original objective and response and returns a JSON obj
 
 The optional `--codex` adapter needs a separately working, signed-in Codex CLI. `--mailbox DIR` instead waits for replies from a connected host on the existing file adapter. The CLI help and [adapter source](integrations/mailbox.py) show these interfaces. A native chat requires neither adapter.
 
+When a primary verifier can score feasible candidates in exact integer or rational units, it can include an optional `progress_metric` in its verdict:
+
+```json
+{"name":"absolute residual","scope":"registered calibration on integer settings","direction":"min","value":5}
+```
+
+Register the checker and its inputs in `evidence_files`. Use `min` or `max` and specify the feasible set and assumptions in `scope`. The next packet’s `checked_progress` locates the best comparable primary certificate and shows how the latest attempt compares. A changed checker, changed inputs, or different assumptions can invalidate the comparison. Supplementary claims remain available separately. For a fraction use a value such as `{"numerator":7,"denominator":11}` with integer fields and a positive denominator. Comparisons use exact arithmetic even when two values round to the same floating-point number.
+
 If a different checker can establish a narrower result, attach that result to the saved attempt. A trusted config supplies `verifier` and its relative `evidence_files`, including the checker and the data it uses. The proof JSON contains the attempt's `request_id` and the checker's `certificate` payload.
 
 ```sh
@@ -97,6 +105,10 @@ Live follow-ups may retrieve a recent supplementary check whose claim matches th
 ## Recovery, evidence and isolation
 
 The driver commits a pending response before it invokes the checker. After an interruption, `drive` recovers the committed answer. The 1 MiB limit applies when a reply arrives. A saved response can be larger because an earlier release indented the JSON or the engine added the request ID. Resume accepts those saved responses and retries the independent check with the original certificate. If the model was interrupted before returning it, another call may be necessary; adapters can use the stable request ID for idempotency. An ordinary nonzero model exit or malformed answer consumes an attempt and leaves a bounded copy of adapter stdout. A temporary exit of 75 or timeout keeps the request pending.
+
+A retry of a committed scientific reply retrieves its effective assessment by request ID without appending another attempt or invoking the verifier. Changing a scientific field under that ID is a conflict, including changing an integer to a Boolean. Rechecks and new research requests can deliberately repeat a measurement. If further search leaves the strongest witness unchanged, use `python3 xfactor.py status RUN --attempt N` to retrieve its exact certificate and current assessment without spending a round or invoking the verifier. The receipt labels current, stale, superseded, or unregistered evidence. Record new search limits or verify a new exclusion separately.
+
+For a configured tool that makes a deposit, creates a job, or otherwise changes an external system, set `"delivery": "at_most_once"` in that capability. Put the destination and immutable artifact identity in the tool input. X Factor records its intent before invoking the command. Repeating the same tool and input within that run reuses a returned observation. An interruption with no saved return produces `needs_reconciliation` and an `operation_id`. Use an authorized read-only lookup at the destination to learn what actually happened. Every configured capability receives `X_FACTOR_OPERATION_ID` in its environment so a cooperating receiver can record the same identifier. Separate runs and calls made outside the framework have their own delivery semantics. Verification commands should be safe to repeat.
 
 Use `python3 xfactor.py equip RUN --config FILE` to attach a reviewed verifier or replace a trusted configuration. Retain settings such as the live-research policy and selected tools. A pending request can be invalidated, so retrieve the current request ID after equipping. Use `recheck RUN` to verify the latest saved certificate without another model call. Declared evidence files are hashed before and after verification. A changed or missing tracked input withdraws current verification credit until recheck. When files remain readable, the stale verdict names up to eight changed inputs and reports the total. After a recheck changes a recent candidate’s verdict, statement, scope or registered inputs, the next model packet links its current and historical assessments under `previous[].revised_from`.
 

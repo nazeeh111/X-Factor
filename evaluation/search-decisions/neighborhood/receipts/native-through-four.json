@@ -1,0 +1,12 @@
+{
+  "status": "verified",
+  "detail": "Exhaustive prime-field replay passed all populations, maxima, multiplicities, comparisons and signed diagonal offsets.",
+  "verified_claim": "The pinned order-23 Toeplitz sign witness is the unique absolute-determinant maximizer in its radius-four diagonal-sign Hamming ball. All 164220 distinct noncenter assignments have smaller absolute determinant. The maxima at exact distances zero through four are 2501739991269376, 2495141432524800, 2320899768320000, 2403474704695296, 2204745737437184.",
+  "evidence_sha256": {
+    "objective.txt": "8a831de9b8220a16e048cd2ab5ee4a647035f1bf4d5f70e0a5a4eda32e86802c",
+    "center.json": "cd8e9df690bba42ad76790f881f5455b5cdb3dc6c2a626fcfd69008c42bff944",
+    "census.cpp": "da1427d90f482c751c305e12e12efaa6105e5c34e1214646f140edfba4eb703f",
+    "modular.cpp": "7fb7f4242ce300293ec00f9f6c3193d5e6df8f09acda1ef26656ae8a2a09810d",
+    "verify.py": "2bac5264fc608bbf1cc6dbfc245ef365e78fd750d9f61062ce7a2f2d4f76f233"
+  }
+}

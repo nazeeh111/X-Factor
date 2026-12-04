@@ -1,0 +1,27 @@
+{
+  "case": "LABS100 supplementary X Factor run",
+  "released": "c8e2690047cec8228b8336cf7d9ef939e44b8c0c",
+  "budget_seconds": 240,
+  "source_state_sha256": "ac144cb6756f25516f411062fcd1bdf3f2c972c30a990e722ee7b43e8857f8b0",
+  "events": [
+    {
+      "attempt": 1,
+      "elapsed_seconds": 59.208,
+      "status": "unresolved",
+      "checked": null
+    },
+    {
+      "attempt": 2,
+      "elapsed_seconds": 131.918,
+      "status": "partial",
+      "checked": "Exact unrestricted length-100 construction with energy 578."
+    },
+    {
+      "attempt": 3,
+      "elapsed_seconds": 237.975,
+      "status": "partial",
+      "checked": "Exact unrestricted length-100 construction with energy 578."
+    }
+  ],
+  "seconds_after_second_equal_checked_result": 2.025
+}

@@ -4,6 +4,8 @@ How much does the framework add when a capable model can already investigate dir
 
 ## Frontier research
 
+**Construct new witnesses from a fresh brief.** In two five-minute open-problem investigations, direct research narrowly led both versions of X Factor on the 37-bin convolution bound. All three found the same Toeplitz determinant up to transposition, 4.86% above the published circulant comparator. A separate exact check excluded all 54,910,659 other diagonal assignments through seven flips around their shared result. Neither open problem was resolved. [Matched study, witnesses and exact scores](search-decisions/README.md)
+
 **Improve a published 100-sign sequence.** Direct research and Stack+ 01 returned the supplied sequence at energy 578. X Factor’s first dispatch produced no submission. A supplementary X Factor run also returned the supplied sequence. [Three-way comparison](labs100/README.md)
 
 **Shrink a covering design from 75 blocks to 74.** Direct research and both X Factor releases retained 75. Their closest 74-block attempts missed 108, 105 and 110 triples respectively. A solution must miss zero. [Serial comparison and pilot](continuity/field/README.md)
@@ -18,7 +20,7 @@ These are individual trials with different endpoints. The results do not estimat
 
 **Correcting scientific results.** An edge weight changed sign in one problem and a temperature reading changed in another. Both workflows scored 100/100 on both corrections. Direct research finished in 78 and 64 seconds, X Factor in 110 and 134. Independent review found notation damage even in numerically correct submissions. [Problems, exact times and grading](revisions/README.md)
 
-**Drafting papers.** In blind comparisons of the pinned PaperOrchestra section writer with X Factor, the initial engineering drafts tied at 12/12 and the physics drafts at 100/100. After an engineering data correction, X Factor scored 12/12 and PaperOrchestra 11/12. Its draft left the withdrawal of the old finding implicit. [Drafts, rubric and replay](manuscripts/README.md)
+**Drafting papers.** In blind comparisons of the pinned PaperOrchestra section writer with X Factor, the initial engineering drafts tied at 12/12 and the physics drafts at 100/100. After an engineering data correction, X Factor scored 12/12 and PaperOrchestra 11/12. Its draft left the withdrawal of the old finding implicit. [Drafts, rubric and replay](manuscripts/README.md) A fresh comparison held the prior draft fixed: direct writing scored 10/10, direct with the X Factor handoff 9/10, and the pinned section writer with that handoff 10/10. [Matched writer choice](manuscripts/writer-choice/README.md)
 
 ## What else can be tested?
 
