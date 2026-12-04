@@ -1,6 +1,6 @@
 # Research benchmarks
 
-**In three minutes, X Factor found the unique optimum among 551 trillion feasible experimental designs.** Direct research found the same design under the same budget. An independent exact calculation established optimality after the submissions were sealed. On the companion network problem, direct research finished three cost units ahead. [Constructive benchmark and optimality proof](constructive-search/README.md)
+Compare the verified result first. The frontier trials below separate new bounds from previously known results. The recovery trials check what a second researcher can reproduce.
 
 ## X-DiscoveryBench
 
@@ -19,6 +19,10 @@ X Factor’s 85-flip proof ruled out the largest family of extensions in these t
 ## X-HarnessBench
 
 Can a fresh session finish an interrupted investigation after a measurement changes? Across two model versions, X Factor and direct research each recovered the full answer within 90 seconds. Both found **18,225 compatible histograms**, the sharp range **58–68**, and all 17 conditional rows. The complete answers survived the handoff. One direct successor’s missing closing receipt leaves its final evidence bundle unconfirmed. [Recovery results and independent checks](discovery-and-transfer/README.md#x-harnessbench)
+
+## Constructive search
+
+**In three minutes, X Factor found the unique optimum among 551 trillion feasible experimental designs.** Direct research found the same design under the same budget. An independent exact calculation established optimality after the submissions were sealed. On the companion network problem, direct research finished three cost units ahead. [Constructive benchmark and optimality proof](constructive-search/README.md)
 
 ## Context efficiency
 

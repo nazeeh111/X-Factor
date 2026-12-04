@@ -64,11 +64,11 @@ def checkpoint(run, claim, selected_attempt=None, legacy_basis=None):
 
     if claim:
         record = f"claim-checks/{claim}.json"
-        receipt = xfactor.read_record(run / record)
-        if receipt["objective"] != state["objective"] or not xfactor.claim_check_current(receipt):
+        data, _ = xfactor.read_claim_receipt(run, claim)
+        receipt = xfactor.decode_claim_receipt(state, claim, data)
+        if not xfactor.claim_check_current(receipt):
             raise ValueError("The selected supplementary evidence needs rechecking.")
-        if receipt["check"]["status"] in CHECKED:
-            return basis_for(receipt["attempt"], record, receipt["response"], receipt["check"])
+        return basis_for(receipt["attempt"], record, receipt["response"], receipt["check"])
     else:
         history = state["history"]
         if selected_attempt is not None and not 1 <= selected_attempt <= len(history):

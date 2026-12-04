@@ -149,20 +149,20 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
     supplementary = []
     snapshots = []
     for receipt in receipts:
-        data = receipt.read_bytes()
-        record = json.loads(data)
+        try:
+            receipt_snapshot = xfactor.read_claim_receipt(run, receipt.stem)
+            record = xfactor.decode_claim_receipt(state, receipt.stem, receipt_snapshot[0])
+        except ValueError as exc:
+            raise ValueError(f"{receipt.name}: {exc}") from exc
         attempt = record["attempt"]
         submitted = record["response"]
-        if (record["objective"] != state["objective"] or not 1 <= attempt <= len(history)
-                or submitted["request_id"] != history[attempt - 1]["response"]["request_id"]):
-            raise ValueError("supplementary receipt does not match the committed run: " + receipt.name)
         current = xfactor.claim_check_current(record)
         scoped = record["check"] if current else {"status": "unresolved", "needs_recheck": True, "detail": ""}
         entry = finding(scoped, submitted, dict(path=receipt.relative_to(run).as_posix(), attempt=attempt,
                                                 request_id=submitted["request_id"]), role="supplementary")
         entry["source_ids"] = refs(history[attempt - 1]["response"].get("sources", []))
         supplementary.append(entry)
-        snapshots.append((receipt, data, record, current))
+        snapshots.append((receipt.stem, receipt_snapshot, record, current))
 
     progress = xfactor.checked_progress(state)
     best = None
@@ -268,8 +268,9 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
             "A selected prior finding describes the saved checker result for its own attempt. "
             "Establish any relationship to the primary finding from the underlying evidence.")
     if (xfactor.latest_check(state) != check or xfactor.checked_progress(state) != progress
-            or any(receipt.read_bytes() != data or xfactor.claim_check_current(record) != current
-                   for receipt, data, record, current in snapshots)
+            or any(xfactor.read_claim_receipt(run, identifier) != receipt
+                   or xfactor.claim_check_current(record) != current
+                   for identifier, receipt, record, current in snapshots)
             or sorted((run / "claim-checks").glob("*.json")) != receipts
             or path.read_bytes() != snapshot):
         raise ValueError("run or evidence changed during export; retry on the current snapshot")

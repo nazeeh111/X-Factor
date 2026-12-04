@@ -195,6 +195,69 @@ class OptionalPasses(unittest.TestCase):
             self.assertEqual(rejected.stdout, "")
 
 
+class RetainedReviewEvidence(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.directory = Path(temporary.name)
+        self.root = self.directory / "evidence"
+        self.root.mkdir()
+        self.sample = self.root / "measurement.csv"
+        self.calibration = self.root / "calibration.json"
+        self.sample.write_bytes(b"volume_ml\n250\n")
+        self.calibration.write_bytes(b'{"density_g_per_ml":0.8}\n')
+        state = {
+            "objective": "Determine the mass of the measured liquid.",
+            "cwd": str(self.directory),
+            "config": {"evidence_root": "evidence", "evidence_files": [self.sample.name, self.calibration.name]},
+            "history": [{"response": {"claim": "The mass is 200 g.", "certificate": 200}, "check": {}}],
+        }
+        passes.xfactor.save(self.directory / "state.json", state)
+        self.packet = passes.run_pass(self.directory, "review")
+        self.packet_file = self.directory / "review.json"
+        self.write_packet(self.packet)
+        (self.directory / "state.json").unlink()
+
+    def write_packet(self, packet):
+        self.packet_file.write_text(json.dumps(packet), encoding="utf-8")
+
+    def test_cli_matches_only_when_all_registered_bytes_are_available(self):
+        argv = [sys.executable, str(Path(passes.__file__)), "check-review-evidence",
+                self.packet_file, self.root]
+        before = {path: path.read_bytes() for path in (self.sample, self.calibration, self.packet_file)}
+        result = subprocess.check_output(argv, text=True, timeout=5)
+        self.assertEqual(json.loads(result), {"result": "match", "scope": "registered evidence byte consistency",
+                                             "basis": self.packet["basis"], "files_checked": 2})
+        self.assertEqual({path: path.read_bytes() for path in before}, before)
+        self.calibration.write_bytes(b'{"density_g_per_ml":0.9}\n')
+        failed = subprocess.run(argv, text=True, capture_output=True, timeout=5)
+        self.assertEqual(failed.returncode, 1)
+        self.assertEqual(failed.stdout, "")
+        self.assertIn("SHA-256 mismatch for: 'calibration.json'", failed.stderr)
+        self.calibration.unlink()
+        failed = subprocess.run(argv, text=True, capture_output=True, timeout=5)
+        self.assertEqual(failed.returncode, 1)
+        self.assertIn("missing or out-of-directory verification input: calibration.json", failed.stderr)
+
+    def test_refuses_empty_malformed_and_trimmed_manifests(self):
+        for manifest, message in (
+            ({}, "nonempty registered"),
+            ({self.sample.name: "wrong digest"}, "invalid path or SHA-256"),
+            ({self.sample.name: self.packet["evidence_sha256"][self.sample.name]}, "basis does not match"),
+        ):
+            with self.subTest(manifest=manifest):
+                self.write_packet(dict(self.packet, evidence_sha256=manifest))
+                with self.assertRaisesRegex(ValueError, message):
+                    passes.check_review_evidence(self.packet_file, self.root)
+
+    def test_supplied_root_uses_the_registered_path_boundary(self):
+        outside = self.directory / self.calibration.name
+        self.calibration.rename(outside)
+        self.calibration.symlink_to(outside)
+        with self.assertRaisesRegex(ValueError, "out-of-directory verification input: calibration.json"):
+            passes.check_review_evidence(self.packet_file, self.root)
+
+
 class ScientificDraftReview(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()

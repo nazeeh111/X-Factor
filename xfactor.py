@@ -410,38 +410,12 @@ def related_claim_checks(path, peer, query):
     from integrations.prior_findings import terms
 
     for source in recent_claim_checks(path.parent / "claim-checks"):
-        if source.is_symlink():
-            continue
         try:
-            record = read_record(source)
-            if record["scope"] != "supplementary claim" or record["objective"] != peer["objective"]:
-                continue
-            attempt = record["attempt"]
-            if type(attempt) is not int or not 1 <= attempt <= len(peer["history"]):
-                continue
-            response = record["response"]
-            if ("certificate" not in response
-                    or response["request_id"] != peer["history"][attempt - 1]["response"]["request_id"]):
-                continue
-            check = record["check"]
-            claim = check["verified_claim"]
-            if (check["status"] not in {"partial", "conditional", "verified"}
-                    or not isinstance(check["detail"], str)
-                    or not isinstance(claim, str) or not claim.strip()
-                    or type(record["checked_at"]) not in (int, float)):
-                continue
+            data, _ = read_claim_receipt(path.parent, source.stem)
+            record = decode_claim_receipt(peer, source.stem, data)
+            claim = record["check"]["verified_claim"]
             shared = query.intersection(terms(claim[:800]))
-            if not shared:
-                continue
-            binding = {k: v for k, v in record.items() if k not in ("check", "checked_at")}
-            digest = hashlib.sha256(json.dumps(binding, sort_keys=True).encode()).hexdigest()
-            if digest != source.stem:
-                continue
-            hashes = check["evidence_sha256"]
-            files = record["config"]["evidence_files"]
-            if not isinstance(hashes, dict) or not isinstance(files, list) or not files or set(hashes) != set(files):
-                continue
-            if claim_check_current(record):
+            if shared and claim_check_current(record):
                 yield shared, source, record
         except (AttributeError, KeyError, OSError, TypeError, ValueError, RecursionError):
             continue
@@ -598,7 +572,8 @@ def run_capability(root, state, request, name, spec, query):
 
 def unchanged_finding(previous, current):
     limited = current["status"] in {"partial", "conditional"} or current.get("verifier_scope") == "claim"
-    if not limited or current["status"] != previous["status"]:
+    if (not limited or current["status"] != previous["status"]
+            or current.get("needs_recheck") or previous.get("needs_recheck")):
         return False
     if not current.get("verified_claim"):
         return current == previous
@@ -840,6 +815,34 @@ def recent_checks(state, saved_check=None, snapshots=None):
     return recent
 
 
+def reframe_attempts(state, recent, saved_check, snapshots):
+    if len(recent) < 2 or recent[-1]["check"]["status"] == "unresolved":
+        return None
+    history = state["history"]
+    latest = len(history)
+    prior = latest - 1
+    answers = state.get("operator_decisions", {})
+    decision_attempt = max((answer["attempt"] for answer in answers.values()), default=0)
+    # Only successful reads of an existing record are transparent to this comparison.
+    while prior > decision_attempt:
+        entry = history[prior - 1]
+        check = entry["check"]
+        if not ("tool_call" in entry["response"] and check.get("observation_replay") is True
+                and "observation" in check and not entry.get("research")
+                and "brief" not in entry["response"]):
+            break
+        prior -= 1
+    if prior <= decision_attempt:
+        return None
+    if prior == latest - 1:
+        previous = recent[-2]["check"]
+    else:
+        previous = effective_attempt_check(state, prior, *saved_check(prior), snapshots)
+    if unchanged_finding(previous, recent[-1]["check"]):
+        return [prior, latest]
+    return None
+
+
 def history_context(root, state, snapshots):
     history = state["history"]
     saved_check = attempt_checks(state)
@@ -862,14 +865,16 @@ def history_context(root, state, snapshots):
             retained.append(dict(attempt=attempt, historical_status=check["status"], finding=finding))
         if len(retained) == 3:
             break
-    return recent, earlier, retained, progress_context(root, state, saved_check, snapshots)
+    progress = progress_context(root, state, saved_check, snapshots)
+    reframe = reframe_attempts(state, recent, saved_check, snapshots)
+    return recent, earlier, retained, progress, reframe
 
 
 def outdated_packet(state, recorded):
     packet = state["pending"]
     if not packet:
         return False
-    recent, earlier, retained, progress = recorded
+    recent, earlier, retained, progress, reframe = recorded
     previous = packet.get("previous", [])
     prior = state.get("preflight", {}).get("check")
     if prior and packet.get("prior_recheck", {}).get("check") != current_evidence(prior, state):
@@ -880,6 +885,7 @@ def outdated_packet(state, recorded):
             or [(r["check"], r.get("revised_from"), r.get("historical_check")) for r in previous]
             != [(r["check"], r.get("revised_from"), r.get("historical_check")) for r in recent]
             or any(packet.get(key) != progress.get(key) for key in ("checked_progress", "recheck_candidate"))
+            or packet.get("reframe", {}).get("attempts") != reframe
             or packet.get("earlier", []) != earlier
             or packet.get("earlier_evidence_to_revalidate", []) != retained
             or packet.get("recorded_attempts", {}).get("latest_attempt") != observations.latest_record(state["history"])
@@ -899,9 +905,9 @@ def prompt(root, state):
         save(root / "state.json", state)
     snapshots = {}
     recorded = history_context(root, state, snapshots)
-    recent, earlier, retained, progress = recorded
+    recent, earlier, retained, progress, reframe = recorded
     refreshing = (outdated_packet(state, recorded) and not (root / "response.json").exists())
-    scoped = claim_check_previews(root, snapshots)
+    scoped = claim_check_previews(root, state, snapshots)
     live = state["config"].get("live_research") is True
     if live:
         # Related evidence can drift or become private while this request is pending.
@@ -934,8 +940,7 @@ def prompt(root, state):
                     and not item["check"].get("research_checkpoint")
                     for entry, item in zip(history[-2:], recent[-2:]))):
         strategy = "Identify what defeated the last attempts. Test a different premise on the smallest case where the routes predict different outcomes."
-    plateau = len(recent) >= 2 and unchanged_finding(recent[-2]["check"], recent[-1]["check"])
-    if plateau:
+    if reframe:
         strategy = ("Both checks stopped at the same result. Find what all tried candidates share. "
                     "Try breaking that restriction, or prove what it prevents under the original assumptions.")
     revision = len(state.get("configuration_history", []))
@@ -952,10 +957,10 @@ def prompt(root, state):
     if packet_scope(state):
         packet["verifier_scope"] = "claim"
         packet["instructions"] += " This checker verifies a subclaim. Identify what remains for the original objective and seek a check covering it."
-    if plateau:
+    if reframe:
         packet["reframe"] = {
             "objective": state["objective"],
-            "attempts": [len(history) - 1, len(history)],
+            "attempts": reframe,
             "checked_scope": recent[-1]["check"].get("verified_claim") or recent[-1]["check"]["detail"],
             "question": "Which small case distinguishes a restriction of the method from a restriction of the problem? Run that test and use its outcome.",
         }
@@ -1035,6 +1040,61 @@ def verify(state, response):
     return check
 
 
+def read_claim_receipt(run, identifier):
+    if not re.fullmatch(r"[0-9a-f]{64}", identifier):
+        raise ValueError("Select the 64-character receipt ID from claim-checks/ID.json")
+    try:
+        directory = os.open(run / "claim-checks", os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            fd = os.open(identifier + ".json", os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
+        finally:
+            os.close(directory)
+        with os.fdopen(fd, "rb") as source:
+            info = os.fstat(fd)
+            if not stat.S_ISREG(info.st_mode):
+                raise ValueError("expected a regular receipt")
+            return source.read(), (info.st_dev, info.st_ino, info.st_mtime_ns, info.st_ctime_ns)
+    except (OSError, ValueError) as exc:
+        raise ValueError("selected claim receipt is missing or unsafe; select a regular receipt in this run") from exc
+
+
+def claim_receipt_id(record):
+    # Preserve the original identifier across rechecks of the same certificate.
+    binding = {key: value for key, value in record.items() if key not in {"check", "checked_at"}}
+    return hashlib.sha256(json.dumps(binding, sort_keys=True).encode()).hexdigest()
+
+
+def decode_claim_receipt(state, identifier, data):
+    record = decode_object(data)
+    try:
+        if claim_receipt_id(record) != identifier:
+            raise ValueError("receipt ID does not match its contents")
+        attempt = record["attempt"]
+        if (record["scope"] != "supplementary claim" or record["objective"] != state["objective"]
+                or type(attempt) is not int or not 1 <= attempt <= len(state["history"])):
+            raise ValueError("receipt does not match the committed objective and attempt")
+        response = record["response"]
+        request_id = response["request_id"]
+        if (not isinstance(request_id, str) or not request_id
+                or request_id != state["history"][attempt - 1]["response"]["request_id"]
+                or response["certificate"] is None):
+            raise ValueError("receipt does not match the committed candidate")
+        check = record["check"]
+        proposition = check.get("verified_claim")
+        if not isinstance(check.get("detail"), str) or type(record["checked_at"]) not in (int, float):
+            raise ValueError("incomplete selected claim receipt; recheck the supplementary certificate")
+        if (check.get("status") not in {"verified", "partial", "conditional"} or check.get("needs_recheck")
+                or not isinstance(proposition, str) or not proposition.strip()):
+            raise ValueError("selected claim was withdrawn; recheck the supplementary certificate")
+        files = record["config"]["evidence_files"]
+        hashes = check["evidence_sha256"]
+        if not isinstance(files, list) or not files or not isinstance(hashes, dict) or set(files) != set(hashes):
+            raise ValueError("registered inputs do not match the selected receipt; recheck the certificate")
+    except (KeyError, TypeError, AttributeError) as exc:
+        raise ValueError("invalid selected claim receipt; recheck the supplementary certificate") from exc
+    return record
+
+
 def claim_check_current(record, snapshots=None):
     check = record["check"]
     return isinstance(check.get("evidence_sha256"), dict) and current_evidence(check, record, snapshots) is check
@@ -1067,12 +1127,17 @@ def check_claim(root, state, args):
     response = dict(request_id=request_id, certificate=submission["certificate"])
     record = dict(scope="supplementary claim", attempt=args.attempt, objective=state["objective"],
                   cwd=cwd, config=config, response=response)
-    identifier = hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()
+    identifier = claim_receipt_id(record)
     path = root / "claim-checks" / f"{identifier}.json"
     if path.exists():
-        saved = read_record(path)
-        if all(same_json(saved[key], value) for key, value in record.items()) and claim_check_current(saved):
-            return dict(saved, source=str(path))
+        data, _ = read_claim_receipt(root, identifier)
+        try:
+            saved = decode_claim_receipt(state, identifier, data)
+        except ValueError:
+            pass  # Rebuild an invalid receipt with the original trusted checker.
+        else:
+            if claim_check_current(saved):
+                return dict(saved, source=str(path))
 
     check = verify(record, response)
     claim = check.get("verified_claim")
@@ -1084,7 +1149,7 @@ def check_claim(root, state, args):
     return dict(record, source=str(path))
 
 
-def claim_check_previews(root, snapshots=None):
+def claim_check_previews(root, state, snapshots=None):
     sources = sorted((root / "claim-checks").glob("*.json"),
                      key=lambda path: (path.stat().st_mtime_ns, path.name), reverse=True)
     if not sources:
@@ -1093,7 +1158,11 @@ def claim_check_previews(root, snapshots=None):
         snapshots = {}
     recent = []
     for path in sources[:6]:
-        record = read_record(path)
+        try:
+            data, _ = read_claim_receipt(root, path.stem)
+            record = decode_claim_receipt(state, path.stem, data)
+        except (ValueError, RecursionError):
+            continue
         check = record["check"]
         item = dict(scope=record["scope"], attempt=record["attempt"],
                     request_id=record["response"]["request_id"], source=str(path))
@@ -1507,7 +1576,7 @@ def main(argv=None):
                     print("\nRecorded checker statement: " + statement)
                 if record["check"].get("verifier_scope") == "claim":
                     print("Verification scope: subclaim.")
-            scoped = claim_check_previews(root).get("supplementary_checks")
+            scoped = claim_check_previews(root, state).get("supplementary_checks")
             if scoped:
                 print(f"\n## Supplementary claim checks ({scoped['count']})")
                 for item in scoped["recent"]:
@@ -1589,7 +1658,7 @@ def main(argv=None):
                               steps=state["steps"], decision={key: decision[key] for key in ("id", "question", "choices")})
             else:
                 result = dict(run=str(root), status=state["status"], completed=len(state["history"]),
-                              steps=state["steps"], latest=latest_check(state, snapshots), **claim_check_previews(root, snapshots))
+                              steps=state["steps"], latest=latest_check(state, snapshots), **claim_check_previews(root, state, snapshots))
         if args.cmd == "status" or (args.cmd in {"submit", "drive", "next"} and state["status"] != "active"):
             result.update(progress_context(root, state, snapshots=snapshots))
             if "latest" in result and args.cmd in {"drive", "next", "status"}:
