@@ -433,7 +433,7 @@ def context(root, state):
         return []
     if state["config"].get("live_research") is True:
         from integrations.prior_findings import related_findings
-        return related_findings(peer_records(root), state["objective"], related_claim_checks)
+        return related_findings(peer_records(root), state["objective"], related_claim_checks, attempt_receipt)
     terms = set(re.findall(r"\w{4,}", state["objective"].lower()))
     found = []
     for path, peer in peer_records(root):
