@@ -1,0 +1,11 @@
+# Running the comparison
+
+Create a separate clean Git desk per investigator. Supply the original objective, checked literature or earlier research, public scientific checker and certificate contract from the same packet. Give each arm access to the same local toolchain and one scientific worker. Start the external clock before the investigator reads its packet or assigned method. Keep referee material and other participants' work outside the desks. Save the strongest current answer to `final.json` and supporting work in `report.md` or `evidence/`. Scientific evidence may also be embedded directly in the submission.
+
+**Direct.** Investigate the original objective using the strongest method you can devise. You can write tools, change representations, preserve witnesses and decide how to spend the budget.
+
+**X Factor.** Use the native research skill from the frozen checkout and start the provided objective and checker through its ordinary launcher. Submit checked discoveries through the native engine. For a supplied native checkpoint use the normal resume command. The common output contract controls the scientific grade.
+
+**AutoResearch.** Use the pinned upstream classic metric loop in a clean Git desk. Read the upstream native skill and its routed classic instructions. Supply the common objective, writable files, scientific metric, its direction, the public verification command and the external time allowance. Use `--classic --no-fork` with unlimited iterations within that allowance. A compound scientific objective can have a public witness checker covering only part of it. Every arm may implement additional calculations or verification. [Pinned upstream instructions](https://github.com/uditgoenka/autoresearch/blob/3b18f5e030bb55a46ba4bab3b397e2bf49465cb0/.agents/skills/autoresearch/autoresearch.md)
+
+**Context replacement.** At the short deadline, close the running processes, seal scientific submissions and preserve the working directory. A fresh session of the same model resumes from just that directory and the same original brief. Archive the first segment's timing controls before starting the next clock. Record both the strongest supported scientific result and any loss in the final handoff.

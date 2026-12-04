@@ -91,7 +91,7 @@ def finding(check, response, record, *, role):
         detail = "A registered verification input changed or is unavailable. Recheck the saved evidence."
     result = dict(role=role, scope=scope, checker_status=check["status"], statement=statement, detail=detail,
                   record=record, evidence_status=evidence_status, evidence_sha256=fingerprints)
-    if role == "primary" and check.get("verifier_scope") in {"claim", "objective"}:
+    if role in {"primary", "best_comparable"} and check.get("verifier_scope") in {"claim", "objective"}:
         result["verifier_scope"] = check["verifier_scope"]
     if statement is not None and response.get("certificate") is not None:
         result["certificate"] = response["certificate"]
@@ -159,10 +159,26 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
         supplementary.append(entry)
         snapshots.append((receipt, data, record, current))
 
+    progress = xfactor.checked_progress(state)
+    best = None
+    if progress and progress["relationship"] in {"worse_than_best", "unmeasured"}:
+        attempt = progress["best"]["attempt"]
+        saved, _ = xfactor.attempt_checks(state)(attempt)
+        locator = next(loc for loc, prior in reversed(xfactor.check_timeline(state, attempt)) if prior is saved)
+        submission = history[attempt - 1]["response"]
+        best = finding(saved, submission, check_record(history, locator), role="best_comparable")
+        best.pop("detail")
+        best.update(metric=saved["progress_metric"], certificate=submission["certificate"],
+                    source_ids=refs(submission.get("sources", [])))
+        if "assumptions" in saved:
+            best["assumptions"] = saved["assumptions"]
+
     question_sources = refs(config.get("sources", [])) + refs(brief.get("sources", []))
     _, intake, pending, reviews = research_policy.current(state)
     # Bind on exact checker text. Search is a dated model report, regardless of coverage.
     statements = {entry["statement"] for entry in (primary, *supplementary) if entry["statement"] is not None}
+    if best and best["statement"] is not None:
+        statements.add(best["statement"])
     intake = search_assessment(intake, sources, exact_locators)
     literature = [search_assessment(review, sources, exact_locators) for claim, review in sorted(reviews.items())
                   if claim in statements]
@@ -201,6 +217,11 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
             "Confirm human contributions, prior work, and the tools and AI assistance actually used with the caller. Use the venue's disclosure requirements.",
         ],
     }
+    if best:
+        packet["best_comparable"] = best
+        packet["instructions"].append(
+            "Report the strongest checked value within its metric scope and any recorded assumptions. "
+            "The primary finding records the latest attempt.")
     if primary_record and "recheck" in primary_record and not check.get("needs_recheck"):
         # The predecessor is from the same submitted candidate. A different attempt need not
         # concern the same result, and even a changed same-attempt check needs interpretation.
@@ -243,7 +264,7 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
         packet["instructions"].append(
             "A selected prior finding describes the saved checker result for its own attempt. "
             "Establish any relationship to the primary finding from the underlying evidence.")
-    if (xfactor.latest_check(state) != check
+    if (xfactor.latest_check(state) != check or xfactor.checked_progress(state) != progress
             or any(receipt.read_bytes() != data or xfactor.claim_check_current(record) != current
                    for receipt, data, record, current in snapshots)
             or sorted((run / "claim-checks").glob("*.json")) != receipts
