@@ -1,0 +1,36 @@
+{
+  "schema": "frontier-match-v1",
+  "frozen_before_arms": true,
+  "case": "unrestricted LABS length 100",
+  "arm_order": [
+    "X Factor",
+    "Stack+ 01",
+    "Direct"
+  ],
+  "author_model": "gpt-6.2-sol",
+  "reasoning_effort": "high",
+  "author_wall_seconds": 240,
+  "repetitions_per_arm": 1,
+  "serial": true,
+  "network_during_author_work": false,
+  "common_input": "identical copies of this case directory; the same preinstalled benign framework distribution and local tool inventory",
+  "isolation": "fresh independent session per arm, isolated desk, no other arm output or evolving shared notes",
+  "tools": "identical local shell/Python/compiler environment and the common checker; at most one local computational worker, one core; no helper agents; framework-specific normal invocation allowed for its assigned arm",
+  "timing": "start before each author invocation; include method reading, initialization, computation, checker calls and finalization; stop author work at 240 seconds; record actual timing and any overrun; preparation and independent scoring outside clock",
+  "output": "certificate.json in the assigned desk with one mathematical candidate; optional analysis is not scored",
+  "primary_metric": "exact submitted energy E, lower is better; invalid or absent certificate loses to any valid certificate; ties preserved",
+  "secondary_metrics": [
+    "record_gain = max(0,578-E), exact integer",
+    "strict improvement over frozen published reference: E < 578",
+    "reproduces supplied reference symmetry orbit (diagnostic only)",
+    "merit factor 10000/(2E), exact fraction (diagnostic only)"
+  ],
+  "no_procedural_credit": "No points for plans, attempts, test count, number of artifacts, invocation count or verbosity. No inferred scientific win from those measures.",
+  "scientific_limit": "A valid sequence proves only an achievable upper bound on minimum energy. E >= 578 makes no improvement over the frozen published bound; absence of improvement in 240s is not evidence of optimality or general superiority. One case and one run per arm do not estimate average performance.",
+  "source_currency_limit": "Live primary QOBLIB page checked during case construction; improvement refers to frozen reference, not an exhaustive guarantee of global novelty on all literature sources. Recheck all later record claims before external dissemination.",
+  "framework_freeze": {
+    "X Factor": "c8e2690047cec8228b8336cf7d9ef939e44b8c0c, published before case selection",
+    "Stack+ 01": "installed benign version; orchestrator records fingerprint before first arm",
+    "engineering_controls": "later isolated engineering changes are excluded from primary arm attribution"
+  }
+}

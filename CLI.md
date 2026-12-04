@@ -100,6 +100,14 @@ The driver commits a pending response before it invokes the checker. After an in
 
 Use `python3 xfactor.py equip RUN --config FILE` to attach a reviewed verifier or replace a trusted configuration. Retain settings such as the live-research policy and selected tools. A pending request can be invalidated, so retrieve the current request ID after equipping. Use `recheck RUN` to verify the latest saved certificate without another model call. Declared evidence files are hashed before and after verification. A changed or missing tracked input withdraws current verification credit until recheck. When files remain readable, the stale verdict names up to eight changed inputs and reports the total. After a recheck changes a recent candidate’s verdict, statement, scope or registered inputs, the next model packet links its current and historical assessments under `previous[].revised_from`.
 
+Use this command to attach a reviewed configuration and recheck the latest saved certificate in one call.
+
+```sh
+python3 xfactor.py recheck RUN --config FILE
+```
+
+The explicit configuration option invalidates any unsubmitted request. Recover a response already saved for checking before using this option. The configuration is saved before the verifier runs. If the verifier fails, fix the cause and retry `recheck RUN` or repeat the same command. With no outstanding request, reusing the same configuration and working directory keeps the existing revision.
+
 When a verifier is attached during live research, it defaults to `"verifier_scope": "claim"`. Its accepted statement remains verified while the investigation continues within its remaining budget. A trusted configuration can specify `"verifier_scope": "objective"` when the checker covers the original question in full. A preconfigured verifier supplied at the start keeps its existing completion behavior unless the configuration selects claim scope. A model response cannot change the verifier’s scope.
 
 To calibrate a new checker, run `python3 integrations/check_controls.py --config CONFIG --goal-file OBJECTIVE --controls CASES.json`. Each named case supplies a certificate and the expected checker status. Add `expected_claim` to test the exact proposition. Include a valid witness, a valid alternative representation, and a plausible violation of an original assumption. The command tests all declared expectations against the registered inputs and exits unsuccessfully on a mismatch. [Working control cases](examples/plug-in/controls.json)

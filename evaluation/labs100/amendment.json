@@ -1,0 +1,9 @@
+{
+  "recorded_utc": "2026-12-04T03:51:56.027275+00:00",
+  "before_stack_plus_and_direct_seal": true,
+  "primary": "Retain every attempted dispatch in the original prespecified order and score missing certificates as missing.",
+  "observation": "First X Factor desk had no run, file, or certificate in 240 seconds. Author reports no tool calls and initial turn aborted before receiving work time.",
+  "supplemental": "After the original three disjoint windows, dispatch a fresh isolated author for X Factor under the same model, task, tools, method, budget and watcher. Confirm process readiness without showing the objective or methods before starting. One replacement for a documented infrastructure nonstart, separately labelled; primary outcome remains intact.",
+  "rule": "If a later arm similarly never executes any tool, retain it as missing and allow one identically configured supplementary run. An author who tried and did not produce a certificate is a scientific attempt and cannot receive a retry.",
+  "inspected_other_scores": false
+}

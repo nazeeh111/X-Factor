@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -51,6 +52,23 @@ class Commands(unittest.TestCase):
         self.cli("start", "Factor 7", "--run", peer)
         self.assertEqual(self.cli("next", peer)["related"][0]["prior_claim"], "6")
 
+    def test_checker_cannot_register_evidence_by_reporting_a_digest(self):
+        cfg = self.base / "config.json"
+        data = b"Unregistered source"
+        (self.base / "source.txt").write_bytes(data)
+        reported = {
+            "status": "verified",
+            "detail": "Checker result",
+            "evidence_sha256": {"source.txt": hashlib.sha256(data).hexdigest()},
+        }
+        cfg.write_text(json.dumps(dict(verifier=[sys.executable, "-c", f"print({json.dumps(reported)!r})"])))
+        self.cli("start", "Independent check", "--run", self.run_dir, "--config", cfg)
+        packet = self.cli("next", self.run_dir)
+        self.reply.write_text(json.dumps(dict(request_id=packet["request_id"], strategy="check", claim="found")))
+        check = self.cli("submit", self.run_dir, self.reply)
+        self.assertEqual(check, {"status": "verified", "detail": "Checker result"})
+        self.assertEqual(self.cli("status", self.run_dir)["latest"], check)
+
     def test_verifier_failure_resumes_checkpoint_without_model(self):
         cfg = self.base / "config.json"
         checker = self.base / "check.py"
@@ -65,6 +83,64 @@ class Commands(unittest.TestCase):
         result = self.cli("drive", self.run_dir)
         self.assertEqual(result["previous"][0]["check"]["status"], "partial")
         self.assertNotEqual(result["request_id"], packet["request_id"])
+
+    def test_recheck_with_config_retries_a_verifier_failure_without_a_duplicate_revision(self):
+        cfg = self.base / "config.json"
+        checker = self.base / "check.py"
+        checker.write_text("raise SystemExit(75)\n")
+        cfg.write_text(json.dumps(dict(verifier=[sys.executable, str(checker)], evidence_files=["check.py"])))
+        self.cli("start", "Factor 6", "--run", self.run_dir)
+        packet = self.cli("next", self.run_dir)
+        response = dict(request_id=packet["request_id"], strategy="factor", claim="six", certificate=[2, 3])
+        self.reply.write_text(json.dumps(response))
+        self.cli("submit", self.run_dir, self.reply)
+
+        self.cli("recheck", self.run_dir, "--config", cfg, ok=False)
+        statepath = self.run_dir / "state.json"
+        paused = json.loads(statepath.read_text())
+        self.assertEqual(len(paused["configuration_history"]), 1)
+        self.assertEqual(paused["history"][0]["response"], response)
+        self.assertNotIn("rechecks", paused)
+        self.assertFalse((self.run_dir / "response.json").exists())
+
+        checker.write_text(
+            'import json, sys\n'
+            'packet = json.load(sys.stdin)\n'
+            'assert packet["objective"] == "Factor 6" and packet["response"]["certificate"] == [2, 3]\n'
+            'print(json.dumps(dict(status="verified", detail="exact factorization")))\n'
+        )
+        self.assertEqual(self.cli("recheck", self.run_dir, "--config", cfg)["status"], "verified")
+        recovered = json.loads(statepath.read_text())
+        self.assertEqual(len(recovered["history"]), 1)
+        self.assertEqual(len(recovered["configuration_history"]), 1)
+        self.assertEqual(recovered["rechecks"][0]["revision"], 1)
+
+    def test_recheck_with_config_preserves_a_checkpointed_response(self):
+        cfg = self.base / "config.json"
+        checker = self.base / "check.py"
+        checker.write_text(
+            'import json, sys\n'
+            'packet = json.load(sys.stdin)\n'
+            'if packet["response"].get("certificate") == "pending":\n'
+            '    raise SystemExit(1)\n'
+            'print(json.dumps(dict(status="partial", detail="checked subclaim")))\n'
+        )
+        cfg.write_text(json.dumps(dict(verifier=[sys.executable, str(checker)])))
+        self.cli("start", "Factor 6", "--run", self.run_dir, "--config", cfg)
+        packet = self.cli("next", self.run_dir)
+        self.reply.write_text(json.dumps(dict(request_id=packet["request_id"], strategy="factor", claim="six")))
+        self.cli("submit", self.run_dir, self.reply)
+        packet = self.cli("next", self.run_dir)
+        self.reply.write_text(json.dumps(dict(
+            request_id=packet["request_id"], strategy="factor", claim="six", certificate="pending")))
+        self.cli("submit", self.run_dir, self.reply, ok=False)
+        cfg.write_text(json.dumps(dict(verifier=[sys.executable, "-c", "raise SystemExit(2)"])))
+        state = self.run_dir / "state.json"
+        checkpoint = self.run_dir / "response.json"
+        old = (state.read_bytes(), checkpoint.read_bytes())
+
+        self.cli("recheck", self.run_dir, "--config", cfg, ok=False)
+        self.assertEqual((state.read_bytes(), checkpoint.read_bytes()), old)
 
     def test_malformed_model_response_is_charged_and_retried(self):
         model = self.base / "model.py"

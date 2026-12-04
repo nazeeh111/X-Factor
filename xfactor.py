@@ -278,6 +278,27 @@ def equipped_scope(config, previous):
         config["verifier_scope"] = "claim"
 
 
+def equipped_configuration(path, state):
+    config, cwd = configuration(path)
+    previous = state["config"]
+    if "live_research" in previous:
+        config.setdefault("live_research", previous["live_research"])
+    equipped_scope(config, previous)
+    return config, cwd
+
+
+def equip(root, state, config, cwd):
+    old = dict(config=state["config"], cwd=state["cwd"], attempts=len(state["history"]), changed=time.time())
+    if "preflight" in state:
+        old["preflight"] = state.pop("preflight")
+    state.setdefault("configuration_history", []).append(old)
+    state.update(config=config, cwd=cwd, status="active" if len(state["history"]) < state["steps"] else "exhausted")
+    if not (root / "response.json").exists():
+        state["pending"] = None
+    expire_decision(root, state)
+    save(root / "state.json", state)
+
+
 def restore_state(state):
     """Recover the checker scope of older live runs from their configuration revisions."""
     revisions = state.get("configuration_history", [])
@@ -706,6 +727,7 @@ def verify(state, response):
     if check.get("status") not in STATUSES or not isinstance(check.get("detail"), str):
         raise ValueError("invalid verifier result")
     check.pop("verifier_scope", None)
+    check.pop("evidence_sha256", None)
     if check["status"] == "verified" and state["config"].get("verifier_scope") == "claim":
         check["verifier_scope"] = "claim"
     if before:
@@ -1022,8 +1044,9 @@ def main():
             direction.add_argument("--decide", nargs=2, metavar=("DECISION_ID", "CHOICE"))
         if name == "submit":
             p.add_argument("response", type=Path)
-        if name in {"equip", "check-claim"}:
-            p.add_argument("--config", type=Path, required=True)
+        if name in {"equip", "recheck", "check-claim"}:
+            p.add_argument("--config", type=Path, required=name != "recheck",
+                           help="Trusted checker configuration")
         if name == "check-claim":
             p.add_argument("--attempt", type=int, required=True)
             p.add_argument("--certificate", type=Path, required=True)
@@ -1165,26 +1188,22 @@ def main():
                     print(f"  Record: `{item['source']}`")
             return
         elif args.cmd == "equip":
-            cfg, cwd = configuration(args.config)
-            if "live_research" in state["config"]:
-                cfg.setdefault("live_research", state["config"]["live_research"])
-            equipped_scope(cfg, state["config"])
-            old = dict(config=state["config"], cwd=state["cwd"], attempts=len(state["history"]), changed=time.time())
-            if "preflight" in state:
-                old["preflight"] = state.pop("preflight")
-            state.setdefault("configuration_history", []).append(old)
-            state.update(config=cfg, cwd=cwd, pending=state["pending"] if checkpoint.exists() else None,
-                         status="active" if len(state["history"]) < state["steps"] else "exhausted")
-            expire_decision(root, state)
-            save(path, state)
+            equip(root, state, *equipped_configuration(args.config, state))
         elif args.cmd == "recheck":
-            if not state["history"] or not state["config"].get("verifier"):
+            cfg, cwd = equipped_configuration(args.config, state) if args.config else (state["config"], state["cwd"])
+            replacing = args.config is not None and (
+                state["pending"] is not None or cfg != state["config"] or cwd != state["cwd"]
+            )
+            if not state["history"] or not cfg.get("verifier"):
                 raise ValueError("recheck requires a recorded candidate and configured verifier")
-            if state["pending"] or checkpoint.exists():
+            if checkpoint.exists() or (state["pending"] and not replacing):
                 raise ValueError("finish the outstanding request before rechecking")
             candidate = state["history"][-1]["response"]
             if "tool_call" in candidate or state["history"][-1]["check"].get("research_checkpoint"):
                 raise ValueError("the last round was a research checkpoint; submit a certificate to verify")
+            if replacing:
+                equip(root, state, cfg, cwd)
+                current = latest_check(state)
             result = verify(state, candidate)
             state.setdefault("rechecks", []).append(dict(attempt=len(state["history"]), revision=len(state.get("configuration_history", [])), check=result, time=time.time()))
             state["status"] = after_check(state, result)

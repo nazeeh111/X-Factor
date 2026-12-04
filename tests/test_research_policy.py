@@ -1,3 +1,4 @@
+import hashlib
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -202,6 +203,60 @@ class ResearchProtocol(unittest.TestCase):
         self.engine("extend", self.run, 1, success=False)
         self.write_config(verifier_scope="unreviewed")
         self.engine("equip", self.run, "--config", self.config, success=False)
+
+    def test_recheck_can_equip_corrected_source_and_check_the_saved_certificate(self):
+        data = self.folder / "value.txt"
+        data.write_text("42")
+        checker = self.folder / "check.py"
+        checker.write_text(checker.read_text().replace(
+            '== 42', '== int(open("value.txt").read())'))
+        self.write_config(verifier_scope="claim", evidence_files=["check.py", "value.txt"])
+        self.start()
+        original = self.packet()
+        self.submit(original, research_check=assessment(), certificate=42)
+        waiting = self.packet()
+        data.write_text("43")
+        stale = json.loads(self.engine("status", self.run).stdout)
+        self.assertTrue(stale["latest"]["needs_recheck"])
+
+        # A reviewed replacement may omit live_research and use the default claim scope.
+        replacement = self.folder / "corrected.py"
+        replacement.write_text(checker.read_text())
+        self.config.write_text(json.dumps({
+            "verifier": [sys.executable, "corrected.py"],
+            "evidence_files": ["corrected.py", "value.txt"],
+        }))
+        verdict = json.loads(self.engine("recheck", self.run, "--config", self.config).stdout)
+        self.assertEqual(verdict["status"], "unresolved")
+        self.assertEqual(verdict["evidence_sha256"], {
+            name: hashlib.sha256((self.folder / name).read_bytes()).hexdigest()
+            for name in ("corrected.py", "value.txt")
+        })
+        state = json.loads((self.run / "state.json").read_text())
+        self.assertEqual(len(state["history"]), 1)
+        self.assertEqual(state["history"][0]["response"]["request_id"], original["request_id"])
+        self.assertEqual(state["history"][0]["check"]["status"], "verified")
+        self.assertEqual(state["rechecks"][0]["attempt"], 1)
+        self.assertEqual(state["rechecks"][0]["revision"], 1)
+        self.assertEqual(state["rechecks"][0]["check"], verdict)
+
+        fresh = self.packet()
+        self.assertIn("research_check", fresh)
+        self.assertEqual(fresh["verifier_scope"], "claim")
+        self.assertEqual(fresh["remaining"], waiting["remaining"])
+        self.assertNotEqual(fresh["request_id"], waiting["request_id"])
+        self.assertIn("stale or missing request_id", self.submit(waiting, success=False, certificate=43).stderr)
+        self.assertEqual(fresh["previous"][0]["revised_from"]["current_record"], {"attempt": 1, "recheck": 1})
+        checked = json.loads(self.submit(fresh, certificate=43).stdout)
+        self.assertEqual((checked["status"], checked["verifier_scope"]), ("verified", "claim"))
+
+        waiting = self.packet()
+        data.write_text("44")
+        checked = json.loads(self.engine("recheck", self.run, "--config", self.config).stdout)
+        self.assertEqual(checked["status"], "unresolved")
+        refreshed = self.packet()
+        self.assertNotEqual(waiting["request_id"], refreshed["request_id"])
+        self.assertEqual(refreshed["remaining"], waiting["remaining"])
 
     def test_pending_packet_withdraws_changed_evidence_and_refreshes_its_id(self):
         self.start(5)

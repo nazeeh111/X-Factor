@@ -1,4 +1,8 @@
-# Historical evidence retrieval performance
+# Runtime measurements
+
+The [checker replacement benchmark](recheck/README.md) measures how long it takes to replace the configuration, recheck a saved certificate and continue after a correction.
+
+## Historical evidence retrieval
 
 ```sh
 python3 evaluation/performance/retrieval.py --profile --iterations 13

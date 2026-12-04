@@ -1,0 +1,506 @@
+{
+  "all_passed": true,
+  "count": 125,
+  "controls": [
+    {
+      "control": "published reference recomputes to E=578",
+      "passed": true
+    },
+    {
+      "control": "reference is a bound, not an optimality proof",
+      "passed": true
+    },
+    {
+      "control": "symmetry-0",
+      "passed": true
+    },
+    {
+      "control": "symmetry-1",
+      "passed": true
+    },
+    {
+      "control": "symmetry-2",
+      "passed": true
+    },
+    {
+      "control": "symmetry-3",
+      "passed": true
+    },
+    {
+      "control": "symmetry-4",
+      "passed": true
+    },
+    {
+      "control": "symmetry-5",
+      "passed": true
+    },
+    {
+      "control": "symmetry-6",
+      "passed": true
+    },
+    {
+      "control": "symmetry-7",
+      "passed": true
+    },
+    {
+      "control": "spin list alternate input",
+      "passed": true
+    },
+    {
+      "control": "constant sequence exact analytic energy",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-0",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-1",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-2",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-3",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-4",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-5",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-6",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-7",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-8",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-9",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-10",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-11",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-12",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-13",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-14",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-15",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-16",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-17",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-18",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-19",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-20",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-21",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-22",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-23",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-24",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-25",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-26",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-27",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-28",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-29",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-30",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-31",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-32",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-33",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-34",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-35",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-36",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-37",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-38",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-39",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-40",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-41",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-42",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-43",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-44",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-45",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-46",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-47",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-48",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-49",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-50",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-51",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-52",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-53",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-54",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-55",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-56",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-57",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-58",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-59",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-60",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-61",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-62",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-63",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-64",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-65",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-66",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-67",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-68",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-69",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-70",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-71",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-72",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-73",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-74",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-75",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-76",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-77",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-78",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-79",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-80",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-81",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-82",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-83",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-84",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-85",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-86",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-87",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-88",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-89",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-90",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-91",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-92",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-93",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-94",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-95",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-96",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-97",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-98",
+      "passed": true
+    },
+    {
+      "control": "independent direct vs XOR-99",
+      "passed": true
+    },
+    {
+      "control": "invalid certificate-0",
+      "passed": true
+    },
+    {
+      "control": "invalid certificate-1",
+      "passed": true
+    },
+    {
+      "control": "invalid certificate-2",
+      "passed": true
+    },
+    {
+      "control": "invalid certificate-3",
+      "passed": true
+    },
+    {
+      "control": "invalid certificate-4",
+      "passed": true
+    },
+    {
+      "control": "invalid certificate-5",
+      "passed": true
+    },
+    {
+      "control": "invalid certificate-6",
+      "passed": true
+    },
+    {
+      "control": "invalid certificate-7",
+      "passed": true
+    },
+    {
+      "control": "invalid certificate-8",
+      "passed": true
+    },
+    {
+      "control": "CLI consuming interface",
+      "passed": true
+    },
+    {
+      "control": "native request consuming interface equals CLI",
+      "passed": true
+    },
+    {
+      "control": "duplicate JSON keys rejected by CLI",
+      "passed": true
+    },
+    {
+      "control": "forged favorable objective rejected",
+      "passed": true
+    }
+  ]
+}
