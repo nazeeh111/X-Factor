@@ -93,6 +93,21 @@ class LearningSchedule(unittest.TestCase):
                     self.assertNotIn("Explain it yourself", recap)
                     self.assertEqual(recap.count("There exist three integers whose cubes sum to 42."), 1)
 
+    def test_route_milestone_links_the_observation_and_recap_names_the_network(self):
+        fixture = ROOT / "examples" / "plug-in"
+        result = self.cli("research", "--goal-file", fixture / "objective.txt",
+                          "--config", fixture / "config.json", "--run", self.run_dir, "--learning", "both")
+        first, rest = result.stderr.split("## Learning milestone · attempt 2", 1)
+        recap = rest.split("## Learning recap", 1)[1]
+        state_uri = (self.run_dir / "state.json").resolve().as_uri()
+        self.assertIn(f"[Open the tool observation]({state_uri}#/history/0/check/observation)", first)
+        self.assertEqual(self.state()["history"][0]["check"]["observation"]["cost"], 7)
+        self.assertNotIn('"labels"', first)
+        self.assertIn(f"[Objective]({state_uri}#/objective)", recap)
+        self.assertIn("network.json", recap)
+        self.assertLess(recap.index("minimum total route cost from S to T is 7"), recap.index("[Objective]"))
+        self.assertEqual(result.stderr.count("**Explain it yourself**"), 2)
+
     def test_terminal_choice_then_resume_without_a_second_prompt(self):
         output = self.terminal(CUBES, "--run", self.run_dir, "--native", choice=b"4\n")
         self.assertEqual(output.count("How would you like to learn"), 1)

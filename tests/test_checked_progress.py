@@ -1,4 +1,5 @@
 import json
+import shlex
 from pathlib import Path
 import subprocess
 import sys
@@ -191,7 +192,7 @@ class CheckedProgress(unittest.TestCase):
             self.assertNotIn("checked_progress", self.packet())
 
     def test_native_restart_rechecks_the_buried_witness_on_the_new_inputs(self):
-        run = self.root / "run"
+        run = self.root / "run with spaces"
         factor = self.root / "factor"
         factor.write_text("2")
         self.checker.write_text(
@@ -250,7 +251,9 @@ class CheckedProgress(unittest.TestCase):
         checkpoint.unlink()
         for invalid in (0, -1, len(replies) + 1):
             self.assertIn("existing research attempt", call("xfactor.py", "recheck", run, "--attempt", invalid, fail=True))
-        verdict = call("xfactor.py", "recheck", run, "--attempt", winner)
+        command = shlex.split(hint["recheck_command"])
+        self.assertEqual(command[-2:], ["--attempt", str(winner)])
+        verdict = json.loads(subprocess.check_output(command, cwd=self.root, text=True))
         self.assertEqual(verdict["progress_metric"]["value"], expected)
         resumed = call("research", "--resume", run)
         self.assertNotEqual(resumed["request_id"], stale["request_id"])
@@ -263,6 +266,13 @@ class CheckedProgress(unittest.TestCase):
         self.assertEqual((receipt["certificate"], receipt["request_id"], receipt["evidence_status"]),
                          (replies[winner - 1]["certificate"], hint["request_id"], "current"))
         self.assertEqual(receipt["effective_check"], verdict)
+        # A recheck of an older witness can establish the most recently checked snapshot.
+        factor.write_text("4")
+        again = call("research", "--resume", run)
+        self.assertEqual(again["recheck_candidate"]["historical_best"], dict(attempt=winner, value=expected))
+        self.assertNotIn("checked_progress", again)
+        factor.write_text("3")
+        resumed = call("research", "--resume", run)
         # An exhausted run may have nonconsecutive rechecks on both sides of a configuration change.
         last = dict(replies[-1], request_id=resumed["request_id"])
         call("xfactor.py", "submit", run, "-", payload=last)

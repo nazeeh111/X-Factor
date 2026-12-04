@@ -212,6 +212,60 @@ def exercise(objective, check, response):
     )
 
 
+def recap_history(state, history, state_uri):
+    from xfactor import attempt_receipt, changed_check_fields
+
+    # The opening assessment already covers the latest submission and its rechecks.
+    corrections = {}
+    for position, record in enumerate(state.get("rechecks", [])):
+        attempt = record["attempt"]
+        if attempt == len(state["history"]):
+            continue
+        original = history[attempt - 1]["check"]
+        checked = record["check"]
+        if (attempt in corrections or changed_check_fields(original, checked)
+                or (not checked.get("verified_claim") and original["detail"] != checked["detail"])):
+            corrections[attempt] = position
+
+    lines = ["", "**Investigation so far**", ""]
+    indices = range(len(history))
+    if len(history) > 8:
+        # Keep both ends, the most recent scientific outcomes, changes of approach and correction.
+        newest = {}
+        for i, item in enumerate(history):
+            newest[item["check"]["status"]] = i
+            pathway = item.get("research", {}).get("pathway", {})
+            if pathway.get("mode"):
+                newest[pathway["mode"]] = i
+        selected = {0, len(history) - 1, *newest.values()}
+        if corrections:
+            selected.add(max(corrections, key=corrections.get) - 1)
+        indices = sorted(selected)
+        lines.append(f"Showing {len(indices)} turning points from {len(history)} attempts. "
+                     "The complete history is available in the research notebook.")
+
+    snapshots = {}
+    for position in indices:
+        attempt = position + 1
+        entry = history[position]
+        link = f"[Attempt {attempt}]({state_uri}#/history/{position})"
+        if attempt in corrections:
+            record = f"[Independent recheck]({state_uri}#/rechecks/{corrections[attempt]})"
+            if entry["response"].get("certificate") is None:
+                lines.append(f"- {link} · {record}. This submission has no saved certificate.")
+                continue
+            receipt = attempt_receipt(state, attempt, snapshots)
+            checked = receipt["effective_check"]
+            scope = " (scoped claim)" if checked.get("verifier_scope") == "claim" else ""
+            label = f"{record} · {checked['status']}{scope}"
+        else:
+            checked = entry["check"]
+            label = f"recorded {checked['status']}"
+        statement = excerpt(checked.get("verified_claim") or checked["detail"], 350)
+        lines.append(f"- {link} {label} — {statement}")
+    return lines
+
+
 def lesson(root, state, latest, *, kind, attempt=None, answers=False, stop=None, replay=False):
     replay = replay or answers
     history = state["history"]
@@ -241,9 +295,16 @@ def lesson(root, state, latest, *, kind, attempt=None, answers=False, stop=None,
         lines.append(excerpt(check["detail"]))
     if scope and check["status"] == "verified":
         lines.append("The broader objective still needs its own check.")
-    lines.append(f"[Checkpoint record]({assessment_record})")
-    if replay:
-        lines.extend(["", f"**Objective** — {excerpt(state['objective'])}"])
+    records = f"[Checkpoint record]({assessment_record})"
+    if "observation" in check and not replay:
+        records += f" · [Open the tool observation]({assessment_record}/check/observation)"
+    lines.append(records)
+    if replay or kind == "recap":
+        limit = 900 if replay else 200
+        objective = excerpt(state["objective"], limit).strip()
+        if len(state["objective"]) > limit:
+            objective += "…"
+        lines.extend(["", f"[Objective]({state_uri}#/objective) — {objective}"])
     lines.extend(["", f"**Checkpoint** — {number} committed attempt{'s' if number != 1 else ''}. "
                   + ("Historical snapshot." if historical else f"Run state: {run_status}.")])
     if stop:
@@ -253,27 +314,7 @@ def lesson(root, state, latest, *, kind, attempt=None, answers=False, stop=None,
 
     timeline = history[:-1] if kind == "recap" and not replay and entry.get("check") is check else history
     if kind == "recap" and timeline:
-        lines.extend(["", "**Investigation so far**", ""])
-        indices = range(len(timeline))
-        if len(timeline) > 8:
-            # Preserve both ends, the most recent scientific outcomes and pathway changes.
-            selected = {0, len(timeline) - 1}
-            newest = {}
-            for i, item in enumerate(timeline):
-                newest[item["check"]["status"]] = i
-                pathway = item.get("research", {}).get("pathway", {})
-                if pathway.get("mode"):
-                    newest[pathway["mode"]] = i
-            selected.update(newest.values())
-            indices = sorted(selected)
-            lines.append(f"Showing {len(indices)} turning points from {len(timeline)} attempts. "
-                         "The complete history is available in the research notebook.")
-        for position in indices:
-            index, item = position + 1, timeline[position]
-            past = item["check"]
-            finding = excerpt(past.get("verified_claim", past["detail"]), 350)
-            lines.append(f"- [Attempt {index}]({state_uri}#/history/{index - 1}) "
-                         f"recorded {past['status']} — {finding}")
+        lines.extend(recap_history(state, timeline, state_uri))
 
     if replay:
         if check.get("evidence_sha256"):

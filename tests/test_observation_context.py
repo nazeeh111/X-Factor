@@ -273,6 +273,15 @@ class ObservationContext(unittest.TestCase):
         self.submit(certificate=7)
         self.config.write_text("{}")
         self.engine("equip", self.run, "--config", self.config)
+        recent = self.run_cli("research", "--resume", self.run)["previous"][0]
+        self.assertEqual(recent["historical_check"]["status"], "partial")
+        receipt = self.engine("status", self.run, "--attempt", "1")
+        self.assertEqual(receipt["evidence_status"], "superseded")
+        self.assertEqual(receipt["effective_check"], recent["check"])
+        original = json.loads((self.run / "state.json").read_text())["history"][0]["response"]
+        response_file = self.root / "repeat.json"
+        response_file.write_text(json.dumps(original))
+        self.assertEqual(self.engine("submit", self.run, response_file), recent["check"])
         for _ in range(4):
             self.submit()
         packet = self.packet()
@@ -282,8 +291,9 @@ class ObservationContext(unittest.TestCase):
         ])
         query = {"attempt": 1, "page": 1, "record": "certificate"}
         before = self.submit(tool, query)["observation"]
-        self.assertEqual(before["effective_check"]["status"], "partial")
-        self.assertNotIn("recorded_check", before)
+        self.assertEqual(before["effective_check"]["status"], "unresolved")
+        self.assertIn("selected verifier", before["effective_check"]["detail"])
+        self.assertEqual(before["recorded_check"]["status"], "partial")
         evidence.write_text('{"changed":true}')
         changed = self.submit(tool, query)["observation"]
         self.assertEqual(changed["effective_check"]["status"], "unresolved")

@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
 import shutil
 import stat
 import subprocess
@@ -643,6 +644,18 @@ def attempt_checks(state):
     return saved
 
 
+def effective_attempt_check(state, attempt, saved, owner, snapshots=None):
+    """Keep an older verifier's assessment historical after the active configuration changes."""
+    result = current_evidence(saved, state if "bound_verifier_sha256" in saved else owner, snapshots)
+    response = state["history"][attempt - 1]["response"]
+    if owner is state or response.get("certificate") is None or "tool_call" in response:
+        return result
+    detail = "This certificate awaits a check with the selected verifier."
+    if result.get("needs_recheck"):
+        detail += " Under its historical configuration: " + result["detail"]
+    return {"status": "unresolved", "needs_recheck": True, "detail": detail}
+
+
 def attempt_receipt(state, attempt, snapshots=None):
     if not 1 <= attempt <= len(state["history"]):
         raise ValueError("Choose an existing research attempt.")
@@ -651,9 +664,12 @@ def attempt_receipt(state, attempt, snapshots=None):
         raise ValueError("No submitted certificate at that attempt.")
     check, owner = attempt_checks(state)(attempt)
     # A boundary attempt may have a synthetic unresolved verdict until the selected checker rechecks it.
-    if owner is not state or not any(saved is check for _, saved in check_timeline(state, attempt)):
+    if owner is not state:
         status = "superseded"
-        effective = {"status": "unresolved", "detail": "This certificate awaits a check with the selected verifier."}
+        effective = effective_attempt_check(state, attempt, check, owner, snapshots)
+    elif not any(saved is check for _, saved in check_timeline(state, attempt)):
+        status = "superseded"
+        effective = check
     else:
         effective = current_evidence(check, owner, snapshots)
         if effective.get("needs_recheck"):
@@ -705,7 +721,14 @@ def checked_progress(state, saved_check=None, snapshots=None, *, historical=Fals
     registered = set(files)
     history = state["history"]
     anchor = best = None
-    for attempt in range(len(history), 0, -1):
+    attempts = range(len(history), 0, -1)
+    if historical and state.get("rechecks"):
+        # Submission numbers order the witnesses. A later recheck can establish
+        # a newer input snapshot on an older witness, even within the same revision.
+        order = {r["attempt"]: (r.get("after_attempt", r["attempt"]), index)
+                 for index, r in enumerate(state["rechecks"], 1)}
+        attempts = sorted(attempts, key=lambda n: order.get(n, (n, 0)), reverse=True)
+    for attempt in attempts:
         check, owner = saved_check(attempt)
         if owner is not state:
             continue  # An older certificate may have been rechecked under this configuration.
@@ -730,8 +753,8 @@ def checked_progress(state, saved_check=None, snapshots=None, *, historical=Fals
                 or any(metric[k] != anchor[k] for k in ("name", "scope", "direction"))):
             continue
         value = exact_measure(metric["value"])
-        # Scan newest first; on ties keep the earliest certificate establishing the bound.
-        if best is None or (value <= best_value if anchor["direction"] == "min" else value >= best_value):
+        if (best is None or (value < best_value if anchor["direction"] == "min" else value > best_value)
+                or (value == best_value and attempt < best["attempt"])):
             best_value = value
             best = {"attempt": attempt, "value": metric["value"]}
     if anchor is None:
@@ -740,8 +763,7 @@ def checked_progress(state, saved_check=None, snapshots=None, *, historical=Fals
         attempt = best["attempt"]
         hint = dict(historical_best=best, name=anchor["name"], scope=anchor["scope"], direction=anchor["direction"],
                     conditional=conditional, request_id=history[attempt - 1]["response"]["request_id"],
-                    reason=effective["detail"],
-                    next_action=f"Inspect the registered inputs, then run python3 xfactor.py recheck RUN --attempt {attempt}.")
+                    reason=effective["detail"])
         for field in ("changed_inputs", "changed_input_count"):
             if field in effective:
                 hint[field] = effective[field]
@@ -764,7 +786,7 @@ def checked_progress(state, saved_check=None, snapshots=None, *, historical=Fals
     }
 
 
-def progress_context(state, saved_check=None, snapshots=None):
+def progress_context(root, state, saved_check=None, snapshots=None):
     if saved_check is None:
         saved_check = attempt_checks(state)
     if snapshots is None:
@@ -772,6 +794,10 @@ def progress_context(state, saved_check=None, snapshots=None):
     if current := checked_progress(state, saved_check, snapshots):
         return {"checked_progress": current}
     if stale := checked_progress(state, saved_check, snapshots, historical=True):
+        number = str(stale["historical_best"]["attempt"])
+        command = ["python3", str(Path(__file__).resolve()), "recheck", str(root.resolve()), "--attempt", number]
+        stale["next_action"] = "Inspect the registered inputs, then run the recheck command."
+        stale["recheck_command"] = shlex.join(command)
         return {"recheck_candidate": stale}
     return {}
 
@@ -787,11 +813,11 @@ def recent_checks(state, saved_check=None, snapshots=None):
         latest = attempt == len(history)
         response = entry["response"]
         saved, owner = saved_check(attempt)
-        check = current_evidence(saved, state if "bound_verifier_sha256" in saved else owner, snapshots)
+        check = effective_attempt_check(state, attempt, saved, owner, snapshots)
         item = dict(strategy=response["strategy"], claim=response["claim"][:1000],
                     check=observations.project(entry, check, attempt, latest),
                     next_action=response.get("next_action"))
-        if latest and check.get("needs_recheck") and saved.get("status") == "unresolved":
+        if check.get("needs_recheck") and (owner is not state or (latest and saved.get("status") == "unresolved")):
             item["historical_check"] = observations.assessment_preview(observations.assessment(saved))
         if state.get("rechecks") and check is saved:
             timeline = check_timeline(state, attempt)
@@ -809,7 +835,7 @@ def recent_checks(state, saved_check=None, snapshots=None):
     return recent
 
 
-def history_context(state):
+def history_context(root, state):
     history = state["history"]
     saved_check = attempt_checks(state)
     snapshots = {}
@@ -832,7 +858,7 @@ def history_context(state):
             retained.append(dict(attempt=attempt, historical_status=check["status"], finding=finding))
         if len(retained) == 3:
             break
-    return recent, earlier, retained, progress_context(state, saved_check, snapshots)
+    return recent, earlier, retained, progress_context(root, state, saved_check, snapshots)
 
 
 def outdated_packet(state, recorded):
@@ -867,7 +893,7 @@ def prompt(root, state):
         raise ValueError("run is " + state["status"])
     if expire_decision(root, state):
         save(root / "state.json", state)
-    recorded = history_context(state)
+    recorded = history_context(root, state)
     recent, earlier, retained, progress = recorded
     refreshing = (outdated_packet(state, recorded) and not (root / "response.json").exists())
     scoped = claim_check_previews(root)
@@ -1134,14 +1160,14 @@ def submit(root, state, reply, origin="host submission"):
             raise ValueError("response differs from the committed request")
         if attempt == len(state["history"]):
             return latest_check(state)
-        return current_evidence(*attempt_checks(state)(attempt))
+        return effective_attempt_check(state, attempt, *attempt_checks(state)(attempt))
     if expire_decision(root, state):
         save(root / "state.json", state)
     if involvement.waiting(state):
         raise ValueError("A research decision is pending. Use drive --decide or change the involvement mode.")
     if not state["pending"] or request != state["pending"]["request_id"]:
         raise ValueError("stale or missing request_id")
-    if not (root / "response.json").exists() and outdated_packet(state, history_context(state)):
+    if not (root / "response.json").exists() and outdated_packet(state, history_context(root, state)):
         prompt(root, state)
         raise ValueError("the request evidence or intake changed; retrieve the refreshed request")
     brief = validate_response(response)
@@ -1169,7 +1195,7 @@ def submit(root, state, reply, origin="host submission"):
                 if attempt_tool and record_query:
                     saved_check = attempt_checks(state)
                     def effective_check(attempt):
-                        return current_evidence(*saved_check(attempt))
+                        return effective_attempt_check(state, attempt, *saved_check(attempt))
                     observation = observations.read_record(state["history"], query, saved_check, effective_check)
                 else:
                     observation = observations.read(state["history"], query)
@@ -1469,6 +1495,8 @@ def main():
             for record in state.get("rechecks", []):
                 print(f"\n## Independent recheck of attempt {record['attempt']}\n")
                 print(record["check"]["status"] + " — " + record["check"]["detail"])
+                if statement := record["check"].get("verified_claim"):
+                    print("\nRecorded checker statement: " + statement)
                 if record["check"].get("verifier_scope") == "claim":
                     print("Verification scope: subclaim.")
             scoped = claim_check_previews(root).get("supplementary_checks")
@@ -1505,7 +1533,9 @@ def main():
                 equip(root, state, cfg, cwd)
                 current = latest_check(state)
             result = verify(state, candidate)
-            state.setdefault("rechecks", []).append(dict(attempt=number, revision=len(state.get("configuration_history", [])), check=result, time=time.time()))
+            state.setdefault("rechecks", []).append(dict(attempt=number, after_attempt=len(state["history"]),
+                                                      revision=len(state.get("configuration_history", [])),
+                                                      check=result, time=time.time()))
             if number != len(state["history"]):
                 # A historical assessment updates this certificate's receipt and ranking.
                 # The latest submission still controls the run status and consultation.
@@ -1551,7 +1581,7 @@ def main():
                 result = dict(run=str(root), status=state["status"], completed=len(state["history"]),
                               steps=state["steps"], latest=latest_check(state), **claim_check_previews(root))
         if args.cmd == "status" or (args.cmd in {"submit", "drive", "next"} and state["status"] != "active"):
-            result.update(progress_context(state))
+            result.update(progress_context(root, state))
             if "latest" in result and args.cmd in {"drive", "next", "status"}:
                 result.setdefault("objective", state["objective"])
                 if (result.get("latest") or {}).get("needs_recheck") and (saved := recorded_check(state))["status"] == "unresolved":
