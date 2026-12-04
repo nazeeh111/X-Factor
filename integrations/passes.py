@@ -174,7 +174,7 @@ def run_pass(run, command, pace=None, proposal=None):
     # held across provider calls, so readers use the last committed snapshot.
     path = run / "state.json"
     snapshot = path.read_bytes()
-    state = json.loads(snapshot)
+    state = xfactor.restore_state(json.loads(snapshot))
     if command == "review":
         return review_packet(path, snapshot, state)
     check = xfactor.latest_check(state)
@@ -199,7 +199,7 @@ def run_pass(run, command, pace=None, proposal=None):
     if result["decision"] == "accept_companion":
         try:
             snapshot = path.read_bytes()
-            current = json.loads(snapshot)
+            current = xfactor.restore_state(json.loads(snapshot))
             current_basis = proof_basis(current, xfactor.latest_check(current))
             still_current = current_basis == basis and path.read_bytes() == snapshot
         except (OSError, ValueError, KeyError):
@@ -233,7 +233,7 @@ def main():
     if args.command == "lesson":
         path = args.run / "state.json"
         snapshot = path.read_bytes()
-        state = json.loads(snapshot)
+        state = xfactor.restore_state(json.loads(snapshot))
         check = xfactor.latest_check(state)
         output = learning.lesson(args.run, state, check, kind=args.kind,
                                  attempt=args.attempt, answers=args.answers or bool(args.try_certificate))

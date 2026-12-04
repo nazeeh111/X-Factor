@@ -189,8 +189,11 @@ def assessment_html(assessment, number):
 def check_html(check):
     if check.get("needs_recheck"):
         return "<p>Unresolved. A recorded verification input changed or could not be read.</p>"
+    label = check["status"].capitalize()
+    if label == "Verified" and check.get("verifier_scope") == "claim":
+        label = "Claim verified"
     summary = (
-        f"<p><strong>{e(check['status'].capitalize())}.</strong> {e(check['detail'])}</p>"
+        f"<p><strong>{e(label)}.</strong> {e(check['detail'])}</p>"
         + f"<dl>{field('Checker statement', check.get('verified_claim'))}</dl>"
     )
     fingerprints = check.get("evidence_sha256", {})
@@ -400,7 +403,7 @@ def main():
     try:
         # The engine replaces this file atomically. Read one open snapshot.
         with (args.run / "state.json").open(encoding="utf-8") as snapshot:
-            state = json.load(snapshot)
+            state = xfactor.restore_state(json.load(snapshot))
         page = render(state, xfactor.latest_check(state), datetime.now(timezone.utc))
         with NamedTemporaryFile(dir=args.output.parent, mode="w", encoding="utf-8") as output:
             output.write(page)

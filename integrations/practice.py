@@ -44,7 +44,7 @@ def add_command(commands):
 
 def checkpoint(run, claim):
     with (run / "state.json").open() as source:
-        state = json.load(source)
+        state = xfactor.restore_state(json.load(source))
     if claim:
         record = f"claim-checks/{claim}.json"
         receipt = xfactor.read(run / record)
