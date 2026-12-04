@@ -10,7 +10,7 @@ The replay repeats the exact Pearson chi-square calculation, exercises a valid w
 
 The original investigation began with “Mpemba effect in Markovian relaxation,” using the active Codex model with learning off. The public [scientific checkpoints](trace/README.md) retain the exact checker statement, rational modal quantities, registered input digests and numerical benchmark. They omit the host conversation, generated request packets, full responses, run status and exported session reports. The public files therefore support reproduction of the scientific computations rather than reconstruction of that conversation or independent verification of its live literature-search actions.
 
-The optional engine check uses small, separately authored fixtures and an unused output path. It records an explicitly offline intake, executes the numerical capability and checks the rational certificate. It does not rerun a model or replay the original author responses.
+The optional engine check uses small, separately authored fixtures and an unused output path. It records an explicitly offline intake, executes the numerical capability, and checks the rational certificate. The rational result stays verified while the broader investigation resumes with two rounds left. It does not rerun a model or replay the original author responses.
 
     python3 replay.py --engine /path/to/X-Factor --run /path/to/new-run
 

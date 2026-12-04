@@ -1,0 +1,15 @@
+{
+  "arm_labels": {
+    "Direct research": "Silver",
+    "X Factor": "Indigo"
+  },
+  "evaluated_x_factor": "4b2449d69a3f7ffdc542e291ee21e17d2b4d8349",
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "high",
+  "time_limit_seconds": 300,
+  "workers_per_researcher": 1,
+  "additional_collaborators": 0,
+  "user_interventions_during_research": 0,
+  "arm_level_token_or_cpu_accounting": false,
+  "scored_public_cases": 1
+}

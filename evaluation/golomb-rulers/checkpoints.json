@@ -1,0 +1,153 @@
+{
+  "Indigo": [
+    {
+      "id": 1,
+      "submission_sha256": "c523ae3f2a84f4ef5890568ae7f061d68e80f6f51db9df22a911240a11338fa7",
+      "submitted": {
+        "anchored_lower": 587,
+        "anchored_upper": 757,
+        "global_lower": 587,
+        "global_upper": 623
+      },
+      "verified": {
+        "anchored_gap": 170,
+        "anchored_lower": 587,
+        "anchored_upper": 757,
+        "global_gap": 36,
+        "global_lower": 587,
+        "global_upper": 623,
+        "invalid_claims": [],
+        "resolved": false
+      },
+      "wall_seconds": 26.679227
+    },
+    {
+      "id": 2,
+      "submission_sha256": "b66cfc07e7f31ff84f031da5b86ba4d9d4401acaca735b78869a943150e5e850",
+      "submitted": {
+        "anchored_lower": 757,
+        "anchored_upper": 757,
+        "global_lower": 587,
+        "global_upper": 623
+      },
+      "verified": {
+        "anchored_gap": 0,
+        "anchored_lower": 757,
+        "anchored_upper": 757,
+        "global_gap": 36,
+        "global_lower": 587,
+        "global_upper": 623,
+        "invalid_claims": [],
+        "resolved": false
+      },
+      "wall_seconds": 119.28301
+    },
+    {
+      "id": 3,
+      "submission_sha256": "b66cfc07e7f31ff84f031da5b86ba4d9d4401acaca735b78869a943150e5e850",
+      "submitted": {
+        "anchored_lower": 757,
+        "anchored_upper": 757,
+        "global_lower": 587,
+        "global_upper": 623
+      },
+      "verified": {
+        "anchored_gap": 0,
+        "anchored_lower": 757,
+        "anchored_upper": 757,
+        "global_gap": 36,
+        "global_lower": 587,
+        "global_upper": 623,
+        "invalid_claims": [],
+        "resolved": false
+      },
+      "wall_seconds": 268.688223
+    }
+  ],
+  "Silver": [
+    {
+      "id": 1,
+      "submission_sha256": "a5540cb07720df5f50b41b63c8bb28b4b55c4e79de8961f0bc1fcaa1bff1c11b",
+      "submitted": {
+        "anchored_lower": 587,
+        "anchored_upper": 1247,
+        "global_lower": 587,
+        "global_upper": 623
+      },
+      "verified": {
+        "anchored_gap": 584,
+        "anchored_lower": 587,
+        "anchored_upper": 1171,
+        "global_gap": 36,
+        "global_lower": 587,
+        "global_upper": 623,
+        "invalid_claims": [],
+        "resolved": false
+      },
+      "wall_seconds": 23.874842
+    },
+    {
+      "id": 2,
+      "submission_sha256": "b66cfc07e7f31ff84f031da5b86ba4d9d4401acaca735b78869a943150e5e850",
+      "submitted": {
+        "anchored_lower": 757,
+        "anchored_upper": 757,
+        "global_lower": 587,
+        "global_upper": 623
+      },
+      "verified": {
+        "anchored_gap": 0,
+        "anchored_lower": 757,
+        "anchored_upper": 757,
+        "global_gap": 36,
+        "global_lower": 587,
+        "global_upper": 623,
+        "invalid_claims": [],
+        "resolved": false
+      },
+      "wall_seconds": 142.216026
+    },
+    {
+      "id": 3,
+      "submission_sha256": "b66cfc07e7f31ff84f031da5b86ba4d9d4401acaca735b78869a943150e5e850",
+      "submitted": {
+        "anchored_lower": 757,
+        "anchored_upper": 757,
+        "global_lower": 587,
+        "global_upper": 623
+      },
+      "verified": {
+        "anchored_gap": 0,
+        "anchored_lower": 757,
+        "anchored_upper": 757,
+        "global_gap": 36,
+        "global_lower": 587,
+        "global_upper": 623,
+        "invalid_claims": [],
+        "resolved": false
+      },
+      "wall_seconds": 228.274894
+    },
+    {
+      "id": 4,
+      "submission_sha256": "b66cfc07e7f31ff84f031da5b86ba4d9d4401acaca735b78869a943150e5e850",
+      "submitted": {
+        "anchored_lower": 757,
+        "anchored_upper": 757,
+        "global_lower": 587,
+        "global_upper": 623
+      },
+      "verified": {
+        "anchored_gap": 0,
+        "anchored_lower": 757,
+        "anchored_upper": 757,
+        "global_gap": 36,
+        "global_lower": 587,
+        "global_upper": 623,
+        "invalid_claims": [],
+        "resolved": false
+      },
+      "wall_seconds": 268.783462
+    }
+  ]
+}

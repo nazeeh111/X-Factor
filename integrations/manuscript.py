@@ -86,6 +86,8 @@ def finding(check, response, record, *, role):
         detail = "A registered verification input changed or is unavailable. Recheck the saved evidence."
     result = dict(role=role, scope=scope, checker_status=check["status"], statement=statement, detail=detail,
                   record=record, evidence_status=evidence_status, evidence_sha256=fingerprints)
+    if role == "primary" and check.get("verifier_scope") in {"claim", "objective"}:
+        result["verifier_scope"] = check["verifier_scope"]
     if statement is not None and response.get("certificate") is not None:
         result["certificate"] = response["certificate"]
     return result
@@ -95,7 +97,7 @@ def manuscript(run, exact_locators=False):
     # As in the review pass, read committed snapshots without taking the drive lock.
     path = run / "state.json"
     snapshot = path.read_bytes()
-    state = json.loads(snapshot)
+    state = xfactor.restore_state(json.loads(snapshot))
     history = state["history"]
     latest = history[-1] if history else {}
     response = latest.get("response", {})

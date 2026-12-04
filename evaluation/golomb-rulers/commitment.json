@@ -1,0 +1,12 @@
+{
+  "files": {
+    "common/BRIEF.md": "83f22788da931fd068dccdd094b87a1093c0e23bfb5933c7051598aace59af70",
+    "common/SOURCES.md": "d294c10d6850715964d44f8675bc1e1111b24b2f3e752e5e4a231ecf8f40d0aa",
+    "common/problem.json": "1ec90e6db0df0790a8fa9b44b2f601d8134ce4e9e90b7719463b4b7b77aaa6ea",
+    "sealed/RUBRIC.md": "765c653633e460f5412903d1153d87025d68a08bed895380830aa858f2962faf",
+    "sealed/controls.py": "b6f19b5fbc856345250ecfd9724c8789b6f5a70c11c4385ded0a473a2950a386",
+    "sealed/grade.py": "876997e486b05e6f8ad39d2269bb915992f122bd03475e60f0733a0e157b4754",
+    "sealed/oracle.py": "7754f5b11498cd1c82297f7eba7c00660f56c1f753b6a5492f6d0ccb3c3a8bbf"
+  },
+  "frozen_utc": "2026-12-04T00:24:15.300006+00:00"
+}

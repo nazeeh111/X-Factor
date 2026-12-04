@@ -188,6 +188,8 @@ def lesson(root, state, latest, *, kind, attempt=None, answers=False, stop=None)
     label = "Historical assessment" if historical else "Current assessment"
     lines.extend(["", f"**{label}** — {check['status']}. {excerpt(check['detail'])}",
                   f"[Checkpoint record]({evidence})"])
+    if check.get("verifier_scope") == "claim" and check["status"] == "verified":
+        lines.extend(["", "This checker verified the statement below. The broader objective still needs its own check."])
     if check.get("verified_claim"):
         lines.extend(["", f"**Checker statement** — {excerpt(check['verified_claim'])}"])
     for idx, record in reversed(list(enumerate(state.get("rechecks", [])))):
