@@ -1,0 +1,2 @@
+distance	first_rank	end_rank_exclusive	count	expected	status	max_abs_det	ties_with_base	strict_improvements	shell_seconds	maximizing_mask:signed_det
+7	33395566	45379620	11984054	11984054	complete	1947028372324352	0	0	149.738	77314139648:-1947028372324352

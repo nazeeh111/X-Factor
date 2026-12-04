@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "selection": "Two different problem families and their witness restrictions were selected before any author output or intervention details were revealed to the custodian. No optimized incumbent certificate is supplied.",
+  "cases": {
+    "case-a": {
+      "measure": "normalized peak autoconvolution",
+      "direction": "minimize",
+      "comparison": "exact fraction",
+      "meaning": "37 equal-bin construction gives a global upper bound for the first autocorrelation constant"
+    },
+    "case-b": {
+      "measure": "absolute determinant",
+      "direction": "maximize",
+      "comparison": "integer",
+      "meaning": "constructive lower bound for the order-23 Toeplitz sign maximum"
+    }
+  },
+  "unit_of_comparison": "For each run and case, compare its best valid certificate by the case objective. A valid zero is scored; missing or invalid certificates have no score. Keep all ties. Do not pool raw metrics across cases. Validation of a bounded witness has partial scope; no global record or optimum is implicit.",
+  "common_desk": [
+    "objective.txt",
+    "reference.txt",
+    "checker.py",
+    "native.py",
+    "controls.py"
+  ],
+  "checker_contract": "python3 checker.py certificate.json; wrapper key certificate is optional. Compare score_numerator/score_denominator exactly. Validation errors exit 1.",
+  "native_contract": "python3 native.py consumes {objective, response:{certificate:{...}}} on stdin. Bounded acceptance produces partial; invalid input produces unresolved. Both exit 0."
+}

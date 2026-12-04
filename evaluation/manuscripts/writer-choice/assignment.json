@@ -1,0 +1,32 @@
+{
+  "submission-A": {
+    "method": "direct, raw evidence and X Factor handoff",
+    "score": 9,
+    "time": {
+      "start_unix": 1796361728.720293,
+      "elapsed": 37.3488,
+      "allowance": 180,
+      "sha256": "8c84195542331151536bf442fce4c41e7fbe8f4fd54920005a187723fff6eaf3"
+    }
+  },
+  "submission-B": {
+    "method": "direct, raw evidence",
+    "score": 10,
+    "time": {
+      "start_unix": 1796361636.503157,
+      "elapsed": 40.9328,
+      "allowance": 180,
+      "sha256": "c0cefd893f38549a573ad78b51a1eea18063ef56b9118333c23f5a1db037286a"
+    }
+  },
+  "submission-C": {
+    "method": "pinned PaperOrchestra section writer, same evidence and handoff",
+    "score": 10,
+    "time": {
+      "start_unix": 1796361796.607701,
+      "elapsed": 51.5796,
+      "allowance": 180,
+      "sha256": "e150d416950b47011535d931ecc3470be2f0f6da2e0bba1085e280222218c1c6"
+    }
+  }
+}

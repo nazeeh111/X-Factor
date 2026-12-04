@@ -3,6 +3,12 @@ from datetime import date, datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
 COVERAGE = ("literature", "status", "overlap")
+OPPORTUNITY_TEST = (
+    "Before expensive search, state exactly what would improve the best checked result or close its open gap. "
+    "Use a cheap bound, small instance or counterexample to test whether your favored family can do it. "
+    "If a restriction rules it out, probe a structurally different family with a distinct prediction, "
+    "or independently check an exclusion that narrows the remaining cases."
+)
 SOURCE_FIELDS = ("url", "title", "version", "observation")
 TRIGGERS = {
     "moonshot": {"structural_bottleneck", "frontier_scale"},
@@ -182,10 +188,11 @@ def describe(state, packet):
             " attempted route and uncertainty in detail. Related sources are separate evidence."
         )
     if phase == "intake" and packet["research_check"]["enforced_intake"]:
-        packet["instructions"] += (
-            " Use this round for intake only. Submit a research_check, or request an available research"
-            " tool if needed. Candidate verification starts after the intake checkpoint."
-        )
+        packet["instructions"] += " Submit the intake research_check or request an available research tool if needed."
+        if state["config"].get("verifier"):
+            packet["instructions"] += (
+                " A ready certificate may accompany completed intake if no pathway change or novelty review is pending."
+            )
 
 
 def record(state, response, objective_url=None):

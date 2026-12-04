@@ -1,0 +1,11 @@
+{
+  "status": "verified",
+  "detail": "Single-worker exact Bareiss exhaustion, with a hard search deadline. See cumulative shell times and maximizers in results.json.",
+  "verified_claim": "For the pinned 23-by-23 Toeplitz sign witness, exact Hamming shells have these results: distance 5: 1221759 assignments, maximum 1895930987020288, 0 above center and 0 tied with center; distance 6: 8145060 assignments, maximum 1855834795540480, 0 above center and 0 tied with center; distance 7: 45379620 assignments, maximum 1947028372324352, 0 above center and 0 tied with center.",
+  "evidence_sha256": {
+    "objective.txt": "0d21010f04ebbcd761d155f140f29f194f1bfd75a882ae9182743009cca54273",
+    "center.json": "cd8e9df690bba42ad76790f881f5455b5cdb3dc6c2a626fcfd69008c42bff944",
+    "census.cpp": "0f198553df800454a12bd89e73736ccfe26faf8eaa607309558fca1883c3cf19",
+    "verify.py": "e99365c6b8d8a8a3c4f1bf9b2d230a03507c8e4374c68d8ccd6a14a7cf86f9f7"
+  }
+}

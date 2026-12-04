@@ -1,0 +1,12 @@
+\documentclass{article}
+\usepackage{booktabs}
+\title{Relay timing after the channel-map correction}
+\author{Bench Methods Group}
+\date{}
+\begin{document}
+\maketitle
+\section{Corrected results}
+In TIM-17, the R1 count at the inclusive 12~ms threshold was five of six for Cedar and three of six for Slate. MAP-2 corrects the exchanged channel tags for J6 alone, assigning 55 ticks to Cedar and 46 to Slate. At four ticks per millisecond, the threshold is 48 ticks. The correction transfers one on-time observation from Cedar to Slate, yielding four of six for each in R2 and preserving the pooled total of eight of twelve.
+
+The checker verified the setting-specific counts on the registered R2 rows. The pooled total follows from those counts. The corrected rows give maxima of 13.75~ms for Cedar and 12.75~ms for Slate. Both satisfy the 14~ms ceiling, but each falls short of the required five on-time observations. Neither setting qualifies for the next bench campaign, superseding the Cedar-only decision for R1. The evidence is limited to these six synthetic bench profiles and leaves field reliability unassessed.
+\end{document}

@@ -78,6 +78,12 @@ demo=examples/plug-in
 
 This keeps the example's checker, search tool, timeout and working directory. Omit `--model your-model` to replay the reference run offline. For your own problem, register its inputs and checker in a [project config](../CLI.md#standalone-models-and-project-tools). To save a model command, set `prompt_model` to its argv list. The original `model` config entry uses the JSON packet protocol with an explicit request ID.
 
+## Use a proof-producing model with Lean
+
+A model such as Leanstral can propose a Lean term or tactic proof. Lean checks that proposal against the theorem in your project. Keep the exact reviewed theorem, its imports and the toolchain pinned. Have the model adapter return the proposed proof in the research response’s `certificate` field. A project checker elaborates it against the original declaration, rejects admissions and checks the theorem’s axiom dependencies. Declare the checker and proof inputs in `evidence_files`. A restricted lemma gets a scoped verdict. [Lean proof validation](https://lean-lang.org/doc/reference/latest/ValidatingProofs/) · [Leanstral model card](https://huggingface.co/mistralai/Leanstral-1.5-119B-A6B)
+
+For iterative proving, expose the project compiler as a local capability. Return the relevant compiler diagnostic so the model can revise its next proposal. Keep a separate final check of the exact target. The [included proof example](../examples/passes/README.md) exercises this boundary with a small term vocabulary. Its accepted terms establish the chessboard theorem. A project accepting general tactic scripts needs a checker and execution environment appropriate to those scripts. The example does not benchmark a particular model's ability to generate proofs.
+
 ## Resume a run
 
 ```sh

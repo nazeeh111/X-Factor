@@ -1,0 +1,1 @@
+Across six synthetic paired runs in release R1, Cedar met the inclusive 12 ms gate in five of six, while Slate met it in three. Cedar alone qualified for the next bench campaign under the prescribed five-run and maximum-latency rule. The two settings together produced eight on-time responses among twelve observations. Nothing in this bench study establishes field reliability.

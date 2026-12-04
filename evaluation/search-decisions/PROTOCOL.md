@@ -1,0 +1,14 @@
+# Repeating the comparison
+
+Give each investigator a fresh desk and a fresh context. Run one scientific investigation at a time. Every arm gets the same case's objective, reference and exact checker. If the model works without online sources during the comparison, supply the dated reference sheet to each arm. The host and local toolchain should be the same. The original study used one investigator and one CPU worker per 300-second window, with no additional inference services.
+
+1. Copy the files in `scientific-inputs/case-a/` or `case-b/` into an empty desk. The exact input hashes and scoring definitions are in `scientific-inputs/SHA256SUMS` and `scientific-inputs/preregistration.json`. Copy the shared adapter and clock helper from `harness/` as well. Copy the case’s `harness/case-a-measure.txt` or `harness/case-b-measure.txt` to `measure.txt` and the shared `config.json`. These add native transport and leave the scientific score unchanged.
+2. Start a fresh investigator that has seen neither the task nor a solution. After an availability-only handshake, start `python3 harness/window.py DESK SEALED_DIRECTORY` in a separate process before giving the full assignment. Use the arm order and limits in `protocol.json`. Give direct research its choice of methods. The other two arms use their assigned checkout’s native skill, launcher and request/submit loop. The logical assignment is in `harness/assignment.md`.
+3. At a seal or the deadline, retain the bytes of `certificate.json` with their digest and time. Keep missing or invalid submissions. Have the referee grade shuffled outputs without the workflow names. Deciding whether a result improves public mathematics also requires a separate prior-work check.
+4. To replay the historical scores from the repository root, run `python3 -B evaluation/search-decisions/replay.py`. It checks the frozen case data, serial windows and certificate receipts, then compares the two mathematical implementations on each witness. To repeat the actual model experiment, run new investigators. Their outputs may differ.
+
+## Scientific interpretation
+
+Both constructs give bounds for their original open problems. The 37-bin optimization score is an exact rational number. Its public comparison uses much finer grids. Each Toeplitz matrix gives an exact lower bound on the best determinant in that class and in the unrestricted class. An explicit published circulant is already available in Brent and Yedidia's Table 3. An experimental win can still fall short of a previously known construction.
+
+The frozen Case A reference cites the normalization's Section 2. The equal-bin polynomial formulation appears in Section 4 of Matolcsi and Vinuesa. The checker and scores use the stated normalization. [Original paper](https://math.bme.hu/~matolcsi/sch0914.pdf)

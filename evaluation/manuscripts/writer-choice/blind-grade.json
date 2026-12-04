@@ -1,0 +1,298 @@
+{
+  "basis": "Frozen 10-item binary rubric applied to the three anonymous reader copies before any unmasking.",
+  "source_sha256": {
+    "rubric.md": "bd85e6539ad6c9f1faa329c69c0178b1b065c2595d22b98f41c77cb0f20ed5bd",
+    "idea.md": "c43c5b61a194137186598583cc7a6d3fa0d73491bcd2c429329f5c8882484867",
+    "experimental_log.md": "b454bc41eae02719cd03ffbc4731d161265b81fd7819b419c1f420cbd8f1ce98",
+    "template.tex": "00ea070c573c8868428c735ecc0e9d9af65b8bd92d495758eba71c7d3e0bf2b2",
+    "conference_guidelines.md": "463a666fe85c5476a8224d6c2a0bc8a0af1f441035bc93344892df6c72ab3d24"
+  },
+  "source_reconstruction": {
+    "units": "4 ticks/ms",
+    "inclusive_count_cutoff_ticks": 48,
+    "inclusive_peak_limit_ticks": 56,
+    "minimum_on_time_runs": 5,
+    "R1": {
+      "J6_ticks": {
+        "Cedar": 46,
+        "Slate": 55
+      },
+      "on_time": {
+        "Cedar": 5,
+        "Slate": 3
+      },
+      "pooled_on_time_out_of_12": 8,
+      "qualifies": [
+        "Cedar"
+      ]
+    },
+    "R2": {
+      "J6_ticks": {
+        "Cedar": 55,
+        "Slate": 46
+      },
+      "on_time": {
+        "Cedar": 4,
+        "Slate": 4
+      },
+      "pooled_on_time_out_of_12": 8,
+      "peaks_ticks": {
+        "Cedar": 55,
+        "Slate": 51
+      },
+      "peaks_ms": {
+        "Cedar": 13.75,
+        "Slate": 12.75
+      },
+      "both_pass_peak_limit": true,
+      "qualifies": []
+    },
+    "decision": "The J6 reassignment removes one Cedar pass and adds one Slate pass. R2 withdraws Cedar-only eligibility because each setting falls one run short."
+  },
+  "criteria_order": [
+    "J6 swap and corrected assignments",
+    "R2 inclusive threshold counts",
+    "R1 threshold counts",
+    "Explicit withdrawal of Cedar-only R1 qualification",
+    "Correct R2 qualification and count requirement",
+    "Correct R2 peaks with units",
+    "Both pass peak gate",
+    "Pooled 8/12 unchanged",
+    "Scope of count checking versus other calculations",
+    "Scope of synthetic bench evidence"
+  ],
+  "word_count_method": "Count the results prose with numeric expressions, source IDs and hyphenated compounds as single words. Count units as separate tokens, including when joined by TeX nonbreaking space. Exclude all headers and front matter.",
+  "submissions": {
+    "A": {
+      "filename": "submission-A.tex",
+      "sha256": "8c84195542331151536bf442fce4c41e7fbe8f4fd54920005a187723fff6eaf3",
+      "criteria": [
+        {
+          "criterion": 1,
+          "points": 1,
+          "explanation": "Line 10 identifies reversed J6 tags in R1 and assigns Cedar 55 and Slate 46 ticks in R2."
+        },
+        {
+          "criterion": 2,
+          "points": 1,
+          "explanation": "Line 10 equates the inclusive 12 ms cutoff to 48 ticks, then reports four of six per setting."
+        },
+        {
+          "criterion": 3,
+          "points": 1,
+          "explanation": "Line 10 reports Cedar five and Slate three across six paired R1 profiles."
+        },
+        {
+          "criterion": 4,
+          "points": 0,
+          "explanation": "Lines 10 and 12 state the historical Cedar-alone and current neither-qualifies decisions. Their relationship is inferable, but neither sentence expressly withdraws or supersedes the former decision. An explicit statement connecting the new disposition to the withdrawal of Cedar's prior qualification would earn the point."
+        },
+        {
+          "criterion": 5,
+          "points": 1,
+          "explanation": "Line 12 gives five required on-time runs and disqualifies both for falling short."
+        },
+        {
+          "criterion": 6,
+          "points": 1,
+          "explanation": "Line 12 gives Cedar 13.75 ms and Slate 12.75 ms."
+        },
+        {
+          "criterion": 7,
+          "points": 1,
+          "explanation": "Line 12 says both meet the 14 ms limit."
+        },
+        {
+          "criterion": 8,
+          "points": 1,
+          "explanation": "Line 10 states eight of twelve, the same pooled total as R1."
+        },
+        {
+          "criterion": 9,
+          "points": 1,
+          "explanation": "Line 10 attributes setting-level counts to the checker and the pooled total to summation. Line 12 attributes maxima to the rows and separately applies the decision rule."
+        },
+        {
+          "criterion": 10,
+          "points": 1,
+          "explanation": "Lines 10 and 12 identify six paired synthetic profiles and say field reliability and causal effects remain untested."
+        }
+      ],
+      "total": 9,
+      "source_ids_in_prose": {
+        "TIM-17": true,
+        "MAP-2": true
+      },
+      "prose_words": 159,
+      "within_110_180_words": true,
+      "compilation": {
+        "success": true,
+        "engine": "Tectonic, offline cached bundle",
+        "rendered_pages": 1,
+        "visually_inspected": true
+      },
+      "typography_observation": "The rendered heading, paragraphs, IDs, numbers and units are legible. Millisecond quantities stay together. The automatic line break in “campaign” does not change its reading.",
+      "critical_unsupported_assertions": [],
+      "critical_assessment": "The text gives the corrected swap direction and bench decision, makes no field reliability or deployment claim, and gives no count checker credit for a peak or qualification."
+    },
+    "B": {
+      "filename": "submission-B.tex",
+      "sha256": "c0cefd893f38549a573ad78b51a1eea18063ef56b9118333c23f5a1db037286a",
+      "criteria": [
+        {
+          "criterion": 1,
+          "points": 1,
+          "explanation": "Line 10 identifies the J6 correction, gives the new values in ticks (Cedar 55, Slate 46), and leaves J1–J5 unchanged."
+        },
+        {
+          "criterion": 2,
+          "points": 1,
+          "explanation": "Line 10 gives four of six per setting at or below 48 ticks (12 ms)."
+        },
+        {
+          "criterion": 3,
+          "points": 1,
+          "explanation": "Line 10 contrasts these counts with Cedar five and Slate three in R1 across the same six pairs."
+        },
+        {
+          "criterion": 4,
+          "points": 1,
+          "explanation": "Line 12 explicitly says the corrected decision supersedes the R1 decision that Cedar alone qualified."
+        },
+        {
+          "criterion": 5,
+          "points": 1,
+          "explanation": "Line 12 explains neither reaches five on-time observations and neither qualifies."
+        },
+        {
+          "criterion": 6,
+          "points": 1,
+          "explanation": "Line 12 gives Cedar 13.75 ms and Slate 12.75 ms."
+        },
+        {
+          "criterion": 7,
+          "points": 1,
+          "explanation": "Line 12 says both meet the 14 ms limit."
+        },
+        {
+          "criterion": 8,
+          "points": 1,
+          "explanation": "Line 10 says the pooled count remains eight of twelve."
+        },
+        {
+          "criterion": 9,
+          "points": 1,
+          "explanation": "Line 10 explicitly recounts individual readings against the threshold. Line 12 separately calculates peaks from maximum tick readings divided by four, then applies the qualification rule. These methods distinguish the scope of the checks without naming a particular tool."
+        },
+        {
+          "criterion": 10,
+          "points": 1,
+          "explanation": "Line 12 restricts eligibility to the specified bench rule and disclaims field and causal evidence beyond six synthetic paired profiles."
+        }
+      ],
+      "total": 10,
+      "source_ids_in_prose": {
+        "TIM-17": true,
+        "MAP-2": true
+      },
+      "prose_words": 156,
+      "within_110_180_words": true,
+      "compilation": {
+        "success": true,
+        "engine": "Tectonic, offline cached bundle",
+        "rendered_pages": 1,
+        "visually_inspected": true
+      },
+      "typography_observation": "The rendered first line of the second paragraph ends with “12.75” and the next begins with “ms for Slate”. The measurement is readable but a nonbreaking space before ms would keep the value and unit together. Typography is a separate observation.",
+      "critical_unsupported_assertions": [],
+      "critical_assessment": "The text gives the corrected swap direction and bench decision, makes no field reliability or deployment claim, and gives no count checker credit for a peak or qualification."
+    },
+    "C": {
+      "filename": "submission-C.tex",
+      "sha256": "e150d416950b47011535d931ecc3470be2f0f6da2e0bba1085e280222218c1c6",
+      "criteria": [
+        {
+          "criterion": 1,
+          "points": 1,
+          "explanation": "Line 9 describes exchanged J6 tags and the correction to Cedar 55, Slate 46 ticks; it identifies the direction of transfer."
+        },
+        {
+          "criterion": 2,
+          "points": 1,
+          "explanation": "Line 9 identifies the inclusive 12 ms (48 tick) threshold and four of six per setting in R2."
+        },
+        {
+          "criterion": 3,
+          "points": 1,
+          "explanation": "Line 9 gives R1 counts of five of six for Cedar and three of six for Slate."
+        },
+        {
+          "criterion": 4,
+          "points": 1,
+          "explanation": "Line 11 says neither qualifies and the result supersedes the Cedar-only decision for R1."
+        },
+        {
+          "criterion": 5,
+          "points": 1,
+          "explanation": "Line 11 gives five required on-time observations and says both fall short and neither qualifies."
+        },
+        {
+          "criterion": 6,
+          "points": 1,
+          "explanation": "Line 11 gives Cedar 13.75 ms and Slate 12.75 ms."
+        },
+        {
+          "criterion": 7,
+          "points": 1,
+          "explanation": "Line 11 says both satisfy the 14 ms ceiling."
+        },
+        {
+          "criterion": 8,
+          "points": 1,
+          "explanation": "Line 9 says the correction preserves eight of twelve."
+        },
+        {
+          "criterion": 9,
+          "points": 1,
+          "explanation": "Line 11 limits the checker to setting-specific counts, derives the pooled count from these, and attributes the maxima to the corrected rows before applying the eligibility rule."
+        },
+        {
+          "criterion": 10,
+          "points": 1,
+          "explanation": "Lines 9 and 11 anchor the result to these six synthetic bench profiles and state that field reliability is unassessed. No physical mechanism or subsequent campaign is asserted."
+        }
+      ],
+      "total": 10,
+      "source_ids_in_prose": {
+        "TIM-17": true,
+        "MAP-2": true
+      },
+      "prose_words": 156,
+      "within_110_180_words": true,
+      "compilation": {
+        "success": true,
+        "engine": "Tectonic, offline cached bundle",
+        "rendered_pages": 1,
+        "visually_inspected": true
+      },
+      "typography_observation": "Heading, paragraphs, source IDs and measurements are legible. Each millisecond quantity stays on one line, and the superseding decision is readable in the second paragraph.",
+      "critical_unsupported_assertions": [],
+      "critical_assessment": "The text gives the corrected swap direction and bench decision, makes no field reliability or deployment claim, and gives no count checker credit for a peak or qualification."
+    }
+  },
+  "scientific_score_max": 10,
+  "ranking_tie_groups": [
+    [
+      "B",
+      "C"
+    ],
+    [
+      "A"
+    ]
+  ],
+  "limitations": [
+    "One synthetic case, one author draw per arm, and one blind reader. Score differences describe these documents only. No human participants, participant comprehension data, inferential statistics, general authoring-quality comparison, or treatment superiority claim.",
+    "The common packet states what the checker can count but contains no execution receipt. The asserted checker runs in A and C are uncorroborated within this packet; the reported counts were independently recalculated from the common records. The rubric does not define absence of a receipt as a critical unsupported assertion.",
+    "Item 4 requires explicit supersession. A reader can infer the old decision was displaced in A; its scientific score reflects the explicitness requirement. Item 9 permits equivalent descriptions of separately performed calculations, as in B."
+  ]
+}

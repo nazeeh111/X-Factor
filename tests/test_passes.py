@@ -297,5 +297,122 @@ class ScientificDraftReview(unittest.TestCase):
                     self.review(self.draft)
 
 
+class SupplementaryClaimReview(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.run = Path(temporary.name)
+        self.receipts = self.run / "claim-checks"
+        self.receipts.mkdir()
+        self.state = {
+            "objective": "Bound the optimum.", "cwd": str(self.run), "config": {},
+            "history": [{"response": {"request_id": "first-secret", "sources": ["https://example.org/data"]}},
+                        {"response": {"request_id": "latest-secret", "claim": "Primary bound 12",
+                                      "certificate": 12}, "check": {}}],
+        }
+        passes.xfactor.save(self.run / "state.json", self.state)
+        inputs = self.run / "inputs"
+        inputs.mkdir()
+        self.data = inputs / "weight"
+        self.data.write_bytes(b"7")
+        self.record = {
+            "scope": "supplementary claim", "attempt": 1, "objective": self.state["objective"],
+            "cwd": str(self.run), "config": {"verifier": ["secret-checker"], "evidence_root": "inputs",
+                                              "evidence_files": ["weight"]},
+            "response": {"request_id": "first-secret", "certificate": [3, 4]},
+            "check": {"status": "partial", "detail": "secret-verdict", "verified_claim": "The optimum is at most 7.",
+                      "evidence_sha256": {"weight": hashlib.sha256(b"7").hexdigest()}},
+            "checked_at": 123,
+        }
+        self.receipt = self.save_receipt(self.record)
+        self.draft = self.run / "article.md"
+        self.draft.write_bytes(b"The optimum is at most 7.\r\n")
+
+    def save_receipt(self, record):
+        binding = {key: value for key, value in record.items() if key not in {"check", "checked_at"}}
+        identifier = hashlib.sha256(json.dumps(binding, sort_keys=True).encode()).hexdigest()
+        path = self.receipts / (identifier + ".json")
+        passes.xfactor.save(path, record)
+        return path
+
+    def review(self):
+        return passes.run_pass(self.run, "review", draft=self.draft, claim=self.receipt.stem)
+
+    def test_cli_selects_exact_earlier_witness_and_blinds_outcomes(self):
+        script = Path(passes.__file__).resolve()
+        before = {path: path.read_bytes() for path in self.run.rglob("*") if path.is_file()}
+        plain = [sys.executable, str(script), "review", str(self.run), "--draft", str(self.draft)]
+        primary = json.loads(subprocess.check_output(plain))
+        self.assertEqual(primary["certificate"], 12)
+        packet = json.loads(subprocess.check_output([*plain, "--claim", self.receipt.stem]))
+        basis = packet.pop("basis")
+        body = json.dumps(packet, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
+        self.assertEqual(hashlib.sha256(body).hexdigest(), basis)
+        self.assertEqual(packet, {
+            "objective": self.state["objective"], "claim_receipt": {"id": self.receipt.stem, "attempt": 1},
+            "proposition_role": "claim_to_review", "proposition": "The optimum is at most 7.",
+            "certificate": [3, 4], "sources": [{"url": "https://example.org/data"}],
+            "evidence_sha256": self.record["check"]["evidence_sha256"],
+            "draft": {"text": self.draft.read_bytes().decode(), "sha256": hashlib.sha256(self.draft.read_bytes()).hexdigest()},
+            "draft_review_instructions": primary["draft_review_instructions"],
+        })
+        self.assertEqual({path: path.read_bytes() for path in self.run.rglob("*") if path.is_file()}, before)
+
+    def test_rejects_substituted_wrong_attempt_request_and_objective(self):
+        for change, error in (({"objective": "Another objective"}, "objective"),
+                              ({"scope": "primary"}, "objective"),
+                              ({"attempt": True}, "attempt"), ({"attempt": 2}, "candidate"),
+                              ({"response": {"request_id": "foreign", "certificate": 7}}, "candidate")):
+            self.receipt = self.save_receipt(dict(self.record, **change))
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, error):
+                self.review()
+        self.receipt = self.save_receipt(self.record)
+        substitution = dict(self.record, response=dict(self.record["response"], certificate=123))
+        self.receipt.write_text(json.dumps(substitution))
+        with self.assertRaisesRegex(ValueError, "ID does not match"):
+            self.review()
+
+    def test_rejects_missing_symlinked_or_replaced_receipt(self):
+        data = self.receipt.read_bytes()
+        self.receipt.unlink()
+        with self.assertRaisesRegex(ValueError, "missing"):
+            self.review()
+        other = self.run / "other"
+        other.write_bytes(data)
+        self.receipt.symlink_to(other)
+        with self.assertRaisesRegex(ValueError, "unsafe"):
+            self.review()
+        self.receipt.unlink()
+        self.receipt.write_bytes(data)
+        def replace_receipt(_):
+            other.replace(self.receipt)
+            return {}
+
+        with patch.object(passes, "draft_signals", side_effect=replace_receipt):
+            with self.assertRaisesRegex(ValueError, "receipt changed"):
+                self.review()
+        moved = self.run / "alias"
+        self.receipts.rename(moved)
+        self.receipts.symlink_to(moved, target_is_directory=True)
+        with self.assertRaisesRegex(ValueError, "unsafe"):
+            self.review()
+        with self.assertRaisesRegex(ValueError, "receipt ID"):
+            passes.run_pass(self.run, "review", claim="../alias/" + self.receipt.stem)
+
+    def test_rejects_withdrawn_or_stale_results_and_incomplete_manifest(self):
+        for change, error in (({"status": "unresolved"}, "withdrawn"), ({"needs_recheck": True}, "withdrawn"),
+                              ({"evidence_sha256": {}}, "registered inputs")):
+            self.save_receipt(dict(self.record, check=dict(self.record["check"], **change)))
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, error):
+                self.review()
+        self.save_receipt(self.record)
+        self.data.write_text("8")
+        with self.assertRaisesRegex(ValueError, "changed"):
+            self.review()
+        self.data.unlink()
+        with self.assertRaisesRegex(ValueError, "missing"):
+            self.review()
+
+
 if __name__ == "__main__":
     unittest.main()
