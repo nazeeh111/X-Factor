@@ -1,0 +1,116 @@
+{
+  "count": 18225,
+  "lo": 58,
+  "hi": 68,
+  "argmin": [
+    5,
+    1,
+    1,
+    1,
+    14,
+    8,
+    1,
+    1,
+    1,
+    5
+  ],
+  "argmax": [
+    0,
+    9,
+    12,
+    1,
+    0,
+    0,
+    0,
+    6,
+    10,
+    0
+  ],
+  "slices": {
+    "0": {
+      "count": 1458,
+      "lo": 64,
+      "hi": 68
+    },
+    "1": {
+      "count": 2267,
+      "lo": 63,
+      "hi": 67
+    },
+    "2": {
+      "count": 3245,
+      "lo": 62,
+      "hi": 67
+    },
+    "3": {
+      "count": 4242,
+      "lo": 60,
+      "hi": 66
+    },
+    "4": {
+      "count": 4476,
+      "lo": 59,
+      "hi": 65
+    },
+    "5": {
+      "count": 2440,
+      "lo": 58,
+      "hi": 64
+    },
+    "6": {
+      "count": 97,
+      "lo": 58,
+      "hi": 60
+    },
+    "7": {
+      "count": 0,
+      "lo": null,
+      "hi": null
+    },
+    "8": {
+      "count": 0,
+      "lo": null,
+      "hi": null
+    },
+    "9": {
+      "count": 0,
+      "lo": null,
+      "hi": null
+    },
+    "10": {
+      "count": 0,
+      "lo": null,
+      "hi": null
+    },
+    "11": {
+      "count": 0,
+      "lo": null,
+      "hi": null
+    },
+    "12": {
+      "count": 0,
+      "lo": null,
+      "hi": null
+    },
+    "13": {
+      "count": 0,
+      "lo": null,
+      "hi": null
+    },
+    "14": {
+      "count": 0,
+      "lo": null,
+      "hi": null
+    },
+    "15": {
+      "count": 0,
+      "lo": null,
+      "hi": null
+    },
+    "16": {
+      "count": 0,
+      "lo": null,
+      "hi": null
+    }
+  }
+}

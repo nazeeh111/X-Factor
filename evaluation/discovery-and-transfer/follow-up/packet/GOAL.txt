@@ -1,0 +1,1 @@
+Determine the five-dimensional kissing number: the largest number of unit vectors in R^5 whose distinct pairwise inner products are at most 1/2. Tighten the strongest public unrestricted interval [40, 43] if you cannot determine the exact value. Prove or exactly certify your strongest result.

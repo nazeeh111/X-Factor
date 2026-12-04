@@ -147,6 +147,41 @@ else:
         self.assertEqual(before, self.state.read_bytes())
         self.assertNotIn("?id=1", output)
 
+    def test_default_handoff_keeps_stronger_checked_witness_and_its_own_review(self):
+        checker = self.directory / "cost.py"
+        checker.write_text(
+            "import json, sys\n"
+            "value = json.load(sys.stdin)['response']['certificate']\n"
+            "print(json.dumps(dict(status='partial', detail='Fixture cost', "
+            "verified_claim=f'A feasible design costs {value}.', "
+            "progress_metric=dict(name='cost', scope='feasible design', direction='min', value=value))))\n")
+        self.start(objective="Minimize the feasible cost.", live_research=True,
+                   verifier=[sys.executable, checker.name], evidence_files=[checker.name])
+        source = dict(url="https://registry.test/cost", title="Test registry", version="1",
+                      accessed_on=datetime.now(timezone.utc).date().isoformat(), observation="Finite catalog.")
+        candidate = "A feasible design costs 2."
+        self.submit(certificate=9, research_check=self.assessment("intake", [source]))
+        self.submit(novelty_review=candidate)
+        request = self.submit(certificate=2, sources=[source],
+                              research_check=self.assessment("novelty", [source], candidate=candidate))
+        self.assertNotIn("best_comparable", json.loads(self.export()))
+        self.submit(certificate=7)
+        self.cli("xfactor.py", "recheck", self.run_dir, "--attempt", "3")
+        packet = json.loads(self.export())
+        self.assertEqual(packet["primary"]["statement"], "A feasible design costs 7.")
+        best = packet["best_comparable"]
+        self.assertEqual((best["statement"], best["certificate"], best["metric"]["value"]), (candidate, 2, 2))
+        self.assertEqual(best["record"], dict(path="state.json", attempt=3, request_id=request, recheck=1))
+        self.assertEqual(best["evidence_status"], "current")
+        review, = packet["literature"]["exact_claim_reviews"]
+        self.assertEqual(review["candidate"], candidate)
+        self.assertEqual(best["source_ids"], review["source_ids"])
+
+        checker.write_text(checker.read_text() + "# changed\n")
+        stale = json.loads(self.export())
+        self.assertNotIn("best_comparable", stale)
+        self.assertEqual(stale["literature"]["exact_claim_reviews"], [])
+
     def test_registered_input_drift_and_removal_withdraw_the_checked_statement(self):
         self.start()
         self.submit(certificate=CERTIFICATE)

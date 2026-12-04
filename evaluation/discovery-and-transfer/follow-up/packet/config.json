@@ -1,0 +1,1 @@
+{"verifier":["python3","-B","native_check.py"],"verifier_scope":"claim","live_research":false,"memory":false,"evidence_files":["check.py","native_check.py","BRIEF.md","GOAL.txt"]}

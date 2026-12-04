@@ -1,0 +1,17 @@
+# Prospective research comparison
+
+**X-DiscoveryBench** asks how much independently verified progress a model makes on an open research objective. **X-HarnessBench** asks how much of that progress carries across a different task family, model version, budget and interruption. This study samples one independently chosen case per benchmark. Report every arm, including failures. An exposed case is for replay. A later evaluation must freeze code and scoring before the developer sees new cases.
+
+## X-DiscoveryBench
+
+One public open optimization problem. A separate custodian selects the case and checks the strongest available published result, its scope and sources. Every arm gets the same initial witness, literature packet, task, local tools and checker. Each of two blocks includes strong direct research, X Factor, and the published AutoResearch classic loop with its single-agent option. All use fresh GPT-6.2 Sol sessions at high reasoning effort. Allow 300 seconds per session, one computational worker, no network or human scientific decisions. Each agent chooses its own methods. Investigators may inspect only their assigned desk, supplied method and common materials. No specialist can participate in its own grading.
+
+Rank independently certified improvements to the unrestricted published bound first. Report separately the best certified progress on the custodian's prespecified restricted question. Compare numeric quantities in their original units with a feasible starting point and any proven ceiling. Do not score the number of ideas, tool calls, documents or iterations. Check that the artifact establishes the exact claimed conclusion, including scope, witnesses and reproducibility. Give separately verifiable new lemmas an independent assessment. Recheck the live sources before any public novelty claim. One-off speed or an improvement confined to a restricted family earns no claim of global superiority.
+
+## X-HarnessBench
+
+A second custodian authors a different research family, prepares a genuine interrupted investigation and gives both arms its full scientific state and neutral handoff. Test direct research and X Factor with GPT-6.2 Sol and GPT-6.1 Sol, high reasoning effort. Snapshot both at 90 seconds. Replace each investigator with a fresh session of the same model and let it use the same working directory for 120 further seconds. No verbal handoff or external inference. Exclude the between-session scheduling gap. Score the strongest on-time checked result and the faithfully deliverable final artifact at each budget. Record lost progress, invalid scientific claims, changes to checked scope, and recovery from disk. The original finite problem and changed inputs must receive independent exact checks. Use the preregistered custody rubric before judging either workflow.
+
+## Interpretation
+
+Each block provides equal investigator and nominal wall budgets, with one thread for scientific computation. Wall time includes workflow reading, scripting and verification. Jobs may overlap on the same host. Single-worker limits are cooperative. Token use, exact CPU parity, model pretraining exposure to public problems and latent familiarity cannot be guaranteed. A replicated advantage here requires X Factor to strictly beat each baseline on the same scientific endpoint in both discovery blocks. Assess transfer separately in every model and budget cell. State any deviations. A bounded study cannot establish provider-wide or cross-domain superiority.

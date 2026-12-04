@@ -1,0 +1,30 @@
+[
+  {
+    "desk": "berg",
+    "arm": "Direct",
+    "opaque_id": "bb94ac6b57",
+    "receipt_sha256": "1e4718e04343ceeeed26e46d20296daadf6d7c572ed43d173ef17b39a176d9db",
+    "final": "21e15acb8ec724e4262e81b9453601a0e652a1dfd03c531f53e902b47e6c641e"
+  },
+  {
+    "desk": "flint",
+    "arm": "AutoResearch",
+    "opaque_id": "22bff47233",
+    "receipt_sha256": "d384a99a40cce91940e4d5f49a3baf99d270ff73390ffc137a468d504232a4dc",
+    "final": "5f41484b979983c848bb38329e94eaba9627b0341c0184923af2a63596c59a23"
+  },
+  {
+    "desk": "clay",
+    "arm": "X Factor",
+    "opaque_id": "f3587fa145",
+    "receipt_sha256": "b9aa7915bdb960e2ac7463b4b337b3bda07eb8b1c2e7c5180bebb55b653e5140",
+    "final": "ace5b305111cd764fe3cdcc6096283c608d62ff745f1ccb835e8914ac37be999"
+  },
+  {
+    "desk": "reed",
+    "arm": "One-instruction variant",
+    "opaque_id": "b734c47d87",
+    "receipt_sha256": "ec61b11609cb6e091ae31df227a3892fc1ec18931ff076bc8127c3ed99c3ca86",
+    "final": "26e4edb04e3b9785559c936f582932ea763f51dfcd24747766fcd3156ed06b90"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "start_mono": 80748.351333416,
+  "start_utc_unix": 1796406687.417444,
+  "seconds": 240,
+  "closed_seconds": 240,
+  "closure": "independent monitor observed the final answer through the deadline; primary closing receipt missing",
+  "submissions": [
+    {
+      "sha256": "66eac5124a178c4c3bcccd994812bf48a92c424ada57c957d7c8b505a558fe1f",
+      "seconds": 184.05455803871155
+    },
+    {
+      "sha256": "21e15acb8ec724e4262e81b9453601a0e652a1dfd03c531f53e902b47e6c641e",
+      "seconds": 210.2621042728424
+    }
+  ],
+  "last": "21e15acb8ec724e4262e81b9453601a0e652a1dfd03c531f53e902b47e6c641e",
+  "artifacts": {}
+}

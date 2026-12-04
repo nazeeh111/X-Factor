@@ -1,0 +1,15 @@
+{"event": "run", "elapsed": 6.935212166004931, "program": "python3"}
+{"event": "exit", "elapsed": 6.976808958002948, "status": 1, "wall": 0.0416}
+{"event": "run", "elapsed": 19.515236416002153, "program": "python3"}
+{"event": "exit", "elapsed": 19.562731915997574, "status": 0, "wall": 0.0475}
+{"event": "run", "elapsed": 19.602145916011068, "program": "python3"}
+{"event": "exit", "elapsed": 19.643394833008642, "status": 0, "wall": 0.0412}
+{"event": "run", "elapsed": 52.432769708000706, "program": "sh"}
+{"event": "exit", "elapsed": 94.87140641600126, "status": 0, "wall": 42.4386}
+{"event": "run", "elapsed": 140.38881262500945, "program": "python3"}
+{"event": "exit", "elapsed": 140.41192708299786, "status": 0, "wall": 0.0231}
+{"event": "run", "elapsed": 183.69136145799712, "program": "sh"}
+{"event": "exit", "elapsed": 183.8415710410045, "status": 0, "wall": 0.1502}
+{"event": "run", "elapsed": 216.2501035000023, "program": "sh"}
+{"event": "exit", "elapsed": 216.51874437500373, "status": 0, "wall": 0.2686}
+{"event": "seal", "elapsed": 216.54490212500968}

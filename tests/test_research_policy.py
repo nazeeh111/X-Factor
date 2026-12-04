@@ -157,6 +157,22 @@ class ResearchProtocol(unittest.TestCase):
         self.assertEqual(json.loads(response.stdout)["status"], "verified")
         self.assertIn("Model-reported intake", self.engine("report", self.run).stdout)
 
+    def test_resume_prompts_for_the_scientific_phase_and_counts_checked_failures(self):
+        self.start()
+        self.submit(self.packet(), research_check=assessment())
+        work = self.packet()
+        self.assertNotIn("accessed_on", work["instructions"])
+        self.submit(work, certificate=13)
+        one = self.packet()
+        self.assertNotIn("different premise", one["guidance"])
+        self.submit(one, certificate=17)
+        two = self.packet()
+        self.assertIn("different premise", two["guidance"])
+        self.submit(two, novelty_review="An exact restricted result")
+        review = self.packet()
+        self.assertIn("accessed_on", review["instructions"])
+        self.assertIn("relabeling or symmetry", review["instructions"])
+
     def test_aged_pending_packet_requires_fresh_intake(self):
         self.start()
         self.submit(self.packet(), research_check=assessment())
@@ -385,7 +401,10 @@ class ResearchProtocol(unittest.TestCase):
         result = json.loads(self.submit(first, research_check=review).stdout)
         self.assertEqual(result["status"], "unresolved")
         self.assertTrue(result["research_checkpoint"])
-        latest = self.packet()["research_check"]["latest_intake"]
+        work = self.packet()
+        self.assertNotIn("research_check.objective_source", work["instructions"])
+        self.assertEqual(work["research_check"]["objective_url"], OBJECTIVE_URL)
+        latest = work["research_check"]["latest_intake"]
         self.assertEqual(latest["objective_source"], target)
         self.assertEqual(latest["sources"][1], review["sources"][1])
         self.assertIn(NARROW_OBSERVATION, self.engine("report", self.run).stdout)

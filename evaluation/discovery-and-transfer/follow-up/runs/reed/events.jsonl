@@ -1,0 +1,19 @@
+{"event": "run", "elapsed": 3.078059207997285, "program": "cat"}
+{"event": "exit", "elapsed": 3.0809468329971423, "status": 0, "wall": 0.0029}
+{"event": "run", "elapsed": 6.346221957996022, "program": "research"}
+{"event": "exit", "elapsed": 6.546589332996518, "status": 0, "wall": 0.2004}
+{"event": "run", "elapsed": 10.76898995800002, "program": "ls"}
+{"event": "exit", "elapsed": 10.78162529200199, "status": 0, "wall": 0.0126}
+{"event": "run", "elapsed": 10.80992966699705, "program": "cat"}
+{"event": "exit", "elapsed": 10.813233708002372, "status": 0, "wall": 0.0033}
+{"event": "run", "elapsed": 22.130245666994597, "program": "cat"}
+{"event": "exit", "elapsed": 22.133309083001222, "status": 0, "wall": 0.0031}
+{"event": "run", "elapsed": 32.49690958300198, "program": "python3"}
+{"event": "exit", "elapsed": 32.568729916994926, "status": 1, "wall": 0.0718}
+{"event": "run", "elapsed": 70.77287329199316, "program": "zsh"}
+{"event": "exit", "elapsed": 83.28937241699896, "status": 0, "wall": 12.5165}
+{"event": "run", "elapsed": 194.97803245800606, "program": "zsh"}
+{"event": "exit", "elapsed": 195.16855912499886, "status": 0, "wall": 0.1905}
+{"event": "run", "elapsed": 226.05409870800213, "program": "zsh"}
+{"event": "exit", "elapsed": 226.14380120800342, "status": 0, "wall": 0.0897}
+{"event": "seal", "elapsed": 232.31939945800696}

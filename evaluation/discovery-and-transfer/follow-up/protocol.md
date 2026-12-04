@@ -1,0 +1,7 @@
+# Follow-up mechanism test on a second open problem
+
+The two X Factor investigators in the frozen first study achieved a global bound and then shifted effort to a restricted result. Several other investigators obtained a stronger unrestricted bound by extending an argument from equality to nearby cases. This follow-up tests a general decision at a successful partial result. It was added after the first study, whose original verdict stands.
+
+An independent case owner selects one different open problem with an authoritative status and strong shared starting point. No selection based on arm performance or on whether any particular proof method applies. Freeze the case-independent candidate and rubric before the developer sees the task. Four fresh GPT-6.2 Sol investigators at high effort each get 240 seconds and one computational worker. Compare direct research, the same AutoResearch classic single-agent loop, the original X Factor science candidate 68029b6, and the candidate with one changed instruction. Use the same file contract, source material, verification and local tools. Grade global progress primarily, faithful scoped partial results separately. Read timing descriptively.
+
+Adopt the change only if it gives strictly stronger independently verified primary progress than the frozen X Factor arm and at least matches the stronger external baseline on that endpoint. Otherwise keep the original and publish the rejected alternative and the result. A single trial earns no general superiority claim.
