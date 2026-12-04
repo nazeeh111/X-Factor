@@ -36,7 +36,7 @@ Replace the example command and files with your project's trusted tools. A model
 
 The verifier receives the original objective and response and returns a JSON object with `status` and `detail`. Use `verified` only when the certificate establishes the required claim. Use `partial`, `conditional` or `unresolved` for the corresponding limits. Include a precise `verified_claim` when available. The report distinguishes the checker finding from model prose. Commands run with the caller's permissions. Choose side-effect-free verifiers and retry-safe capabilities.
 
-The optional `--codex` adapter needs a separately working, signed-in Codex CLI. `--mailbox DIR` instead waits for replies from a connected host on the existing file adapter. The CLI help and [adapter source](integrations/mailbox.py) show these interfaces. A native chat requires neither adapter.
+Use `--mailbox DIR` when the host exchanges requests and replies through files. [Mailbox adapter](integrations/mailbox.py)
 
 When a primary verifier can score feasible candidates in exact integer or rational units, it can include an optional `progress_metric` in its verdict:
 
@@ -87,14 +87,14 @@ A consult-enabled model request includes `consultation`. Its response may includ
 
 ## Learning and proof simplification
 
-On a new interactive investigation, choose **Just investigate**, **As we go**, **At the end**, or **As we go and at the end**. A native host asks in chat. An interactive terminal asks on stderr and accepts a number or a schedule name. A supplied preference skips the question. Closed stdin defaults to hands-off, and a resumed run keeps its choice. Use `./research --resume RUN --learning both` to change it explicitly.
+The first interactive project run asks when to explain and when to involve you, then saves both choices. A native host asks in chat. The terminal accepts a number or a displayed choice. A saved profile is reused on later runs. Explicit flags select a one-run override; unattended runs use saved choices or default to results only and independent work. Resume uses the investigation’s own settings. To change them for that investigation, use `./research --resume RUN --learning both` or `--involvement updates`.
 
 ```sh
 ./research --goal-file objective.md --learning end --run research-runs/study
 python3 integrations/passes.py lesson research-runs/study --kind recap
 ```
 
-Scheduled lessons use stderr so model packets on stdout remain valid JSON. The default transport exposes those packets to the active host independently of provider. For an unattended command model supply a trusted config. Select `--codex` explicitly to launch the Codex CLI. [Runnable external adapter and checker](examples/plug-in/README.md)
+Scheduled lessons use stderr so model packets on stdout remain valid JSON. The default transport exposes those packets to the active host independently of provider. For an unattended command model supply a trusted config. [Runnable external adapter and checker](examples/plug-in/README.md)
 
 For a readable offline snapshot, run `python3 integrations/notebook.py RUN --output notebook.html` and open the file in a browser. The notebook separates current evidence from historical assessments and connects pathway decisions to the corresponding attempts. Use the per-attempt retrieval command to inspect a witness locally. Add `--include-certificate N` to embed a reviewed certificate of up to 2 KiB in the exported notebook. Choose a new output path. Review the contents before sharing a private investigation.
 

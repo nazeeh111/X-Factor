@@ -23,7 +23,7 @@ def terminal(argv,cwd):
             if not chunk:break
             output+=chunk
             if not sent and b"Choose" in output and p.poll() is None:
-                os.write(master,b"both\n");sent=True
+                os.write(master,b"both\nautonomous\n");sent=True
         if p.poll() is not None:break
     if p.poll() is None:p.kill()
     p.wait();os.close(master)

@@ -32,11 +32,11 @@ class LearningSchedule(unittest.TestCase):
     def state(self):
         return json.loads((self.run_dir / "state.json").read_text())
 
-    def terminal(self, *args, choice=None):
+    def terminal(self, *args, choice=None, cwd=None, expected=0):
         master, slave = pty.openpty()
         env = os.environ.copy()
         env.pop("CODEX_THREAD_ID", None)
-        with subprocess.Popen([sys.executable, ROOT / "research", *args], env=env,
+        with subprocess.Popen([sys.executable, ROOT / "research", *args], cwd=cwd or self.root, env=env,
                               stdin=slave, stdout=slave, stderr=slave) as process:
             os.close(slave)
             output = b""
@@ -60,7 +60,7 @@ class LearningSchedule(unittest.TestCase):
                         sent = True
                 if process.poll() is None:
                     process.wait(timeout=2)
-                self.assertEqual(process.returncode, 0, output.decode())
+                self.assertEqual(process.returncode, expected, output.decode())
             finally:
                 os.close(master)
                 if process.poll() is None:
@@ -109,8 +109,17 @@ class LearningSchedule(unittest.TestCase):
         self.assertEqual(result.stderr.count("**Explain it yourself**"), 2)
 
     def test_terminal_choice_then_resume_without_a_second_prompt(self):
-        output = self.terminal(CUBES, "--run", self.run_dir, "--native", choice=b"4\n")
+        (self.root / ".git").mkdir()
+        folder = self.root / "experiments"
+        folder.mkdir()
+        output = self.terminal(CUBES, "--run", self.run_dir, "--native", choice=b"4\n2\n", cwd=folder)
         self.assertEqual(output.count("How would you like to learn"), 1)
+        self.assertEqual(output.count("How involved would you like"), 1)
+        settings = self.root / ".x-factor/preferences.json"
+        saved = settings.read_bytes()
+        self.assertEqual(json.loads(saved), {"version": 1, "learning": "both", "involvement": "updates"})
+        self.assertFalse((folder / ".x-factor").exists())
+        self.assertFalse((self.root / ".agents").exists())
         for descriptor in ("1. Off", "2. Throughout", "3. At the end", "4. Both"):
             self.assertIn(descriptor, output)
         self.assertEqual(self.state()["learning"], "both")
@@ -122,6 +131,19 @@ class LearningSchedule(unittest.TestCase):
         self.assertNotIn("Learning recap", resumed)
         bypass = self.terminal(CUBES, "--run", self.root / "explicit", "--native", "--learning", "off")
         self.assertNotIn("How would you like to learn", bypass)
+        self.assertEqual(settings.read_bytes(), saved)
+        next_run = self.root / "second"
+        repeated = self.terminal(CUBES, "--native", "--run", next_run)
+        self.assertNotIn("How would you like to learn", repeated)
+        self.assertNotIn("How involved would you like", repeated)
+        state = json.loads((next_run / "state.json").read_text())
+        self.assertEqual((state["learning"], state["involvement"]), ("both", "updates"))
+
+    def test_first_run_cancellation_leaves_no_saved_choices_or_run(self):
+        output = self.terminal(CUBES, "--native", "--run", self.run_dir, choice=b"3\n\x04", expected=1)
+        self.assertIn("Preference setup stopped.", output)
+        self.assertFalse((self.root / ".x-factor/preferences.json").exists())
+        self.assertFalse(self.run_dir.exists())
 
     def test_noninteractive_default_and_old_run(self):
         output = self.cli("research", CUBES, "--run", self.run_dir, "--native")
