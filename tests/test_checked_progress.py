@@ -48,6 +48,24 @@ class CheckedProgress(unittest.TestCase):
         self.assertNotIn("opportunity_test", packet)
         self.assertEqual(packet["remaining"], json.loads((self.root / "native/state.json").read_text())["steps"])
 
+    def test_terminal_resume_and_report_recover_the_strongest_earlier_witness(self):
+        self.state["steps"] = 3
+        for cost in (7, 3, 8):
+            self.submit(certificate={"weights": [cost]})
+
+        def cli(*args):
+            return subprocess.check_output([sys.executable, str(ROOT / "xfactor.py"), *args], text=True)
+
+        for command in ("status", "next", "drive"):
+            result = json.loads(cli(command, str(self.root)))
+            self.assertEqual(result["status"], "exhausted")
+            self.assertEqual(result["checked_progress"]["best"], {"attempt": 2, "value": 3})
+            self.assertEqual(result["latest"]["progress_metric"]["value"], 8)
+        self.assertIn("Best checked total weight: 3 at attempt 2", cli("report", str(self.root)))
+        self.checker.write_text(self.checker.read_text() + "# changed\n")
+        self.assertNotIn("checked_progress", json.loads(cli("status", str(self.root))))
+        self.assertNotIn("Best checked", cli("report", str(self.root)))
+
     def test_equipped_live_run_checks_a_ready_candidate_at_intake(self):
         self.config["live_research"] = True
         intake = dict(phase="intake", scope="Test intake", sources=[], coverage={

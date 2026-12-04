@@ -656,12 +656,16 @@ def checked_metric(check):
     return None
 
 
-def checked_progress(state, saved_check, snapshots):
+def checked_progress(state, saved_check=None, snapshots=None):
     """Compare certificates only within the most recent currently checked metric scope."""
     config = state["config"]
     files = config.get("evidence_files")
     if not (config.get("verifier") and isinstance(files, list) and files and all(isinstance(f, str) for f in files)):
         return None
+    if saved_check is None:
+        saved_check = attempt_checks(state)
+    if snapshots is None:
+        snapshots = {}
     registered = set(files)
     history = state["history"]
     anchor = best = None
@@ -1346,6 +1350,12 @@ def main():
                 if current.get("evidence_sha256"):
                     for name, digest in current["evidence_sha256"].items():
                         print(f"\n- `{name}` (SHA-256 `{digest}`)")
+            if progress := checked_progress(state):
+                best = progress["best"]
+                value = exact_measure(best["value"])
+                condition = " under the recorded assumptions" if progress["conditional"] else ""
+                print(f"\nBest checked {progress['name']}{condition}: {value} at attempt {best['attempt']}.")
+                print(f"Scope: {progress['scope']}")
             print("\nResearch assessments record bounded, model-reported checks. They do not certify truth or priority.")
             pathway, intake, pending_novelty, _ = research_policy.current(state)
             print("\nCurrent pathway: " + pathway["mode"])
@@ -1451,6 +1461,9 @@ def main():
             else:
                 result = dict(run=str(root), status=state["status"], completed=len(state["history"]),
                               steps=state["steps"], latest=latest_check(state), **claim_check_previews(root))
+        if args.cmd == "status" or (args.cmd in {"submit", "drive", "next"} and state["status"] != "active"):
+            if progress := checked_progress(state):
+                result = dict(result, checked_progress=progress)
         print(json.dumps(result, indent=2, ensure_ascii=False))
 
 
