@@ -1,6 +1,6 @@
 # Direct research and X Factor on two open problems
 
-Direct research produced the smallest convolution bound by less than two ten-billionths. On the matrix problem, all three investigators found the same determinant up to transposition. The revised loop retained better earlier witnesses in a controlled test, but it did not beat direct research on either scientific endpoint.
+Direct research produced the smallest convolution bound by less than two ten-billionths. On the matrix problem, the three submitted matrices were identical up to transposition. The revised loop retained better earlier witnesses in a controlled test, but it did not beat direct research on either scientific endpoint.
 
 ## Matched results
 
@@ -12,7 +12,7 @@ Direct research produced the smallest convolution bound by less than two ten-bil
 
 The entries are rounded for display. The ranking uses [exact fractions](results.json).
 
-**Order-23 determinant.** Direct research, released X Factor and the revised loop tied exactly at **2,501,739,991,269,376**. A larger determinant is better.
+**Order-23 absolute determinant.** Direct research, released X Factor and the revised loop tied exactly at **2,501,739,991,269,376**. A larger magnitude gives a stronger lower bound.
 
 All six investigators submitted within their windows. Scientific setup and searches ran on one shared host with a single worker per investigator. No human supplied scientific decisions during the windows.
 
@@ -30,7 +30,7 @@ A separate replay tested the loss of a good candidate across rounds. With lower-
 
 **Convolution.** All three researchers used multistart sequential linear programming, with extra starts and integer polishing. After rescaling to unit mass and allowing reflection, every pair of submitted profiles differed by less than 1.37 × 10⁻⁹ in total absolute bin mass. Direct research produced the smallest fraction; the full score spread was 1.92 × 10⁻¹⁰. This is concrete evidence of convergence to almost the same construction. Published unrestricted constructions on finer grids already give bounds below 1.503. [Current construction register](https://teorth.github.io/optimizationproblems/constants/1a.html)
 
-**Determinant.** Each researcher used circulant seeds followed by changes to the Toeplitz diagonals. Direct research and the release submitted byte-identical certificates. The candidate's matrix was their transpose. The common determinant **2,501,739,991,269,376** exceeds Brent and Yedidia's exact sign-circulant maximum by **115,880,436,432,896**, about **4.86%**. This establishes a lower bound for the Toeplitz class. The unrestricted order-23 incumbent remains higher. We found no matching Toeplitz upper bound and established no worldwide priority. [Prior-construction checks](prior/README.md) · [Toeplitz sequence](https://oeis.org/A215724) · [Unrestricted problem](https://few-shots.ai/problems/p012)
+**Determinant.** Each researcher used circulant seeds followed by changes to the Toeplitz diagonals. Direct research and the release submitted byte-identical certificates. The candidate's matrix was their transpose. The common absolute determinant **2,501,739,991,269,376** exceeds Brent and Yedidia's exact sign-circulant maximum by **115,880,436,432,896**, about **4.86%**. This establishes a lower bound for the Toeplitz class. The unrestricted order-23 incumbent remains higher. We found no matching Toeplitz upper bound and established no worldwide priority. [Prior-construction checks](prior/README.md) · [Toeplitz sequence](https://oeis.org/A215724) · [Unrestricted problem](https://few-shots.ai/problems/p012)
 
 **Engineering decision.** Keep the scoped incumbent in the packet: an independently reproduced regression showed the best witness disappearing from the recent view. Keep the feasibility question at the start of expensive work and remove its duplicate wording from the installed skill. These two cases showed no discovery advantage from the revised loop over the release. They did identify an avoidable handoff cost: the candidate's determinant investigator submitted the same witness a second time after further searches. The shipping version can retrieve that exact checked certificate with `status RUN --attempt N`. We verified that handoff on a copy of the timed run. This later change, the delivery safeguards and the Lean syntax improvement were tested separately from these six model runs.
 
@@ -40,7 +40,7 @@ The convolution problem produces an exact fraction. Its native packet used the e
 
 ## What the tied determinant revealed
 
-In a separate follow-up, we enumerated the entire Hamming ball obtained by changing up to seven of the 45 diagonal signs. **All 54,910,659 other assignments had strictly smaller determinants.** Any superior witness must therefore differ in at least eight diagonal signs from the common construction, including its equivalent orientations. This converts the local-search plateau into a checked condition for further work. The full Toeplitz optimum is still unknown.
+In a separate follow-up, we enumerated the entire Hamming ball obtained by changing up to seven of the 45 diagonal signs. **All 54,910,659 other assignments had strictly smaller absolute determinants.** Any superior witness must therefore differ in at least eight diagonal signs from the common construction, including its equivalent orientations. This converts the local-search plateau into a checked condition for further work. The full Toeplitz optimum is still unknown.
 
 Two independent arithmetic methods reproduced the result. The independent modular run originally reached its eight-minute cap partway through the seventh shell; a separate verification covered its remaining 11,984,054 masks. Neither follow-up is credited to a timed research arm. [Proof, shell maxima, coverage and reproduction](neighborhood/README.md)
 

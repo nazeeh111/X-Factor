@@ -4,7 +4,7 @@ How much does the framework add when a capable model can already investigate dir
 
 ## Frontier research
 
-**Construct new witnesses from a fresh brief.** In two five-minute open-problem investigations, direct research narrowly led both versions of X Factor on the 37-bin convolution bound. All three found the same Toeplitz determinant up to transposition, 4.86% above the published circulant comparator. A separate exact check excluded all 54,910,659 other diagonal assignments through seven flips around their shared result. Neither open problem was resolved. [Matched study, witnesses and exact scores](search-decisions/README.md)
+**Construct new witnesses from a fresh brief.** In two five-minute open-problem investigations, direct research narrowly led both versions of X Factor on the 37-bin convolution bound. Their three Toeplitz matrices were identical up to transposition and had an absolute determinant 4.86% above the published circulant comparator. A separate exact check excluded all 54,910,659 other diagonal assignments through seven flips around their shared result. Neither open problem was resolved. [Matched study, witnesses and exact scores](search-decisions/README.md)
 
 **Improve a published 100-sign sequence.** Direct research and Stack+ 01 returned the supplied sequence at energy 578. X Factor’s first dispatch produced no submission. A supplementary X Factor run also returned the supplied sequence. [Three-way comparison](labs100/README.md)
 
