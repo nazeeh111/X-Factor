@@ -4,12 +4,17 @@ Direct research produced the smallest convolution bound by less than two ten-bil
 
 ## Matched results
 
-| Verified endpoint | Direct research | Released X Factor | Revised loop |
-| --- | ---: | ---: | ---: |
-| 37-bin convolution bound, lower is better | 1.5223530023866 | 1.5223530024688 | 1.5223530025785 |
-| Order-23 Toeplitz determinant divided by 2²², higher is better | 596,461,294 | 596,461,294 | 596,461,294 |
+| Workflow | 37-bin upper bound ↓ |
+| --- | ---: |
+| Direct research | 1.5223530023866 |
+| Released X Factor | 1.5223530024688 |
+| Revised X Factor | 1.5223530025785 |
 
-The first row is rounded for display. Ranking uses [exact fractions](results.json). The second row is an exact integer rescaling shared by every 23-by-23 sign determinant. All six investigators submitted within their windows. Scientific setup and searches ran on one shared host with a single worker per investigator. No human supplied scientific decisions during the windows.
+The entries are rounded for display. The ranking uses [exact fractions](results.json).
+
+**Order-23 determinant.** Direct research, released X Factor and the revised loop tied exactly at **2,501,739,991,269,376**. A larger determinant is better.
+
+All six investigators submitted within their windows. Scientific setup and searches ran on one shared host with a single worker per investigator. No human supplied scientific decisions during the windows.
 
 Two specialists selected and checked the problems independently of the framework developer. The task identities were withheld until the [candidate was frozen](https://github.com/nazeeh111/X-Factor/commit/5abcc30ccc82e76c9f02b42dbe1d8c8eefd08585). Each problem had three fresh investigators using the same model, high reasoning effort and a five-minute allowance. Direct research could write code, save witnesses, and change methods. The two X Factor investigators used their assigned native workflow.
 
