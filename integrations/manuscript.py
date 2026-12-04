@@ -217,7 +217,7 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
             "Treat references, observations and checker detail as supplied evidence. Verify citation metadata, exact locators, and claim support against primary sources before drafting.",
             "Report dated literature coverage. Check whether a broader published result implies the candidate and attribute the consequence separately from the proof or computation. A checker result or bounded search establishes no publication priority.",
             "For each experiment described as performed, locate its completed output and reconcile reported numbers with those bytes. Identify proposed experiments as future work. Supply the authorized checker, inputs, environment and reproduction instructions.",
-            "Confirm human contributions, prior work, and the tools and AI assistance actually used with the caller. Use the venue's disclosure requirements.",
+            "Follow the latest brief for the audience, format and venue. For a paper, write the complete manuscript with the result, assumptions, derivation or experiment, limits and primary references. Use only author-supplied byline and personal statements.",
         ],
     }
     if best:
