@@ -44,6 +44,8 @@ When a primary verifier can score feasible candidates in exact integer or ration
 {"name":"absolute residual","scope":"registered calibration on integer settings","direction":"min","value":5}
 ```
 
+A command-only host can compare several proposed witnesses in one tool round by registering the optional [candidate probe](docs/probe.md) with a side-effect-free checker. Submit the selected witness for the run’s official check.
+
 Register the checker and its inputs in `evidence_files`. Use `min` or `max` and specify the feasible set and assumptions in `scope`. The next packet and `status RUN` expose `checked_progress`, which locates the best comparable primary certificate and compares it with the latest attempt. A terminal submission or resume still reports the best attempt after the budget runs out. Retrieve its original witness with `status RUN --attempt N`. A changed checker, changed inputs, or different assumptions can invalidate the comparison. Supplementary claims remain available separately. For a fraction use a value such as `{"numerator":7,"denominator":11}` with integer fields and a positive denominator. Comparisons use exact arithmetic even when two values round to the same floating-point number.
 
 If a different checker can establish a narrower result, attach that result to the saved attempt. A trusted config supplies `verifier` and its relative `evidence_files`, including the checker and the data it uses. The proof JSON contains the attempt's `request_id` and the checker's `certificate` payload.
@@ -94,7 +96,7 @@ python3 integrations/passes.py lesson research-runs/study --kind recap
 
 Scheduled lessons use stderr so model packets on stdout remain valid JSON. The default transport exposes those packets to the active host independently of provider. For an unattended command model supply a trusted config. Select `--codex` explicitly to launch the Codex CLI. [Runnable external adapter and checker](examples/plug-in/README.md)
 
-For a readable offline snapshot, run `python3 integrations/notebook.py RUN --output notebook.html` and open the file in a browser. The notebook separates current evidence from historical assessments and connects pathway decisions to the corresponding attempts. Choose a new output path. Review the contents before sharing a private investigation.
+For a readable offline snapshot, run `python3 integrations/notebook.py RUN --output notebook.html` and open the file in a browser. The notebook separates current evidence from historical assessments and connects pathway decisions to the corresponding attempts. Use the per-attempt retrieval command to inspect a witness locally. Add `--include-certificate N` to embed a reviewed certificate of up to 2 KiB in the exported notebook. Choose a new output path. Review the contents before sharing a private investigation.
 
 Ask the native researcher for a hint, a guided explanation, or a worked answer. The host uses `python3 integrations/passes.py learn RUN --pace guided` with the chosen pace (`hints`, `guided` or `answers`). This produces an instruction packet grounded in the actual state. The host explains what the evidence shows and may offer an exercise. The research loop can continue independently.
 

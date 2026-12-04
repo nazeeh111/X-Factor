@@ -80,9 +80,9 @@ class NotebookTest(unittest.TestCase):
         path.write_text(json.dumps(self.state), encoding="utf-8")
         return path
 
-    def export(self):
+    def export(self, *options):
         return subprocess.run(
-            [sys.executable, str(EXPORT), str(self.run), "--output", str(self.path)],
+            [sys.executable, str(EXPORT), str(self.run), "--output", str(self.path), *options],
             capture_output=True, text=True, check=False,
         )
 
@@ -159,9 +159,60 @@ class NotebookTest(unittest.TestCase):
     def test_committed_snapshot_can_exceed_protocol_message_limit(self):
         self.state["history"][0]["response"]["certificate"] = "x" * (1024 * 1024)
         self.assertGreater(self.write_state().stat().st_size, 1024 * 1024)
+        result = self.export("--include-certificate", "1")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        page = self.path.read_text(encoding="utf-8")
+        self.assertIn("A sample meets the bound", page)
+        self.assertIn("exceeds the 2 KiB inline limit", page)
+        self.assertIn("status RUN --attempt 1", page)
+        self.assertNotIn("x" * 100, page)
+
+    def test_explicit_certificate_is_escaped_and_stays_with_its_attempt(self):
+        self.state["learning"] = "off"
+        first, second = self.state["history"]
+        first["response"]["certificate"] = {"unpublished": "withheld-witness"}
+        second["response"]["certificate"] = {"route": ["S", "T"], "comment": "<iframe>reviewed</iframe>"}
+        self.write_state()
+        self.assertEqual(self.export().returncode, 0)
+        default = self.path.read_text()
+        self.assertIn("status RUN --attempt 1", default)
+        self.assertIn("status RUN --attempt 2", default)
+        self.assertNotIn("withheld-witness", default)
+        self.assertNotIn("reviewed", default)
+
+        self.path = self.run / "selected.html"
+        result = self.export("--include-certificate", "2")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        page = self.path.read_text()
+        before, selected = page.split('<h3 id="attempt-2"', 1)
+        self.assertNotIn("Submitted certificate (JSON)", before)
+        self.assertIn("Submitted certificate (JSON)", selected)
+        self.assertIn("&lt;iframe&gt;reviewed&lt;/iframe&gt;", selected)
+        self.assertNotIn("iframe", Outline(page).tags)
+        self.assertNotIn("withheld-witness", page)
+        self.assertNotIn(str(self.run), page)
+        self.path = self.run / "absent.html"
+        self.assertNotEqual(self.export("--include-certificate", "3").returncode, 0)
+        self.assertFalse(self.path.exists())
+
+    def test_public_source_links_preserve_offline_page_and_locator_privacy(self):
+        safe = "https://research.example.org/papers/a"
+        hidden = ["https://user:private@research.example.org/ref", "file:///tmp/hidden",
+                  "javascript:void(0)", "http://127.0.0.1/hidden", "http://host.local/hidden",
+                  "http://foo.example.org\\@host.local/hidden", "http://0x7f.1/hidden"]
+        self.state["config"]["sources"] = [{"title": "Study", "url": safe + "?token=secret#section"}]
+        self.state["config"]["sources"] += [{"title": "Record", "url": url} for url in hidden]
+        self.write_state()
         result = self.export()
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("A sample meets the bound", self.path.read_text(encoding="utf-8"))
+        page = self.path.read_text()
+        outline = Outline(page)
+        self.assertEqual([href for href in outline.hrefs if not href.startswith("#")], [safe])
+        self.assertIn('rel="noreferrer"', page)
+        self.assertIn("query or fragment omitted", page)
+        self.assertIn("default-src 'none'", page)
+        for value in [*hidden, "token=secret", "#section"]:
+            self.assertNotIn(value, page)
 
     def test_recheck_supersedes_latest_original_assessment(self):
         final = self.state["history"][-1]["check"]

@@ -105,6 +105,11 @@ class ProjectSetup(unittest.TestCase):
             self.assertNotIn(question, repeated)
         self.assertEqual(setup.project_preferences(self.project), {"learning": "both", "involvement": "consult"})
 
+    def test_terminal_accepts_the_displayed_preference_labels(self):
+        output = self.terminal(choices=b"At the end\nSend me updates\n")
+        self.assertNotIn("Choose a listed number", output)
+        self.assertEqual(setup.project_preferences(self.project), {"learning": "end", "involvement": "updates"})
+
     def test_launcher_uses_project_choices_only_for_new_runs(self):
         run = self.project / "sensor-run"
 

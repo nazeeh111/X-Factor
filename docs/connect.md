@@ -18,7 +18,7 @@ For an offline setup with a trusted checkout already available, run its local se
 python3 /path/to/X-Factor/integrations/setup.py --project /path/to/project
 ```
 
-The first terminal setup asks two independent questions. Select a teaching schedule of `off`, `throughout`, `end`, or `both`. Select research participation of `autonomous`, `updates`, or `consult`. Consultation pauses to ask about consequential choices within the investigation. For unattended setup, the defaults are `off` and `autonomous`. A host that has already collected the choices can pass both flags in one call.
+The first terminal setup asks two independent questions. You can enter a number, a displayed choice such as “At the end”, or its mode name. Select a teaching schedule of `off`, `throughout`, `end`, or `both`. Select research participation of `autonomous`, `updates`, or `consult`. Consultation pauses to ask about consequential choices within the investigation. For unattended setup, the defaults are `off` and `autonomous`. A host that has already collected the choices can pass both flags in one call.
 
 ```sh
 python3 .x-factor/engine/integrations/setup.py --project . --learning end --involvement updates

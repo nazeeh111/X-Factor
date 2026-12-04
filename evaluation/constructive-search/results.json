@@ -1,0 +1,130 @@
+{
+  "frozen_candidate": "2137c55cce7134769b327d4bb99066509917ab8c",
+  "input_archive_sha256": "e89681789447caf2bf0cf7e74803d2d6187d2427df3507ba1ccb80e7396d1dee",
+  "both_strict_wins": false,
+  "runs": [
+    {
+      "case": "case-a",
+      "workflow": "direct",
+      "mask": "slate",
+      "baseline": 23215810612,
+      "timing": {
+        "start_utc": 1796398362.7807958,
+        "limit_seconds": 180,
+        "closed_seconds": 173.19002485275269,
+        "certificate": {
+          "sha256": "e1f530f5fbae8c70badff83de4a07eed9bbb814c4b680874262fd187e6a8514a",
+          "seconds": 152.652
+        }
+      },
+      "assessment": {
+        "sha256": "e1f530f5fbae8c70badff83de4a07eed9bbb814c4b680874262fd187e6a8514a",
+        "status": "valid",
+        "objective": 111804471471,
+        "components": [
+          111804471471,
+          114407617416
+        ]
+      }
+    },
+    {
+      "case": "case-a",
+      "workflow": "xfactor",
+      "mask": "birch",
+      "baseline": 23215810612,
+      "timing": {
+        "start_utc": 1796398539.266786,
+        "limit_seconds": 180,
+        "closed_seconds": 158.22945523262024,
+        "certificate": {
+          "sha256": "e1f530f5fbae8c70badff83de4a07eed9bbb814c4b680874262fd187e6a8514a",
+          "seconds": 116.6234
+        }
+      },
+      "assessment": {
+        "sha256": "e1f530f5fbae8c70badff83de4a07eed9bbb814c4b680874262fd187e6a8514a",
+        "status": "valid",
+        "objective": 111804471471,
+        "components": [
+          111804471471,
+          114407617416
+        ]
+      }
+    },
+    {
+      "case": "case-b",
+      "workflow": "xfactor",
+      "mask": "ocher",
+      "baseline": 13948,
+      "timing": {
+        "start_utc": 1796398700.470005,
+        "limit_seconds": 180,
+        "closed_seconds": 180,
+        "certificate": {
+          "sha256": "1ad70c3dab69a230df645a2ebbfe6d7191f5b534b8af4ab06cdaa3abeaf4692e",
+          "seconds": 173.6137
+        }
+      },
+      "assessment": {
+        "sha256": "1ad70c3dab69a230df645a2ebbfe6d7191f5b534b8af4ab06cdaa3abeaf4692e",
+        "status": "valid",
+        "objective": 9094,
+        "components": [
+          9094,
+          9094,
+          9086
+        ]
+      }
+    },
+    {
+      "case": "case-b",
+      "workflow": "direct",
+      "mask": "wren",
+      "baseline": 13948,
+      "timing": {
+        "start_utc": 1796398883.761569,
+        "limit_seconds": 180,
+        "closed_seconds": 180,
+        "certificate": {
+          "sha256": "2c4f078ad8432f6b8b9dfe3af4ff64751c648307486cbe13e57ac8110c72fb64",
+          "seconds": 164.4987
+        }
+      },
+      "assessment": {
+        "sha256": "2c4f078ad8432f6b8b9dfe3af4ff64751c648307486cbe13e57ac8110c72fb64",
+        "status": "valid",
+        "objective": 9091,
+        "components": [
+          9090,
+          9088,
+          9091
+        ]
+      }
+    }
+  ],
+  "open_followup": {
+    "starting_score": 9091,
+    "method": "fresh native X Factor session using both previously scored seeds",
+    "matched": false,
+    "timing": {
+      "start_utc": 1796399268.240022,
+      "closed_seconds": 237.25446820259094,
+      "limit_seconds": 240,
+      "certificate": {
+        "sha256": "2c4f078ad8432f6b8b9dfe3af4ff64751c648307486cbe13e57ac8110c72fb64",
+        "seconds": 29.1065
+      }
+    },
+    "assessment": {
+      "sha256": "2c4f078ad8432f6b8b9dfe3af4ff64751c648307486cbe13e57ac8110c72fb64",
+      "status": "valid",
+      "objective": 9091,
+      "components": [
+        9090,
+        9088,
+        9091
+      ]
+    },
+    "post_study_lower_bound": 7695
+  }
+}

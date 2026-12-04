@@ -31,6 +31,7 @@ def learning_choice(explicit):
     print("How would you like to learn during this investigation?\n"
           "  1. Off (just the result)\n  2. Throughout\n  3. At the end\n  4. Both", file=sys.stderr)
     choices = dict(zip(("1", "2", "3", "4"), MODES))
+    choices.update({"at the end": "end", "off (just the result)": "off", "just the result": "off"})
     while True:
         print("Choose 1–4 or type off/throughout/end/both [off]: ", end="", file=sys.stderr, flush=True)
         choice = sys.stdin.readline().strip().lower()

@@ -2,6 +2,10 @@
 
 **Does X Factor improve the research result?** Short frontier trials have produced wins, ties and losses against strong direct research. The clearest repeatable benefit is recovery: a new investigator can locate a checked witness, its limitations and the evidence needed to reuse it. The studies measure individual outcomes. A general increase in the probability of solving an open problem remains unestablished.
 
+## Constructive research benchmark
+
+Two newly constructed problems ask for the best feasible witness in three minutes. Both workflows reached the unique optimum on the experimental design. Direct research scored 9,091 against X Factor’s 9,094 on the network, where lower is better. Generate concealed variants for your own model or replay the published witnesses and exact proofs. [X Factor Constructive Research Benchmark](constructive-search/README.md)
+
 ## Frontier research
 
 **Fresh open problems.** On a 37-bin convolution bound, direct research narrowly led both X Factor versions. On an order-23 Toeplitz matrix, all three reached the same determinant up to transposition. A later exact calculation excluded every other construction within seven diagonal changes of that witness. [Matched trials and certificates](search-decisions/README.md) · [Local exclusion](search-decisions/neighborhood/README.md)

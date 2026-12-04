@@ -12,6 +12,10 @@ When an independent recheck changes what a saved candidate supports, a lesson li
 
 The notebook keeps earlier milestones labeled as historical. Once the current assessment has registered evidence drift, a new check is needed before the tutor can use the comparison. An existing private session stays pinned to its original assessment and can be cleared when the learner elects to restart. With the `off` schedule, the notebook and research commands show the recorded results. An explicit lesson or opt-in practice request can still use the comparison.
 
+To follow the evidence, open **Assessment** in the notebook and choose **Latest submitted attempt** or **Recorded independent recheck**. Under **Submitted strategy and candidate**, the local command retrieves that attempt’s certificate and current checker assessment. To include a reviewed witness in the HTML, run `python3 integrations/notebook.py RUN --output study.html --include-certificate 2`, replacing 2 with its attempt number. The inline limit is 2 KiB per selected certificate. Scheduled exercises can also quote individual witness values. Structured source notes can link to the recorded HTTP(S) document. A shortened address is labeled when the export drops its query or fragment.
+
+A first-install test followed all four schedules through the same verified route problem. Results only delivered zero lessons. During research delivered two milestones, at the end delivered one recap, and both delivered all three. A synthetic learner then requested practice, fixed an incorrect step and completed an uncued transfer. These checks measure the teaching workflow. Human retention has yet to be measured.
+
 ## Native host handoff
 
 Run `python3 integrations/passes.py practice RUN` to see the learner-facing step. If the caller chooses local practice, run this sequence. Each JSON input accepts a filename or `-` for stdin.
