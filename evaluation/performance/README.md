@@ -2,6 +2,12 @@
 
 The [checker replacement benchmark](recheck/README.md) measures how long it takes to replace the configuration, recheck a saved certificate and continue after a correction.
 
+## Native launch and evidence reads
+
+On this Mac, 15 alternating pairs against revision `3750aff` gave median native startup times of **169 ms before and 56 ms after**. Resuming an unchanged pending request took **112 ms before and 53 ms after**. The launcher now starts one Python process for either operation. The old launcher started three for a new investigation and two for resume. Each run received the same objective with learning off and no model or verifier. Both versions returned the same request content apart from the new run ID.
+
+A separate control used 24 recorded attempts and supplementary claims referencing the same 32 MiB input. Reading status dropped from **nine hashes of the shared evidence to one**. Nine paired measurements gave medians of **172 ms before and 69 ms after**. Each new command still checks the current file contents. These timings measure framework overhead on a warmed filesystem. They do not estimate a change in scientific discovery or model inference time.
+
 ## Historical evidence retrieval
 
 ```sh

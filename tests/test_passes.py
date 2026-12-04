@@ -50,6 +50,29 @@ class OptionalPasses(unittest.TestCase):
         with patch.object(passes.xfactor, "verify", side_effect=[self.finding, result]):
             self.assertEqual(passes.compare(self.state, self.finding, self.basis, self.proposal)["decision"], "retain")
 
+    def test_simplification_preserves_both_rechecks_scope_and_exact_premises(self):
+        broad = dict(self.finding, verifier_scope="claim", assumptions={"low": 0, "high": 2})
+        shorter = dict(broad, proof_complexity={"unit": "steps", "value": 1})
+        basis = passes.proof_basis(self.state, broad)
+        proposal = dict(self.proposal, basis=basis)
+        cases = [
+            (broad, dict(shorter, assumptions={"high": 2, "low": 0}), "accept_companion"),
+            (broad, dict(shorter, assumptions={"low": 1, "high": 1}), "retain"),
+            (dict(broad, assumptions={"low": 1, "high": 1}), shorter, "retain"),
+            (broad, dict(shorter, assumptions={"low": False, "high": 2}), "retain"),
+            (broad, dict(shorter, verifier_scope="objective"), "retain"),
+            (dict(broad, verifier_scope="objective"), shorter, "retain"),
+        ]
+        for baseline, replacement, expected in cases:
+            with self.subTest(baseline=baseline, replacement=replacement):
+                with patch.object(passes.xfactor, "verify", side_effect=[baseline, replacement]):
+                    receipt = passes.compare(self.state, broad, basis, proposal)
+                self.assertEqual(receipt["decision"], expected)
+
+        explicit_null = dict(self.finding, assumptions=None, proof_complexity={"unit": "steps", "value": 1})
+        with patch.object(passes.xfactor, "verify", side_effect=[self.finding, explicit_null]):
+            self.assertEqual(passes.compare(self.state, self.finding, self.basis, self.proposal)["decision"], "retain")
+
     def test_simplify_retains_when_verifier_rejects_or_cannot_check(self):
         with patch.object(passes.xfactor, "verify", side_effect=[self.finding, OSError("offline")]):
             self.assertEqual(passes.compare(self.state, self.finding, self.basis, self.proposal)["decision"], "retain")

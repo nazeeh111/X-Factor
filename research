@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Start an X Factor investigation or resume a checkpoint."""
 import argparse
+from contextlib import redirect_stdout
 import json
 import os
 from pathlib import Path
@@ -13,31 +14,24 @@ from integrations.prior_work import cube_evidence
 from integrations.catalog import lookup
 from integrations.learning import MODES
 from integrations.involvement import MODES as INVOLVEMENT_MODES
-from xfactor import configuration
+from xfactor import configuration, main as engine_main
 
 HERE = Path(__file__).resolve().parent
-CORE = HERE / "xfactor.py"
 RUNS = Path.cwd() / "research-runs"
 
-def core(*args, quiet=False):
-    return subprocess.run([sys.executable, str(CORE), *map(str, args)], check=True,
-                          stdout=subprocess.DEVNULL if quiet else None)
+def core(*args):
+    engine_main(list(map(str, args)))
 
 def learning_choice(explicit):
     if explicit is not None:
         return explicit
     if not (sys.stdin.isatty() and sys.stderr.isatty()):
         return "off"
-    print("How would you like to learn during this investigation?\n"
-          "  1. Off (just the result)\n  2. Throughout\n  3. At the end\n  4. Both", file=sys.stderr)
-    choices = dict(zip(("1", "2", "3", "4"), MODES))
-    choices.update({"at the end": "end", "off (just the result)": "off", "just the result": "off"})
-    while True:
-        print("Choose 1–4 or type off/throughout/end/both [off]: ", end="", file=sys.stderr, flush=True)
-        choice = sys.stdin.readline().strip().lower()
-        if choice in MODES or choice in choices or not choice:
-            return choices.get(choice, choice or "off")
-        print("Enter 1, 2, 3, or 4, or a schedule name.", file=sys.stderr)
+    from integrations.setup import ask
+    try:
+        return ask("learning")
+    except EOFError:
+        return "off"
 
 
 def main():
@@ -145,8 +139,9 @@ def main():
     model = ["--prompt-model", json.dumps(a.model)] if a.config and a.model else []
     if a.config and a.native:
         model = ["--native"]
-    core("start", "--config", config, "--steps", a.steps or 4, "--run", run, "--learning", learning,
-         "--involvement", involvement, *model, *args, quiet=True)
+    with redirect_stdout(None):
+        core("start", "--config", config, "--steps", a.steps or 4, "--run", run, "--learning", learning,
+             "--involvement", involvement, *model, *args)
     print(f"Run directory: {run.resolve()}", file=sys.stderr)
     core("drive", run)
 
@@ -155,9 +150,5 @@ if __name__ == "__main__":
         main()
     except KeyboardInterrupt:
         sys.exit(130)
-    except subprocess.CalledProcessError as exc:
-        if exc.returncode == 130:
-            sys.exit(130)
-        sys.exit(str(exc))
-    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
         sys.exit(str(exc))

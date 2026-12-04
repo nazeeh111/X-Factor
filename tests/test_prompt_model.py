@@ -104,6 +104,26 @@ class PromptModel(unittest.TestCase):
         self.assertEqual(result["completed"], 2)
         self.assertEqual(result["latest"]["detail"], "Certificate equals one")
 
+    def test_switching_model_replaces_its_working_directory(self):
+        previous = self.cwd / "previous service"
+        previous.mkdir()
+        (previous / "original.py").write_text(
+            'import json; print(json.dumps(dict(strategy="Count", claim="One", certificate=1)))'
+        )
+        (self.cwd / "verify.py").write_text(
+            'import json,sys; assert json.load(sys.stdin)["response"]["certificate"] == 1; '
+            'print(json.dumps(dict(status="verified", detail="Checked the count")))'
+        )
+        options = self.config(prompt_model=[sys.executable, "original.py"],
+                              prompt_workdir=str(previous), verifier=[sys.executable, "verify.py"])
+        self.assertEqual(self.cli(self.start + options)["status"], "verified")
+        self.assertEqual(self.state()["config"]["prompt_workdir"], str(previous))
+
+        replacement = self.start.copy()
+        replacement[replacement.index("--run") + 1] = str(self.cwd / "replacement run")
+        self.assertEqual(self.cli(replacement + options + self.model)["status"], "verified")
+        self.assertEqual(self.state()["config"]["prompt_model"], [sys.executable, "original.py"])
+
     def test_missing_executable_fails_before_creating_run(self):
         result = self.cli(self.start + ["--model", "./no-such-model"], status=2)
         self.assertIn("executable not found", result)

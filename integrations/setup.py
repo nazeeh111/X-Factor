@@ -24,8 +24,8 @@ PREFERENCES = Path(".x-factor", "preferences.json")
 VERSION = 1
 MODES = {"learning": learning.MODES, "involvement": involvement.MODES}
 QUESTIONS = {
-    "learning": ("When would you like explanations alongside the research?",
-                 ("Results only", "As work progresses", "At the end", "As work progresses and at the end")),
+    "learning": ("How would you like to learn during research?",
+                 ("Off (just the result)", "Throughout (as we go)", "At the end", "Both")),
     "involvement": ("How involved would you like to be in research decisions?",
                     ("Let X Factor run independently", "Send me updates", "Ask me about consequential choices")),
 }
@@ -96,6 +96,10 @@ def ask(name):
         print(f"  {number}. {label}", file=sys.stderr)
     answers = {str(index): mode for index, mode in enumerate(choices, 1)}
     answers.update((label.casefold(), mode) for label, mode in zip(labels, choices))
+    if name == "learning":
+        answers.update({"just the result": "off", "results only": "off",
+                        "as we go": "throughout", "as work progresses": "throughout",
+                        "as we go and at the end": "both", "as work progresses and at the end": "both"})
     while True:
         print(f"Choose 1–{len(choices)} or type a choice [{choices[0]}]: ", end="", file=sys.stderr, flush=True)
         answer = input().strip().casefold()
