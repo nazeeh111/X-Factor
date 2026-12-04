@@ -5,6 +5,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
+
+import xfactor
 
 
 ENGINE = Path(__file__).resolve().parents[1] / "xfactor.py"
@@ -174,6 +177,120 @@ class ResearchProtocol(unittest.TestCase):
         self.config.write_text(json.dumps(cfg))
         self.engine("equip", self.run, "--config", self.config)
         self.assertTrue(self.packet()["research_check"]["enforced_intake"])
+
+    def test_live_equip_checks_a_subclaim_without_closing_the_goal(self):
+        self.start(2)
+        self.submit(self.packet(), research_check=assessment())
+        self.write_config(evidence_files=["check.py"])
+        self.engine("equip", self.run, "--config", self.config)
+        packet = self.packet()
+        self.assertEqual(packet["verifier_scope"], "claim")
+        result = json.loads(self.submit(packet, certificate=42, verifier_scope="objective",
+                                        claim="All remaining questions are solved.").stdout)
+        self.assertEqual((result["status"], result["verifier_scope"]), ("verified", "claim"))
+        self.assertEqual(json.loads(self.engine("recheck", self.run).stdout), result)
+        status = json.loads(self.engine("status", self.run).stdout)
+        self.assertEqual((status["status"], status["completed"], status["latest"]), ("exhausted", 2, result))
+        self.assertIn("original objective remains open", self.engine("report", self.run).stdout)
+        self.engine("extend", self.run, 1)
+        self.assertEqual(json.loads(self.engine("drive", self.run).stdout)["remaining"], 1)
+        self.write_config(verifier_scope="objective", evidence_files=["check.py"])
+        self.engine("equip", self.run, "--config", self.config)
+        self.assertEqual(json.loads(self.engine("recheck", self.run).stdout)["status"], "verified")
+        self.assertEqual(json.loads(self.engine("status", self.run).stdout)["status"], "verified")
+        self.assertIn("Verification scope: subclaim.", self.engine("report", self.run).stdout)
+        self.engine("extend", self.run, 1, success=False)
+        self.write_config(verifier_scope="unreviewed")
+        self.engine("equip", self.run, "--config", self.config, success=False)
+
+    def test_pending_packet_withdraws_changed_evidence_and_refreshes_its_id(self):
+        self.start(5)
+        self.submit(self.packet(), research_check=assessment())
+        self.write_config(evidence_files=["check.py"])
+        self.engine("equip", self.run, "--config", self.config)
+        for _ in range(2):
+            self.submit(self.packet(), certificate=42)
+        waiting = self.packet()
+        self.assertIn("reframe", waiting)
+        checker = self.folder / "check.py"
+        original = checker.read_bytes()
+        checker.write_bytes(original + b"\n# Updated checker evidence\n")
+        self.submit(waiting, success=False, certificate=42)
+        fresh = json.loads(self.engine("drive", self.run).stdout)
+        self.assertNotEqual(fresh["request_id"], waiting["request_id"])
+        self.assertNotIn("reframe", fresh)
+        for item in fresh["previous"][-2:]:
+            self.assertTrue(item["check"]["needs_recheck"])
+            self.assertNotIn("evidence_sha256", item["check"])
+        self.assertTrue(json.loads(self.engine("status", self.run).stdout)["latest"]["needs_recheck"])
+        checker.write_bytes(original)
+        restored = self.packet()
+        self.assertNotEqual(restored["request_id"], fresh["request_id"])
+        self.assertIn("reframe", restored)
+        self.assertEqual(restored["remaining"], waiting["remaining"])
+
+    def test_resume_older_unbound_live_verdict_without_rewriting_on_read(self):
+        self.start(5)
+        self.submit(self.packet(), research_check=assessment())
+        self.engine("equip", self.run, "--config", self.config)
+        self.submit(self.packet(), certificate=42)
+        self.engine("recheck", self.run)
+        state_file = self.run / "state.json"
+        old = json.loads(state_file.read_text())
+        old["config"].pop("verifier_scope")
+        old["history"][-1]["check"].pop("verifier_scope")
+        old["rechecks"][-1]["check"].pop("verifier_scope")
+        old["status"] = "verified"
+        state_file.write_text(json.dumps(old))
+        original = state_file.read_bytes()
+        status = json.loads(self.engine("status", self.run).stdout)
+        self.assertEqual((status["status"], status["latest"]["verifier_scope"]), ("active", "claim"))
+        self.assertEqual(state_file.read_bytes(), original)
+        resumed = json.loads(self.engine("drive", self.run).stdout)
+        self.assertEqual(resumed["previous"][-1]["check"]["verifier_scope"], "claim")
+
+    def test_explicit_claim_checker_cannot_close_by_reusing_a_peer(self):
+        self.write_config(live_research=False, reuse_verified=True)
+        self.start()
+        self.submit(self.packet(), certificate=42)
+        self.run = self.folder / "claim_only"
+        self.write_config(live_research=False, reuse_verified=True, verifier_scope="claim")
+        self.start(1)
+        status = json.loads(self.engine("drive", self.run).stdout)
+        self.assertEqual((status["status"], status["latest"]["verifier_scope"]), ("exhausted", "claim"))
+        self.assertEqual(status["completed"], 1)
+
+    def test_recent_packet_uses_superseding_recheck_and_reads_evidence_once(self):
+        self.write_config(live_research=False, verifier_scope="claim", evidence_files=["check.py"])
+        self.start(6)
+        for _ in range(4):
+            self.submit(self.packet(), certificate=42)
+        state = json.loads((self.run / "state.json").read_text())
+        with mock.patch.object(xfactor, "evidence_snapshot", wraps=xfactor.evidence_snapshot) as snapshot:
+            recent = xfactor.recent_checks(state)
+            self.assertEqual(snapshot.call_count, 1)
+            self.assertTrue(all(r["check"]["status"] == "verified" for r in recent))
+            path = self.folder / "check.py"
+            path.write_text(path.read_text().replace("== 42", "== 43"))
+            self.assertTrue(all(r["check"]["needs_recheck"] for r in xfactor.recent_checks(state)))
+            self.assertEqual(snapshot.call_count, 2)
+        self.assertEqual(json.loads(self.engine("recheck", self.run).stdout)["status"], "unresolved")
+        self.submit(self.packet(), certificate=43)
+        older = self.packet()["previous"][-2]["check"]
+        self.assertEqual(older["status"], "unresolved")
+        self.assertFalse(older.get("needs_recheck", False))
+        self.assertEqual(older["evidence_sha256"], json.loads(self.engine("status", self.run).stdout)["latest"]["evidence_sha256"])
+
+    def test_recheck_keeps_an_expired_live_intake_open(self):
+        self.start()
+        self.submit(self.packet(), research_check=assessment(), certificate=42)
+        state_file = self.run / "state.json"
+        state = json.loads(state_file.read_text())
+        state["history"][0]["research"]["assessment"]["recorded_on"] = "2020-01-01"
+        state_file.write_text(json.dumps(state))
+        self.assertEqual(json.loads(self.engine("recheck", self.run).stdout)["status"], "verified")
+        self.assertEqual(json.loads(self.engine("status", self.run).stdout)["status"], "active")
+        self.assertEqual(self.packet()["research_check"]["required"], "intake")
 
     def test_unavailable_access_keeps_certification_possible(self):
         self.start(2)

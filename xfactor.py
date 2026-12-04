@@ -178,10 +178,18 @@ def verification_root(state):
     return Path(state["cwd"]) / state["config"].get("evidence_root", ".")
 
 
-def current_evidence(check, state):
+def current_evidence(check, state, snapshots=None):
     if check and check.get("evidence_sha256"):
         try:
-            current = evidence_snapshot(verification_root(state), list(check["evidence_sha256"]))
+            root = verification_root(state)
+            files = list(check["evidence_sha256"])
+            key = (root, tuple(sorted(files)))
+            if snapshots is None:
+                current = evidence_snapshot(root, files)
+            else:
+                if key not in snapshots:
+                    snapshots[key] = evidence_snapshot(root, files)
+                current = snapshots[key]
             if current == check["evidence_sha256"]:
                 return check
             detail = "The contents of a recorded verification input changed."
@@ -410,14 +418,22 @@ def unchanged_finding(previous, current):
 def recent_checks(state):
     history = state["history"]
     recent = []
+    snapshots = {}
+    revisions = state.get("configuration_history", [])
+    rechecks = {r["attempt"]: r for r in state.get("rechecks", [])}
     for attempt, entry in enumerate(history[-4:], max(1, len(history) - 3)):
         latest = attempt == len(history)
         response = entry["response"]
         if latest:
-            check = latest_check(state)
+            check, owner = recorded_check(state), state
+        elif attempt in rechecks:
+            record = rechecks[attempt]
+            index = record["revision"]
+            check, owner = record["check"], revisions[index] if index < len(revisions) else state
         else:
-            owner = next((r for r in state.get("configuration_history", []) if r["attempts"] >= attempt), state)
-            check = current_evidence(entry["check"], owner)
+            check = entry["check"]
+            owner = next((r for r in revisions if r["attempts"] >= attempt), state)
+        check = current_evidence(check, owner, snapshots)
         recent.append(dict(strategy=response["strategy"], claim=response["claim"][:1000],
                            check=observations.project(entry, check, attempt, latest),
                            next_action=response.get("next_action")))
@@ -429,6 +445,9 @@ def outdated_packet(state, recent):
     if not packet:
         return False
     previous = packet.get("previous", [])
+    prior = state.get("preflight", {}).get("check")
+    if prior and packet.get("prior_recheck", {}).get("check") != current_evidence(prior, state):
+        return True
     return (research_policy.pending_expired(packet)
             or [r["check"] for r in previous] != [r["check"] for r in recent]
             or packet.get("verifier_scope") != packet_scope(state))
@@ -521,7 +540,7 @@ def prompt(root, state):
         packet["instructions"] += " To run a listed research tool, include tool_call with name and input (object). Its observation will be available next round. Submit the final certificate in a separate round."
     if state.get("preflight", {}).get("check"):
         prior = state["preflight"]
-        packet["prior_recheck"] = {"source":prior["source"], "check":prior["check"]}
+        packet["prior_recheck"] = {"source": prior["source"], "check": current_evidence(prior["check"], state)}
     if live:
         for attempt, entry in enumerate(recent, max(1, len(history)-3)):
             entry["attempt"] = attempt
@@ -869,7 +888,8 @@ def main():
             if state.get("preflight"):
                 prior = state["preflight"]
                 print("\nPrior candidate from " + prior["source"] + " (request " + prior["source_request"] + ")")
-                print("\nCurrent verifier: " + prior.get("check", {}).get("detail", "pending"))
+                checked = current_evidence(prior.get("check"), state)
+                print("\nCurrent verifier: " + (checked["detail"] if checked else "pending"))
             for i, h in enumerate(state["history"], 1):
                 r, c = h["response"], h["check"]
                 print(f"\n## Attempt {i}\n")

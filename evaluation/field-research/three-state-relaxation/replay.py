@@ -105,10 +105,14 @@ def engine_replay(engine, run):
         "Replay the exact rational certificate.", read(TRACE / "exact-check.json")["verified_claim"],
         certificate={"case": "exact_witness.json"},
     )
-    compare(checked, read(TRACE / "exact-check.json"), "Engine exact checker result")
+    expected = dict(read(TRACE / "exact-check.json"), verifier_scope="claim")
+    compare(checked, expected, "Verified rational witness and scope")
     status = command(cli, "status", run)
-    compare(status["status"], "verified", "Final engine status")
+    compare(status["status"], "active", "Broader investigation remains open")
     compare(status["completed"], 3, "Authored fixture checkpoint count")
+    resumed = command(engine / "research", "--resume", run)
+    compare(resumed["objective"], OBJECTIVE, "Original objective on resume")
+    compare(resumed["remaining"], 2, "Remaining research budget")
 
 
 def main():
@@ -122,7 +126,7 @@ def main():
     print("Exact result, three controls, dual-precision source benchmark and turning point, and evidence hashes match.")
     if args.engine:
         engine_replay(args.engine.resolve(), args.run.resolve())
-        print("Separate authored engine fixtures reproduced the numerical observation and exact verified result.")
+        print("The engine verified the rational witness and resumed the broader investigation with two rounds left.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,41 @@
+{
+  "clock": "sealed elapsed wall seconds, 300 s allowance for each researcher",
+  "decision": "tie",
+  "exact_anchor_span": 757,
+  "first_exact_difference_seconds": 22.933016,
+  "first_sealed_exact_seconds": {
+    "Indigo": 119.28301,
+    "Silver": 142.216026
+  },
+  "invalid_numeric_claims": 0,
+  "last_sealed_seconds": {
+    "Indigo": 268.688223,
+    "Silver": 268.783462
+  },
+  "masking": "arm mapping withheld, ancillary verifier interfaces may cue identity",
+  "maximum_overlap_for_span_at_most_622": {
+    "Indigo": {
+      "reference_28": 21,
+      "reference_29": 20
+    },
+    "Silver": {
+      "reference_29": 19
+    }
+  },
+  "metric": "lexicographic (global gap, anchored gap)",
+  "scope": "one public instance and one alternate-mark subproblem; novelty and general effect unestablished",
+  "scores": {
+    "Indigo": [
+      36,
+      0
+    ],
+    "Silver": [
+      36,
+      0
+    ]
+  },
+  "unrestricted_interval": [
+    587,
+    623
+  ]
+}

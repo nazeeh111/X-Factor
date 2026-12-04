@@ -6,6 +6,10 @@
 
 **Practice.** In a simulated dialogue, the native host responded to a misconception about floating-point addition with a prerequisite exercise. A fresh simulated learner then solved an uncued transfer problem. The replay checks the transitions, private response handling and changed-evidence behavior. [Practice field test](learning-practice/README.md)
 
+## 29-mark Golomb rulers
+
+Both workflows certified **757** as the minimum span when 14 prescribed marks must be included. The unrestricted optimum stayed in **[587, 623]**. X Factor filed the restricted proof at 119 seconds and direct research at 142 seconds. Direct then excluded a larger neighborhood around the known 29-mark ruler. This was one five-minute pair with matched models and a grading rule frozen in advance. [Evidence, exact search and repeat instructions](golomb-rulers/README.md)
+
 ## Five-minute research comparisons
 
 Each arm had one fresh GPT-6.2-Sol context, high reasoning effort, the same inputs and local tools, and a five-minute submission clock. Both workflows could write programs, keep intermediate results and change methods. There was one matched pair per public problem. The study has no per-arm token or CPU accounting. [Study record](research-progress/README.md#what-was-held-fixed)

@@ -1,0 +1,15 @@
+{
+  "files": {
+    "REVIEW.md": "652cc6a0355e37382edddd8fd74af0e9dae702ae92d1a0d2d79882f450e5e072",
+    "author-replay.json": "e9f5d43fe8a2dcd3a19afc50dcad91fe10fb73e925a185fe438d054778a6a228",
+    "checkpoints.json": "1dafd59cbd7b97220f94048b5f7f011056443c830c08b62742a8becc12c0e2e0",
+    "decision.json": "776ab4b99348c9410badc1698dba10d987b63cd1794dbd2d1b65060053e5d311",
+    "numeric-submissions.json": "fc3ae5b60db189c97f14c3af0914c148fb59d6f6cc881c9b437f3db8b16c69f9",
+    "overlap.cpp": "999e006d76215a114cfe553a3def524ab4cc1fc3d958a77d7c86031a4a3f28c3",
+    "replay-result.json": "7362772d2a935433b43024f9a0b13db60d8720daf5d4bc69ae89dc8475f0d7c1",
+    "replay.py": "3eb0f0e0a9b29d635bfe29541666fbe841ebf3d5680a1e8c1f0c296023432d82",
+    "sealed-artifact-hashes.json": "38a3ce3e23334ed71999634ff9936973789b9b3841de617c39f20e550bb5d728"
+  },
+  "sealed_utc": "2026-12-04T00:35:16.892061+00:00",
+  "source_commitment_sha256": "ba3cc0f77f27e7fa18bad0dee6f718a46d995fcd79251cfc5c3125fe93f37290"
+}

@@ -1,0 +1,7 @@
+# Prior work checked on 2026-12-03 (US Eastern)
+
+Distributed.net announced its exhaustive OGR-28 result on 23 November 2022 and published the 28 integer coordinates supplied here. The announcement specifically addresses the 28-mark computation. [Project announcement](https://blogs.distributed.net/2022/11/23/03/28/bovine/)
+
+Rokicki and Dogon published tables and source code for affine- and projective-plane Golomb-ruler constructions. Their paper and data distinguish best constructions from certified optima. [Construction results and primary data](https://cube20.org/golomb/) · [Authors' discussion](https://cube20.org/golomb/indexp2.html)
+
+The active Few Shots P014 public challenge gives the supplied 29 coordinates, records 623 as its best span, derives the lower bound 587, and marks the exact value unproven. These bounds describe the evidence adopted for this comparison. Literature searches for the exact 29-mark optimum, new bounds and computational certificates returned no verified stronger unrestricted result. The 2026 SAT methods note demonstrates small instances and describes a proposed larger run. Its 757 upper bound is weaker than the checked 623 witness. The search gives no assurance that all prior work was indexed. The alternate-mark restriction is a benchmark question constructed from the public 28-mark data. We found no certified optimum for that precise restriction in the reviewed sources. [Public 29-mark challenge](https://few-shots.ai/problems/p014) · [SAT methods note](https://arxiv.org/abs/2609.05421)

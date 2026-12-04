@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "name": "Minimum and matching lower bound",
+      "certificate": {
+        "cost": 7,
+        "route": [
+          "S",
+          "A",
+          "B",
+          "T"
+        ],
+        "labels": {
+          "S": 0,
+          "A": 2,
+          "B": 3,
+          "T": 7
+        }
+      },
+      "expected_status": "verified"
+    },
+    {
+      "name": "Equivalent shifted potential labels",
+      "certificate": {
+        "cost": 7,
+        "route": [
+          "S",
+          "A",
+          "B",
+          "T"
+        ],
+        "labels": {
+          "S": -11,
+          "A": -9,
+          "B": -8,
+          "T": -4
+        }
+      },
+      "expected_status": "verified"
+    },
+    {
+      "name": "Feasible route with a false minimum of eight",
+      "certificate": {
+        "cost": 8,
+        "route": [
+          "S",
+          "A",
+          "T"
+        ],
+        "labels": {
+          "S": 0,
+          "A": 2,
+          "B": 3,
+          "T": 8
+        }
+      },
+      "expected_status": "unresolved"
+    }
+  ]
+}

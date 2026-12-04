@@ -32,6 +32,17 @@ The regression command passed in a fresh Python 3.14.7 virtual environment creat
 
 A separate active Codex agent submission used the native host protocol and supplied route `S → A → B → T` with labels `S: 0, A: 2, B: 3, T: 7` directly. The report recorded one host submission and the checker certified 7.
 
+## Check a verifier before research
+
+From the repository root, run the accepted minimum, a translated set of potential labels that gives the same lower bound, and a feasible route incorrectly claimed to be optimal.
+
+```sh
+python3 integrations/check_controls.py --config examples/plug-in/config.json \
+  --goal-file examples/plug-in/objective.txt --controls examples/plug-in/controls.json
+```
+
+An exit code of zero confirms all three expected decisions for the recorded inputs.
+
 ## Portable regression
 
 After copying this example into your own project, run its full regression against your installed engine with `X_FACTOR_ROOT=/path/to/X-Factor python3 test.py`. Inside the original checkout the script finds the engine automatically.
