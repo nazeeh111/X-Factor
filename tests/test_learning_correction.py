@@ -109,6 +109,7 @@ class LearningCorrection(unittest.TestCase):
             self.assertNotIn(secret, page)
         with self.subTest(surface="read-only native tutoring"):
             packet = json.loads(self.command("integrations/passes.py", "learn", self.run).stdout)
+            self.assertEqual(packet["checkpoint_record"], "state.json#/rechecks/0")
             self.assertEqual(packet["correction"]["before"]["locator"], {"attempt": 1})
             self.assertEqual(packet["correction"]["after"]["locator"], {"attempt": 1, "recheck": 1})
             self.assertNotIn(secret, json.dumps(packet))
@@ -138,6 +139,7 @@ class LearningCorrection(unittest.TestCase):
         self.rows.write_text("[2, 4, 7]")
         packet = json.loads(self.command("integrations/passes.py", "learn", self.run).stdout)
         self.assertTrue(packet["finding"]["needs_recheck"])
+        self.assertEqual(packet["checkpoint_record"], "state.json#/rechecks/0")
         self.assertNotIn("correction", packet)
 
     def test_revalidation_distinguishes_input_changes_from_verdict_changes(self):

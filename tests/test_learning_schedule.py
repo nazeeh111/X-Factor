@@ -81,10 +81,17 @@ class LearningSchedule(unittest.TestCase):
                 self.assertEqual(self.state().get("learning", "off"), mode)
                 self.assertEqual(result.stderr.count("## Learning milestone"), expected[0])
                 self.assertEqual(result.stderr.count("## Learning recap"), expected[1])
+                self.assertEqual(result.stderr.count("**Explain it yourself**"), expected[0])
                 if mode != "off":
-                    self.assertIn("Explain it yourself", result.stderr)
-                    self.assertIn("Next test", result.stderr)
                     self.assertIn("#/history/0", result.stderr)
+                    self.assertNotIn("**Next test**", result.stderr)
+                    self.assertNotIn("SHA-256", result.stderr)
+                if expected[1]:
+                    recap = result.stderr.split("## Learning recap", 1)[1].strip()
+                    self.assertTrue(recap.startswith("**Current assessment** — verified. "
+                                                     "There exist three integers whose cubes sum to 42."))
+                    self.assertNotIn("Explain it yourself", recap)
+                    self.assertEqual(recap.count("There exist three integers whose cubes sum to 42."), 1)
 
     def test_terminal_choice_then_resume_without_a_second_prompt(self):
         output = self.terminal(CUBES, "--run", self.run_dir, "--native", choice=b"4\n")
@@ -111,6 +118,7 @@ class LearningSchedule(unittest.TestCase):
         (self.run_dir / "state.json").write_text(json.dumps(legacy))
         self.assertNotIn("## Learning", self.cli("research", "--resume", self.run_dir).stderr)
         result = self.cli("integrations/passes.py", "lesson", self.run_dir, "--answers")
+        self.assertIn((ROOT / "integrations/three_cubes.py").as_uri(), result.stdout)
         self.assertIn("Worked guidance", result.stdout)
         self.assertIn("replace the first entry", result.stdout)
         first = self.state()["history"][0]["response"]["certificate"][0]
@@ -157,13 +165,15 @@ class LearningSchedule(unittest.TestCase):
         self.assertIn("Learning recap", recovered.stderr)
         self.assertIn("Only the even case was checked", recovered.stderr)
         self.assertIn("Track how parity is preserved.", recovered.stderr)
-        self.assertIn("https://example.org/particular-proof", recovered.stderr)
+        self.assertNotIn("https://example.org/particular-proof", recovered.stderr)
+        self.assertEqual(recovered.stderr.count("**Explain it yourself**"), 1)
         self.assertNotIn("Track three through the rule.", recovered.stderr)
         self.assertFalse((self.run_dir / "response.json").exists())
         self.assertNotIn("learning_note", self.state()["history"][-1]["response"])
         self.assertEqual(json.loads(recovered.stdout)["status"], "exhausted")
         replay = self.cli("integrations/passes.py", "lesson", self.run_dir, "--kind",
                           "milestone", "--attempt", "1", "--answers").stdout
+        self.assertIn("https://example.org/particular-proof", replay)
         self.assertIn("Track three through the rule.", replay)
         self.assertIn("optional model-generated exercise".capitalize(), replay)
         self.cli("xfactor.py", "equip", self.run_dir, "--config", config)

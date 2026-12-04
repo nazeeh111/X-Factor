@@ -132,9 +132,11 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
     if latest:
         primary_record = check_record(history, {"attempt": len(history)})
         primary_record["candidate_origin"] = latest.get("origin")
-        rechecks = state.get("rechecks", [])
-        if rechecks and rechecks[-1]["check"] is xfactor.recorded_check(state):
-            primary_record["recheck"] = len(rechecks)
+        recorded = xfactor.recorded_check(state)
+        for locator, assessment in reversed(xfactor.check_timeline(state, len(history))):
+            if assessment is recorded:
+                primary_record.update(locator)
+                break
     primary = finding(check, response, primary_record, role="primary")
     primary["source_ids"] = refs(response.get("sources", []))
 

@@ -1,4 +1,10 @@
-# Practice from a checked result
+# Learning from a checked result
+
+“At the end” gives you the checked result first, the checker’s reason, and a link to the checkpoint. “As we go” adds one optional question at each milestone. “Both” includes the closing recap without repeating its final question. “Just the result” keeps lessons off. You can ask for a hint or a worked explanation on any schedule. Giving a learning answer is optional and research can continue while you consider it.
+
+For example, the route recap opens with “The minimum total route cost from S to T is 7.” The checker explains that the route reaches that cost and the edge inequalities establish the same lower bound. Ask “Why does summing the inequalities prove that?” for a read-only explanation, or “Practice with me” to work through your own reasoning. Research participation is set separately, so a hint or an answer never chooses the next research direction. [Checked route example](../examples/plug-in/README.md) · [Lesson and tutoring commands](passes.md#replay-and-work-at-your-pace)
+
+## Practice with feedback
 
 Ask the native X Factor host to practice a finding with you. The host offers one short prediction or teach-back, reads your reasoning, and gives feedback tied to the actual checker record. A gap or expressed uncertainty leads to a simpler prerequisite exercise. A supported response leads to a new problem that uses the idea in a different situation. You can stop after any feedback and resume later. In transfer, the prompt supplies the problem facts and leaves you to choose which idea applies.
 
