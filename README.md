@@ -13,7 +13,12 @@ Install this in my project.
 https://github.com/nazeeh111/X-Factor
 ```
 
-Your agent asks once how you want to follow the work. Choose **just the result** for no lessons, or learn as it goes, at the end, or both. Separately, let it work hands-off, send checked updates, or consult you on consequential choices. [Project setup for the installing agent](docs/connect.md#set-up-x-factor-in-a-project)
+On first interactive install, your agent asks two questions and saves your answers for this project.
+
+- **When would you like to learn?** Just the result, as we go, at the end, or both.
+- **When should I involve you?** Work independently, send checked updates, or ask about consequential decisions.
+
+You can choose a quiet run with a final lesson, or follow the research closely with no lessons. [Project setup](docs/connect.md#set-up-x-factor-in-a-project)
 
 Then send your problem name, source link, or full brief. “Solve [conjecture name]” is enough. Your agent uses its existing tools and resumes from the last check. In a checkout of this repository, Codex can start investigating immediately. Other skill-aware hosts can select `x-factor`.
 

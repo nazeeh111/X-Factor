@@ -96,7 +96,10 @@ def read(history, query):
     item = original(history[attempt - 1]) if attempt <= len(history) else None
     if item is None:
         raise ValueError("no original tool observation at that attempt")
-    return page_json(item, page, attempt=attempt)
+    result = page_json(item, page, attempt=attempt)
+    if history[attempt - 1]["check"].get("bound_verifier_sha256"):
+        result["evidence_status"] = "historical_probe"
+    return result
 
 
 def text_fields(mapping, *keys):

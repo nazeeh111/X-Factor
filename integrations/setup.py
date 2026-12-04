@@ -94,11 +94,12 @@ def ask(name):
     print(question, file=sys.stderr)
     for number, label in enumerate(labels, 1):
         print(f"  {number}. {label}", file=sys.stderr)
-    numbers = {str(index): mode for index, mode in enumerate(choices, 1)}
+    answers = {str(index): mode for index, mode in enumerate(choices, 1)}
+    answers.update((label.casefold(), mode) for label, mode in zip(labels, choices))
     while True:
-        print(f"Choose 1–{len(choices)} or type a mode [{choices[0]}]: ", end="", file=sys.stderr, flush=True)
-        answer = input().strip().lower()
-        value = numbers.get(answer, answer or choices[0])
+        print(f"Choose 1–{len(choices)} or type a choice [{choices[0]}]: ", end="", file=sys.stderr, flush=True)
+        answer = input().strip().casefold()
+        value = answers.get(answer, answer or choices[0])
         if value in choices:
             return value
         print("Choose a listed number or mode.", file=sys.stderr)

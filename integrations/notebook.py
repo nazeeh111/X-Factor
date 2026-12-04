@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from html import escape
@@ -14,6 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import research_policy
 import xfactor
 from integrations import learning
+
+CERTIFICATE_BYTES = 2048
 
 STYLE = """
 :root {
@@ -140,13 +143,19 @@ def items(values):
 
 def source_location(url):
     """Display a public identifier without exposing URL credentials or local paths."""
-    if not isinstance(url, str):
+    if (not isinstance(url, str) or "\\" in url
+            or any(not c.isprintable() or c.isspace() for c in url)):
         return ""
     try:
         parts = urlsplit(url)
-        host = parts.hostname
-        if (parts.scheme not in {"http", "https"} or not host or "." not in host
-                or parts.username is not None or parts.password is not None):
+        if parts.scheme not in {"http", "https"} or parts.username is not None or not parts.hostname:
+            return ""
+        host = parts.hostname.encode("idna").decode("ascii")
+        labels = host.rstrip(".").split(".")
+        if (len(labels) < 2 or labels[-1] in {"localhost", "local", "internal", "lan", "home", "arpa"}
+                or not re.fullmatch(r"[a-z]{2,63}|xn--[a-z0-9-]+", labels[-1])
+                or any(not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", label) for label in labels)
+                or parts.port not in {None, 443 if parts.scheme == "https" else 80}):
             return ""
         return f"{parts.scheme}://{host}{parts.path}"
     except (TypeError, ValueError, UnicodeError):
@@ -158,8 +167,15 @@ def source_note(source, index):
         detail = field("Recorded location", source_location(source))
         title = f"Source {index}"
     elif isinstance(source, dict):
+        url = source.get("url", "")
+        location = source_location(url)
+        location_field = ""
+        if location:
+            shortened = " (query or fragment omitted)" if "?" in url or "#" in url else ""
+            location_field = (f'<dt>Recorded location</dt><dd><a rel="noreferrer" href="{e(location)}">'
+                              f'{e(location)}</a>{shortened}</dd>')
         detail = (
-            field("Recorded location", source_location(source.get("url", "")))
+            location_field
             + field("Date or version", source.get("version") or source.get("checked_on"))
             + field("Accessed", source.get("accessed_on"))
             + field("Recorded observation", source.get("observation") or source.get("status"))
@@ -279,8 +295,26 @@ def decision_html(change, number, history, assessed_sources, practice):
     )
 
 
-def render(state, check, exported_at):
+def certificate_html(certificate, number, include):
+    if certificate is None:
+        return ""
+    summary = ""
+    if include:
+        payload = json.dumps(certificate, ensure_ascii=False).encode("utf-8", errors="backslashreplace")
+        if len(payload) <= CERTIFICATE_BYTES:
+            summary = field("Submitted certificate (JSON)", payload.decode("utf-8"))
+        else:
+            summary = field("Submitted certificate", "The full certificate exceeds the 2 KiB inline limit.")
+    return (summary + '<dt>Full certificate and current assessment</dt><dd>'
+            f'<code>python3 xfactor.py status RUN --attempt {number}</code><br>'
+            'From the X Factor checkout, replace RUN with the original run directory.</dd>')
+
+
+def render(state, check, exported_at, include_certificates=()):
     history = state["history"]
+    for number in include_certificates:
+        if not 1 <= number <= len(history) or history[number - 1]["response"].get("certificate") is None:
+            raise ValueError(f"Attempt {number} has no submitted certificate.")
     pathway, intake, pending_novelty, _ = research_policy.current(state)
     count = len(history)
     scope = state.get("config", {}).get("brief") or state.get("model_brief") or {}
@@ -375,6 +409,7 @@ def render(state, check, exported_at):
             "<details><summary>Submitted strategy and candidate</summary><dl>",
             field("Strategy", response.get("strategy")),
             field("Candidate claim", response.get("claim")),
+            certificate_html(response.get("certificate"), number, number in include_certificates),
             field("Suggested next action", response.get("next_action")),
             "</dl>",
         ]
@@ -427,6 +462,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
     parser.add_argument("--output", type=Path, required=True, help="new local .html file")
+    parser.add_argument("--include-certificate", metavar="N", action="append", type=int, default=[],
+                        help="embed a reviewed submitted certificate from attempt N, up to 2 KiB (repeatable)")
     args = parser.parse_args()
     if args.output.suffix.lower() != ".html":
         parser.error("--output must end in .html")
@@ -434,7 +471,7 @@ def main():
         # The engine replaces this file atomically. Read one open snapshot.
         with (args.run / "state.json").open(encoding="utf-8") as snapshot:
             state = xfactor.restore_state(json.load(snapshot))
-        page = render(state, xfactor.latest_check(state), datetime.now(timezone.utc))
+        page = render(state, xfactor.latest_check(state), datetime.now(timezone.utc), set(args.include_certificate))
         with NamedTemporaryFile(dir=args.output.parent, mode="w", encoding="utf-8") as output:
             output.write(page)
             output.flush()

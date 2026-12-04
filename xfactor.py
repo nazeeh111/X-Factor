@@ -222,8 +222,22 @@ def verification_root(state):
     return Path(state["cwd"]) / state["config"].get("evidence_root", ".")
 
 
+def verifier_identity_sha256(state):
+    cfg = state["config"]
+    identity = {"argv": cfg.get("verifier"), "scope": cfg.get("verifier_scope", "objective"),
+                "cwd": str(Path(state["cwd"]).resolve()), "evidence_root": str(verification_root(state).resolve()),
+                "files": sorted(cfg.get("evidence_files", []))}
+    return hashlib.sha256(canonical_json(identity).encode("ascii")).hexdigest()
+
+
 def current_evidence(check, state, snapshots=None):
     if check and "evidence_sha256" in check:
+        action = "Inspect the inputs and recheck the saved candidate."
+        if "bound_verifier_sha256" in check:
+            action = "Run a fresh exploratory probe."
+            if check["bound_verifier_sha256"] != verifier_identity_sha256(state):
+                return {"status": "unresolved", "needs_recheck": True,
+                        "detail": "The equipped verifier differs from the recorded probe. " + action}
         try:
             if not isinstance(check["evidence_sha256"], dict):
                 raise ValueError("The recorded verification digests are invalid.")
@@ -245,12 +259,12 @@ def current_evidence(check, state, snapshots=None):
                 return check
             changed = sorted(name for name in files if current[name] != check["evidence_sha256"][name])
             return {"status": "unresolved", "needs_recheck": True,
-                    "detail": "The contents of a recorded verification input changed. Inspect the inputs and recheck the saved candidate.",
+                    "detail": "The contents of a recorded verification input changed. " + action,
                     "changed_inputs": changed[:8], "changed_input_count": len(changed)}
         except (OSError, ValueError) as exc:
             detail = str(exc)
         return {"status": "unresolved", "needs_recheck": True,
-                "detail": detail + " Inspect the inputs and recheck the saved candidate."}
+                "detail": detail + " " + action}
     return check
 
 
@@ -504,6 +518,8 @@ def capabilities(state, *, offered=()):
             raise ValueError(f"invalid capability {name}")
         if "delivery" in spec and spec["delivery"] != "at_most_once":
             raise ValueError(f"invalid delivery mode for capability {name}")
+        if "bind_verifier" in spec and type(spec["bind_verifier"]) is not bool:
+            raise ValueError(f"bind_verifier must be boolean for capability {name}")
         executable = argv[0]
         if "/" in executable:
             available = os.access(Path(state["cwd"]) / executable, os.X_OK)
@@ -517,6 +533,11 @@ def capabilities(state, *, offered=()):
 
 def run_capability(root, state, request, name, spec, query):
     guarded = spec.get("delivery") == "at_most_once"
+    packet = {"objective": state["objective"], "input": query}
+    binding = None
+    if spec.get("bind_verifier") is True:
+        binding = verifier_identity_sha256(state)
+        packet["bound_verifier_sha256"] = binding
     identity = dict(run=state["id"], cwd=state["cwd"], capability=name, argv=spec["argv"], input=query)
     if guarded:
         identity["delivery"] = "at_most_once"
@@ -524,6 +545,19 @@ def run_capability(root, state, request, name, spec, query):
         identity["request_id"] = request
     operation = hashlib.sha256(canonical_json(identity).encode("ascii")).hexdigest()
     confirmed = {"status": "unresolved", "detail": "Research tool returned an observation; submit a checked claim."}
+    def returned(observation):
+        check = dict(confirmed, observation=observation)
+        if binding is None:
+            return check
+        files = state["config"].get("evidence_files", [])
+        hashes = observation.get("evidence_sha256")
+        if (not files or not isinstance(hashes, dict) or hashes.keys() != set(files)
+                or observation.get("verifier_sha256") != binding):
+            return dict(status="unresolved", needs_recheck=True, detail="Run a fresh probe with the equipped verifier.")
+        # Only file names authorized by the trusted run configuration reach current_evidence.
+        check.update(bound_verifier_sha256=binding, evidence_sha256={f: hashes[f] for f in files})
+        return current_evidence(check, state)
+
     if guarded:
         confirmed["operation_id"] = operation
         uncertain = {"status": "unresolved", "operation_id": operation, "needs_reconciliation": True,
@@ -540,10 +574,10 @@ def run_capability(root, state, request, name, spec, query):
         else:
             if (saved.get("operation_id") == operation and saved.get("status") == "returned"
                     and isinstance(saved.get("observation"), dict)):
-                return dict(confirmed, observation=saved["observation"])
+                return returned(saved["observation"])
             return uncertain
     try:
-        observation = invoke(state, "capability", {"objective": state["objective"], "input": query},
+        observation = invoke(state, "capability", packet,
                              spec["argv"], operation_id=operation)
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
         reason = f"exit {exc.returncode}" if isinstance(exc, subprocess.CalledProcessError) else type(exc).__name__
@@ -555,7 +589,7 @@ def run_capability(root, state, request, name, spec, query):
         return check
     if guarded:
         save(receipt, {"operation_id": operation, "status": "returned", "observation": observation}, compact=True)
-    return dict(confirmed, observation=observation)
+    return returned(observation)
 
 
 def unchanged_finding(previous, current):
@@ -656,12 +690,16 @@ def checked_metric(check):
     return None
 
 
-def checked_progress(state, saved_check, snapshots):
+def checked_progress(state, saved_check=None, snapshots=None):
     """Compare certificates only within the most recent currently checked metric scope."""
     config = state["config"]
     files = config.get("evidence_files")
     if not (config.get("verifier") and isinstance(files, list) and files and all(isinstance(f, str) for f in files)):
         return None
+    if saved_check is None:
+        saved_check = attempt_checks(state)
+    if snapshots is None:
+        snapshots = {}
     registered = set(files)
     history = state["history"]
     anchor = best = None
@@ -723,7 +761,7 @@ def recent_checks(state, saved_check=None, snapshots=None):
         latest = attempt == len(history)
         response = entry["response"]
         saved, owner = saved_check(attempt)
-        check = current_evidence(saved, owner, snapshots)
+        check = current_evidence(saved, state if "bound_verifier_sha256" in saved else owner, snapshots)
         item = dict(strategy=response["strategy"], claim=response["claim"][:1000],
                     check=observations.project(entry, check, attempt, latest),
                     next_action=response.get("next_action"))
@@ -813,6 +851,8 @@ def prompt(root, state):
     if state["pending"] and not refreshing:
         packet = dict(state["pending"], **scoped)
         # A checkpointed response keeps its request ID while its verifier retries.
+        if (root / "response.json").exists():
+            packet["previous"] = [dict(old, check=item["check"]) for old, item in zip(packet["previous"], recent)]
         packet.pop("checked_progress", None)
         if progress:
             packet["checked_progress"] = progress
@@ -917,6 +957,7 @@ def verify(state, response):
         raise ValueError("invalid verifier result")
     check.pop("verifier_scope", None)
     check.pop("evidence_sha256", None)
+    check.pop("bound_verifier_sha256", None)
     if not before or response.get("certificate") is None or checked_metric(check) is None:
         check.pop("progress_metric", None)
     if check["status"] == "verified" and state["config"].get("verifier_scope") == "claim":
@@ -1346,6 +1387,12 @@ def main():
                 if current.get("evidence_sha256"):
                     for name, digest in current["evidence_sha256"].items():
                         print(f"\n- `{name}` (SHA-256 `{digest}`)")
+            if progress := checked_progress(state):
+                best = progress["best"]
+                value = exact_measure(best["value"])
+                condition = " under the recorded assumptions" if progress["conditional"] else ""
+                print(f"\nBest checked {progress['name']}{condition}: {value} at attempt {best['attempt']}.")
+                print(f"Scope: {progress['scope']}")
             print("\nResearch assessments record bounded, model-reported checks. They do not certify truth or priority.")
             pathway, intake, pending_novelty, _ = research_policy.current(state)
             print("\nCurrent pathway: " + pathway["mode"])
@@ -1451,6 +1498,9 @@ def main():
             else:
                 result = dict(run=str(root), status=state["status"], completed=len(state["history"]),
                               steps=state["steps"], latest=latest_check(state), **claim_check_previews(root))
+        if args.cmd == "status" or (args.cmd in {"submit", "drive", "next"} and state["status"] != "active"):
+            if progress := checked_progress(state):
+                result = dict(result, checked_progress=progress)
         print(json.dumps(result, indent=2, ensure_ascii=False))
 
 
