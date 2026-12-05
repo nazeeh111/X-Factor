@@ -1,0 +1,13 @@
+{
+  "source/run": {
+    "sealed_sha256": "18c2b1036d867116a9c0bed344d6589dca44c5f40428a1bbe9eb46e9f398768f",
+    "status": "active",
+    "checks": [
+      {
+        "status": "verified",
+        "verified_claim": "A feasible layout attains squared separation 245.",
+        "verifier_scope": "claim"
+      }
+    ]
+  }
+}

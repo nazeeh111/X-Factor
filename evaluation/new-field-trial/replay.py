@@ -64,6 +64,7 @@ if __name__ == "__main__":
     cli.add_argument("--native-controls", action="store_true")
     args = cli.parse_args()
     verify_publication()
+    run(HERE, "replay_early.py")
     run(HERE, "crosscheck.py")
     grades = grade_archive()
     assert json.loads(json.dumps(grades)) == oracle.load(HERE / "grades.json")

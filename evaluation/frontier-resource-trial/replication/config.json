@@ -1,0 +1,8 @@
+{
+  "verifier": ["python3", "native_check.py"],
+  "verifier_scope": "claim",
+  "evidence_files": ["native_check.py", "check.py", "instance.json"],
+  "timeout": 10,
+  "memory": false,
+  "live_research": true
+}

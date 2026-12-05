@@ -134,11 +134,12 @@ def source(card, field=None):
     focus = ""
     if field is not None:
         value = lessons.certificate_value(card, field)
-        focus = (f'<section class="panel reading" id="field"><h2>Certificate field</h2><code>{h(field)}</code>'
+        focus = (f'<section class="panel reading" id="field"><h2>Certificate field</h2>'
+                 f'<code>{h(field or study_host_tutor.ROOT_FIELD)}</code>'
                  f'<pre>{h(json.dumps(value, ensure_ascii=False, indent=2))}</pre></section>')
     content = f"""{link("study/" + card["key"], "Back to the finding", "back")}<h1>Checker record</h1>{focus}
 <p class="meta">{h(card["label"])} · {h(card["scope"])} · {h(check["status"])}</p><p class="display">{h(card["claim"])}</p>{detail}{premises}{steps}
-{comparison(card)}<h2>Submitted certificate</h2><pre>{h(cert)}</pre><h2>Evidence version</h2>
+{comparison(card)}<h2 id="certificate">Submitted certificate</h2><pre>{h(cert)}</pre><h2>Evidence version</h2>
 <dl><dt>Checkpoint</dt><dd><code>{h(card["record"])}</code></dd><dt>Lesson fingerprint</dt><dd><code>{h(card["version"])}</code></dd>{fields}</dl>"""
     return "Checker record", content, "desk"
 
@@ -241,7 +242,7 @@ def tutor_preview(card, scope, data, payload, token, program, draft):
     hidden = guard(card["version"], scope["turn"], scope["stage"])
     hidden += "".join(f'<input type="hidden" name="{name}" value="{h(value)}">'
                       for name, value in (("session", scope["session"]), ("send", token),
-                                          ("pointer", data["certificate_pointer"]),
+                                          ("pointer", data["certificate_pointer"] or study_host_tutor.ROOT_FIELD),
                                           ("draft_revision", draft.get("revision", ""))))
     title = "Review what the tutor receives"
     content = (link("study/" + key, "Back to comparison", "back")
@@ -255,8 +256,7 @@ def tutor_preview(card, scope, data, payload, token, program, draft):
 
 
 def host_tutor_panel(card, hidden, result, draft, persist_drafts):
-    fields = study_host_tutor.fields(card)
-    if not fields:
+    if not study_host_tutor.available(card):
         return ""
     key = card["key"]
     content = '<section class="panel"><h2>Ask the configured tutor</h2>'
@@ -264,21 +264,27 @@ def host_tutor_panel(card, hidden, result, draft, persist_drafts):
         answer = result[0]
         if answer:
             field = answer["certificate_pointer"]
+            name = field or study_host_tutor.ROOT_FIELD
             target = "source/" + key + "?field=" + quote(field, safe="") + "&version=" + card["version"] + "#field"
             content += ('<h3>Tutor reply</h3><p>Compare this explanation with the checked record.</p>'
                         + '<p class="answer">' + h(answer["explanation"]) + '</p><p>'
-                        + link(target, "Inspect certificate field " + field) + '</p><h3>Check your understanding</h3>'
-                        + '<p class="answer">' + h(answer["check_question"]) + '</p>')
+                        + link(target, "Inspect certificate field " + name) + '</p><h3>Check your understanding</h3>'
+                        + '<p id="tutor-check-question" class="answer">' + h(answer["check_question"]) + '</p>'
+                        + f'<button type="button" class="secondary" id="answer-tutor-check" hidden '
+                          f'data-field="{h(name)}">Answer this check</button>')
         else:
             content += '<p role="status">The tutor could not reply. Try again or use the worked comparison.</p>'
-    options = "".join(f'<option value="{h(field)}"'
-                      + (' selected' if field == draft.get("number") else '')
-                      + f'>{h(field)}</option>' for field in fields)
+    options = "".join(f'<option value="{h(field)}"></option>' for field in study_host_tutor.fields(card))
     controls = (f'<label for="tutor-question">Your question</label><textarea id="tutor-question" name="question" '
                 f'rows="3" maxlength="{study_host_tutor.QUESTION_LIMIT}" required>{h(draft.get("answer", ""))}</textarea>'
                 '<label for="tutor-field">Certificate field to share</label>'
-                '<select id="tutor-field" name="pointer" required><option value="">Choose a field</option>'
-                + options + '</select>' + button("Review what to share", "secondary"))
+                f'<input id="tutor-field" name="pointer" list="tutor-fields" value="{h(draft.get("number", ""))}" '
+                'aria-describedby="tutor-field-help" maxlength="256" spellcheck="false" required>'
+                '<small id="tutor-field-help">Choose a suggestion or enter a JSON Pointer such as '
+                '<code>/labels/T</code>. Use <code>$</code> for a scalar certificate. '
+                'Within keys, write <code>~1</code> for <code>/</code> and <code>~0</code> for <code>~</code>. '
+                + link("source/" + key + "#certificate", "Browse the certificate") + '</small>'
+                '<datalist id="tutor-fields">' + options + '</datalist>' + button("Review what to share", "secondary"))
     content += (
         '<p>Your submitted reasoning stays here. You can choose what to share with the tutor.</p>'
         + draft_form(key, "tutor", hidden + '<input type="hidden" name="draft_tutor" value="yes">',

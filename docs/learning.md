@@ -6,7 +6,7 @@ For example, the route recap opens with “The minimum total route cost from S t
 
 ## Open the study desk
 
-Run `./research --study RUN` from the X Factor checkout and open the local URL it prints. Use the directory containing `state.json` in place of `RUN`. Python 3.10 or newer on a POSIX system is sufficient. The app uses your browser and the committed investigation. It runs offline and requires no model, account or package installation. Stop it with Ctrl+C. If the host blocks local listeners, the [offline research notebook](../examples/learning-journey/README.md) provides a read-only lesson.
+Run `./research --study RUN` from the X Factor checkout and open the local URL it prints. Use the directory containing `state.json` in place of `RUN`. Python 3.10 or newer on a POSIX system is sufficient. The default app uses your browser and the committed investigation. It works offline with Python’s standard library. A separately configured tutor can use an external service when you consent to a question. Stop it with Ctrl+C. If the host blocks local listeners, the [offline research notebook](../examples/learning-journey/README.md) provides a read-only lesson.
 
 For a first session with a reproducible checked finding, run these commands from the checkout.
 
@@ -38,6 +38,8 @@ With JavaScript enabled, exercise forms autosave unfinished answer text and nume
 
 Submitting a response removes its draft. You can also discard it in the exercise, or discard all drafts from Privacy. If the question, evidence, or another tab's draft changes, the app rejects a late save. Keep a personal copy of any unsaved text you want to recover before reopening a stale form. Each tutor follow-up keeps its own unfinished revision. Submitting a revision or leaving the comparison by choosing a reflection discards the remaining revision drafts for that response.
 
+
+Spacing studies found that the delay that helps recall depends on how long learners need to retain the material. The 3-, 7- and 14-day options are editable scheduling choices. Their effect on learning in this app has not been measured. [Cepeda and colleagues](https://pubmed.ncbi.nlm.nih.gov/19076480/) · [Karpicke and Roediger](https://pubmed.ncbi.nlm.nih.gov/17576148/)
 
 ### Provide a subject-specific exercise
 
@@ -89,7 +91,7 @@ The design draws on the Geometry Explanation Tutor's short written self-explanat
 
 ### Ask a new question in the study desk
 
-Projects with a trusted tutor command can launch the desk using `./research --study RUN --tutor-command COMMAND [ARGS…]`. Place the command and its arguments last. The desk starts the command directly, without a shell. The study desk works offline by default.
+Projects with a trusted tutor command can launch the desk using `./research --study RUN --tutor-command COMMAND [ARGS…]`. Place the command and its arguments last. The desk starts the command directly, without a shell. The study desk works offline by default. After a reply, **Answer this check** starts a follow-up on the same certificate field. You can edit the question, enter your reasoning and inspect exactly what will be sent. Each turn requires fresh consent.
 
 After submitting an exercise, use **Ask the configured tutor**. Write a question, choose a certificate field and review the actual JSON that the command will receive. **Send these details once** authorizes that specific question and excerpt. The desk adds the exact checked claim, checker assessment, recorded assumptions and evidence version. Conditional findings need recorded assumptions for this option to appear. Your submitted reasoning, unfinished drafts, history and private Study URL stay in the desk. The configured program runs with your account’s permissions and may use a service with its own costs and data handling. Use a command you trust. If the command fails or times out, the worked comparison and the authored practice remain available.
 
@@ -97,7 +99,9 @@ The command reads one UTF-8 JSON object from stdin until EOF. It returns one obj
 
 The question and selected certificate field recover together as a private draft at that turn and evidence version. They use the same Privacy settings and discard controls as other drafts. A successful reply clears the question draft. While a reply is pending, you can continue working in another tab. An edit made there stays available when the reply arrives.
 
-The route probe compared the authored prompts with three new questions about shifting the labels, ties, and rounding. The phrase selector opened no focus for any of the three. Its manual choices covered route witnesses and the sum of edge inequalities. The model replies addressed the specific questions with new worked steps. Shifting the zero from S to A gives the same endpoint difference, 5 − (−2) = 7. One witnessed path leaves uniqueness open. Rounding the labels requires rechecking the edge inequalities before using them as a bound. An independent Codex model session wrote the zero-point reply from the question, claim, scope, and selected evidence excerpt. The implementing Codex model wrote the other two replies. The replay passes those fixed model-authored replies through the real command interface and renders them in the study comparison. It measures coverage on three cases and verifies transport. [Model-authored probe replay](../evaluation/learning-practice/host_tutor_probe.py) · [HTTP replay](../tests/test_study_host_tutor.py)
+Choose a suggested field or enter a nested JSON Pointer such as `/labels/T`. Use `~1` for a slash and `~0` for a tilde within a key. Use `$` for a scalar certificate. A smaller nested field can fit the preview when a larger parent field exceeds the size limit.
+
+The route probe compared the authored prompts with three new questions about shifting the labels, ties, and rounding. The phrase selector opened no focus for any of the three. Its manual choices covered route witnesses and the sum of edge inequalities. The model replies addressed the specific questions with new worked steps. Shifting the zero from S to A gives the same endpoint difference, 5 − (−2) = 7. One witnessed path leaves uniqueness open. Rounding the labels requires rechecking the edge inequalities before using them as a bound. The lead Codex session supplied the zero-point reply to the implementer from the question, claim, scope and selected evidence excerpt. The implementing Codex session supplied the other two replies. These authors knew the project. The replay passes those fixed model-authored replies through the real command interface and renders them in the study comparison. It measures coverage on three cases and verifies transport. [Model-authored probe replay](../evaluation/learning-practice/host_tutor_probe.py) · [HTTP replay](../tests/test_study_host_tutor.py)
 
 ### Offer a related problem for a particular answer
 

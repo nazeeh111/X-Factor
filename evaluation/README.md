@@ -1,5 +1,7 @@
 # Research benchmarks
 
+[Frontier design search](frontier-resource-trial/README.md) tests three unfamiliar placements of 46 sites under matched time limits. Independent geometry checks recovered the same best scores for direct research and the candidate.
+
 [Two corrected scientific models](new-field-trial/README.md) compares strong direct research with frozen and revised X Factor after an interruption. All six sessions reproduced their scientific results. The release candidate produced the earliest complete return checkpoint and took the longest to finish both reports. [Measurement selection](experiment-selection/README.md) compares a new lookahead implementation against direct exact search, simple splitting and an independent oracle across 14 cases.
 
 Compare the verified result first. The frontier trials below separate new bounds from previously known results. The recovery trials check what a second researcher can reproduce.

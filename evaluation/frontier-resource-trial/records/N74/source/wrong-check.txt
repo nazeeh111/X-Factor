@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<checkout>/evaluation/frontier-resource-trial/.work/N74/check.py", line 46, in <module>
+    print(score(fixture, read(sys.argv[1])))
+          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<checkout>/evaluation/frontier-resource-trial/.work/N74/check.py", line 27, in score
+    raise ValueError("Claimed score disagrees with witness")
+ValueError: Claimed score disagrees with witness

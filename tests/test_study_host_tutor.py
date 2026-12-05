@@ -180,7 +180,7 @@ class HostTutor(unittest.TestCase):
         self.configure()
         recovered = self.page("study/2")
         self.assertIn(question + "</textarea>", recovered)
-        self.assertIn('<option value="/route" selected>', recovered)
+        self.assertIn('name="pointer" list="tutor-fields" value="/route"', recovered)
         _, _, exported = self.web.exchange("export", {"download": "yes"})
         self.assertNotIn(question, exported)
 
@@ -192,7 +192,7 @@ class HostTutor(unittest.TestCase):
         autosave = dict(desk.Form(cleared).values, answer=question, number="/labels")
         self.assertEqual(self.web.exchange("draft/2", autosave)[0], 200)
         recovered = self.page("study/2")
-        self.assertIn('<option value="/labels" selected>', recovered)
+        self.assertIn('name="pointer" list="tutor-fields" value="/labels"', recovered)
         _, consent = self.preview(recovered, question)
         code, _, body = self.web.exchange("tutor/2", consent)
         self.assertEqual(code, 200)
@@ -203,6 +203,47 @@ class HostTutor(unittest.TestCase):
         self.assertNotIn(question, self.page("study/2"))
         self.assertEqual(self.web.exchange("erase", {"confirm": "erase"})[0], 303)
         self.assertFalse((self.private / "study/session.json").exists())
+
+    def test_nested_pointer_beyond_suggestions_with_exact_link_and_size_bounds(self):
+        self.configure()
+        self.compare()
+        catalog = study_lessons.catalog(self.run)
+        card = catalog[1]["2"]
+        card["certificate"] = {str(index): index for index in range(24)}
+        card["certificate"]["batch/late~key"] = {"large": "x" * 13000, "samples": [42]}
+        pointer = "/batch~1late~0key/samples/0"
+        with patch.object(study_lessons, "catalog", return_value=catalog):
+            comparison = self.page("study/2")
+            self.assertNotIn('value="/batch~1late~0key"', comparison)
+            for invalid in ("$", "/batch~1late~0key", "/unknown", "/batch~2late", "/x" * 17, "/" + "x" * 256):
+                request = dict(desk.Form(comparison).values, question="What do we know?", pointer=invalid)
+                self.assertEqual(self.web.exchange("tutor/2", request)[0], 409, invalid)
+            preview, consent = self.preview(comparison, "What did this sample measure?", pointer)
+            self.assertIn('&quot;certificate_value&quot;: 42', preview)
+            self.assertNotIn("x" * 50, preview)
+            code, _, body = self.web.exchange("tutor/2", consent)
+            self.assertEqual(code, 200)
+            self.assertIn("Inspect certificate field " + pointer, body)
+            source = self.page("source/2?field=%2Fbatch~1late~0key%2Fsamples%2F0&version=" + card["version"])
+            self.assertIn(f"<code>{pointer}</code><pre>42</pre>", source)
+
+    def test_scalar_certificate_root_links_to_the_exact_value(self):
+        self.configure()
+        self.compare()
+        catalog = study_lessons.catalog(self.run)
+        card = catalog[1]["2"]
+        card["certificate"] = 7
+        with patch.object(study_lessons, "catalog", return_value=catalog):
+            comparison = self.page("study/2")
+            self.assertIn('<option value="$"></option>', comparison)
+            preview, consent = self.preview(comparison, "What does the value represent?", "$")
+            self.assertIn('&quot;certificate_pointer&quot;: &quot;&quot;', preview)
+            self.assertIn('&quot;certificate_value&quot;: 7', preview)
+            code, _, body = self.web.exchange("tutor/2", consent)
+            self.assertEqual(code, 200)
+            self.assertIn("Inspect certificate field $", body)
+            source = self.page("source/2?field=&version=" + card["version"])
+            self.assertIn("<code>$</code><pre>7</pre>", source)
 
     def test_three_held_out_questions_reach_model_authored_replies(self):
         probe = desk.ROOT / "evaluation" / "learning-practice" / "host_tutor_probe.py"
@@ -218,3 +259,20 @@ class HostTutor(unittest.TestCase):
                 self.assertEqual(code, 200)
                 self.assertIn(html.escape(explanation), reply)
                 self.assertIn(html.escape(check_question), reply)
+
+    def test_learners_reasoning_receives_a_second_evidence_bound_reply_with_fresh_consent(self):
+        probe = desk.ROOT / "evaluation" / "learning-practice" / "host_tutor_probe.py"
+        examples = runpy.run_path(str(probe))
+        self.web.server.desk.tutor_command = [sys.executable, probe]
+        initial = next(iter(examples["CASES"]))
+        _, first = self.preview(self.compare(), initial)
+        _, _, reply = self.web.exchange("tutor/2", first)
+        self.assertIn('id="answer-tutor-check"', reply)
+        self.assertEqual(self.web.exchange("tutor/2", first)[0], 409)
+        preview, second = self.preview(self.page("study/2"), examples["FOLLOWUP_QUESTION"])
+        self.assertIn(examples["FOLLOWUP_ANSWER"], preview)
+        self.assertNotIn(examples["CASES"][initial][2], html.unescape(preview))
+        self.assertNotEqual(first["send"], second["send"])
+        code, _, corrected = self.web.exchange("tutor/2", second)
+        self.assertEqual(code, 200)
+        self.assertIn(html.escape(examples["FOLLOWUP_REPLY"][2]), corrected)

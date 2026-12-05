@@ -2,10 +2,12 @@
 
 import json
 import subprocess
+from itertools import islice
 
 from integrations import adapter_io
 
 QUESTION_LIMIT = 1400
+ROOT_FIELD = "$"
 PACKET_LIMIT = 12000
 REPLY_LIMIT = 6000
 TIMEOUT = 20
@@ -18,29 +20,38 @@ INSTRUCTIONS = (
 )
 
 
-def fields(card):
-    """Expose a bounded list of individually selectable certificate fields."""
+def available(card):
+    """Require recorded conditions and a certificate value to discuss."""
     if card["finding"]["status"] == "conditional":
         assumptions = card["finding"].get("assumptions")
         if isinstance(assumptions, str):
             assumptions = assumptions.strip()
         if not isinstance(assumptions, (str, list, dict)) or not assumptions:
-            return ()
+            return False
+    value = card["certificate"]
+    return bool(value) if isinstance(value, (dict, list)) else value is not None
+
+
+def fields(card):
+    """Suggest a bounded set of fields without limiting explicitly entered pointers."""
+    if not available(card):
+        return ()
     certificate = card["certificate"]
     if isinstance(certificate, dict):
-        keys = ["/" + key.replace("~", "~0").replace("/", "~1") for key in list(certificate)[:24]]
+        keys = ["/" + key.replace("~", "~0").replace("/", "~1") for key in islice(certificate, 24)]
     elif isinstance(certificate, list):
         keys = [f"/{index}" for index in range(min(len(certificate), 24))]
     else:
-        return ()
+        return (ROOT_FIELD,)
     return tuple(key for key in keys if len(key) <= 256)
 
 
 def packet(card, form, certificate_value):
     question = form.get("question", "").strip()
-    pointer = form.get("pointer")
-    if not 0 < len(question) <= QUESTION_LIMIT or pointer not in fields(card):
+    field = form.get("pointer", "")
+    if not available(card) or not 0 < len(question) <= QUESTION_LIMIT or not field:
         raise ValueError("Enter a short question and choose a field from the checked certificate.")
+    pointer = "" if field == ROOT_FIELD else field
     data = {
         "instructions": INSTRUCTIONS,
         "question": question,

@@ -184,6 +184,8 @@ def numeric_check(card, stage="transfer", item=None):
 
 def certificate_value(card, pointer):
     """Resolve a bounded JSON Pointer against this checked certificate only."""
+    if pointer == "" and not isinstance(card["certificate"], (dict, list)):
+        return card["certificate"]
     if not isinstance(pointer, str) or len(pointer) > 256 or not pointer.startswith("/"):
         raise ValueError("Choose a field in this certificate.")
     parts = pointer[1:].split("/")

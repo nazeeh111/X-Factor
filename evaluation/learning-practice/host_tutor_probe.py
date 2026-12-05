@@ -1,4 +1,4 @@
-"""Replay three model-authored replies to held-out checked-route questions.
+"""Replay three model-authored replies to additional checked-route questions.
 
 This replay recognizes only the exact probe inputs below. It does not generate replies.
 """
@@ -36,9 +36,22 @@ CASES = {
 }
 
 
+# A separate two-turn interface control, outside the three one-question probes.
+FOLLOWUP_ANSWER = "With T at zero, I put S at +7, so the difference is -7."
+FOLLOWUP_QUESTION = "Your check: " + next(iter(CASES.values()))[3] + "\nMy reasoning: " + FOLLOWUP_ANSWER
+FOLLOWUP_REPLY = (
+    "/labels", {"S": 0, "A": 2, "B": 3, "T": 7},
+    "To move T from 7 to zero, subtract 7 from every label. S moves from 0 to minus 7. "
+    "The endpoint difference is then 0 minus (minus 7), which is 7. Putting S at plus 7 "
+    "would change the difference between the endpoints.",
+    "If the trip still goes from S to T, what would have to change to alter its actual cost?",
+)
+
+
 def main():
     packet = json.load(sys.stdin)
-    pointer, value, explanation, question = CASES[packet["question"]]
+    reply = FOLLOWUP_REPLY if packet["question"] == FOLLOWUP_QUESTION else CASES[packet["question"]]
+    pointer, value, explanation, question = reply
     assert (packet["certificate_pointer"], packet["certificate_value"]) == (pointer, value)
     assert packet["checked_claim"] == "The minimum total route cost from S to T is 7."
     assert packet["checked_scope"] == "Primary assessment"

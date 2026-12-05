@@ -13,7 +13,7 @@ from urllib.error import URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
-from host_tutor_probe import CASES
+from host_tutor_probe import CASES, FOLLOWUP_ANSWER, FOLLOWUP_QUESTION, FOLLOWUP_REPLY
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -200,6 +200,17 @@ def visit(base, folder, browser, *, transfer=False):
             wait_for('#tutor-question')
             assert CASES[question][2] in script("return document.querySelector('main').textContent")
             assert script("return document.querySelector('#tutor-question').value") == ""
+            script("document.querySelector('#answer-tutor-check').click()")
+            script(f"const a=document.querySelector('#tutor-question');a.value+={json.dumps(FOLLOWUP_ANSWER)};"
+                   "a.dispatchEvent(new Event('input', {bubbles:true}));a.form.requestSubmit()")
+            wait_for('input[name="send"]')
+            followup = json.loads(script("return document.querySelector('pre').textContent"))
+            assert followup["question"] == FOLLOWUP_QUESTION and followup["certificate_pointer"] == "/labels"
+            assert CASES[question][2] not in json.dumps(followup)
+            script("document.querySelector('form button').click()")
+            wait_for('#answer-tutor-check')
+            assert FOLLOWUP_REPLY[2] in script("return document.querySelector('main').textContent")
+            print("A second explicit consent sent the learner's answer and received a sign correction.")
             script("document.querySelector('a[href*=\"field=%2Flabels&\"]').click()")
             wait_for("#field pre")
             assert json.loads(script("return document.querySelector('#field pre').textContent"))["S"] == 0

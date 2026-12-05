@@ -255,8 +255,7 @@ class Desk:
             revision = None
             if action == "draft" and stage == "compare" and form.get("draft_tutor") == "yes":
                 question, field = form.get("answer", ""), form.get("number", "")
-                fields = host_tutor.fields(card)
-                if (not self.tutor_command or not fields or (field and field not in fields)
+                if (not self.tutor_command or not host_tutor.available(card) or len(field) > 256
                     or len(question) > host_tutor.QUESTION_LIMIT):
                     raise ValueError("This tutor draft is unavailable for the current evidence.")
                 revision = recovery.update_draft(

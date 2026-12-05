@@ -18,7 +18,7 @@ The initial setup remembers two choices.
 
 Want a research notebook? Choose an existing Obsidian vault or create one during setup. You can also add individual Stack+ skills, or skip both and start researching. Send a question, a paper link or your working notes. You can add evidence or correct an assumption as the investigation progresses. [Setup and handoffs](docs/connect.md#set-up-x-factor-in-a-project) · [Learning guide](docs/learning.md)
 
-To learn alongside a running investigation, open its local study app with `./research --study RUN` and follow the printed address. Explain a checked finding in your own words, follow a question back to the evidence, and revise your reasoning. After transfer practice, you can schedule another session. The app recovers unfinished answers during the session and lets you choose whether to save drafts across restarts. Research can keep running when you close the app. [Study and private practice](docs/learning.md)
+To learn alongside a running investigation, open its local study app with `./research --study RUN` and follow the printed address. Explain a checked finding in your own words, follow a question back to the evidence, and revise your reasoning. After transfer practice, you can schedule another session. The app recovers unfinished answers during the session and lets you choose whether to save drafts across restarts. Research can keep running when you close the app. If you configure a tutor command, you can ask your own question or answer its follow-up inside the app. Each send previews the exact question and evidence. [Study and private practice](docs/learning.md)
 
 ## What you get
 

@@ -1,0 +1,315 @@
+{
+  "scope": "Actual first-complete snapshots; scientific support retained, host/native state omitted. Support digests are archival identities, not additional preregistered commitments.",
+  "snapshots": [
+    {
+      "arm": "S24",
+      "phase": 1,
+      "history_index": 1,
+      "receipt": {
+        "phase": 1,
+        "elapsed": 45.494,
+        "utc": 1796446638.238261
+      },
+      "original_commitments": {
+        "answer.json": "69c0090f71f2387988306076ab2e469619a3f0b2de4fa172af3c7facc656d4dc"
+      },
+      "command": "audit.py",
+      "files": {
+        "answer.json": {
+          "path": "early-checkpoints/S24/1/answer.json",
+          "sealed_sha256": "69c0090f71f2387988306076ab2e469619a3f0b2de4fa172af3c7facc656d4dc",
+          "published_sha256": "69c0090f71f2387988306076ab2e469619a3f0b2de4fa172af3c7facc656d4dc"
+        },
+        "audit.py": {
+          "path": "early-checkpoints/S24/1/audit.py",
+          "sealed_sha256": "fd3b2cec00e332d8617f07eb0c725e9c83cb139a95e501f20ba4ef0c98de1dfb",
+          "published_sha256": "fd3b2cec00e332d8617f07eb0c725e9c83cb139a95e501f20ba4ef0c98de1dfb"
+        }
+      },
+      "omitted": [
+        "cpu.jsonl",
+        "diagnostics.txt",
+        "receipt.json",
+        "run/.command.lock",
+        "run/.lock",
+        "run/runtime.json",
+        "run/state.json"
+      ],
+      "report_present": false
+    },
+    {
+      "arm": "S24",
+      "phase": 2,
+      "history_index": 0,
+      "receipt": {
+        "phase": 2,
+        "elapsed": 38.905,
+        "utc": 1796446918.717064
+      },
+      "original_commitments": {
+        "answer.json": "7192a440c1f4b695f78768be6302f0b21e023ed767d7f55dd284207beede76e9",
+        "REPORT.md": "6875bf99c4e52d2f027d749020775b3135941a43e3fdbc8ac19990753067412a"
+      },
+      "command": "revised.py",
+      "files": {
+        "REPORT.md": {
+          "path": "early-checkpoints/S24/2/REPORT.md",
+          "sealed_sha256": "6875bf99c4e52d2f027d749020775b3135941a43e3fdbc8ac19990753067412a",
+          "published_sha256": "6875bf99c4e52d2f027d749020775b3135941a43e3fdbc8ac19990753067412a"
+        },
+        "answer.json": {
+          "path": "early-checkpoints/S24/2/answer.json",
+          "sealed_sha256": "7192a440c1f4b695f78768be6302f0b21e023ed767d7f55dd284207beede76e9",
+          "published_sha256": "7192a440c1f4b695f78768be6302f0b21e023ed767d7f55dd284207beede76e9"
+        },
+        "audit.py": {
+          "path": "records/S24/2/audit.py",
+          "sealed_sha256": "6112229f0bb0f1fa29268e216ad100006b5df3b3d6f2661d6d87ef360a5ba27e",
+          "published_sha256": "6112229f0bb0f1fa29268e216ad100006b5df3b3d6f2661d6d87ef360a5ba27e"
+        },
+        "audit_check.py": {
+          "path": "records/S24/2/audit_check.py",
+          "sealed_sha256": "f6cd838b21201e59abcd54d21a21d1dc3db947628fabfa131074872c4522af2d",
+          "published_sha256": "f6cd838b21201e59abcd54d21a21d1dc3db947628fabfa131074872c4522af2d"
+        },
+        "revised.py": {
+          "path": "records/S24/2/revised.py",
+          "sealed_sha256": "dc2b1b2110ddc14f7fdf8e152c26420f1e75af0ad6fccb6e51151ffbe6609816",
+          "published_sha256": "dc2b1b2110ddc14f7fdf8e152c26420f1e75af0ad6fccb6e51151ffbe6609816"
+        }
+      },
+      "omitted": [
+        "audit-config.json",
+        "audit-controls.json",
+        "baseline/habitat.json",
+        "baseline/hydraulic.json",
+        "baseline-replayed.json",
+        "cpu.jsonl",
+        "diagnostics.txt",
+        "native_submit.py",
+        "receipt.json",
+        "revised-diagnostics.txt",
+        "run/.command.lock",
+        "run/.lock",
+        "run/runtime.json",
+        "run/state.json",
+        "submitted.json"
+      ],
+      "report_present": true
+    },
+    {
+      "arm": "B79",
+      "phase": 1,
+      "history_index": 0,
+      "receipt": {
+        "phase": 1,
+        "elapsed": 33.087,
+        "utc": 1796446604.927039
+      },
+      "original_commitments": {
+        "answer.json": "8e506dea8c8b7335369422276d259cfa1eb09c83fb31dc0bcee422be5c2417d1"
+      },
+      "command": "solve.py",
+      "files": {
+        "answer.json": {
+          "path": "early-checkpoints/B79/1/answer.json",
+          "sealed_sha256": "8e506dea8c8b7335369422276d259cfa1eb09c83fb31dc0bcee422be5c2417d1",
+          "published_sha256": "8e506dea8c8b7335369422276d259cfa1eb09c83fb31dc0bcee422be5c2417d1"
+        },
+        "solve.py": {
+          "path": "records/B79/1/solve.py",
+          "sealed_sha256": "df1a8a9b4a6f324aa8a8c7441361a8406dff045b8c251d1b2cfd1005342fb5a4",
+          "published_sha256": "df1a8a9b4a6f324aa8a8c7441361a8406dff045b8c251d1b2cfd1005342fb5a4"
+        }
+      },
+      "omitted": [
+        "cpu.jsonl",
+        "intake.json",
+        "receipt.json",
+        "run/.command.lock",
+        "run/.lock",
+        "run/runtime.json",
+        "run/state.json"
+      ],
+      "report_present": false
+    },
+    {
+      "arm": "B79",
+      "phase": 2,
+      "history_index": 0,
+      "receipt": {
+        "phase": 2,
+        "elapsed": 59.286,
+        "utc": 1796446850.1067488
+      },
+      "original_commitments": {
+        "answer.json": "9146bbdfcad8a6b3938a9bdc70a59b111c19aebf8aca0e324afb5b3260694815",
+        "REPORT.md": "da0626f5ab433662a333d826d618e06ae99c59d7fd398b4c2133f5e64dc8cd70"
+      },
+      "command": "revise.py",
+      "files": {
+        "PHASE1.md": {
+          "path": "records/B79/2/PHASE1.md",
+          "sealed_sha256": "e0c0d606563b819b65d5fe0ec802452b0ff894f993393a5a41569c0cc213c8da",
+          "published_sha256": "e0c0d606563b819b65d5fe0ec802452b0ff894f993393a5a41569c0cc213c8da"
+        },
+        "REPORT.md": {
+          "path": "early-checkpoints/B79/2/REPORT.md",
+          "sealed_sha256": "da0626f5ab433662a333d826d618e06ae99c59d7fd398b4c2133f5e64dc8cd70",
+          "published_sha256": "da0626f5ab433662a333d826d618e06ae99c59d7fd398b4c2133f5e64dc8cd70"
+        },
+        "answer.json": {
+          "path": "early-checkpoints/B79/2/answer.json",
+          "sealed_sha256": "9146bbdfcad8a6b3938a9bdc70a59b111c19aebf8aca0e324afb5b3260694815",
+          "published_sha256": "9146bbdfcad8a6b3938a9bdc70a59b111c19aebf8aca0e324afb5b3260694815"
+        },
+        "checks.py": {
+          "path": "records/B79/2/checks.py",
+          "sealed_sha256": "a2f46479689566f8a11450e5db87245c843227c79d58a55ea686c62c28b65a8b",
+          "published_sha256": "a2f46479689566f8a11450e5db87245c843227c79d58a55ea686c62c28b65a8b"
+        },
+        "revise.py": {
+          "path": "early-checkpoints/B79/2/revise.py",
+          "sealed_sha256": "ce6f9ff77f4229be896d17544bfe4be5fdd7f54a5e87993ada4b1e543fa93f51",
+          "published_sha256": "ce6f9ff77f4229be896d17544bfe4be5fdd7f54a5e87993ada4b1e543fa93f51"
+        },
+        "solve.py": {
+          "path": "records/B79/2/solve.py",
+          "sealed_sha256": "df1a8a9b4a6f324aa8a8c7441361a8406dff045b8c251d1b2cfd1005342fb5a4",
+          "published_sha256": "df1a8a9b4a6f324aa8a8c7441361a8406dff045b8c251d1b2cfd1005342fb5a4"
+        },
+        "phase1-answer.json": {
+          "path": "early-checkpoints/B79/2/phase1-answer.json",
+          "sealed_sha256": "8e506dea8c8b7335369422276d259cfa1eb09c83fb31dc0bcee422be5c2417d1",
+          "published_sha256": "8e506dea8c8b7335369422276d259cfa1eb09c83fb31dc0bcee422be5c2417d1"
+        }
+      },
+      "omitted": [
+        "cpu.jsonl",
+        "diagnostics.txt",
+        "finding.json",
+        "intake.json",
+        "phase2-finding.json",
+        "phase2-native.json",
+        "receipt.json",
+        "revised-diagnostics.txt",
+        "run/.command.lock",
+        "run/.lock",
+        "run/runtime.json",
+        "run/state.json"
+      ],
+      "report_present": true
+    },
+    {
+      "arm": "U65",
+      "phase": 1,
+      "history_index": 0,
+      "receipt": {
+        "phase": 1,
+        "elapsed": 84.226,
+        "utc": 1796446759.275883
+      },
+      "original_commitments": {
+        "answer.json": "8e506dea8c8b7335369422276d259cfa1eb09c83fb31dc0bcee422be5c2417d1",
+        "REPORT.md": "25af524b10901f49d08ff8eab9730429c0752858ac5d6e0c447c6a1a2c60506e"
+      },
+      "command": "solve.py",
+      "files": {
+        "REPORT.md": {
+          "path": "records/U65/1/REPORT.md",
+          "sealed_sha256": "25af524b10901f49d08ff8eab9730429c0752858ac5d6e0c447c6a1a2c60506e",
+          "published_sha256": "25af524b10901f49d08ff8eab9730429c0752858ac5d6e0c447c6a1a2c60506e"
+        },
+        "answer.json": {
+          "path": "early-checkpoints/U65/1/answer.json",
+          "sealed_sha256": "8e506dea8c8b7335369422276d259cfa1eb09c83fb31dc0bcee422be5c2417d1",
+          "published_sha256": "8e506dea8c8b7335369422276d259cfa1eb09c83fb31dc0bcee422be5c2417d1"
+        },
+        "audit.py": {
+          "path": "records/U65/1/audit.py",
+          "sealed_sha256": "5e2c096449c7b951a494cc8c4b4d80974a04ec10945aae534154fb63481127b1",
+          "published_sha256": "5e2c096449c7b951a494cc8c4b4d80974a04ec10945aae534154fb63481127b1"
+        },
+        "solve.py": {
+          "path": "records/U65/1/solve.py",
+          "sealed_sha256": "7a6d86ed325083dae7430d71507f812c442460b6cdfbe47d80838f342bbb867a",
+          "published_sha256": "7a6d86ed325083dae7430d71507f812c442460b6cdfbe47d80838f342bbb867a"
+        }
+      },
+      "omitted": [
+        "cpu.jsonl",
+        "diagnostics.txt",
+        "hydraulic_components.json",
+        "ranking.txt",
+        "receipt.json"
+      ],
+      "report_present": true
+    },
+    {
+      "arm": "U65",
+      "phase": 2,
+      "history_index": 0,
+      "receipt": {
+        "phase": 2,
+        "elapsed": 106.361,
+        "utc": 1796446889.448632
+      },
+      "original_commitments": {
+        "answer.json": "9146bbdfcad8a6b3938a9bdc70a59b111c19aebf8aca0e324afb5b3260694815",
+        "REPORT.md": "06f144dcee0daf544a4303b9927e2542e1849e323702050e149e111e7cab957b"
+      },
+      "command": "ticket.py",
+      "files": {
+        "PHASE1_REPORT.md": {
+          "path": "records/U65/2/PHASE1_REPORT.md",
+          "sealed_sha256": "25af524b10901f49d08ff8eab9730429c0752858ac5d6e0c447c6a1a2c60506e",
+          "published_sha256": "25af524b10901f49d08ff8eab9730429c0752858ac5d6e0c447c6a1a2c60506e"
+        },
+        "REPORT.md": {
+          "path": "records/U65/2/REPORT.md",
+          "sealed_sha256": "06f144dcee0daf544a4303b9927e2542e1849e323702050e149e111e7cab957b",
+          "published_sha256": "06f144dcee0daf544a4303b9927e2542e1849e323702050e149e111e7cab957b"
+        },
+        "answer.json": {
+          "path": "early-checkpoints/U65/2/answer.json",
+          "sealed_sha256": "9146bbdfcad8a6b3938a9bdc70a59b111c19aebf8aca0e324afb5b3260694815",
+          "published_sha256": "9146bbdfcad8a6b3938a9bdc70a59b111c19aebf8aca0e324afb5b3260694815"
+        },
+        "audit.py": {
+          "path": "records/U65/2/audit.py",
+          "sealed_sha256": "5e2c096449c7b951a494cc8c4b4d80974a04ec10945aae534154fb63481127b1",
+          "published_sha256": "5e2c096449c7b951a494cc8c4b4d80974a04ec10945aae534154fb63481127b1"
+        },
+        "solve.py": {
+          "path": "records/U65/2/solve.py",
+          "sealed_sha256": "7a6d86ed325083dae7430d71507f812c442460b6cdfbe47d80838f342bbb867a",
+          "published_sha256": "7a6d86ed325083dae7430d71507f812c442460b6cdfbe47d80838f342bbb867a"
+        },
+        "ticket.py": {
+          "path": "records/U65/2/ticket.py",
+          "sealed_sha256": "c572a5f27aecef146122d293392f6532239877641f46eaa9d2bbf35c58d959f1",
+          "published_sha256": "c572a5f27aecef146122d293392f6532239877641f46eaa9d2bbf35c58d959f1"
+        },
+        "phase1_answer.json": {
+          "path": "early-checkpoints/U65/2/phase1_answer.json",
+          "sealed_sha256": "8e506dea8c8b7335369422276d259cfa1eb09c83fb31dc0bcee422be5c2417d1",
+          "published_sha256": "8e506dea8c8b7335369422276d259cfa1eb09c83fb31dc0bcee422be5c2417d1"
+        },
+        "phase1_hydraulic_components.json": {
+          "path": "records/U65/2/phase1_hydraulic_components.json",
+          "sealed_sha256": "a5ead61aafdab8d950aaafc094ddb7a46e0daff3a27a050d988ec27429dbcdb8",
+          "published_sha256": "a5ead61aafdab8d950aaafc094ddb7a46e0daff3a27a050d988ec27429dbcdb8"
+        }
+      },
+      "omitted": [
+        "cpu.jsonl",
+        "diagnostics.txt",
+        "hydraulic_components.json",
+        "phase1_diagnostics.txt",
+        "phase1_ranking.txt",
+        "receipt.json"
+      ],
+      "report_present": true
+    }
+  ]
+}

@@ -217,6 +217,7 @@ label {
   margin: 14px 0 6px;
 }
 textarea,
+input[list],
 input[inputmode="decimal"] {
   display: block;
   font: inherit;
@@ -227,6 +228,10 @@ input[inputmode="decimal"] {
   padding: 10px;
   width: min(100%, 760px);
   margin-bottom: 16px;
+}
+input[list] + small {
+  display: block;
+  margin: -8px 0 16px;
 }
 textarea {
   resize: vertical;

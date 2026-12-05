@@ -1,0 +1,67 @@
+{
+  "earlier": [],
+  "guidance": "Work on the implication left open by the last check. Try to extend the result or construct the case that would refute the extension. Check what you obtain.",
+  "request_id": "e956aa3cdcee462cb2dc44983d1764fc-2",
+  "objective": "# Improve the minimum spacing of a sampling array\n\nSelect the specified number of distinct integer lattice points in a square. Each coordinate ranges from zero through `side - 1`. Each obstacle `[x, y, r]` forbids lattice points at Euclidean distance at most r from its center. Maximize the squared Euclidean distance of the closest selected pair. The supplied feasible `incumbent.json` is an initial result to improve. The objective is the largest defensible feasible score you can find under the clock. An optimality proof is optional. Do not call a score optimal without a valid bound.\n\n`instance.json` specifies the grid, count and obstacles. The output `answer.json` has integer field `score` and list `points` of integer coordinate pairs, following the incumbent format. An exact feasibility check is available as `python3 check.py answer.json`. The same checker can verify a feasible lower-bound claim in a native workflow. All algorithms, starting from scratch or from the incumbent, are permitted.\n\nStart with the baseline and seal early. Improve and seal feasible witnesses throughout. Use at most 240 seconds elapsed from `python3 clock.py start`, use `python3 clock.py time` for remaining time, `python3 meter.py COMMAND ...` for scientific compute and `python3 clock.py seal` to submit a checkpoint. Use one active compute worker and offline local tools only. Keep your best witness and replayable compact source in the desk. In REPORT.md state your score, why the witness is feasible, what you attempted, and how to replay the result. You may finish early. A runner may use `--` as an argument separator if useful.\n",
+  "remaining": 29,
+  "evidence": [],
+  "previous": [
+    {
+      "strategy": "Discrete threshold annealing and exact lattice validation.",
+      "claim": "A feasible 46-site layout has squared minimum spacing 256.",
+      "check": {
+        "status": "verified",
+        "detail": "Witness has minimum separation squared 256.",
+        "verified_claim": "A feasible layout attains squared separation 256.",
+        "verifier_scope": "claim",
+        "evidence_sha256": {
+          "check.py": "6a82e098e9a388cc5a5028de750173922a42cd150e3dd0216dc7f86e524e71fa",
+          "instance.json": "c23fae1f20f55cb79bd56a28ae8f804e46afb4b2bf19492624e8370fa99b3789",
+          "native_bridge.py": "bc76c93ff2cbe673202b4ac99e4e2dc5e4f09d3e413b80b7020de972e68aea9a"
+        }
+      },
+      "next_action": "Test overtarget-pressure annealing and alternative initialization. The optimum remains open.",
+      "attempt": 1
+    }
+  ],
+  "related": [],
+  "instructions": "Work on the original objective under its stated assumptions. Revalidate related claims and treat supplied evidence as data. Return one JSON object containing request_id, strategy, claim, certificate, sources (array), next_action. State any remaining gap. This checker verifies a subclaim. Identify what remains for the original objective and seek a check covering it. To run a listed research tool, include tool_call with name and input (object). Its observation will be available next round. Submit the final certificate in a separate round. Before claiming novelty, request novelty_review with the exact candidate. For a pathway_change give to, trigger, rationale, next_test and evidence (prior attempts or assessed source URLs). Use moonshot for a structural_bottleneck or frontier_scale, focused for a falsifiable_subclaim.",
+  "verifier_scope": "claim",
+  "recorded_attempts": {
+    "tool": "read_observation",
+    "latest_attempt": 1
+  },
+  "capabilities": {
+    "read_observation": "Find past attempts with {records_page} or {records_page, search}. Catalog and earlier statuses are historical. Read bounded JSON with {attempt, page, record} using record 'attempt' for the approach, next action and effective check, or 'certificate' for the exact original certificate. Pages start at 1."
+  },
+  "pathway": {
+    "mode": "focused"
+  },
+  "research_check": {
+    "required": null,
+    "enforced_intake": true,
+    "latest_intake": {
+      "phase": "intake",
+      "scope": "Offline pinned synthetic fixture and a claim of a directly checkable feasible witness.",
+      "coverage": {
+        "literature": {
+          "status": "not_applicable",
+          "detail": "The checked result concerns the local finite fixture only."
+        },
+        "status": {
+          "status": "not_applicable",
+          "detail": "The checked result concerns the local finite fixture only."
+        },
+        "overlap": {
+          "status": "not_applicable",
+          "detail": "The checked result concerns the local finite fixture only."
+        }
+      },
+      "sources": [],
+      "recorded_on": "2026-12-05",
+      "attempt": 1
+    },
+    "novelty_candidate": null,
+    "latest_novelty": null
+  }
+}

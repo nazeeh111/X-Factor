@@ -92,3 +92,23 @@ window.addEventListener("pagehide", () => { drafts.forEach(draft => { void draft
 window.addEventListener("pageshow", (event) => {
     if (event.persisted && drafts.length) location.reload();
 });
+
+
+const followUp = document.getElementById("answer-tutor-check");
+if (followUp) {
+    const question = document.getElementById("tutor-question");
+    const pointer = document.getElementById("tutor-field");
+    const check = document.getElementById("tutor-check-question").textContent;
+    followUp.hidden = false;
+    const protectDraft = () => { followUp.disabled = question.value.length > 0; };
+    question.addEventListener("input", protectDraft);
+    protectDraft();
+    followUp.addEventListener("click", () => {
+        if (question.value.length) return;
+        pointer.value = followUp.dataset.field;
+        question.value = "Your check: " + check + "\nMy reasoning: ";
+        question.dispatchEvent(new Event("input", {bubbles: true}));
+        question.focus();
+        question.setSelectionRange(question.value.length, question.value.length);
+    });
+}
