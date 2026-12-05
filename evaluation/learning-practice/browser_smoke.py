@@ -1,16 +1,78 @@
-"""Render a real lesson through the public launcher using a local Chrome installation."""
+"""Open a checked lesson and submit a teach-back in a clean Chrome session."""
 
 import argparse
 import json
 from pathlib import Path
 import shutil
+import socket
 import subprocess
 import tempfile
+import time
+from urllib.error import URLError
 from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
 
 
 ROOT = Path(__file__).resolve().parents[2]
 EXAMPLE = ROOT / "examples" / "plug-in"
+
+
+def visit(base, folder, browser):
+    with socket.socket() as available:
+        available.bind(("127.0.0.1", 0))
+        port = available.getsockname()[1]
+    driver = subprocess.Popen(["chromedriver", f"--port={port}"], stdout=subprocess.DEVNULL)
+
+    def command(path, data=None, method=None):
+        body = json.dumps(data).encode() if data is not None else None
+        request = Request(f"http://127.0.0.1:{port}{path}", data=body, method=method,
+                          headers={"Content-Type": "application/json"})
+        with urlopen(request, timeout=20) as response:
+            return json.load(response)["value"]
+
+    try:
+        for _ in range(50):
+            try:
+                command("/status")
+                break
+            except URLError:
+                if driver.poll() is not None:
+                    raise RuntimeError("ChromeDriver stopped before opening a session")
+                time.sleep(.1)
+        options = {"binary": browser, "args": ["--headless", "--disable-dev-shm-usage",
+                   "--disable-background-networking", f"--user-data-dir={folder / 'browser'}"]}
+        session = command("/session", {"capabilities": {"alwaysMatch": {"browserName": "chrome",
+                                      "goog:chromeOptions": options}}})["sessionId"]
+        path = f"/session/{session}"
+
+        def script(code):
+            return command(path + "/execute/sync", {"script": code, "args": []})
+
+        try:
+            command(path + "/url", {"url": base + "study/2"})
+            for width in (390, 1280):
+                command(path + "/window/rect", {"width": width, "height": 850})
+                assert script("return document.querySelector('h1').textContent") == "Teach it back"
+                assert script("return !!document.querySelector('label[for=answer]') && "
+                              "document.styleSheets[0].cssRules.length > 0")
+                assert script("return document.documentElement.scrollWidth <= innerWidth"), "Horizontal overflow"
+                viewport = script("return innerWidth")
+                print(f"Rendered the checked route lesson and labeled form at {viewport} CSS pixels.")
+            script("const answer = document.querySelector('#answer'); "
+                   "answer.value = 'A feasible path and a matching lower bound certify the minimum.'; "
+                   "answer.form.requestSubmit();")
+            for _ in range(50):
+                if script("return document.querySelector('h1')?.textContent") == "Compare your reasoning":
+                    break
+                time.sleep(.1)
+            else:
+                raise AssertionError("The submitted teach-back did not reach feedback")
+            print("Chrome submitted a private teach-back and received the worked comparison.")
+        finally:
+            command(path, method="DELETE")
+    finally:
+        driver.terminate()
+        driver.wait(timeout=5)
 
 
 def main():
@@ -18,8 +80,8 @@ def main():
     parser.add_argument("--browser", default="google-chrome")
     args = parser.parse_args()
     browser = shutil.which(args.browser)
-    if not browser:
-        parser.error("Choose an installed Chromium browser with --browser.")
+    if not browser or not shutil.which("chromedriver"):
+        parser.error("Install matching Chrome and ChromeDriver to run this optional browser check.")
     with tempfile.TemporaryDirectory() as work:
         folder = Path(work)
         run = folder / "route"
@@ -33,14 +95,7 @@ def main():
             line = server.stdout.readline()
             base = line.removeprefix("Open ").strip()
             assert urlsplit(base).hostname == "127.0.0.1", "Study launcher did not return its loopback address"
-            for width in (390, 1280):
-                page = subprocess.run([browser, "--headless", "--disable-dev-shm-usage",
-                                       f"--user-data-dir={folder / 'browser'}", f"--window-size={width},850",
-                                       "--dump-dom", base + "study/2"], capture_output=True,
-                                      text=True, timeout=30, check=True).stdout
-                assert "<h1>Teach it back</h1>" in page and "<textarea" in page, "Missing live lesson"
-                assert "minimum total route cost" in page and "study.css" in page, "Missing evidence or styles"
-                print(f"Rendered the checked route lesson and answer form at {width} px.")
+            visit(base, folder, browser)
         finally:
             server.terminate()
             server.wait(timeout=5)

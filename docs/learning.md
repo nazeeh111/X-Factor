@@ -4,6 +4,55 @@
 
 For example, the route recap opens with “The minimum total route cost from S to T is 7.” The checker explains that the route reaches that cost and the edge inequalities establish the same lower bound. Ask “Why does summing the inequalities prove that?” for a read-only explanation, or “Practice with me” to work through your own reasoning. Your practice answer stays in the lesson. If you chose “Ask me when you need me to choose,” X Factor asks a separate question when your preference would change the research. [Checked route example](../examples/plug-in/README.md) · [Lesson and tutoring commands](passes.md#replay-and-work-at-your-pace)
 
+## Open the study desk
+
+Run `./research --study RUN` from the X Factor checkout and open the local URL it prints. Use the directory containing `state.json` in place of `RUN`. Python 3.10 or newer on a POSIX system is sufficient. The app uses your browser and the committed investigation. It runs offline and requires no model, account or package installation. Stop it with Ctrl+C. If the host blocks local listeners, the [offline research notebook](../examples/learning-journey/README.md) provides a read-only lesson.
+
+For a first session with a reproducible checked finding, run these commands from the checkout.
+
+```sh
+./research --config examples/plug-in/config.json --goal-file examples/plug-in/objective.txt --run research-runs/study-route
+./research --study research-runs/study-route
+```
+
+1. Open a checked finding. **Inspect checker record** shows its certificate, exact checkpoint, scope, registered input digests and lesson fingerprint. The route example explains how a route and a matching lower bound establish the minimum.
+2. Write a teach-back. Compare your response with the worked explanation, then choose to move on or practice a prerequisite. The app records your own assessment of open-ended reasoning.
+3. Return at least 24 hours after a successful self-assessment for a recall question without the original statement or worked answer. If you want to close the server between sessions, first choose **Privacy → Save history on this device**.
+4. After recall, try a problem with different facts. The route lesson asks about fabrication times and checks the submitted time against the three possible plans. A numeric match assesses the entered value. You review your explanation separately. History distinguishes first responses and retries by time and stage.
+
+Each answer stays attached to its finding and evidence version. When the checker revises an assessment or its registered inputs change, the affected lesson restarts and its earlier answers appear as historical. Other findings retain their progress. A later researcher note may change the premises while the registered files stay identical. The app withholds lessons from submissions preceding the note until a new checked submission includes that context. It also withholds unresolved, stale, unregistered and superseded findings.
+
+### Your private history
+
+Tabs using the URL from one launch share one local learner session. By default, closing the server discards its responses. **Save history on this device** opts into `RUN/.learner-practice/study/session.json` with owner-only file and directory permissions. Later launches resume it. Two launches already practicing in memory keep separate sessions until persistence is chosen. If another launch saved a different history first, the app offers export so neither history is overwritten. This app is intended for one learner on a private machine. Anyone with access to your account, the running app's URL or a downloaded copy can read that history.
+
+**Download history** exports only study responses, their dates, self-ratings, numeric checks and evidence references. **Erase my study history** removes the app's saved and in-memory history for this run and turns persistence off. Downloads remain under your control. The native tutor's separate session and scientific record are independent of the study desk. Run a research export through its normal research command to keep private learning records out of it.
+
+### Provide a subject-specific exercise
+
+A trusted verifier may include `study_exercise` in a checked finding. The app uses these optional fields after a learner requests more practice or reaches transfer. The prompt and worked answer are separate. Put all the facts needed for an unfamiliar problem in `question`, and reserve its reasoning and numeric key for `worked_answer` and `numeric.answer`. For example, a checker that verifies a mean can include the following object in its verdict.
+
+```json
+{
+  "study_exercise": {
+    "prerequisite": {
+      "question": "How do you find the center of two equally weighted readings?",
+      "hint": "Start by finding the sum.",
+      "worked_answer": "Divide their sum by the number of readings."
+    },
+    "transfer": {
+      "question": "Two equal pours contain 1 and 1.5 grams of dye per liter. What is the concentration of their mixture? Explain your reasoning.",
+      "worked_answer": "Equal volumes contribute equal weights. The concentration is (1 + 1.5) / 2 = 1.25 grams per liter.",
+      "numeric": {"label": "Concentration in grams per liter", "answer": "1.25"}
+    }
+  }
+}
+```
+
+Each supplied exercise needs a question and worked answer of up to 4,000 characters each. The prerequisite hint is optional. Numeric checking is optional and uses exact decimal equality. Supply a short label and an integer or decimal string without exponent notation. A missing or unusable exercise falls back to a built-in question about the recorded evidence or its scope. The app renders checker text as plain text. Only the feedback page for the submitted response presents the exercise's worked answer. The raw checker receipt contains the teaching material, so a trusted host with filesystem access can inspect it.
+
+The study regression uses a real checked network and a second checker with an authored mixing problem. It advances a test clock through the 24-hour boundary, compares complete HTTP pages before and after each answer, revises a primary result while keeping another lesson active, and checks local persistence and deletion. It exercises the software's scheduling and privacy behavior. Human retention and transfer still need a delayed learner study. [Study regression](../tests/test_study.py)
+
 ## Practice with feedback
 
 Ask the native X Factor host to practice a finding with you. The host offers one short prediction or teach-back, reads your reasoning, and gives feedback tied to the actual checker record. A gap or expressed uncertainty leads to a simpler prerequisite exercise. A supported response leads to a new problem that uses the idea in a different situation. You can stop after any feedback and resume later. In transfer, the prompt supplies the problem facts and leaves you to choose which idea applies.
