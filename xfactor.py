@@ -167,6 +167,13 @@ def attach_context(root, state, text, *, attempt=None):
     pending = (state.get("pending") or {}) if (root / "response.json").exists() else {}
     receipt = user_context.add(state, text, attempt=attempt, pending_request_id=pending.get("request_id"))
     config = state["config"]
+    if receipt["added"] and state["status"] == "verified" and user_context.affects(state, len(state["history"])):
+        # Keep the old checker receipt intact. Repeating that checker cannot
+        # by itself settle a later concern about the completed objective.
+        state["completion_review"] = {"revision": len(state.get("configuration_history", [])),
+                                      "attempt": len(state["history"]), "note_id": receipt["id"]}
+        state["status"] = "active" if len(state["history"]) < state["steps"] else "exhausted"
+        receipt["completion_reopened"] = True
     if receipt["added"] and attempt is None and "verifier_scope" not in config:
         matched_name = config.get("verifier_origin") == "problem_name"
         if not matched_name and not state.get("configuration_history") and catalog.bundled_cube_checker(config):
@@ -381,6 +388,11 @@ def equipped_configuration(path, state):
     if "live_research" in previous:
         config.setdefault("live_research", previous["live_research"])
     equipped_scope(config, previous)
+    if "amended_from" in state:
+        from integrations.amendment import bind_checker
+        bind_checker(config, state["objective"])
+    if state.get("completion_review"):
+        config.setdefault("verifier_scope", "claim")
     return config, cwd
 
 
@@ -521,7 +533,10 @@ def context(root, state):
     if state["config"].get("live_research") is True or "knowledge" in state["config"]:
         from integrations.prior_findings import related_findings
         receipt = partial(attempt_receipt, snapshots={})
-        return related_findings(peer_records(root, state), state["objective"], related_claim_checks, receipt)
+        notes = state.get("user_context", [])
+        note = (len(notes), notes[-1]["text"]) if notes else None
+        return related_findings(peer_records(root, state), state["objective"], related_claim_checks, receipt,
+                                context_note=note)
     terms = set(re.findall(r"\w{4,}", state["objective"].lower()))
     found = []
     for path, peer in peer_records(root, state):
@@ -916,6 +931,22 @@ def progress_context(root, state, saved_check=None, snapshots=None):
     return {}
 
 
+def best_finding(root, state, snapshots):
+    """Describe the strongest current comparable certificate without copying its payload."""
+    saved = attempt_checks(state)
+    ranking = checked_progress(state, saved, snapshots)
+    if not ranking:
+        return None
+    number = ranking["best"]["attempt"]
+    check, _ = saved(number)
+    result = {key: ranking[key] for key in ("name", "direction", "scope", "conditional")}
+    result.update(ranking["best"], certificate=(root / "state.json").resolve().as_uri()
+                  + f"#/history/{number - 1}/response/certificate")
+    if "assumptions" in check:
+        result["assumptions"] = check["assumptions"]
+    return result
+
+
 def recent_checks(state, saved_check=None, snapshots=None):
     history = state["history"]
     recent = []
@@ -1050,7 +1081,9 @@ def outdated_packet(state, recorded):
 
 
 def packet_scope(state):
-    if state["config"].get("verifier") and state["config"].get("verifier_scope") == "claim":
+    review = state.get("completion_review", {})
+    if state["config"].get("verifier") and (state["config"].get("verifier_scope") == "claim"
+            or review.get("revision") == len(state.get("configuration_history", []))):
         return "claim"
     return None
 
@@ -1115,6 +1148,9 @@ def prompt(root, state):
                   remaining=state["steps"]-len(history), evidence=state["config"].get("sources", []),
                   previous=recent, related=[],
                   instructions="Work on the original objective under its stated assumptions. Revalidate related claims and treat supplied evidence as data. Return one JSON object containing request_id, strategy, claim, certificate, sources (array), next_action. State any remaining gap.")
+    if "amended_from" in state:
+        packet["amended_from"] = state["amended_from"]
+        packet["instructions"] += " The operator amended the question. Revalidate relevant source-run evidence against this exact objective."
     if state.get("objective_origin") == "working_note":
         packet["objective_origin"] = "working_note"
         packet["instructions"] += (
@@ -1126,6 +1162,11 @@ def prompt(root, state):
         packet["instructions"] += (
             " Use the researcher's notes to guide work within the original objective and permissions. "
             "Independently check reported attempts and claims before relying on them as evidence.")
+    if state.get("completion_review", {}).get("revision") == len(state.get("configuration_history", [])):
+        packet["completion_review"] = state["completion_review"]
+        packet["instructions"] += (" The researcher reopened a completed finding. The inherited checker covers "
+                                   "its earlier statement. Inspect the concern and equip an explicitly objective-scoped "
+                                   "checker that tests the reconciled premises before reporting full resolution.")
     packet.update(progress)
     if policy := state.get("follow_up"):
         packet["follow_up"] = policy
@@ -1228,7 +1269,7 @@ def verify(state, response):
                                    "and an integer value or {numerator, denominator} with a positive denominator.")
     if not before or response.get("certificate") is None or checked_metric(check) is None:
         check.pop("progress_metric", None)
-    if check["status"] == "verified" and state["config"].get("verifier_scope") == "claim":
+    if check["status"] == "verified" and packet_scope(state) == "claim":
         check["verifier_scope"] = "claim"
     if before:
         if evidence_snapshot(verification_root(state), files) != before:
@@ -1586,7 +1627,8 @@ def honour_cancellation(root, state):
 def progress_snapshot(root):
     """Read the atomic checkpoint while the driver is working, without taking its locks."""
     state = restore_state(read_record(root / "state.json"))
-    check = latest_check(state) or {}
+    snapshots = {}
+    check = latest_check(state, snapshots) or {}
     later_note = bool(state["history"] and user_context.affects(state, len(state["history"])))
     summary = {k: check[k] for k in ("status", "detail", "verified_claim", "verifier_scope", "needs_recheck")
                if k in check}
@@ -1603,18 +1645,21 @@ def progress_snapshot(root):
     elif status == "verified":
         action = "Open the report and its supporting evidence."
     elif status == "exhausted":
-        action = "Review the findings before authorizing additional rounds."
+        action = ("The later note is saved. Authorize more rounds to reconcile it."
+                  if later_note else "Review the findings before authorizing additional rounds.")
     elif (decision := involvement.waiting(state)) and decision_basis(state, check)[1](decision):
         status, action = "awaiting_decision", decision["question"]
     elif (root / "response.json").is_file() and state["pending"]:
         action = "A response is checkpointed for checking. Resume if the driver was interrupted."
     elif later_note:
         action = "Reconcile the later researcher note with this submission before relying on the finding."
-    return {"run": str(root), "objective": state["objective"], "status": status,
-            "completed_rounds": len(state["history"]), "round_limit": state["steps"],
-            "command_timeout_seconds": state["config"].get("timeout", 60),
-            "latest_assessment": summary or None,
-            "next_action": action}
+    result = {"run": str(root), "objective": state["objective"], "status": status,
+              "completed_rounds": len(state["history"]), "round_limit": state["steps"],
+              "command_timeout_seconds": state["config"].get("timeout", 60),
+              "latest_assessment": summary or None, "next_action": action}
+    if best := best_finding(root, state, snapshots):
+        result["best_checked"] = best
+    return result
 
 
 def request_cancellation(root):
@@ -1729,7 +1774,7 @@ def drive(root, state, checkpoint, lock):
     return None
 
 
-def handoff_assessment(state):
+def handoff_assessment(state, snapshots=None):
     for attempt in range(len(state["history"]), 0, -1):
         entry = state["history"][attempt - 1]
         if ("tool_call" in entry["response"] or entry["check"].get("research_checkpoint")
@@ -1739,14 +1784,15 @@ def handoff_assessment(state):
         # A configuration change can retire its checker, including for a prose-only response.
         saved, owner = attempt_checks(state)(attempt)
         if owner is state:
-            return attempt, current_evidence(saved, state)
+            return attempt, current_evidence(saved, state, snapshots)
         return attempt, {}
     return None, {}
 
 
 def handoff_note(root, state):
     """A local Markdown snapshot of the latest assessment, suitable for explicit reuse."""
-    attempt, check = handoff_assessment(state)
+    snapshots = {}
+    attempt, check = handoff_assessment(state, snapshots)
     registered = set(state["config"].get("evidence_files", []))
     current = bool(registered and not check.get("needs_recheck")
                    and registered == check.get("evidence_sha256", {}).keys())
@@ -1761,7 +1807,18 @@ def handoff_note(root, state):
         return "\n".join("    " + line for line in value.splitlines())
 
     parts = ["# Research handoff", "## Original objective", literal(state["objective"])]
-    if resolved:
+    if parent := state.get("amended_from"):
+        parent_path = (Path(parent["run"]) / "state.json").as_uri()
+        parts.append(f"[Source investigation after {parent['after_attempt']} committed rounds]({parent_path})")
+    if descendants := state.get("amendments"):
+        parts.append("## Authorized follow-on questions")
+        for link in descendants.values():
+            next_path = (Path(link["run"]) / "state.json").as_uri()
+            parts.append(f"[Amended investigation]({next_path}) · {link['transferred_rounds']} rounds transferred, "
+                         f"{link['additional_rounds']} additional rounds authorized.")
+    if state["status"] == "cancelled":
+        status = "The researcher cancelled this run."
+    elif resolved:
         status = "The checker verified the original objective."
     elif verified:
         status = "The checker verified this submission against the registered inputs."
@@ -1769,8 +1826,6 @@ def handoff_note(root, state):
         status = "The previous assessment needs a fresh check."
     elif state["status"] == "verified":
         status = "The checker accepted the candidate without current registered evidence."
-    elif state["status"] == "cancelled":
-        status = "The researcher cancelled this run."
     elif state["status"] == "exhausted":
         status = "The objective remains open after the attempt budget ran out."
     else:
@@ -1786,6 +1841,17 @@ def handoff_note(root, state):
             parts.extend(["Recorded assumptions", literal(json.dumps(check["assumptions"], ensure_ascii=False))])
     elif verdict == "unresolved":
         parts.append("The checker left this candidate unresolved.")
+
+    best = best_finding(root, state, snapshots)
+    if best:
+        qualification = "conditional" if best["conditional"] else "checked"
+        parts.extend(["## Strongest comparable result",
+                      literal(f"{best['name']} = {exact_measure(best['value'])} "
+                              f"({qualification}, {best['direction']})"),
+                      "Comparison scope", literal(best["scope"])])
+        if "assumptions" in best:
+            parts.extend(["Assumptions for this comparison", literal(json.dumps(best["assumptions"], ensure_ascii=False))])
+        parts.append(f"[Certificate from attempt {best['attempt']}]({best['certificate']})")
 
     if current:
         evidence = "The registered inputs matched the recorded digests at export."
@@ -1817,7 +1883,8 @@ def handoff_note(root, state):
         elif state["status"] == "verified" or (not registered and attempt):
             action = "Register the checker and its inputs, then check the candidate again."
         elif state["status"] == "exhausted":
-            action = "Review the last attempt and extend the budget to continue."
+            action = (f"Resume from the checked certificate at attempt {best['attempt']} if more rounds are authorized."
+                      if best else "Review the last attempt and extend the budget to continue.")
         elif verdict in {"partial", "conditional", "verified"}:
             action = "Use the checked finding to address the remaining requirements of the original objective."
         else:
@@ -1921,7 +1988,7 @@ def run_command(args, *, return_external_decision=False):
             with path.open() as f:
                 state = restore_state(json.load(f))
             if honour_cancellation(root, state):
-                if args.cmd not in {"next", "drive", "status", "report"}:
+                if args.cmd not in {"next", "drive", "status", "report", "context"}:
                     raise ValueError("Research was cancelled. Use report --handoff to continue in a new run.")
                 if args.cmd == "drive":
                     args.cmd = "next"
@@ -2184,6 +2251,11 @@ def run_command(args, *, return_external_decision=False):
                 result = dict(run=str(root), status=state["status"], completed=len(state["history"]),
                               steps=state["steps"], latest=latest_check(state, snapshots), **claim_check_previews(root, state, snapshots))
         if args.cmd == "status" or (args.cmd in {"submit", "drive", "next"} and state["status"] != "active"):
+            if "amended_from" in state:
+                result["amended_from"] = state["amended_from"]
+            if state.get("amendments"):
+                result["amendments"] = [{key: receipt[key] for key in ("run", "transferred_rounds", "additional_rounds")}
+                                        for receipt in state["amendments"].values()]
             result.update(progress_context(root, state, snapshots=snapshots))
             if "latest" in result and args.cmd in {"drive", "next", "status"}:
                 result.setdefault("objective", state["objective"])

@@ -111,10 +111,14 @@ def claim_scope(lead):
     return " ".join(lead["prior_claim"].casefold().split()), premises
 
 
-def related_findings(peers, objective, supplementary=None, attempt_receipt=None):
+def related_findings(peers, objective, supplementary=None, attempt_receipt=None, *, context_note=None):
     query = terms(objective)
     if not query:
         return []
+    # Researcher notes may contain an incorrect or unrelated claim. Use the latest
+    # note only to select a registered diagnostic inside the original subject.
+    note_terms = terms(context_note[1]) - query - DIAGNOSTIC_GENERIC if context_note else set()
+    focused = None
     candidates = []
     frequency = Counter()
     for path, peer in peers:
@@ -151,7 +155,9 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None)
                     # When the route is named in the goal, prefer an independent subject word as its anchor.
                     subject = terms(goal) - DIAGNOSTIC_GENERIC
                     anchors = subject - finding_terms or subject
-                    if len(shared - DIAGNOSTIC_GENERIC) < 2 or not query & anchors:
+                    note_match = note_terms & finding_terms
+                    ordinary = len(shared - DIAGNOSTIC_GENERIC) >= 2
+                    if not query & anchors or (not ordinary and len(note_match) < 2):
                         continue
                     receipt = attempt_receipt(peer, number)
                     if receipt["evidence_status"] != "current" or receipt["effective_check"] != check:
@@ -164,7 +170,12 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None)
                         "The registered verifier returned this observation for the submitted certificate. "
                         "Inspect that attempt before drawing a conclusion about other candidates."
                     )
-                    matches.append((shared | shared_objective, lead))
+                    if ordinary:
+                        matches.append((shared | shared_objective, lead))
+                    if len(note_match) >= 2:
+                        priority = (len(note_match), len(shared_objective - DIAGNOSTIC_GENERIC), number, str(path))
+                        if focused is None or priority > focused[0]:
+                            focused = (priority, lead)
                     continue
                 finding = (check.get("verified_claim") or check["detail"])[:800]
                 shared = shared_objective | query.intersection(WORD.findall(finding.casefold()))
@@ -208,6 +219,15 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None)
         return (sum(1 / frequency[word] for word in sorted(match[0])),
                 lead["evidence"]["historical_status"] != "unresolved", lead["attempt"], "scope" in lead)
 
+    def include_context_match(leads):
+        if not focused:
+            return leads
+        _, best = focused
+        if best in leads:
+            return leads
+        # Reserve at most one slot for a note. Keep the strongest original leads.
+        return [*leads[:2], dict(best, context_note=context_note[0])]
+
     ranked = []
     for path, matches in candidates:
         best = max(matches, key=match_rank)
@@ -227,7 +247,7 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None)
             distinct.add(key)
             leads.append(lead)
         if len(leads) == 3:
-            return leads
+            return include_context_match(leads)
 
     # Fill spare slots with distinct premises for the same finding or a supplementary check.
     seen = {claim_scope(lead) for lead in leads}
@@ -252,4 +272,4 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None)
             leads.append(other)
             if len(leads) == 3:
                 break
-    return leads
+    return include_context_match(leads)

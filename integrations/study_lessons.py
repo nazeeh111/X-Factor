@@ -11,6 +11,26 @@ from integrations import learning, practice, user_context
 
 DAY = 24 * 60 * 60
 
+# These two totals come from the fabrication problem in exercise().
+ROUTE_FOLLOWUPS = [
+    {
+        "when": "12",
+        "observation": "12 is the time for cutting and finishing. A feasible plan supplies an upper bound. In the checked example, subtracting the start potential from the terminal potential gives the lower bound.",
+        "certificate_pointer": "/labels/T",
+        "question": "A loading dock can empty a truck in 18 minutes. Dividing the load takes 3 minutes, then the two crews finish in another 11 minutes. These are the only plans. What is the smallest time the dock can guarantee?",
+        "worked_answer": "The split plan takes 3 + 11 = 14 minutes. Comparing it with 18 accounts for both plans.",
+        "numeric": {"label": "Dock time in minutes", "answer": "14"},
+    },
+    {
+        "when": "14",
+        "observation": "14 is the time for direct finishing. The checked route provides an example of a complete plan with intermediate stops.",
+        "certificate_pointer": "/route/1",
+        "question": "A kiln has two programs. One runs for 11 minutes. The other preheats for 4 minutes and fires for 5 minutes. What is the shortest complete program?",
+        "worked_answer": "The stages in the second program take 4 + 5 = 9 minutes, less than 11.",
+        "numeric": {"label": "Kiln time in minutes", "answer": "9"},
+    },
+]
+
 
 def digest(value):
     return hashlib.sha256(xfactor.canonical_json(value).encode("ascii")).hexdigest()
@@ -142,20 +162,75 @@ def authored(card, stage):
     return item
 
 
-def numeric_check(card):
-    if item := authored(card, "transfer"):
-        numeric = item.get("numeric")
-        if (
-            isinstance(numeric, dict)
-            and isinstance(numeric.get("label"), str)
-            and 0 < len(numeric["label"].strip()) <= 120
-            and decimal_text(numeric.get("answer"))
-        ):
-            return numeric["label"], Decimal(str(numeric["answer"]))
+def numeric_key(item):
+    numeric = item.get("numeric")
+    if (isinstance(numeric, dict) and isinstance(numeric.get("label"), str)
+            and 0 < len(numeric["label"].strip()) <= 120 and decimal_text(numeric.get("answer"))):
+        return numeric["label"], Decimal(str(numeric["answer"]))
+    return None
+
+
+def numeric_check(card, stage="transfer", item=None):
+    if stage == "followup" and item:
+        return numeric_key(item)
+    if stage != "transfer":
         return None
+    if item := authored(card, "transfer"):
+        return numeric_key(item)
     if route_example(card):
         return "Time in whole minutes", Decimal(min(14, 5 + 7, 5 + 2 + 3))
     return None
+
+
+def certificate_value(card, pointer):
+    """Resolve a bounded JSON Pointer against this checked certificate only."""
+    if not isinstance(pointer, str) or len(pointer) > 256 or not pointer.startswith("/"):
+        raise ValueError("Choose a field in this certificate.")
+    parts = pointer[1:].split("/")
+    if len(parts) > 16 or re.search(r"~(?![01])", pointer):
+        raise ValueError("Invalid certificate field.")
+    value = card["certificate"]
+    for raw in parts:
+        key = raw.replace("~1", "/").replace("~0", "~")
+        if isinstance(value, dict) and key in value:
+            value = value[key]
+        elif isinstance(value, list) and re.fullmatch(r"0|[1-9][0-9]*", key) and int(key) < len(value):
+            value = value[int(key)]
+        else:
+            raise ValueError("This field is absent from the checked certificate.")
+    return value
+
+
+def followup(card, event):
+    """Offer one authored, evidence-linked exercise for an exact submitted value."""
+    if not event or event["stage"] not in {"transfer", "followup"}:
+        return None
+    submitted = event.get("number", event.get("minutes"))
+    value = decimal_text(event.get("trigger", submitted))
+    primary = numeric_check(card)
+    if value is None or not primary or Decimal(value) == primary[1]:
+        return None
+    transfer = authored(card, "transfer")
+    rows = transfer.get("followups") if transfer else ROUTE_FOLLOWUPS
+    if not isinstance(rows, list) or len(rows) > 12:
+        return None
+    matches = [row for row in rows if isinstance(row, dict) and decimal_text(row.get("when"))
+               and Decimal(str(row["when"])) == Decimal(value)]
+    if len(matches) != 1:
+        return None
+    item = matches[0]
+    if not all(isinstance(item.get(k), str) and 0 < len(item[k].strip()) <= 4000
+               for k in ("observation", "question", "worked_answer")):
+        return None
+    key = numeric_key(item)
+    question, _ = exercise(card, "transfer")
+    if not key or key[1] == primary[1] or item["question"].strip().casefold() == question.strip().casefold():
+        return None
+    try:
+        certificate_value(card, item.get("certificate_pointer"))
+    except ValueError:
+        return None
+    return item
 
 
 def exercise(card, stage):
@@ -235,6 +310,12 @@ def status(card, events, now):
     last = relevant[-1]
     if "reflection" not in last:
         return "compare", last, None
+    if last["reflection"] == "retry_transfer":
+        return "transfer", last, None
+    if last["reflection"] == "followup":
+        return ("followup" if followup(card, last) else "transfer"), last, None
+    if last["stage"] == "followup":
+        return ("followup" if last["reflection"] == "revisit" and followup(card, last) else "transfer"), last, None
     if last["reflection"] == "revisit":
         return ("repair" if last["stage"] in {"repair", "teachback"} else last["stage"]), last, None
     if last["stage"] in {"teachback", "repair"}:
@@ -249,11 +330,14 @@ def when(timestamp):
     return datetime.fromtimestamp(timestamp, timezone.utc).strftime("%d %b %Y, %H:%M UTC")
 
 
-def record_response(card, events, stage, form, now):
+def record_response(card, events, stage, form, now, last=None):
     response = form.get("answer", "").strip()
     if not response or len(response) > 4000:
         raise ValueError("Write a response of 1–4,000 characters.")
-    q, _ = exercise(card, stage)
+    item = followup(card, last) if stage == "followup" else None
+    if stage == "followup" and not item:
+        raise ValueError("Reopen the current transfer exercise.")
+    q = item["question"] if item else exercise(card, stage)[0]
     event = {
         "lesson": card["key"],
         "version": card["version"],
@@ -263,7 +347,11 @@ def record_response(card, events, stage, form, now):
         "answer": response,
         "answered_at": now,
     }
-    if stage == "transfer" and (check := numeric_check(card)):
+    check = numeric_check(card, stage, item)
+    if item:
+        event["trigger"] = decimal_text(item["when"])
+        event["certificate_pointer"] = item["certificate_pointer"]
+    if check:
         value = decimal_text(form.get("number", ""))
         if value is None:
             raise ValueError("Enter a number in decimal notation, using up to 64 characters.")

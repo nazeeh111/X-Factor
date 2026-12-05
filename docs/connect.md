@@ -102,6 +102,20 @@ python3 xfactor.py report research-runs/calibration --handoff > calibration-resu
 
 For additional preferences, run `./research --setup --customize`. Effort sets the maximum model rounds. Follow-up scope guides what to try with the remaining rounds if a route stalls. Knowledge settings govern access to prior investigations. [Flags and defaults](../CLI.md)
 
+## Change the research question
+
+When you authorize a new condition or a different objective, start a linked investigation. For example, closing a bridge changes which routes are feasible. Put the complete revised question in a UTF-8 file, or pass its text as the second argument.
+
+```sh
+./research --amend research-runs/routes --goal-file route-with-closure.txt
+```
+
+The receipt gives the new run directory and a `resume_argv` command. Resume it to start research. The original checkpoint keeps its objective, notes, claims, private study history and pending decisions. The successor records the source run, committed attempt count and any outstanding request or decision ID. Its model receives the revised question verbatim. Repeating the same amendment returns the same run.
+
+The default transfers the remaining authorized research rounds to the successor. An outstanding request or decision keeps one round in the source. Use `--rounds N` to transfer fewer. If you choose to authorize more, `--additional-rounds N` records the extra allowance explicitly. For example, a source with four rounds available and a pending native request can transfer three. An idle source that transfers all its rounds becomes exhausted and retains its committed findings. Each run reports its updated limit. A command driver already running finishes its current drive before the allocation takes the lock.
+
+The successor uses the native host by default and retains learning, participation, follow-up and knowledge preferences. Provide `--config NEW.json` to equip a trusted command model, capabilities or a verifier for the revised question. A supplied verifier checks its own statement by default. For a verifier reviewed against the whole revised question, set `verifier_scope` to `objective` and `verifier_objective` to the exact revised text, including any final line ending. The engine sends that text in each verifier request and checks the configuration on setup and reconfiguration. Run the verifier against a witness that would have passed only under the old conditions. Existing checked results and their supporting files remain accessible through the original run.
+
 ## Run a model command
 
 These examples run from the X Factor checkout. To use your installed project’s preferences from its root, invoke `./.x-factor/engine/research` with the same arguments.

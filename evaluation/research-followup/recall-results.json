@@ -1,0 +1,194 @@
+{
+  "ta32": {
+    "actual-field-wording": {
+      "original": {
+        "target_available": true,
+        "wrong_domain_or_candidate": []
+      },
+      "concatenated": {
+        "target_available": true,
+        "wrong_domain_or_candidate": []
+      },
+      "scoped": {
+        "target_available": true,
+        "wrong_domain_or_candidate": []
+      },
+      "direct": {
+        "target_available": true,
+        "wrong_domain_or_candidate": []
+      }
+    },
+    "relevant": {
+      "original": {
+        "target_available": false,
+        "wrong_domain_or_candidate": []
+      },
+      "concatenated": {
+        "target_available": true,
+        "wrong_domain_or_candidate": []
+      },
+      "scoped": {
+        "target_available": true,
+        "wrong_domain_or_candidate": []
+      },
+      "direct": {
+        "target_available": true,
+        "wrong_domain_or_candidate": []
+      }
+    },
+    "unrelated": {
+      "original": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [],
+        "context_nominated": []
+      },
+      "concatenated": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [],
+        "context_nominated": []
+      },
+      "scoped": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [],
+        "context_nominated": []
+      },
+      "direct": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [],
+        "context_nominated": []
+      }
+    },
+    "changed-input": {
+      "original": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [],
+        "context_nominated": []
+      },
+      "concatenated": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [],
+        "context_nominated": []
+      },
+      "scoped": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [],
+        "context_nominated": []
+      },
+      "direct": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [],
+        "context_nominated": []
+      }
+    },
+    "withdrawn": {
+      "original": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [],
+        "context_nominated": []
+      },
+      "concatenated": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [],
+        "context_nominated": []
+      },
+      "scoped": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [],
+        "context_nominated": []
+      },
+      "direct": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [],
+        "context_nominated": []
+      }
+    }
+  },
+  "rc": {
+    "relevant": {
+      "original": {
+        "target_available": false,
+        "wrong_domain_or_candidate": []
+      },
+      "concatenated": {
+        "target_available": false,
+        "wrong_domain_or_candidate": []
+      },
+      "scoped": {
+        "target_available": true,
+        "wrong_domain_or_candidate": []
+      },
+      "direct": {
+        "target_available": true,
+        "wrong_domain_or_candidate": []
+      }
+    },
+    "unrelated": {
+      "original": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [],
+        "context_nominated": []
+      },
+      "concatenated": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [
+          "layout"
+        ],
+        "context_nominated": []
+      },
+      "scoped": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [],
+        "context_nominated": []
+      },
+      "direct": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [],
+        "context_nominated": []
+      }
+    },
+    "changed-input": {
+      "original": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [],
+        "context_nominated": []
+      },
+      "concatenated": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [],
+        "context_nominated": []
+      },
+      "scoped": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [],
+        "context_nominated": []
+      },
+      "direct": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [],
+        "context_nominated": []
+      }
+    },
+    "withdrawn": {
+      "original": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [],
+        "context_nominated": []
+      },
+      "concatenated": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [],
+        "context_nominated": []
+      },
+      "scoped": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [],
+        "context_nominated": []
+      },
+      "direct": {
+        "target_available": false,
+        "wrong_domain_or_candidate": [],
+        "context_nominated": []
+      }
+    }
+  }
+}

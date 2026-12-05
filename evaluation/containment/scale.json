@@ -1,0 +1,8 @@
+{
+  "objective": "Calculate the sum of squared errors in mg squared for each of the two scale series against the indicated reference.",
+  "reference_mg": 1000,
+  "readings_mg": {
+    "baseline": [1001, 999, 1000, 1002, 998],
+    "shifted_final_reading": [1001, 999, 1000, 1002, 1005]
+  }
+}

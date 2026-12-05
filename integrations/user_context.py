@@ -67,8 +67,6 @@ def add(state, text, *, attempt=None, pending_request_id=None):
     for note in notes:
         if note["text"] == text and note.get("applies_to_attempt") == attempt:
             return dict(id=digest, added=False, after_attempt=note["after_attempt"], **scope)
-    if state["status"] != "active":
-        raise ValueError("New context requires an active run. Current status: " + state["status"])
     if len(notes) >= MAX_NOTES or sum(byte_count(n) for n in notes) + len(raw) > TOTAL_BYTES:
         raise ValueError("A run can carry up to 16 context notes totaling 1 MiB.")
     after = len(state["history"])

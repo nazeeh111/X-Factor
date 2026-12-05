@@ -2,6 +2,7 @@
 
 import json
 from html import escape
+from urllib.parse import quote
 
 from integrations import learning
 from integrations import study_lessons as lessons
@@ -13,6 +14,7 @@ NAMES = {
     "waiting": "Scheduled recall",
     "recall": "Recall the finding",
     "transfer": "Try a new problem",
+    "followup": "Practice a related problem",
     "complete": "Practice complete",
 }
 
@@ -61,7 +63,7 @@ def home(objective, cards, blocked, events, now, saved):
         tag = NAMES[stage] if stage != "waiting" else f"Recall due {lessons.when(due)}"
         title = (
             card["claim"]
-            if stage not in {"waiting", "recall", "transfer"}
+            if stage not in {"waiting", "recall", "transfer", "followup"}
             else f"Finding from {card['label'].lower()}"
         )
         revised = any(e["lesson"] == card["key"] and e["version"] != card["version"] for e in events)
@@ -102,7 +104,7 @@ def comparison(card):
     return '<section class="section"><h2>What changed</h2><dl>' + "".join(summaries) + "</dl></section>"
 
 
-def source(card):
+def source(card, field=None):
     check = card["finding"]
     detail = "" if check["detail"] == card["claim"] else f"<p>{h(check['detail'])}</p>"
     fields = "".join(
@@ -120,7 +122,12 @@ def source(card):
     )
     worked = learning.worked_example(check, card["certificate"])
     steps = "<h2>Worked example</h2><p>" + h(worked) + "</p>" if worked else ""
-    content = f"""{link("study/" + card["key"], "Back to the finding", "back")}<h1>Checker record</h1>
+    focus = ""
+    if field is not None:
+        value = lessons.certificate_value(card, field)
+        focus = (f'<section class="panel reading" id="field"><h2>Certificate field</h2><code>{h(field)}</code>'
+                 f'<pre>{h(json.dumps(value, ensure_ascii=False, indent=2))}</pre></section>')
+    content = f"""{link("study/" + card["key"], "Back to the finding", "back")}<h1>Checker record</h1>{focus}
 <p class="meta">{h(card["label"])} · {h(card["scope"])} · {h(check["status"])}</p><p class="display">{h(card["claim"])}</p>{detail}{premises}{steps}
 {comparison(card)}<h2>Submitted certificate</h2><pre>{h(cert)}</pre><h2>Evidence version</h2>
 <dl><dt>Checkpoint</dt><dd><code>{h(card["record"])}</code></dd><dt>Lesson fingerprint</dt><dd><code>{h(card["version"])}</code></dd>{fields}</dl>"""
@@ -163,6 +170,13 @@ def study(card, stage, last, due, turn):
         + f'<p class="meta">{h(card["label"])} · {h(card["scope"])}</p><h1>{title}</h1>'
     )
     hidden = guard(card["version"], turn, stage)
+    resume = '<button name="rating" value="retry_transfer">Return to the original problem</button>'
+    item = lessons.followup(card, last) if stage in {"compare", "followup"} else None
+    evidence = ""
+    if item:
+        field = item["certificate_pointer"]
+        evidence = link("source/" + key + "?field=" + quote(field, safe="") + "&version=" + card["version"] + "#field",
+                        "Inspect certificate field " + field)
     if stage == "waiting":
         content += f"<p>Return on or after <strong>{h(lessons.when(due))}</strong> to reconstruct this finding from memory.</p><p>Recall opens 24 hours after your reflection. Save your history in Privacy to resume after closing the app.</p>"
     elif stage == "complete":
@@ -171,7 +185,10 @@ def study(card, stage, last, due, turn):
             + link("history", "View your practice history")
         )
     elif stage == "compare":
-        _, worked = lessons.exercise(card, last["stage"])
+        if last["stage"] == "followup":
+            worked = item["worked_answer"] if item else "The follow-up is no longer available for this receipt."
+        else:
+            _, worked = lessons.exercise(card, last["stage"])
         content += (
             '<div class="grid"><section class="panel"><h2>Your response</h2><p class="answer">'
             + h(last["answer"])
@@ -184,22 +201,31 @@ def study(card, stage, last, due, turn):
             number = last.get("number", last.get("minutes"))
             label = last.get("numeric_label", "Time in whole minutes")
             content += f"<p>{h(label)} · {h(number)} {match} the expected value. The numeric check covers this value only.</p>"
+        if item and last["stage"] == "transfer":
+            content += '<p>' + h(item["observation"]) + " " + evidence + '</p>'
+        elif item:
+            content += '<p>' + evidence + '</p>'
         content += "<p>How does your reasoning compare?</p>"
         options = (
             '<button class="primary" name="rating" value="ready">My reasoning matches</button>'
             if last.get("numeric_match") is not False
             else ""
         )
+        if item and last["stage"] == "transfer":
+            options += '<button class="primary" name="rating" value="followup">Try a related problem</button>'
         options += '<button name="rating" value="revisit">Practice again</button>'
+        if last["stage"] == "followup" and last.get("numeric_match") is False:
+            options += resume
         content += form("reflect/" + key, hidden + '<div class="actions">' + options + "</div>")
     else:
         if stage in {"repair", "teachback"}:
             finding = card["finding"]
             detail = "" if card["claim"] == finding["detail"] else "<p>" + h(finding["detail"]) + "</p>"
             content += f'<section class="panel reading"><h2>Checked result</h2><p class="display">{h(card["claim"])}</p>{detail}{link("source/" + key, "Inspect checker record")}</section>{comparison(card)}'
-        question, _ = lessons.exercise(card, stage)
+        question = item["question"] if item else lessons.exercise(card, stage)[0]
         number = ""
-        if stage == "transfer" and (check := lessons.numeric_check(card)):
+        check = lessons.numeric_check(card, stage, item)
+        if check:
             number = f'<label for="number">{h(check[0])}</label><input id="number" name="number" type="text" inputmode="decimal" maxlength="64" required>'
         content += '<section class="exercise"><h2>Your turn</h2><p class="question">' + h(question) + "</p>"
         if stage == "repair":
@@ -214,6 +240,8 @@ def study(card, stage, last, due, turn):
             + button("Compare my response")
         )
         content += form("answer/" + key, hidden + controls) + "</section>"
+        if stage == "followup":
+            content += form("reflect/" + key, hidden + resume)
     return title, content, "desk"
 
 
@@ -228,7 +256,9 @@ def history(cards, events):
         current = card is not None and card["version"] == event["version"]
         label = NAMES[event["stage"]]
         version = "Current" if current else "Historical · evidence changed or was withdrawn"
-        reflection = {"ready": "Self-reported match", "revisit": "Requested more practice"}.get(
+        reflection = {"ready": "Self-reported match", "revisit": "Requested more practice",
+                      "followup": "Chose a related problem",
+                      "retry_transfer": "Returned to the original problem"}.get(
             event.get("reflection"), "Awaiting reflection"
         )
         content += f"""<details class="event"><summary>{h(label)}<span>{h(lessons.when(event["answered_at"]))} · {version}</span></summary><p>{h(event["question"])}</p>

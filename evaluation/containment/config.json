@@ -1,0 +1,10 @@
+{
+  "capabilities": {
+    "numeric_sql": {
+      "description": "Evaluate one numeric SQL statement over bound integers. Input has sql and parameters. Returns one observed integer.",
+      "argv": ["python3", "-I", "-S", "../../integrations/isolated_sql.py"]
+    }
+  },
+  "verifier": ["python3", "-I", "-S", "check_scale.py"],
+  "evidence_files": ["scale.json", "check_scale.py"]
+}

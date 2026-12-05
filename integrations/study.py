@@ -117,6 +117,7 @@ class Desk:
                     self.persist(directory, events)
                 self.memory, self.was_saved = [], True
                 return "redirect", "privacy"
+            path, _, query = path.partition("?")
             objective, cards, blocked = lessons.catalog(self.run)
             if not path and form is None:
                 return "page", views.home(objective, cards, blocked, events, now, saved)
@@ -136,7 +137,10 @@ class Desk:
                 if action == "study":
                     return "page", views.study(card, stage, last, due, turn)
                 if action == "source":
-                    return "page", views.source(card)
+                    fields = parse_qs(query, keep_blank_values=True, max_num_fields=2)
+                    if fields and (set(fields) != {"field", "version"} or fields["version"] != [card["version"]]):
+                        raise ValueError("This certificate link belongs to a different evidence version.")
+                    return "page", views.source(card, fields.get("field", [None])[0])
                 raise LookupError("Page not found.")
             if (
                 card["version"] != form.get("version")
@@ -146,12 +150,19 @@ class Desk:
                 raise ValueError(
                     "This exercise has changed. Reopen the finding to use the current question and evidence."
                 )
-            if action == "answer" and stage in {"teachback", "repair", "recall", "transfer"}:
-                lessons.record_response(card, events, stage, form, now)
-            elif action == "reflect" and stage == "compare" and form.get("rating") in {"revisit", "ready"}:
-                if last.get("numeric_match") is False and form["rating"] == "ready":
+            if action == "answer" and stage in {"teachback", "repair", "recall", "transfer", "followup"}:
+                lessons.record_response(card, events, stage, form, now, last)
+            elif action == "reflect" and form.get("rating") == "retry_transfer" and (
+                stage == "followup" or (stage == "compare" and last["stage"] == "followup")
+            ):
+                last.update(reflection="retry_transfer", reviewed_at=now)
+            elif action == "reflect" and stage == "compare" and form.get("rating") in {"revisit", "ready", "followup"}:
+                rating = form["rating"]
+                if rating == "followup" and (last["stage"] != "transfer" or not lessons.followup(card, last)):
+                    raise ValueError("There is no follow-up for this response.")
+                if last.get("numeric_match") is False and rating == "ready":
                     raise ValueError("Try the calculation again before completing this exercise.")
-                last.update(reflection=form["rating"], reviewed_at=now)
+                last.update(reflection=rating, reviewed_at=now)
             else:
                 raise ValueError("This action is unavailable for the current exercise.")
             # Reject an outdated answer if registered evidence changed during the operation.
