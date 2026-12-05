@@ -495,7 +495,7 @@ def main():
     except (OSError, ValueError) as error:
         parser.exit(1, f"Setup failed. {error}\n")
     if chosen["learning"] != "off":
-        extras["study_command"] = shlex.join([str(ENGINE / "research"), "--study", "RUN"])
+        extras["study_command"] = shlex.join([str(ENGINE / "research"), "--study", "RUN", "--open"])
     print(json.dumps({"project": str(project.resolve()), "skill": str(Path(folder) / SKILL.name), **chosen, **extras}, indent=2))
 
 

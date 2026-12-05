@@ -30,16 +30,13 @@ def sync_directory(folder):
 
 def prepare(source, parent, child_id, objective, config_path, rounds, additional):
     complete = len(parent["history"])
-    reserved = int(
-        bool(parent["pending"] or involvement.waiting(parent) or (source / "response.json").exists())
-    )
+    reserved = (parent["status"] != "cancelled" and
+                bool(parent["pending"] or involvement.waiting(parent) or (source / "response.json").exists()))
     available = max(0, parent["steps"] - complete - reserved)
     transferred = available if rounds is None else rounds
     if transferred > available or transferred + additional == 0:
-        raise ValueError(
-            f"{available} rounds are transferable. An outstanding request keeps one round. "
-            "Use --additional-rounds N to authorize more work."
-        )
+        reservation = " An outstanding request keeps one round." if reserved else ""
+        raise ValueError(f"{available} rounds are transferable.{reservation} Use --additional-rounds N to authorize more work.")
     config, cwd = xfactor.configuration(config_path)
     if config_path is None:
         config.update(request_brief=True, live_research=True, timeout=parent["config"].get("timeout", 60))
@@ -131,6 +128,7 @@ def allocate(source, objective, *, config_path=None, rounds=None, additional=0):
     key = hashlib.sha256(objective.encode("utf-8")).hexdigest()
     with xfactor.locked(source / ".command.lock"), xfactor.locked(source / ".lock"):
         parent = xfactor.restore_state(xfactor.read_record(source / "state.json"))
+        xfactor.honour_cancellation(source, parent)
         if objective == parent["objective"]:
             raise ValueError("The amended objective is identical to the original. Resume the existing run.")
         child_id = hashlib.sha256((parent["id"] + ":" + key).encode()).hexdigest()

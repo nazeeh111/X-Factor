@@ -201,6 +201,10 @@ def start(args, root):
     knowledge.configure(cfg, args, root)
     if getattr(args, "native", False) and (cfg.get("model") or "prompt_model" in cfg):
         raise ValueError("--native requires a configuration without a model or prompt_model command")
+    if args.packet_model is not None:
+        if cfg.get("model") or "prompt_model" in cfg:
+            raise ValueError("This config already chooses a model transport. Omit --mailbox or --codex, or use a checker-only config.")
+        cfg["model"] = json.loads(args.packet_model)
     if args.prompt_model is not None:
         cfg.pop("model", None)
         cfg.pop("prompt_workdir", None)
@@ -1113,6 +1117,7 @@ def prompt(root, state):
     history = state["history"]
     if state["pending"] and not refreshing:
         packet = dict(state["pending"], **scoped)
+        packet["remaining"] = state["steps"] - len(history)
         if "predecessor_finding" not in scoped:
             packet.pop("predecessor_finding", None)
         if "prior_recheck" not in scoped:
@@ -1949,6 +1954,7 @@ def main(argv=None, *, return_external_decision=False):
     p.add_argument("--config", type=Path)
     transport = p.add_mutually_exclusive_group()
     transport.add_argument("--prompt-model", help=argparse.SUPPRESS)
+    transport.add_argument("--packet-model", help=argparse.SUPPRESS)
     transport.add_argument("--native", action="store_true", help="Use the active host with a model-free configuration")
     p.add_argument("--follow-up", choices=research_policy.FOLLOW_UP)
     p.add_argument("--steps", type=int, default=8)

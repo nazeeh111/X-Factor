@@ -4,14 +4,14 @@
 
 ## Start in your project
 
-Open your project in Codex or another agent that can read files and run commands. Paste this into the chat.
+Open your project in a coding agent that can read files and run commands, such as Codex, OpenCode or Claude Code. Paste this into the chat.
 
 ```text
 Install X Factor in this project.
 https://github.com/nazeeh111/X-Factor
 ```
 
-Then ask a question in the same chat. For example, attach a paper and ask, “Can you reproduce Figure 2 from the parameters in the caption?” A bounded question can end with an answer and a working checker. For an investigation that spans sessions, ask the agent to **keep a research run**. You can return with new measurements and see how they change the earlier conclusion. [Project setup](docs/connect.md#set-up-x-factor-in-a-project) · [Resume from notes](docs/connect.md#continue-work-already-in-progress)
+Then ask a question in the same chat. For example, attach a paper and ask, “Can you reproduce Figure 2 from the parameters in the caption?” A bounded question can end with an answer and a working checker. For an investigation that spans sessions, ask the agent to **keep a research run**. You can return with new measurements and see how they change the earlier conclusion. [Project setup](docs/connect.md#set-up-x-factor-in-a-project) · [Resume from notes](docs/connect.md#continue-work-already-in-progress) · [Connect a model command](docs/connect.md#run-a-model-command)
 
 ## Learn alongside the research
 

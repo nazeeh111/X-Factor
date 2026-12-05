@@ -185,8 +185,11 @@ def main():
     if a.catalog and (a.config or not a.catalog.is_dir()):
         p.error("Choose a readable catalog directory or a config file")
     config = a.config
-    if config and (a.mailbox or a.codex):
-        p.error("A custom config chooses its own model transport")
+    packet_model = None
+    if a.mailbox:
+        packet_model = [sys.executable, str(HERE / "integrations" / "mailbox.py"), "request", str(a.mailbox.resolve())]
+    elif a.codex:
+        packet_model = [sys.executable, str(HERE / "integrations" / "codex_model.py")]
     if a.model:
         _, cwd = configuration(config)
         executable = a.model[0]
@@ -232,12 +235,10 @@ def main():
         else:
             params["request_brief"] = True
         params.setdefault("live_research", not params.get("established"))
-        if a.mailbox:
-            params["model"] = [sys.executable, str(HERE / "integrations" / "mailbox.py"), "request", str(a.mailbox.resolve())]
+        if packet_model:
+            params["model"] = packet_model
         elif a.native:
             params.pop("model", None)
-        elif a.codex:
-            params["model"] = [sys.executable, str(HERE / "integrations" / "codex_model.py")]
         if a.model:
             params.pop("model", None)
             params["prompt_model"] = a.model
@@ -250,7 +251,9 @@ def main():
             json.dump(params, f, indent=2)
     args = ["--goal-file", a.goal_file] if a.goal_file else (["--", goal] if goal is not None else [])
     model = ["--prompt-model", json.dumps(a.model)] if a.config and a.model else []
-    if a.config and a.native:
+    if a.config and packet_model:
+        model = ["--packet-model", json.dumps(packet_model)]
+    elif a.config and a.native:
         model = ["--native"]
     owner = run.resolve() if project in (Path.home().resolve(), Path(project.anchor)) else project
     options = ["--knowledge-root", owner]

@@ -234,6 +234,21 @@ class ScopeAmendment(unittest.TestCase):
         self.assertEqual(json.loads((child / "state.json").read_text())["config"]["verifier_scope"], "claim")
         self.assertIn("exact amended text", self.engine("equip", child, "--config", self.config, ok=False))
 
+    def test_extended_packet_and_cancelled_pending_rounds_follow_current_allocation(self):
+        self.start()
+        first = self.engine("next", self.parent)
+        self.engine("extend", self.parent, 2)
+        extended = self.engine("next", self.parent)
+        self.assertEqual((extended["request_id"], extended["remaining"]), (first["request_id"], 6))
+        self.assertIn("5 rounds are transferable", self.front("--amend", self.parent, REVISED, "--rounds", "6", ok=False))
+        with xfactor.locked(self.parent / ".lock"):
+            self.assertEqual(self.front("--cancel", self.parent)["status"], "cancellation_requested")
+        receipt = self.front("--amend", self.parent, REVISED)
+        self.assertEqual((receipt["source_status"], receipt["source_round_limit"], receipt["transferred_rounds"]),
+                         ("cancelled", 0, 6))
+        self.assertEqual(self.engine("next", self.parent)["status"], "cancelled")
+        self.assertEqual(self.front("--amend", self.parent, REVISED), receipt)
+
     def test_interrupted_and_concurrent_retries_charge_once(self):
         self.start(finish=True)
         original = amendment.os.replace
