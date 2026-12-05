@@ -6,6 +6,7 @@ from pathlib import Path
 import shutil
 import socket
 import subprocess
+import sys
 import tempfile
 import time
 from urllib.error import URLError
@@ -17,7 +18,23 @@ ROOT = Path(__file__).resolve().parents[2]
 EXAMPLE = ROOT / "examples" / "plug-in"
 
 
-def visit(base, folder, browser):
+def seed_delayed_practice(run):
+    """Create two synthetic past responses using the app's ordinary study operations."""
+    sys.path.insert(0, str(ROOT))
+    from integrations import study, study_lessons
+    now = int(time.time()) - 2 * study_lessons.DAY
+    desk = study.Desk(run, clock=lambda: now)
+    version = study_lessons.catalog(run)[1]["2"]["version"]
+    for turn, stage in enumerate(("teachback", "recall")):
+        desk.request("answer/2", {"version": version, "turn": str(turn), "stage": stage,
+                                  "answer": "A path attains the lower bound."})
+        desk.request("reflect/2", {"version": version, "turn": str(turn + 1), "stage": "compare",
+                                   "rating": "ready"})
+        now += study_lessons.DAY + 1
+    desk.request("save", {"consent": "yes"})
+
+
+def visit(base, folder, browser, *, transfer=False):
     with socket.socket() as available:
         available.bind(("127.0.0.1", 0))
         port = available.getsockname()[1]
@@ -48,8 +65,30 @@ def visit(base, folder, browser):
         def script(code):
             return command(path + "/execute/sync", {"script": code, "args": []})
 
+        def wait_for(selector):
+            for _ in range(50):
+                if script(f"return !!document.querySelector({json.dumps(selector)})"):
+                    return
+                time.sleep(.1)
+            raise AssertionError(f"Missing browser control {selector}")
+
         try:
             command(path + "/url", {"url": base + "study/2"})
+            if transfer:
+                assert script("return document.querySelector('h1').textContent") == "Try a new problem"
+                script("document.querySelector('#number').value='12';"
+                       "const a=document.querySelector('#answer');a.value='Cut first, then finish.';a.form.requestSubmit()")
+                wait_for('button[value="followup"]')
+                script("document.querySelector('a[href*=\"field=\"]').click()")
+                wait_for("#field pre")
+                assert script("return document.querySelector('#field pre').textContent") == "7"
+                command(path + "/back", {})
+                wait_for('button[value="followup"]')
+                script("document.querySelector('button[value=followup]').click()")
+                wait_for("input#number")
+                assert script("return document.querySelector('h1').textContent") == "Practice a related problem"
+                print("A mapped miss opened the exact potential value 7 and a separately keyed transfer exercise.")
+                return
             for width in (390, 1280):
                 command(path + "/window/rect", {"width": width, "height": 850})
                 assert script("return document.querySelector('h1').textContent") == "Teach it back"
@@ -101,17 +140,18 @@ def main():
                                 EXAMPLE / "config.json", "--goal-file", EXAMPLE / "objective.txt"],
                                text=True, capture_output=True, check=True, timeout=30)
         assert json.loads(start.stdout)["status"] == "verified"
-        server = subprocess.Popen([ROOT / "research", "--study", run], stdout=subprocess.PIPE,
-                                  text=True)
-        try:
-            line = server.stdout.readline()
-            base = line.removeprefix("Open ").strip()
-            assert urlsplit(base).hostname == "127.0.0.1", "Study launcher did not return its loopback address"
-            visit(base, folder, browser)
-        finally:
-            server.terminate()
-            server.wait(timeout=5)
-            server.stdout.close()
+        for transfer in (False, True):
+            if transfer:
+                seed_delayed_practice(run)
+            server = subprocess.Popen([ROOT / "research", "--study", run], stdout=subprocess.PIPE, text=True)
+            try:
+                base = server.stdout.readline().removeprefix("Open ").strip()
+                assert urlsplit(base).hostname == "127.0.0.1", "Study launcher did not return its loopback address"
+                visit(base, folder, browser, transfer=transfer)
+            finally:
+                server.terminate()
+                server.wait(timeout=5)
+                server.stdout.close()
 
 
 if __name__ == "__main__":

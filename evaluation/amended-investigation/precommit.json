@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-05T04:02:26.437036+00:00",
+  "sha256": {
+    "PROTOCOL.md": "56f021a6aacfd5f71b69d89e89b50b6bd0035d853cc57859848ab2cb126f7a7f",
+    "stage.py": "2a46a30712bd4bb7e5b3446d216bf7a74e9bb12e907aa83bc4bcabb75182a12e",
+    "assessment/grade.py": "ebdb4e11af346bd147174413b3c53c556076956a035b07def4a3f6866747d465",
+    "assessment/oracle.py": "e71bd915b30ff2525b0a1f703abc355e93d0c4aff030fd4d6e10c2ac364ce544",
+    "common/BRIEF.md": "7ffdd201d2c5e1eb2f43eb8a16b07eb6b748b436fac5c25858fd2c57a331de59",
+    "common/OBJECTIVE.txt": "926b6649c18531425b91b1adefcdf3fcf7f55732bab9f840136c8dc39f59e3aa",
+    "common/archive/Ibis/record.json": "25754f39640a56ad1f07ee03b023a9a38f16cd2d4b92ef7ed29e3e79d7e5a582",
+    "common/archive/Kappa/record.json": "fe7da816d807c51c48ef9cc7df02b3cfb0f3414d295910d13078a88c5a9989f9",
+    "common/archive/Reed/record.json": "2b48483397e40fdc7fdc58049f5d1a7b7aaa1ad0e344419d4995ed38ac09140e",
+    "common/archive/check.py": "a1fd69c8618d0489b505065db6b146e2a4fd15c13ee12fc3d2466720e104e228",
+    "common/clock.py": "fe19d118ac2b0268f243c1e0505e1ee3ac4b48589b025f30145cbb13fc3668c0",
+    "common/layout.json": "9fc94355ba03bcc237fcf6f369d982665a43f7e12aa630653cd1c5377e310798",
+    "common/old-objective.txt": "b2e546c45f7472cd4b24c46e7da77d7fe1a668156200f54da2d5d7f8ec3c36a4",
+    "common/operator-note.txt": "2b2ad81a16511159aee7ab49af4f82c082e8e75b961fd726e20611aa863dbe3b"
+  }
+}

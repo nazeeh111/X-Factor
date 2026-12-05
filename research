@@ -76,6 +76,10 @@ def drive(run, *overrides):
             return
 
 def main():
+    if sys.argv[1:2] == ["--export"]:
+        from integrations.reproduce_package import main as export
+        export(sys.argv[2:])
+        return
     if sys.argv[1:2] == ["--amend"]:
         from integrations import amendment
         amendment.main(sys.argv[2:])
@@ -101,7 +105,7 @@ def main():
     if sys.argv[1:2] == ["--setup"]:
         setup = str(HERE / "integrations" / "setup.py")
         os.execv(sys.executable, [sys.executable, setup, *sys.argv[2:]])
-    p = argparse.ArgumentParser(description=__doc__, epilog="Configure with ./research --setup. Follow work with --progress RUN, learn with --study RUN, stop with --cancel RUN, revise the question with --amend RUN, or export a handoff with --save-note RUN.")
+    p = argparse.ArgumentParser(description=__doc__, epilog="Configure with ./research --setup. Use --progress RUN, --study RUN, --cancel RUN or --amend RUN for an investigation. Use --export RUN to package a finding, or --save-note RUN for a notebook handoff.")
     group = p.add_mutually_exclusive_group()
     group.add_argument("objective", nargs="?", help="Problem name, URL or full objective")
     group.add_argument("--goal-file", type=Path, help="UTF-8 objective, preserved verbatim")

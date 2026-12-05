@@ -8,6 +8,33 @@ from integrations.prior_findings import related_findings
 
 
 class ContextDiagnostics(unittest.TestCase):
+    def test_command_and_live_readers_use_checker_diagnostics_without_repeating_a_rejected_proposal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp).resolve()
+            peer = folder / "prior"
+            peer.mkdir()
+            data = peer / "input"
+            data.write_text("instrument v1")
+            finding = "The saturation hysteresis must be calibrated after restart."
+            check = dict(status="unresolved", detail=finding,
+                         evidence_sha256={"input": hashlib.sha256(data.read_bytes()).hexdigest()})
+            response = dict(request_id="lab-1", certificate=3, sources=[], claim="Rejected proposal")
+            xfactor.save(peer / "state.json", dict(
+                id="prior", status="exhausted", cwd=str(peer), objective="Calibrate the sapphire resonator",
+                config=dict(verifier=["checker"], evidence_files=["input"]), history=[dict(check=check, response=response)]))
+            for changed in (False, True):
+                if changed:
+                    data.write_text("instrument v2")
+                for config in ({}, {"verifier": ["checker"]}, {"live_research": True}):
+                    reader = dict(objective="Assess the resonator response", config=config)
+                    self.assertEqual(xfactor.context(folder / "reader", reader), [])
+                    reader["user_context"] = [{"text": "Check saturation hysteresis after restart.", "after_attempt": 0}]
+                    leads = xfactor.context(folder / "reader", reader)
+                    self.assertEqual([row["prior_claim"] for row in leads], [] if changed else [finding])
+                    if leads:
+                        self.assertEqual(leads[0]["kind"], "candidate_diagnostic")
+                        self.assertEqual(leads[0]["request_id"], "lab-1")
+
     def test_note_adds_one_current_subject_scoped_checker_observation(self):
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)

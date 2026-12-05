@@ -111,7 +111,7 @@ def claim_scope(lead):
     return " ".join(lead["prior_claim"].casefold().split()), premises
 
 
-def related_findings(peers, objective, supplementary=None, attempt_receipt=None, *, context_note=None):
+def related_findings(peers, objective, supplementary=None, attempt_receipt=None, *, context_note=None, legacy_labels=False):
     query = terms(objective)
     if not query:
         return []
@@ -177,11 +177,19 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
                         if focused is None or priority > focused[0]:
                             focused = (priority, lead)
                     continue
-                finding = (check.get("verified_claim") or check["detail"])[:800]
+                # Old simple command runs stored an author's short label beside an
+                # accepted result without a registered statement. Keep it identifiable
+                # as a historical label. Rejected proposals are never retrieval leads.
+                label = attempt["response"].get("claim") if legacy_labels and not historical_only else None
+                legacy = (isinstance(label, str) and label.strip() and check["status"] == "verified"
+                          and not check.get("verified_claim") and not check.get("evidence_sha256"))
+                finding = (label if legacy else check.get("verified_claim") or check["detail"])[:800]
                 shared = shared_objective | query.intersection(WORD.findall(finding.casefold()))
                 if shared:
                     lead = historical_lead(path, goal, number, finding, check,
                                            [] if historical_only else attempt["response"].get("sources", []))
+                    if legacy:
+                        lead["claim_source"] = "model_reported_label"
                     if historical_only and isinstance(attempt["response"].get("request_id"), str):
                         lead["request_id"] = attempt["response"]["request_id"][:200]
                     matches.append((shared, lead))

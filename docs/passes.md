@@ -123,3 +123,18 @@ Source IDs connect entries to the supplied references, the dated intake assessme
 Default HTTP(S) locators omit queries and fragments. Distinct recorded locators retain distinct source IDs even when their shortened URLs look identical. Resolve an entry marked `shortened_locator` before using it as a final citation. For authorized local citation work, add `--exact-source-locators` to retain the original query and fragment. The source table omits URLs carrying embedded credentials in both forms. Inspect the exact objective, locators, certificate contents, and free text for private material before sharing.
 
 The command reads a committed snapshot, performs evidence checks against the current files, and prints deterministic JSON. It leaves the run untouched and uses no model, checker process, or network. Give the packet and selected underlying evidence to the host writing the requested artifact. The [fresh review pass](#handoff-for-a-fresh-review) supplies a separate input for a reviewer who should work without the recorded verdict.
+
+## Reproduce a checked certificate on another machine
+
+While the registered inputs are still available, export one primary attempt or one supplementary receipt to a new ZIP file.
+
+```sh
+./research --export RUN --attempt 2 --out finding.zip
+./research --export RUN --claim RECEIPT_ID --out lemma.zip
+```
+
+The recipient extracts the ZIP into an empty directory and follows `REPRODUCE.md`. The package includes the original objective, selected request ID and certificate, exact registered input files, checksums and the checker statement to reproduce. The manifest records the effective scope, outcome and any checker-supplied assumptions or metric. An applicable later researcher note, changed evidence, or a superseded primary check requires review in the source run before export. A supplementary receipt carries claim scope even when its verifier returned `verified`.
+
+Export is read-only and never runs a checker. After reviewing and trusting the source, a recipient can run the supplied command for a registered Python checker with no arguments or a fixed `--check` or `--verify` mode. Other commands require the operator to supply the reviewed runtime and invocation. Compare the actual output with the manifest. Python packages, proof assistants, external services and response fields outside the certificate and request ID may be needed by a particular verifier.
+
+Review the actual objective, certificate, scientific conditions and registered files before sharing. They are copied as supplied. Use regular, single-link evidence files with portable, non-hidden relative names. The exporter omits private learner sessions, raw working notes, model strategy and adapter settings. File hashes let the recipient check the received bytes against the manifest. Establish the source of the archive separately. The detached necklace test reproduced 217 rotation classes and rejected a certificate reporting 216. [Detached replay and adverse controls](../tests/test_reproduce_package.py)

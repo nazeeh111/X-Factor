@@ -530,41 +530,14 @@ def related_claim_checks(path, peer, query):
 def context(root, state):
     if not memory_enabled(state):
         return []
-    if state["config"].get("live_research") is True or "knowledge" in state["config"]:
-        from integrations.prior_findings import related_findings
-        receipt = partial(attempt_receipt, snapshots={})
-        notes = state.get("user_context", [])
-        note = (len(notes), notes[-1]["text"]) if notes else None
-        return related_findings(peer_records(root, state), state["objective"], related_claim_checks, receipt,
-                                context_note=note)
-    terms = set(re.findall(r"\w{4,}", state["objective"].lower()))
-    found = []
-    for path, peer in peer_records(root, state):
-        try:
-            score = len(terms.intersection(re.findall(r"\w{4,}", peer["objective"].lower())))
-            if score:
-                number = len(peer["history"])
-                if user_context.affects(peer, number):
-                    number = next((n for n in range(number - 1, 0, -1) if not user_context.affects(peer, n)
-                                   and peer["history"][n - 1]["response"].get("certificate") is not None), 0)
-                if not number:
-                    continue
-                h = peer["history"][number - 1]
-                if h["check"].get("researcher_context"):
-                    continue
-                check = effective_attempt_check(peer, number, *attempt_checks(peer)(number))
-                sources = h["response"].get("sources", [])
-                if check["status"] == "conditional":
-                    from integrations.prior_findings import historical_lead
-                    lead = historical_lead(path, peer["objective"], number,
-                                           (check.get("verified_claim") or check["detail"])[:800], check, sources)
-                else:
-                    lead = dict(objective=peer["objective"][:500], prior_claim=h["response"]["claim"][:800],
-                                evidence=research_check(check), sources=sources, record=str(path))
-                found.append((score, str(path), lead))
-        except (ValueError, KeyError, TypeError, OSError):
-            continue
-    return [x[2] for x in sorted(found, reverse=True)[:3]]
+    from integrations.prior_findings import related_findings
+
+    receipt = partial(attempt_receipt, snapshots={})
+    notes = state.get("user_context", [])
+    note = (len(notes), notes[-1]["text"]) if notes else None
+    legacy_labels = not state["config"].get("live_research") and "knowledge" not in state["config"]
+    return related_findings(peer_records(root, state), state["objective"], related_claim_checks, receipt,
+                            context_note=note, legacy_labels=legacy_labels)
 
 
 def reusable_candidate(root, state, selected=None):

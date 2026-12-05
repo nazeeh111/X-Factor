@@ -1,0 +1,68 @@
+{
+  "original": {
+    "aperture": 23,
+    "optimal_designs": 2,
+    "still_valid_for_all_powered": true,
+    "prior_witness_revised_aperture": 0
+  },
+  "revised": {
+    "pads": [
+      1,
+      7,
+      29,
+      30,
+      31,
+      32,
+      34,
+      36
+    ],
+    "aperture": 6,
+    "by_outage": {
+      "A": 7,
+      "B": 7,
+      "C": 6,
+      "D": 6
+    },
+    "optimal_designs": 4,
+    "incidences": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      4,
+      4,
+      4,
+      0,
+      4,
+      4
+    ]
+  },
+  "diagnostic": {
+    "pads": [
+      1,
+      2,
+      3,
+      7,
+      8,
+      15
+    ],
+    "lag": 6,
+    "lost_feeder": "A",
+    "source": "Ibis"
+  },
+  "inapplicable_record": "Reed tests one failed receiver at a time. A feeder outage removes multiple receivers simultaneously, so its disjoint-pair result cannot certify the revised objective."
+}

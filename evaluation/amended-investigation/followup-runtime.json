@@ -1,0 +1,9 @@
+{
+  "purpose": "Post-trial correction; identical archived inputs; no fresh model study.",
+  "source_sha256": {
+    "xfactor.py": "6690b3bad79708a706b28ea4d9db59b9792118253cc07d9566e8dc8551f669ab",
+    "research_policy.py": "dd5cc5e99fd5981ab999026c636e98f00cf1c5ae1b828961a8788632c861ecf7",
+    "integrations/prior_findings.py": "47c8f933fe7f527a35d7f7555aaa937e08218631694bc9d26611fbc720872497",
+    "integrations/user_context.py": "85def0fb6994c253c3ac671ee6df767ddf51f03e5077dd5ad322cdf74c9a3f89"
+  }
+}

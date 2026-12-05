@@ -15,3 +15,5 @@ A fresh native agent received the original question in a newly registered projec
 ```sh
 python3 integrations/check_controls.py --config evaluation/journeys/necklaces/checker.json --goal-file evaluation/journeys/necklaces/objective.txt --controls evaluation/journeys/necklaces/controls.json
 ```
+
+The [portable reproduction package](reproduction.zip) was exported from the verified native run. After extraction, its checksums and registered checker reproduce the count without an X Factor installation.

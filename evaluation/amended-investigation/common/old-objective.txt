@@ -1,0 +1,1 @@
+Certify the maximum contiguous interferometer aperture and its multiplicity for eight receivers with every allowed pad fully powered.

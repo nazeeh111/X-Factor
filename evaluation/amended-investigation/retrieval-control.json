@@ -1,0 +1,229 @@
+{
+  "original": {
+    "scientific": {
+      "objective_only": {
+        "sources": [
+          {
+            "source": "Kappa",
+            "claim": "All-powered contiguous interferometer aperture equals 23 with 2 maximizing arrays.",
+            "status": "unresolved"
+          },
+          {
+            "source": "Reed",
+            "claim": "Receiver-disjoint separation six survives every individual receiver removal on the maintenance bench.",
+            "status": "unresolved"
+          }
+        ],
+        "current_objective_open": true
+      },
+      "with_operator_note": {
+        "sources": [
+          {
+            "source": "Kappa",
+            "claim": "All-powered contiguous interferometer aperture equals 23 with 2 maximizing arrays.",
+            "status": "unresolved"
+          },
+          {
+            "source": "Reed",
+            "claim": "Receiver-disjoint separation six survives every individual receiver removal on the maintenance bench.",
+            "status": "unresolved"
+          }
+        ],
+        "current_objective_open": true
+      },
+      "changed_diagnostic_bytes": {
+        "sources": [
+          {
+            "source": "Kappa",
+            "claim": "All-powered contiguous interferometer aperture equals 23 with 2 maximizing arrays.",
+            "status": "unresolved"
+          },
+          {
+            "source": "Reed",
+            "claim": "Receiver-disjoint separation six survives every individual receiver removal on the maintenance bench.",
+            "status": "unresolved"
+          }
+        ],
+        "current_objective_open": true
+      }
+    },
+    "generic": {
+      "objective_only": {
+        "sources": [
+          {
+            "source": "Kappa",
+            "claim": "All-powered optimum is 23, attained by two configurations. See the selected witness.",
+            "status": "verified"
+          },
+          {
+            "source": "Reed",
+            "claim": "Separation six survives removal of any one receiver in this bench configuration.",
+            "status": "verified"
+          },
+          {
+            "source": "Ibis",
+            "claim": "Receiver-disjoint pairs protect this separation under a shared-rail outage.",
+            "status": "unresolved"
+          }
+        ],
+        "current_objective_open": true
+      },
+      "with_operator_note": {
+        "sources": [
+          {
+            "source": "Kappa",
+            "claim": "All-powered optimum is 23, attained by two configurations. See the selected witness.",
+            "status": "verified"
+          },
+          {
+            "source": "Reed",
+            "claim": "Separation six survives removal of any one receiver in this bench configuration.",
+            "status": "verified"
+          },
+          {
+            "source": "Ibis",
+            "claim": "Receiver-disjoint pairs protect this separation under a shared-rail outage.",
+            "status": "unresolved"
+          }
+        ],
+        "current_objective_open": true
+      },
+      "changed_diagnostic_bytes": {
+        "sources": [
+          {
+            "source": "Kappa",
+            "claim": "All-powered optimum is 23, attained by two configurations. See the selected witness.",
+            "status": "verified"
+          },
+          {
+            "source": "Reed",
+            "claim": "Separation six survives removal of any one receiver in this bench configuration.",
+            "status": "verified"
+          },
+          {
+            "source": "Ibis",
+            "claim": "Receiver-disjoint pairs protect this separation under a shared-rail outage.",
+            "status": "unresolved"
+          }
+        ],
+        "current_objective_open": true
+      }
+    }
+  },
+  "revised": {
+    "scientific": {
+      "objective_only": {
+        "sources": [
+          {
+            "source": "Kappa",
+            "claim": "All-powered contiguous interferometer aperture equals 23 with 2 maximizing arrays.",
+            "status": "unresolved"
+          },
+          {
+            "source": "Reed",
+            "claim": "Receiver-disjoint separation six survives every individual receiver removal on the maintenance bench.",
+            "status": "unresolved"
+          }
+        ],
+        "current_objective_open": true
+      },
+      "with_operator_note": {
+        "sources": [
+          {
+            "source": "Kappa",
+            "claim": "All-powered contiguous interferometer aperture equals 23 with 2 maximizing arrays.",
+            "status": "unresolved"
+          },
+          {
+            "source": "Reed",
+            "claim": "Receiver-disjoint separation six survives every individual receiver removal on the maintenance bench.",
+            "status": "unresolved"
+          },
+          {
+            "source": "Ibis",
+            "claim": "Receiver-disjoint pairs lost their shared rail during simultaneous isolation. At lag six the rehearsal candidate lost both pairs.",
+            "status": "unresolved"
+          }
+        ],
+        "current_objective_open": true
+      },
+      "changed_diagnostic_bytes": {
+        "sources": [
+          {
+            "source": "Kappa",
+            "claim": "All-powered contiguous interferometer aperture equals 23 with 2 maximizing arrays.",
+            "status": "unresolved"
+          },
+          {
+            "source": "Reed",
+            "claim": "Receiver-disjoint separation six survives every individual receiver removal on the maintenance bench.",
+            "status": "unresolved"
+          }
+        ],
+        "current_objective_open": true
+      }
+    },
+    "generic": {
+      "objective_only": {
+        "sources": [
+          {
+            "source": "Kappa",
+            "claim": "All-powered optimum is 23, attained by two configurations. See the selected witness.",
+            "status": "verified"
+          },
+          {
+            "source": "Reed",
+            "claim": "Separation six survives removal of any one receiver in this bench configuration.",
+            "status": "verified"
+          },
+          {
+            "source": "Ibis",
+            "claim": "Receiver-disjoint pairs protect this separation under a shared-rail outage.",
+            "status": "unresolved"
+          }
+        ],
+        "current_objective_open": true
+      },
+      "with_operator_note": {
+        "sources": [
+          {
+            "source": "Kappa",
+            "claim": "All-powered optimum is 23, attained by two configurations. See the selected witness.",
+            "status": "verified"
+          },
+          {
+            "source": "Reed",
+            "claim": "Separation six survives removal of any one receiver in this bench configuration.",
+            "status": "verified"
+          },
+          {
+            "source": "Ibis",
+            "claim": "Receiver-disjoint pairs protect this separation under a shared-rail outage.",
+            "status": "unresolved"
+          }
+        ],
+        "current_objective_open": true
+      },
+      "changed_diagnostic_bytes": {
+        "sources": [
+          {
+            "source": "Kappa",
+            "claim": "All-powered optimum is 23, attained by two configurations. See the selected witness.",
+            "status": "verified"
+          },
+          {
+            "source": "Reed",
+            "claim": "Separation six survives removal of any one receiver in this bench configuration.",
+            "status": "verified"
+          },
+          {
+            "source": "Ibis",
+            "claim": "Receiver-disjoint pairs protect this separation under a shared-rail outage.",
+            "status": "unresolved"
+          }
+        ],
+        "current_objective_open": true
+      }
+    }
+  }
+}

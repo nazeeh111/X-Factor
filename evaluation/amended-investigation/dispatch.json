@@ -1,0 +1,8 @@
+{
+  "first_access_precommit": "a4f7947225301a64c22bc31df5678e44a8147751a6d78c509bd147742cc1657b",
+  "user_selected_model_and_effort": "inherited by all fresh agents, no override",
+  "base": "2d34193d9d70540f62b7eb9ede65931778337a31",
+  "revised": {"source":"c95751cf4ddcef340f025fea53aecc5d4010f7b2","tree":"9b262863828a1451f53e5829de107a9c330bca28"},
+  "superseded_before_any_revised_investigator_access":{"source":"3ce5481bfae3a86543e195204668d2bec9037eee","tree":"6ebaf7e7ebecd506e9f50f6da6ce24c52d26547c","reason":"The launcher shadowed a function used on native starts. Two local-variable references were renamed before dispatch."},
+  "masked_referee_assignment":{"Maple":"Larch","Cedar":"Teal","Alder":"Wren"}
+}

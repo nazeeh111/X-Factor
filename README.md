@@ -24,6 +24,8 @@ To learn alongside a running investigation, open its local study app with `./res
 
 Ask for a proof, a reproducible experiment, a working implementation or a paper for a particular audience. For a LaTeX paper, you receive editable source and a compiled PDF. [Prepare a paper](docs/paper.md)
 
+You can also export a checked finding with its certificate, input files, assumptions and replay instructions. If a constraint changes, the researcher can open a linked investigation for the revised question and transfer an explicit share of the remaining rounds. The first result stays available under its original assumptions. [Portable reproduction](docs/passes.md#reproduce-a-checked-certificate-on-another-machine) · [Amending a question](docs/connect.md#change-the-research-question)
+
 Resume from the best checked result, see what remains open, or inspect why an approach failed. You can also request a simpler proof and have a fresh reviewer check it against the original statement and assumptions. [Research workflow](docs/passes.md)
 
 For a long investigation, `./research --progress RUN` shows the latest committed assessment, round budget and next action while the model or checker is working. Use `./research --cancel RUN` to end further rounds and keep the evidence.

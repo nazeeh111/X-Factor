@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""Export one checked certificate and its registered evidence for detached reproduction."""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import stat
+import sys
+from tempfile import NamedTemporaryFile
+import unicodedata
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import xfactor
+from integrations import knowledge, manuscript, practice, user_context
+
+
+def json_bytes(obj):
+    return (json.dumps(obj, indent=2, ensure_ascii=False, sort_keys=True, allow_nan=False) + "\n").encode()
+
+
+def scope_of(check):
+    if check.get("status") == "verified":
+        return check.get("verifier_scope", "objective")
+    return "claim" if manuscript.checker_statement(check) else "unresolved"
+
+
+def selection(run, state, attempt, claim):
+    if (attempt is None) == (claim is None):
+        raise ValueError("Select one primary attempt or one supplementary claim receipt.")
+    receipt = None
+    if claim is not None:
+        receipt = xfactor.read_claim_receipt(run, claim)
+        owner = xfactor.decode_claim_receipt(state, claim, receipt[0])
+        attempt = owner["attempt"]
+        response, check = owner["response"], owner["check"]
+        ref = {"role": "supplementary", "attempt": attempt, "claim_receipt": claim}
+    else:
+        timeline = xfactor.check_timeline(state, attempt)
+        check, owner = xfactor.attempt_checks(state)(attempt)
+        if owner is not state or check is not timeline[-1][1]:
+            raise ValueError("Recheck this submission under the current configuration before exporting.")
+        response = state["history"][attempt - 1]["response"]
+        ref = dict(timeline[-1][0], role="primary")
+        if "recheck" in ref:
+            ref["original_assessment"] = {"status": timeline[0][1]["status"], "scope": scope_of(timeline[0][1])}
+    if user_context.affects(state, attempt):
+        raise ValueError(user_context.PENDING_REVIEW)
+    if not manuscript.checker_statement(check) or response.get("certificate") is None:
+        raise ValueError("The selected finding needs a supported checker statement and a certificate.")
+    files = owner["config"].get("evidence_files")
+    hashes = check.get("evidence_sha256")
+    if (not owner["config"].get("verifier") or not files or not isinstance(hashes, dict)
+            or set(files) != hashes.keys()):
+        raise ValueError("The selected check needs a complete registered evidence manifest.")
+    ref["request_id"] = response["request_id"]
+    request = dict(objective=state["objective"], response={k: response[k] for k in ("request_id", "certificate")})
+    return owner, check, ref, request, receipt
+
+
+def portable(name):
+    path = Path(name)
+    if (path.is_absolute() or not path.parts or any(
+            part.startswith(".") or part.endswith((".", " ")) or not part.isprintable()
+            or any(ch in '<>:"\\|?*' for ch in part)
+            or re.fullmatch(r"(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\..*)?", part, re.I)
+            for part in path.parts)):
+        raise ValueError("Use plain relative names for each registered file in a portable package.")
+    return path
+
+
+def digest_source(path, expected, sink=None):
+    with knowledge.open_directory(path.parent) as directory:
+        fd = os.open(path.name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
+    with os.fdopen(fd, "rb") as source:
+        before = os.fstat(source.fileno())
+        if not stat.S_ISREG(before.st_mode) or before.st_nlink != 1:
+            raise ValueError("A registered input must be a regular, unlinked file for portable export.")
+        digest = hashlib.sha256()
+        for chunk in iter(lambda: source.read(65536), b""):
+            digest.update(chunk)
+            if sink is not None:
+                sink.write(chunk)
+        after = os.fstat(source.fileno())
+    if (digest.hexdigest() != expected or before.st_ctime_ns != after.st_ctime_ns
+            or before.st_size != after.st_size):
+        raise ValueError("Registered evidence changed. Recheck the selected certificate before exporting.")
+    return after.st_dev, after.st_ino, after.st_ctime_ns
+
+
+def archive_entry(name):
+    entry = ZipInfo(name)
+    entry.create_system = 3
+    entry.external_attr = 0o100644 << 16
+    entry.compress_type = ZIP_DEFLATED
+    return entry
+
+
+def export(run, output, *, attempt=None, claim=None):
+    run = run.resolve(strict=True)
+    original = (run / "state.json").read_bytes()
+    state = xfactor.restore_state(json.loads(original))
+    owner, check, ref, request, receipt = selection(run, state, attempt, claim)
+    config = owner["config"]
+    cwd = Path(owner["cwd"]).resolve(strict=True)
+    root = xfactor.verification_root(owner).resolve(strict=True)
+    if practice.PRIVATE_DIRECTORY in {part.casefold() for part in root.parts}:
+        raise ValueError("Private learner data cannot be exported as scientific evidence.")
+    # Preserve relative checker working-directory layout when the evidence lives beneath it.
+    relative = root.relative_to(cwd) if root.is_relative_to(cwd) else None
+    if relative and relative.parts:
+        try:
+            relative = portable(str(relative))
+        except ValueError:
+            relative = None
+    prefix = Path("work") / (relative or ".")
+    sources = {}
+    names = set()
+    for name, digest in sorted(check["evidence_sha256"].items()):
+        path = root / portable(name)
+        if (path in {run / f for f in ("state.json", "response.json", "runtime.json")}
+                or path.is_relative_to(run / "claim-checks")):
+            raise ValueError("Research state and private records cannot be packaged as evidence.")
+        member = (prefix / path.relative_to(root)).as_posix()
+        key = unicodedata.normalize("NFC", member).casefold()
+        if key in names:
+            raise ValueError("Registered input names collide in the portable archive.")
+        names.add(key)
+        sources[member] = path, digest
+
+    if any(parent.as_posix() in names for name in names for parent in Path(name).parents):
+        raise ValueError("A registered file name collides with a directory in the portable archive.")
+    expected = {k: check[k] for k in ("status", "verified_claim", "assumptions", "progress_metric") if k in check}
+    scope = scope_of(check) if ref["role"] == "primary" and config.get("verifier_scope") != "claim" else "claim"
+    manifest = dict(format=1, source_record=ref, original_objective=request["objective"],
+                    effective_scope=scope, expected_checker_output=expected,
+                    registered_evidence={member: digest for member, (_, digest) in sources.items()})
+    if brief := state["config"].get("brief"):
+        manifest["configured_question"] = {k: brief[k] for k in ("statement", "assumptions", "success_criteria") if k in brief}
+    argv = config["verifier"]
+    recipe = None
+    if (relative is not None and len(argv) >= 2 and argv[2:] in ([], ["--check"], ["--verify"])
+            and re.fullmatch(r"python(?:3(?:\.\d+)?)?", Path(argv[0]).name)):
+        script = cwd / argv[1]
+        if script.suffix == ".py" and script in {path for path, _ in sources.values()}:
+            recipe = ["python3", "./" + script.relative_to(cwd).as_posix(), *argv[2:]]
+    manifest["replay"] = {"cwd": "work", "argv": recipe} if recipe else {"environment": "operator supplied"}
+    guide = (
+        "# Reproduce the selected finding\n\n"
+        "Extract the archive into an empty directory. From that directory run "
+        "`sha256sum -c SHA256SUMS` (on macOS, `shasum -a 256 -c SHA256SUMS`). "
+        "These hashes check the transferred bytes. Review the source and its required runtime before execution.\n\n"
+    )
+    if recipe:
+        guide += "After you trust the checker, run this command from the extracted directory.\n\n```sh\n(cd work && "
+        guide += shlex.join(recipe) + " < ../request.json)\n```\n\n"
+    else:
+        guide += ("Set up the original verifier runtime and working directory, review the registered sources, "
+                  "and supply request.json on standard input to the trusted verifier.\n\n")
+    guide += ("Compare the returned status, exact statement, assumptions and any recorded metric with "
+              "expected_checker_output in manifest.json. Read that statement against the original objective. "
+              "The request contains the selected certificate and request ID. Dependencies of the original "
+              "verifier outside the registered files, including any additional response fields it consumes, "
+              "require separate review. Exporting the package does not run the verifier.\n")
+    documents = {"manifest.json": json_bytes(manifest), "request.json": json_bytes(request),
+                 "REPRODUCE.md": guide.encode()}
+    checksums = {name: hashlib.sha256(data).hexdigest() for name, data in documents.items()}
+    checksums.update(manifest["registered_evidence"])
+    documents["SHA256SUMS"] = "".join(f"{digest}  {name}\n" for name, digest in sorted(checksums.items())).encode()
+    if output.exists() or output.is_symlink():
+        raise ValueError("Choose a new package path.")
+    with NamedTemporaryFile(dir=output.parent, prefix=".reproduction-") as staged:
+        observations = {}
+        with ZipFile(staged, "w") as archive:
+            for name, data in sorted(documents.items()):
+                archive.writestr(archive_entry(name), data)
+            for name, (path, digest) in sources.items():
+                with archive.open(archive_entry(name), "w", force_zip64=True) as sink:
+                    observations[name] = digest_source(path, digest, sink)
+        staged.flush()
+        os.fsync(staged.fileno())
+        for name, (path, digest) in sources.items():
+            if digest_source(path, digest) != observations[name]:
+                raise ValueError("Registered evidence changed during export.")
+        if (xfactor.verification_root(owner).resolve(strict=True) != root
+                or Path(owner["cwd"]).resolve(strict=True) != cwd
+                or (claim is not None and xfactor.read_claim_receipt(run, claim) != receipt)
+                or (run / "state.json").read_bytes() != original):
+            raise ValueError("The run or selected receipt changed during export. Retry from the current record.")
+        os.link(staged.name, output)
+    return {"package": str(output), "source_record": ref, "registered_files": len(sources)}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("run", type=Path)
+    choice = parser.add_mutually_exclusive_group(required=True)
+    choice.add_argument("--attempt", type=int)
+    choice.add_argument("--claim", metavar="RECEIPT_ID")
+    parser.add_argument("--out", type=Path, required=True, help="New ZIP file in an existing directory")
+    args = parser.parse_args(argv)
+    try:
+        result = export(args.run, args.out, attempt=args.attempt, claim=args.claim)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        parser.exit(1, str(exc) + "\n")
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

@@ -6,6 +6,8 @@ In the [matched release study](release-study/README.md), six fresh investigators
 
 The [interrupted Taillard study](release-field/README.md) tested three workflows on an open scheduling benchmark across two research sessions each. All three settled the registered machine-order cases and recovered the corrected path bound. Their unregistered extensions differed. The study records exact scores, timings, observed compute and missed opportunities separately.
 
+The [changed signoff study](amended-investigation/README.md) asked fresh investigators to maintain a receiver array after its permitted failure model changed. All three scored 35/35, and direct research sealed its answer first. The trial uncovered a configured-host path that surfaced a rejected model proposal. An untimed follow-up checked that both native and configured hosts now retrieve the registered checker diagnostic and suppress it when its source changes. [Research-side follow-up controls](research-followup/README.md)
+
 ## X-DiscoveryBench
 
 A fresh comparison tied at 5,913 symbols on a seven-symbol superpermutation. On an unseen 18-square packing, direct research came closest to the published upper bound. We removed the proposed strategy instruction and separately measured a leaner research transition. [Exact certificates, paired results and replay](discovery-and-transfer/word-and-packing/README.md)

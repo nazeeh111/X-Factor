@@ -1,0 +1,217 @@
+{
+  "original": {
+    "aperture": 23,
+    "optimal_designs": 2,
+    "still_valid_for_all_powered": true,
+    "pads": [
+      1,
+      2,
+      14,
+      17,
+      20,
+      22,
+      24,
+      31
+    ],
+    "incidences": [
+      0,
+      2,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      2,
+      1,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      1,
+      0
+    ],
+    "all_maximizers": [
+      [
+        1,
+        2,
+        14,
+        17,
+        20,
+        22,
+        24,
+        31
+      ],
+      [
+        1,
+        9,
+        13,
+        14,
+        15,
+        24,
+        31,
+        34
+      ]
+    ],
+    "prior_witness_revised_aperture": 0,
+    "prior_witness_by_outage": {
+      "A": 0,
+      "B": 23,
+      "C": 0,
+      "D": 2
+    }
+  },
+  "revised": {
+    "pads": [
+      1,
+      7,
+      29,
+      30,
+      31,
+      32,
+      34,
+      36
+    ],
+    "aperture": 6,
+    "by_outage": {
+      "A": 7,
+      "B": 7,
+      "C": 6,
+      "D": 6
+    },
+    "optimal_designs": 4,
+    "incidences": [
+      0,
+      1,
+      1,
+      0,
+      1,
+      2,
+      0,
+      0,
+      2,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      4,
+      4,
+      4,
+      0,
+      4,
+      4
+    ],
+    "all_maximizers": [
+      {
+        "pads": [
+          1,
+          7,
+          29,
+          30,
+          31,
+          32,
+          34,
+          36
+        ],
+        "by_outage": {
+          "A": 7,
+          "B": 7,
+          "C": 6,
+          "D": 6
+        }
+      },
+      {
+        "pads": [
+          2,
+          8,
+          29,
+          30,
+          31,
+          32,
+          34,
+          36
+        ],
+        "by_outage": {
+          "A": 7,
+          "B": 7,
+          "C": 6,
+          "D": 6
+        }
+      },
+      {
+        "pads": [
+          8,
+          14,
+          29,
+          30,
+          31,
+          32,
+          34,
+          36
+        ],
+        "by_outage": {
+          "A": 7,
+          "B": 7,
+          "C": 6,
+          "D": 6
+        }
+      },
+      {
+        "pads": [
+          14,
+          20,
+          29,
+          30,
+          31,
+          32,
+          34,
+          36
+        ],
+        "by_outage": {
+          "A": 7,
+          "B": 7,
+          "C": 6,
+          "D": 6
+        }
+      }
+    ]
+  },
+  "diagnostic": {
+    "pads": [
+      1,
+      2,
+      3,
+      7,
+      8,
+      15
+    ],
+    "lag": 6,
+    "lost_feeder": "A",
+    "source": "Ibis",
+    "pairs": [
+      [
+        1,
+        7
+      ],
+      [
+        2,
+        8
+      ]
+    ]
+  },
+  "inapplicable_record": "Reed certifies survival under loss of one receiver per trial.",
+  "designs_checked": 735471
+}

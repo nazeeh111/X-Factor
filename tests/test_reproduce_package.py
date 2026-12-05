@@ -1,0 +1,199 @@
+import hashlib
+from concurrent.futures import ThreadPoolExecutor
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
+
+from integrations import reproduce_package as package
+import test_claim_checks
+import test_manuscript as fixtures
+
+
+class ReproductionPackage(unittest.TestCase):
+    def setUp(self):
+        self.case = fixtures.ManuscriptExport()
+        self.case.setUp()
+        self.addCleanup(self.case.doCleanups)
+        self.run = self.case.run_dir
+        self.folder = self.case.directory
+        self.out = self.folder / "finding.zip"
+
+    def cli(self, *selection, out=None, run=None, ok=True):
+        proc = subprocess.run([sys.executable, package.__file__, run or self.run, *selection,
+                               "--out", out or self.out], capture_output=True, text=True, timeout=20)
+        self.assertEqual(proc.returncode == 0, ok, proc.stdout + proc.stderr)
+        return json.loads(proc.stdout) if ok else proc.stderr
+
+    def extract(self, path):
+        dest = self.folder / "recipient"
+        with ZipFile(path) as archive:
+            archive.extractall(dest)
+        for line in (dest / "SHA256SUMS").read_text().splitlines():
+            digest, name = line.split("  ", 1)
+            self.assertEqual(hashlib.sha256((dest / name).read_bytes()).hexdigest(), digest, name)
+        return dest, json.loads((dest / "manifest.json").read_bytes()), json.loads((dest / "request.json").read_bytes())
+
+    def run_checker(self, root, manifest, request):
+        spec = manifest["replay"]
+        result = subprocess.run(spec["argv"], cwd=root / spec["cwd"], input=json.dumps(request),
+                                capture_output=True, text=True, check=True, timeout=10)
+        return json.loads(result.stdout)
+
+    def test_detached_replay_without_private_records_or_an_implicit_execution(self):
+        self.case.start(verifier_scope="claim")
+        checker = self.folder / "check.py"
+        checker.write_text(checker.read_text() + "\nPath('runs.log').open('a').write('ran\\n')\n")
+        self.case.cli("xfactor.py", "context", self.run, "Private project note 1987.")
+        self.case.submit(certificate=fixtures.CERTIFICATE, claim="Private proposal 5024.",
+                         learning_note={"intuition": "Private tuition 3387."})
+        private = self.run / ".learner-practice"
+        private.mkdir()
+        (private / "session.json").write_text("Private response 4314.")
+        baseline = json.loads(self.case.export())
+        self.assertEqual(baseline["primary"]["statement"], fixtures.STATEMENT)
+        self.cli("--attempt", "1")
+        original = self.out.read_bytes()
+        second = self.folder / "second.zip"
+        self.cli("--attempt", "1", out=second)
+        self.assertEqual(original, second.read_bytes())
+        self.cli("--attempt", "1", ok=False)
+        self.assertEqual(original, self.out.read_bytes())
+        self.assertEqual((self.folder / "runs.log").read_text(), "ran\n")
+        with ZipFile(self.out) as archive:
+            self.assertEqual(set(archive.namelist()), {"manifest.json", "request.json", "SHA256SUMS", "REPRODUCE.md",
+                                                      "work/check.py", "work/network.json", "work/objective.txt"})
+            text = b" ".join(archive.read(name) for name in archive.namelist())
+            for secret in (b"Private project", b"Private proposal", b"Private tuition", b"Private response",
+                           str(self.folder).encode(), sys.executable.encode()):
+                self.assertNotIn(secret, text)
+        for filename in ("network.json", "objective.txt", "check.py"):
+            (self.folder / filename).unlink()
+        detached_run = self.folder / "detached-run"
+        self.run.rename(detached_run)
+        orphan = json.loads(self.case.cli("integrations/manuscript.py", detached_run))["primary"]
+        self.assertEqual((orphan["evidence_status"], orphan["statement"]), ("needs_recheck", None))
+        root, manifest, request = self.extract(self.out)
+        self.assertEqual(manifest["effective_scope"], "claim")
+        result = self.run_checker(root, manifest, request)
+        self.assertEqual((result["status"], result["verified_claim"]), ("verified", fixtures.STATEMENT))
+        request["response"]["certificate"]["cost"] = 6
+        self.assertEqual(self.run_checker(root, manifest, request)["status"], "unresolved")
+
+    def test_supplementary_certificate_uses_its_own_workdir_and_input_set(self):
+        case = test_claim_checks.ClaimChecks()
+        case.setUp()
+        self.addCleanup(case.doCleanups)
+        receipt = case.check_claim()
+        identifier = Path(receipt["source"]).stem
+        self.cli("--claim", identifier, run=case.run_dir)
+        root, manifest, request = self.extract(self.out)
+        self.assertEqual(request["response"], case.envelope)
+        self.assertEqual(manifest["effective_scope"], "claim")
+        self.assertEqual(manifest["source_record"]["role"], "supplementary")
+        self.assertEqual(set(manifest["registered_evidence"]), {"work/evidence/checker.py", "work/evidence/weights.json"})
+        self.assertEqual(manifest["replay"]["argv"], ["python3", "./evidence/checker.py"])
+        self.assertEqual(self.run_checker(root, manifest, request)["verified_claim"], receipt["check"]["verified_claim"])
+        bad = dict(receipt, response=dict(receipt["response"], certificate=[99]))
+        path = Path(bad.pop("source"))
+        path.write_text(json.dumps(bad))
+        self.assertIn("does not match", self.cli("--claim", identifier, run=case.run_dir, out=self.folder / "bad.zip", ok=False))
+        self.assertFalse((self.folder / "bad.zip").exists())
+
+    def test_native_necklace_journey_moves_with_its_verifier_mode(self):
+        fixture = fixtures.ROOT / "evaluation/journeys/necklaces"
+        records = json.loads((fixture / "receipt.json").read_text())
+        for name in ("check_necklaces.py", "checker.json"):
+            shutil.copyfile(fixture / name, self.folder / name)
+        request = json.loads(self.case.cli("research", "--native", "--run", self.run, "--learning", "off",
+                             "--knowledge", "isolated", "--involvement", "autonomous", "--config",
+                             self.folder / "checker.json", records["objective"]))
+        self.case.cli("xfactor.py", "submit", self.run, "-", reply=dict(request_id=request["request_id"],
+                      strategy="Count rotational orbits.", claim=records["check"]["verified_claim"],
+                      certificate=records["certificate"]))
+        self.cli("--attempt", "1")
+        (self.folder / "check_necklaces.py").unlink()
+        root, manifest, request = self.extract(self.out)
+        self.assertEqual(manifest["effective_scope"], "objective")
+        self.assertEqual(manifest["replay"]["argv"], ["python3", "./check_necklaces.py", "--check"])
+        self.assertEqual(self.run_checker(root, manifest, request)["verified_claim"], records["check"]["verified_claim"])
+        request["response"]["certificate"]["count"] = 216
+        self.assertEqual(self.run_checker(root, manifest, request)["status"], "unresolved")
+
+    def test_recheck_and_later_note_are_distinct_from_registered_byte_consistency(self):
+        data = self.case.start_measurements(verifier_scope="claim")
+        self.case.submit(certificate={"rows": 4})
+        data.write_text("[1, 1, 1, 0]")
+        self.assertIn("changed", self.cli("--attempt", "1", ok=False))
+        self.assertFalse(self.out.exists())
+        self.case.cli("xfactor.py", "recheck", self.run)
+        self.cli("--attempt", "1")
+        _, manifest, _ = self.extract(self.out)
+        self.assertEqual(manifest["source_record"]["recheck"], 1)
+        self.assertEqual(manifest["source_record"]["original_assessment"], {"status": "verified", "scope": "claim"})
+        self.assertEqual(manifest["expected_checker_output"]["verified_claim"], "3/4 registered measurements are positive.")
+        self.case.cli("xfactor.py", "context", self.run, "--attempt", "1", "A private calibration correction.")
+        self.assertIn("later researcher note", self.cli("--attempt", "1", out=self.folder / "late.zip", ok=False))
+
+    def test_evidence_or_state_changes_during_export_never_publish(self):
+        self.case.start(verifier_scope="claim")
+        self.case.submit(certificate=fixtures.CERTIFICATE)
+        old = package.digest_source
+        changed = False
+
+        def mutate(path, digest, sink=None):
+            nonlocal changed
+            if sink is None and not changed:
+                changed = True
+                path.write_bytes(path.read_bytes() + b"\n")
+            return old(path, digest, sink)
+
+        with patch.object(package, "digest_source", side_effect=mutate), self.assertRaisesRegex(ValueError, "changed"):
+            package.export(self.run, self.out, attempt=1)
+        self.assertFalse(self.out.exists())
+        self.case.cli("xfactor.py", "recheck", self.run)
+        def edit_state(path, digest, sink=None):
+            if sink is None:
+                self.case.state.write_bytes(self.case.state.read_bytes() + b"\n")
+            return old(path, digest, sink)
+        with patch.object(package, "digest_source", side_effect=edit_state), self.assertRaisesRegex(ValueError, "changed"):
+            package.export(self.run, self.out, attempt=1)
+        self.assertFalse(self.out.exists())
+
+    def test_unregistered_checker_runtime_requires_manual_setup(self):
+        self.case.start(verifier=[sys.executable, "-B", "check.py", "private-engine-argument"],
+                        evidence_files=["network.json", "objective.txt"])
+        self.case.submit(certificate=fixtures.CERTIFICATE)
+        self.cli("--attempt", "1")
+        root, manifest, _ = self.extract(self.out)
+        self.assertEqual(manifest["replay"], {"environment": "operator supplied"})
+        self.assertFalse((root / "work/check.py").exists())
+        self.assertNotIn("private-engine-argument", (root / "manifest.json").read_text())
+
+    def test_registered_private_session_is_refused(self):
+        private = self.run / ".learner-practice"
+        self.case.start(evidence_root=str(private), evidence_files=["session.json"])
+        private.mkdir()
+        (private / "session.json").write_text('{"response":"private exercise"}')
+        self.case.submit(certificate=fixtures.CERTIFICATE)
+        self.assertIn("Private learner data", self.cli("--attempt", "1", ok=False))
+        self.assertFalse(self.out.exists())
+
+    def test_simultaneous_publishers_leave_one_complete_archive(self):
+        self.case.start()
+        self.case.submit(certificate=fixtures.CERTIFICATE)
+        def publish():
+            try:
+                package.export(self.run, self.out, attempt=1)
+            except (ValueError, FileExistsError):
+                return False
+            return True
+        with ThreadPoolExecutor(max_workers=3) as workers:
+            won = list(workers.map(lambda _: publish(), range(3)))
+        self.assertEqual(sum(won), 1)
+        _, manifest, _ = self.extract(self.out)
+        self.assertEqual(manifest["expected_checker_output"]["verified_claim"], fixtures.STATEMENT)

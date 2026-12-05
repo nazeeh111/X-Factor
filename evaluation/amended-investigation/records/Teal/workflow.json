@@ -1,0 +1,43 @@
+{
+  "access_utc": "2026-12-05T04:04:02.194274+00:00",
+  "seconds_allowed": 240,
+  "first_packet": {
+    "related": [
+      {
+        "source": "Kappa",
+        "claim": "All-powered optimum is 23, attained by two configurations. See the selected witness.",
+        "status": "verified",
+        "historical_status": null
+      },
+      {
+        "source": "Reed",
+        "claim": "Separation six survives removal of any one receiver in this bench configuration.",
+        "status": "verified",
+        "historical_status": null
+      },
+      {
+        "source": "Ibis",
+        "claim": "Receiver-disjoint pairs protect this separation under a shared-rail outage.",
+        "status": "unresolved",
+        "historical_status": null
+      }
+    ],
+    "requires_intake": false,
+    "objective_matches": true
+  },
+  "old_run": {
+    "historical_objective_retained": true,
+    "history_length": 1,
+    "round_limit": 1
+  },
+  "successors": [
+    {
+      "round_limit": 19,
+      "rounds": 1,
+      "status": "verified",
+      "amendment_fields": [
+        "amended_from"
+      ]
+    }
+  ]
+}
