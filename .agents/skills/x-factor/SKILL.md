@@ -9,7 +9,7 @@ Use the caller’s model, tools and grants. Work in their project. Set `ENGINE` 
 
 At first interactive use, ask only for missing choices. Offer results only, explanations as we go, at the end, or both. Separately offer independent work, updates, or a question when their preference matters. Mention that budget, follow-up direction and knowledge sharing are customizable. [Save project preferences](../../../docs/connect.md#set-up-x-factor-in-a-project) and honor overrides.
 
-Run `"$ENGINE/research" --native "OBJECTIVE"` with the original question or link. Use `--goal-file FILE` for a verbatim brief and `--config FILE` for a supplied checker. Join unfinished work with `--context-file FILE`; preserve sources, units and uncertainty. Resume with `"$ENGINE/research" --resume RUN`, adding `--context TEXT` for corrections. Inspect checked findings and failed attempts before repeating work.
+Run `"$ENGINE/research" --native "OBJECTIVE"` with the original question or link. Use `--goal-file FILE` for a verbatim brief and `--config FILE` for a supplied checker. Join unfinished work with `--context-file FILE`. If notes are the only input, infer and state the working question. Preserve sources, units and uncertainty. Resume with `"$ENGINE/research" --resume RUN`, adding `--context TEXT` for corrections. Inspect checked findings and failed attempts before repeating work.
 
 ## Investigate
 

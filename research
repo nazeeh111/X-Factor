@@ -80,7 +80,7 @@ def main():
         setup = str(HERE / "integrations" / "setup.py")
         os.execv(sys.executable, [sys.executable, setup, *sys.argv[2:]])
     p = argparse.ArgumentParser(description=__doc__, epilog="Configure this project with ./research --setup.")
-    group = p.add_mutually_exclusive_group(required=True)
+    group = p.add_mutually_exclusive_group()
     group.add_argument("objective", nargs="?", help="Problem name, URL or full objective")
     group.add_argument("--goal-file", type=Path, help="UTF-8 objective, preserved verbatim")
     group.add_argument("--resume", type=Path, help="Resume a run using its original settings")
@@ -144,7 +144,10 @@ def main():
     project = preference_root(Path.cwd()) or Path.cwd()
     run = a.run or project / "research-runs" / uuid.uuid4().hex
     goal = a.goal_file.read_bytes().decode("utf-8") if a.goal_file else a.objective
-    if not goal.strip():
+    if goal is None:
+        if a.context is None and a.context_file is None:
+            p.error("Supply a question, working notes, a goal file, or a run to resume.")
+    elif not goal.strip():
         p.error("The objective must contain text")
     if (run / "state.json").exists():
         p.error("Run already exists. Use --resume or choose another directory.")
@@ -183,10 +186,10 @@ def main():
         run.mkdir(parents=True, exist_ok=True)
         config = run / "runtime.json"
         params = {"timeout": 300}
-        card = lookup(a.catalog or (HERE / "catalog"), goal)
+        card = lookup(a.catalog or (HERE / "catalog"), goal) if goal is not None else None
         if card:
             params.update(card)
-        elif target(goal) is not None:
+        elif goal is not None and target(goal) is not None:
             params.setdefault("reuse_verified", True)
             params["verifier"] = [sys.executable, str(HERE / "integrations" / "three_cubes.py")]
             params["evidence_root"] = str(HERE)
@@ -214,7 +217,7 @@ def main():
         with config.open("x") as f:
             generated_config = os.fstat(f.fileno())
             json.dump(params, f, indent=2)
-    args = ["--goal-file", a.goal_file] if a.goal_file else ["--", goal]
+    args = ["--goal-file", a.goal_file] if a.goal_file else (["--", goal] if goal is not None else [])
     model = ["--prompt-model", json.dumps(a.model)] if a.config and a.model else []
     if a.config and a.native:
         model = ["--native"]

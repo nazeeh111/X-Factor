@@ -43,6 +43,18 @@ class ResearchPreferences(unittest.TestCase):
         self.assertEqual((new["follow_up"], new["remaining"]), ("focused", 2))
         self.assertIn("only if it helps answer", new["instructions"])
 
+    def test_a_working_note_can_be_the_only_input(self):
+        note = self.project / "notes.md"
+        note.write_text("The null predictor fits the first trial. Can it explain the held-out result?")
+        run = self.project / "ongoing"
+        packet = json.loads(self.cli("research", "--native", "--context-file", note, "--run", run).stdout)
+        self.assertEqual(packet["objective_origin"], "working_note")
+        self.assertEqual(packet["user_context"][0]["text"], note.read_text())
+        self.assertIn("state your interpretation", packet["instructions"])
+        again = json.loads(self.cli("research", "--resume", run).stdout)
+        self.assertEqual(again["request_id"], packet["request_id"])
+        self.assertNotEqual(self.cli("research", "--native", check=False).returncode, 0)
+
     def test_invalid_context_can_be_corrected_and_retried_at_the_same_path(self):
         run = self.project / "an-existing-project"
         note = self.project / "notes.md"
