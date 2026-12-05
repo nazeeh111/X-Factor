@@ -77,7 +77,10 @@ def checker_statement(check):
 
 
 def finding(check, response, record, *, role):
-    check = check or {"status": "unresolved", "detail": "No attempt has been checked."}
+    if not check:
+        detail = ("The selected configuration has no current check for this submission."
+                  if record else "No scientific submission has been checked.")
+        check = {"status": "unresolved", "detail": detail}
     statement = checker_statement(check)
     scope = "unresolved"
     if statement is not None:
@@ -123,9 +126,9 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
     snapshot = path.read_bytes()
     state = xfactor.restore_state(json.loads(snapshot))
     history = state["history"]
-    latest = history[-1] if history else {}
+    primary_attempt, check = xfactor.handoff_assessment(state)
+    latest = history[primary_attempt - 1] if primary_attempt else {}
     response = latest.get("response", {})
-    check = xfactor.latest_check(state)
     sources = {}
     config = state["config"]
     brief = config.get("brief") or state.get("model_brief") or {}
@@ -134,12 +137,12 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
         return [ref for ref, _ in source_references(records, sources, exact_locators)]
 
     primary_record = None
-    if latest:
-        primary_record = check_record(history, {"attempt": len(history)})
+    if primary_attempt:
+        primary_record = check_record(history, {"attempt": primary_attempt})
         primary_record["candidate_origin"] = latest.get("origin")
-        recorded = xfactor.recorded_check(state)
-        for locator, assessment in reversed(xfactor.check_timeline(state, len(history))):
-            if assessment is recorded:
+        recorded, owner = xfactor.attempt_checks(state)(primary_attempt)
+        for locator, assessment in reversed(xfactor.check_timeline(state, primary_attempt)):
+            if owner is state and assessment is recorded:
                 primary_record.update(locator)
                 break
     primary = finding(check, response, primary_record, role="primary")
@@ -166,7 +169,8 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
 
     progress = xfactor.checked_progress(state)
     best = None
-    if progress and progress["relationship"] in {"worse_than_best", "unmeasured"}:
+    if (progress and progress["relationship"] in {"worse_than_best", "unmeasured"}
+            and progress["best"]["attempt"] != primary_attempt):
         attempt = progress["best"]["attempt"]
         saved, _ = xfactor.attempt_checks(state)(attempt)
         locator = next(loc for loc, prior in reversed(xfactor.check_timeline(state, attempt)) if prior is saved)
@@ -224,11 +228,11 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
         packet["best_comparable"] = best
         packet["instructions"].append(
             "Report the strongest checked value within its metric scope and any recorded assumptions. "
-            "The primary finding records the latest attempt.")
+            "The primary finding records the latest scientific submission.")
     if primary_record and "recheck" in primary_record and not check.get("needs_recheck"):
         # The predecessor is from the same submitted candidate. A different attempt need not
         # concern the same result, and even a changed same-attempt check needs interpretation.
-        timeline = xfactor.check_timeline(state, len(history))
+        timeline = xfactor.check_timeline(state, primary_attempt)
         revision = None
         for locator, previous in reversed(timeline[:-1]):
             changes = xfactor.changed_check_fields(previous, check)
@@ -267,7 +271,7 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
         packet["instructions"].append(
             "A selected prior finding describes the saved checker result for its own attempt. "
             "Establish any relationship to the primary finding from the underlying evidence.")
-    if (xfactor.latest_check(state) != check or xfactor.checked_progress(state) != progress
+    if (xfactor.handoff_assessment(state) != (primary_attempt, check) or xfactor.checked_progress(state) != progress
             or any(xfactor.read_claim_receipt(run, identifier) != receipt
                    or xfactor.claim_check_current(record) != current
                    for identifier, receipt, record, current in snapshots)

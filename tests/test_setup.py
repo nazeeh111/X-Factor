@@ -97,16 +97,28 @@ class ProjectSetup(unittest.TestCase):
         self.assertEqual(active_run.read_text(), '{"learning":"throughout","involvement":"updates"}')
         self.assertEqual(other_skill.read_text(), "Existing skill.\n")
 
-    def test_terminal_asks_two_independent_questions_once(self):
-        first = self.terminal(choices=b"4\n3\n")
+    def test_terminal_asks_research_preferences_and_optional_tool_choice_once(self):
+        first = self.terminal(choices=b"4\n3\n\n")
         repeated = self.terminal()
+        self.assertIn("Stack+", first)
+        self.assertNotIn("Stack+", repeated)
         for question, _ in setup.QUESTIONS.values():
             self.assertEqual(first.count(question), 1)
             self.assertNotIn(question, repeated)
         self.assertEqual(setup.project_preferences(self.project), {"learning": "both", "involvement": "consult"})
 
+    def test_setup_offers_tools_after_a_research_run_saved_preferences(self):
+        with patch("builtins.input", side_effect=["end", "updates"]), patch("sys.stderr"):
+            setup.run_preferences(self.project, interactive=True)
+        self.assertFalse((self.project / setup.STACK_OFFER).exists())
+        first_setup = self.terminal(choices=b"\n")
+        self.assertIn("Stack+", first_setup)
+        for question, _ in setup.QUESTIONS.values():
+            self.assertNotIn(question, first_setup)
+        self.assertNotIn("Stack+", self.terminal())
+
     def test_guided_customization_defaults_and_explicit_choices(self):
-        output = self.terminal("--customize", choices=b"\n\n\n\n\n")
+        output = self.terminal("--customize", choices=b"\n\n\n\n\n\n")
         for question, _ in (*setup.QUESTIONS.values(), *setup.ADVANCED_QUESTIONS.values()):
             self.assertEqual(output.count(question), 1)
         self.assertEqual(setup.project_preferences(self.project),
@@ -194,7 +206,7 @@ class ProjectSetup(unittest.TestCase):
         self.assertNotIn("knowledge_projects", setup.project_preferences(self.project))
 
     def test_terminal_accepts_the_displayed_preference_labels(self):
-        output = self.terminal(choices=b"At the end\nSend me updates\n")
+        output = self.terminal(choices=b"At the end\nSend me updates\n\n")
         self.assertNotIn("Choose a listed number", output)
         self.assertEqual(setup.project_preferences(self.project), {"learning": "end", "involvement": "updates"})
 
@@ -390,7 +402,8 @@ class ProjectSetup(unittest.TestCase):
         integration = engine / "integrations"
         integration.mkdir(parents=True)
         for source in (SETUP, ROOT / "integrations" / "learning.py", ROOT / "integrations" / "involvement.py",
-                       ROOT / "integrations" / "three_cubes.py", ROOT / "integrations" / "knowledge.py"):
+                       ROOT / "integrations" / "three_cubes.py", ROOT / "integrations" / "knowledge.py",
+                       ROOT / "integrations" / "stack_tools.py"):
             shutil.copyfile(source, integration / source.name)
         skill = engine / setup.SKILL
         skill.mkdir(parents=True)
