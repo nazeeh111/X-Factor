@@ -59,7 +59,7 @@ The checker receives the exact original objective. Status, report and the next r
 
 ## Live sources and research pathways
 
-New standard research runs request a live intake before candidate verification. A supplied trusted config opts in with `live_research: true`. The established cube witness retains its offline exact-check path. Old pending packets retain their original contract.
+New standard research runs request a live intake before candidate verification. A supplied trusted config opts in with `live_research: true`. The established cube witness retains its offline exact-check path. Repeated bounded three-cube searches can use the [optional Rust search tool](evaluation/performance/native/README.md#bounded-three-cube-search). Old pending packets retain their original contract.
 
 Use the host to open authoritative sources. Record a `research_check` with phase `intake`, bounded scope, and coverage of `literature`, `status`, and `overlap`. For each area report `status` and `detail`. The choices are `checked`, `limited`, `unavailable`, and `not_applicable`. Sources include `url`, `title`, publication date or `version`, `accessed_on` and the relevant `observation`. Distinguish an open entry from a new preprint, an accepted resolution, and an unverified claim. If the network or a registry is unavailable, record the attempted route and uncertainty. A search record is the model's dated observation. Its structure alone cannot establish scientific truth or priority. A construction novelty review can record an explicit map to a prior witness, an invariant distinguishing the two, or the remaining uncertainty.
 

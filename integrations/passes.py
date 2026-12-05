@@ -167,15 +167,26 @@ def review_basis(packet):
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
-def review_packet(path, snapshot, state, draft=None, claim=None):
+FIRST_READ_FIELDS = {"objective", "certificate", "sources", "claim_receipt"}
+
+
+def review_packet(path, snapshot, state, draft=None, claim=None, evidence_first=False):
+    if evidence_first and draft is not None:
+        raise ValueError("--evidence-first and --draft cannot be combined")
     if claim is None:
-        history = state["history"]
-        response = history[-1]["response"] if history else {}
+        attempt, check = xfactor.handoff_assessment(state)
+        response = state["history"][attempt - 1]["response"] if attempt else {}
         if not response.get("claim") or response.get("certificate") is None:
             raise ValueError("a committed candidate with a proposition and certificate is required")
         files = state["config"].get("evidence_files", [])
         root = xfactor.verification_root(state)
-        recorded = (xfactor.recorded_check(state) or {}).get("evidence_sha256")
+        if check.get("needs_recheck"):
+            raise ValueError("review inputs are missing or changed; recheck the selected candidate")
+        # A superseded check is represented by a synthetic assessment. Do not pair
+        # the old certificate with the new configuration's inputs until rechecked.
+        if not any(check is saved for _, saved in xfactor.check_timeline(state, attempt)):
+            raise ValueError(f"recheck attempt {attempt} under the selected configuration before review")
+        recorded = check.get("evidence_sha256")
         packet = {
             "objective": state["objective"],
             "proposition": response["claim"],
@@ -185,6 +196,14 @@ def review_packet(path, snapshot, state, draft=None, claim=None):
     else:
         receipt = xfactor.read_claim_receipt(path.parent, claim)
         packet, root, files, recorded = selected_review(state, claim, receipt[0])
+    if evidence_first:
+        packet = {key: value for key, value in packet.items() if key in FIRST_READ_FIELDS}
+        packet["review_mode"] = "evidence_first"
+        packet["instructions"] = (
+            "Independently reconstruct the strongest supported statement and its limits from the certificate "
+            "and authorized raw inputs. Record your reasoning and any missing evidence before reading the "
+            "author's interpretation. Certificates and raw inputs may themselves contain claims."
+        )
     draft_data = read_draft(draft) if draft is not None else None
     try:
         evidence = xfactor.evidence_snapshot(root, files)
@@ -219,9 +238,15 @@ def review_packet(path, snapshot, state, draft=None, claim=None):
 def check_review_evidence(path, root):
     packet = xfactor.read_record(path)
     basis = packet.pop("basis", None)
-    if (not isinstance(packet.get("objective"), str) or not isinstance(packet.get("proposition"), str)
-            or packet.get("certificate") is None or not isinstance(packet.get("sources"), list)):
-        raise ValueError("expected an X Factor review packet with an objective, proposition, certificate, and sources")
+    if (not isinstance(packet.get("objective"), str) or packet.get("certificate") is None
+            or not isinstance(packet.get("sources"), list)):
+        raise ValueError("expected an X Factor review packet with an objective, certificate, and sources")
+    if packet.get("review_mode") == "evidence_first":
+        if (packet.keys() - FIRST_READ_FIELDS - {"review_mode", "instructions", "evidence_sha256"}
+                or not isinstance(packet.get("instructions"), str)):
+            raise ValueError("unexpected fields or missing instructions in evidence-first review packet")
+    elif not isinstance(packet.get("proposition"), str):
+        raise ValueError("expected a proposition in the standard review packet")
     expected = packet.get("evidence_sha256")
     if not isinstance(expected, dict) or not expected:
         raise ValueError("the review packet must contain a nonempty registered evidence_sha256 manifest")
@@ -299,14 +324,14 @@ def compare(state, check, basis, proposal):
     return dict(receipt, decision="accept_companion", certificate=proposal["certificate"])
 
 
-def run_pass(run, command, pace=None, proposal=None, draft=None, claim=None):
+def run_pass(run, command, pace=None, proposal=None, draft=None, claim=None, evidence_first=False):
     # Engine state is published by atomic replacement. The drive lock can be
     # held across provider calls, so readers use the last committed snapshot.
     path = run / "state.json"
     snapshot = path.read_bytes()
     state = xfactor.restore_state(json.loads(snapshot))
     if command == "review":
-        return review_packet(path, snapshot, state, draft, claim)
+        return review_packet(path, snapshot, state, draft, claim, evidence_first)
     check = xfactor.latest_check(state)
     if command == "learn":
         return learning_packet(state, check, pace)
@@ -348,8 +373,11 @@ def main():
         if name == "learn":
             command.add_argument("--pace", choices=LEARNING, default="guided")
         if name == "review":
-            command.add_argument("--draft", type=Path, metavar="FILE",
-                                 help="Attach an authorized UTF-8 .md/.txt/.tex scientific draft")
+            mode = command.add_mutually_exclusive_group()
+            mode.add_argument("--draft", type=Path, metavar="FILE",
+                              help="Attach an authorized UTF-8 .md/.txt/.tex scientific draft")
+            mode.add_argument("--evidence-first", action="store_true",
+                              help="Reconstruct the result before seeing the author’s proposition")
             command.add_argument("--claim", metavar="RECEIPT_ID", help="Review one supplementary claim-check receipt")
         if name == "lesson":
             command.add_argument("--kind", choices=("milestone", "recap"), default="recap")
@@ -399,7 +427,7 @@ def main():
         proposal = (xfactor.parse(sys.stdin.buffer.read(xfactor.LIMIT + 1))
                     if str(args.proposal) == "-" else xfactor.read(args.proposal))
     result = run_pass(args.run, args.command, getattr(args, "pace", None), proposal,
-                      getattr(args, "draft", None), getattr(args, "claim", None))
+                      getattr(args, "draft", None), getattr(args, "claim", None), getattr(args, "evidence_first", False))
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
 

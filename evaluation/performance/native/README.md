@@ -43,3 +43,33 @@ Building for the first time in the job took 11.937 s. Later builds plus first ex
 After both cube researchers submitted, the same Rust and Python implementations independently processed the published 682-edge input. Both found 1,133 candidate deletion triples and zero improving exchanges of that radius. On the Ubuntu runner a fresh process took 25.48 ms in Python and 1.44 ms with the built Rust binary. In-process medians were 3.36 and 0.30 ms. The first compiler invocation took 31.06 s; later compile-and-run samples had a 373.69 ms median. These are verifier timings for radius three, separate from the participants’ larger search regions. [Raw measurements](ubuntu-public-results.json) · [Hosted replay](https://github.com/nazeeh111/X-Factor/actions/runs/47221701433)
 
 The first public replay stopped before evaluating a candidate because its input check expected the target edge count, 683. Correcting it to the documented incumbent count, 682, allowed the pinned input to pass; an independent SHA-256 check and the invalid-input controls remain in place.
+
+## Bounded three-cube search
+
+A recognized sum-of-three-cubes investigation offers a `cube_search` tool. It takes an integer radius from 0 through 500 and searches ordered triples in the closed interval `[-radius, radius]`. The default implementation uses Python. For repeated, large searches, build the optional Rust executable once and select it for the research process and any later `xfactor.py submit` process in the same shell.
+
+```sh
+mkdir -p .validation
+rustc --edition=2021 -O -D warnings integrations/cube_search.rs -o .validation/cube-search-bin
+export X_FACTOR_CUBE_SEARCH_BIN="$PWD/.validation/cube-search-bin"
+./research --native 'Sum of three cubes for 36'
+```
+
+Use an absolute path to your trusted build. `unset X_FACTOR_CUBE_SEARCH_BIN` restores the Python backend. The same JSON tool packet works with either backend. For each first base, Rust scans the second base in increasing order. The required third cube decreases as the second increases, so its index can move monotonically downward. Both backends return the first sorted witness in lexicographic order and its one-based pair count, or exhaust the same pairs and report the bounded scope. Python validates the coordinates, exact sum and pair count of a native witness before returning it. Targets outside the possible interval `[-3r³, 3r³]` use Python's arbitrary-precision implementation. Research receives a tool observation. A submitted witness subsequently goes to the independent exact checker.
+
+```sh
+python3 -B -S -m unittest discover -s tests -p test_cube_search_native.py -v
+python3 evaluation/performance/native/bench_cube_search.py --iterations 15
+```
+
+The controls enumerate all sorted triples at small radii, check both endpoints at radius 500, reject malformed inputs and forged witnesses, and exercise `research` followed by `xfactor.py submit` with each backend. Python-only installations exercise the fallback controls. The Ubuntu workflow also compiles the Rust backend and runs the comparison.
+
+On an arm64 Mac with Python 3.14.7 and rustc 1.85.1, 15 alternating pairs produced the medians below. Fresh times cover the complete Python tool process, JSON I/O, and the additional Rust child when selected. Repeated calls reuse the Python interpreter and still launch a fresh Rust child for every query. The Python backend precomputes cubes once per call. [Measurement and samples](cube-search-macos.json)
+
+| Case | Pairs checked | Fresh Python | Fresh with Rust | Repeated Python | Repeated with Rust |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Target 42, radius 500 | 501,501 | 133.09 ms | 63.47 ms | 63.78 ms | 9.83 ms |
+| Target 42, radius 50 | 5,151 | 41.50 ms | 53.66 ms | 0.36 ms | 4.92 ms |
+| Target −375,000,000, radius 500 | 1 | 65.41 ms | 93.41 ms | 0.30 ms | 8.80 ms |
+
+Building a fresh executable took 775 ms with the toolchain installed. The build plus first full radius-500 observation took 1,152 ms. At the observed fresh-process medians, that cost breaks even on the 16th full search. Short searches and early witnesses favored Python. These measurements cover local tool execution and exclude model inference. Machine load affects both timings and the break-even estimate.

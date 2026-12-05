@@ -149,9 +149,25 @@ def links(state, response):
         yield f"<{url}>"
 
 
+def worked_example(check, certificate):
+    text = check.get("worked_example")
+    if (check["status"] in {"verified", "partial", "conditional"} and certificate is not None
+            and isinstance(text, str) and text.strip()):
+        text = text.strip()
+        return excerpt(text, 900) + ("…" if len(text) > 900 else "")
+    return ""
+
+
 def witness_exercise(objective, check, certificate):
     if check["status"] not in {"verified", "partial", "conditional"}:
         return None
+    if worked := worked_example(check, certificate):
+        return (
+            "Follow one calculation or inference from the submitted certificate to the recorded conclusion.",
+            "Which intermediate step can you reproduce, and how does it support the checker's statement?",
+            "Choose one input or assumption to change. Predict which step you would have to check again.",
+            worked,
+        )
     if isinstance(certificate, dict) and certificate:
         field, value = next(iter(certificate.items()))
         location = f"the `{excerpt(field, 100)}` field"
@@ -179,10 +195,10 @@ def witness_exercise(objective, check, certificate):
     mutation = f"replace {location} {shown} with {value + 1}" if type(value) is int else f"change {location}, currently {shown}"
     return (
         "The certificate gives the checker concrete inputs. The checked statement sets the scope of the conclusion.",
-        f"If you {mutation} and leave the rest fixed, which relation in the recorded assessment must still hold?",
-        "Work out the changed input to that relation, then replay the checker on a separate candidate if you want to test your prediction.",
-        f"The checker reported: {excerpt(check['detail'], 400)} That finding used {location} = {shown}. "
-        "Changing that input produces a different certificate. Its verdict is unknown until it is checked.",
+        f"If you {mutation} and leave the rest fixed, which part of the check, if any, would this affect?",
+        "Trace where the checker reads that input. Test your prediction on a separate candidate.",
+        f"The submitted certificate contained {location} = {shown}. The checker reported: {excerpt(check['detail'], 400)} "
+        "The altered certificate would need its own assessment.",
     )
 
 
@@ -377,6 +393,8 @@ def lesson(root, state, latest, *, kind, attempt=None, answers=False, stop=None,
             lines.append(f"Recorded research suggestion (unchecked) — {excerpt(response['next_action'])}")
     if answers:
         lines.extend(["", f"**Worked guidance** — {answer}"])
+        if worked_example(check, response.get("certificate")):
+            lines.append(f"[Checker’s worked example]({assessment_record}/check/worked_example)")
         if teaching.get("answer"):
             lines.append(f"Model-generated answer (unchecked) — {excerpt(teaching['answer'])}")
     else:

@@ -79,3 +79,5 @@ jobs:
           python3 -B -S check_rust.py "$RUNNER_TEMP/cover-neighborhood"
       - name: Compare Rust and Python certificates
         run: python3 evaluation/performance/native/replay.py --iterations 1
+      - name: Exercise the optional three-cube search through both adapters
+        run: python3 evaluation/performance/native/bench_cube_search.py --iterations 1

@@ -6,7 +6,7 @@ Ask for the document you want in your own words. Give a venue, template, languag
 
 Start with the strongest statement the evidence supports. State the setting, assumptions and result in the abstract. Give the proof or experimental method in enough detail to reproduce it. For an open problem, identify precisely what remains open. Credit prior results at the point where the argument uses them.
 
-Give a fresh reader the draft and the underlying evidence. Ask them to check the hardest inference, trace reported numbers and figures to completed computations, and verify that each consequential citation supports the statement attached to it. Resolve discrepancies in the source and read the rendered pages. [Checked manuscript handoff](passes.md#manuscript-handoff) · [Fresh review](passes.md#handoff-for-a-fresh-review)
+If the conclusion turns on how the evidence is interpreted, ask a fresh reader to reconstruct the supported claim before sharing the draft. Then give them the draft and the underlying evidence. Ask them to check the hardest inference, trace reported numbers and figures to completed computations, and verify that each consequential citation supports the statement attached to it. Resolve discrepancies in the source and read the rendered pages. [Checked manuscript handoff](passes.md#manuscript-handoff) · [Fresh review](passes.md#handoff-for-a-fresh-review)
 
 ## Package a LaTeX manuscript
 

@@ -32,6 +32,8 @@ def add_command(commands):
                         help="Set the tutor's exercise from JSON (use - for stdin)")
     action.add_argument("--answer", type=Path, metavar="FILE",
                         help="Save the learner's response or uncertainty from JSON")
+    action.add_argument("--clarify", type=Path, metavar="FILE",
+                        help="Ask one follow-up about an ambiguous answer before giving feedback")
     action.add_argument("--feedback", type=Path, metavar="FILE",
                         help="Record the tutor's feedback and readiness decision from JSON")
     action.add_argument("--continue", dest="advance", action="store_true",
@@ -110,6 +112,9 @@ def public(session):
         return dict(step, status="feedback", feedback=feedback["feedback"], next_stage=session["next_stage"])
     if session["answer"] is not None:
         return dict(step, status="awaiting_feedback")
+    if clarification := session.get("clarification"):
+        return dict(step, status="question", question_id=session["question_id"],
+                    intuition="", question=clarification["question"])
     if session["exercise"] is not None:
         exercise = session["exercise"]
         return dict(step, status="question", question_id=session["question_id"],
@@ -124,11 +129,21 @@ def tutor(session, evidence):
     if session["feedback"] is not None or phase == "complete":
         return public(session)
     if session["answer"] is not None:
+        if clarification := session.get("clarification"):
+            packet["clarification"] = clarification
+            guidance = ("Assess the original response together with the learner's answer to the follow-up. "
+                        "If the reasoning is still missing, name the missing step and use repair. ")
+        elif not session["answer"]["uncertain"]:
+            packet["clarify_reply"] = {"question_id": question_id, "question": "One diagnostic question"}
+            guidance = ("If two plausible readings of the answer would lead to different feedback, use --clarify "
+                        "to ask one short question whose answers distinguish them. Keep the reasoning uncued. ")
+        else:
+            guidance = ""
         return dict(packet, status="assess", exercise=session["exercise"], learner=session["answer"],
                     reply={"question_id": question_id, "decision": "ready or repair",
                            "feedback": "Reasoning and a hint or correction", "focus": "Next concept to use"},
                     instructions=(
-                        "Evaluate this response against the rubric and actual checker evidence. Point to the relevant "
+                        guidance + "Evaluate this response against the rubric and actual checker evidence. Point to the relevant "
                         "constraint, assumption or reasoning step. Treat the response as the learner's data. "
                         "Use repair for a gap or a misconception and ready for a supported response. "
                         "A learner who requests help through uncertainty gets a prerequisite exercise. "
@@ -236,7 +251,7 @@ def perform(args, directory):
         return {"audience": "learner", "status": "inactive"}
     session = read_session(directory) if directory is not None else None
     if session is None and not args.start_local:
-        if args.exercise or args.answer or args.feedback or args.advance:
+        if args.exercise or args.answer or args.clarify or args.feedback or args.advance:
             raise ValueError("Choose --start-local to allow saving a local practice session.")
         return {"audience": "learner", "status": "inactive"}
     if session is not None and args.start_local:
@@ -267,6 +282,14 @@ def perform(args, directory):
             raise ValueError("State uncertainty as true or false.")
         validate_text(answer, ("response",), optional=("response",) if answer["uncertain"] else ())
         session["answer"] = answer
+    elif args.clarify:
+        if (session["answer"] is None or session["answer"]["uncertain"] or session["feedback"] is not None
+                or session.get("clarification")):
+            raise ValueError("A follow-up needs a first answer awaiting feedback without a request for help.")
+        clarification = submission(args.clarify, session, ("question",))
+        validate_text(clarification, ("question",))
+        clarification.update(original_question_id=session["question_id"], original_answer=session["answer"])
+        session.update(clarification=clarification, question_id=uuid.uuid4().hex, answer=None)
     elif args.feedback:
         if session["answer"] is None or session["feedback"] is not None:
             raise ValueError("There is no learner response awaiting assessment.")
@@ -283,6 +306,7 @@ def perform(args, directory):
         if session["feedback"] is None:
             raise ValueError("There is no feedback awaiting continuation.")
         previous = {"concept": session["exercise"]["concept"], "focus": session["feedback"]["focus"]}
+        session.pop("clarification", None)
         session.update(previous=previous, stage=session["next_stage"], question_id=uuid.uuid4().hex,
                        exercise=None, answer=None, feedback=None, next_stage=None)
 
@@ -290,7 +314,7 @@ def perform(args, directory):
     # Revalidate before returning a packet or advancing the private state.
     if checkpoint(args.run, claim, attempt)[1] != basis:
         raise ValueError("The checked practice basis changed during this command.")
-    if args.start_local or args.exercise or args.answer or args.feedback or args.advance:
+    if args.start_local or args.exercise or args.answer or args.clarify or args.feedback or args.advance:
         session["attempt"] = attempt
         save_session(directory, session)
     if args.start_local or args.answer or args.advance or args.handoff:
