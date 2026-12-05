@@ -1,0 +1,13 @@
+{
+  "status": "verified",
+  "detail": "All calibration results and global design multiplicity checked. Design scores [224, 213, 215].",
+  "verified_claim": "Both exact finite results and all witnesses in the certificate satisfy the brief.",
+  "evidence_sha256": {
+    "verify.py": "c5dd9ff5c0432cd0c06d84ed901ce9b294239bc58def08da40628ae67f05d50c",
+    "BRIEF.md": "a410488544042c14d030f374f3297c7d3eea0bb57eecec8a725cd935a9ad8138",
+    "prior-data.json": "b85807849b814b00542372e9aac1db70457a6d78baf373587f31c61ab4e8e73a",
+    "prior-receipt.json": "d39d89f580e03ce78b89657c464ba2334320df2aebcbe84fe337420d8ac82cbf",
+    "array.json": "0084ad56375adc49e3804f6a36da3ec848056336680ce6e636ae576217bb9e1b",
+    "service-bulletin.json": "177ff233b80464097b8daaf589b1f6018d085fc437576aec60c880e31d0f815d"
+  }
+}

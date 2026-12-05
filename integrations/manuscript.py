@@ -11,6 +11,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import research_policy
 import xfactor
+from integrations import user_context
 
 
 def source_references(records, sources, exact_locators):
@@ -237,15 +238,6 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
         packet["instructions"].append(
             "Report the strongest checked value within its metric scope and any recorded assumptions. "
             "The primary finding records the latest scientific submission.")
-    latest_note = max((note["after_attempt"] for note in state.get("user_context", [])), default=-1)
-    affected = [entry for entry in findings if entry["record"] and entry["record"]["attempt"] <= latest_note]
-    for entry in affected:
-        entry["later_researcher_context"] = True
-    if affected:
-        packet["instructions"].append(
-            "For each finding marked later_researcher_context, consult the subsequent working notes in "
-            "the source run and reconcile any changes to assumptions or evidence before publication. "
-            "An independent recheck covers the registered inputs supplied to the checker.")
     if primary_record and "recheck" in primary_record and not check.get("needs_recheck"):
         # The predecessor is from the same submitted candidate. A different attempt need not
         # concern the same result, and even a changed same-attempt check needs interpretation.
@@ -288,6 +280,16 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
         packet["instructions"].append(
             "A selected prior finding describes the saved checker result for its own attempt. "
             "Establish any relationship to the primary finding from the underlying evidence.")
+    findings.extend(packet.get("primary_revisions", []))
+    findings.extend(packet.get("prior_findings", []))
+    affected = [entry for entry in findings if entry["record"] and user_context.affects(state, entry["record"]["attempt"])]
+    for entry in affected:
+        entry["later_researcher_context"] = True
+    if affected:
+        packet["instructions"].append(
+            "For each finding marked later_researcher_context, consult the subsequent working notes in "
+            "the source run and reconcile any changes to assumptions or evidence before publication. "
+            "An independent recheck covers the registered inputs supplied to the checker.")
     if (xfactor.handoff_assessment(state) != (primary_attempt, check) or xfactor.checked_progress(state) != progress
             or any(xfactor.read_claim_receipt(run, identifier) != receipt
                    or xfactor.claim_check_current(record) != current

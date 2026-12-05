@@ -2,6 +2,8 @@
 
 Compare the verified result first. The frontier trials below separate new bounds from previously known results. The recovery trials check what a second researcher can reproduce.
 
+In the [matched release study](release-study/README.md), six fresh investigators all recovered the same optimal survey design value and exact corrected calibration census. A second independent enumerator checked both endpoints. The timing table separates the first complete scientific answer from the final evidence package.
+
 ## X-DiscoveryBench
 
 A fresh comparison tied at 5,913 symbols on a seven-symbol superpermutation. On an unseen 18-square packing, direct research came closest to the published upper bound. We removed the proposed strategy instruction and separately measured a leaner research transition. [Exact certificates, paired results and replay](discovery-and-transfer/word-and-packing/README.md)

@@ -1,0 +1,7 @@
+{
+  "protocol_and_input_commitment": "3cc011dc2b98501e700eaac6b427a8c9fd2bc3cac6bf515a6a4dd99427d7bf46",
+  "protocol_freeze_utc": "2026-12-05T03:00:28.976537+00:00",
+  "candidate_manifest": "86a1d31c3251e8bd98d8c377f7de3ebb24d02593f5f0f01b355545a30f3fdc2e",
+  "candidate_freeze_utc_from_file_creation": "2026-12-05T03:05:16.143042+00:00",
+  "method": "File-creation time is a local observation. Both hashes were sent by the evaluator before sharing results with implementers. The hash commitments were not externally timestamped."
+}

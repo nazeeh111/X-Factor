@@ -22,7 +22,7 @@ import time
 import uuid
 
 import research_policy
-from integrations import catalog, involvement, knowledge, learning, observations, user_context, vault
+from integrations import adapter_io, catalog, involvement, knowledge, learning, observations, user_context, vault
 
 LIMIT = 1024 * 1024
 STATUSES = {"verified", "partial", "conditional", "unresolved"}
@@ -121,39 +121,35 @@ def invoke(state, role, packet, argv=None, *, operation_id=None):
         payload = prompt_text.encode("utf-8")
     else:
         payload = json.dumps(packet).encode()
-    with tempfile.TemporaryFile() as output:
-        cwd = cfg.get("prompt_workdir", state["cwd"]) if direct else state["cwd"]
-        proc = subprocess.run(argv, input=payload, cwd=cwd,
-                              env=dict(os.environ, X_FACTOR_OPERATION_ID=operation_id) if operation_id else None,
-                              stdout=output, timeout=cfg.get("timeout", 60))
-        size = output.tell()
-        output.seek(0)
-        data = output.read(LIMIT + 1)
-        if role != "model":
-            if role == "capability" and proc.returncode:
-                try:
-                    note = parse(data).get("research_failure")
-                except (ValueError, RecursionError):
-                    note = None
-                if isinstance(note, str) and note.strip():
-                    raise ResearchToolFailure(proc.returncode, argv, note.strip()[:800])
-            proc.check_returncode()
-            return parse(data)
-        if proc.returncode == 75:
-            proc.check_returncode()  # Adapter explicitly requests retry of this ID.
-        try:
-            if proc.returncode:
-                raise ValueError(f"model adapter exited {proc.returncode}")
-            response = parse(data)
-            if direct:
-                response.setdefault("request_id", packet["request_id"])
-            if response.get("request_id") != packet["request_id"]:
-                raise ValueError("model returned an incorrect request_id")
-            validate_response(response)
-            research_policy.submission(state, packet, response)
-        except ValueError as exc:
-            raise RejectedModelOutput(str(exc), data[:LIMIT], size) from exc
-        return response
+    cwd = cfg.get("prompt_workdir", state["cwd"]) if direct else state["cwd"]
+    env = dict(os.environ, X_FACTOR_OPERATION_ID=operation_id) if operation_id else None
+    proc, data, size = adapter_io.exchange(argv, payload, cwd=cwd, env=env,
+                                           timeout=cfg.get("timeout", 60), limit=LIMIT + 1)
+    if role != "model":
+        if role == "capability" and proc.returncode:
+            try:
+                note = parse(data).get("research_failure")
+            except (ValueError, RecursionError):
+                note = None
+            if isinstance(note, str) and note.strip():
+                raise ResearchToolFailure(proc.returncode, argv, note.strip()[:800])
+        proc.check_returncode()
+        return parse(data)
+    if proc.returncode == 75:
+        proc.check_returncode()  # Adapter explicitly requests retry of this ID.
+    try:
+        if proc.returncode:
+            raise ValueError(f"model adapter exited {proc.returncode}")
+        response = parse(data)
+        if direct:
+            response.setdefault("request_id", packet["request_id"])
+        if response.get("request_id") != packet["request_id"]:
+            raise ValueError("model returned an incorrect request_id")
+        validate_response(response)
+        research_policy.submission(state, packet, response)
+    except ValueError as exc:
+        raise RejectedModelOutput(str(exc), data[:LIMIT], size) from exc
+    return response
 
 
 def configuration(path):
@@ -167,10 +163,11 @@ def configuration(path):
     return cfg, str(cwd)
 
 
-def attach_context(root, state, text):
-    receipt = user_context.add(state, text)
+def attach_context(root, state, text, *, attempt=None):
+    pending = (state.get("pending") or {}) if (root / "response.json").exists() else {}
+    receipt = user_context.add(state, text, attempt=attempt, pending_request_id=pending.get("request_id"))
     config = state["config"]
-    if receipt["added"] and "verifier_scope" not in config:
+    if receipt["added"] and attempt is None and "verifier_scope" not in config:
         matched_name = config.get("verifier_origin") == "problem_name"
         if not matched_name and not state.get("configuration_history") and catalog.bundled_cube_checker(config):
             # Pre-origin launchers saved their generated configuration alongside the run.
@@ -355,7 +352,8 @@ def expire_decision(root, state, current=None):
 
 
 def after_check(state, check):
-    if check["status"] == "verified" and check.get("verifier_scope") != "claim":
+    if (check["status"] == "verified" and check.get("verifier_scope") != "claim"
+            and not user_context.affects(state, len(state["history"]))):
         return "verified"
     return "active" if len(state["history"]) < state["steps"] else "exhausted"
 
@@ -424,8 +422,8 @@ def restore_state(state):
         for check in checks:
             if check["status"] == "verified":
                 check["verifier_scope"] = "claim"
-    if state.get("status") == "verified" and state["config"].get("verifier_scope") == "claim":
-        state["status"] = after_check(state, {"status": "verified", "verifier_scope": "claim"})
+    if state.get("status") == "verified":
+        state["status"] = after_check(state, {"status": "verified", "verifier_scope": state["config"].get("verifier_scope")})
     return state
 
 
@@ -530,14 +528,20 @@ def context(root, state):
         try:
             score = len(terms.intersection(re.findall(r"\w{4,}", peer["objective"].lower())))
             if score:
-                h = peer["history"][-1]
+                number = len(peer["history"])
+                if user_context.affects(peer, number):
+                    number = next((n for n in range(number - 1, 0, -1) if not user_context.affects(peer, n)
+                                   and peer["history"][n - 1]["response"].get("certificate") is not None), 0)
+                if not number:
+                    continue
+                h = peer["history"][number - 1]
                 if h["check"].get("researcher_context"):
                     continue
-                check = latest_check(peer)
+                check = effective_attempt_check(peer, number, *attempt_checks(peer)(number))
                 sources = h["response"].get("sources", [])
                 if check["status"] == "conditional":
                     from integrations.prior_findings import historical_lead
-                    lead = historical_lead(path, peer["objective"], len(peer["history"]),
+                    lead = historical_lead(path, peer["objective"], number,
                                            (check.get("verified_claim") or check["detail"])[:800], check, sources)
                 else:
                     lead = dict(objective=peer["objective"][:500], prior_claim=h["response"]["claim"][:800],
@@ -555,7 +559,7 @@ def reusable_candidate(root, state, selected=None):
                 continue
             if any(peer["config"].get(k) != state["config"].get(k) for k in ("sources", "brief")):
                 continue
-            if latest_check(peer)["status"] != "verified":
+            if user_context.affects(peer, len(peer["history"])) or latest_check(peer)["status"] != "verified":
                 continue
             response = peer["history"][-1]["response"]
             if "tool_call" in response or response.get("certificate") is None:
@@ -788,6 +792,8 @@ def attempt_receipt(state, attempt, snapshots=None):
             effective = {"status": "unresolved", "detail": "The recorded digests do not cover the selected verifier’s registered inputs."}
     result = dict(objective=state["objective"], attempt=attempt, request_id=response["request_id"],
                   certificate=response["certificate"], evidence_status=status, effective_check=effective)
+    if user_context.affects(state, attempt):
+        result["later_researcher_context"] = True
     if status == "unregistered":
         result["recorded_check"] = observations.assessment(check)
     return result
@@ -835,6 +841,8 @@ def checked_progress(state, saved_check=None, snapshots=None, *, historical=Fals
                  for index, r in enumerate(state["rechecks"], 1)}
         attempts = sorted(attempts, key=lambda n: order.get(n, (n, 0)), reverse=True)
     for attempt in attempts:
+        if not historical and user_context.affects(state, attempt):
+            continue
         check, owner = saved_check(attempt)
         if owner is not state:
             continue  # An older certificate may have been rechecked under this configuration.
@@ -923,6 +931,8 @@ def recent_checks(state, saved_check=None, snapshots=None):
         item = dict(strategy=response["strategy"], claim=response["claim"][:1000],
                     check=observations.project(entry, research_check(check), attempt, latest),
                     next_action=response.get("next_action"))
+        if user_context.affects(state, attempt):
+            item["later_researcher_context"] = True
         if check.get("needs_recheck") and (owner is not state or (latest and saved.get("status") == "unresolved")):
             item["historical_check"] = observations.assessment_preview(observations.assessment(saved))
         if state.get("rechecks") and check is saved:
@@ -1059,7 +1069,8 @@ def prompt(root, state):
     # A peer can revoke sharing while any request is pending.
     scoped["related"] = context(root, state)
     prior = state.get("preflight", {})
-    if prior.get("check") and any(peer_records(root, state, local_only=True, selected=Path(prior["source"]))):
+    candidate = reusable_candidate(root, state, Path(prior["source"])) if prior.get("check") else None
+    if candidate and candidate["source_request"] == prior["source_request"]:
         scoped["prior_recheck"] = {"source": prior["source"],
                                    "check": research_check(current_evidence(prior["check"], state))}
     history = state["history"]
@@ -1352,6 +1363,8 @@ def claim_check_previews(root, state, snapshots=None):
         check = record["check"]
         item = dict(scope=record["scope"], attempt=record["attempt"],
                     request_id=record["response"]["request_id"], source=str(path))
+        if user_context.affects(state, record["attempt"]):
+            item["later_researcher_context"] = True
         if claim_check_current(record, snapshots):
             claim = check["verified_claim"]
             item.update(status=check["status"], verified_claim=claim[:800])
@@ -1704,10 +1717,9 @@ def handoff_note(root, state):
     current = bool(registered and not check.get("needs_recheck")
                    and registered == check.get("evidence_sha256", {}).keys())
     verdict = check.get("status") if current else None
-    later_notes = attempt is not None and any(
-        note["after_attempt"] >= attempt for note in state.get("user_context", []))
-    verified = verdict == "verified" and check.get("verifier_scope") != "claim" and state["status"] == "verified"
-    resolved = verified and not later_notes
+    later_notes = user_context.affects(state, attempt)
+    verified = verdict == "verified" and check.get("verifier_scope") != "claim"
+    resolved = verified and state["status"] == "verified" and not later_notes
 
     # Literal Markdown blocks keep multi-line objectives and checker text intact,
     # including pasted headings, embeds and links in an Obsidian note.
@@ -1809,6 +1821,7 @@ def main(argv=None, *, return_external_decision=False):
             output.add_argument("--save-note", type=Path, metavar="PROJECT", help="Save the checked handoff in the project's chosen vault")
             output.add_argument("--handoff", action="store_true", help="Print a short Markdown note with the latest checked result and next step")
         if name == "context":
+            p.add_argument("--attempt", type=int, metavar="N", help="Limit this note to one committed submission")
             notes = p.add_mutually_exclusive_group(required=True)
             notes.add_argument("text", nargs="?", help="A lead, failed approach, constraint or current question")
             notes.add_argument("--file", type=Path, help="Snapshot a UTF-8 text file as researcher context")
@@ -1875,7 +1888,7 @@ def run_command(args, *, return_external_decision=False):
             return
         if args.cmd == "context":
             text = user_context.from_file(args.file) if args.file is not None else args.text
-            receipt = attach_context(root, state, text)
+            receipt = attach_context(root, state, text, attempt=args.attempt)
             if receipt["added"]:
                 save(path, state)
             receipt.update(run=str(root), status=state["status"])
@@ -1972,6 +1985,8 @@ def run_command(args, *, return_external_decision=False):
             print("\nRun status: " + ("awaiting_decision" if involvement.waiting(state) else state["status"]))
             if current:
                 print("\nCurrent checker assessment: " + current["status"] + " — " + current["detail"])
+                if user_context.affects(state, len(state["history"])):
+                    print(user_context.PENDING_REVIEW)
                 if current.get("verifier_scope") == "claim":
                     print("This checker verified a subclaim. The original objective remains open.")
                 if current.get("evidence_sha256"):
@@ -2001,6 +2016,8 @@ def run_command(args, *, return_external_decision=False):
             for i, h in enumerate(state["history"], 1):
                 r, c = h["response"], h["check"]
                 print(f"\n## Attempt {i}\n")
+                if user_context.affects(state, i):
+                    print(user_context.PENDING_REVIEW)
                 print("Candidate source: " + h.get("origin", "not recorded") + "\n")
                 print("**Checker result for the submitted evidence:** " + c["status"] + "\n")
                 print(c["detail"])
@@ -2021,6 +2038,8 @@ def run_command(args, *, return_external_decision=False):
                     print("\nPathway change: " + json.dumps(research["pathway"], ensure_ascii=False))
             for record in state.get("rechecks", []):
                 print(f"\n## Independent recheck of attempt {record['attempt']}\n")
+                if user_context.affects(state, record["attempt"]):
+                    print(user_context.PENDING_REVIEW)
                 print(record["check"]["status"] + " — " + record["check"]["detail"])
                 if statement := record["check"].get("verified_claim"):
                     print("\nRecorded checker statement: " + statement)
@@ -2034,6 +2053,8 @@ def run_command(args, *, return_external_decision=False):
                     if item.get("claim_is_preview"):
                         statement += "…"
                     print(f"\n- Attempt {item['attempt']} ({item['status']}) — {statement}")
+                    if item.get("later_researcher_context"):
+                        print("  " + user_context.PENDING_REVIEW)
                     print(f"  Record: `{item['source']}`")
             return
         elif args.cmd == "equip":
@@ -2063,6 +2084,8 @@ def run_command(args, *, return_external_decision=False):
             state.setdefault("rechecks", []).append(dict(attempt=number, after_attempt=len(state["history"]),
                                                       revision=len(state.get("configuration_history", [])),
                                                       check=result, time=time.time()))
+            if user_context.affects(state, number):
+                result = dict(result, later_researcher_context=True)
             if number != len(state["history"]):
                 # A historical assessment updates this certificate's receipt and ranking.
                 # The latest submission still controls the run status and consultation.
@@ -2119,6 +2142,8 @@ def run_command(args, *, return_external_decision=False):
             result.update(progress_context(root, state, snapshots=snapshots))
             if "latest" in result and args.cmd in {"drive", "next", "status"}:
                 result.setdefault("objective", state["objective"])
+                if user_context.affects(state, len(state["history"])):
+                    result["later_researcher_context"] = True
                 if state["status"] == "exhausted" and (result.get("latest") or {}).get("superseded"):
                     result["next_action"] = "Extend the run by at least one round to apply the new context."
                     result["extend_argv"] = [sys.executable, str(Path(__file__).resolve()), "extend", str(root), "1"]

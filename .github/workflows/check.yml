@@ -34,6 +34,8 @@ jobs:
           python3 -B -S evaluation/golomb-rulers/replay.py
       - name: Open the standalone study application in Chrome
         run: python3 -B -S evaluation/learning-practice/browser_smoke.py
+      - name: Recompute the matched study and rerun all six investigators' submissions
+        run: python3 -B -S evaluation/release-study/replay.py --solvers
       - name: Resume the broader physics investigation after a verified witness
         run: python3 -B -S evaluation/field-research/three-state-relaxation/replay.py --engine . --run "$RUNNER_TEMP/physics-scope"
       - name: Reproduce the field investigations

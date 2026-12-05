@@ -1,0 +1,1 @@
+{"live_research":true,"request_brief":true,"timeout":120,"verifier_scope":"objective","verifier":["python3","-B","verify.py"],"evidence_files":["verify.py","BRIEF.md","array.json","prior-data.json","service-bulletin.json","prior-receipt.json"]}

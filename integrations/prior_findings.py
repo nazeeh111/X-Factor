@@ -5,6 +5,8 @@ import re
 from bisect import bisect_left
 from collections import Counter
 
+from integrations import user_context
+
 WORD = re.compile(r"[^\W_]+")
 STOPWORDS = {
     "a", "an", "the", "of", "on", "to", "for", "and", "in", "is", "what",
@@ -123,6 +125,8 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None)
             shared_objective = query.intersection(WORD.findall(goal.casefold()))
             matches = []
             for number, attempt, check, recheck, retired in checked_attempts(peer):
+                if user_context.affects(peer, number):
+                    continue
                 if retired is not None:
                     # Match on the checker's observations, never on an unchecked proposed method.
                     finding = check["detail"][:800]
@@ -170,7 +174,8 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None)
                     if historical_only and isinstance(attempt["response"].get("request_id"), str):
                         lead["request_id"] = attempt["response"]["request_id"][:200]
                     matches.append((shared, lead))
-            if not historical_only and not matches and shared_objective:
+            if (not historical_only and not matches and shared_objective
+                    and not user_context.affects(peer, len(peer["history"]))):
                 last = peer["history"][-1]
                 number = len(peer["history"])
                 latest = next((r["check"] for r in reversed(peer.get("rechecks", []))
@@ -184,6 +189,8 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None)
                     matches.append((shared_objective, lead))
             if supplementary is not None and not historical_only:
                 for shared, source, record in supplementary(path, peer, query):
+                    if user_context.affects(peer, record["attempt"]):
+                        continue
                     check = record["check"]
                     lead = historical_lead(source, goal, record["attempt"], check["verified_claim"][:800],
                                            check, [], scope=record["scope"],

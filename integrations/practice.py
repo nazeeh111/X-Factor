@@ -11,7 +11,7 @@ import sys
 import uuid
 
 import xfactor
-from integrations import learning
+from integrations import learning, user_context
 
 PRIVATE_DIRECTORY = ".learner-practice"
 SESSION = "session.json"
@@ -68,6 +68,8 @@ def checkpoint(run, claim, selected_attempt=None, legacy_basis=None):
         record = f"claim-checks/{claim}.json"
         data, _ = xfactor.read_claim_receipt(run, claim)
         receipt = xfactor.decode_claim_receipt(state, claim, data)
+        if user_context.affects(state, receipt["attempt"]):
+            raise ValueError(user_context.PENDING_REVIEW)
         if not xfactor.claim_check_current(receipt):
             raise ValueError("The selected supplementary evidence needs rechecking.")
         return basis_for(receipt["attempt"], record, receipt["response"], receipt["check"])
@@ -93,6 +95,8 @@ def checkpoint(run, claim, selected_attempt=None, legacy_basis=None):
             evidence, basis = basis_for(attempt, record, history[attempt - 1]["response"], finding)
             if legacy_basis and basis != legacy_basis:
                 continue
+            if user_context.affects(state, attempt):
+                raise ValueError(user_context.PENDING_REVIEW)
             declared = owner["config"].get("evidence_files", [])
             if (declared and set(declared) != set(finding.get("evidence_sha256", {}))
                     or xfactor.current_evidence(finding, owner).get("needs_recheck")):

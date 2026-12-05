@@ -1,0 +1,41 @@
+{
+  "array": {
+    "choice": [
+      2,
+      4,
+      2,
+      4,
+      0,
+      2,
+      2,
+      1
+    ],
+    "guarantee": 213,
+    "optimal_designs": 2
+  },
+  "calibration": {
+    "count": 244,
+    "minimum": 15,
+    "maximum": 47,
+    "min_witness": [
+      6,
+      5,
+      0,
+      5,
+      6,
+      1,
+      0
+    ],
+    "max_witness": [
+      3,
+      3,
+      5,
+      0,
+      3,
+      5,
+      4
+    ],
+    "old_min_feasible": false,
+    "old_max_feasible": false
+  }
+}

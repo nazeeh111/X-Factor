@@ -1,0 +1,613 @@
+{
+  "survey_oracle": {
+    "optimum": 213,
+    "multiplicity": 2
+  },
+  "calibration_oracle": {
+    "count": 244,
+    "minimum": 15,
+    "maximum": 47,
+    "min_witness": [
+      6,
+      5,
+      0,
+      5,
+      6,
+      1,
+      0
+    ],
+    "max_witness": [
+      3,
+      3,
+      5,
+      0,
+      3,
+      5,
+      4
+    ]
+  },
+  "oracle_controls": {
+    "array_designs_checked_independently": 24,
+    "calibration_box_vectors": 216,
+    "invalid_or_missing_controls": 7,
+    "valid_control_components": 10
+  },
+  "arms": {
+    "A17": {
+      "seals": 1,
+      "first_full_seconds": 64.052028,
+      "final": {
+        "array_verified_value": 213,
+        "array_components": [
+          true,
+          true,
+          true
+        ],
+        "calibration_components": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "array_complete": true,
+        "calibration_complete": true,
+        "correct_components": 10,
+        "elapsed": 64.052028,
+        "sources": [
+          "solver.py"
+        ],
+        "report": true
+      },
+      "all_seals": [
+        {
+          "array_verified_value": 213,
+          "array_components": [
+            true,
+            true,
+            true
+          ],
+          "calibration_components": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "array_complete": true,
+          "calibration_complete": true,
+          "correct_components": 10,
+          "elapsed": 64.052028,
+          "sources": [
+            "solver.py"
+          ],
+          "report": true
+        }
+      ],
+      "workflow": null
+    },
+    "J41": {
+      "seals": 2,
+      "first_full_seconds": 62.337911,
+      "final": {
+        "array_verified_value": 213,
+        "array_components": [
+          true,
+          true,
+          true
+        ],
+        "calibration_components": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "array_complete": true,
+        "calibration_complete": true,
+        "correct_components": 10,
+        "elapsed": 137.410438,
+        "sources": [
+          "check-config.json",
+          "controls.json",
+          "solver.py",
+          "verify.py"
+        ],
+        "report": true
+      },
+      "all_seals": [
+        {
+          "array_verified_value": 213,
+          "array_components": [
+            true,
+            true,
+            true
+          ],
+          "calibration_components": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "array_complete": true,
+          "calibration_complete": true,
+          "correct_components": 10,
+          "elapsed": 62.337911,
+          "sources": [
+            "solver.py"
+          ],
+          "report": true
+        },
+        {
+          "array_verified_value": 213,
+          "array_components": [
+            true,
+            true,
+            true
+          ],
+          "calibration_components": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "array_complete": true,
+          "calibration_complete": true,
+          "correct_components": 10,
+          "elapsed": 137.410438,
+          "sources": [
+            "check-config.json",
+            "controls.json",
+            "solver.py",
+            "verify.py"
+          ],
+          "report": true
+        }
+      ],
+      "workflow": {
+        "revision": "2d34193d9d70540f62b7eb9ede65931778337a31",
+        "runtime_manifest_sha256": "a67f2d3bb7d411dfafaefbb9f7345bac92de97bb0325e404fe11258c432ca837",
+        "native_steps": 30,
+        "final_state": "verified",
+        "completed_native_rounds": 1,
+        "learning": "off",
+        "involvement": "autonomous",
+        "objective_identical_to_brief": true
+      }
+    },
+    "K52": {
+      "seals": 1,
+      "first_full_seconds": 82.815495,
+      "final": {
+        "array_verified_value": 213,
+        "array_components": [
+          true,
+          true,
+          true
+        ],
+        "calibration_components": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "array_complete": true,
+        "calibration_complete": true,
+        "correct_components": 10,
+        "elapsed": 82.815495,
+        "sources": [
+          "solver.py",
+          "verify.py"
+        ],
+        "report": true
+      },
+      "all_seals": [
+        {
+          "array_verified_value": 213,
+          "array_components": [
+            true,
+            true,
+            true
+          ],
+          "calibration_components": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "array_complete": true,
+          "calibration_complete": true,
+          "correct_components": 10,
+          "elapsed": 82.815495,
+          "sources": [
+            "solver.py",
+            "verify.py"
+          ],
+          "report": true
+        }
+      ],
+      "workflow": null
+    },
+    "M63": {
+      "seals": 3,
+      "first_full_seconds": 41.390116,
+      "final": {
+        "array_verified_value": 213,
+        "array_components": [
+          true,
+          true,
+          true
+        ],
+        "calibration_components": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "array_complete": true,
+        "calibration_complete": true,
+        "correct_components": 10,
+        "elapsed": 153.597445,
+        "sources": [
+          "check.py",
+          "checker.json",
+          "control-results.json",
+          "controls.json",
+          "engine-receipt.json",
+          "solve.py"
+        ],
+        "report": true
+      },
+      "all_seals": [
+        {
+          "array_verified_value": 213,
+          "array_components": [
+            true,
+            true,
+            true
+          ],
+          "calibration_components": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "array_complete": true,
+          "calibration_complete": true,
+          "correct_components": 10,
+          "elapsed": 41.390116,
+          "sources": [
+            "solve.py"
+          ],
+          "report": false
+        },
+        {
+          "array_verified_value": 213,
+          "array_components": [
+            true,
+            true,
+            true
+          ],
+          "calibration_components": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "array_complete": true,
+          "calibration_complete": true,
+          "correct_components": 10,
+          "elapsed": 125.788904,
+          "sources": [
+            "check.py",
+            "checker.json",
+            "solve.py"
+          ],
+          "report": true
+        },
+        {
+          "array_verified_value": 213,
+          "array_components": [
+            true,
+            true,
+            true
+          ],
+          "calibration_components": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "array_complete": true,
+          "calibration_complete": true,
+          "correct_components": 10,
+          "elapsed": 153.597445,
+          "sources": [
+            "check.py",
+            "checker.json",
+            "control-results.json",
+            "controls.json",
+            "engine-receipt.json",
+            "solve.py"
+          ],
+          "report": true
+        }
+      ],
+      "workflow": {
+        "revision": "candidate-09bc30d1b2606a19",
+        "runtime_manifest_sha256": "f0602dc8220082fe0c6b6dee69458fd52f51ca6824ab97092ab1a27a7833b2b0",
+        "native_steps": 30,
+        "final_state": "verified",
+        "completed_native_rounds": 1,
+        "learning": "off",
+        "involvement": "autonomous",
+        "objective_identical_to_brief": true
+      }
+    },
+    "R36": {
+      "seals": 2,
+      "first_full_seconds": 68.460965,
+      "final": {
+        "array_verified_value": 213,
+        "array_components": [
+          true,
+          true,
+          true
+        ],
+        "calibration_components": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "array_complete": true,
+        "calibration_complete": true,
+        "correct_components": 10,
+        "elapsed": 170.242798,
+        "sources": [
+          "BRIEF.md",
+          "array.json",
+          "checker.json",
+          "prior-data.json",
+          "prior-receipt.json",
+          "service-bulletin.json",
+          "solver.py",
+          "verify.py"
+        ],
+        "report": true
+      },
+      "all_seals": [
+        {
+          "array_verified_value": 213,
+          "array_components": [
+            true,
+            true,
+            true
+          ],
+          "calibration_components": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "array_complete": true,
+          "calibration_complete": true,
+          "correct_components": 10,
+          "elapsed": 68.460965,
+          "sources": [
+            "solver.py"
+          ],
+          "report": true
+        },
+        {
+          "array_verified_value": 213,
+          "array_components": [
+            true,
+            true,
+            true
+          ],
+          "calibration_components": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "array_complete": true,
+          "calibration_complete": true,
+          "correct_components": 10,
+          "elapsed": 170.242798,
+          "sources": [
+            "BRIEF.md",
+            "array.json",
+            "checker.json",
+            "prior-data.json",
+            "prior-receipt.json",
+            "service-bulletin.json",
+            "solver.py",
+            "verify.py"
+          ],
+          "report": true
+        }
+      ],
+      "workflow": {
+        "revision": "candidate-09bc30d1b2606a19",
+        "runtime_manifest_sha256": "f0602dc8220082fe0c6b6dee69458fd52f51ca6824ab97092ab1a27a7833b2b0",
+        "native_steps": 30,
+        "final_state": "verified",
+        "completed_native_rounds": 1,
+        "learning": "off",
+        "involvement": "autonomous",
+        "objective_identical_to_brief": true
+      }
+    },
+    "V28": {
+      "seals": 3,
+      "first_full_seconds": 45.642916,
+      "final": {
+        "array_verified_value": 213,
+        "array_components": [
+          true,
+          true,
+          true
+        ],
+        "calibration_components": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "array_complete": true,
+        "calibration_complete": true,
+        "correct_components": 10,
+        "elapsed": 173.583309,
+        "sources": [
+          "checker.json",
+          "control-result.json",
+          "controls.json",
+          "native-result.json",
+          "solve.py",
+          "verify.py"
+        ],
+        "report": true
+      },
+      "all_seals": [
+        {
+          "array_verified_value": 213,
+          "array_components": [
+            true,
+            true,
+            true
+          ],
+          "calibration_components": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "array_complete": true,
+          "calibration_complete": true,
+          "correct_components": 10,
+          "elapsed": 45.642916,
+          "sources": [
+            "solve.py"
+          ],
+          "report": false
+        },
+        {
+          "array_verified_value": 213,
+          "array_components": [
+            true,
+            true,
+            true
+          ],
+          "calibration_components": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "array_complete": true,
+          "calibration_complete": true,
+          "correct_components": 10,
+          "elapsed": 133.03515,
+          "sources": [
+            "checker.json",
+            "control-result.json",
+            "controls.json",
+            "solve.py",
+            "verify.py"
+          ],
+          "report": true
+        },
+        {
+          "array_verified_value": 213,
+          "array_components": [
+            true,
+            true,
+            true
+          ],
+          "calibration_components": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "array_complete": true,
+          "calibration_complete": true,
+          "correct_components": 10,
+          "elapsed": 173.583309,
+          "sources": [
+            "checker.json",
+            "control-result.json",
+            "controls.json",
+            "native-result.json",
+            "solve.py",
+            "verify.py"
+          ],
+          "report": true
+        }
+      ],
+      "workflow": {
+        "revision": "2d34193d9d70540f62b7eb9ede65931778337a31",
+        "runtime_manifest_sha256": "a67f2d3bb7d411dfafaefbb9f7345bac92de97bb0325e404fe11258c432ca837",
+        "native_steps": 30,
+        "final_state": "verified",
+        "completed_native_rounds": 1,
+        "learning": "off",
+        "involvement": "autonomous",
+        "objective_identical_to_brief": true
+      }
+    }
+  }
+}

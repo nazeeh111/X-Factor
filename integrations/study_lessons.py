@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 
 import xfactor
-from integrations import learning, practice
+from integrations import learning, practice, user_context
 
 DAY = 24 * 60 * 60
 
@@ -22,10 +22,9 @@ def catalog(run):
     cards, blocked = {}, []
     snapshots = {}
     saved = xfactor.attempt_checks(state)
-    latest_note = max((item["after_attempt"] for item in state.get("user_context", [])), default=-1)
 
     def add(key, label, attempt, record, check, response, scope, comparison=None):
-        if attempt <= latest_note:
+        if user_context.affects(state, attempt):
             blocked.append(
                 (
                     label,
