@@ -541,7 +541,7 @@ def context(root, state):
                                            (check.get("verified_claim") or check["detail"])[:800], check, sources)
                 else:
                     lead = dict(objective=peer["objective"][:500], prior_claim=h["response"]["claim"][:800],
-                                evidence=check, sources=sources, record=str(path))
+                                evidence=research_check(check), sources=sources, record=str(path))
                 found.append((score, str(path), lead))
         except (ValueError, KeyError, TypeError, OSError):
             continue
@@ -681,18 +681,26 @@ def run_capability(root, state, request, name, spec, query):
     return returned(observation)
 
 
+def research_check(check):
+    """Leave the checker's optional teaching text in the source record."""
+    if "worked_example" in check:
+        return {key: value for key, value in check.items() if key != "worked_example"}
+    return check
+
+
 def unchanged_finding(previous, current):
     limited = current["status"] in {"partial", "conditional"} or current.get("verifier_scope") == "claim"
     if (not limited or current["status"] != previous["status"]
             or current.get("needs_recheck") or previous.get("needs_recheck")):
         return False
     if not current.get("verified_claim"):
-        return same_json(current, previous)
+        return same_json(research_check(current), research_check(previous))
     return same_json(scientific_fields(previous), scientific_fields(current))
 
 
 def scientific_fields(check):
     fields = dict(check)
+    fields.pop("worked_example", None)
     if check.get("verified_claim"):
         fields.pop("detail", None)
     metric = checked_metric(check)
@@ -914,7 +922,7 @@ def recent_checks(state, saved_check=None, snapshots=None):
         saved, owner = saved_check(attempt)
         check = effective_attempt_check(state, attempt, saved, owner, snapshots)
         item = dict(strategy=response["strategy"], claim=response["claim"][:1000],
-                    check=observations.project(entry, check, attempt, latest),
+                    check=observations.project(entry, research_check(check), attempt, latest),
                     next_action=response.get("next_action"))
         if check.get("needs_recheck") and (owner is not state or (latest and saved.get("status") == "unresolved")):
             item["historical_check"] = observations.assessment_preview(observations.assessment(saved))
@@ -1012,7 +1020,8 @@ def outdated_packet(state, recorded):
     recent, earlier, retained, progress, reframe, previous_decision = recorded
     previous = packet.get("previous", [])
     prior = state.get("preflight", {}).get("check")
-    if prior and "prior_recheck" in packet and packet["prior_recheck"]["check"] != current_evidence(prior, state):
+    if (prior and "prior_recheck" in packet
+            and research_check(packet["prior_recheck"]["check"]) != research_check(current_evidence(prior, state))):
         return True
     return (packet.get("user_context") != user_context.project(state)
             or research_policy.pending_expired(packet)
@@ -1021,7 +1030,7 @@ def outdated_packet(state, recorded):
             or packet.get("reconsidered_decision") != involvement.reconsidered_for_next_packet(state)
             or packet.get("operator_decision") != involvement.answer_for_next_packet(state)
             or packet.get("previous_operator_decision") != previous_decision
-            or [(r["check"], r.get("revised_from"), r.get("historical_check")) for r in previous]
+            or [(research_check(r["check"]), r.get("revised_from"), r.get("historical_check")) for r in previous]
             != [(r["check"], r.get("revised_from"), r.get("historical_check")) for r in recent]
             or any(packet.get(key) != progress.get(key) for key in ("checked_progress", "recheck_candidate"))
             or packet.get("reframe", {}).get("attempts") != reframe
@@ -1052,20 +1061,20 @@ def prompt(root, state):
     scoped["related"] = context(root, state)
     prior = state.get("preflight", {})
     if prior.get("check") and any(peer_records(root, state, local_only=True, selected=Path(prior["source"]))):
-        scoped["prior_recheck"] = {"source": prior["source"], "check": current_evidence(prior["check"], state)}
+        scoped["prior_recheck"] = {"source": prior["source"],
+                                   "check": research_check(current_evidence(prior["check"], state))}
     history = state["history"]
     if state["pending"] and not refreshing:
         packet = dict(state["pending"], **scoped)
         if "prior_recheck" not in scoped:
             packet.pop("prior_recheck", None)
         # A checkpointed response keeps its request ID while its verifier retries.
-        if (root / "response.json").exists():
-            if not previous_decision:
-                packet.pop("previous_operator_decision", None)
-            packet["previous"] = recent
-            if live:
-                for attempt, entry in enumerate(recent, max(1, len(history) - 3)):
-                    entry["attempt"] = attempt
+        if (root / "response.json").exists() and not previous_decision:
+            packet.pop("previous_operator_decision", None)
+        packet["previous"] = recent
+        if live:
+            for attempt, entry in enumerate(recent, max(1, len(history) - 3)):
+                entry["attempt"] = attempt
         packet.pop("checked_progress", None)
         packet.pop("recheck_candidate", None)
         packet.update(progress)

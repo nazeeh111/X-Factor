@@ -174,13 +174,19 @@ def review_packet(path, snapshot, state, draft=None, claim=None, evidence_first=
     if evidence_first and draft is not None:
         raise ValueError("--evidence-first and --draft cannot be combined")
     if claim is None:
-        history = state["history"]
-        response = history[-1]["response"] if history else {}
+        attempt, check = xfactor.handoff_assessment(state)
+        response = state["history"][attempt - 1]["response"] if attempt else {}
         if not response.get("claim") or response.get("certificate") is None:
             raise ValueError("a committed candidate with a proposition and certificate is required")
         files = state["config"].get("evidence_files", [])
         root = xfactor.verification_root(state)
-        recorded = (xfactor.recorded_check(state) or {}).get("evidence_sha256")
+        if check.get("needs_recheck"):
+            raise ValueError("review inputs are missing or changed; recheck the selected candidate")
+        # A superseded check is represented by a synthetic assessment. Do not pair
+        # the old certificate with the new configuration's inputs until rechecked.
+        if not any(check is saved for _, saved in xfactor.check_timeline(state, attempt)):
+            raise ValueError(f"recheck attempt {attempt} under the selected configuration before review")
+        recorded = check.get("evidence_sha256")
         packet = {
             "objective": state["objective"],
             "proposition": response["claim"],

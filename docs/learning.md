@@ -58,4 +58,4 @@ In a separate synthetic replay, the checked sum changes from 9 to 12 when one ro
 
 The synthetic signed-pulse field test follows a rounding misconception through prerequisite work and an uncued transfer. It compares the manuscript and other research exports while answers are saved privately. [Signed-pulse field test and replay](../evaluation/learning-practice/README.md)
 
-When a trusted checker supplies a short `worked_example`, revealing the answer can show the intermediate calculation and link to its record. In a blinded two-question trial, the earlier and revised lessons both achieved full model-reader scores. [Trial and limits](../evaluation/learning-practice/ambiguous-answers/README.md)
+When a trusted checker supplies a short `worked_example`, revealing the answer can show the intermediate calculation and link to its record. The raw verifier record also contains that explanation; ordinary research history excludes it from the next model request. In a blinded two-question trial, the earlier and revised lessons both achieved full model-reader scores. [Trial and limits](../evaluation/learning-practice/ambiguous-answers/README.md)

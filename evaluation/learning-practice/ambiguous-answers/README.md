@@ -1,6 +1,6 @@
 # Explaining a checked result
 
-We tested three distinct behaviors: how an optional tutor handles an ambiguous reply, whether a reader can trace a certificate, and whether a proposed explanation still applies when an input changes.
+We tested how an optional tutor handles an ambiguous reply, whether a reader can trace a certificate, and whether a proposed explanation still applies when an input changes.
 
 **Private practice.** Two scripted learners gave the same initial answer to the same route question. The host asked one clarifying question. One reply supplied the missing lower-bound argument and continued to a transfer exercise. The other confirmed a misconception and continued to prerequisite practice. The CLI rejected stale replies, resumed the correct question, and kept both answers out of the research record. The host selected the branch. This tests the dialogue and its record keeping.
 
