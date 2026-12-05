@@ -7,6 +7,7 @@ import argparse
 import fcntl
 import json
 import os
+import shlex
 from pathlib import Path
 import stat
 import sys
@@ -16,11 +17,12 @@ ENGINE = Path(__file__).resolve().parents[1]
 if not __package__:
     sys.path.insert(0, str(ENGINE))
 
-from integrations import involvement, knowledge, learning
+from integrations import involvement, knowledge, learning, stack_tools
 
 SKILL = Path(".agents", "skills", "x-factor")
 HOST_SKILLS = {"codex": SKILL, "opencode": SKILL, "claude-code": Path(".claude", "skills", "x-factor")}
 PREFERENCES = Path(".x-factor", "preferences.json")
+STACK_OFFER = Path(".x-factor", "stack-tools.json")
 MODES = {"learning": learning.MODES, "involvement": involvement.MODES}
 QUESTIONS = {
     "learning": ("How would you like to learn during research?",
@@ -357,6 +359,73 @@ def setup_project(project, *, learning=None, involvement=None, interactive=False
     return chosen
 
 
+def ask_stack_tools():
+    print("Would you like any project skills from Stack+, the wider AI toolkit?", file=sys.stderr)
+    numbers = {}
+    for index, (name, label) in enumerate(stack_tools.CHOICES.items(), 1):
+        numbers[str(index)] = name
+        print(f"  {index}. {label} ({name})", file=sys.stderr)
+    while True:
+        print("Choose numbers or names, separated by commas. Press Enter to skip: ",
+              end="", file=sys.stderr, flush=True)
+        try:
+            answer = input().strip().casefold()
+        except EOFError:
+            return None
+        if answer in ("", "none", "skip", "no"):
+            return []
+        if answer == "all":
+            return list(stack_tools.CHOICES)
+        items = [numbers.get(word, word) for word in answer.replace(",", " ").split()]
+        if items and all(item in stack_tools.CHOICES for item in items):
+            return list(dict.fromkeys(items))
+        print("Choose a listed skill, all, or skip.", file=sys.stderr)
+
+
+def setup_stack_tools(project, folder, names, interactive):
+    marker = project / STACK_OFFER
+    directory = os.open(project, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fcntl.flock(directory, fcntl.LOCK_EX)
+        local_directory(marker.parent)
+        try:
+            fd = os.open(marker, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        except FileNotFoundError:
+            answered = False
+        else:
+            with os.fdopen(fd, "rb") as source:
+                if not stat.S_ISREG(os.fstat(source.fileno()).st_mode):
+                    raise ValueError(f"{marker} must be a local regular file.")
+                if json.loads(source.read(256)) != {"version": 1, "answered": True} or source.read(1):
+                    raise ValueError(f"Unrecognized Stack+ setup record at {marker}.")
+            answered = True
+        if names is None and interactive and not answered:
+            names = ask_stack_tools()
+        if names is None:
+            return {"stack_offer_answered": answered, "stack_tools": []}
+        selected = list(dict.fromkeys(names))
+        paths = []
+        if selected and selected != ["none"]:
+            try:
+                paths = stack_tools.install(project, folder, selected)
+            except (OSError, ValueError) as error:
+                args = [str(ENGINE / "research"), "--setup", "--project", str(project), "--skills-dir", str(folder)]
+                for name in selected:
+                    args.extend(["--stack-tool", name])
+                raise ValueError(f"X Factor is ready. Stack+ installation did not finish. {error}\n"
+                                 f"Retry with {shlex.join(args)}") from error
+        if not answered:
+            with NamedTemporaryFile(dir=marker.parent, mode="w", encoding="utf-8") as out:
+                json.dump({"version": 1, "answered": True}, out)
+                out.write("\n")
+                out.flush()
+                os.fsync(out.fileno())
+                os.link(out.name, marker)
+        return {"stack_offer_answered": True, "stack_tools": paths}
+    finally:
+        os.close(directory)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, help="Existing project directory (default: nearest project or current directory)")
@@ -373,19 +442,25 @@ def main():
     parser.add_argument("--knowledge", choices=ADVANCED_MODES["knowledge"], help="Scope of prior investigations to consult")
     parser.add_argument("--knowledge-project", dest="knowledge_projects", action="append", metavar="PATH",
                         help="Project directory to authorize for reading (repeat per directory, relative to the setup project)")
+    parser.add_argument("--stack-tool", action="append", choices=["none", *stack_tools.CHOICES],
+                        help="Add a Stack+ skill to this project (repeat to select several), or choose none")
     args = parser.parse_args()
+    if args.stack_tool and "none" in args.stack_tool and set(args.stack_tool) != {"none"}:
+        parser.error("Choose individual --stack-tool skills or none.")
     project = args.project or preference_root(Path.cwd()) or Path.cwd()
     folder = HOST_SKILLS[args.host].parent if args.host else args.skills_dir
+    interactive = sys.stdin.isatty() and sys.stderr.isatty()
     try:
         chosen = setup_project(project, learning=args.learning, involvement=args.involvement,
-                               interactive=sys.stdin.isatty() and sys.stderr.isatty(), skills_dir=folder,
+                               interactive=interactive, skills_dir=folder,
                                customize=args.customize, effort=args.effort, max_rounds=args.max_rounds,
                                follow_up=args.follow_up, knowledge=args.knowledge, knowledge_projects=args.knowledge_projects)
+        extras = setup_stack_tools(project.resolve(), folder, args.stack_tool, interactive)
     except (EOFError, KeyboardInterrupt):
         parser.exit(1, "Setup stopped. Run setup again when you are ready.\n")
     except (OSError, ValueError) as error:
         parser.exit(1, f"Setup failed. {error}\n")
-    print(json.dumps({"project": str(project.resolve()), "skill": str(Path(folder) / SKILL.name), **chosen}, indent=2))
+    print(json.dumps({"project": str(project.resolve()), "skill": str(Path(folder) / SKILL.name), **chosen, **extras}, indent=2))
 
 
 if __name__ == "__main__":

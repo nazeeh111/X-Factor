@@ -2,7 +2,9 @@
 
 ## Set up X Factor in a project
 
-To install from the public repository, give the repository URL to your coding host and ask it to install X Factor in the current project. Before running setup for someone in chat, check the existing project preferences. Ask only about missing preferences. Ask when they want explanations and how involved they want to be in the research. Pass their choices to setup in the same call. For a new project, place the checkout at `.x-factor/engine` so the terminal invocation below works. [X Factor repository](https://github.com/nazeeh111/X-Factor)
+Give the repository URL to your coding host and ask it to install X Factor in the current project. For a new project, place the checkout at `.x-factor/engine`. [X Factor repository](https://github.com/nazeeh111/X-Factor)
+
+**Installing for someone in chat?** Read their project preferences first. Ask only for missing choices about explanations and involvement. If `.x-factor/stack-tools.json` is absent, ask “Would you like any Stack+ skills for this project?” Offer the choices below and let them pick several. Pass their answers to setup in one call. Use `--stack-tool none` for an explicit skip. Leave the flag out if there’s no one to ask.
 
 ```sh
 mkdir -p .x-factor
@@ -18,7 +20,7 @@ For an offline setup with a trusted checkout already available, run its local se
 python3 /path/to/X-Factor/integrations/setup.py --project /path/to/project
 ```
 
-The first terminal setup asks two questions. You can enter a number, the displayed choice, or its mode name.
+The first terminal setup asks for two research preferences. You can enter a number, the displayed choice, or its mode name.
 
 - **When do you want explanations?** Choose just the result (`off`), as we go (`throughout`), at the end (`end`), or both (`both`).
 - **How involved would you like to be?** Let X Factor work independently (`autonomous`), send you progress updates (`updates`), or send updates and ask when it needs you to choose (`consult`).
@@ -31,7 +33,27 @@ Unattended setup defaults to `off` and `autonomous`. A host that has already col
 python3 .x-factor/engine/integrations/setup.py --project . --learning end --involvement updates
 ```
 
-The first interactive investigation also asks both questions and saves the answers in `.x-factor/preferences.json`. From a subdirectory, setup and new runs use the nearest existing X Factor profile, registered project or Git worktree. A nested Git project has its own settings. With no project marker, your working directory becomes the project. In the home directory or filesystem root, use `--setup --project PATH` to choose where to save defaults. One-run flags take precedence over saved choices. When a run supplies a preference flag, any unspecified choice uses its saved value or the default. Unattended runs use the same fallback. Both leave a new profile uninitialized until interactive first use or explicit setup. Ending input during first-use questions cancels the launch before saving a profile. Setup reports the skill path it registered. Rerun setup without the preference flags to keep the saved choices and recognize an existing registration of the same checkout. To update preferences offline, run setup from that checkout again with the flag for the choice you want to change. Existing project instructions, other skills, and active runs retain their settings. If the skill name is already occupied or a preferences file uses an unsupported schema, inspect the existing entry before retrying.
+### Optional Stack+ skills
+
+Choose any of the following skills during installation, or press Enter to skip.
+
+| Choose this if you want to… | Skill |
+| --- | --- |
+| Find a fresh approach when an idea stalls | `creative-reframing` |
+| Look up documentation for an unfamiliar public repository | `repository-docs` |
+| Make a GitHub repository easier for others to use | `repo-presentation` |
+
+An accepted selection downloads the complete skill from a pinned Stack+ revision into this project's skill directory. It includes its license and supporting files. Git and access to the source are required for the initial download. You can add skills later by repeating the flag, including when you skipped the original offer.
+
+```sh
+./.x-factor/engine/research --setup --stack-tool creative-reframing --stack-tool repository-docs
+```
+
+Open the returned skill paths to inspect what was installed. Select a skill by name in a host that reads that directory. For the rest of the library, browse the [Stack+ catalog](https://github.com/nazeeh111/Stack-Plus/blob/main/docs/stackplus-selections.md#choose-and-stage-one-method).
+
+### Saved preferences
+
+The first interactive investigation also asks both research preference questions and saves the answers in `.x-factor/preferences.json`. From a subdirectory, setup and new runs use the nearest existing X Factor profile, registered project or Git worktree. A nested Git project has its own settings. With no project marker, your working directory becomes the project. In the home directory or filesystem root, use `--setup --project PATH` to choose where to save defaults. One-run flags take precedence over saved choices. When a run supplies a preference flag, any unspecified choice uses its saved value or the default. Unattended runs use the same fallback. Both leave a new profile uninitialized until interactive first use or explicit setup. Ending input during first-use questions cancels the launch before saving a profile. Setup reports the skill path it registered. Rerun setup without the preference flags to keep the saved choices and recognize an existing registration of the same checkout. To update preferences offline, run setup from that checkout again with the flag for the choice you want to change. Existing project instructions, other skills, and active runs retain their settings. If the skill name is already occupied or a preferences file uses an unsupported schema, inspect the existing entry before retrying.
 
 Project setup verifies the local registration and saves your choices. To run research with live inference, use the active model in your coding host or supply a working model command below. Model access and authentication come from that existing setup.
 
