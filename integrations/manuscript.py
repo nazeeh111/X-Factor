@@ -252,7 +252,7 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
     if prior_attempts:
         prior_findings = []
         for attempt in sorted(set(prior_attempts)):
-            if primary_attempt is None or not 1 <= attempt < primary_attempt:
+            if not 1 <= attempt < len(history):
                 raise ValueError("Select an earlier checked candidate by its attempt number.")
             timeline = xfactor.check_timeline(state, attempt)
             latest_locator, latest_check = timeline[-1]
