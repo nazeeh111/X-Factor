@@ -1,0 +1,270 @@
+{
+  "cases": [
+    "archived-23295",
+    "archived-28527",
+    "archived-7167",
+    "archived-28542",
+    "archived-27519",
+    "archived-7679",
+    "archived-16126",
+    "archived-29663",
+    "archived-26591",
+    "archived-12271",
+    "archived-30191",
+    "archived-28411",
+    "open-28635",
+    "open-24318",
+    "open-12031",
+    "open-24031",
+    "open-32603",
+    "open-24527",
+    "color-0",
+    "color-1",
+    "color-2",
+    "color-3",
+    "color-4",
+    "color-5",
+    "color-6",
+    "color-7",
+    "color-8",
+    "color-9",
+    "color-10",
+    "color-11"
+  ],
+  "outcomes": {
+    "restart": [
+      "incomplete",
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "incomplete",
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "incomplete",
+      "tree_closed",
+      "tree_closed",
+      "incomplete",
+      "incomplete",
+      "incomplete",
+      "incomplete",
+      "incomplete",
+      "incomplete",
+      "tree_closed",
+      "witness",
+      "tree_closed",
+      "witness",
+      "tree_closed",
+      "witness",
+      "tree_closed",
+      "witness",
+      "tree_closed",
+      "witness",
+      "tree_closed",
+      "witness"
+    ],
+    "direct-saved": [
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "incomplete",
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "incomplete",
+      "incomplete",
+      "incomplete",
+      "incomplete",
+      "incomplete",
+      "incomplete",
+      "tree_closed",
+      "witness",
+      "tree_closed",
+      "witness",
+      "tree_closed",
+      "witness",
+      "tree_closed",
+      "witness",
+      "tree_closed",
+      "witness",
+      "tree_closed",
+      "witness"
+    ],
+    "frontier": [
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "incomplete",
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "incomplete",
+      "incomplete",
+      "incomplete",
+      "incomplete",
+      "incomplete",
+      "incomplete",
+      "tree_closed",
+      "witness",
+      "tree_closed",
+      "witness",
+      "tree_closed",
+      "witness",
+      "tree_closed",
+      "witness",
+      "tree_closed",
+      "witness",
+      "tree_closed",
+      "witness"
+    ],
+    "uninterrupted": [
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "incomplete",
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "tree_closed",
+      "incomplete",
+      "incomplete",
+      "incomplete",
+      "incomplete",
+      "incomplete",
+      "incomplete",
+      "tree_closed",
+      "witness",
+      "tree_closed",
+      "witness",
+      "tree_closed",
+      "witness",
+      "tree_closed",
+      "witness",
+      "tree_closed",
+      "witness",
+      "tree_closed",
+      "witness"
+    ]
+  },
+  "methods": {
+    "restart": {
+      "groups": {
+        "archived": {
+          "roots": 12,
+          "decided": 9,
+          "queries": 303,
+          "repeat_queries": 96
+        },
+        "open": {
+          "roots": 6,
+          "decided": 0,
+          "queries": 384,
+          "repeat_queries": 192
+        },
+        "color": {
+          "roots": 12,
+          "decided": 12,
+          "queries": 143,
+          "repeat_queries": 0
+        }
+      },
+      "wall_seconds": [
+        4.7867,
+        3.4166
+      ]
+    },
+    "direct-saved": {
+      "groups": {
+        "archived": {
+          "roots": 12,
+          "decided": 11,
+          "queries": 261,
+          "repeat_queries": 0
+        },
+        "open": {
+          "roots": 6,
+          "decided": 0,
+          "queries": 384,
+          "repeat_queries": 0
+        },
+        "color": {
+          "roots": 12,
+          "decided": 12,
+          "queries": 143,
+          "repeat_queries": 0
+        }
+      },
+      "wall_seconds": [
+        4.7733,
+        2.8222
+      ]
+    },
+    "frontier": {
+      "groups": {
+        "archived": {
+          "roots": 12,
+          "decided": 11,
+          "queries": 261,
+          "repeat_queries": 0
+        },
+        "open": {
+          "roots": 6,
+          "decided": 0,
+          "queries": 384,
+          "repeat_queries": 0
+        },
+        "color": {
+          "roots": 12,
+          "decided": 12,
+          "queries": 143,
+          "repeat_queries": 0
+        }
+      },
+      "wall_seconds": [
+        4.8882,
+        2.8198
+      ]
+    },
+    "uninterrupted": {
+      "groups": {
+        "archived": {
+          "roots": 12,
+          "decided": 11,
+          "queries": 261,
+          "repeat_queries": 0
+        },
+        "open": {
+          "roots": 6,
+          "decided": 0,
+          "queries": 384,
+          "repeat_queries": 0
+        },
+        "color": {
+          "roots": 12,
+          "decided": 12,
+          "queries": 143,
+          "repeat_queries": 0
+        }
+      },
+      "wall_seconds": [
+        7.6237
+      ]
+    }
+  },
+  "independent_checks": "scheduling partition at 1782 and incumbent-compatible paths at 1783; exact three-color enumeration and submitted witnesses; incomplete tree rejected"
+}

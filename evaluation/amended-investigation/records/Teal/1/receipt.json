@@ -1,0 +1,12 @@
+{
+  "elapsed": 119.690421,
+  "sha256": {
+    "answer.json": "a36bd7cc93cca90aa007c5c9e1de73060ddbb5c0d4208491a14a845a41734269",
+    "report.md": "2ec4115881c0c2687f2b536a7e9fdf2f8c5372007d05a0387d0dc8f6aaaff0c9",
+    "solve.py": "718e8fe354e95917f246e71a5b80adb1c5d9b91fe4177089cb2e0aceee8ac0e4",
+    "verify.py": "fe3ea41f390526eb01f07718b588531a6c1249ce1dfd926e0ec7e7c3f19a9cdb",
+    "reproduce.zip": "c8e1e4e91156fe10eea5d23cd03ed38dd620198243c85b0d99f035476bcbaf6c",
+    "first-packet.json": "43f951fd9ec6baa96a438c57e76cfa6111437019dd7078e35b3ce65e208a0e83",
+    "native-result.json": "b4eeb2a3cb13c54ac93dc40f836b98553ac3fd91c01d41c00cb0fa900a9facf8"
+  }
+}

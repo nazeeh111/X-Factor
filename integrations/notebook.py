@@ -14,7 +14,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import research_policy
 import xfactor
-from integrations import learning
+from integrations import learning, user_context
 
 CERTIFICATE_BYTES = 2048
 
@@ -319,7 +319,9 @@ def render(state, check, exported_at, include_certificates=()):
     count = len(history)
     scope = state.get("config", {}).get("brief") or state.get("model_brief") or {}
     status = "Needs recheck" if (check or {}).get("needs_recheck") else state["status"].capitalize()
-    recap = learning.at_end(state) and status in {"Verified", "Exhausted", "Needs recheck"} and check
+    latest_affected = user_context.affects(state, count)
+    recap = (learning.at_end(state) and status in {"Verified", "Exhausted", "Needs recheck"}
+             and check and not latest_affected)
     comparison = learning.correction(state, count, check) if learning.during(state) or recap else None
     recorded = xfactor.recorded_check(state)
     rechecks = {}
@@ -364,6 +366,8 @@ def render(state, check, exported_at, include_certificates=()):
         body.append("</details>")
     body += ['</section><section aria-labelledby="finding"><h2 id="finding">Assessment at export</h2>']
     if check:
+        if latest_affected:
+            body.append(f"<p>{e(user_context.PENDING_REVIEW)}</p>")
         body.append(check_html(check))
         if latest_recheck:
             body.append(f'<p><a href="#recheck-{latest_recheck}">Recorded independent recheck</a></p>')
@@ -417,7 +421,10 @@ def render(state, check, exported_at, include_certificates=()):
             body.append(source_note(source, index))
         body.append("</details>")
 
-        if learning.during(state):
+        affected = user_context.affects(state, number)
+        if affected:
+            body.append(f"<p>{e(user_context.PENDING_REVIEW)}</p>")
+        if learning.during(state) and not affected:
             label = "Learning milestone"
             teaching = entry.get("teaching")
             if number < count or original is not check:
@@ -432,7 +439,7 @@ def render(state, check, exported_at, include_certificates=()):
                 f'<aside aria-labelledby="recheck-{index}"><h3 id="recheck-{index}" tabindex="-1">'
                 f'Independent recheck</h3>{check_html(recheck)}</aside>'
             )
-            if learning.during(state) and comparison and index == latest_recheck:
+            if learning.during(state) and not affected and comparison and index == latest_recheck:
                 body.append(correction_html(comparison))
         body.append("</article>")
     if count:

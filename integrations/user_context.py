@@ -37,21 +37,44 @@ def validate(text):
     return raw
 
 
-def add(state, text):
+PENDING_REVIEW = "A later researcher note may change the interpretation of this submission. Review it in the source run and submit a finding that accounts for it."
+
+
+def affects(state, attempt):
+    """The certificate can still check against its inputs while its interpretation awaits review."""
+    if not attempt:
+        return False
+    for note in state.get("user_context", []):
+        target = note.get("applies_to_attempt")
+        if target is not None:
+            if target == attempt:
+                return True
+        elif note["after_attempt"] >= attempt:
+            return True
+        elif (note.get("pending_request_id")
+              and state["history"][attempt - 1]["response"].get("request_id") == note["pending_request_id"]):
+            return True
+    return False
+
+
+def add(state, text, *, attempt=None, pending_request_id=None):
     raw = validate(text)
+    if attempt is not None and not 1 <= attempt <= len(state["history"]):
+        raise ValueError("Choose an existing research attempt for the context note.")
+    scope = {"applies_to_attempt": attempt} if attempt is not None else {}
     notes = state.get("user_context", [])
     digest = hashlib.sha256(raw).hexdigest()
     for note in notes:
-        if note["text"] == text:
-            return dict(id=digest, added=False, after_attempt=note["after_attempt"])
-    if state["status"] != "active":
-        raise ValueError("New context requires an active run. Current status: " + state["status"])
+        if note["text"] == text and note.get("applies_to_attempt") == attempt:
+            return dict(id=digest, added=False, after_attempt=note["after_attempt"], **scope)
     if len(notes) >= MAX_NOTES or sum(byte_count(n) for n in notes) + len(raw) > TOTAL_BYTES:
         raise ValueError("A run can carry up to 16 context notes totaling 1 MiB.")
-    attempt = len(state["history"])
-    note = dict(text=text, after_attempt=attempt, sha256=digest, utf8_bytes=len(raw))
+    after = len(state["history"])
+    note = dict(text=text, after_attempt=after, sha256=digest, utf8_bytes=len(raw), **scope)
+    if pending_request_id and attempt is None:
+        note["pending_request_id"] = pending_request_id
     state.setdefault("user_context", []).append(note)
-    return dict(id=digest, added=True, after_attempt=attempt)
+    return dict(id=digest, added=True, after_attempt=after, **scope)
 
 
 def byte_count(note):
@@ -75,6 +98,8 @@ def project(state):
                                preview=text[:PREVIEW_CHARS], utf8_bytes=size,
                                pages=(len(text) + PAGE_CHARS - 1) // PAGE_CHARS,
                                sha256=note.get("sha256") or hashlib.sha256(text.encode("utf-8")).hexdigest()))
+        if "applies_to_attempt" in note:
+            result[-1]["applies_to_attempt"] = note["applies_to_attempt"]
     return result or None
 
 

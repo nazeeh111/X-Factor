@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-05T03:00:28.976537+00:00",
+  "base": "2d34193d9d70540f62b7eb9ede65931778337a31",
+  "sha256": {
+    "PROTOCOL.md": "09cf0dc8979a542044018dd59deef45b88f429b7e851698900b013091a1b3c13",
+    "common/BRIEF.md": "a410488544042c14d030f374f3297c7d3eea0bb57eecec8a725cd935a9ad8138",
+    "common/array.json": "0084ad56375adc49e3804f6a36da3ec848056336680ce6e636ae576217bb9e1b",
+    "common/clock.py": "fe19d118ac2b0268f243c1e0505e1ee3ac4b48589b025f30145cbb13fc3668c0",
+    "common/prior-data.json": "b85807849b814b00542372e9aac1db70457a6d78baf373587f31c61ab4e8e73a",
+    "common/prior-receipt.json": "d39d89f580e03ce78b89657c464ba2334320df2aebcbe84fe337420d8ac82cbf",
+    "common/service-bulletin.json": "177ff233b80464097b8daaf589b1f6018d085fc437576aec60c880e31d0f815d",
+    "assessment/generate.py": "2d5b1ed57fc937369350393333beef93e3898ea1a64358339f2c2ae07c600ccc",
+    "assessment/oracle.py": "23a46d5827850972fa2c6e9093c2872826daa7e910ad3d26c1d61fe4379b9756",
+    "assessment/score.py": "62fe2c7424ac3b550289b9c7ec763f94451909c45e38be704373614ef3961114"
+  }
+}

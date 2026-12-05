@@ -4,6 +4,79 @@
 
 For example, the route recap opens with “The minimum total route cost from S to T is 7.” The checker explains that the route reaches that cost and the edge inequalities establish the same lower bound. Ask “Why does summing the inequalities prove that?” for a read-only explanation, or “Practice with me” to work through your own reasoning. Your practice answer stays in the lesson. If you chose “Ask me when you need me to choose,” X Factor asks a separate question when your preference would change the research. [Checked route example](../examples/plug-in/README.md) · [Lesson and tutoring commands](passes.md#replay-and-work-at-your-pace)
 
+## Open the study desk
+
+Run `./research --study RUN` from the X Factor checkout and open the local URL it prints. Use the directory containing `state.json` in place of `RUN`. Python 3.10 or newer on a POSIX system is sufficient. The app uses your browser and the committed investigation. It runs offline and requires no model, account or package installation. Stop it with Ctrl+C. If the host blocks local listeners, the [offline research notebook](../examples/learning-journey/README.md) provides a read-only lesson.
+
+For a first session with a reproducible checked finding, run these commands from the checkout.
+
+```sh
+./research --config examples/plug-in/config.json --goal-file examples/plug-in/objective.txt --run research-runs/study-route
+./research --study research-runs/study-route
+```
+
+1. Open a checked finding. **Inspect checker record** shows its certificate, exact checkpoint, scope, registered input digests and lesson fingerprint. The route example explains how a route and a matching lower bound establish the minimum.
+2. Write a teach-back. Compare your response with the worked explanation, then choose to move on or practice a prerequisite. The app records your own assessment of open-ended reasoning.
+3. Return at least 24 hours after a successful self-assessment for a recall question without the original statement or worked answer. If you want to close the server between sessions, first choose **Privacy → Save history on this device**.
+4. After recall, try a problem with different facts. The route lesson asks about fabrication times and checks the submitted time against the three possible plans. Entering 12 matches the cut-and-finish plan. You can inspect the terminal potential in the checked certificate, try a fresh loading-dock problem with its own answer, or retry the fabrication problem. You assess your written explanation separately. History records each response and its stage.
+
+Each answer stays attached to its finding and evidence version. When the checker revises an assessment or its registered inputs change, the affected lesson restarts and its earlier answers appear as historical. Other findings retain their progress. A later researcher note may change the premises while the registered files stay identical. An unscoped note affects preceding submissions. A note added with `xfactor.py context RUN --attempt N -- TEXT` applies to that attempt. Unaffected lessons keep their progress. It also withholds unresolved, stale, unregistered and superseded findings.
+
+### Your private history
+
+Tabs using the URL from one launch share one local learner session. By default, closing the server discards its responses. **Save history on this device** opts into `RUN/.learner-practice/study/session.json` with owner-only file and directory permissions. Later launches resume it. Two launches already practicing in memory keep separate sessions until persistence is chosen. If another launch saved a different history first, the app offers export so neither history is overwritten. This app is intended for one learner on a private machine. Anyone with access to your account, the running app's URL or a downloaded copy can read that history.
+
+**Download history** exports only study responses, their dates, self-ratings, numeric checks and evidence references. **Erase my study history** removes the app's saved and in-memory history for this run and turns persistence off. Downloads remain under your control. The native tutor's separate session and scientific record are independent of the study desk. Run a research export through its normal research command to keep private learning records out of it.
+
+### Provide a subject-specific exercise
+
+A trusted verifier may include `study_exercise` in a checked finding. The app uses these optional fields after a learner requests more practice or reaches transfer. The prompt and worked answer are separate. Put all the facts needed for an unfamiliar problem in `question`, and reserve its reasoning and numeric key for `worked_answer` and `numeric.answer`. For example, a checker that verifies a mean can include the following object in its verdict.
+
+```json
+{
+  "study_exercise": {
+    "prerequisite": {
+      "question": "How do you find the center of two equally weighted readings?",
+      "hint": "Start by finding the sum.",
+      "figure": {"caption": "Volumes in the two samples", "unit": "mL", "values": [["First", 10], ["Second", 10]]},
+      "worked_answer": "Divide their sum by the number of readings."
+    },
+    "transfer": {
+      "question": "Two equal pours contain 1 and 1.5 grams of dye per liter. What is the concentration of their mixture? Explain your reasoning.",
+      "worked_answer": "Equal volumes contribute equal weights. The concentration is (1 + 1.5) / 2 = 1.25 grams per liter.",
+      "numeric": {"label": "Concentration in grams per liter", "answer": "1.25"}
+    }
+  }
+}
+```
+
+An optional prerequisite figure compares two to twelve nonnegative quantities in a shared unit. During extra practice the learner can reveal the bars and their exact values. The built-in route lesson uses the submitted potential labels to show their change along the path. Delayed recall and transfer open without these cues.
+
+Each supplied exercise needs a question and worked answer of up to 4,000 characters each. The prerequisite hint is optional. Numeric checking is optional and uses exact decimal equality. Supply a short label and an integer or decimal string without exponent notation. A missing or unusable exercise falls back to a built-in question about the recorded evidence or its scope. The app renders checker text as plain text. Only the feedback page for the submitted response presents the exercise's worked answer. The raw checker receipt contains the teaching material, so a trusted host with filesystem access can inspect it.
+
+### Offer a related problem for a particular answer
+
+A verifier can add up to twelve entries to `study_exercise.transfer.followups`. For example, if the checked certificate contains `{"readings":[3,7],"mean":5}`, the mixing exercise above could include this entry.
+
+```json
+{
+  "when": "2.5",
+  "observation": "2.5 is the sum of the two concentrations. The checked example also combines two readings.",
+  "certificate_pointer": "/readings/1",
+  "question": "Two equal vials contain 4 and 8 mg/L. What concentration does mixing them give?",
+  "worked_answer": "The equal portions give (4 + 8) / 2 = 6 mg/L.",
+  "numeric": {"label": "Concentration in mg/L", "answer": "6"}
+}
+```
+
+An offer requires exactly one match for the entered decimal, a fresh question with a different numeric key, and a JSON Pointer that resolves inside this certificate. The evidence link displays that value, the full certificate and its checkpoint. You can return to the original problem at any point during a follow-up. Array positions start at zero. Escape `/` and `~` within field names as `~1` and `~0`. An evidence change expires the link. Write observations about the value entered. Different lines of reasoning can produce the same number.
+
+The comparison replay submits identical answers to the route checker and an independent concentration checker. At revision `b8d010b`, all three mapped misses offered the original problem again. This version offered three independently keyed follow-ups and displayed the expected certificate field in each case. Both versions suppressed unsupported offers in all eight control submissions, including an ambiguous key, a missing field and a correct answer. After the first wrong route answer, a successful direct retry took three form submissions in either version. Choosing the related problem took five. The replay checks HTTP forms, linked values and subsequent submissions. [Executable comparison](../tests/test_study_followups.py)
+
+LearnHarness 0.8.0 (AGPL-3.0-only) connects quizzes to a known concept and calls for failed practice to be revisited in a fresh setting. Understand Anything 2.9.8 (MIT) builds tours from graph relationships and requires each stop to name real nodes. The study desk adapts those ideas with original Python code and checker-authored questions. A certificate field provides the evidence target. A two-junction flow trial compared a declared prerequisite with a direct citation to the same checked premise. Both reached the correct conservation identity in one navigation from either the catalog or the optimum. The prerequisite also needed cycle checks and a separate purpose field. The study desk keeps the flat catalog. [Checked prerequisite comparison](../evaluation/learning-practice/checked-prerequisites/README.md) [LearnHarness question contract](https://github.com/amosblomqvist/learnharness/blob/3b57d219ad0341d1541824de4219e75d944891df/src/core/question-core.ts#L246-L265) · [Practice method](https://github.com/amosblomqvist/learnharness/blob/3b57d219ad0341d1541824de4219e75d944891df/src/agent/prompts/practice/10-doctrine.md#L110-L128) · [Understand Anything tour generator](https://github.com/Egonex-AI/Understand-Anything/blob/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/understand-anything-plugin/packages/core/src/analyzer/tour-generator.ts#L135-L165) · [Tour reference contract](https://github.com/Egonex-AI/Understand-Anything/blob/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/understand-anything-plugin/agents/tour-builder.md#L305-L318)
+
+The study regression uses a real checked network and a second checker with an authored mixing problem. It advances a test clock through the 24-hour boundary, compares complete HTTP pages before and after each answer, revises a primary result while keeping another lesson active, and checks local persistence and deletion. It exercises the software's scheduling and privacy behavior. Human retention and transfer still need a delayed learner study. [Study regression](../tests/test_study.py)
+
 ## Practice with feedback
 
 Ask the native X Factor host to practice a finding with you. The host offers one short prediction or teach-back, reads your reasoning, and gives feedback tied to the actual checker record. A gap or expressed uncertainty leads to a simpler prerequisite exercise. A supported response leads to a new problem that uses the idea in a different situation. You can stop after any feedback and resume later. In transfer, the prompt supplies the problem facts and leaves you to choose which idea applies.
@@ -14,7 +87,7 @@ LearnHarness’s prober asks for predictions or explanations that distinguish co
 
 The session starts only after you agree to save your practice locally. This choice applies whether scheduled lessons are off, throughout, end, or both. Choose the [regular lesson](passes.md#replay-and-work-at-your-pace) for a read-only replay. Practice needs a current primary finding marked verified, partial, or conditional, or a current supplementary claim from an investigation that remains open. A practice session stays attached to its chosen finding while the researcher continues other work. Use `--start-local --attempt N` to revisit an earlier primary finding. Changed registered evidence or a superseding rejection blocks feedback and continuation until the evidence is checked again. If the checked basis changes, clear the old practice session and start from the new record.
 
-LearnHarness ties quiz answers to particular questions and uses the responses to adapt its teaching. Its practice pathway separately reveals a worked solution at feedback time. The 1unarzDev fork uses concluded practice encounters as input to later review scheduling. X Factor uses the current research checkpoint and the latest practice step for local continuity. Tutor feedback describes the submitted response. It measures no retention or mastery. [LearnHarness architecture](https://github.com/amosblomqvist/learnharness/blob/main/docs/architecture.md#teaching-and-practice) · [LearnHarness teaching methodology](https://github.com/amosblomqvist/learnharness/blob/main/docs/teaching-methodology.md) · [Fork review design](https://github.com/1unarzDev/learn_harness/blob/main/docs/review-plan.md)
+The 1unarzDev LearnHarness fork assigns review grades from prior practice, including whether a miss arose from a slip. The study desk keeps its fixed 24-hour recall interval because a numeric match or a self-rating supplies little evidence for personalized scheduling. The AleCyriaco copy of Understand Anything retains an earlier breadth-first tour. The maintained tour builder allows prerequisite concepts to guide the order. [Fork review implementation](https://github.com/1unarzDev/learn_harness/blob/b0d08db6daad6adb8f5bbb6df0378d8d18b2ec95/src/core/review.ts#L60-L94) · [Earlier tour order](https://github.com/AleCyriaco/understand-anything/blob/57a25ed4aaca8a116a6f6e011a578985c18e78c6/understand-anything-plugin/agents/tour-builder.md#L220-L233) · [Maintained tour order](https://github.com/Egonex-AI/Understand-Anything/blob/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/understand-anything-plugin/agents/tour-builder.md#L207-L221)
 
 ## Explain a corrected result
 

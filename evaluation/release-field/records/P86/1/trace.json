@@ -1,0 +1,56 @@
+{
+  "archive_source_hashes": {
+    "audit.py": "443ee380be8f0e8927da3754949d7dd145f6a1adfcf1c058c24cfbdf31be23f5",
+    "checker.json": "875a0be32b10c1f090a2eec02c9b9627c5b4defa919680980a960b7e66ec3069",
+    "driver.py": "4d41e946b983237c7912daf21f536f62ac973d30862718aae4f17931d5c9ed15",
+    "explanations.txt": "e9708a53cfca8a1833e119e549f4d863809476fd7949c9ceb2b5b1b8c856fe0e",
+    "inspect_proofs.py": "d3a58e4be114abf3e94ecb978993f7c19d49c638423bdff212fe4614fb675e2f",
+    "proof.cpp": "dbe88a957fe7ae0fa3b1e6e8ebefe5828731e3ff88255e1542a951b5713ddaab",
+    "results.json": "2c770ddc39e092664e1cab8b1a8b605693adb36d3dcab03d52454bceb0464781",
+    "submission.json": "a35f6ce7c3df8b8a5f3aa768cb41bfe85bbdcb1160ebc1f3dfbfb2b386933f3c",
+    "validate_claim.py": "5bf4fbc7b8c2489bae56678fabd77c373d3b359485123ff941a925e8ae55c27c"
+  },
+  "native": {
+    "attempt_checks": [
+      "unresolved",
+      "verified"
+    ],
+    "sealed_state_sha256": "c930a1ef2c4ad3faed04655e7324f281163d8c3363fa2c60aedb0b2955eedec5",
+    "state_collections": {
+      "history": 2
+    },
+    "status": "active",
+    "supplementary_checks": []
+  },
+  "science_cpu_seconds": {
+    "commands": 10,
+    "failed_commands": 0,
+    "system": 0.1451,
+    "user": 11.5484
+  },
+  "seals": [
+    {
+      "answer_sha256": "011d669d391c0405c68847e107c82431ebf822fba9ba792fddf7c6e597135f49",
+      "bulletin_floor": null,
+      "seal": {
+        "elapsed": 108.127,
+        "phase": 1,
+        "utc": 1796440967.3888798
+      },
+      "submitted_pairs": 6,
+      "submitted_triples": 455
+    },
+    {
+      "answer_sha256": "011d669d391c0405c68847e107c82431ebf822fba9ba792fddf7c6e597135f49",
+      "bulletin_floor": null,
+      "seal": {
+        "elapsed": 250.497,
+        "phase": 1,
+        "utc": 1796441109.7588842
+      },
+      "submitted_pairs": 6,
+      "submitted_triples": 455
+    }
+  ],
+  "start_utc": 1796440859.26206
+}

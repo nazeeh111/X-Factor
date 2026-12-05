@@ -76,6 +76,24 @@ def drive(run, *overrides):
             return
 
 def main():
+    if sys.argv[1:2] == ["--export"]:
+        from integrations.reproduce_package import main as export
+        export(sys.argv[2:])
+        return
+    if sys.argv[1:2] == ["--amend"]:
+        from integrations import amendment
+        amendment.main(sys.argv[2:])
+        return
+    if sys.argv[1:2] == ["--study"]:
+        from integrations import study
+        study.main(sys.argv[2:])
+        return
+    if sys.argv[1:2] in (["--cancel"], ["--progress"]):
+        option = sys.argv[1]
+        parser = argparse.ArgumentParser(prog="research " + option)
+        parser.add_argument("run", type=Path)
+        core(option[2:], parser.parse_args(sys.argv[2:]).run)
+        return
     if sys.argv[1:2] == ["--save-note"]:
         parser = argparse.ArgumentParser(prog="research --save-note", description="Save a checked handoff in your project's vault.")
         parser.add_argument("run", type=Path)
@@ -87,7 +105,7 @@ def main():
     if sys.argv[1:2] == ["--setup"]:
         setup = str(HERE / "integrations" / "setup.py")
         os.execv(sys.executable, [sys.executable, setup, *sys.argv[2:]])
-    p = argparse.ArgumentParser(description=__doc__, epilog="Configure this project with ./research --setup. Save a checked handoff with ./research --save-note RUN.")
+    p = argparse.ArgumentParser(description=__doc__, epilog="Configure with ./research --setup. Use --progress RUN, --study RUN, --cancel RUN or --amend RUN for an investigation. Use --export RUN to package a finding, or --save-note RUN for a notebook handoff.")
     group = p.add_mutually_exclusive_group()
     group.add_argument("objective", nargs="?", help="Problem name, URL or full objective")
     group.add_argument("--goal-file", type=Path, help="UTF-8 objective, preserved verbatim")
@@ -95,6 +113,7 @@ def main():
     notes = p.add_mutually_exclusive_group()
     notes.add_argument("--context", help="A new measurement, correction, or other working note")
     notes.add_argument("--context-file", type=Path, help="Include working notes, or add them on resume")
+    p.add_argument("--context-attempt", type=int, metavar="N", help="On resume, apply the note only to attempt N")
     p.add_argument("--effort", choices=ADVANCED_MODES["effort"], help="Round budget: 2, 4, 12 or custom")
     p.add_argument("--follow-up", choices=ADVANCED_MODES["follow_up"], help="How to use remaining rounds if progress stalls")
     p.add_argument("--knowledge", choices=ADVANCED_MODES["knowledge"], help="Which prior investigations may supply leads")
@@ -118,6 +137,9 @@ def main():
     transport.add_argument("--model", nargs=argparse.REMAINDER, metavar="COMMAND",
                            help="Pass a UTF-8 prompt to a command that emits JSON. Put this option last.")
     a = p.parse_args()
+    if a.context_attempt is not None and (not a.resume or a.reconsider or
+                                          (a.context_file is None and a.context is None)):
+        p.error("--context-attempt requires --resume and a working note")
     if a.model is not None and (not a.model or not a.model[0] or a.model[0].startswith("-")):
         p.error("--model requires an executable followed by its arguments")
     if a.resume:
@@ -140,7 +162,8 @@ def main():
             else:
                 note = ["--file", a.context_file] if a.context_file is not None else ["--", a.context]
                 with redirect_stdout(None):
-                    core("context", a.resume, *note)
+                    note_scope = ["--attempt", a.context_attempt] if a.context_attempt is not None else []
+                    core("context", a.resume, *note_scope, *note)
         drive(a.resume, *overrides)
         return
     if a.decide:

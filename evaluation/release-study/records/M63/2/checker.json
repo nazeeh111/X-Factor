@@ -1,0 +1,20 @@
+{
+  "timeout": 300,
+  "request_brief": true,
+  "live_research": true,
+  "verifier": [
+    "python3",
+    "-B",
+    "-S",
+    "check.py"
+  ],
+  "evidence_files": [
+    "check.py",
+    "BRIEF.md",
+    "array.json",
+    "prior-data.json",
+    "service-bulletin.json",
+    "prior-receipt.json"
+  ],
+  "memory": false
+}

@@ -1,0 +1,20 @@
+{
+  "verifier": [
+    "python3",
+    "-B",
+    "-S",
+    "verify.py"
+  ],
+  "evidence_files": [
+    "BRIEF.md",
+    "verify.py",
+    "array.json",
+    "prior-data.json",
+    "service-bulletin.json",
+    "prior-receipt.json"
+  ],
+  "live_research": true,
+  "request_brief": true,
+  "timeout": 90,
+  "verifier_scope": "objective"
+}

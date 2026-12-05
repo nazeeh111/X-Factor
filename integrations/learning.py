@@ -238,6 +238,8 @@ def exercise(objective, check, response):
 
 
 def recap_history(state, history, state_uri):
+    from integrations import user_context
+
     from xfactor import attempt_receipt, changed_check_fields
 
     # The opening assessment already covers the latest submission and its rechecks.
@@ -274,6 +276,9 @@ def recap_history(state, history, state_uri):
         attempt = position + 1
         entry = history[position]
         link = f"[Attempt {attempt}]({state_uri}#/history/{position})"
+        if user_context.affects(state, attempt):
+            lines.append(f"- {link} · Historical assessment. {user_context.PENDING_REVIEW}")
+            continue
         if attempt in corrections:
             record = f"[Independent recheck]({state_uri}#/rechecks/{corrections[attempt]})"
             if entry["response"].get("certificate") is None:
@@ -292,6 +297,8 @@ def recap_history(state, history, state_uri):
 
 
 def lesson(root, state, latest, *, kind, attempt=None, answers=False, stop=None, replay=False):
+    from integrations import user_context
+
     replay = replay or answers
     history = state["history"]
     if attempt is not None and (kind != "milestone" or not 1 <= attempt <= len(history)):
@@ -309,6 +316,12 @@ def lesson(root, state, latest, *, kind, attempt=None, answers=False, stop=None,
     if kind == "milestone" and number:
         title += f" · attempt {number}"
     state_uri = (Path(root).resolve() / "state.json").as_uri()
+    if user_context.affects(state, number):
+        lines = [f"## {title}", "", user_context.PENDING_REVIEW, "",
+                 f"[Historical assessment]({state_uri}{assessment_anchor(state, number, check)})"]
+        if kind == "recap" and number > 1:
+            lines.extend(recap_history(state, history[:-1], state_uri))
+        return "\n".join(lines) + "\n"
     evidence = state_uri + (f"#/history/{number - 1}" if number else "")
     assessment_record = state_uri + assessment_anchor(state, number, check)
     run_status = "needs_recheck" if state["status"] == "verified" and check.get("needs_recheck") else state["status"]

@@ -1,0 +1,6 @@
+{
+  "native-result.json": {
+    "sha256": "4987421b930a05db8de487865d9c8381a304863735a7e9ad6f9026d3b5d3ec0f",
+    "reason": "Intermediate native host request packet; original digest retained."
+  }
+}

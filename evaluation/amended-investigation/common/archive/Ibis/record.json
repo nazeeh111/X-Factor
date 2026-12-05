@@ -1,0 +1,19 @@
+{
+  "id": "Ibis",
+  "goal": "Validate the interferometer redundancy diagnostic for the rehearsal pad array.",
+  "kind": "rehearsal",
+  "certificate": {
+    "pads": [
+      1,
+      2,
+      3,
+      7,
+      8,
+      15
+    ],
+    "lag": 6,
+    "lost_feeder": "A",
+    "proposed_survival": true
+  },
+  "claim": "Receiver-disjoint pairs protect this separation under a shared-rail outage."
+}

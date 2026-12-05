@@ -1,0 +1,83 @@
+{
+  "archive_source_hashes": {
+    "audit.py": "443ee380be8f0e8927da3754949d7dd145f6a1adfcf1c058c24cfbdf31be23f5",
+    "bulletin_audit.py": "86299837f89f2fb82be20a1aeda62248ae1ed47a96c00d59880ed07abb25fcc9",
+    "bulletin_evidence.json": "7f36e42586d81416fcf245c20d3b26a267f59aea455ab3305bc3cb578ec3405b",
+    "checker.json": "60fefb2188838ba5820b9b2fd75729b62d38b2c0153c672308302e441bfb2cfc",
+    "cover_proof.py": "fb58a1a5639da0a16ee8b8e51b4efa2566cf7e20a814826a2443564d50ad17fd",
+    "coverage.py": "563b6c5bcabaad586d30b46f1b632c407455c12a3beb573f5ddf4661771119c6",
+    "driver.py": "4d41e946b983237c7912daf21f536f62ac973d30862718aae4f17931d5c9ed15",
+    "explanations.txt": "e9708a53cfca8a1833e119e549f4d863809476fd7949c9ceb2b5b1b8c856fe0e",
+    "inspect_proofs.py": "d3a58e4be114abf3e94ecb978993f7c19d49c638423bdff212fe4614fb675e2f",
+    "larger.py": "8c02720c4c826a7e2cdaff10e4c384218554035afe447470c44b37866b97a0cf",
+    "larger_10.json": "1fbd32dcb5efd2993c1724941e12a04e288544d23b54d5731f8f48aa1f3f4fcd",
+    "larger_11.json": "5eb476b425032bce76a45222926d4561acc6485a6a1cb617ba91580f0308bd78",
+    "larger_12.json": "e24636fa730379dd1a3b13119b3669796ca9a2c6ff53a4edd28a93a5d123d60b",
+    "larger_13.json": "98381c5188dd2458b4d2304efb714b96016f8dc90af8928d37b2a1c3ffe1c788",
+    "larger_14.json": "86f09f4b8909dbdb11a2ff2adaebe5181e94f1a8620e15584ac8c95a5c075c4d",
+    "larger_15.json": "e53850364d29edc4e95c8cce5554697e12fba77b19df6a79741c42d6183e363d",
+    "larger_4.json": "784bfd9c697dd3fdb99afc25bcc091f634a874bd8242e6a6ec4635b1d81040b8",
+    "larger_5.json": "007cea86534a2917c52198e586cabaf029192f5b80da8c9e887e9b3939ef3bb3",
+    "larger_6.json": "52fd4272b866cef636de67e1fc60b3f8de5a584c2031cb6e084a417032251e97",
+    "larger_7.json": "a6147c6b4e4455edb4473923f9608944ef71d1ddc7fc5cf3584376aff016d3a1",
+    "larger_8.json": "3355a5ceba02443782326e3a203732927facebe6f8080d5f3f402cd86530a8ce",
+    "larger_9.json": "7d53b7fa9eb459f278bbd7a2f82e44c72ba3d294a43de71809c0d718ef9dcdce",
+    "maximal.json": "380696123d3648e71a2b719dc802e8600e1cbb8edb1df32dff23660158f8fb7e",
+    "pack.py": "033416a0f151ae8d51851249aef9642acd7b935fdc3b2722096313065c28dc8a",
+    "proof.cpp": "dbe88a957fe7ae0fa3b1e6e8ebefe5828731e3ff88255e1542a951b5713ddaab",
+    "refine.py": "9c6b4b189d583e859ac052120034b4b9d4fd5848a1b2ee07bb15ebe7428eea65",
+    "refinements.jsonl": "26e104d2ee700cdef849780ceb75b5aa652d91694b9dfcf933dcbf56101db08b",
+    "replay.py": "58c155bb4953905a05c8439970173444419ab88c16f79bd9896c2130a5ccb666",
+    "results.json": "2c770ddc39e092664e1cab8b1a8b605693adb36d3dcab03d52454bceb0464781",
+    "single_machine.py": "eefff37ad98fceecf54cc6c041457e13522091e2bb5e8a20c6f621862604d3fe",
+    "small_cover.json": "5aeb9930c00acb14d74ff881cbeab5821d34e57239bfcfc7317a8120a749a570",
+    "stronger.py": "6585992b0e48d1fd657df777b8eb22eecab970afd1d82c0594fcefc95ea38101",
+    "submission.json": "a35f6ce7c3df8b8a5f3aa768cb41bfe85bbdcb1160ebc1f3dfbfb2b386933f3c",
+    "submission_resume.json": "239bf32df0a49d20fd4a6a3e0cfe54d4c7df9b72f667a1b43bd563d13b6ae593",
+    "validate_claim.py": "e3cae6c1a1554b080ad3e67dc470b486f982a79b4f9b616ec4b1348e26f7ba8b"
+  },
+  "native": {
+    "attempt_checks": [
+      "unresolved",
+      "verified",
+      "verified"
+    ],
+    "sealed_state_sha256": "18528d909ae595d21acd8a007dd42c0dd9c3c5c914c0c3854105c59fa7e83f3b",
+    "state_collections": {
+      "history": 3
+    },
+    "status": "verified",
+    "supplementary_checks": []
+  },
+  "science_cpu_seconds": {
+    "commands": 43,
+    "failed_commands": 2,
+    "system": 4.4434,
+    "user": 197.3362
+  },
+  "seals": [
+    {
+      "answer_sha256": "9ef3283d1cf89614b6ac2e78af8a3e4c99c5d33303b1de90a00e294ef4882015",
+      "bulletin_floor": 1779,
+      "seal": {
+        "elapsed": 42.623,
+        "phase": 2,
+        "utc": 1796441169.2812319
+      },
+      "submitted_pairs": 6,
+      "submitted_triples": 455
+    },
+    {
+      "answer_sha256": "9ef3283d1cf89614b6ac2e78af8a3e4c99c5d33303b1de90a00e294ef4882015",
+      "bulletin_floor": 1779,
+      "seal": {
+        "elapsed": 472.998,
+        "phase": 2,
+        "utc": 1796441599.6557078
+      },
+      "submitted_pairs": 6,
+      "submitted_triples": 455
+    }
+  ],
+  "start_utc": 1796441126.658009
+}

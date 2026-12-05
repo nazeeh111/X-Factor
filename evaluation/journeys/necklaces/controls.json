@@ -1,0 +1,73 @@
+{
+  "cases": [
+    {
+      "name": "Rotation classes",
+      "certificate": {
+        "count": 217,
+        "fixed_by_rotation": [
+          3003,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          35,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected_status": "verified"
+    },
+    {
+      "name": "Conflates mirror pairs",
+      "certificate": {
+        "count": 126,
+        "fixed_by_rotation": [
+          3003,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          35,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected_status": "unresolved"
+    },
+    {
+      "name": "Misses half-turn symmetry",
+      "certificate": {
+        "count": 217,
+        "fixed_by_rotation": [
+          3003,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "expected_status": "unresolved"
+    }
+  ]
+}

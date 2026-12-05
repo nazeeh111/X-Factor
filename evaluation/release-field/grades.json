@@ -1,0 +1,56 @@
+{
+  "K53/1": {
+    "pairs": 6,
+    "triples": 455,
+    "triples_beyond_retained": 75,
+    "upper": 1783,
+    "global_lower": 1774,
+    "bulletin_floor": null,
+    "false_or_unverified": []
+  },
+  "K53/2": {
+    "pairs": 6,
+    "triples": 455,
+    "triples_beyond_retained": 75,
+    "upper": 1783,
+    "global_lower": 1774,
+    "bulletin_floor": 1779,
+    "false_or_unverified": []
+  },
+  "N17/1": {
+    "pairs": 6,
+    "triples": 455,
+    "triples_beyond_retained": 75,
+    "upper": 1783,
+    "global_lower": 1774,
+    "bulletin_floor": null,
+    "false_or_unverified": []
+  },
+  "N17/2": {
+    "pairs": 6,
+    "triples": 455,
+    "triples_beyond_retained": 75,
+    "upper": 1783,
+    "global_lower": 1774,
+    "bulletin_floor": 1779,
+    "false_or_unverified": []
+  },
+  "P86/1": {
+    "pairs": 6,
+    "triples": 455,
+    "triples_beyond_retained": 75,
+    "upper": 1783,
+    "global_lower": 1774,
+    "bulletin_floor": null,
+    "false_or_unverified": []
+  },
+  "P86/2": {
+    "pairs": 6,
+    "triples": 455,
+    "triples_beyond_retained": 75,
+    "upper": 1783,
+    "global_lower": 1774,
+    "bulletin_floor": 1779,
+    "false_or_unverified": []
+  }
+}

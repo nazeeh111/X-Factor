@@ -1,0 +1,44 @@
+{
+  "checked": {
+    "frozen": {
+      "statement": "The minimum total route cost from S to T is 7.",
+      "evidence_status": "current",
+      "later_context_marked": false,
+      "note_text_in_export": false
+    },
+    "revised": {
+      "statement": "The minimum total route cost from S to T is 7.",
+      "evidence_status": "current",
+      "later_context_marked": false,
+      "note_text_in_export": false
+    }
+  },
+  "later_note": {
+    "frozen": {
+      "statement": "The minimum total route cost from S to T is 7.",
+      "evidence_status": "current",
+      "later_context_marked": false,
+      "note_text_in_export": false
+    },
+    "revised": {
+      "statement": "The minimum total route cost from S to T is 7.",
+      "evidence_status": "current",
+      "later_context_marked": true,
+      "note_text_in_export": false
+    }
+  },
+  "changed_registered_bytes": {
+    "frozen": {
+      "statement": null,
+      "evidence_status": "needs_recheck",
+      "later_context_marked": false,
+      "note_text_in_export": false
+    },
+    "revised": {
+      "statement": null,
+      "evidence_status": "needs_recheck",
+      "later_context_marked": true,
+      "note_text_in_export": false
+    }
+  }
+}

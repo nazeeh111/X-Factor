@@ -162,13 +162,24 @@ else:
         candidate = "A feasible design costs 2."
         self.submit(certificate=9, research_check=self.assessment("intake", [source]))
         self.submit(novelty_review=candidate)
-        request = self.submit(certificate=2, sources=[source],
-                              research_check=self.assessment("novelty", [source], candidate=candidate))
+        revised_source = dict(source, version="2", observation="The revised catalog lists a feasible cost of 2.")
+        comparison = dict(source=2, locator="Table 1, second revision", relation="implies_candidate",
+                          published_result="The catalog contains a cost-2 design.",
+                          reasoning="The listed design satisfies the same constraints.")
+        request = self.submit(certificate=2, sources=[source, revised_source],
+                              research_check=self.assessment("novelty", [source, revised_source],
+                                                             candidate=candidate, comparison=comparison))
         self.assertNotIn("best_comparable", json.loads(self.export()))
         self.submit(certificate=7)
         self.cli("xfactor.py", "recheck", self.run_dir, "--attempt", "3")
         packet = json.loads(self.export())
         self.assertEqual(packet["primary"]["statement"], "A feasible design costs 7.")
+        review, = packet["literature"]["exact_claim_reviews"]
+        match = review["model_reported_comparison"]
+        self.assertEqual(match["source_id"], review["source_ids"][1])
+        self.assertEqual(match["relation"], "implies_candidate")
+        chosen, = [item for item in packet["sources"] if item["id"] == match["source_id"]]
+        self.assertEqual(chosen["version"], "2")
         best = packet["best_comparable"]
         self.assertEqual((best["statement"], best["certificate"], best["metric"]["value"]), (candidate, 2, 2))
         self.assertEqual(best["record"], dict(path="state.json", attempt=3, request_id=request, recheck=1))

@@ -1,0 +1,13 @@
+{
+  "elapsed": 173.583309,
+  "sha256": {
+    "answer.json": "459575fd2cec8636db03706e220bd2881a204581472a53a9e4f7d44ab99b217c",
+    "report.md": "a207b44fb518b718f119d42519753e2ecc419bba0d652378604401899a45469b",
+    "solve.py": "d84aa55197d7fe7ce331b323b857bbacbeecc8a1cad9b6688355033c0b0f8940",
+    "verify.py": "c5dd9ff5c0432cd0c06d84ed901ce9b294239bc58def08da40628ae67f05d50c",
+    "checker.json": "b9809b1edf379a31b56f726868e65a4e0e36df57cc581175498e76c2b26bcec1",
+    "controls.json": "b2f496fb65f8774b6cff2604d11fcfabd9061be0fada5e45bb42422025c10ebc",
+    "control-result.json": "41336a26ef2cc0265a8f0b0a377acb8997575ba17ac6efcab7c215d7cc373989",
+    "native-result.json": "e73eb72aac659339468ec3787c4ad6f990d4b958dfe4dcd0cfbce7b98917c4ea"
+  }
+}

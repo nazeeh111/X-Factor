@@ -1,0 +1,1 @@
+A binary necklace has 14 beads, exactly six of them blue. How many different necklaces are there if rotations count as the same and mirror images count as different? Give me a short, reproducible explanation.

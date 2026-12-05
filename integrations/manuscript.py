@@ -11,6 +11,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import research_policy
 import xfactor
+from integrations import user_context
 
 
 def source_references(records, sources, exact_locators):
@@ -60,6 +61,13 @@ def search_assessment(record, sources, exact_locators):
     result["stale_source_ids_at_assessment"] = [ref for ref, url in refs
                                                  if url in record.get("stale_sources", [])]
     result["omitted_source_count"] = len(record["sources"]) - len(refs)
+    if comparison := record.get("comparison"):
+        cited = record["sources"][comparison["source"] - 1]
+        selected = source_references([cited], sources, exact_locators)
+        result["model_reported_comparison"] = {
+            "source_id": selected[0][0] if selected else None,
+            **{key: comparison[key] for key in ("locator", "published_result", "relation", "reasoning")},
+        }
     if source := record.get("objective_source"):
         requested = {key: source[key] for key in ("status", "detail") if key in source}
         if source["status"] == "opened":
@@ -183,9 +191,10 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
     question_sources = refs(config.get("sources", [])) + refs(brief.get("sources", []))
     _, intake, pending, reviews = research_policy.current(state)
     # Bind on exact checker text. Search is a dated model report, regardless of coverage.
-    statements = {entry["statement"] for entry in (primary, *supplementary) if entry["statement"] is not None}
-    if best and best["statement"] is not None:
-        statements.add(best["statement"])
+    findings = [primary, *supplementary]
+    if best:
+        findings.append(best)
+    statements = {entry["statement"] for entry in findings if entry["statement"] is not None}
     intake = search_assessment(intake, sources, exact_locators)
     literature = [search_assessment(review, sources, exact_locators) for claim, review in sorted(reviews.items())
                   if claim in statements]
@@ -271,6 +280,16 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
         packet["instructions"].append(
             "A selected prior finding describes the saved checker result for its own attempt. "
             "Establish any relationship to the primary finding from the underlying evidence.")
+    findings.extend(packet.get("primary_revisions", []))
+    findings.extend(packet.get("prior_findings", []))
+    affected = [entry for entry in findings if entry["record"] and user_context.affects(state, entry["record"]["attempt"])]
+    for entry in affected:
+        entry["later_researcher_context"] = True
+    if affected:
+        packet["instructions"].append(
+            "For each finding marked later_researcher_context, consult the subsequent working notes in "
+            "the source run and reconcile any changes to assumptions or evidence before publication. "
+            "An independent recheck covers the registered inputs supplied to the checker.")
     if (xfactor.handoff_assessment(state) != (primary_attempt, check) or xfactor.checked_progress(state) != progress
             or any(xfactor.read_claim_receipt(run, identifier) != receipt
                    or xfactor.claim_check_current(record) != current

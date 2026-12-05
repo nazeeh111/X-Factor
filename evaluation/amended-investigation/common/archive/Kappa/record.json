@@ -1,0 +1,20 @@
+{
+  "id": "Kappa",
+  "goal": "Certify the maximum contiguous interferometer aperture and its multiplicity for eight receivers with every allowed pad fully powered.\n",
+  "kind": "nominal",
+  "certificate": {
+    "aperture": 23,
+    "optimal_designs": 2,
+    "pads": [
+      1,
+      2,
+      14,
+      17,
+      20,
+      22,
+      24,
+      31
+    ]
+  },
+  "claim": "All-powered optimum is 23, attained by two configurations. See the selected witness."
+}

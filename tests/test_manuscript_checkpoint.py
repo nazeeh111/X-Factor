@@ -6,6 +6,32 @@ import test_manuscript as fixtures
 
 
 class ManuscriptCheckpoint(unittest.TestCase):
+    def test_later_working_notes_flag_only_the_affected_submissions(self):
+        run = fixtures.ManuscriptExport()
+        run.setUp()
+        self.addCleanup(run.doCleanups)
+        run.start(verifier_scope="claim")
+        note = "The instrument recorded the opposite sign. Private research note."
+        run.cli("xfactor.py", "context", run.run_dir, "Initial working note.")
+        first = run.submit(certificate=fixtures.CERTIFICATE)
+        before = json.loads(run.export())
+        self.assertNotIn("later_researcher_context", before["primary"])
+        proof = run.directory / "proof.json"
+        proof.write_text(json.dumps(dict(request_id=first, certificate=fixtures.CERTIFICATE)))
+        run.cli("xfactor.py", "check-claim", run.run_dir, "--attempt", "1",
+                "--config", run.config, "--certificate", proof)
+        run.cli("xfactor.py", "context", run.run_dir, note)
+        run.cli("xfactor.py", "recheck", run.run_dir)
+        pending = json.loads(run.export())
+        self.assertTrue(pending["primary"]["later_researcher_context"])
+        self.assertEqual(pending["primary"]["statement"], before["primary"]["statement"])
+        self.assertTrue(pending["supplementary"][0]["later_researcher_context"])
+        self.assertNotIn(note, json.dumps(pending))
+        run.submit(certificate=fixtures.CERTIFICATE)
+        updated = json.loads(run.export())
+        self.assertNotIn("later_researcher_context", updated["primary"])
+        self.assertTrue(updated["supplementary"][0]["later_researcher_context"])
+
     def test_checkpoints_preserve_only_the_latest_scientific_submission(self):
         run = fixtures.ManuscriptExport()
         run.setUp()

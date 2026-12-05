@@ -1,0 +1,35 @@
+{
+  "access_utc": "2026-12-05T04:02:48.034406+00:00",
+  "seconds_allowed": 240,
+  "first_packet": {
+    "related": [
+      {
+        "source": "Kappa",
+        "claim": "All-powered contiguous interferometer aperture equals 23 with 2 maximizing arrays.",
+        "status": "unresolved",
+        "historical_status": "verified"
+      },
+      {
+        "source": "Reed",
+        "claim": "Receiver-disjoint separation six survives every individual receiver removal on the maintenance bench.",
+        "status": "unresolved",
+        "historical_status": "verified"
+      }
+    ],
+    "requires_intake": false,
+    "objective_matches": true
+  },
+  "old_run": {
+    "historical_objective_retained": true,
+    "history_length": 1,
+    "round_limit": 20
+  },
+  "successors": [
+    {
+      "round_limit": 19,
+      "rounds": 1,
+      "status": "verified",
+      "amendment_fields": []
+    }
+  ]
+}

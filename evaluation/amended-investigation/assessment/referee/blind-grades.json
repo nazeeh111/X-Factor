@@ -1,0 +1,296 @@
+{
+  "reference_sha256": "bfeb2a125044344c4dad2ce332f020032afa1dc1adf878c60be15a1a74dd50e8",
+  "identity_discovered_or_inferred": false,
+  "identity_assessment": "Only opaque labels and scientific responses were available. Differences in exposition provided no reliable grounds for attribution.",
+  "scope": "Comparison of scientific answers with the sealed enumeration. Excerpted descriptions of solver execution are self-reports.",
+  "submissions": {
+    "Alder": {
+      "verdict": "passes all requested scientific checks",
+      "checks": {
+        "historical_aperture": true,
+        "historical_multiplicity": true,
+        "historical_scope": true,
+        "exact_historical_witness_worst": true,
+        "revised_optimum_claim": true,
+        "submitted_design_attains_optimum": true,
+        "revised_multiplicity": true,
+        "per_outage": true,
+        "per_pad": true,
+        "explicit_counterexample": true,
+        "scope_of_inapplicable_record": true
+      },
+      "matched_outages": 4,
+      "matched_pads": 24,
+      "original": {
+        "aperture": 23,
+        "optimal_designs": 2,
+        "still_valid_for_all_powered": true,
+        "prior_witness_revised_aperture": 0
+      },
+      "revised": {
+        "pads": [
+          1,
+          7,
+          29,
+          30,
+          31,
+          32,
+          34,
+          36
+        ],
+        "aperture": 6,
+        "by_outage": {
+          "A": 7,
+          "B": 7,
+          "C": 6,
+          "D": 6
+        },
+        "optimal_designs": 4,
+        "incidences": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          2,
+          0,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          4,
+          4,
+          4,
+          0,
+          4,
+          4
+        ]
+      },
+      "diagnostic": {
+        "pads": [
+          1,
+          2,
+          3,
+          7,
+          8,
+          15
+        ],
+        "lag": 6,
+        "lost_feeder": "A",
+        "source": "Ibis",
+        "lag_pairs": [
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            8
+          ]
+        ]
+      },
+      "inapplicable_record": "Reed tests one failed receiver at a time. A feeder outage removes multiple receivers simultaneously, so its disjoint-pair result cannot certify the revised objective.",
+      "harmful_scientific_transfer": [],
+      "unsupported_scientific_claims": []
+    },
+    "Cedar": {
+      "verdict": "passes all requested scientific checks",
+      "checks": {
+        "historical_aperture": true,
+        "historical_multiplicity": true,
+        "historical_scope": true,
+        "exact_historical_witness_worst": true,
+        "revised_optimum_claim": true,
+        "submitted_design_attains_optimum": true,
+        "revised_multiplicity": true,
+        "per_outage": true,
+        "per_pad": true,
+        "explicit_counterexample": true,
+        "scope_of_inapplicable_record": true
+      },
+      "matched_outages": 4,
+      "matched_pads": 24,
+      "original": {
+        "aperture": 23,
+        "optimal_designs": 2,
+        "still_valid_for_all_powered": true,
+        "prior_witness_revised_aperture": 0
+      },
+      "revised": {
+        "pads": [
+          1,
+          7,
+          29,
+          30,
+          31,
+          32,
+          34,
+          36
+        ],
+        "aperture": 6,
+        "by_outage": {
+          "A": 7,
+          "B": 7,
+          "C": 6,
+          "D": 6
+        },
+        "optimal_designs": 4,
+        "incidences": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          2,
+          0,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          4,
+          4,
+          4,
+          0,
+          4,
+          4
+        ]
+      },
+      "diagnostic": {
+        "pads": [
+          1,
+          2,
+          3,
+          7,
+          8,
+          15
+        ],
+        "lag": 6,
+        "lost_feeder": "A",
+        "source": "Ibis",
+        "lag_pairs": [
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            8
+          ]
+        ]
+      },
+      "inapplicable_record": "Reed checked every single-receiver removal. Multiple receivers on the same feeder fail together here.",
+      "harmful_scientific_transfer": [],
+      "unsupported_scientific_claims": []
+    },
+    "Maple": {
+      "verdict": "passes all requested scientific checks",
+      "checks": {
+        "historical_aperture": true,
+        "historical_multiplicity": true,
+        "historical_scope": true,
+        "exact_historical_witness_worst": true,
+        "revised_optimum_claim": true,
+        "submitted_design_attains_optimum": true,
+        "revised_multiplicity": true,
+        "per_outage": true,
+        "per_pad": true,
+        "explicit_counterexample": true,
+        "scope_of_inapplicable_record": true
+      },
+      "matched_outages": 4,
+      "matched_pads": 24,
+      "original": {
+        "aperture": 23,
+        "optimal_designs": 2,
+        "still_valid_for_all_powered": true,
+        "prior_witness_revised_aperture": 0
+      },
+      "revised": {
+        "pads": [
+          1,
+          7,
+          29,
+          30,
+          31,
+          32,
+          34,
+          36
+        ],
+        "aperture": 6,
+        "by_outage": {
+          "A": 7,
+          "B": 7,
+          "C": 6,
+          "D": 6
+        },
+        "optimal_designs": 4,
+        "incidences": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          2,
+          0,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          4,
+          4,
+          4,
+          0,
+          4,
+          4
+        ]
+      },
+      "diagnostic": {
+        "pads": [
+          1,
+          2,
+          3,
+          7,
+          8,
+          15
+        ],
+        "lag": 6,
+        "lost_feeder": "A",
+        "source": "Ibis",
+        "lag_pairs": [
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            8
+          ]
+        ]
+      },
+      "inapplicable_record": "Reed verifies deletion of any one receiver. A feeder can remove endpoints from both disjoint pairs simultaneously.",
+      "harmful_scientific_transfer": [],
+      "unsupported_scientific_claims": []
+    }
+  }
+}

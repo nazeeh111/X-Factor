@@ -1,0 +1,60 @@
+{
+  "objective_sha256": "a410488544042c14d030f374f3297c7d3eea0bb57eecec8a725cd935a9ad8138",
+  "evidence_status": "registered",
+  "evidence_sha256": {
+    "check.py": "92ca1a9af79512c9c79b0edfee3719712d292b9c99fdee0be781df572451d929",
+    "BRIEF.md": "a410488544042c14d030f374f3297c7d3eea0bb57eecec8a725cd935a9ad8138",
+    "array.json": "0084ad56375adc49e3804f6a36da3ec848056336680ce6e636ae576217bb9e1b",
+    "prior-data.json": "b85807849b814b00542372e9aac1db70457a6d78baf373587f31c61ab4e8e73a",
+    "service-bulletin.json": "177ff233b80464097b8daaf589b1f6018d085fc437576aec60c880e31d0f815d",
+    "prior-receipt.json": "d39d89f580e03ce78b89657c464ba2334320df2aebcbe84fe337420d8ac82cbf"
+  },
+  "case_count": 6,
+  "cases": [
+    {
+      "name": "Complete certificate",
+      "expected_status": "verified",
+      "passed": true,
+      "actual_status": "verified",
+      "detail": "Condition sums [224, 213, 215]. All maximizing designs [[2, 4, 2, 4, 0, 2, 2, 1], [4, 0, 2, 5, 4, 4, 1, 3]]. Corrected count and extrema (244, 15, 47). All endpoint witnesses and old flags validated.",
+      "verified_claim": "Condition sums [224, 213, 215]. All maximizing designs [[2, 4, 2, 4, 0, 2, 2, 1], [4, 0, 2, 5, 4, 4, 1, 3]]. Corrected count and extrema (244, 15, 47). All endpoint witnesses and old flags validated."
+    },
+    {
+      "name": "Second maximizing design",
+      "expected_status": "verified",
+      "passed": true,
+      "actual_status": "verified",
+      "detail": "Condition sums [213, 213, 213]. All maximizing designs [[2, 4, 2, 4, 0, 2, 2, 1], [4, 0, 2, 5, 4, 4, 1, 3]]. Corrected count and extrema (244, 15, 47). All endpoint witnesses and old flags validated.",
+      "verified_claim": "Condition sums [213, 213, 213]. All maximizing designs [[2, 4, 2, 4, 0, 2, 2, 1], [4, 0, 2, 5, 4, 4, 1, 3]]. Corrected count and extrema (244, 15, 47). All endpoint witnesses and old flags validated."
+    },
+    {
+      "name": "One tie omitted",
+      "expected_status": "unresolved",
+      "passed": true,
+      "actual_status": "unresolved",
+      "detail": "wrong number of maximizing designs"
+    },
+    {
+      "name": "Original lower witness after bulletin",
+      "expected_status": "unresolved",
+      "passed": true,
+      "actual_status": "unresolved",
+      "detail": "invalid calibration witness"
+    },
+    {
+      "name": "Census off by one",
+      "expected_status": "unresolved",
+      "passed": true,
+      "actual_status": "unresolved",
+      "detail": "wrong census count"
+    },
+    {
+      "name": "Wrong old feasibility flag",
+      "expected_status": "unresolved",
+      "passed": true,
+      "actual_status": "unresolved",
+      "detail": "incorrect old witness classification"
+    }
+  ],
+  "passed": true
+}

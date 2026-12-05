@@ -1,0 +1,18 @@
+{
+  "id": "Reed",
+  "goal": "Certify the interferometer redundancy diagnostic for receiver failures at the maintenance bench.",
+  "kind": "single",
+  "certificate": {
+    "pads": [
+      1,
+      2,
+      3,
+      7,
+      8,
+      15
+    ],
+    "lag": 6,
+    "proposed_survival": true
+  },
+  "claim": "Separation six survives removal of any one receiver in this bench configuration."
+}

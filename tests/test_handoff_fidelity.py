@@ -41,3 +41,8 @@ class HandoffFidelity(unittest.TestCase):
         self.assertIn("The minimum is 5.", note)
         self.assertIn("working notes after this submission", note)
         self.assertNotIn("verified the original objective", note)
+        status = case.cli("status", case.run)
+        self.assertEqual((status["status"], status["latest"]["status"]), ("active", "verified"))
+        self.assertTrue(status["later_researcher_context"])
+        case.submit(5)
+        self.assertIn("verified the original objective", case.note())

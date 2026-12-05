@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import xfactor
-from integrations import learning, practice
+from integrations import learning, practice, user_context
 
 
 LEARNING = {
@@ -28,16 +28,18 @@ LEARNING = {
 
 def learning_packet(state, check, pace):
     history = state["history"]
+    affected = user_context.affects(state, len(history))
     packet = {
         "pass": "learning",
         "objective": state["objective"],
         "attempt": len(history),
-        "finding": check,
+        "finding": {"status": "unresolved", "later_researcher_context": True,
+                    "detail": user_context.PENDING_REVIEW} if affected else check,
         "checkpoint_record": "state.json" + learning.assessment_anchor(state, len(history), check),
         "attempt_context": {
             key: value for key, value in history[-1]["response"].items()
             if key in {"strategy", "claim", "certificate", "sources"}
-        } if history else None,
+        } if history and not affected else None,
         "pace": pace,
         "instructions": [
             LEARNING[pace],
@@ -47,7 +49,7 @@ def learning_packet(state, check, pace):
             "Learner answers and teaching feedback never supply research verification.",
         ],
     }
-    if comparison := learning.correction(state, len(history), check):
+    if not affected and (comparison := learning.correction(state, len(history), check)):
         packet["correction"] = comparison
         packet["instructions"].append(
             "Guide the learner through the two checker records for the same candidate. Use the earlier finding "
@@ -167,7 +169,7 @@ def review_basis(packet):
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
-FIRST_READ_FIELDS = {"objective", "certificate", "sources", "claim_receipt"}
+FIRST_READ_FIELDS = {"objective", "certificate", "sources", "claim_receipt", "later_researcher_context"}
 
 
 def review_packet(path, snapshot, state, draft=None, claim=None, evidence_first=False):
@@ -196,6 +198,9 @@ def review_packet(path, snapshot, state, draft=None, claim=None, evidence_first=
     else:
         receipt = xfactor.read_claim_receipt(path.parent, claim)
         packet, root, files, recorded = selected_review(state, claim, receipt[0])
+        attempt = packet["claim_receipt"]["attempt"]
+    if user_context.affects(state, attempt):
+        packet["later_researcher_context"] = True
     if evidence_first:
         packet = {key: value for key, value in packet.items() if key in FIRST_READ_FIELDS}
         packet["review_mode"] = "evidence_first"
@@ -243,6 +248,7 @@ def check_review_evidence(path, root):
         raise ValueError("expected an X Factor review packet with an objective, certificate, and sources")
     if packet.get("review_mode") == "evidence_first":
         if (packet.keys() - FIRST_READ_FIELDS - {"review_mode", "instructions", "evidence_sha256"}
+                or ("later_researcher_context" in packet and packet["later_researcher_context"] is not True)
                 or not isinstance(packet.get("instructions"), str)):
             raise ValueError("unexpected fields or missing instructions in evidence-first review packet")
     elif not isinstance(packet.get("proposition"), str):
@@ -266,6 +272,8 @@ def check_review_evidence(path, root):
 
 
 def proof_basis(state, check):
+    if user_context.affects(state, len(state["history"])):
+        raise ValueError(user_context.PENDING_REVIEW)
     if not check or check["status"] != "verified" or not check.get("evidence_sha256"):
         raise ValueError("a current verified candidate with registered evidence is required")
     if not state["config"].get("verifier"):
@@ -407,6 +415,8 @@ def main():
         output = learning.lesson(args.run, state, check, kind=args.kind,
                                  attempt=args.attempt, answers=args.answers or bool(args.try_certificate), replay=True)
         if args.try_certificate:
+            if user_context.affects(state, args.attempt or len(state["history"])):
+                raise ValueError(user_context.PENDING_REVIEW)
             if (args.attempt not in (None, len(state["history"])) or not check or
                     check["status"] != "verified" or not check.get("evidence_sha256")):
                 raise ValueError("an alternative needs the current verified attempt and registered evidence")

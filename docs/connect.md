@@ -81,6 +81,8 @@ For a native investigation with a verifier configuration, use `./research --nati
 
 ## Continue work already in progress
 
+For a changed research question or a new binding constraint, create a linked investigation with a shared round budget. For additional observations about the same question, attach working notes as described below. [Change the research question](#change-the-research-question)
+
 Keep the original question as the objective. Supply the part a new researcher would otherwise have to reconstruct, such as a calibration log, the assumptions behind a partial proof, or which paper and version you are reproducing. Distinguish measurements and checked results from hypotheses. Cite the files or sources behind them.
 
 ```sh
@@ -88,7 +90,9 @@ Keep the original question as the objective. Supply the part a new researcher wo
 ./research --resume research-runs/calibration --context-file followup.md
 ```
 
-If the note already describes the question, `./research --native --context-file handoff.md` is enough. X Factor asks the model to state its interpretation and continue. Use the first command when the earlier work happened outside X Factor. Use the second to update an active run. For a quick correction, use `./research --resume RUN --context "The offset was measured before warm-up."` Large files are snapshotted and paged. The model can read their exact contents even after the original changes. Limits are 256 KiB per note and 1 MiB across 16 notes. A context note guides investigation; register the actual files with a verifier when a scientific claim depends on them.
+If the note already describes the question, `./research --native --context-file handoff.md` is enough. X Factor asks the model to state its interpretation and continue. Use the first command when the earlier work happened outside X Factor. Use the second to update a run, including a later concern about a completed result. Attach a note just to attempt N with `--context-attempt N`. For a quick correction, use `./research --resume RUN --context "The offset was measured before warm-up."` Large files are snapshotted and paged. The model can read their exact contents even after the original changes. Limits are 256 KiB per note and 1 MiB across 16 notes. A context note guides investigation; register the actual files with a verifier when a scientific claim depends on them.
+
+If a correction concerns a single submission, use `python3 xfactor.py context RUN --attempt 2 "Only the second measurement used the old scale."` Unscoped notes can affect all submissions already made. Affected checker results remain available in the source run, with a marker on manuscript and review exports. Peer reuse and learning can resume on a newly checked submission whose request included the note. Determine from the argument and the registered evidence whether the submission resolves the concern. Other submissions remain eligible under their own evidence. Rechecking the old certificate tests its registered inputs again.
 
 To carry a result to another project or Obsidian vault, export a Markdown snapshot to a new file. It records the objective and latest assessment at export time. Its local file link opens the source run state on the same machine, and the link label identifies the attempt. Regenerate the note after an input or verdict changes. Pass the chosen note with `--context-file` to give a new investigation a lead it can check against its own evidence.
 
@@ -97,6 +101,20 @@ python3 xfactor.py report research-runs/calibration --handoff > calibration-resu
 ```
 
 For additional preferences, run `./research --setup --customize`. Effort sets the maximum model rounds. Follow-up scope guides what to try with the remaining rounds if a route stalls. Knowledge settings govern access to prior investigations. [Flags and defaults](../CLI.md)
+
+## Change the research question
+
+When you authorize a new condition or a different objective, start a linked investigation. For example, closing a bridge changes which routes are feasible. Put the complete revised question in a UTF-8 file, or pass its text as the second argument.
+
+```sh
+./research --amend research-runs/routes --goal-file route-with-closure.txt
+```
+
+The receipt gives the new run directory and a `resume_argv` command. Resume it to start research. The original checkpoint keeps its objective, notes, claims, private study history and pending decisions. The successor records the source run, committed attempt count and any outstanding request or decision ID. Its model receives the revised question verbatim. Repeating the same amendment returns the same run.
+
+The default transfers the remaining authorized research rounds to the successor. An outstanding request or decision keeps one round in the source. Use `--rounds N` to transfer fewer. If you choose to authorize more, `--additional-rounds N` records the extra allowance explicitly. For example, a source with four rounds available and a pending native request can transfer three. An idle source that transfers all its rounds becomes exhausted and retains its committed findings. Each run reports its updated limit. A command driver already running finishes its current drive before the allocation takes the lock.
+
+The successor uses the native host by default and retains learning, participation, follow-up and knowledge preferences. Provide `--config NEW.json` to equip a trusted command model, capabilities or a verifier for the revised question. A supplied verifier checks its own statement by default. For a verifier reviewed against the whole revised question, set `verifier_scope` to `objective` and `verifier_objective` to the exact revised text, including any final line ending. The engine sends that text in each verifier request and checks the configuration on setup and reconfiguration. Run the verifier against a witness that would have passed only under the old conditions. Existing checked results and their supporting files remain accessible through the original run.
 
 ## Run a model command
 

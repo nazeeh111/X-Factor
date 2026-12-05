@@ -78,6 +78,22 @@ class PaperDelivery(unittest.TestCase):
         self.assertEqual((self.out / "source.zip").read_bytes(), first)
         self.assertEqual(sorted(p.name for p in self.source.iterdir()), ["main.tex", "private.tex", "proof.tex"])
 
+    def test_dormant_input_is_excluded_but_explicit_additions_and_cited_bibliography_survive(self):
+        self.main.write_text(self.content.replace(r"\end{document}", r"""
+\iffalse\input{private}\fi
+\newcommand{\unusedfigure}{\includegraphics{unpublished.png}}
+See~\cite{arithmetic}.
+\bibliographystyle{plain}\bibliography{references}
+\end{document}"""))
+        (self.source / "unpublished.png").write_bytes(b"Unused figure")
+        (self.source / "references.bib").write_text("@misc{arithmetic,author={A. Author},title={Arithmetic},year={2000}}")
+        result = self.build()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        with ZipFile(self.out / "source.zip") as archive:
+            self.assertEqual(set(archive.namelist()), {"main.tex", "proof.tex", "references.bib"})
+        explicit = paper.package(self.main, self.root / "explicit", ["private.tex"], self.engine)
+        self.assertEqual(set(explicit["files"]), {"main.tex", "proof.tex", "references.bib", "private.tex"})
+
     def test_compiler_discovered_external_input_is_rejected(self):
         outside = self.root / "outside.tex"
         outside.write_text("An unpublished note.")

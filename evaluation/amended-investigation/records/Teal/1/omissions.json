@@ -1,0 +1,10 @@
+{
+  "first-packet.json": {
+    "sha256": "43f951fd9ec6baa96a438c57e76cfa6111437019dd7078e35b3ce65e208a0e83",
+    "reason": "Native host metadata retained privately"
+  },
+  "native-result.json": {
+    "sha256": "b4eeb2a3cb13c54ac93dc40f836b98553ac3fd91c01d41c00cb0fa900a9facf8",
+    "reason": "Native host metadata retained privately"
+  }
+}

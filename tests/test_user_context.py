@@ -85,6 +85,7 @@ os.kill(os.getppid(), signal.SIGKILL)
         self.assertEqual(self.cli("next", self.run)["request_id"], first["request_id"])
         new = self.cli("drive", self.run)
         self.assertTrue(new["previous"][0]["check"]["needs_reconciliation"])
+        self.assertTrue(new["previous"][0]["later_researcher_context"])
         self.assertEqual(new["user_context"][0]["text"], "Try the smaller input next.")
         self.assertEqual(len((self.base / "calls").read_text().splitlines()), 1)
         self.assertFalse(checkpoint.exists())
@@ -117,7 +118,7 @@ os.kill(os.getppid(), signal.SIGKILL)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         return json.loads(proc.stdout)
 
-    def test_pending_decision_is_preserved_and_terminal_replay_changes_nothing(self):
+    def test_pending_decision_and_terminal_budget_survive_context(self):
         self.start("--steps", 2, "--involvement", "consult")
         packet = self.cli("next", self.run)
         choices = [{"id": x, "label": x.title()} for x in ["odd", "even"]]
@@ -129,8 +130,10 @@ os.kill(os.getppid(), signal.SIGKILL)
         self.assertEqual(packet["operator_decision"]["choice"]["id"], "odd")
         self.assertEqual(packet["user_context"][0]["after_attempt"], 1)
         self.cli("submit", self.run, "-", data=dict(request_id=packet["request_id"], strategy="Odd", claim="Open"))
+        late = self.cli("context", self.run, "New note")
+        self.assertTrue(late["added"])
+        self.assertEqual(late["status"], "exhausted")
         saved = self.state.read_bytes()
-        self.assertIn("exhausted", self.cli("context", self.run, "New note", ok=False))
         self.assertFalse(self.cli("context", self.run, "Test parity.")["added"])
         self.assertEqual(self.state.read_bytes(), saved)
 

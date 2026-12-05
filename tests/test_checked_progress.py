@@ -48,6 +48,26 @@ class CheckedProgress(unittest.TestCase):
         self.assertIn("numerator", result["metric_warning"])
         self.assertNotIn("checked_progress", self.packet())
 
+    def test_live_progress_and_portable_handoff_keep_the_best_current_witness(self):
+        self.state["steps"] = 3
+        for value in (7, 3, 9):
+            self.submit(certificate={"weights": [value]})
+        progress = xfactor.progress_snapshot(self.root)
+        self.assertEqual(progress["completed_rounds"], 3)
+        self.assertEqual(progress["best_checked"]["attempt"], 2)
+        self.assertEqual(progress["best_checked"]["value"], 3)
+        self.assertEqual(progress["best_checked"]["scope"], "positive integer weights")
+        handoff = xfactor.handoff_note(self.root, self.state)
+        self.assertIn("total weight = 3", handoff)
+        self.assertIn("#/history/1/response/certificate", handoff)
+        self.assertIn("Resume from the checked certificate at attempt 2", handoff)
+        self.state["user_context"] = [{"after_attempt": 3, "applies_to_attempt": 2, "text": "Review weight 3."}]
+        xfactor.save(self.root / "state.json", self.state)
+        self.assertEqual(xfactor.progress_snapshot(self.root)["best_checked"]["value"], 7)
+        self.checker.write_text(self.checker.read_text() + "# revised\n")
+        self.assertNotIn("best_checked", xfactor.progress_snapshot(self.root))
+        self.assertNotIn("Strongest comparable result", xfactor.handoff_note(self.root, self.state))
+
     def test_native_first_packet_preserves_the_budget_without_a_numeric_checker(self):
         raw = subprocess.check_output([
             sys.executable, str(ROOT / "research"), "--native", "--run", str(self.root / "native"),

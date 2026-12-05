@@ -1,0 +1,14 @@
+{
+  "Maple": {
+    "answer.json": "c71adaa4ca4cf9c41ac406197bd7d5d3613d3c3476b11123fae31ff53c5de4e7",
+    "scientific-text.md": "a645147aa124e51ac00bb9455e2a54d196ef86c2f59787ce4454a91375e39b5b"
+  },
+  "Cedar": {
+    "answer.json": "a36bd7cc93cca90aa007c5c9e1de73060ddbb5c0d4208491a14a845a41734269",
+    "scientific-text.md": "bccdedbe8232007712724c930f8cba42e9d2bb36b2af43343c01c971d12f2239"
+  },
+  "Alder": {
+    "answer.json": "e3c99286efb44ac5ef5e5a4f39b1b48438b84578d6f5157a82725b01630da75a",
+    "scientific-text.md": "6a56dd8c329fdf58e596531964b3959ce41b69c673353d2b1d415148cd4b9dff"
+  }
+}

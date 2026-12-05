@@ -1,0 +1,104 @@
+{
+  "archive_source_hashes": {
+    "alt9.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "audit.py": "8b1e7af457cd084a5f0d3208232034ee594ea5fae827fd33ef73d5d4121f91e5",
+    "checker.json": "02546ab4607336b6d1dd210e7559b1a6ca75ff4512cfc9aee69ec654c9ca12e0",
+    "deeper9.txt": "bf8b305fabb878c4f370f016992e4ab90bc8fd4611b00138d783ee51f7abd859",
+    "exact.cpp": "aa40c37ead152e8794967077a2db0f573b440718883991f82b297ebb508a89d0",
+    "expand.py": "15229813bc1f2e0680e33aed132f0a7186640946c123234588af2dcf9842bdfe",
+    "extended.json": "ff7a51e15219560a9913aae6e2df446449a43c5bda57599f79af631a12987e99",
+    "hard10.txt": "cfa9bc5b327b3862950910b0051aa10d24263af8206f0b45ff2f4fadb54c8d89",
+    "hard8.txt": "76667c8013cf0447afb230cdd9ba44ffc06fe536521078cdbf329146d5c2b9b5",
+    "hard9.txt": "4521402658079fb009b5d0befdd3871adcfcf17c8c0555453eec8f57c093a115",
+    "native_check.py": "dc7b9b4489a03302efbc9fe3e9cd025acc53a40fe688740bfb3bf8870c91d17c",
+    "open10.txt": "cfa9bc5b327b3862950910b0051aa10d24263af8206f0b45ff2f4fadb54c8d89",
+    "open4.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "open5.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "open6.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "open7.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "open8.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "open9.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "progress.json": "577c41ff8cecd7d7fdc432dc5945089ded785b4329798ce8817e62776cf9ce70",
+    "proof.json": "3e76dd3de4d3f45ac4af7ffbb8ed0587a46a35e9280173fa0e0c7c3033162ad1",
+    "replay.py": "f74fd429133a9f46ce43cff461357471cf765361ced780800e9e38fd6ba48956",
+    "roots10.txt": "4844d7e67d00af5dc9d4cda8a634f8534131da4a3093f9053c1fe88d2cacea8a",
+    "roots6.txt": "6a2ee7cd16b50b5c3c8082df3492926b51fedd9a75ad45d0475411dcebefadef",
+    "roots7.txt": "b57612f78ccbd775ccbdad516384465cb847ff4082279ef5382dce73c530b7b2",
+    "roots8.txt": "e4a218c6d0895d173ddaa1ecb9471eb5908f03cb5d3d81c30c8b403b9c9570fe",
+    "roots9.txt": "ba3a1dbd7e0cb40db52e3787628faa0628d2446c45512024af6fd98bdef40733",
+    "search.tsv": "d0b89ea6b69cfdcce6abecc40c357e29740accdf6777c3a1003ba8dcca9aee20",
+    "tests.py": "f29b90d9d5250255f27bbb28be9fd9b543d45c6333ebc7837fff48fdab166106"
+  },
+  "native": {
+    "attempt_checks": [
+      "unresolved",
+      "unresolved",
+      "unresolved"
+    ],
+    "sealed_state_sha256": "5c0fd3540ce7ad3e920321aff739aea9c68e5b0c497acb1f530ff19b2b61f054",
+    "state_collections": {
+      "history": 3
+    },
+    "status": "active",
+    "supplementary_checks": [
+      {
+        "attempt": 2,
+        "scope": "supplementary claim",
+        "status": "verified"
+      }
+    ]
+  },
+  "science_cpu_seconds": {
+    "commands": 28,
+    "failed_commands": 1,
+    "system": 1.3,
+    "user": 53.9144
+  },
+  "seals": [
+    {
+      "answer_sha256": "cb111a7fb8c15ddd0d5b038af4f3cdb90b7aab5bd9b219d8658ab0304dd0c7b0",
+      "bulletin_floor": null,
+      "seal": {
+        "elapsed": 94.805,
+        "phase": 1,
+        "utc": 1796440654.262827
+      },
+      "submitted_pairs": 6,
+      "submitted_triples": 455
+    },
+    {
+      "answer_sha256": "cb111a7fb8c15ddd0d5b038af4f3cdb90b7aab5bd9b219d8658ab0304dd0c7b0",
+      "bulletin_floor": null,
+      "seal": {
+        "elapsed": 177.265,
+        "phase": 1,
+        "utc": 1796440736.7220511
+      },
+      "submitted_pairs": 6,
+      "submitted_triples": 455
+    },
+    {
+      "answer_sha256": "cb111a7fb8c15ddd0d5b038af4f3cdb90b7aab5bd9b219d8658ab0304dd0c7b0",
+      "bulletin_floor": null,
+      "seal": {
+        "elapsed": 252.544,
+        "phase": 1,
+        "utc": 1796440812.001566
+      },
+      "submitted_pairs": 6,
+      "submitted_triples": 455
+    },
+    {
+      "answer_sha256": "cb111a7fb8c15ddd0d5b038af4f3cdb90b7aab5bd9b219d8658ab0304dd0c7b0",
+      "bulletin_floor": null,
+      "seal": {
+        "elapsed": 290.017,
+        "phase": 1,
+        "utc": 1796440849.474478
+      },
+      "submitted_pairs": 6,
+      "submitted_triples": 455
+    }
+  ],
+  "start_utc": 1796440559.457485
+}

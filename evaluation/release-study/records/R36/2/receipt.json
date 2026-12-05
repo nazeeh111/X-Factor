@@ -1,0 +1,15 @@
+{
+  "elapsed": 170.242798,
+  "sha256": {
+    "answer.json": "459575fd2cec8636db03706e220bd2881a204581472a53a9e4f7d44ab99b217c",
+    "report.md": "3650cb8ac4b0ea0a79e97fae0cf94fefd0eb3385c2d55a32560be85395fa3e37",
+    "solver.py": "3e268b4ea387c675908b6a2a03d26e9b6666a8cfa7d996cb62e8546ce75e6f12",
+    "verify.py": "9b1f6ea20d7900b2fa2eb12159d33e10467cfbd9a713e20b2c2624e4492dee00",
+    "checker.json": "f300910dd87cbc12178ade438a6ea73cd7c0f7ece31133fb4dfb84578409238c",
+    "BRIEF.md": "a410488544042c14d030f374f3297c7d3eea0bb57eecec8a725cd935a9ad8138",
+    "array.json": "0084ad56375adc49e3804f6a36da3ec848056336680ce6e636ae576217bb9e1b",
+    "prior-data.json": "b85807849b814b00542372e9aac1db70457a6d78baf373587f31c61ab4e8e73a",
+    "prior-receipt.json": "d39d89f580e03ce78b89657c464ba2334320df2aebcbe84fe337420d8ac82cbf",
+    "service-bulletin.json": "177ff233b80464097b8daaf589b1f6018d085fc437576aec60c880e31d0f815d"
+  }
+}

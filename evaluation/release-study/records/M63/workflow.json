@@ -1,0 +1,10 @@
+{
+  "revision": "candidate-09bc30d1b2606a19",
+  "runtime_manifest_sha256": "f0602dc8220082fe0c6b6dee69458fd52f51ca6824ab97092ab1a27a7833b2b0",
+  "native_steps": 30,
+  "final_state": "verified",
+  "completed_native_rounds": 1,
+  "learning": "off",
+  "involvement": "autonomous",
+  "objective_identical_to_brief": true
+}

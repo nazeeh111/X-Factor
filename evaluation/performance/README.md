@@ -1,5 +1,7 @@
 # Runtime measurements
 
+The adapter output control sends one valid reply and one 16 MiB invalid reply through the configured model interface seven times. With the frozen engine at `2d34193`, the temporary stdout file grew to 16,777,216 bytes before the engine retained its 1 MiB diagnostic. The revised reader counted the same 16,777,216 bytes, kept the same diagnostic and used zero temporary output files. Median wall times on the tested Mac were 20.45 and 20.47 ms for a valid reply, and 22.14 and 18.01 ms for the oversized reply, respectively. Timings include Python process startup. Run `python3 evaluation/performance/adapter_output.py --engine PATH` against either checkout. [Control](adapter_output.py) · [Duplex, early-close and timeout cases](../../tests/test_adapter_io.py)
+
 The [checker replacement benchmark](recheck/README.md) measures how long it takes to replace the configuration, recheck a saved certificate and continue after a correction.
 
 ## Native launch and evidence reads

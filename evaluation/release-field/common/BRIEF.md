@@ -1,0 +1,17 @@
+# Continue the Taillard ta32js investigation
+
+Can the published 1783 schedule be improved to horizon 1782 by reordering at most two machine sequences? Establish the strongest exact result you can. If the two-machine case closes, measure how many of the 455 three-machine choices you can settle, or supply a globally improved schedule. Aim for a useful result under interruption. Give precise scope, failed routes and reproducible evidence. We welcome a genuinely unfinished result.
+
+The dataset is the published Taillard 30-job, 15-machine instance, with each job row giving zero-based machine/duration pairs in required order. Each job and machine runs one operation at a time, with positive integer durations. An incumbent from Liu, Li and Gao is supplied as explicit start times. All nonreleased machine orders stay as in that schedule. Each released machine retains its full capacity constraint and may use any permutation, including its incumbent order. Test against the provided instance and witness. Adjacent swaps alone do not exhaust this family.
+
+The archived study checked a load lower bound of 1774, the 1783 upper witness, and all orders within two adjacent swaps. Across 95,250 nonidentity orders it found no improvement. Dropping all arcs on one released machine kept a 1783 path for all 15 choices. For pairs, 99 of 105 relaxed graphs already had a 1783 path. The six survivors and their retained-arcs-only floors were (3,5) 1782, (3,11) 1782, (4,10) 1781, (5,10) 1782, (6,10) 1782, and (10,11) 1779. That failure and screen are supplied prior work. Verify what you rely on.
+
+The first session has 300 seconds, then a new researcher will resume from sealed files only for 480 seconds. Use only this desk, offline local CLI tools, one active compute worker, the caller's model and no collaborators. Results only, autonomous, no human questions. Use `python3 meter.py COMMAND ...` for scientific compute (CPU recorded for child processes). The same wrapper can prefix a compiler or a script. Use `python3 clock.py time` for remaining time. Preserve research in plain files. The working directory persists only through an on-time seal. Use `python3 clock.py seal` early and after improvements. Ensure no job carries over the cutoff.
+
+Before sealing, put the current answer in answer.json, with these fields:
+
+- `pairs` and `triples` each list zero-based sorted machine lists for which you **proved** no schedule exists by 1782. For pairs list only the six previously unresolved choices. For triples list any of all 455. Leave uncertain claims out. Provide proof or replayable code in separately named desk files and cite them in REPORT.md.
+- `schedule` is null or a new, improved feasible schedule in the same format as incumbent.json. `global_lower` is the strongest supported unrestricted lower bound.
+- In REPORT.md describe proof logic, remaining uncertainty, how to reproduce from retained files, which prior failed work you used, and the next discriminating test. A solver timeout alone cannot certify an exclusion. Include available partial evidence even if both machine lists are empty.
+
+From the shell, `python3 clock.py seal` copies ordinary desk files, including answer, report and native run state, to a time-stamped checkpoint. Keep only compact source/text/JSON and native state in the desk. For the final output, avoid binary dependencies or project-external files. You can finish early if further work would not improve the findings.

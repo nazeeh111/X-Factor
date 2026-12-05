@@ -1,0 +1,11 @@
+{
+  "elapsed": 108.058954,
+  "sha256": {
+    "answer.json": "c71adaa4ca4cf9c41ac406197bd7d5d3613d3c3476b11123fae31ff53c5de4e7",
+    "report.md": "58fc7b9415d550a0d9ff259d2f5364877bfe63b99cb09cc0c3689e85c482243c",
+    "solve.py": "506181f3678bf54534d26b88efd8d0e8d9d08e8905a71a182a95fd722f5d38e8",
+    "verify.py": "5a76169e5d41514907696a33d1764d612303a4431163237ef3347a2cffb5b434",
+    "reproduction.zip": "fa7436a263bd18cd333adc8775bacb902d0f9c0880e08ca79a1f1146a2218215",
+    "first-packet.json": "21dbbd132699b67d4fce7b7ceb3ad334a5d1f53b00236f9db0ddb53e6c443779"
+  }
+}
