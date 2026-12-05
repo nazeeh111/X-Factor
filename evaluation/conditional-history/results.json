@@ -1,0 +1,181 @@
+{
+  "intervening_checks": 96,
+  "baseline_revision": "21c4036",
+  "baseline": {
+    "unqualified_comparison": {
+      "best": {
+        "attempt": 1,
+        "value": 2
+      },
+      "comparison": "worse_than_best"
+    },
+    "direct_winter": {
+      "voucher": [
+        2,
+        1
+      ],
+      "standard": [
+        7,
+        2
+      ]
+    },
+    "short_resume": {
+      "median_ms": 51.55,
+      "packet_bytes": 4469,
+      "full_history_bytes": 3664,
+      "attempts": 5
+    },
+    "long_resume": {
+      "median_ms": 63.28,
+      "packet_bytes": 5666,
+      "full_history_bytes": 53110,
+      "attempts": 101
+    },
+    "retained_permits": [],
+    "disputed_retained": true,
+    "stale_recheck_attempt": 5,
+    "direct_spring": {
+      "voucher": [
+        8,
+        1
+      ],
+      "standard": [
+        11,
+        3
+      ],
+      "bonded": [
+        9,
+        4
+      ]
+    },
+    "spring_best": {
+      "best": {
+        "attempt": 4,
+        "value": 9
+      },
+      "comparison": "unmeasured"
+    },
+    "certificate_premise": null,
+    "found_by_premise": [],
+    "disputed_on_read": false,
+    "original_premise": null,
+    "last_checked_premise": null,
+    "effective_after_drift": "unresolved",
+    "peer_transfer": [
+      {
+        "attempt": 4,
+        "status": "unresolved",
+        "assumptions": {
+          "permit": "bonded",
+          "tariff": "spring"
+        },
+        "recorded_detail": null
+      },
+      {
+        "attempt": 1,
+        "status": "unresolved",
+        "assumptions": null,
+        "recorded_detail": null
+      },
+      {
+        "attempt": 2,
+        "status": "unresolved",
+        "assumptions": null,
+        "recorded_detail": null
+      }
+    ]
+  },
+  "candidate": {
+    "unqualified_comparison": null,
+    "direct_winter": {
+      "voucher": [
+        2,
+        1
+      ],
+      "standard": [
+        7,
+        2
+      ]
+    },
+    "short_resume": {
+      "median_ms": 51.58,
+      "packet_bytes": 4724,
+      "full_history_bytes": 3702,
+      "attempts": 5
+    },
+    "long_resume": {
+      "median_ms": 67.36,
+      "packet_bytes": 6434,
+      "full_history_bytes": 53143,
+      "attempts": 101
+    },
+    "retained_permits": [
+      "bonded",
+      "standard",
+      "voucher"
+    ],
+    "disputed_retained": false,
+    "stale_recheck_attempt": 4,
+    "direct_spring": {
+      "voucher": [
+        8,
+        1
+      ],
+      "standard": [
+        11,
+        3
+      ],
+      "bonded": [
+        9,
+        4
+      ]
+    },
+    "spring_best": {
+      "best": {
+        "attempt": 4,
+        "value": 9
+      },
+      "comparison": "unmeasured"
+    },
+    "certificate_premise": {
+      "permit": "bonded",
+      "tariff": "spring"
+    },
+    "found_by_premise": [
+      4
+    ],
+    "disputed_on_read": true,
+    "original_premise": {
+      "permit": "bonded",
+      "tariff": "winter"
+    },
+    "last_checked_premise": {
+      "permit": "bonded",
+      "tariff": "spring"
+    },
+    "effective_after_drift": "unresolved",
+    "peer_transfer": [
+      {
+        "attempt": 4,
+        "status": "unresolved",
+        "assumptions": {
+          "permit": "bonded",
+          "tariff": "spring"
+        },
+        "recorded_detail": "Computed from the registered road tolls under the bonded permit."
+      },
+      {
+        "attempt": 1,
+        "status": "unresolved",
+        "assumptions": null,
+        "recorded_detail": "Computed from the registered road tolls under the voucher permit."
+      },
+      {
+        "attempt": 2,
+        "status": "unresolved",
+        "assumptions": null,
+        "recorded_detail": "Computed from the registered road tolls under the standard permit."
+      }
+    ]
+  }
+}

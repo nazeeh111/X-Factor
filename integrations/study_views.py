@@ -255,6 +255,31 @@ def tutor_preview(card, scope, data, payload, token, program, draft):
     return title, content, "desk"
 
 
+def finding_path(card, page="study"):
+    return page + "/" + card["key"] + "?version=" + card["version"]
+
+
+def chat_question(card, scope, draft, persist_drafts):
+    hidden = guard(card["version"], scope["turn"], scope["stage"])
+    hidden += f'<input type="hidden" name="session" value="{h(scope["session"])}">'
+    title = "Ask in your research chat"
+    body = (link(finding_path(card), "Back to the finding", "back") + f'<h1>{title}</h1>'
+            + '<p>Choose a question and a certificate field. You can review the message before pasting it into your chat.</p>'
+            + tutor_question_form(card, hidden, draft, persist_drafts))
+    return title, body, "desk"
+
+
+def chat_preview(card, payload):
+    title = "Review your chat message"
+    body = (link(finding_path(card, "question"), "Edit question", "back") + f'<h1>{title}</h1>'
+            + '<p>Copy this message and paste it into your research conversation when you want to share it.</p>'
+            + '<label for="chat-message">Question and checked evidence</label>'
+            + f'<textarea id="chat-message" rows="15" readonly>{h(payload.decode())}</textarea>'
+            + '<button type="button" id="copy-chat-message" hidden>Copy message</button> <span id="copy-status" role="status"></span>'
+            + '<p>' + link(finding_path(card), "Back to the finding") + '</p>')
+    return title, body, "desk"
+
+
 def host_tutor_panel(card, hidden, result, draft, persist_drafts):
     if not study_host_tutor.available(card):
         return ""
@@ -274,6 +299,12 @@ def host_tutor_panel(card, hidden, result, draft, persist_drafts):
                           f'data-field="{h(name)}">Answer this check</button>')
         else:
             content += '<p role="status">The tutor could not reply. Try again or use the worked comparison.</p>'
+    return (content + '<p>Your submitted reasoning stays here. You can choose what to share with the tutor.</p>'
+            + tutor_question_form(card, hidden, draft, persist_drafts) + '</section>')
+
+
+def tutor_question_form(card, hidden, draft, persist_drafts):
+    key = card["key"]
     options = "".join(f'<option value="{h(field)}"></option>' for field in study_host_tutor.fields(card))
     controls = (f'<label for="tutor-question">Your question</label><textarea id="tutor-question" name="question" '
                 f'rows="3" maxlength="{study_host_tutor.QUESTION_LIMIT}" required>{h(draft.get("answer", ""))}</textarea>'
@@ -285,13 +316,8 @@ def host_tutor_panel(card, hidden, result, draft, persist_drafts):
                 'Within keys, write <code>~1</code> for <code>/</code> and <code>~0</code> for <code>~</code>. '
                 + link("source/" + key + "#certificate", "Browse the certificate") + '</small>'
                 '<datalist id="tutor-fields">' + options + '</datalist>' + button("Review what to share", "secondary"))
-    content += (
-        '<p>Your submitted reasoning stays here. You can choose what to share with the tutor.</p>'
-        + draft_form(key, "tutor", hidden + '<input type="hidden" name="draft_tutor" value="yes">',
-                     controls, draft, persist_drafts, writing="Unsubmitted tutor questions")
-        + '</section>'
-    )
-    return content
+    return draft_form(key, "tutor", hidden + '<input type="hidden" name="draft_tutor" value="yes">',
+                      controls, draft, persist_drafts, writing="Unsubmitted tutor questions")
 
 
 def study(card, stage, last, due, turn, plan, draft, saved, persist_drafts, scope, drafts,
@@ -401,6 +427,8 @@ def study(card, stage, last, due, turn, plan, draft, saved, persist_drafts, scop
         content += draft_form(key, "answer", hidden, controls, draft, persist_drafts) + "</section>"
         if stage == "followup":
             content += form("reflect/" + key, hidden + resume)
+    if not configured_tutor and stage in study_host_tutor.CHAT_STAGES and study_host_tutor.available(card):
+        content += '<p>' + link(finding_path(card, "question"), "Ask in your research chat") + '</p>'
     return title, content, "desk"
 
 

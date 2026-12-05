@@ -10,15 +10,17 @@ from pathlib import Path
 import re
 import shlex
 import stat
+import subprocess
+import time
 import sys
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 import unicodedata
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import xfactor
-from integrations import knowledge, manuscript, practice, user_context
+from integrations import adapter_io, knowledge, manuscript, observations, practice, user_context
 
 
 def json_bytes(obj):
@@ -54,6 +56,8 @@ def selection(run, state, attempt, claim):
         raise ValueError(user_context.PENDING_REVIEW)
     if not manuscript.checker_statement(check) or response.get("certificate") is None:
         raise ValueError("The selected finding needs a supported checker statement and a certificate.")
+    if check["status"] == "conditional" and not observations.usable_premises(check.get("assumptions")):
+        raise ValueError("Record explicit assumptions in the checker and recheck before exporting a conditional finding.")
     files = owner["config"].get("evidence_files")
     hashes = check.get("evidence_sha256")
     if (not owner["config"].get("verifier") or not files or not isinstance(hashes, dict)
@@ -102,7 +106,46 @@ def archive_entry(name):
     return entry
 
 
-def export(run, output, *, attempt=None, claim=None):
+def test_public_packet(staged, manifest, timeout):
+    """Run only the operator-selected local checker, against its staged public inputs."""
+    recipe = manifest["replay"]["argv"]
+    scientific = ("status", "verified_claim", "assumptions", "progress_metric")
+    deadline = time.monotonic() + timeout
+    with TemporaryDirectory() as directory:
+        root = Path(directory).resolve()
+        with ZipFile(staged) as package:
+            package.extractall(root)  # This process created and validated every member name.
+            cases = [("request.json", manifest["expected_checker_output"])]
+            for case in manifest.get("verifier_controls", {}).get("cases", []):
+                expected = {"status": case["expected_status"]}
+                if "expected_claim" in case:
+                    expected["verified_claim"] = case["expected_claim"]
+                cases.append((case["request"], expected))
+            for name, expected in cases:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise ValueError("Detached replay exceeded the verifier timeout.")
+                result, output, size = adapter_io.exchange(
+                    recipe, package.read(name), cwd=root / "work", env=None, timeout=remaining,
+                    limit=xfactor.LIMIT, stderr=subprocess.DEVNULL)
+                if result.returncode or size > xfactor.LIMIT:
+                    raise ValueError(f"Detached verifier failed on {name}. Review its registered dependencies.")
+                check = xfactor.parse(output)
+                if not isinstance(check.get("detail"), str) or check.get("status") not in xfactor.STATUSES:
+                    raise ValueError(f"Detached verifier returned an invalid verdict on {name}.")
+                if name == "request.json" and "conditional_detail_sha256" in manifest:
+                    detail = check["detail"].encode("utf-8")
+                    if hashlib.sha256(detail).hexdigest() != manifest["conditional_detail_sha256"]:
+                        raise ValueError("Detached conditional detail differs. Inspect the premises before publication.")
+                keys = scientific if name == "request.json" else expected
+                observed = {key: check[key] for key in keys if key in check}
+                if not xfactor.same_json(expected, observed):
+                    raise ValueError(f"Detached verdict differs on {name}. Check the public certificate and registered inputs.")
+                for member, digest in manifest["registered_evidence"].items():
+                    digest_source(root / member, digest)
+
+
+def export(run, output, *, attempt=None, claim=None, test_replay=False):
     run = run.resolve(strict=True)
     original = (run / "state.json").read_bytes()
     state = xfactor.restore_state(json.loads(original))
@@ -141,6 +184,8 @@ def export(run, output, *, attempt=None, claim=None):
     manifest = dict(format=1, source_record=ref, original_objective=request["objective"],
                     effective_scope=scope, expected_checker_output=expected,
                     registered_evidence={member: digest for member, (_, digest) in sources.items()})
+    if check["status"] == "conditional":
+        manifest["conditional_detail_sha256"] = hashlib.sha256(check["detail"].encode("utf-8")).hexdigest()
     if brief := state["config"].get("brief"):
         manifest["configured_question"] = {k: brief[k] for k in ("statement", "assumptions", "success_criteria") if k in brief}
     argv = config["verifier"]
@@ -151,6 +196,9 @@ def export(run, output, *, attempt=None, claim=None):
         if script.suffix == ".py" and script in {path for path, _ in sources.values()}:
             recipe = ["python3", "./" + script.relative_to(cwd).as_posix(), *argv[2:]]
     manifest["replay"] = {"cwd": "work", "argv": recipe} if recipe else {"environment": "operator supplied"}
+    if test_replay and recipe is None:
+        raise ValueError("Detached replay needs a portable registered Python checker recipe.")
+    manifest["replay_validation"] = "matched_in_fresh_directory" if test_replay else "not_tested"
     guide = (
         "# Reproduce the selected finding\n\n"
         "Extract the archive into an empty directory. From that directory run "
@@ -167,7 +215,10 @@ def export(run, output, *, attempt=None, claim=None):
               "expected_checker_output in manifest.json. Read that statement against the original objective. "
               "The request contains the selected certificate and request ID. Dependencies of the original "
               "verifier outside the registered files, including any additional response fields it consumes, "
-              "require separate review. Exporting the package does not run the verifier.\n")
+              "require separate review. See replay_validation in manifest.json for the local test status.\n")
+    if "conditional_detail_sha256" in manifest:
+        guide += ("\nRead the returned checker detail together with the recorded assumptions before quoting "
+                  "this conditional result. Its UTF-8 SHA-256 must match conditional_detail_sha256.\n")
     documents = {"request.json": json_bytes(request)}
     if suite := config.get("verifier_controls"):
         from integrations import check_controls
@@ -208,6 +259,8 @@ def export(run, output, *, attempt=None, claim=None):
                 with archive.open(archive_entry(name), "w", force_zip64=True) as sink:
                     observations[name] = digest_source(path, digest, sink)
         staged.flush()
+        if test_replay:
+            test_public_packet(staged, manifest, config.get("timeout", 60))
         os.fsync(staged.fileno())
         for name, (path, digest) in sources.items():
             if digest_source(path, digest) != observations[name]:
@@ -228,10 +281,11 @@ def main(argv=None):
     choice.add_argument("--attempt", type=int)
     choice.add_argument("--claim", metavar="RECEIPT_ID")
     parser.add_argument("--out", type=Path, required=True, help="New ZIP file in an existing directory")
+    parser.add_argument("--test-replay", action="store_true", help="Run the trusted checker on the public inputs before publishing the ZIP")
     args = parser.parse_args(argv)
     try:
-        result = export(args.run, args.out, attempt=args.attempt, claim=args.claim)
-    except (OSError, ValueError, TypeError, KeyError) as exc:
+        result = export(args.run, args.out, attempt=args.attempt, claim=args.claim, test_replay=args.test_replay)
+    except (OSError, ValueError, TypeError, KeyError, subprocess.TimeoutExpired) as exc:
         parser.exit(1, str(exc) + "\n")
     print(json.dumps(result, ensure_ascii=False, indent=2))
 

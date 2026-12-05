@@ -1,11 +1,10 @@
 """Retrieve scoped historical findings for an active research question."""
-import hashlib
 import json
 import re
 from bisect import bisect_left
 from collections import Counter
 
-from integrations import user_context
+from integrations import observations, user_context
 
 WORD = re.compile(r"[^\W_]+")
 STOPWORDS = {
@@ -86,16 +85,9 @@ def checked_attempts(peer):
 def historical_lead(path, objective, number, finding, check, sources, **scope):
     evidence = {"status": "unresolved", "historical_status": check["status"],
                 "detail": "Historical checker finding. Recheck the certificate and assumptions for this objective."}
-    if "assumptions" in check:
-        text = json.dumps(check["assumptions"], ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-        if len(text) <= 1000:
-            evidence["assumptions"] = check["assumptions"]
-        else:
-            evidence["assumptions_preview"] = text[:1000]
-            evidence["assumptions_sha256"] = hashlib.sha256(text.encode("utf-8", "surrogatepass")).hexdigest()
-            evidence["detail"] += " The premise preview is incomplete. Read the full assumptions in the source record."
-    elif check["status"] == "conditional":
-        evidence["assumptions_unrecorded"] = True
+    evidence.update(observations.qualification_preview(check))
+    if "assumptions_preview" in evidence:
+        evidence["detail"] += " The premise preview is incomplete. Read the full assumptions in the source record."
     return {"objective": objective[:500], "prior_claim": finding, "attempt": number,
             "evidence": evidence, "sources": sources[:4], "record": str(path), **scope}
 
@@ -108,7 +100,8 @@ def claim_scope(lead):
         premises = (lead["record"], lead["attempt"])
     else:
         premises = evidence.get("assumptions_sha256")
-    return " ".join(lead["prior_claim"].casefold().split()), premises
+    return (" ".join(lead["prior_claim"].casefold().split()), premises,
+            evidence.get("recorded_detail_sha256") or evidence.get("recorded_detail"))
 
 
 def related_findings(peers, objective, supplementary=None, attempt_receipt=None, *, context_note=None, legacy_labels=False):

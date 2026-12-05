@@ -11,7 +11,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import research_policy
 import xfactor
-from integrations import user_context
+from integrations import observations, user_context
 
 
 def source_references(records, sources, exact_locators):
@@ -102,6 +102,8 @@ def finding(check, response, record, *, role):
         detail = "A registered verification input changed or is unavailable. Recheck the saved evidence."
     result = dict(role=role, scope=scope, checker_status=check["status"], statement=statement, detail=detail,
                   record=record, evidence_status=evidence_status, evidence_sha256=fingerprints)
+    if check["status"] == "conditional" and not observations.usable_premises(check.get("assumptions")):
+        result["assumptions_unrecorded"] = True
     if role in {"primary", "best_comparable"} and check.get("verifier_scope") in {"claim", "objective"}:
         result["verifier_scope"] = check["verifier_scope"]
     if statement is not None:
@@ -125,6 +127,10 @@ def historical_finding(history, locator, check, statement):
         result["verifier_scope"] = check["verifier_scope"]
     if "assumptions" in check:
         result["assumptions"] = check["assumptions"]
+    if check["status"] == "conditional":
+        result["detail"] = check["detail"]
+        if not observations.usable_premises(check.get("assumptions")):
+            result["assumptions_unrecorded"] = True
     return result
 
 
@@ -184,7 +190,8 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
         locator = next(loc for loc, prior in reversed(xfactor.check_timeline(state, attempt)) if prior is saved)
         submission = history[attempt - 1]["response"]
         best = finding(saved, submission, check_record(history, locator), role="best_comparable")
-        best.pop("detail")
+        if saved["status"] != "conditional":
+            best.pop("detail")
         best.update(metric=saved["progress_metric"], certificate=submission["certificate"],
                     source_ids=refs(submission.get("sources", [])))
 

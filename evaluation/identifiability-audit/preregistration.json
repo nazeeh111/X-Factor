@@ -1,0 +1,12 @@
+{
+  "local_commit": "cf7d0750591da471d886a23bf122a46d67f52c6e",
+  "recorded_at": "2026-12-05T00:48:35-05:00",
+  "files": {
+    "PROTOCOL.md": "f72f7775b93b863e374068270fd46f0b8df8cb55a28b2d0e2512155d9895aea0",
+    "common/BRIEF.md": "bc984b2ea17f15dd556870c79fdf3951510800ed376fad60249655e3bbf78d57",
+    "common/clock.py": "0bbb0227dcdf8d3341c929e169dfcc2528dd4f56bd5bbed2bf29dc7052c97822",
+    "custodian/SERVICE.md": "1b84377dbc56161ae2b8bef8a6a591bc62a9bcc4d34b715e21466e28230460c7",
+    "custodian/judge.py": "9e3b4cb5a13a97d8aa4a68f75e04982bcb7f97cf1c40e644bf67d3adafb6d6f3",
+    "custodian/frozen-stage.py": "5deabfe18188b2d4ba07df52e1458994834979a28a7f1c752342fd07cd1656ef"
+  }
+}

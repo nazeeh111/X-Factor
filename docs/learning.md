@@ -8,6 +8,8 @@ For example, the route recap opens with “The minimum total route cost from S t
 
 Run `./research --study RUN` from the X Factor checkout and open the local URL it prints. Use the directory containing `state.json` in place of `RUN`. Python 3.10 or newer on a POSIX system is sufficient. The default app uses your browser and the committed investigation. It works offline with Python’s standard library. A separately configured tutor can use an external service when you consent to a question. Stop it with Ctrl+C. If the host blocks local listeners, the [offline research notebook](../examples/learning-journey/README.md) provides a read-only lesson.
 
+In your research conversation, you can say “Open the study exercise for the route bound we just checked.” The host can launch `./research --study RUN --attempt N` or `--claim ID` for a supplementary receipt and give you its local link. The link opens that finding directly. If the evidence changes before you open it, return to the study desk to choose the revised finding.
+
 For a first session with a reproducible checked finding, run these commands from the checkout.
 
 ```sh
@@ -90,6 +92,8 @@ The comparison replay feeds ten fresh route answers to three selectors. Static c
 The design draws on the Geometry Explanation Tutor's short written self-explanation cycle and LearnHarness's use of questions to distinguish competing interpretations. The study desk uses authored prompts, an evidence link, and the learner's own comparison with a worked example. [Geometry Explanation Tutor pilot](https://pact.cs.cmu.edu/koedinger/pubs/Aleven%2CPopescu%2C%20%26%20%20Koedinger%202002.pdf) · [LearnHarness prober](https://github.com/amosblomqvist/learnharness/blob/3b57d219ad0341d1541824de4219e75d944891df/src/agent/prompts/prober/10-probe-doctrine.md#choose-questions-that-reveal-how-the-learner-thinks)
 
 ### Ask a new question in the study desk
+
+On a default launch, choose **Ask in your research chat** from the first exercise, prerequisite practice, or comparison. Write your question, choose a certificate field, and select **Review what to share**. For the route example, try “What happens if I subtract two from every label?” with `/labels`. **Copy message** copies the displayed question, checked claim, assessment, scope, recorded assumptions, checkpoint, evidence version and selected value. Paste it into your current conversation to ask your host. You control the paste and send. The app keeps your other responses and private study link out of the message.
 
 Projects with a trusted tutor command can launch the desk using `./research --study RUN --tutor-command COMMAND [ARGS…]`. Place the command and its arguments last. The desk starts the command directly, without a shell. The study desk works offline by default. After a reply, **Answer this check** starts a follow-up on the same certificate field. You can edit the question, enter your reasoning and inspect exactly what will be sent. Each turn requires fresh consent.
 

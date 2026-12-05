@@ -112,3 +112,19 @@ if (followUp) {
         question.setSelectionRange(question.value.length, question.value.length);
     });
 }
+
+const copyMessage = document.getElementById("copy-chat-message");
+if (copyMessage && navigator.clipboard) {
+    copyMessage.hidden = false;
+    copyMessage.addEventListener("click", async () => {
+        const message = document.getElementById("chat-message");
+        const status = document.getElementById("copy-status");
+        try {
+            await navigator.clipboard.writeText(message.value);
+            status.textContent = "Copied.";
+        } catch {
+            message.select();
+            status.textContent = "Message selected. Use your device’s copy command.";
+        }
+    });
+}

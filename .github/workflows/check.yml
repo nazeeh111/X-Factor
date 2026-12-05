@@ -42,6 +42,8 @@ jobs:
         run: |
           python3 -B -S evaluation/amended-investigation/replay.py --solvers
           python3 -B -S evaluation/new-field-trial/replay.py --native-controls
+          python3 -B -S evaluation/identifiability-audit/replay.py
+          python3 -B -S evaluation/conditional-history/replay.py --candidate-only --rounds 12
           python3 -B -S evaluation/frontier-resource-trial/replay.py --native-smoke
           python3 -B -S evaluation/experiment-selection/run.py > "$RUNNER_TEMP/experiment-selection.json"
           python3 -B -S evaluation/learning-practice/checked-prerequisites/replay.py

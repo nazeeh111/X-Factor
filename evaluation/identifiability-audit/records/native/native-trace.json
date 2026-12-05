@@ -1,0 +1,36 @@
+{
+  "runtime_commit": "21c403690ded79df4d5db6db8cf6526c9ed34748",
+  "objective_sha256": "bc984b2ea17f15dd556870c79fdf3951510800ed376fad60249655e3bbf78d57",
+  "run_id": "89089b71215e44848b62efe316eaaacf",
+  "run_status": "verified",
+  "attempt_limit": 8,
+  "history": [
+    {
+      "request_id": "89089b71215e44848b62efe316eaaacf-1",
+      "strategy": "Exhaust the six free sites after fixing the endpoints and commissioned site 20.",
+      "claim": "The commissioning record admits exactly four keyed arrangements.",
+      "status": "unresolved",
+      "detail": "Intake assessment recorded. Submit a candidate in a subsequent round.",
+      "verified_claim": null,
+      "completed": 1796449853.719297
+    },
+    {
+      "request_id": "89089b71215e44848b62efe316eaaacf-2-v1",
+      "strategy": "Enumerate keyed anchors using shifted occupancy masks and independently verify all unanchored combinations by unordered differences.",
+      "claim": "The commissioning record admits four installations and the corrected record three, with no overlap. Site 17 varies. The second and third corrected installations have the same complete spectrum. T uniquely minimizes worst-case survivors and then cost.",
+      "status": "verified",
+      "detail": "Independent unordered-pair histograms on 116280 endpoint-fixed plates matched both result objects, all signatures, responses and score ordering.",
+      "verified_claim": "Exactly four commissioning plates and three corrected plates. Site 17 varies, B and C have identical full pair signatures and T uniquely minimizes worst-case survivors then cost.",
+      "completed": 1796449936.7709062
+    },
+    {
+      "request_id": "89089b71215e44848b62efe316eaaacf-3-v2",
+      "strategy": "Enumerate keyed anchors using shifted occupancy masks and independently verify all unanchored combinations by unordered differences. Verify serialized outputs and reproduce them in a clean directory.",
+      "claim": "The commissioning record admits four installations and the corrected record three, with no overlap. Site 17 varies. The second and third corrected installations have the same complete spectrum. T uniquely minimizes worst-case survivors and then cost.",
+      "status": "verified",
+      "detail": "Independent unordered-pair histograms on 116280 endpoint-fixed plates matched both result objects, all signatures, responses and score ordering.",
+      "verified_claim": "Exactly four commissioning plates and three corrected plates. Site 17 varies, B and C have identical full pair signatures and T uniquely minimizes worst-case survivors then cost.",
+      "completed": 1796449966.779228
+    }
+  ]
+}

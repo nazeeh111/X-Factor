@@ -1,0 +1,53 @@
+{
+  "direct": {
+    "native_checker_controls": null,
+    "component_scores": {
+      "initial_worlds": true,
+      "final_worlds": true,
+      "retained_old": true,
+      "site17": true,
+      "full_pairs": true,
+      "responses": true,
+      "winners": true
+    },
+    "score": 7,
+    "timing": {
+      "initial": {
+        "elapsed_s": 12.5238,
+        "child_cpu_s": 0.0932
+      },
+      "final": {
+        "elapsed_s": 74.0813,
+        "child_cpu_s": 0.8326
+      }
+    },
+    "solver_reproduces_seals": true
+  },
+  "native": {
+    "native_checker_controls": {
+      "sealed": "verified",
+      "false_unique": "unresolved"
+    },
+    "component_scores": {
+      "initial_worlds": true,
+      "final_worlds": true,
+      "retained_old": true,
+      "site17": true,
+      "full_pairs": true,
+      "responses": true,
+      "winners": true
+    },
+    "score": 7,
+    "timing": {
+      "initial": {
+        "elapsed_s": 17.5764,
+        "child_cpu_s": 0.1365
+      },
+      "final": {
+        "elapsed_s": 151.5804,
+        "child_cpu_s": 3.292
+      }
+    },
+    "solver_reproduces_seals": true
+  }
+}

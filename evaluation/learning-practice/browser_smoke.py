@@ -36,7 +36,7 @@ def seed_delayed_practice(run):
     desk.request("save", {"consent": "yes"})
 
 
-def visit(base, folder, browser, *, transfer=False):
+def visit(base, folder, browser, *, journey):
     with socket.socket() as available:
         available.bind(("127.0.0.1", 0))
         port = available.getsockname()[1]
@@ -75,8 +75,24 @@ def visit(base, folder, browser, *, transfer=False):
             raise AssertionError(f"Missing browser control {selector}")
 
         try:
+            if journey == "chat":
+                command(path + "/url", {"url": base})
+                assert script("return document.querySelector('h1').textContent") == "Teach it back"
+                script("document.querySelector('a[href^=question]').click()")
+                wait_for("#tutor-question")
+                script("document.querySelector('#tutor-question').value='Why can I shift every label by two?';"
+                       "document.querySelector('#tutor-field').value='/labels';"
+                       "document.querySelector('#tutor-question').form.requestSubmit()")
+                wait_for("#chat-message")
+                message = json.loads(script("return document.querySelector('#chat-message').value"))
+                assert message["certificate_value"]["T"] == 7
+                assert message["evidence_version"] == urlsplit(base).query.removeprefix("version=")
+                assert message["checkpoint"] == "state.json#/history/1"
+                assert not script("return !!document.querySelector('form')")
+                print("The selected finding opened directly and prepared a scoped chat message before a teach-back.")
+                return
             command(path + "/url", {"url": base + "study/2"})
-            if transfer:
+            if journey == "transfer":
                 assert script("return document.querySelector('h1').textContent") == "Try a new problem"
                 script("document.querySelector('#number').value='12';"
                        "const a=document.querySelector('#answer');a.value='Cut first, then finish.';a.form.requestSubmit()")
@@ -238,17 +254,19 @@ def main():
                                 EXAMPLE / "config.json", "--goal-file", EXAMPLE / "objective.txt"],
                                text=True, capture_output=True, check=True, timeout=30)
         assert json.loads(start.stdout)["status"] == "verified"
-        for transfer in (False, True):
-            if transfer:
+        for journey in ("chat", "configured", "transfer"):
+            if journey == "transfer":
                 seed_delayed_practice(run)
             command = [ROOT / "research", "--study", run]
-            if not transfer:
+            if journey == "chat":
+                command.extend(["--attempt", "2"])
+            if journey == "configured":
                 command.extend(["--tutor-command", sys.executable, Path(__file__).with_name("host_tutor_probe.py")])
             server = subprocess.Popen(command, stdout=subprocess.PIPE, text=True)
             try:
                 base = server.stdout.readline().removeprefix("Open ").strip()
                 assert urlsplit(base).hostname == "127.0.0.1", "Study launcher did not return its loopback address"
-                visit(base, folder, browser, transfer=transfer)
+                visit(base, folder, browser, journey=journey)
             finally:
                 server.terminate()
                 server.wait(timeout=5)

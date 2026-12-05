@@ -18,8 +18,8 @@ def original(entry):
     return None
 
 
-def as_json(observation):
-    return json.dumps(observation, ensure_ascii=True, separators=(",", ":"))
+def as_json(observation, *, sort_keys=False):
+    return json.dumps(observation, ensure_ascii=True, separators=(",", ":"), sort_keys=sort_keys)
 
 
 def project(entry, check, attempt, latest):
@@ -115,8 +115,51 @@ def decisions(entry):
     return result
 
 
+def usable_premises(value):
+    """Require a stated condition; named numeric and boolean settings can qualify a result."""
+    pending = [(value, False)]
+    while pending:
+        item, named = pending.pop()
+        if isinstance(item, dict) and item and all(isinstance(key, str) and key.strip() for key in item):
+            pending.extend((member, True) for member in item.values())
+        elif isinstance(item, list) and item:
+            pending.extend((member, named) for member in item)
+        elif isinstance(item, str) and item.strip():
+            continue
+        elif not (named and type(item) in (bool, float, int)):
+            return False
+    return True
+
+
+def premise_preview(check):
+    """Expose short premises inline and identify the exact longer value in the record."""
+    if check.get("status") == "conditional" and not usable_premises(check.get("assumptions")):
+        return {"assumptions_unrecorded": True}
+    if "assumptions" not in check:
+        return {}
+    text = json.dumps(check["assumptions"], ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    if len(text) <= 1000:
+        return {"assumptions": check["assumptions"]}
+    return {"assumptions_preview": text[:1000],
+            "assumptions_sha256": hashlib.sha256(text.encode("utf-8", "surrogatepass")).hexdigest()}
+
+
+def qualification_preview(check):
+    result = premise_preview(check)
+    if check.get("status") == "conditional":
+        detail = check.get("detail", "")
+        result["recorded_detail"] = detail[:PREVIEW_CHARS]
+        if len(detail) > PREVIEW_CHARS:
+            result["recorded_detail_sha256"] = hashlib.sha256(detail.encode("utf-8", "surrogatepass")).hexdigest()
+    return result
+
+
 def assessment(check):
     result = text_fields(check, "status", "detail", "verified_claim", "verifier_scope")
+    if "assumptions" in check:
+        result["assumptions"] = check["assumptions"]
+    if check.get("status") == "conditional" and not usable_premises(check.get("assumptions")):
+        result["assumptions_unrecorded"] = True
     if check.get("needs_recheck") is True:
         result["needs_recheck"] = True
     return result
@@ -124,13 +167,14 @@ def assessment(check):
 
 def assessment_preview(check):
     preview = dict(check)
-    field = "detail"
-    if preview.get("verified_claim"):
+    preview.pop("assumptions", None)
+    preview.update(premise_preview(check))
+    if preview.get("verified_claim") and check.get("status") != "conditional":
         preview.pop("detail", None)
-        field = "verified_claim"
-    if len(preview.get(field, "")) > PREVIEW_CHARS:
-        preview[field] = preview[field][:PREVIEW_CHARS]
-        preview[field + "_is_preview"] = True
+    for field in ("detail", "verified_claim"):
+        if len(preview.get(field, "")) > PREVIEW_CHARS:
+            preview[field] = preview[field][:PREVIEW_CHARS]
+            preview[field + "_is_preview"] = True
     return preview
 
 
@@ -154,7 +198,10 @@ def record_catalog(history, page, search, saved_check):
         if terms:
             fields = text_fields(response, "strategy", "claim", "next_action")
             pathway = text_fields(decisions(entry), "mode", "trigger", "rationale", "next_test")
-            haystack = search_text("\n".join([*fields.values(), *pathway.values(), *check_text.values()]))
+            contents = [*fields.values(), *pathway.values(), *check_text.values()]
+            if "assumptions" in check:
+                contents.append(json.dumps(check["assumptions"], ensure_ascii=False))
+            haystack = search_text("\n".join(contents))
             if not all(term in haystack for term in terms):
                 continue
         if start <= matches < start + CATALOG_ENTRIES:
@@ -168,8 +215,9 @@ def record_catalog(history, page, search, saved_check):
     return {"records": results, "records_page": page, "records_pages": pages}
 
 
-def read_record(history, query, saved_check, effective_check):
+def read_record(state, query, saved_check, effective_check):
     """Expose scientific records and exact certificate values, without filesystem input."""
+    history = state["history"]
     if query.keys() in ({"records_page"}, {"records_page", "search"}):
         page = query["records_page"]
         search = query.get("search", "")
@@ -195,7 +243,7 @@ def read_record(history, query, saved_check, effective_check):
             effective = assessment(effective_check(attempt))
             original = assessment(entry["check"])
             result["effective_check"] = assessment_preview(effective)
-            if effective != original:
+            if as_json(effective, sort_keys=True) != as_json(original, sort_keys=True):
                 result["recorded_check"] = assessment_preview(original)
         return result
     value = text_fields(response, "request_id", "strategy", "claim", "next_action")
@@ -208,4 +256,11 @@ def read_record(history, query, saved_check, effective_check):
         value["pathway"] = pathway
     value["recorded_check"] = assessment(entry["check"])
     value["effective_check"] = assessment(effective_check(attempt))
+    latest = next((r["check"] for r in reversed(state.get("rechecks", [])) if r["attempt"] == attempt), None)
+    if latest is not None:
+        last = assessment(latest)
+        identity = as_json(last, sort_keys=True)
+        if all(identity != as_json(value[field], sort_keys=True)
+               for field in ("recorded_check", "effective_check")):
+            value["last_recorded_check"] = last
     return page_json(value, page, attempt=attempt, record=kind)

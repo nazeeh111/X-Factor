@@ -24,6 +24,16 @@ class PriorFindings(unittest.TestCase):
         self.assertLessEqual(len(evidence[1]["assumptions_preview"]), 1000)
         self.assertNotEqual(evidence[1]["assumptions_sha256"], evidence[2]["assumptions_sha256"])
 
+    def test_identical_structured_assumptions_can_have_different_checker_qualifications(self):
+        peer = {"objective": "Freight crossing", "history": []}
+        for permit in ("voucher", "standard"):
+            peer["history"].append({"response": {}, "check": {"status": "conditional", "verified_claim": "Feasible.",
+                "detail": "x" * 520 + permit, "assumptions": {"currency": "credits"}}})
+        rows = related_findings([(Path("local/state.json"), peer)], "Freight crossing")
+        self.assertEqual({row["attempt"] for row in rows}, {1, 2})
+        self.assertEqual(len({r["evidence"]["recorded_detail_sha256"] for r in rows}), 2)
+        self.assertEqual({len(r["evidence"]["recorded_detail"]) for r in rows}, {512})
+
     def test_same_attempt_companion_in_either_order_after_distinct_peers(self):
         def attempt(claim):
             return {"response": {}, "check": {"status": "partial", "detail": claim}}
