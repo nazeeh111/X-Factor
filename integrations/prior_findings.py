@@ -1,4 +1,6 @@
 """Retrieve scoped historical findings for an active research question."""
+import hashlib
+import json
 import re
 from bisect import bisect_left
 from collections import Counter
@@ -79,13 +81,32 @@ def checked_attempts(peer):
             yield number, attempt, check, position, None
 
 
-def historical_lead(path, objective, number, finding, status, sources, **scope):
-    return {
-        "objective": objective[:500], "prior_claim": finding, "attempt": number,
-        "evidence": {"status": "unresolved", "historical_status": status,
-                     "detail": "Historical checker finding. Recheck the certificate and assumptions for this objective."},
-        "sources": sources[:4], "record": str(path), **scope,
-    }
+def historical_lead(path, objective, number, finding, check, sources, **scope):
+    evidence = {"status": "unresolved", "historical_status": check["status"],
+                "detail": "Historical checker finding. Recheck the certificate and assumptions for this objective."}
+    if "assumptions" in check:
+        text = json.dumps(check["assumptions"], ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        if len(text) <= 1000:
+            evidence["assumptions"] = check["assumptions"]
+        else:
+            evidence["assumptions_preview"] = text[:1000]
+            evidence["assumptions_sha256"] = hashlib.sha256(text.encode("utf-8", "surrogatepass")).hexdigest()
+            evidence["detail"] += " The premise preview is incomplete. Read the full assumptions in the source record."
+    elif check["status"] == "conditional":
+        evidence["assumptions_unrecorded"] = True
+    return {"objective": objective[:500], "prior_claim": finding, "attempt": number,
+            "evidence": evidence, "sources": sources[:4], "record": str(path), **scope}
+
+
+def claim_scope(lead):
+    evidence = lead["evidence"]
+    if "assumptions" in evidence:
+        premises = json.dumps(evidence["assumptions"], sort_keys=True, separators=(",", ":"))
+    elif evidence.get("assumptions_unrecorded"):
+        premises = (lead["record"], lead["attempt"])
+    else:
+        premises = evidence.get("assumptions_sha256")
+    return " ".join(lead["prior_claim"].casefold().split()), premises
 
 
 def related_findings(peers, objective, supplementary=None, attempt_receipt=None):
@@ -96,6 +117,7 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None)
     frequency = Counter()
     for path, peer in peers:
         try:
+            historical_only = peer.get("_external_knowledge", False)
             goal = peer["objective"]
             # The ranker only uses terms shared with the query.
             shared_objective = query.intersection(WORD.findall(goal.casefold()))
@@ -106,7 +128,7 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None)
                     finding = check["detail"][:800]
                     shared = query & terms(finding + " " + retired)
                     if shared - FUNCTION_WORDS and len((shared | shared_objective) - FUNCTION_WORDS) >= 2:
-                        lead = historical_lead(path, goal, number, finding, "unresolved", [],
+                        lead = historical_lead(path, goal, number, finding, check, [],
                                                kind="withdrawn_finding", recheck=recheck)
                         lead["evidence"]["detail"] = (
                             "A registered recheck withdrew support for this candidate. Inspect the recorded "
@@ -116,7 +138,7 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None)
                     continue
                 if check["status"] == "unresolved":
                     response = attempt["response"]
-                    if (attempt_receipt is None or response.get("certificate") is None or "tool_call" in response
+                    if (historical_only or attempt_receipt is None or response.get("certificate") is None or "tool_call" in response
                             or not shared_objective - DIAGNOSTIC_GENERIC):
                         continue
                     finding = check["detail"][:800]
@@ -130,7 +152,7 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None)
                     receipt = attempt_receipt(peer, number)
                     if receipt["evidence_status"] != "current" or receipt["effective_check"] != check:
                         continue
-                    lead = historical_lead(path, goal, number, finding, "unresolved", [],
+                    lead = historical_lead(path, goal, number, finding, check, [],
                                            kind="candidate_diagnostic", request_id=receipt["request_id"])
                     if recheck is not None:
                         lead["recheck"] = recheck
@@ -143,10 +165,12 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None)
                 finding = (check.get("verified_claim") or check["detail"])[:800]
                 shared = shared_objective | query.intersection(WORD.findall(finding.casefold()))
                 if shared:
-                    lead = historical_lead(path, goal, number, finding, check["status"],
-                                           attempt["response"].get("sources", []))
+                    lead = historical_lead(path, goal, number, finding, check,
+                                           [] if historical_only else attempt["response"].get("sources", []))
+                    if historical_only and isinstance(attempt["response"].get("request_id"), str):
+                        lead["request_id"] = attempt["response"]["request_id"][:200]
                     matches.append((shared, lead))
-            if not matches and shared_objective:
+            if not historical_only and not matches and shared_objective:
                 last = peer["history"][-1]
                 number = len(peer["history"])
                 latest = next((r["check"] for r in reversed(peer.get("rechecks", []))
@@ -156,13 +180,13 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None)
                         (response.get("certificate") is None and "tool_call" not in response
                          and not peer.get("config", {}).get("verifier") and "evidence_sha256" not in latest)):
                     lead = historical_lead(path, goal, number, latest["detail"][:800],
-                                           latest["status"], response.get("sources", []))
+                                           latest, response.get("sources", []))
                     matches.append((shared_objective, lead))
-            if supplementary is not None:
+            if supplementary is not None and not historical_only:
                 for shared, source, record in supplementary(path, peer, query):
                     check = record["check"]
                     lead = historical_lead(source, goal, record["attempt"], check["verified_claim"][:800],
-                                           check["status"], [], scope=record["scope"],
+                                           check, [], scope=record["scope"],
                                            request_id=record["response"]["request_id"])
                     matches.append((shared | shared_objective, lead))
             if matches:
@@ -188,23 +212,37 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None)
                                             match_rank(m)[1:]))
         ranked.append((match_rank(best)[:2], str(path), best[1], matches))
     ranked.sort(key=lambda row: row[:2], reverse=True)
-    leads = [row[2] for row in ranked[:3]]
-    if len(leads) == 3:
-        return leads
+    leads = []
+    distinct = set()
+    for _, _, lead, _ in ranked:
+        key = (lead.get("kind"), lead["evidence"]["historical_status"], claim_scope(lead))
+        if key not in distinct:
+            distinct.add(key)
+            leads.append(lead)
+        if len(leads) == 3:
+            return leads
 
-    # With one or two peer winners, there is room for one distinct primary/supplementary pair.
-    seen = {" ".join(lead["prior_claim"].casefold().split()) for lead in leads}
+    # Fill spare slots with distinct premises for the same finding or a supplementary check.
+    seen = {claim_scope(lead) for lead in leads}
     companions = []
     for _, path, lead, matches in ranked:
-        if lead["evidence"]["historical_status"] not in SUPPORTED:
+        if lead not in leads or lead["evidence"]["historical_status"] not in SUPPORTED:
             continue
+        winner_scope = claim_scope(lead)
         for match in matches:
             other = match[1]
-            if (other["attempt"] == lead["attempt"] and ("scope" in other) != ("scope" in lead)
-                    and other["evidence"]["historical_status"] in SUPPORTED
-                    and (query & terms(other["prior_claim"])) - FUNCTION_WORDS
-                    and " ".join(other["prior_claim"].casefold().split()) not in seen):
+            scope = claim_scope(other)
+            supplementary_pair = other["attempt"] == lead["attempt"] and ("scope" in other) != ("scope" in lead)
+            different_premises = scope[0] == winner_scope[0] and scope != winner_scope
+            if (scope not in seen and other["evidence"]["historical_status"] in SUPPORTED
+                    and (different_premises or (supplementary_pair and
+                         (query & terms(other["prior_claim"])) - FUNCTION_WORDS))):
                 companions.append((match_rank(match)[:2], path, other))
-    if companions:
-        leads.append(max(companions, key=lambda row: row[:2])[2])
+    for _, _, other in sorted(companions, key=lambda row: row[:2], reverse=True):
+        scope = claim_scope(other)
+        if scope not in seen:
+            seen.add(scope)
+            leads.append(other)
+            if len(leads) == 3:
+                break
     return leads

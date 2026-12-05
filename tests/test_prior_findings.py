@@ -9,6 +9,21 @@ from integrations.prior_findings import related_findings
 
 
 class PriorFindings(unittest.TestCase):
+    def test_local_same_finding_preserves_incompatible_full_and_preview_assumptions(self):
+        def attempt(conditions):
+            return {"response": {}, "check": {"status": "conditional", "detail": "The lattice bound is three.",
+                                               "assumptions": conditions}}
+        first = ["x" * 1200 + "A"]
+        second = ["x" * 1200 + "B"]
+        peer = {"objective": "Lattice problem", "history": [attempt(first), attempt(second), attempt(["x > 0"])]}
+        leads = related_findings([(Path("local/state.json"), peer)], "Lattice bound")
+        self.assertEqual(len(leads), 3)
+        evidence = {row["attempt"]: row["evidence"] for row in leads}
+        self.assertEqual(evidence[3]["assumptions"], ["x > 0"])
+        self.assertEqual(evidence[1]["assumptions_preview"], evidence[2]["assumptions_preview"])
+        self.assertLessEqual(len(evidence[1]["assumptions_preview"]), 1000)
+        self.assertNotEqual(evidence[1]["assumptions_sha256"], evidence[2]["assumptions_sha256"])
+
     def test_same_attempt_companion_in_either_order_after_distinct_peers(self):
         def attempt(claim):
             return {"response": {}, "check": {"status": "partial", "detail": claim}}

@@ -73,6 +73,30 @@ A focused response can finish in one round when it includes the live intake and 
 
 A matching project problem card supplies the investigation’s statement and assumptions. A model may propose an interpretation. The configured brief governs subsequent research packets and manuscript exports. Equipping another verifier keeps that brief unless the new configuration explicitly supplies a replacement. A signed-integer identity inherited by older card-based runs is shown as a subclaim when the engine reopens them.
 
+## Join work in progress
+
+Pass the question in its original wording and add the work so far with `research --context TEXT` or `--context-file FILE`. The same options on `research --resume RUN` add the note and continue. To leave a measurement while an external model is working, use `python3 xfactor.py context RUN --file FILE` (or `context RUN "TEXT"`). The receipt identifies the saved snapshot; repeating it is idempotent.
+
+Unanswered native requests refresh when a new note arrives. A completed external model call that missed the note consumes a round, and its proposed actions are discarded. A response already checkpointed for checking or reconciliation retains its original identity. New context on an exhausted run needs an explicit extension; completed investigations remain available for recheck or a follow-up. Notes are researcher input, separate from verification evidence.
+
+Each run accepts up to 16 UTF-8 notes, 256 KiB each and 1 MiB in total. Short notes appear inline within a shared 16 KiB allowance. Other entries have a preview, digest and page count. Use the packet's listed read capability with `{"context_note": 1, "page": 1}` to read the saved text, 4,096 characters per page. Numbers start at one.
+
+If new information makes a pending question obsolete, use `./research --resume RUN --reconsider --context "Neither rig is available; use the installed sensor."` This keeps consultations enabled, gives the model the withdrawn options, and spends no round to withdraw the question. Scripts can pin the old decision ID using `reconsider_argv`. The terminal also offers a reconsider action. A harmless note alone preserves a pending choice. A name-matched checker sees new work as a potential change of scope; its result can establish its own statement until a verifier is deliberately selected for the full revised case.
+
+## Effort, direction and prior work
+
+Use `research --setup --customize` to save optional defaults. A first-time host can collect them in ordinary conversation. Each new run can override them; resuming uses the run’s own settings.
+
+| Choice | Effect |
+| --- | --- |
+| `--effort efficient\|balanced\|maximum` | Allow up to 2, 4 or 12 research rounds. `--steps N` or `--max-rounds N` takes precedence. Custom effort takes an explicit or saved positive limit. The host controls its own inference settings. The existing trusted config's `timeout` limits individual external commands. |
+| `--follow-up focused\|related\|dynamic` | When progress stalls, stay on the original question, test a promising related claim within the remaining rounds, or let the researcher choose. A related finding has its own claim and evidence. Only the original objective can close the run as verified. |
+| `--knowledge isolated\|project\|authorized` | Isolate the run, consult its project's research records, or include explicitly named source projects. Repeat `--knowledge-project DIR` for each authorized project or run store. A project profile's directory is the base for relative selections. |
+
+Project is the ordinary knowledge scope. New launches under an existing project use its `research-runs` store, including launches from a subdirectory. A reader can import an authorized source's historical primary findings, or eligible legacy findings, as leads to recheck locally. Source runs explicitly marked project-only or isolated stay private outside their project. A trusted configuration can narrow access. Changing setup affects future runs. To narrow a saved run’s grant now, use `equip RUN --config FILE` with its trusted configuration and the reduced knowledge scope or source list. A historical `memory: false` setting prevents sharing. External lookup is shallow and bounded; it does not search an entire vault, run peer checkers or import raw researcher notes.
+
+For a local Markdown checkpoint, run `python3 xfactor.py report RUN --handoff` and save the output in a **new** note. The note links to the source record and describes its assessment at export time. Import a selected note via `--context-file` and verify its applicability. In a Stack+ workspace the existing private knowledge writer can maintain the owning project note through `stack+ knowledge guide`. The core workflow also works with ordinary Markdown files.
+
 ## Research involvement
 
 Research involvement controls how the investigator communicates with the operator. Choose `autonomous` for ordinary unattended research, `updates` for brief progress on stderr, or `consult` for those updates and a pause when a consequential choice needs the operator. A saved run keeps its mode. Learning has its own setting.

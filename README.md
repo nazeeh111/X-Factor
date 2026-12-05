@@ -1,6 +1,6 @@
 # <img src="docs/media/masthead.svg" width="860" alt="X Factor">
 
-**An autonomous research framework for open problems.** Give your model a question in mathematics, physics, algorithms or engineering. X Factor checks what is known, tests possible answers and saves the strongest result it can verify.
+**An autonomous research framework for open problems.** Give your model a conjecture, ask it to reproduce a result, or hand it the notes from an investigation already underway. X Factor tests what the evidence supports and carries checked findings into the next session.
 
 ## Start an investigation
 
@@ -11,12 +11,12 @@ Install this in my project.
 https://github.com/nazeeh111/X-Factor
 ```
 
-Setup remembers two choices.
+The initial setup remembers two choices.
 
 - **When should I explain?** Just the result, as we go, at the end, or both.
 - **How involved would you like to be?** Work independently, send me updates, or ask me when you need me to choose.
 
-Then send your problem. A name or paper link is enough. [Setup guide](docs/connect.md#set-up-x-factor-in-a-project) · [Learning guide](docs/learning.md)
+Then send your question, a paper link, or the work you already have. For example, “We suspected the sensor gain had drifted. Here are the zero reading and three reserved measurements. Which correction passes?” You can add lab notes or corrections to an active investigation as they arrive. [Setup and handoffs](docs/connect.md#set-up-x-factor-in-a-project) · [Learning guide](docs/learning.md)
 
 ## What you get
 

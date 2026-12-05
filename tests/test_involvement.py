@@ -99,6 +99,66 @@ class ResearchInvolvement(unittest.TestCase):
         self.assertEqual(handoff["decision"]["choices"], example["choices"])
         self.assertEqual(handoff["decision"]["question"], example["question"])
 
+    def test_reconsider_once_with_context_without_choosing_an_option(self):
+        self.start("consult", steps=4)
+        first, _ = self.cli("next")
+        handoff, _ = self.cli("submit", "-", payload=self.reply(first, decision=DECISION))
+        saved = self.path.read_bytes()
+        for flags in (("--reconsider", "stale", "--context", "new"),
+                      ("--reconsider", "--context", "   "),
+                      ("--reconsider", "--decide", handoff["decision"]["id"], "reduce")):
+            self.assertNotEqual(self.command("drive", self.run_dir, *flags).returncode, 0)
+            self.assertEqual(self.path.read_bytes(), saved)
+        note = self.root / "note"
+        note.write_bytes(b"Neither sample is available.\r\n")
+        second = json.loads(subprocess.check_output([*handoff["reconsider_argv"], "--context-file", str(note)]))
+        self.assertEqual(second["reconsidered_decision"], handoff["decision"])
+        self.assertEqual(second["remaining"], 3)
+        self.assertEqual(second["objective"], OBJECTIVE)
+        self.assertEqual(second["user_context"], [dict(after_attempt=1, text="Neither sample is available.\r\n")])
+        self.assertNotIn("operator_decision", second)
+        self.assertEqual(second, self.cli("next")[0])
+        # A reply that repeats the old menu verbatim doesn't force the operator to discard it again.
+        self.cli("submit", "-", payload=self.reply(second, decision=DECISION, reconsidered_decision=handoff["decision"]))
+        third, _ = self.cli("next")
+        self.assertNotIn("reconsidered_decision", third)
+        revised = dict(DECISION, question="Which archived sample should we use?")
+        another, _ = self.cli("submit", "-", payload=self.reply(third, decision=revised))
+        self.assertEqual(another["decision"]["question"], revised["question"])
+        self.assertNotEqual(subprocess.run(handoff["reconsider_argv"], capture_output=True).returncode, 0)
+        self.assertEqual(self.cli("status")[0]["decision"], another["decision"])
+        fourth = json.loads(subprocess.check_output(
+            [sys.executable, ENGINE.parent / "research", "--resume", self.run_dir, "--reconsider", "--context", "Archived records only."]))
+        self.assertEqual(fourth["remaining"], 1)
+        self.assertEqual(fourth["reconsidered_decision"], another["decision"])
+        self.cli("submit", "-", payload=self.reply(fourth, decision=DECISION))
+        terminal, _ = self.cli("status")
+        self.assertEqual((terminal["status"], terminal["completed"]), ("exhausted", 4))
+        state = json.loads(self.path.read_bytes())
+        self.assertEqual(state["involvement"], "consult")
+        self.assertNotIn("reconsidered_decision", state["history"][1]["response"])
+        self.assertFalse(state.get("operator_decisions"))
+
+    def test_context_with_explicit_choice_still_checks_the_scientific_basis(self):
+        for changed in (False, True):
+            with self.subTest(changed=changed):
+                self.run_dir = self.root / str(changed)
+                evidence, decision_id, _ = self.partial_consultation()
+                if changed:
+                    evidence.write_text("Changed measurement")
+                result = subprocess.run(
+                    [sys.executable, ENGINE.parent / "research", "--resume", self.run_dir,
+                     "--context", "Start with the archived sample.", "--decide", decision_id, "reduce"],
+                    text=True, capture_output=True)
+                if changed:
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("does not match", result.stderr)
+                else:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    packet = json.loads(result.stdout)
+                    self.assertEqual(packet["operator_decision"]["choice"]["id"], "reduce")
+                    self.assertEqual(packet["user_context"][0]["text"], "Start with the archived sample.")
+
     def test_external_model_stops_and_retries_the_answered_round(self):
         model = self.root / "model.py"
         model.write_text('''import json
