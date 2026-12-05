@@ -41,7 +41,7 @@ class RegisteredControls(unittest.TestCase):
         self.assertEqual(check["verifier_controls"], {"file": "controls.json", "passed": 3, "total": 3})
         self.assertEqual(set(check["evidence_sha256"]), set(self.cfg["evidence_files"]))
         package = self.folder / "finding.zip"
-        subprocess.run([ROOT / "research", "--export", self.folder / "run", "--attempt", "2", "--out", package],
+        subprocess.run([ROOT / "research", "--export", self.folder / "run", "--attempt", "2", "--test-replay", "--out", package],
                        check=True, capture_output=True, timeout=10)
         detached = self.folder / "elsewhere"
         with ZipFile(package) as files:

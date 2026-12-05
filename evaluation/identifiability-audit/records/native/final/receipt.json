@@ -1,0 +1,9 @@
+{
+  "elapsed_s": 151.5804,
+  "child_cpu_s": 3.292,
+  "sha256": {
+    "final.json": "9d23944ddd148d5cf952ebd02ba018c36d6f523714ff5180ffbd29d54f5bc3a1",
+    "report.md": "d0cb06cbbd241172819d6e69c12fc21c1238f45f5a320531d0f7ff6a5f7c19fc",
+    "solve.py": "6f45de5419558fdc5d3beae163795f99bc846349a3b7af4d7edb325c9c06a0a6"
+  }
+}

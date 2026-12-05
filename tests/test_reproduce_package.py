@@ -84,6 +84,73 @@ class ReproductionPackage(unittest.TestCase):
         request["response"]["certificate"]["cost"] = 6
         self.assertEqual(self.run_checker(root, manifest, request)["status"], "unresolved")
 
+    def test_opt_in_replay_checks_the_redacted_request_before_publication(self):
+        self.case.start()
+        checker = self.folder / "check.py"
+        original = checker.read_text()
+        checker.write_text("import json,sys\nr=json.load(sys.stdin)['response']\n"
+                           "ok=r.get('claim')=='Private proposal'\n"
+                           "print(json.dumps(dict(status='verified' if ok else 'unresolved',"
+                           " detail='result', verified_claim='Scientific result')))\n")
+        self.case.submit(certificate=fixtures.CERTIFICATE, claim="Private proposal")
+        self.assertIn("Detached verdict differs", self.cli("--attempt", "1", "--test-replay", ok=False))
+        self.assertFalse(self.out.exists())
+        self.cli("--attempt", "1")
+        with ZipFile(self.out) as z:
+            self.assertEqual(json.loads(z.read("manifest.json"))["replay_validation"], "not_tested")
+            self.assertNotIn(b"Private proposal", z.read("request.json"))
+        checker.write_text(original)
+        self.case.cli("xfactor.py", "recheck", self.run)
+        checked = self.folder / "tested.zip"
+        self.cli("--attempt", "1", "--test-replay", out=checked)
+        with ZipFile(checked) as z:
+            self.assertEqual(json.loads(z.read("manifest.json"))["replay_validation"], "matched_in_fresh_directory")
+
+    def test_conditional_export_requires_stated_premises_and_tests_them(self):
+        self.case.start()
+        checker = self.folder / "check.py"
+        check = {"status":"conditional", "detail":"Only with the borrowed-vehicle subsidy.",
+                 "verified_claim":"Cost is 2."}
+        def configure():
+            checker.write_text("import json\nprint(json.dumps(" + repr(check) + "))\n")
+        configure()
+        self.case.submit(certificate={"cost": 2})
+        self.assertIn("explicit assumptions", self.cli("--attempt", "1", ok=False))
+        self.assertFalse(self.out.exists())
+        manuscript = json.loads(self.case.export())["primary"]
+        self.assertTrue(manuscript["assumptions_unrecorded"])
+        self.assertEqual(manuscript["detail"], check["detail"])
+        check["assumptions"] = {"subsidy": True}
+        configure()
+        self.case.cli("xfactor.py", "recheck", self.run)
+        self.cli("--attempt", "1", "--test-replay")
+        root, manifest, request = self.extract(self.out)
+        self.assertEqual(self.run_checker(root, manifest, request)["assumptions"], {"subsidy": True})
+        self.assertEqual(manifest["expected_checker_output"]["status"], "conditional")
+
+    def test_detached_replay_rejects_malformed_or_requalified_outputs(self):
+        self.case.start()
+        checker = self.folder / "check.py"
+        for step, public in enumerate(({}, {"detail":"Standard tariff applies."})):
+            checker.write_text("import json,sys\nr=json.load(sys.stdin)['response']\n"
+                               "out={'status':'conditional','assumptions':{'currency':'credits'},"
+                               "'verified_claim':'Cost is 2.'}\n"
+                               "out.update({'detail':'Private subsidy applies.'} if 'claim' in r else "
+                               + repr(public) + ")\nprint(json.dumps(out))\n")
+            if step:
+                self.case.cli("xfactor.py", "recheck", self.run)
+            else:
+                self.case.submit(certificate={"cost":2})
+            error = self.cli("--attempt", "1", "--test-replay", ok=False)
+            self.assertIn("conditional detail differs" if step else "invalid verdict", error)
+            self.assertFalse(self.out.exists())
+        self.cli("--attempt", "1")
+        with ZipFile(self.out) as archive:
+            manifest = json.loads(archive.read("manifest.json"))
+            self.assertEqual(manifest["conditional_detail_sha256"],
+                             hashlib.sha256(b"Private subsidy applies.").hexdigest())
+            self.assertNotIn(b"Private subsidy applies.", archive.read("manifest.json"))
+
     def test_supplementary_certificate_uses_its_own_workdir_and_input_set(self):
         case = test_claim_checks.ClaimChecks()
         case.setUp()

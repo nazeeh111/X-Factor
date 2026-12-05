@@ -700,7 +700,7 @@ def unchanged_finding(previous, current):
 
 def scientific_fields(check):
     fields = dict(research_check(check))
-    if check.get("verified_claim"):
+    if check.get("verified_claim") and check["status"] != "conditional":
         fields.pop("detail", None)
     metric = checked_metric(check)
     if metric is not None:
@@ -724,6 +724,8 @@ def changed_check_fields(before, after):
     """Differences in verdict, statement, scope or registered evidence for the same candidate."""
     changed = [field for field in ("status", "verified_claim", "verifier_scope", "evidence_sha256")
                if before.get(field) != after.get(field)]
+    if "conditional" in (before.get("status"), after.get("status")) and before.get("detail") != after.get("detail"):
+        changed.append("detail")
     if ("assumptions" in before) != ("assumptions" in after) or (
             "assumptions" in before and not same_json(before["assumptions"], after["assumptions"])):
         changed.append("assumptions")
@@ -837,13 +839,15 @@ def checked_progress(state, saved_check=None, snapshots=None, *, historical=Fals
                  for index, r in enumerate(state["rechecks"], 1)}
         attempts = sorted(attempts, key=lambda n: order.get(n, (n, 0)), reverse=True)
     for attempt in attempts:
-        if not historical and user_context.affects(state, attempt):
+        if user_context.affects(state, attempt):
             continue
         check, owner = saved_check(attempt)
         if owner is not state:
             continue  # An older certificate may have been rechecked under this configuration.
         metric = checked_metric(check)
         if metric is None or history[attempt - 1]["response"].get("certificate") is None:
+            continue
+        if check["status"] == "conditional" and not observations.usable_premises(check.get("assumptions")):
             continue
         hashes = check.get("evidence_sha256")
         if not isinstance(hashes, dict) or hashes.keys() != registered:
@@ -855,10 +859,13 @@ def checked_progress(state, saved_check=None, snapshots=None, *, historical=Fals
                 continue
             anchor = metric
             conditional = check["status"] == "conditional"
+            conditional_detail = check.get("detail") if conditional else None
+            premise = observations.qualification_preview(check)
             assumptions = json.dumps(check.get("assumptions"), sort_keys=True)
             inputs = hashes
             latest_value = metric["value"] if attempt == len(history) else None
         elif (hashes != inputs or (check["status"] == "conditional") != conditional
+                or (conditional and check.get("detail") != conditional_detail)
                 or json.dumps(check.get("assumptions"), sort_keys=True) != assumptions
                 or any(metric[k] != anchor[k] for k in ("name", "scope", "direction"))):
             continue
@@ -873,7 +880,7 @@ def checked_progress(state, saved_check=None, snapshots=None, *, historical=Fals
         attempt = best["attempt"]
         hint = dict(historical_best=best, name=anchor["name"], scope=anchor["scope"], direction=anchor["direction"],
                     conditional=conditional, request_id=history[attempt - 1]["response"]["request_id"],
-                    reason=effective["detail"])
+                    reason=effective["detail"], **premise)
         for field in ("changed_inputs", "changed_input_count"):
             if field in effective:
                 hint[field] = effective[field]
@@ -889,7 +896,7 @@ def checked_progress(state, saved_check=None, snapshots=None, *, historical=Fals
     return {
         "basis": "Comparable certificates checked by the selected primary verifier",
         "name": anchor["name"], "scope": anchor["scope"], "direction": anchor["direction"],
-        "conditional": conditional, "best": best, "latest": {"attempt": len(history), "value": latest_value},
+        "conditional": conditional, **premise, "best": best, "latest": {"attempt": len(history), "value": latest_value},
         "relationship": relationship, "best_certificate": {
             "name": observations.capability(config), "input": {"attempt": best["attempt"], "record": "certificate", "page": 1}
         },
@@ -925,6 +932,8 @@ def best_finding(root, state, snapshots):
                   + f"#/history/{number - 1}/response/certificate")
     if "assumptions" in check:
         result["assumptions"] = check["assumptions"]
+    if check["status"] == "conditional":
+        result["recorded_detail"] = check["detail"]
     return result
 
 
@@ -980,7 +989,7 @@ def reframe_attempts(state, recent, saved_check, snapshots):
                 and "brief" not in entry["response"]):
             break
         prior -= 1
-    if prior <= decision_attempt:
+    if prior <= decision_attempt or user_context.affects(state, prior) or user_context.affects(state, latest):
         return None
     if prior == latest - 1:
         previous = recent[-2]["check"]
@@ -1011,22 +1020,32 @@ def history_context(root, state, snapshots):
     history = state["history"]
     saved_check = attempt_checks(state)
     recent = recent_checks(state, saved_check, snapshots)
-    older = history[:-4]
+    older_count = max(0, len(history) - 4)
     earlier = []
-    for attempt, entry in enumerate(older[-16:], max(1, len(older) - 15)):
+    for attempt in range(max(1, older_count - 15), older_count + 1):
+        entry = history[attempt - 1]
         if not observations.is_record(entry):
             continue
         check, _ = saved_check(attempt)
         earlier.append(dict(attempt=attempt, strategy=entry["response"]["strategy"][:200],
                             historical_status=check["status"], finding=check["detail"][:300]))
+        if user_context.affects(state, attempt):
+            earlier[-1]["later_researcher_context"] = True
     retained = []
-    for attempt in range(len(older), 0, -1):
+    seen = set()
+    for attempt in range(older_count, 0, -1):
         check, _ = saved_check(attempt)
         if check["status"] not in {"partial", "conditional", "verified"}:
             continue
-        finding = (check.get("verified_claim") or check["detail"])[:800]
-        if all(item["finding"] != finding for item in retained):
-            retained.append(dict(attempt=attempt, historical_status=check["status"], finding=finding))
+        if user_context.affects(state, attempt):
+            continue
+        finding = check.get("verified_claim") or check["detail"]
+        premise = observations.qualification_preview(check)
+        # A conditional statement under a different premise is a different lead.
+        key = (finding, check["status"], canonical_json(premise), attempt if "assumptions_unrecorded" in premise else None)
+        if key not in seen:
+            seen.add(key)
+            retained.append(dict(attempt=attempt, historical_status=check["status"], finding=finding[:800], **premise))
         if len(retained) == 3:
             break
     progress = progress_context(root, state, saved_check, snapshots)
@@ -1517,7 +1536,10 @@ def submit(root, state, reply, origin="host submission"):
                     saved_check = attempt_checks(state)
                     def effective_check(attempt):
                         return effective_attempt_check(state, attempt, *saved_check(attempt))
-                    observation = observations.read_record(state["history"], query, saved_check, effective_check)
+                    observation = observations.read_record(state, query, saved_check, effective_check)
+                    for row in observation.get("records", [observation]):
+                        if user_context.affects(state, row["attempt"]):
+                            row["later_researcher_context"] = True
                     detail = "Read from the scientific record."
                 else:
                     observation = observations.read(state["history"], query)
@@ -1837,6 +1859,8 @@ def handoff_note(root, state):
         if not isinstance(statement, str) or not statement.strip():
             statement = check["detail"]
         parts.extend([label, literal(statement)])
+        if verdict == "conditional" and check["detail"] != statement:
+            parts.extend(["Checker qualification", literal(check["detail"])])
         if "assumptions" in check:
             parts.extend(["Recorded assumptions", literal(json.dumps(check["assumptions"], ensure_ascii=False))])
     elif verdict == "unresolved":
@@ -1849,6 +1873,8 @@ def handoff_note(root, state):
                       literal(f"{best['name']} = {exact_measure(best['value'])} "
                               f"({qualification}, {best['direction']})"),
                       "Comparison scope", literal(best["scope"])])
+        if best["conditional"] and best["attempt"] != attempt:
+            parts.extend(["Checker qualification for this comparison", literal(best["recorded_detail"])])
         if "assumptions" in best:
             parts.extend(["Assumptions for this comparison", literal(json.dumps(best["assumptions"], ensure_ascii=False))])
         parts.append(f"[Certificate from attempt {best['attempt']}]({best['certificate']})")

@@ -214,6 +214,39 @@ class CheckedProgress(unittest.TestCase):
         self.state["rechecks"] = [dict(attempt=12, revision=1, check=self.state["history"][-1]["check"])]
         self.assertEqual(self.packet()["checked_progress"]["best"], dict(attempt=12, value=4))
 
+    def test_conditional_measurements_with_unusable_premises_stay_unranked_on_reload(self):
+        check = dict(status="conditional", detail="Voucher required.", verified_claim="Feasible.",
+                     progress_metric=self.metric)
+        for assumptions in (None, "", [], {}, [" "], {"tariff": None}, False, [2]):
+            with self.subTest(assumptions=assumptions):
+                with mock.patch.object(xfactor, "invoke", return_value=dict(check, assumptions=assumptions)):
+                    verdict = self.submit(certificate=1)
+                self.assertEqual(verdict["progress_metric"], self.metric)
+                reopened = xfactor.read_record(self.root / "state.json")
+                self.assertNotIn("checked_progress", xfactor.prompt(self.root, reopened))
+        self.assertFalse(xfactor.unchanged_finding(check, dict(check, detail="Full tariff required.")))
+        for flags in ({"rebate": 0, "bands": [1, 2]}, {"rebate": False, "bands": [1, 2]}):
+            result = dict(check, assumptions=flags)
+            with mock.patch.object(xfactor, "invoke", return_value=result):
+                self.submit(certificate=1)
+            ranked = self.packet()["checked_progress"]
+            self.assertEqual(ranked["best"]["attempt"], len(self.state["history"]))
+            self.assertEqual(ranked["assumptions"], flags)
+
+    def test_conditional_detail_can_qualify_even_an_explicit_assumption(self):
+        common = dict(status="conditional", assumptions={"currency": "credits"}, verified_claim="Route feasible.")
+        for cost, detail in ((2, "Subsidy applies."), (7, "Standard tariff."), (8, "Standard tariff.")):
+            verdict = dict(common, detail=detail, progress_metric=dict(self.metric, value=cost))
+            with mock.patch.object(xfactor, "invoke", return_value=verdict):
+                self.submit(certificate=cost)
+        self.assertEqual(self.packet()["checked_progress"]["best"], {"value": 7, "attempt": 2})
+        changed = dict(verdict, detail="Subsidy applies.")
+        self.assertFalse(xfactor.unchanged_finding(verdict, changed))
+        self.assertEqual(xfactor.changed_check_fields(verdict, changed), ["detail"])
+        self.state["rechecks"] = [dict(attempt=3, revision=0, check=self.state["history"][2]["check"] | changed)]
+        old = self.packet()["previous"][-1]["revised_from"]["historical_check"]
+        self.assertEqual((old["detail"], old["assumptions"]), ("Standard tariff.", {"currency": "credits"}))
+
     def test_stale_incumbent_refreshes_pending_packet_even_outside_recent_window(self):
         self.submit(certificate={"weights": [3]})
         for i in range(5):

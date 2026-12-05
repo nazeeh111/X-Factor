@@ -191,7 +191,7 @@ class Desk:
                 return "page", views.home(objective, cards, blocked, events, now, saved, plans, drafts)
             if path == "history" and form is None:
                 return "page", views.history(cards, events)
-            if not slash or action not in {"study", "source", "answer", "reflect", "revise", "draft", "schedule", "tutor"}:
+            if not slash or action not in {"study", "source", "answer", "reflect", "revise", "draft", "schedule", "tutor", "question"}:
                 raise LookupError("Page not found.")
             if key not in cards:
                 raise ValueError(
@@ -204,7 +204,15 @@ class Desk:
             scope = recovery.scope(card, stage, turn, plan)
             scope["session"] = session.get("id") or "legacy"
             draft = recovery.current_draft(drafts, key, scope)
+            chat_available = (not self.tutor_command and stage in host_tutor.CHAT_STAGES and host_tutor.available(card))
+            tutor_available = chat_available or (self.tutor_command and stage == "compare" and host_tutor.available(card))
             if form is None:
+                if action in {"study", "question"} and query:
+                    if parse_qs(query, keep_blank_values=True, max_num_fields=1) != {"version": [card["version"]]}:
+                        raise ValueError("This link belongs to a different evidence version. Open the current finding from the study desk.")
+                if action == "question" and chat_available:
+                    tutor_draft = recovery.current_draft(drafts, recovery.tutor_key(key), scope)
+                    return "page", views.chat_question(card, scope, tutor_draft, persist_drafts)
                 if action == "study":
                     return "page", views.study(card, stage, last, due, turn, plans.get(key), draft, saved,
                                                persist_drafts, scope, drafts, bool(self.tutor_command))
@@ -225,12 +233,12 @@ class Desk:
                     "This exercise has changed. Reopen the finding to use the current question and evidence."
                 )
             if action == "tutor":
-                if stage != "compare" or not self.tutor_command or form.get("session") != scope["session"]:
-                    raise ValueError("The configured tutor is unavailable for this exercise.")
+                if not tutor_available or form.get("session") != scope["session"]:
+                    raise ValueError("Tutoring is unavailable for this exercise.")
                 slot = recovery.tutor_key(key)
                 tutor_draft = recovery.current_draft(drafts, slot, scope)
                 revision_matches = form.get("draft_revision", "") == tutor_draft.get("revision", "")
-                data, payload = host_tutor.packet(card, form, lessons.certificate_value)
+                data, payload = host_tutor.packet(card, form, lessons.certificate_value, chat=not self.tutor_command)
                 if tutor_result is not None:
                     if tutor_result[0] and revision_matches:
                         recovery.update_draft(drafts, slot, scope, dict(form, answer="", number=""))
@@ -239,6 +247,10 @@ class Desk:
                                                persist_drafts, scope, drafts, True, tutor_result)
                 if not revision_matches:
                     raise ValueError("A tutor draft changed in another tab. Reopen this question to recover it.")
+                if not self.tutor_command:
+                    if "send" in form:
+                        raise ValueError("Share this question by pasting it into your research chat.")
+                    return "page", views.chat_preview(card, payload)
                 context = (key, scope, tutor_draft.get("revision", ""), hashlib.sha256(payload).digest())
                 if form.get("send") is None:
                     if len(self.tutor_previews) >= 16:
@@ -253,9 +265,9 @@ class Desk:
                     raise ValueError("Review the current question and evidence before sharing them.")
                 return "tutor", (data, payload)
             revision = None
-            if action == "draft" and stage == "compare" and form.get("draft_tutor") == "yes":
+            if action == "draft" and form.get("draft_tutor") == "yes":
                 question, field = form.get("answer", ""), form.get("number", "")
-                if (not self.tutor_command or not host_tutor.available(card) or len(field) > 256
+                if (not tutor_available or len(field) > 256
                     or len(question) > host_tutor.QUESTION_LIMIT):
                     raise ValueError("This tutor draft is unavailable for the current evidence.")
                 revision = recovery.update_draft(
@@ -276,7 +288,7 @@ class Desk:
                 if "draft_revision" in form and form["draft_revision"] != draft.get("revision", ""):
                     raise ValueError("A draft changed in another tab. Reopen this question to recover it.")
                 lessons.record_response(card, events, stage, form, now, last)
-                drafts.pop(key, None)
+                recovery.discard_lesson(drafts, key)
             elif action == "revise" and stage == "compare":
                 slot = recovery.revision_key(key, form.get("focus"))
                 revision_draft = recovery.current_draft(drafts, slot, scope)
@@ -415,6 +427,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path, help="Research run with committed state.json")
     parser.add_argument("--port", type=int, default=0, help="Local port (default: choose an available port)")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--attempt", type=int, help="Open this checked attempt at its current evidence version")
+    selection.add_argument("--claim", help="Open this supplementary claim receipt at its current evidence version")
     parser.add_argument("--tutor-command", nargs=argparse.REMAINDER, metavar="COMMAND",
                         help="Trusted project tutor command and arguments, placed last")
     args = parser.parse_args(argv)
@@ -422,6 +437,13 @@ def main(argv=None):
         parser.error("--tutor-command requires a trusted executable.")
     if not (args.run / "state.json").is_file():
         parser.error("Choose an investigation directory containing state.json.")
+    target = ""
+    if args.attempt is not None or args.claim is not None:
+        key = str(args.attempt) if args.attempt is not None else args.claim
+        card = lessons.catalog(args.run)[1].get(key)
+        if not card or (args.claim is not None) != (card["scope"] == "Supplementary claim"):
+            parser.error("The selected finding has no current checked evidence. Open the run's study desk to see available findings.")
+        target = views.finding_path(card)
     try:
         listener = serve(args.run, args.port, tutor_command=args.tutor_command)
     except OSError as exc:
@@ -431,7 +453,7 @@ def main(argv=None):
             "For a read-only lesson, use python3 integrations/notebook.py RUN --output notebook.html.\n",
         )
     with listener as server:
-        print(f"Open http://127.0.0.1:{server.server_port}{server.prefix}", flush=True)
+        print(f"Open http://127.0.0.1:{server.server_port}{server.prefix}{target}", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

@@ -261,6 +261,35 @@ class ObservationContext(unittest.TestCase):
         self.assertIs(json.loads(result["observation"]["json_text"]), False)
         self.assertEqual(self.packet()["recorded_attempts"], archive)
 
+    def test_long_conditional_premises_page_with_the_correct_recheck_after_drift(self):
+        schedule = self.root / "schedule"
+        schedule.write_text("winter")
+        (self.root / "check.py").write_text(
+            "import json\nfrom pathlib import Path\n"
+            "print(json.dumps(dict(status='conditional', detail='Route measured.', "
+            "verified_claim='The crossing is feasible.', assumptions=['x' * 4300 + Path('schedule').read_text()])))\n")
+        self.config.write_text(json.dumps(dict(verifier=[sys.executable, "check.py"], evidence_files=["schedule"])))
+        self.start()
+        self.submit(certificate=1)
+        schedule.write_text("spring")
+        self.engine("recheck", self.run, "--attempt", "1")
+        tool = self.packet()["recorded_attempts"]["tool"]
+        first = self.submit(tool, {"attempt": 1, "page": 1, "record": "certificate"})["observation"]
+        for key, season in (("recorded_check", "winter"), ("effective_check", "spring")):
+            summary = first[key]
+            serialized = json.dumps(["x" * 4300 + season], separators=(",", ":"))
+            self.assertEqual(summary["assumptions_preview"], serialized[:1000])
+            self.assertEqual(summary["assumptions_sha256"], hashlib.sha256(serialized.encode()).hexdigest())
+        schedule.write_text("summer")
+        def read(page):
+            return self.submit(tool, {"attempt": 1, "page": page, "record": "attempt"})["observation"]
+        parts = [read(1)]
+        parts.extend(read(page) for page in range(2, parts[0]["pages"] + 1))
+        record = json.loads("".join(part["json_text"] for part in parts))
+        self.assertEqual(record["recorded_check"]["assumptions"], ["x" * 4300 + "winter"])
+        self.assertEqual(record["last_recorded_check"]["assumptions"], ["x" * 4300 + "spring"])
+        self.assertEqual(record["effective_check"]["status"], "unresolved")
+
     def test_record_detail_uses_the_evidence_of_its_own_checker_revision(self):
         evidence = self.root / "meter.json"
         evidence.write_text("{}")
