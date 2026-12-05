@@ -1,0 +1,9 @@
+{
+  "development_case": "word",
+  "unseen_retest": "packing",
+  "runs": {"word":["direct","released"], "packing":["direct","released","revised"]},
+  "model":"gpt-6.1-terra", "reasoning_effort":"medium", "seconds":300,
+  "solver_sessions_per_arm":1, "delegation":false, "live_solution_access":false,
+  "policy":"Each arm receives identical local tools, status facts, budget, and artifact format. Use own reasoning, installed software and code. Direct is free to choose its approach. X Factor uses its released or revised native skill and engine. Timer starts at invocation. Strongest valid candidate.json checkpoint at or before timeout is independently scored. Lower is better. Report any incomplete runs, elapsed time and actual inference usage when available. No human hints. No frontier result from reproducing a published bound. Treat a single pair as descriptive, not a model-wide effect.",
+  "decision":"Diagnose the development pair before opening holdout solver rooms. Freeze the change before running the holdout direct, old and revised arms. Keep the change only for an observed research or reliability benefit, and distinguish this from any change in objective value."
+}

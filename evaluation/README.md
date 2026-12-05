@@ -4,6 +4,8 @@ Compare the verified result first. The frontier trials below separate new bounds
 
 ## X-DiscoveryBench
 
+A fresh comparison tied at 5,913 symbols on a seven-symbol superpermutation. On an unseen 18-square packing, direct research came closest to the published upper bound. We removed the proposed strategy instruction and separately measured a leaner research transition. [Exact certificates, paired results and replay](discovery-and-transfer/word-and-packing/README.md)
+
 How far does the same model get on an open problem? In two five-minute trials, each investigator started with the same 191-edge path through the binary 9-cube. The primary task was to tighten the bound on the longest possible path. A second task asked how few initial flips could be fixed while still proving that no longer extension exists.
 
 Each cell gives the first and second trial. Smaller is better. AutoResearch used Udit Goenka's classic single-agent loop. [Pinned baseline and settings](discovery-and-transfer/baseline.json)
