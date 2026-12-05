@@ -327,13 +327,13 @@ print(json.dumps(dict(status=status, detail="Checked independently.")))
         sample.write_text("fixed measurement")
         outcome = self.root / "verdict.json"
         checker = "from pathlib import Path; print(Path('verdict.json').read_text())"
-        for field in ("assumptions", "progress_metric", "feasible"):
+        for field in ("assumptions", "progress_metric", "feasible", "detail"):
             with self.subTest(field=field):
                 self.run_dir = self.root / field
                 self.path = self.run_dir / "state.json"
                 metric = dict(name="loss", scope="sample", direction="min",
                               value=dict(numerator=1, denominator=2))
-                baseline = dict(status="conditional", detail="First measurement.", verified_claim="Bound found.",
+                baseline = dict(status="conditional", detail="The subsidized tariff applies.", verified_claim="Bound found.",
                                 assumptions={"mode": 1}, progress_metric=metric, feasible=True)
                 outcome.write_text(json.dumps(baseline))
                 self.start("consult", verifier=[sys.executable, "-c", checker], evidence_files=[sample.name])
@@ -341,14 +341,13 @@ print(json.dumps(dict(status=status, detail="Checked independently.")))
                 reply = self.reply(packet, certificate={}, decision=DECISION)
                 handoff, _ = self.cli("submit", "-", payload=reply)
                 decision_id = handoff["decision"]["id"]
-                equivalent = dict(baseline, detail="Replayed measurement.",
-                                  progress_metric=dict(metric, value=dict(numerator=2, denominator=4)))
+                equivalent = dict(baseline, progress_metric=dict(metric, value=dict(numerator=2, denominator=4)))
                 outcome.write_text(json.dumps(equivalent))
                 self.assertEqual(self.cli("recheck")[0]["progress_metric"], equivalent["progress_metric"])
                 self.assertEqual(self.cli("status")[0]["decision"]["id"], decision_id)
                 if field == "progress_metric":
                     self.cli("drive", "--decide", decision_id, "reduce")
-                revised = dict(assumptions={"mode": True}, feasible=False,
+                revised = dict(assumptions={"mode": True}, feasible=False, detail="The standard tariff applies.",
                                progress_metric=dict(metric, value=dict(numerator=1, denominator=3)))
                 outcome.write_text(json.dumps(dict(equivalent, **{field: revised[field]})))
                 self.cli("recheck", "--attempt", "1")
