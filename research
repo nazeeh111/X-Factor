@@ -80,10 +80,11 @@ def main():
         from integrations import study
         study.main(sys.argv[2:])
         return
-    if sys.argv[1:2] == ["--cancel"]:
-        parser = argparse.ArgumentParser(prog="research --cancel", description="Stop future work on a run and retain its evidence.")
+    if sys.argv[1:2] in (["--cancel"], ["--progress"]):
+        option = sys.argv[1]
+        parser = argparse.ArgumentParser(prog="research " + option)
         parser.add_argument("run", type=Path)
-        core("cancel", parser.parse_args(sys.argv[2:]).run)
+        core(option[2:], parser.parse_args(sys.argv[2:]).run)
         return
     if sys.argv[1:2] == ["--save-note"]:
         parser = argparse.ArgumentParser(prog="research --save-note", description="Save a checked handoff in your project's vault.")
@@ -96,7 +97,7 @@ def main():
     if sys.argv[1:2] == ["--setup"]:
         setup = str(HERE / "integrations" / "setup.py")
         os.execv(sys.executable, [sys.executable, setup, *sys.argv[2:]])
-    p = argparse.ArgumentParser(description=__doc__, epilog="Configure with ./research --setup. Learn from a run with --study RUN, stop it with --cancel RUN, or export a handoff with --save-note RUN.")
+    p = argparse.ArgumentParser(description=__doc__, epilog="Configure with ./research --setup. Follow work with --progress RUN, learn with --study RUN, stop with --cancel RUN, or export a handoff with --save-note RUN.")
     group = p.add_mutually_exclusive_group()
     group.add_argument("objective", nargs="?", help="Problem name, URL or full objective")
     group.add_argument("--goal-file", type=Path, help="UTF-8 objective, preserved verbatim")

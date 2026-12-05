@@ -5,8 +5,6 @@ from pathlib import Path
 import re
 from urllib.parse import urlsplit
 
-from integrations import user_context
-
 from integrations.three_cubes import target
 
 MODES = ("off", "throughout", "end", "both")
@@ -240,6 +238,8 @@ def exercise(objective, check, response):
 
 
 def recap_history(state, history, state_uri):
+    from integrations import user_context
+
     from xfactor import attempt_receipt, changed_check_fields
 
     # The opening assessment already covers the latest submission and its rechecks.
@@ -297,6 +297,8 @@ def recap_history(state, history, state_uri):
 
 
 def lesson(root, state, latest, *, kind, attempt=None, answers=False, stop=None, replay=False):
+    from integrations import user_context
+
     replay = replay or answers
     history = state["history"]
     if attempt is not None and (kind != "milestone" or not 1 <= attempt <= len(history)):

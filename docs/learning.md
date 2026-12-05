@@ -20,7 +20,7 @@ For a first session with a reproducible checked finding, run these commands from
 3. Return at least 24 hours after a successful self-assessment for a recall question without the original statement or worked answer. If you want to close the server between sessions, first choose **Privacy → Save history on this device**.
 4. After recall, try a problem with different facts. The route lesson asks about fabrication times and checks the submitted time against the three possible plans. A numeric match assesses the entered value. You review your explanation separately. History distinguishes first responses and retries by time and stage.
 
-Each answer stays attached to its finding and evidence version. When the checker revises an assessment or its registered inputs change, the affected lesson restarts and its earlier answers appear as historical. Other findings retain their progress. A later researcher note may change the premises while the registered files stay identical. The app withholds lessons from submissions preceding the note until a new checked submission includes that context. It also withholds unresolved, stale, unregistered and superseded findings.
+Each answer stays attached to its finding and evidence version. When the checker revises an assessment or its registered inputs change, the affected lesson restarts and its earlier answers appear as historical. Other findings retain their progress. A later researcher note may change the premises while the registered files stay identical. An unscoped note affects preceding submissions. A note added with `xfactor.py context RUN --attempt N -- TEXT` applies to that attempt. Unaffected lessons keep their progress. It also withholds unresolved, stale, unregistered and superseded findings.
 
 ### Your private history
 
@@ -38,6 +38,7 @@ A trusted verifier may include `study_exercise` in a checked finding. The app us
     "prerequisite": {
       "question": "How do you find the center of two equally weighted readings?",
       "hint": "Start by finding the sum.",
+      "figure": {"caption": "Volumes in the two samples", "unit": "mL", "values": [["First", 10], ["Second", 10]]},
       "worked_answer": "Divide their sum by the number of readings."
     },
     "transfer": {
@@ -48,6 +49,8 @@ A trusted verifier may include `study_exercise` in a checked finding. The app us
   }
 }
 ```
+
+An optional prerequisite figure compares two to twelve nonnegative quantities in a shared unit. During extra practice the learner can reveal the bars and their exact values. The built-in route lesson uses the submitted potential labels to show their change along the path. Delayed recall and transfer open without these cues.
 
 Each supplied exercise needs a question and worked answer of up to 4,000 characters each. The prerequisite hint is optional. Numeric checking is optional and uses exact decimal equality. Supply a short label and an integer or decimal string without exponent notation. A missing or unusable exercise falls back to a built-in question about the recorded evidence or its scope. The app renders checker text as plain text. Only the feedback page for the submitted response presents the exercise's worked answer. The raw checker receipt contains the teaching material, so a trusted host with filesystem access can inspect it.
 

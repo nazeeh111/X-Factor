@@ -90,6 +90,12 @@ class Cancellation(unittest.TestCase):
                     while not (folder / "busy").exists() and time.monotonic() < deadline:
                         time.sleep(.02)
                     self.assertTrue((folder / "busy").exists())
+                    before = (run / "state.json").read_bytes()
+                    progress = self.call(ROOT / "research", "--progress", run)
+                    self.assertEqual(progress["status"], "active")
+                    self.assertEqual(progress["completed_rounds"], 0)
+                    self.assertEqual(progress["command_timeout_seconds"], 60)
+                    self.assertEqual(before, (run / "state.json").read_bytes())
                     receipt = self.call(ROOT / "research", "--cancel", run)
                     self.assertIn(receipt["status"], {"cancellation_requested", "cancelled"})
                 finally:

@@ -111,6 +111,7 @@ class Study(unittest.TestCase):
         self.assertIn("my private answer &lt;script&gt;", compared)
         self.submit(page, "reflect/2", rating="revisit")
         self.assertIn("Practice one step", self.page(page))
+        self.assertIn("Change in potential along the submitted route", self.page(page))
         self.submit(page, "answer/2", answer="my corrected reasoning")
         self.submit(page, "reflect/2", rating="ready")
         self.assertIn("Scheduled recall", self.page(page))
@@ -185,6 +186,7 @@ if packet['response']['certificate']['average'] == mean:
     print(json.dumps({'status':'verified', 'verified_claim':f'The sample mean is {mean}.',
       'detail':'Sum the two recorded samples and divide by two.',
       'study_exercise': {'prerequisite': {'question':'How do you find the center of two equally weighted readings?',
+        'figure': {'caption':'Sample volumes', 'unit':'mL', 'values':[['First',10],['Second',10]]},
         'hint':'Start by finding the sum.', 'worked_answer':'Divide their sum by the count.'},
        'transfer': {'question':'Two equal pours contain 1 and 1.5 grams of dye per liter. Find the mixed concentration.',
         'worked_answer':'The equal volumes put the concentration halfway between the two.',
@@ -239,10 +241,13 @@ else:
         self.submit(path, "reflect/1", rating="revisit")
         self.assertIn("equally weighted readings", self.page(path))
         self.assertIn("Start by finding the sum", self.page(path))
+        self.assertIn("Sample volumes (mL)", self.page(path))
+        self.assertIn('max="10" value="10"', self.page(path))
         self.assertNotIn("Divide their sum by the count", self.page(path))
         self.submit(path, "answer/1", answer="Divide the sum by two.")
         self.submit(path, "reflect/1", rating="ready")
         self.now += DAY
+        self.assertNotIn("Sample volumes", self.page(path))
         self.assertNotIn("equal pours", self.page(path))
         self.submit(path, "answer/1", answer="Two samples: sum divided by two.")
         self.submit(path, "reflect/1", rating="ready")

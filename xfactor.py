@@ -1583,6 +1583,40 @@ def honour_cancellation(root, state):
     return state["status"] == "cancelled"
 
 
+def progress_snapshot(root):
+    """Read the atomic checkpoint while the driver is working, without taking its locks."""
+    state = restore_state(read_record(root / "state.json"))
+    check = latest_check(state) or {}
+    later_note = bool(state["history"] and user_context.affects(state, len(state["history"])))
+    summary = {k: check[k] for k in ("status", "detail", "verified_claim", "verifier_scope", "needs_recheck")
+               if k in check}
+    if later_note:
+        summary["later_researcher_context"] = True
+    status = state["status"]
+    action = "Continue the pending request in the research host." if state["pending"] else "Resume the run."
+    if (root / "cancel.request").exists() or status == "cancelled":
+        status, action = "cancelled", "Export the checked work with report --handoff."
+    elif check.get("needs_recheck"):
+        if status == "verified":
+            status = "needs_recheck"
+        action = "Inspect the changed verification inputs and recheck the saved candidate."
+    elif status == "verified":
+        action = "Open the report and its supporting evidence."
+    elif status == "exhausted":
+        action = "Review the findings before authorizing additional rounds."
+    elif (decision := involvement.waiting(state)) and decision_basis(state, check)[1](decision):
+        status, action = "awaiting_decision", decision["question"]
+    elif (root / "response.json").is_file() and state["pending"]:
+        action = "A response is checkpointed for checking. Resume if the driver was interrupted."
+    elif later_note:
+        action = "Reconcile the later researcher note with this submission before relying on the finding."
+    return {"run": str(root), "objective": state["objective"], "status": status,
+            "completed_rounds": len(state["history"]), "round_limit": state["steps"],
+            "command_timeout_seconds": state["config"].get("timeout", 60),
+            "latest_assessment": summary or None,
+            "next_action": action}
+
+
 def request_cancellation(root):
     # Signal before taking the state lock. A checker may hold it until its
     # current observation and any external-operation receipt are safely saved.
@@ -1813,7 +1847,7 @@ def main(argv=None, *, return_external_decision=False):
     p.add_argument("--steps", type=int, default=8)
     p.add_argument("--learning", choices=learning.MODES, default="off")
     p.add_argument("--involvement", choices=involvement.MODES, default="autonomous")
-    for name in ["next", "submit", "drive", "cancel", "context", "status", "extend", "report", "equip", "recheck", "check-claim"]:
+    for name in ["next", "submit", "drive", "cancel", "progress", "context", "status", "extend", "report", "equip", "recheck", "check-claim"]:
         p = sub.add_parser(name)
         p.add_argument("run", type=Path)
         if name == "report":
@@ -1822,9 +1856,8 @@ def main(argv=None, *, return_external_decision=False):
             output.add_argument("--handoff", action="store_true", help="Print a short Markdown note with the latest checked result and next step")
         if name == "context":
             p.add_argument("--attempt", type=int, metavar="N", help="Limit this note to one committed submission")
-            notes = p.add_mutually_exclusive_group(required=True)
-            notes.add_argument("text", nargs="?", help="A lead, failed approach, constraint or current question")
-            notes.add_argument("--file", type=Path, help="Snapshot a UTF-8 text file as researcher context")
+            p.add_argument("text", nargs="?", help="A lead, failed approach, constraint or current question")
+            p.add_argument("--file", type=Path, help="Snapshot a UTF-8 text file as researcher context")
         if name == "drive":
             p.add_argument("--learning", choices=learning.MODES)
             direction = p.add_mutually_exclusive_group()
@@ -1850,7 +1883,16 @@ def main(argv=None, *, return_external_decision=False):
             p.add_argument("--certificate", type=Path, required=True)
         if name == "extend":
             p.add_argument("steps", type=int)
-    args = parser.parse_args(argv)
+    values = sys.argv[1:] if argv is None else argv
+    if values[:1] == ["context"]:
+        # Python 3.10–3.12 need intermixed parsing for context RUN --attempt N TEXT.
+        context_parser = sub.choices["context"]
+        args = context_parser.parse_intermixed_args(values[1:])
+        args.cmd = "context"
+        if (args.text is None) == (args.file is None):
+            context_parser.error("Supply exactly one working note as text or with --file.")
+    else:
+        args = parser.parse_args(values)
     if (args.cmd == "drive" and args.reconsider is None
             and (args.context is not None or args.context_file is not None)):
         parser.error("drive accepts context with --reconsider; use the context command to add a note independently")
@@ -1862,6 +1904,9 @@ def main(argv=None, *, return_external_decision=False):
 
 def run_command(args, *, return_external_decision=False):
     root = args.run.resolve()
+    if args.cmd == "progress":
+        print(json.dumps(progress_snapshot(root), indent=2, ensure_ascii=False))
+        return
     if args.cmd == "cancel":
         print(json.dumps(request_cancellation(root), indent=2))
         return

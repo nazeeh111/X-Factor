@@ -341,3 +341,19 @@ summary {
     border: 1px solid CanvasText;
   }
 }
+.quantities {
+  margin-block: 1rem;
+  width: min(100%, 32rem);
+}
+.quantities caption,
+.quantities th {
+  text-align: start;
+}
+.quantities td:last-child {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.quantities meter {
+  width: 100%;
+  min-width: 3rem;
+}

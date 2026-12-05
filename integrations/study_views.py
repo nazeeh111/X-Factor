@@ -127,6 +127,34 @@ def source(card):
     return "Checker record", content, "desk"
 
 
+def quantity_figure(card, item):
+    """Render a comparison of checked nonnegative quantities during extra practice."""
+    figure = (item or {}).get("figure")
+    if figure is None and lessons.route_example(card):
+        cert = card["certificate"]
+        route, labels = cert["route"], cert["labels"]
+        if (isinstance(route, list) and 2 <= len(route) <= 12 and isinstance(labels, dict)
+                and all(isinstance(n, str) and type(labels.get(n)) is int for n in route)):
+            figure = {"caption": "Change in potential along the submitted route", "unit": "cost units",
+                      "values": [[n, labels[n] - labels[route[0]]] for n in route]}
+    if not isinstance(figure, dict):
+        return ""
+    caption, unit, rows = (figure.get(k) for k in ("caption", "unit", "values"))
+    if not (isinstance(caption, str) and 0 < len(caption) <= 240 and isinstance(unit, str)
+            and 0 < len(unit) <= 60 and isinstance(rows, list) and 2 <= len(rows) <= 12):
+        return ""
+    for row in rows:
+        if (not isinstance(row, list) or len(row) != 2 or not isinstance(row[0], str)
+                or not 0 < len(row[0]) <= 80 or type(row[1]) not in (int, float)
+                or not 0 <= row[1] <= 10**15):
+            return ""
+    top = max(row[1] for row in rows) or 1
+    bars = "".join(f'<tr><th scope="row">{h(label)}</th><td><meter aria-hidden="true" min="0" '
+                   f'max="{top}" value="{value}"></meter></td><td>{value}</td></tr>' for label, value in rows)
+    return (f'<details><summary>Show a visual comparison</summary><table class="quantities">'
+            f'<caption>{h(caption)} ({h(unit)})</caption><tbody>{bars}</tbody></table></details>')
+
+
 def study(card, stage, last, due, turn):
     title = NAMES[stage]
     key = card["key"]
@@ -174,10 +202,12 @@ def study(card, stage, last, due, turn):
         if stage == "transfer" and (check := lessons.numeric_check(card)):
             number = f'<label for="number">{h(check[0])}</label><input id="number" name="number" type="text" inputmode="decimal" maxlength="64" required>'
         content += '<section class="exercise"><h2>Your turn</h2><p class="question">' + h(question) + "</p>"
-        if stage == "repair" and (item := lessons.authored(card, stage)):
-            hint = item.get("hint")
+        if stage == "repair":
+            item = lessons.authored(card, stage)
+            hint = (item or {}).get("hint")
             if isinstance(hint, str) and 0 < len(hint.strip()) <= 4000:
                 content += "<details><summary>Show a hint</summary><p>" + h(hint) + "</p></details>"
+            content += quantity_figure(card, item)
         controls = (
             number
             + '<label for="answer">Your reasoning</label><textarea id="answer" name="answer" rows="4" maxlength="4000" required></textarea>'
