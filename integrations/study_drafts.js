@@ -128,3 +128,65 @@ if (copyMessage && navigator.clipboard) {
         }
     });
 }
+
+// Check file metadata while the page is visible. Revalidate the evidence only after a change.
+const studyPage = document.querySelector("main[data-checkpoint]");
+if (studyPage?.dataset.checkpoint) {
+    const connection = document.getElementById("live-connection");
+    const latest = document.getElementById("research-update");
+    const findings = document.getElementById("checked-findings");
+    let version = studyPage.dataset.checkpoint;
+    let timer;
+    let checking = false;
+    let delay = 5000;
+
+    function schedule() {
+        clearTimeout(timer);
+        if (!document.hidden && !checking) timer = setTimeout(check, delay);
+    }
+
+    async function check() {
+        if (document.hidden || checking) return;
+        checking = true;
+        try {
+            const hint = await fetch("checkpoint", {cache: "no-store"});
+            if (!hint.ok) throw Error();
+            const next = await hint.text();
+            if (next !== version && findings) {
+                const response = await fetch("./", {cache: "no-store"});
+                if (!response.ok) throw Error();
+                const page = new DOMParser().parseFromString(await response.text(), "text/html");
+                const replacement = page.getElementById("checked-findings");
+                if (!replacement) throw Error();
+                if (replacement.innerHTML !== findings.innerHTML) {
+                    const expanded = findings.querySelector("details[open]");
+                    const focusedLink = findings.contains(document.activeElement) && document.activeElement.closest("a");
+                    if (expanded && replacement.querySelector("details")) replacement.querySelector("details").open = true;
+                    findings.replaceChildren(...replacement.childNodes);
+                    if (focusedLink) {
+                        const current = [...findings.querySelectorAll("a")].find(a => a.href === focusedLink.href && a.textContent === focusedLink.textContent);
+                        current?.focus({preventScroll: true});
+                    }
+                }
+                version = page.querySelector("main").dataset.checkpoint;
+            } else if (next !== version && latest) {
+                latest.hidden = false;
+                version = next;
+            }
+            connection.hidden = true;
+            delay = findings ? 5000 : 15000;
+        } catch {
+            connection.hidden = false;
+            delay = Math.min(delay * 2, 60000);
+        } finally {
+            checking = false;
+            schedule();
+        }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+        clearTimeout(timer);
+        if (!document.hidden) void check();
+    });
+    schedule();
+}

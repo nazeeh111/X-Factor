@@ -98,17 +98,21 @@ class ProjectSetup(unittest.TestCase):
         self.assertEqual(other_skill.read_text(), "Existing skill.\n")
 
     def test_terminal_asks_research_preferences_and_optional_tool_choice_once(self):
-        first = self.terminal(choices=b"4\n3\n\n\n")
+        first = self.terminal(choices=b"4\n3\nyes\n\n\n")
         repeated = self.terminal()
         self.assertIn("Stack+", first)
         self.assertNotIn("Stack+", repeated)
         for question, _ in setup.QUESTIONS.values():
             self.assertEqual(first.count(question), 1)
             self.assertNotIn(question, repeated)
-        self.assertEqual(setup.project_preferences(self.project), {"learning": "both", "involvement": "consult"})
+        self.assertIn("Study is included locally", first)
+        self.assertIn("first verified finding ready to study", first)
+        self.assertIn("Study waits until the investigation finishes", first)
+        self.assertNotIn("Study is included locally", repeated)
+        self.assertEqual(setup.project_preferences(self.project), {"learning": "both", "involvement": "consult", "study_open": "auto"})
 
     def test_first_terminal_setup_can_create_a_vault_and_skip_repeat_offers(self):
-        first = self.terminal(choices=b"end\nupdates\nnone\n3\nMy Research Notes\n")
+        first = self.terminal(choices=b"end\nupdates\nno\nnone\n3\nMy Research Notes\n")
         self.assertIn("Obsidian vault", first)
         note_dir = self.project / "My Research Notes"
         self.assertTrue(note_dir.is_dir())
@@ -117,7 +121,7 @@ class ProjectSetup(unittest.TestCase):
         self.assertEqual(self.cli("--no-vault")["vault"], None)
 
     def test_setup_offers_tools_after_a_research_run_saved_preferences(self):
-        with patch("builtins.input", side_effect=["end", "updates"]), patch("sys.stderr"):
+        with patch("builtins.input", side_effect=["end", "updates", "manual"]), patch("sys.stderr"):
             setup.run_preferences(self.project, interactive=True)
         self.assertFalse((self.project / setup.STACK_OFFER).exists())
         first_setup = self.terminal(choices=b"\n\n")
@@ -215,9 +219,35 @@ class ProjectSetup(unittest.TestCase):
         self.assertNotIn("knowledge_projects", setup.project_preferences(self.project))
 
     def test_terminal_accepts_the_displayed_preference_labels(self):
-        output = self.terminal(choices=b"At the end\nSend me updates\n\n\n")
+        output = self.terminal(choices=b"At the end\nSend me updates\n\n\n\n")
         self.assertNotIn("Choose a listed number", output)
-        self.assertEqual(setup.project_preferences(self.project), {"learning": "end", "involvement": "updates"})
+        self.assertEqual(setup.project_preferences(self.project),
+                         {"learning": "end", "involvement": "updates", "study_open": "manual"})
+
+    def test_legacy_learner_chooses_open_behavior_once_without_changing_other_choices(self):
+        previous = self.cli("--learning", "both", "--effort", "maximum", "--knowledge", "isolated")
+        self.assertIn("--study RUN", previous["study_command"])
+        original = self.preferences.read_bytes()
+        self.assertNotIn("study_open", previous)
+        with patch.object(setup, "ask", side_effect=AssertionError("Unexpected preference question")):
+            setup.run_preferences(self.project, interactive=False)
+            setup.run_preferences(self.project, learning="off", interactive=True)
+        self.assertEqual(self.preferences.read_bytes(), original)
+        with patch.object(setup, "ask", return_value="auto") as ask:
+            first = setup.run_preferences(self.project, interactive=True)
+            self.assertEqual(setup.run_preferences(self.project, interactive=True), first)
+        ask.assert_called_once_with("study_open")
+        self.assertEqual(first, {"learning": "both", "involvement": "autonomous", "effort": "maximum",
+                                 "knowledge": "isolated", "study_open": "auto"})
+        self.assertEqual(self.cli("--study-open", "manual")["study_open"], "manual")
+        with patch.object(setup, "ask", side_effect=AssertionError("Unexpected preference question")):
+            self.assertEqual(setup.run_preferences(self.project, interactive=True)["study_open"], "manual")
+
+    def test_off_setup_omits_study_offer_and_manual_command(self):
+        output = self.terminal("--learning", "off", "--involvement", "autonomous", "--stack-tool", "none", "--no-vault")
+        self.assertNotIn("Study is included locally", output)
+        self.assertNotIn("study_open", self.cli())
+        self.assertNotIn("study_command", self.cli())
 
     def test_learning_menu_accepts_project_and_first_run_wording(self):
         for text, mode in (("Just the result", "off"), ("Results only", "off"), ("As we go", "throughout"),
@@ -293,7 +323,7 @@ class ProjectSetup(unittest.TestCase):
         self.assertFalse(self.preferences.exists())
 
     def test_unregistered_profile_is_inherited_and_setup_uses_nearest_root(self):
-        with patch.object(setup, "ask", side_effect=["end", "updates"]):
+        with patch.object(setup, "ask", side_effect=["end", "updates", "manual"]):
             prefs = setup.run_preferences(self.project, interactive=True)
         folder = self.project / "subdir"
         folder.mkdir()

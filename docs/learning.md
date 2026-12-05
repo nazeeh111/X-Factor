@@ -1,12 +1,20 @@
 # Learning from a checked result
 
+Study is a local browser app included with X Factor. Choose learning during project setup, then choose whether it should open automatically or only when you ask. You can change that choice from the project root. A standard project installation accepts the following command.
+
+```sh
+./.x-factor/engine/research --setup --project . --study-open auto
+```
+
+Use `manual` to turn automatic opening off. To enable learning in a research-only project at the same time, add `--learning both`. With **as we go** or **both**, a recorded investigation opens the first current verified finding that has evidence suitable for a lesson. **At the end** waits for the closing checkpoint. A research-only run opens no window. Study follows the saved investigation as new findings arrive. Your practice answers stay in Study unless you choose to share them.
+
 “At the end” gives you the checked result first, the checker’s reason, and a link to the checkpoint. “As we go” adds one optional question at each milestone. “Both” includes the closing recap without repeating its final question. “Just the result” keeps lessons off. The recap names the objective and links to its full text. A milestone about a tool observation links directly to that output. You can ask for a hint or a worked explanation on any schedule. Giving a learning answer is optional and research can continue while you consider it.
 
 For example, the route recap opens with “The minimum total route cost from S to T is 7.” The checker explains that the route reaches that cost and the edge inequalities establish the same lower bound. Ask “Why does summing the inequalities prove that?” for a read-only explanation, or “Practice with me” to work through your own reasoning. Your practice answer stays in the lesson. If you chose “Ask me when you need me to choose,” X Factor asks a separate question when your preference would change the research. [Checked route example](../examples/plug-in/README.md) · [Lesson and tutoring commands](passes.md#replay-and-work-at-your-pace)
 
 ## Open the study desk
 
-Run `./research --study RUN` from the X Factor checkout and open the local URL it prints. Use the directory containing `state.json` in place of `RUN`. Python 3.10 or newer on a POSIX system is sufficient. The default app uses your browser and the committed investigation. It works offline with Python’s standard library. A separately configured tutor can use an external service when you consent to a question. Stop it with Ctrl+C. If the host blocks local listeners, the [offline research notebook](../examples/learning-journey/README.md) provides a read-only lesson.
+From the X Factor checkout, run `./research --study RUN --open` to open the desk in your browser. To stop the background desk explicitly, use `./research --study RUN --stop`. An automatic session closes after 30 minutes without a Study request. Use the open command to return later. For a foreground session, run `./research --study RUN` and open the local URL it prints. Use the directory containing `state.json` in place of `RUN`. Python 3.10 or newer on a POSIX system is sufficient. The default app uses your browser and the committed investigation. It works offline with Python’s standard library. A separately configured tutor can use an external service when you consent to a question. Stop a foreground session with Ctrl+C. If the host blocks local listeners, the [offline research notebook](../examples/learning-journey/README.md) provides a read-only lesson.
 
 In your research conversation, you can say “Open the study exercise for the route bound we just checked.” The host can launch `./research --study RUN --attempt N` or `--claim ID` for a supplementary receipt and give you its local link. The link opens that finding directly. If the evidence changes before you open it, return to the study desk to choose the revised finding.
 

@@ -112,12 +112,12 @@ class LearningSchedule(unittest.TestCase):
         (self.root / ".git").mkdir()
         folder = self.root / "experiments"
         folder.mkdir()
-        output = self.terminal(CUBES, "--run", self.run_dir, "--native", choice=b"4\n2\n", cwd=folder)
+        output = self.terminal(CUBES, "--run", self.run_dir, "--native", choice=b"4\n2\nno\n", cwd=folder)
         self.assertEqual(output.count("How would you like to learn"), 1)
         self.assertEqual(output.count("How involved would you like"), 1)
         settings = self.root / ".x-factor/preferences.json"
         saved = settings.read_bytes()
-        self.assertEqual(json.loads(saved), {"version": 1, "learning": "both", "involvement": "updates"})
+        self.assertEqual(json.loads(saved), {"version": 2, "learning": "both", "involvement": "updates", "study_open": "manual"})
         self.assertFalse((folder / ".x-factor").exists())
         self.assertFalse((self.root / ".agents").exists())
         for descriptor in ("1. Off", "2. Throughout", "3. At the end", "4. Both"):

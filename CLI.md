@@ -121,7 +121,7 @@ Reopening a pending question uses no model rounds. The engine saves the selectio
 
 ## Learning and proof simplification
 
-The first interactive project run asks when to explain and when to involve you, then saves both choices. A native host asks in chat. The terminal accepts a number or a displayed choice. A saved profile is reused on later runs. Explicit flags select a one-run override; unattended runs use saved choices or default to results only and independent work. Resume uses the investigation’s own settings. To change them for that investigation, use `./research --resume RUN --learning both` or `--involvement updates`.
+The first interactive project run asks when to explain and when to involve you, then saves both choices. For a learner, setup also offers to open the included local Study app when the first suitable verified finding is ready. End-only learning waits for the closing checkpoint. Set this project choice with `./research --setup --study-open auto` or `manual`. A native host asks in chat. The terminal accepts a number or a displayed choice. A saved profile is reused on later runs. Explicit flags select a one-run override; unattended runs use saved choices or default to results only and independent work. Resume uses the investigation’s own settings. To change them for that investigation, use `./research --resume RUN --learning both` or `--involvement updates`.
 
 ```sh
 ./research --goal-file objective.md --learning end --run research-runs/study

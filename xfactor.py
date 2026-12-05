@@ -1581,9 +1581,23 @@ def submit(root, state, reply, origin="host submission"):
     return check
 
 
+def maybe_open_study(root, state):
+    mode = learning.mode(state)
+    if not state["history"] or mode == "off" or state["status"] == "cancelled":
+        return
+    if mode == "end" and state["status"] not in {"verified", "exhausted"}:
+        return
+    try:
+        from integrations.study_launcher import schedule
+        schedule(root, state)
+    except (OSError, ValueError, LookupError, subprocess.SubprocessError) as exc:
+        print(f"Study could not open: {exc}", file=sys.stderr)
+
+
 def show_lesson(root, state, kind, *, stop=None):
     enabled = learning.during(state) if kind == "milestone" else learning.at_end(state)
     if enabled:
+        maybe_open_study(root, state)
         try:
             print(learning.lesson(root, state, latest_check(state), kind=kind, stop=stop),
                   file=sys.stderr, flush=True)
@@ -2041,7 +2055,9 @@ def run_command(args, *, return_external_decision=False):
             print(json.dumps(attempt_receipt(state, args.attempt), indent=2, ensure_ascii=False))
             return
         if args.cmd == "check-claim":
-            print(json.dumps(check_claim(root, state, args), indent=2, ensure_ascii=False))
+            result = check_claim(root, state, args)
+            maybe_open_study(root, state)
+            print(json.dumps(result, indent=2, ensure_ascii=False))
             return
         checkpoint = root / "response.json"
         if checkpoint.exists() and state["history"]:
@@ -2085,6 +2101,8 @@ def run_command(args, *, return_external_decision=False):
         if stale_verified:
             # Derived from live bytes. An explicit recheck records a new verdict.
             state["status"] = "needs_recheck"
+        if args.cmd in {"drive", "next"}:
+            maybe_open_study(root, state)
         if args.cmd == "next" and state["status"] == "active" and not involvement.waiting(state):
             attempts = len(state["history"])
             revalidate_prior(root, state)
@@ -2242,6 +2260,7 @@ def run_command(args, *, return_external_decision=False):
                 if stale_verified and not replacing:
                     state["status"] = "verified"  # Input drift is derived from live bytes on each read.
                 save(path, state)
+                maybe_open_study(root, state)
                 print(json.dumps(result, indent=2, ensure_ascii=False))
                 return
             state["status"] = after_check(state, result)

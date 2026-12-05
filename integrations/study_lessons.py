@@ -5,6 +5,7 @@ import json
 import re
 from datetime import datetime, timezone
 from decimal import Decimal
+from pathlib import Path
 
 import xfactor
 from integrations import learning, practice, study_tutor, user_context
@@ -36,7 +37,20 @@ def digest(value):
     return hashlib.sha256(xfactor.canonical_json(value).encode("ascii")).hexdigest()
 
 
-def catalog(run):
+def catalog(run, watch=None):
+    # Metadata is a refresh hint. Every lesson still comes from the ordinary evidence checks.
+    def observe_inputs(owner, check):
+        if watch is None or not isinstance(check.get("evidence_sha256"), dict):
+            return
+        root = xfactor.verification_root(owner).resolve()
+        for name in check["evidence_sha256"]:
+            relative = Path(name)
+            if not relative.is_absolute():
+                watch(root, relative)
+
+    if watch is not None:
+        watch(run, Path("state.json"))
+        watch(run, Path("claim-checks"))
     with (run / "state.json").open() as source:
         state = xfactor.restore_state(json.load(source))
     cards, blocked = {}, []
@@ -83,6 +97,7 @@ def catalog(run):
             continue
         label = f"Attempt {number}"
         check, owner = saved(number)
+        observe_inputs(state if "bound_verifier_sha256" in check else owner, check)
         current = xfactor.effective_attempt_check(state, number, check, owner, snapshots)
         if current.get("status") not in practice.CHECKED or current.get("needs_recheck"):
             blocked.append((label, current.get("detail", "Awaiting a current check.")))
@@ -111,9 +126,12 @@ def catalog(run):
         for path in sorted(directory.glob("*.json")):
             claim_id = path.stem
             label = "Supplementary claim " + claim_id[:8]
+            if watch is not None:
+                watch(run, path.relative_to(run))
             try:
                 data, _ = xfactor.read_claim_receipt(run, claim_id)
                 receipt = xfactor.decode_claim_receipt(state, claim_id, data)
+                observe_inputs(receipt, receipt["check"])
                 if not xfactor.claim_check_current(receipt, snapshots):
                     raise ValueError("The registered inputs changed. Recheck this claim.")
             except ValueError as exc:

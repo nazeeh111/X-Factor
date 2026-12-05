@@ -1,10 +1,10 @@
-# Connect a model
+# Project setup and model connections
 
 ## Set up X Factor in a project
 
 Give the repository URL to your coding host and ask it to install X Factor in the current project. For a new project, place the checkout at `.x-factor/engine`. [X Factor repository](https://github.com/nazeeh111/X-Factor)
 
-**Installing for someone in chat?** Ask for missing research preferences first. Offer optional extras together: “Would you like an Obsidian notebook for checked findings, any of the three Stack+ skills below, or neither?” Use the project’s saved answers: `.x-factor/vault.json` for the notebook and `.x-factor/stack-tools.json` for the skills. If they want a notebook, ask which existing folder to use or where to create a new one. Pass their answers in one setup call. For an explicit “neither,” use `--no-vault --stack-tool none`. For unattended setup, omit unanswered options.
+From the root of the project where you want to use X Factor, run the following commands.
 
 ```sh
 mkdir -p .x-factor
@@ -25,13 +25,17 @@ The first terminal setup asks for two research preferences. You can enter a numb
 - **When do you want explanations?** Choose just the result (`off`), as we go (`throughout`), at the end (`end`), or both (`both`).
 - **How involved would you like to be?** Let X Factor work independently (`autonomous`), send you progress updates (`updates`), or send updates and ask when it needs you to choose (`consult`).
 
+If you choose learning, setup asks one more question: **“Open Study automatically when the first verified finding is ready, or only when you ask?”** The local app comes with the checkout and uses your browser. Choose automatic opening for the first suitable checked finding, or manual opening if you prefer to stay in chat. With end-only learning, automatic opening waits for a closing checkpoint. The choice is saved for this project. [Study guide](learning.md)
+
 With “Ask me when you need me to choose,” X Factor handles routine work and pauses when your preference would change what it tries next. For example, “Both designs fit. Which matters more to you, a faster response or using less memory?”
 
-Unattended setup defaults to `off` and `autonomous`. A host that has already collected your choices can pass both flags in one call.
+Unattended setup defaults to `off` and `autonomous`. A host that has already collected your choices can pass the answers in one call.
 
 ```sh
-python3 .x-factor/engine/integrations/setup.py --project . --learning end --involvement updates
+python3 .x-factor/engine/integrations/setup.py --project . --learning end --involvement updates --study-open auto
 ```
+
+**Installing for someone in chat?** Ask for missing research preferences first. Offer automatic Study only if the person chose learning. Record an explicit answer through setup and leave an unanswered preference unset. Offer optional extras together: “Would you like an Obsidian notebook for checked findings, any of the three Stack+ skills below, or neither?” Use the project’s saved answers: `.x-factor/vault.json` for the notebook and `.x-factor/stack-tools.json` for the skills. If they want a notebook, ask which existing folder to use or where to create a new one. Pass their answers in one setup call. For an explicit “neither,” use `--no-vault --stack-tool none`. For unattended setup, omit unanswered options.
 
 ### Optional Stack+ skills
 

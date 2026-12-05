@@ -79,6 +79,53 @@ def saved_session(directory):
     return history
 
 
+def file_revision(binding):
+    """Watch links and their in-root targets, including a link that currently blocks a lesson."""
+    root, relative = binding
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    directories, changes = [], []
+    remaining = list(reversed(relative.parts))
+    try:
+        directories.append(os.open(root, flags))
+        while remaining:
+            part = remaining.pop()
+            if part == "..":
+                if len(directories) == 1:
+                    break
+                os.close(directories.pop())
+                continue
+            parent = directories[-1]
+            info = os.stat(part, dir_fd=parent, follow_symlinks=False)
+            signature = (info.st_dev, info.st_ino, info.st_mtime_ns, info.st_ctime_ns, info.st_size)
+            if stat.S_ISLNK(info.st_mode):
+                changes.append(signature)
+                if len(changes) >= 40:
+                    break
+                target = Path(os.readlink(part, dir_fd=parent))
+                if target.is_absolute():
+                    if not target.is_relative_to(root):
+                        break
+                    target = target.relative_to(root)
+                    while len(directories) > 1:
+                        os.close(directories.pop())
+                remaining.extend(reversed(target.parts))
+            elif remaining:
+                directories.append(os.open(part, flags, dir_fd=parent))
+            else:
+                changes.append(signature)
+    except OSError:
+        pass  # A missing input remains watchable if the researcher restores it.
+    finally:
+        for fd in reversed(directories):
+            os.close(fd)
+    return tuple(changes)
+
+
+def live_version(files):
+    # Expose an opaque change token, never the local paths or contents.
+    return hashlib.sha256(repr(sorted(files.items())).encode()).hexdigest()
+
+
 class Desk:
     def __init__(self, run, clock=time.time, tutor_command=None):
         self.run = Path(run).resolve()
@@ -91,9 +138,13 @@ class Desk:
         self.tutor_command = tutor_command
         self.tutor_slot = threading.Lock()
         self.tutor_previews = {}
+        self.watched = ((self.run, Path("state.json")), (self.run, Path("claim-checks")))
 
-    def request(self, path, form=None):
-        result = self._request(path, form)
+    def request(self, path, form=None, *, observed=None):
+        if path == "checkpoint" and form is None:
+            files = {p: file_revision(p) for p in self.watched}
+            return "checkpoint", live_version(files)
+        result = self._request(path, form, observed=observed)
         if result[0] != "tutor":
             return result
         data, payload = result[1]
@@ -104,9 +155,9 @@ class Desk:
                 self.tutor_slot.release()
         else:
             answer = None
-        return self._request(path, form, tutor_result=(answer,))
+        return self._request(path, form, tutor_result=(answer,), observed=observed)
 
-    def _request(self, path, form, tutor_result=None):
+    def _request(self, path, form, tutor_result=None, observed=None):
         now = int(self.clock())
         consent = path == "save" and form is not None and form.get("consent") == "yes"
         with self.lock, history_directory(self.run, create=consent) as directory:
@@ -186,7 +237,14 @@ class Desk:
                     drafts.pop(key)
                 self.store(directory, session, saved, drafts)
                 return "redirect", "privacy"
-            objective, cards, blocked = lessons.catalog(self.run)
+            def watch(root, relative):
+                binding = (root, relative)
+                if binding not in observed:
+                    observed[binding] = file_revision(binding)
+
+            objective, cards, blocked = lessons.catalog(self.run, watch if observed is not None else None)
+            if observed is not None:
+                self.watched = tuple(observed)
             if not path and form is None:
                 return "page", views.home(objective, cards, blocked, events, now, saved, plans, drafts)
             if path == "history" and form is None:
@@ -385,17 +443,21 @@ class Handler(BaseHTTPRequestHandler):
                         "mark.svg": "image/svg+xml"}[path]
                 body = resource.read_bytes()
             else:
-                kind, value = self.server.desk.request(path, form)
+                observed = {} if not post or path.startswith("tutor/") else None
+                kind, value = self.server.desk.request(path, form, observed=observed)
                 if kind == "redirect":
                     code, body = 303, b""
                     extra["Location"] = prefix + value
+                elif kind == "checkpoint":
+                    mime, body = "text/plain", value.encode()
                 elif kind == "draft":
                     mime, body = "application/json", value.encode()
                 elif kind == "export":
                     mime, body = "application/json", value.encode()
                     extra["Content-Disposition"] = 'attachment; filename="x-factor-study-history.json"'
                 else:
-                    body = views.page(prefix, *value, path=path).encode()
+                    token = live_version(observed) if observed else ""
+                    body = views.page(prefix, *value, path=path, checkpoint=token).encode()
         except (ValueError, OSError, LookupError) as exc:
             code = 404 if isinstance(exc, LookupError) else 409
             body = views.page(prefix, *views.problem(str(exc)), path=path).encode()
@@ -427,12 +489,24 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path, help="Research run with committed state.json")
     parser.add_argument("--port", type=int, default=0, help="Local port (default: choose an available port)")
+    window = parser.add_mutually_exclusive_group()
+    window.add_argument("--open", action="store_true", help="Open or reuse the local Study window")
+    window.add_argument("--stop", action="store_true", help="Stop the automatically opened Study server")
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--attempt", type=int, help="Open this checked attempt at its current evidence version")
     selection.add_argument("--claim", help="Open this supplementary claim receipt at its current evidence version")
     parser.add_argument("--tutor-command", nargs=argparse.REMAINDER, metavar="COMMAND",
                         help="Trusted project tutor command and arguments, placed last")
     args = parser.parse_args(argv)
+    if (args.open or args.stop) and (args.port or args.tutor_command is not None):
+        parser.error("Custom ports and tutor commands use foreground Study.")
+    if args.stop and (args.attempt is not None or args.claim is not None):
+        parser.error("--stop applies to the entire run.")
+    if args.stop:
+        from integrations.study_launcher import announce
+        if not announce(args.run, "stop"):
+            parser.exit(1)
+        return
     if args.tutor_command == []:
         parser.error("--tutor-command requires a trusted executable.")
     if not (args.run / "state.json").is_file():
@@ -444,6 +518,11 @@ def main(argv=None):
         if not card or (args.claim is not None) != (card["scope"] == "Supplementary claim"):
             parser.error("The selected finding has no current checked evidence. Open the run's study desk to see available findings.")
         target = views.finding_path(card)
+    if args.open:
+        from integrations.study_launcher import announce
+        if not announce(args.run, "open", target):
+            parser.exit(1)
+        return
     try:
         listener = serve(args.run, args.port, tutor_command=args.tutor_command)
     except OSError as exc:
