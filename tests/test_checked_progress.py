@@ -40,12 +40,6 @@ class CheckedProgress(unittest.TestCase):
         response = dict(request_id=self.packet()["request_id"], strategy="measure", claim="feasible")
         return xfactor.submit(self.root, self.state, dict(response, **fields))
 
-    def test_first_scored_witness_prompts_a_test_of_the_method(self):
-        self.submit(certificate={"weights": [5]})
-        packet = self.packet()
-        self.assertEqual(packet["checked_progress"]["best"]["value"], 5)
-        self.assertIn("can improve the measured objective", packet["guidance"])
-
     def test_malformed_measure_explains_why_the_witness_cannot_be_ranked(self):
         verdict = dict(status="partial", detail="Feasible", progress_metric=dict(self.metric, value="5"))
         with mock.patch.object(xfactor, "invoke", return_value=verdict):

@@ -1077,10 +1077,6 @@ def prompt(root, state):
                 or recent[-1]["check"].get("verifier_scope") == "claim"):
             strategy = ("Work on the implication left open by the last check. Try to extend the result or "
                         "construct the case that would refute the extension. Check what you obtain.")
-        if checked_metric(recent[-1]["check"]) and "checked_progress" in progress:
-            strategy = ("Keep the best checked witness. Before scaling this search, test whether its allowed "
-                        "changes can improve the measured objective. If a small case or bound exposes a "
-                        "restriction, change the method and compare against the same measure.")
     # Intake, recalling data, and an absent checker can all return "unresolved"
     # without testing a scientific candidate.
     if (len(recent) >= 2 and state["config"].get("verifier")
