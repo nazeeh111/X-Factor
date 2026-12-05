@@ -197,7 +197,7 @@ def allocate(source, objective, *, config_path=None, rounds=None, additional=0):
 
 def main(argv):
     parser = argparse.ArgumentParser(prog="research --amend", description=__doc__)
-    parser.add_argument("source", type=Path)
+    parser.add_argument("source", type=xfactor.existing_run)
     target = parser.add_mutually_exclusive_group(required=True)
     target.add_argument("objective", nargs="?")
     target.add_argument("--goal-file", type=Path, help="Exact revised UTF-8 objective")

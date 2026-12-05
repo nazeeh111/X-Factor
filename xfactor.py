@@ -57,6 +57,22 @@ def read(path):
         return parse(source.read(LIMIT + 1))
 
 
+def existing_run(value, *, require_checkpoint=True):
+    """Resolve a CLI run argument before any command takes a lock in that directory."""
+    path = Path(value)
+    if path.name == "state.json" and path.is_file() and not path.is_symlink():
+        path = path.parent
+    if require_checkpoint:
+        checkpoint = path / "state.json"
+        if not checkpoint.is_file() or checkpoint.is_symlink():
+            raise argparse.ArgumentTypeError(
+                f"No research checkpoint found at {str(value)!r}. "
+                "Choose a run directory containing state.json or pass the state.json file itself. "
+                "Use the launcher's --progress option from your project to list saved runs."
+            )
+    return path
+
+
 def read_record(path):
     # Persisted JSON can include engine-added fields and legacy indentation.
     fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
@@ -2049,7 +2065,7 @@ def main(argv=None, *, return_external_decision=False):
     p.add_argument("--involvement", choices=involvement.MODES, default="autonomous")
     for name in ["next", "submit", "drive", "cancel", "progress", "context", "status", "extend", "report", "equip", "recheck", "check-claim"]:
         p = sub.add_parser(name)
-        p.add_argument("run", type=Path)
+        p.add_argument("run", type=existing_run)
         if name == "report":
             output = p.add_mutually_exclusive_group()
             output.add_argument("--save-note", type=Path, metavar="PROJECT", help="Save the checked handoff in the project's chosen vault")

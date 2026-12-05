@@ -83,37 +83,45 @@ Project setup verifies the local registration and saves your choices. To run res
 
 In a fresh host trial, the agent installed from an offline mirror, saved the `off` and `consult` settings, and paused when two feasible designs required the owner to choose a priority. Six independent checker controls passed. A second run kept the two preferences and started without the earlier decision. The three user replies in this trial were simulated. [Trial receipt](../evaluation/journeys/results/project-setup.json) · [Repeatable setup tests](../tests/test_setup.py)
 
-For a native investigation with a verifier configuration, use `./research --native --config verifier.json --run research-runs/first --goal-file objective.txt`. The verifier, its working directory, and its evidence files come from the configuration. An explicitly configured model command requires its own transport choice.
+From a standard project installation, start a native investigation with `./.x-factor/engine/research --native --config verifier.json --run research-runs/first --goal-file objective.txt`. The verifier, its working directory, and its evidence files come from the configuration. An explicitly configured model command requires its own transport choice.
 
 ## Continue work already in progress
+
+From the project where you installed X Factor, list recent investigations. Each entry shows the saved objective and the number of rounds already used.
+
+```sh
+./.x-factor/engine/research --progress
+```
+
+Use the run path from the listing with `--progress RUN` to inspect its current evidence or `--resume RUN` to continue. If you already have a checkpoint open, you can also supply its `state.json` path.
 
 For a changed research question or a new binding constraint, create a linked investigation with a shared round budget. For additional observations about the same question, attach working notes as described below. [Change the research question](#change-the-research-question)
 
 Keep the original question as the objective. Supply the part a new researcher would otherwise have to reconstruct, such as a calibration log, the assumptions behind a partial proof, or which paper and version you are reproducing. Distinguish measurements and checked results from hypotheses. Cite the files or sources behind them.
 
 ```sh
-./research --native --goal-file objective.txt --context-file handoff.md --run research-runs/calibration
-./research --resume research-runs/calibration --context-file followup.md
+./.x-factor/engine/research --native --goal-file objective.txt --context-file handoff.md --run research-runs/calibration
+./.x-factor/engine/research --resume research-runs/calibration --context-file followup.md
 ```
 
-If the note already describes the question, `./research --native --context-file handoff.md` is enough. X Factor asks the model to state its interpretation and continue. Use the first command when the earlier work happened outside X Factor. Use the second to update a run, including a later concern about a completed result. Attach a note just to attempt N with `--context-attempt N`. For a quick correction, use `./research --resume RUN --context "The offset was measured before warm-up."` Large files are snapshotted and paged. The model can read their exact contents even after the original changes. Limits are 256 KiB per note and 1 MiB across 16 notes. A context note guides investigation; register the actual files with a verifier when a scientific claim depends on them.
+If the note already describes the question, `./.x-factor/engine/research --native --context-file handoff.md` is enough. X Factor asks the model to state its interpretation and continue. Use the first command when the earlier work happened outside X Factor. Use the second to update a run, including a later concern about a completed result. Attach a note just to attempt N with `--context-attempt N`. For a quick correction, use `./.x-factor/engine/research --resume RUN --context "The offset was measured before warm-up."` Large files are snapshotted and paged. The model can read their exact contents even after the original changes. Limits are 256 KiB per note and 1 MiB across 16 notes. A context note guides investigation; register the actual files with a verifier when a scientific claim depends on them.
 
-If a correction concerns a single submission, use `python3 xfactor.py context RUN --attempt 2 "Only the second measurement used the old scale."` Unscoped notes can affect all submissions already made. Affected checker results remain available in the source run, with a marker on manuscript and review exports. Peer reuse and learning can resume on a newly checked submission whose request included the note. Determine from the argument and the registered evidence whether the submission resolves the concern. Other submissions remain eligible under their own evidence. Rechecking the old certificate tests its registered inputs again.
+If a correction concerns a single submission, use `python3 .x-factor/engine/xfactor.py context RUN --attempt 2 "Only the second measurement used the old scale."` Unscoped notes can affect all submissions already made. Affected checker results remain available in the source run, with a marker on manuscript and review exports. Peer reuse and learning can resume on a newly checked submission whose request included the note. Determine from the argument and the registered evidence whether the submission resolves the concern. Other submissions remain eligible under their own evidence. Rechecking the old certificate tests its registered inputs again.
 
 To carry a result to another project or Obsidian vault, export a Markdown snapshot to a new file. It records the objective and latest assessment at export time. Its local file link opens the source run state on the same machine, and the link label identifies the attempt. Regenerate the note after an input or verdict changes. Pass the chosen note with `--context-file` to give a new investigation a lead it can check against its own evidence.
 
 ```sh
-python3 xfactor.py report research-runs/calibration --handoff > calibration-result.md
+python3 .x-factor/engine/xfactor.py report research-runs/calibration --handoff > calibration-result.md
 ```
 
-For additional preferences, run `./research --setup --customize`. Effort sets the maximum model rounds. Follow-up scope guides what to try with the remaining rounds if a route stalls. Knowledge settings govern access to prior investigations. [Flags and defaults](../CLI.md)
+For additional preferences, run `./.x-factor/engine/research --setup --customize`. Effort sets the maximum model rounds. Follow-up scope guides what to try with the remaining rounds if a route stalls. Knowledge settings govern access to prior investigations. [Flags and defaults](../CLI.md)
 
 ## Change the research question
 
 When you authorize a new condition or a different objective, start a linked investigation. For example, closing a bridge changes which routes are feasible. Put the complete revised question in a UTF-8 file, or pass its text as the second argument.
 
 ```sh
-./research --amend research-runs/routes --goal-file route-with-closure.txt
+./.x-factor/engine/research --amend research-runs/routes --goal-file route-with-closure.txt
 ```
 
 The receipt gives the new run directory and a `resume_argv` command. Resume it to start research. The original checkpoint keeps its objective, notes, claims, private study history and pending decisions. The successor records the source run, committed attempt count and any outstanding request or decision ID. Its model receives the revised question verbatim. Repeating the same amendment returns the same run.
