@@ -223,6 +223,8 @@ def start(args, root):
                  cwd=cwd,
                  steps=args.steps, history=[], pending=None, status="active",
                  learning=args.learning)
+    if args.moonshot:
+        state["moonshot_requests"] = [0]
     if from_notes:
         state["objective_origin"] = "working_note"
     if args.context_file is not None:
@@ -1057,12 +1059,69 @@ def history_context(root, state, snapshots):
     return recent, earlier, retained, progress, reframe, previous_operator_decision(state, saved_check, snapshots)
 
 
-def outdated_packet(state, recorded):
+def pathway_view(state, pathway=None, snapshots=None):
+    """Project the saved decision against corrections received since it was made."""
+    if pathway is None:
+        pathway = research_policy.current(state)[0]
+    if pathway.get("needs_review"):
+        pathway = {key: value for key, value in pathway.items() if key not in ("needs_review", "review_reason")}
+    number = pathway.get("attempt")
+    if not number or "next_test" not in pathway:
+        return pathway
+    refs = pathway.get("evidence", [])
+    attempts = {ref for ref in refs if type(ref) is int and 1 <= ref <= number}
+    request = state["history"][number - 1]["response"].get("request_id")
+    later_notes = [note for note in state.get("user_context", [])
+                   if note["after_attempt"] >= number or (request and note.get("pending_request_id") == request)]
+    if later_notes:
+        targets = attempts | {number}
+        urls = {ref for ref in refs if isinstance(ref, str)}
+        if urls:
+            # A URL may support both an intake and a novelty assessment. Inspect
+            # the same assessments that were available when the change was made.
+            _, intake, _, reviews = research_policy.current({"history": state["history"][:number - 1]})
+            for check in (intake, *reviews.values()):
+                if check and any(source["url"] in urls for source in check["sources"]):
+                    targets.add(check["attempt"])
+        if any(note.get("applies_to_attempt") in targets or "applies_to_attempt" not in note for note in later_notes):
+            return dict(pathway, needs_review=True, review_reason="A later researcher note affects this pathway decision or its evidence.")
+    if attempts:
+        saved_check = attempt_checks(state)
+        basis = {i: state["history"][i - 1]["check"] for i in attempts}
+        for item in state.get("rechecks", []):
+            boundary = item.get("after_attempt")
+            earlier = (boundary < number if boundary is not None else
+                       item.get("time", float("inf")) < state["history"][number - 1].get("completed", 0))
+            if item["attempt"] in attempts and earlier:
+                basis[item["attempt"]] = item["check"]
+        for i, prior in sorted(basis.items()):
+            current = effective_attempt_check(state, i, *saved_check(i), snapshots)
+            if current is not prior and (current.get("needs_recheck") or
+                                         not same_json(scientific_fields(prior), scientific_fields(current))):
+                return dict(pathway, needs_review=True, review_reason=f"The evidence or assessment for cited attempt {i} has changed.")
+    return pathway
+
+
+def apply_pathway_review(state, packet, snapshots):
+    if "pathway" in packet:
+        previous = packet["pathway"]
+        pathway = pathway_view(state, previous, snapshots)
+        packet["pathway"] = pathway
+        if pathway.get("needs_review"):
+            packet["guidance"] = pathway["review_reason"] + " Reconcile the correction before pursuing the recorded test."
+        elif previous.get("needs_review"):
+            packet["guidance"] = "Resume the saved response and inspect its current check before selecting another test."
+
+
+def outdated_packet(state, recorded, snapshots=None):
     packet = state["pending"]
     if not packet:
         return False
     recent, earlier, retained, progress, reframe, previous_decision = recorded
     previous = packet.get("previous", [])
+    pathway_due = "pathway" in packet or any(boundary <= len(state["history"]) for boundary in state.get("moonshot_requests", []))
+    if pathway_due and packet.get("pathway") != pathway_view(state, snapshots=snapshots):
+        return True
     prior = state.get("preflight", {}).get("check")
     if (prior and "prior_recheck" in packet
             and research_check(packet["prior_recheck"]["check"]) != research_check(current_evidence(prior, state))):
@@ -1100,7 +1159,7 @@ def prompt(root, state):
     snapshots = {}
     recorded = history_context(root, state, snapshots)
     recent, earlier, retained, progress, reframe, previous_decision = recorded
-    refreshing = (outdated_packet(state, recorded) and not (root / "response.json").exists())
+    refreshing = (outdated_packet(state, recorded, snapshots) and not (root / "response.json").exists())
     scoped = claim_check_previews(root, state, snapshots)
     if "amended_from" in state and not state["history"]:
         from integrations.amendment import predecessor_finding
@@ -1132,6 +1191,7 @@ def prompt(root, state):
         packet.pop("checked_progress", None)
         packet.pop("recheck_candidate", None)
         packet.update(progress)
+        apply_pathway_review(state, packet, snapshots)
         return packet
     strategy = "Locate the strongest supported starting point. Work the cheapest case that could improve it or expose why it holds."
     if recent:
@@ -1238,6 +1298,9 @@ def prompt(root, state):
         for attempt, entry in enumerate(recent, max(1, len(history)-3)):
             entry["attempt"] = attempt
         research_policy.describe(state, packet)
+    elif state.get("moonshot_requests") and state["moonshot_requests"][0] <= len(history):
+        research_policy.describe_pathway(state, packet, research_policy.current(state)[0])
+    apply_pathway_review(state, packet, snapshots)
     if learning.mode(state) != "off":
         packet["learning"] = learning.REQUEST
     if involvement.mode(state) == "consult":
@@ -1507,7 +1570,8 @@ def submit(root, state, reply, origin="host submission"):
         raise ValueError("A research decision is pending. Use drive --decide, --reconsider or change the involvement mode.")
     if not state["pending"] or request != state["pending"]["request_id"]:
         raise ValueError("stale or missing request_id")
-    if not (root / "response.json").exists() and outdated_packet(state, history_context(root, state, {})):
+    snapshots = {}
+    if not (root / "response.json").exists() and outdated_packet(state, history_context(root, state, snapshots), snapshots):
         prompt(root, state)
         raise ValueError("the request evidence or intake changed; retrieve the refreshed request")
     brief = validate_response(response)
@@ -1665,6 +1729,15 @@ def honour_cancellation(root, state):
     return state["status"] == "cancelled"
 
 
+def pathway_next_action(state, pathway):
+    if pathway.get("needs_review"):
+        return pathway["review_reason"] + " Reconcile the correction before pursuing the recorded test."
+    if pathway.get("attempt") == len(state["history"]) and pathway.get("next_test"):
+        return "Test the recorded prediction: " + pathway["next_test"]
+    if pathway.get("origin") == "operator" and pathway["after_attempt"] == len(state["history"]):
+        return "Try a different explanation or representation on a case that can distinguish it from the current approach."
+
+
 def progress_snapshot(root):
     """Read the atomic checkpoint while the driver is working, without taking its locks."""
     state = restore_state(read_record(root / "state.json"))
@@ -1676,6 +1749,7 @@ def progress_snapshot(root):
     if later_note:
         summary["later_researcher_context"] = True
     status = state["status"]
+    pathway = pathway_view(state, snapshots=snapshots)
     action = "Continue the pending request in the research host." if state["pending"] else "Resume the run."
     if (root / "cancel.request").exists() or status == "cancelled":
         status, action = "cancelled", "Export the checked work with report --handoff."
@@ -1694,10 +1768,14 @@ def progress_snapshot(root):
         action = "A response is checkpointed for checking. Resume if the driver was interrupted."
     elif later_note:
         action = "Reconcile the later researcher note with this submission before relying on the finding."
+    elif (pathway_action := pathway_next_action(state, pathway)):
+        action = pathway_action
     result = {"run": str(root), "objective": state["objective"], "status": status,
               "completed_rounds": len(state["history"]), "round_limit": state["steps"],
               "command_timeout_seconds": state["config"].get("timeout", 60),
               "latest_assessment": summary or None, "next_action": action}
+    if pathway != {"mode": "focused"}:
+        result["pathway"] = pathway
     if best := best_finding(root, state, snapshots):
         result["best_checked"] = best
     return result
@@ -1916,6 +1994,12 @@ def handoff_note(root, state):
     if later_notes:
         parts.append("The researcher added working notes after this submission.")
     parts.append(f"[{locator}]({(root / 'state.json').as_uri()})")
+    pathway = pathway_view(state, snapshots=snapshots)
+    if pathway != {"mode": "focused"}:
+        label = pathway["mode"] + (" (requested by the operator)" if pathway.get("origin") == "operator" else "")
+        parts.extend(["## Research approach", literal(label)])
+        if pathway.get("needs_review"):
+            parts.append(literal(pathway["review_reason"]))
     if not resolved:
         if state["status"] == "cancelled":
             action = "Use this handoff to start a new investigation if you wish to continue."
@@ -1930,6 +2014,8 @@ def handoff_note(root, state):
         elif state["status"] == "exhausted":
             action = (f"Resume from the checked certificate at attempt {best['attempt']} if more rounds are authorized."
                       if best else "Review the last attempt and extend the budget to continue.")
+        elif state["status"] == "active" and (probe := pathway_next_action(state, pathway)):
+            action = literal(probe)
         elif verdict in {"partial", "conditional", "verified"}:
             action = "Use the checked finding to address the remaining requirements of the original objective."
         else:
@@ -1948,6 +2034,7 @@ def main(argv=None, *, return_external_decision=False):
     notes.add_argument("--context", help="Working note from the researcher")
     notes.add_argument("--context-file", type=Path, help="UTF-8 researcher notes accompanying the original objective")
     p.add_argument("--run", type=Path, required=True)
+    p.add_argument("--moonshot", "--hail-mary", action="store_true", help="Begin with an operator-requested moonshot")
     p.add_argument("--knowledge", choices=knowledge.MODES)
     p.add_argument("--knowledge-root", type=Path, help=argparse.SUPPRESS)
     p.add_argument("--knowledge-project", action="append", type=Path, help="Explicit project or run store for authorized knowledge")
@@ -1972,6 +2059,7 @@ def main(argv=None, *, return_external_decision=False):
             p.add_argument("text", nargs="?", help="A lead, failed approach, constraint or current question")
             p.add_argument("--file", type=Path, help="Snapshot a UTF-8 text file as researcher context")
         if name == "drive":
+            p.add_argument("--moonshot", "--hail-mary", action="store_true", help="Request a moonshot within the remaining budget")
             p.add_argument("--learning", choices=learning.MODES)
             direction = p.add_mutually_exclusive_group()
             direction.add_argument("--involvement", choices=involvement.MODES)
@@ -2107,6 +2195,17 @@ def run_command(args, *, return_external_decision=False):
         if stale_verified:
             # Derived from live bytes. An explicit recheck records a new verdict.
             state["status"] = "needs_recheck"
+        if args.cmd == "drive" and args.moonshot and state["status"] == "active":
+            after = len(state["history"])
+            # Finish a saved verifier reply or already-issued model exchange under its original request.
+            if state["pending"] and (checkpoint.exists() or state["config"].get("model")
+                                     or "prompt_model" in state["config"]):
+                after += 1
+            requests = state.get("moonshot_requests", [])
+            if (after < state["steps"] and (not requests or requests[-1] != after)
+                    and research_policy.current(state)[0]["mode"] != "moonshot"):
+                state["moonshot_requests"] = [*requests, after]
+                save(path, state)
         if args.cmd in {"drive", "next"}:
             maybe_open_study(root, state)
         if args.cmd == "next" and state["status"] == "active" and not involvement.waiting(state):
@@ -2163,7 +2262,12 @@ def run_command(args, *, return_external_decision=False):
                 print(f"Scope: {progress['scope']}")
             print("\nResearch assessments record bounded, model-reported checks. They do not certify truth or priority.")
             pathway, intake, pending_novelty, _ = research_policy.current(state)
+            pathway = pathway_view(state, pathway)
             print("\nCurrent pathway: " + pathway["mode"])
+            if pathway.get("origin") == "operator":
+                print("Requested by the operator.")
+            if pathway.get("needs_review"):
+                print(pathway["review_reason"])
             if intake is None:
                 print("\nLive intake coverage has not been recorded.")
             if pending_novelty is not None:

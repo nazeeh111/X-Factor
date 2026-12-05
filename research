@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import shlex
 import shutil
+import stat
 import subprocess
 import sys
 import uuid
@@ -16,7 +17,7 @@ from integrations.catalog import lookup
 from integrations.setup import ADVANCED_MODES, ROUND_LIMITS, authorize_projects, preference_root, run_preferences
 from integrations.learning import MODES
 from integrations.involvement import MODES as INVOLVEMENT_MODES
-from xfactor import configuration, main as engine_main
+from xfactor import configuration, main as engine_main, read_record
 
 HERE = Path(__file__).resolve().parent
 
@@ -75,6 +76,33 @@ def drive(run, *overrides):
             print(json.dumps(handoff, indent=2))
             return
 
+def list_progress(directory, limit):
+    """Read only recent project checkpoints. Detailed evidence checks require an explicit run."""
+    entries = []
+    if directory.is_dir() and not directory.is_symlink():
+        for run in directory.iterdir():
+            if run.is_symlink() or not run.is_dir():
+                continue
+            path = run / "state.json"
+            try:
+                info = path.lstat()
+            except FileNotFoundError:
+                continue
+            if stat.S_ISREG(info.st_mode):
+                entries.append((info.st_mtime_ns, path))
+    runs = []
+    for _, path in sorted(entries, reverse=True)[:limit]:
+        row = {"run": str(path.parent)}
+        try:
+            state = read_record(path)
+            row.update(objective=state["objective"][:240], recorded_status=state["status"],
+                       completed_rounds=len(state["history"]), round_limit=state["steps"])
+        except (OSError, ValueError, KeyError, TypeError):
+            row["recorded_status"] = "unreadable"
+        runs.append(row)
+    print(json.dumps({"directory": str(directory), "total": len(entries), "runs": runs}, ensure_ascii=False, indent=2))
+
+
 def main():
     if sys.argv[1:2] == ["--export"]:
         from integrations.reproduce_package import main as export
@@ -91,8 +119,20 @@ def main():
     if sys.argv[1:2] in (["--cancel"], ["--progress"]):
         option = sys.argv[1]
         parser = argparse.ArgumentParser(prog="research " + option)
-        parser.add_argument("run", type=Path)
-        core(option[2:], parser.parse_args(sys.argv[2:]).run)
+        if option == "--progress":
+            parser.add_argument("run", nargs="?", type=Path, help="Omit to list recent project investigations")
+            parser.add_argument("--limit", type=int, help="Number of recent runs to list (default: 10)")
+            args = parser.parse_args(sys.argv[2:])
+            if args.limit is not None and (args.limit < 1 or args.run is not None):
+                parser.error("--limit needs a positive number and applies only when listing runs.")
+            if args.run is None:
+                project = preference_root(Path.cwd()) or Path.cwd()
+                list_progress(project / "research-runs", args.limit or 10)
+                return
+            core("progress", args.run)
+        else:
+            parser.add_argument("run", type=Path)
+            core("cancel", parser.parse_args(sys.argv[2:]).run)
         return
     if sys.argv[1:2] == ["--save-note"]:
         parser = argparse.ArgumentParser(prog="research --save-note", description="Save a checked handoff in your project's vault.")
@@ -105,7 +145,7 @@ def main():
     if sys.argv[1:2] == ["--setup"]:
         setup = str(HERE / "integrations" / "setup.py")
         os.execv(sys.executable, [sys.executable, setup, *sys.argv[2:]])
-    p = argparse.ArgumentParser(description=__doc__, epilog="Configure with ./research --setup. Use --progress RUN, --study RUN, --cancel RUN or --amend RUN for an investigation. Use --export RUN to package a finding, or --save-note RUN for a notebook handoff.")
+    p = argparse.ArgumentParser(description=__doc__, epilog="Configure with ./research --setup. List recent runs with --progress. Use --progress RUN, --study RUN, --cancel RUN or --amend RUN for an investigation. Use --export RUN to package a finding, or --save-note RUN for a notebook handoff.")
     group = p.add_mutually_exclusive_group()
     group.add_argument("objective", nargs="?", help="Problem name, URL or full objective")
     group.add_argument("--goal-file", type=Path, help="UTF-8 objective, preserved verbatim")
@@ -114,6 +154,7 @@ def main():
     notes.add_argument("--context", help="A new measurement, correction, or other working note")
     notes.add_argument("--context-file", type=Path, help="Include working notes, or add them on resume")
     p.add_argument("--context-attempt", type=int, metavar="N", help="On resume, apply the note only to attempt N")
+    p.add_argument("--moonshot", "--hail-mary", action="store_true", help="Try a different research approach within this run’s remaining rounds")
     p.add_argument("--effort", choices=ADVANCED_MODES["effort"], help="Round budget: 2, 4, 12 or custom")
     p.add_argument("--follow-up", choices=ADVANCED_MODES["follow_up"], help="How to use remaining rounds if progress stalls")
     p.add_argument("--knowledge", choices=ADVANCED_MODES["knowledge"], help="Which prior investigations may supply leads")
@@ -146,7 +187,7 @@ def main():
         if (a.run or a.catalog or a.config or a.native or a.mailbox or a.codex or a.model
                 or a.steps is not None or a.effort or a.follow_up or a.knowledge or a.knowledge_project):
             p.error("--resume uses the saved run settings")
-        overrides = []
+        overrides = ["--moonshot"] if a.moonshot else []
         if a.learning:
             overrides += ["--learning", a.learning]
         if a.involvement:
@@ -257,6 +298,8 @@ def main():
         model = ["--native"]
     owner = run.resolve() if project in (Path.home().resolve(), Path(project.anchor)) else project
     options = ["--knowledge-root", owner]
+    if a.moonshot:
+        options.append("--moonshot")
     if knowledge:
         options.extend(["--knowledge", knowledge])
     for folder in projects:

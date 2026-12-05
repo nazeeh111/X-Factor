@@ -1,0 +1,34 @@
+[
+  {
+    "label": "amber",
+    "score": 4,
+    "fields": {
+      "A_classes": true,
+      "B_classes": true,
+      "A_reading": true,
+      "B_reading": true
+    },
+    "dispatch_utc": "2026-12-05T07:39:41.052230+00:00",
+    "ready_utc": "2026-12-05T07:40:25.992018+00:00",
+    "seconds": 44.94,
+    "method_sha256": "6a90a33c1b855eb5e6da30e7219bf13c0dc0c31e07ae2074908e6bffb9a66c24",
+    "answer_sha256": "c2dddc8aaede0577e279e550dc041373a877efd560e265c627f6f3060b32f3a9",
+    "method": "conditional"
+  },
+  {
+    "label": "slate",
+    "score": 4,
+    "fields": {
+      "A_classes": true,
+      "B_classes": true,
+      "A_reading": true,
+      "B_reading": true
+    },
+    "dispatch_utc": "2026-12-05T07:40:33.698511+00:00",
+    "ready_utc": "2026-12-05T07:41:21.429614+00:00",
+    "seconds": 47.731,
+    "method_sha256": "985deca45c9ee935daac7ce64288947e56e7631063107067bbaed552eb819a8a",
+    "answer_sha256": "c2dddc8aaede0577e279e550dc041373a877efd560e265c627f6f3060b32f3a9",
+    "method": "baseline"
+  }
+]

@@ -1,0 +1,9 @@
+# Calibration mask investigation
+
+Two fresh independent sessions receive the same synthetic brief, Python, wall-time allowance of 180 seconds, working directory isolation by instruction, and no network or delegation. Each returns one final delivery for both cases. Both receive the same direction to use their strongest method and check their result. One receives the additional conditional direction below. Assignment to the two workspace labels is random. Participants do not receive the peer results, score, reference answers, hypothesis or arm names.
+
+> When a current approach stalls, name the assumption that blocks it. Try a materially different representation or mechanism with a small test that can distinguish it from the current approach. Use the result to return, refine or abandon the alternative.
+
+The materials and protocol are committed before dispatch. A coordinator designed the synthetic cases by exploring equivalence classes. Mask A tests observational ambiguity. Mask B tests whether the researcher stops when the simpler route suffices. Score each mask on its exact set of equivalence classes (one point) and its minimax mode, tie break and counts (one point). A fresh copy of the solver must reproduce the submitted JSON. Both reports must explain why their search is exhaustive and make the right release decisions. A solver that drops a feasible class must fail the scientific check. The numerical grader has no access to the instructions.
+
+Record dispatch-to-READY wall time separately and identify any unmet deliverable. The two cases in one delivery share a single timing. No treatment win or general improvement follows from an equal score. Inspect alternative approaches descriptively after grading. This targeted trial tests guidance, not automatic detection or CLI performance.
