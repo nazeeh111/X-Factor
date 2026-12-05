@@ -158,8 +158,8 @@ def main():
             else:
                 note = ["--file", a.context_file] if a.context_file is not None else ["--", a.context]
                 with redirect_stdout(None):
-                    target = ["--attempt", a.context_attempt] if a.context_attempt is not None else []
-                    core("context", a.resume, *target, *note)
+                    note_scope = ["--attempt", a.context_attempt] if a.context_attempt is not None else []
+                    core("context", a.resume, *note_scope, *note)
         drive(a.resume, *overrides)
         return
     if a.decide:
