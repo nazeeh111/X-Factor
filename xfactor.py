@@ -22,7 +22,7 @@ import time
 import uuid
 
 import research_policy
-from integrations import catalog, involvement, knowledge, learning, observations, user_context
+from integrations import catalog, involvement, knowledge, learning, observations, user_context, vault
 
 LIMIT = 1024 * 1024
 STATUSES = {"verified", "partial", "conditional", "unresolved"}
@@ -1654,8 +1654,10 @@ def handoff_note(root, state):
     current = bool(registered and not check.get("needs_recheck")
                    and registered == check.get("evidence_sha256", {}).keys())
     verdict = check.get("status") if current else None
-    resolved = (verdict == "verified" and check.get("verifier_scope") != "claim"
-                and state["status"] == "verified")
+    later_notes = attempt is not None and any(
+        note["after_attempt"] >= attempt for note in state.get("user_context", []))
+    verified = verdict == "verified" and check.get("verifier_scope") != "claim" and state["status"] == "verified"
+    resolved = verified and not later_notes
 
     # Literal Markdown blocks keep multi-line objectives and checker text intact,
     # including pasted headings, embeds and links in an Obsidian note.
@@ -1665,6 +1667,8 @@ def handoff_note(root, state):
     parts = ["# Research handoff", "## Original objective", literal(state["objective"])]
     if resolved:
         status = "The checker verified the original objective."
+    elif verified:
+        status = "The checker verified this submission against the registered inputs."
     elif check.get("needs_recheck"):
         status = "The previous assessment needs a fresh check."
     elif state["status"] == "verified":
@@ -1699,12 +1703,17 @@ def handoff_note(root, state):
         locator = f"Run state after attempt {len(state['history'])}"
     else:
         locator = "Run state before the first attempt"
-    parts.extend(["## Evidence", evidence, f"[{locator}]({(root / 'state.json').as_uri()})"])
+    parts.extend(["## Evidence", evidence])
+    if later_notes:
+        parts.append("The researcher added working notes after this submission.")
+    parts.append(f"[{locator}]({(root / 'state.json').as_uri()})")
     if not resolved:
         if check.get("needs_recheck"):
             action = "Inspect the registered inputs and recheck the saved attempt."
         elif (decision := involvement.waiting(state)) and decision_basis(state, latest_check(state))[1](decision):
             action = "Answer the pending research decision to resume this run."
+        elif later_notes:
+            action = "Open the source run and check whether the later notes change the assumptions or inputs."
         elif state["status"] == "verified" or (not registered and attempt):
             action = "Register the checker and its inputs, then check the candidate again."
         elif state["status"] == "exhausted":
@@ -1742,7 +1751,9 @@ def main(argv=None, *, return_external_decision=False):
         p = sub.add_parser(name)
         p.add_argument("run", type=Path)
         if name == "report":
-            p.add_argument("--handoff", action="store_true", help="Print a short Markdown note with the latest checked result and next step")
+            output = p.add_mutually_exclusive_group()
+            output.add_argument("--save-note", type=Path, metavar="PROJECT", help="Save the checked handoff in the project's chosen vault")
+            output.add_argument("--handoff", action="store_true", help="Print a short Markdown note with the latest checked result and next step")
         if name == "context":
             notes = p.add_mutually_exclusive_group(required=True)
             notes.add_argument("text", nargs="?", help="A lead, failed approach, constraint or current question")
@@ -1786,6 +1797,9 @@ def main(argv=None, *, return_external_decision=False):
         else:
             with path.open() as f:
                 state = restore_state(json.load(f))
+        if args.cmd == "report" and args.save_note is not None:
+            print(vault.save(args.save_note.resolve(strict=True), state["objective"], handoff_note(root, state)))
+            return
         if args.cmd == "report" and args.handoff:
             print(handoff_note(root, state))
             return

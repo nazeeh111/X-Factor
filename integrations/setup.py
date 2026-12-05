@@ -17,7 +17,7 @@ ENGINE = Path(__file__).resolve().parents[1]
 if not __package__:
     sys.path.insert(0, str(ENGINE))
 
-from integrations import involvement, knowledge, learning, stack_tools
+from integrations import involvement, knowledge, learning, stack_tools, vault
 
 SKILL = Path(".agents", "skills", "x-factor")
 HOST_SKILLS = {"codex": SKILL, "opencode": SKILL, "claude-code": Path(".claude", "skills", "x-factor")}
@@ -444,6 +444,10 @@ def main():
                         help="Project directory to authorize for reading (repeat per directory, relative to the setup project)")
     parser.add_argument("--stack-tool", action="append", choices=["none", *stack_tools.CHOICES],
                         help="Add a Stack+ skill to this project (repeat to select several), or choose none")
+    notes = parser.add_mutually_exclusive_group()
+    notes.add_argument("--vault", metavar="DIR", help="Save requested Markdown handoffs to this existing folder")
+    notes.add_argument("--create-vault", metavar="DIR", help="Create a new folder for requested Markdown handoffs")
+    notes.add_argument("--no-vault", action="store_true", help="Skip or disconnect the project vault")
     args = parser.parse_args()
     if args.stack_tool and "none" in args.stack_tool and set(args.stack_tool) != {"none"}:
         parser.error("Choose individual --stack-tool skills or none.")
@@ -456,6 +460,13 @@ def main():
                                customize=args.customize, effort=args.effort, max_rounds=args.max_rounds,
                                follow_up=args.follow_up, knowledge=args.knowledge, knowledge_projects=args.knowledge_projects)
         extras = setup_stack_tools(project.resolve(), folder, args.stack_tool, interactive)
+        mode = ("skip" if args.no_vault else "existing" if args.vault is not None else
+                "create" if args.create_vault is not None else None)
+        try:
+            extras.update(vault.configure(project.resolve(), mode, args.vault or args.create_vault,
+                                          interactive and extras["stack_offer_answered"]))
+        except (OSError, ValueError) as error:
+            raise ValueError(f"X Factor is ready. Could not configure the vault. {error}") from error
     except (EOFError, KeyboardInterrupt):
         parser.exit(1, "Setup stopped. Run setup again when you are ready.\n")
     except (OSError, ValueError) as error:

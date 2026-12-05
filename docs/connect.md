@@ -4,7 +4,7 @@
 
 Give the repository URL to your coding host and ask it to install X Factor in the current project. For a new project, place the checkout at `.x-factor/engine`. [X Factor repository](https://github.com/nazeeh111/X-Factor)
 
-**Installing for someone in chat?** Read their project preferences first. Ask only for missing choices about explanations and involvement. If `.x-factor/stack-tools.json` is absent, ask “Would you like any Stack+ skills for this project?” Offer the choices below and let them pick several. Pass their answers to setup in one call. Use `--stack-tool none` for an explicit skip. Leave the flag out if there’s no one to ask.
+**Installing for someone in chat?** Ask for missing research preferences first. Offer optional extras together: “Would you like an Obsidian notebook for checked findings, any of the three Stack+ skills below, or neither?” Use the project’s saved answers: `.x-factor/vault.json` for the notebook and `.x-factor/stack-tools.json` for the skills. If they want a notebook, ask which existing folder to use or where to create a new one. Pass their answers in one setup call. For an explicit “neither,” use `--no-vault --stack-tool none`. For unattended setup, omit unanswered options.
 
 ```sh
 mkdir -p .x-factor
@@ -50,6 +50,24 @@ An accepted selection downloads the complete skill from a pinned Stack+ revision
 ```
 
 Open the returned skill paths to inspect what was installed. Select a skill by name in a host that reads that directory. For the rest of the library, browse the [Stack+ catalog](https://github.com/nazeeh111/Stack-Plus/blob/main/docs/stackplus-selections.md#choose-and-stage-one-method).
+
+### Save research to Obsidian
+
+A vault is a folder of Markdown notes. Pick an existing one or choose a location for a new one. You can make that choice during setup or later. From the project root:
+
+```sh
+./.x-factor/engine/research --setup --vault "$HOME/Research Notebook"
+# To create a new folder instead:
+./.x-factor/engine/research --setup --create-vault "$HOME/New Research Notebook"
+```
+
+After an investigation, ask your agent to **save the checked result to my notebook**, or run:
+
+```sh
+./.x-factor/engine/research --save-note research-runs/my-investigation
+```
+
+The returned path identifies the Markdown snapshot. In Obsidian, choose **Open folder as vault**, select the configured folder, then open the note. It records the original question, the assessment at export time and a link to its evidence. After a correction or recheck, export again. To share a note with another investigation, pass that note explicitly with `--context-file`. To disconnect the folder, run setup with `--no-vault`. [Obsidian’s vault guide](https://obsidian.md/help/vault)
 
 ### Saved preferences
 
