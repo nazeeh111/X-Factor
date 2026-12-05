@@ -205,6 +205,9 @@ class Practice(unittest.TestCase):
                 draft = self.practice(run, "--start-local")
                 quiz = self.exercise(run, draft, REPAIR, "Labels may differ by at most four in the forward direction.")
                 assessment = self.enter(run, "--answer", quiz, response="", uncertain=True)
+                self.assertNotIn("clarify_reply", assessment)
+                self.practice(run, "--clarify", "-", succeeds=False,
+                              payload=dict(question_id=quiz["question_id"], question="Explain again?"))
                 feedback = dict(question_id=assessment["question_id"], decision="ready",
                                 feedback="Let's look at one edge together.", focus="Label differences")
                 network = run.parent / "network.json"
@@ -218,6 +221,55 @@ class Practice(unittest.TestCase):
                 network.unlink()
                 self.assertEqual(self.practice(run, "--forget")["status"], "inactive")
                 self.assertFalse((run / ".learner-practice" / "session.json").exists())
+
+    def test_one_diagnostic_followup_preserves_question_scope_on_resume(self):
+        first = "I get seven from S via A and B to T."
+        prompt = "What, if anything, rules out a cheaper unlisted route?"
+        cases = (
+            ("Every route costs at least seven because its edge inequalities sum to T's label minus S's.",
+             "ready", "transfer"),
+            ("Finding this route is enough. A cheaper one would have shown up first.", "repair", "repair"),
+        )
+        for reply, decision, stage in cases:
+            with self.subTest(stage=stage):
+                run, _ = self.setup_run(stage, CERTIFICATE)
+                state = (run / "state.json").read_bytes()
+                draft = self.practice(run, "--start-local")
+                original = self.exercise(run, draft, "How do we know the minimum?", CONCEPT)
+                packet = self.enter(run, "--answer", original, response=first, uncertain=False)
+                self.assertIn("clarify_reply", packet)
+                quiz = self.enter(run, "--clarify", packet, question=prompt)
+                self.assertEqual(quiz, self.practice(run, "--handoff"))
+                self.assertEqual(quiz, self.practice(run))
+                self.assertEqual((quiz["question"], quiz["intuition"]), (prompt, ""))
+                self.assertNotEqual(quiz["question_id"], original["question_id"])
+                self.assertNotIn(first, json.dumps(quiz))
+                self.assertNotIn(CONCEPT, json.dumps(quiz))
+                self.practice(run, "--feedback", "-", succeeds=False, payload=dict(
+                    question_id=original["question_id"], decision="ready", feedback="Too early", focus=CONCEPT))
+                self.practice(run, "--answer", "-", succeeds=False, payload=dict(
+                    question_id=original["question_id"], response=reply, uncertain=False))
+                assessed = self.enter(run, "--answer", quiz, response=reply, uncertain=False)
+                self.assertEqual(assessed, self.practice(run, "--handoff"))
+                self.assertEqual(assessed["exercise"]["question"], original["question"])
+                self.assertEqual(assessed["clarification"], dict(
+                    original_question_id=original["question_id"], original_answer=packet["learner"], question=prompt))
+                self.assertEqual(assessed["learner"]["response"], reply)
+                self.assertEqual(assessed["evidence"]["record"], draft["evidence"]["record"])
+                self.assertNotIn("clarify_reply", assessed)
+                self.practice(run, "--clarify", "-", succeeds=False,
+                              payload=dict(question_id=quiz["question_id"], question=prompt))
+                public = self.enter(run, "--feedback", assessed, decision=decision,
+                                    feedback=("Summing all edge bounds proves the lower bound." if decision == "ready"
+                                              else "The cost of one route only bounds the minimum from above."),
+                                    focus=CONCEPT)
+                self.assertEqual(public, self.practice(run))
+                self.assertEqual(public["next_stage"], stage)
+                self.assertEqual(self.practice(run, "--continue")["stage"], stage)
+                saved = (run / ".learner-practice" / "session.json").read_text()
+                for discarded in (first, reply, prompt):
+                    self.assertNotIn(discarded, saved)
+                self.assertEqual((run / "state.json").read_bytes(), state)
 
     def interrupt_answer(self, run, quiz, response):
         hook = self.folder / "fault-hook"

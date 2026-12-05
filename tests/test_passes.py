@@ -302,6 +302,33 @@ class ScientificDraftReview(unittest.TestCase):
         self.assertNotIn("draft", json.loads(default))
         self.assertEqual(self.path.read_bytes(), before)
 
+    def test_evidence_first_review_withholds_interpretation_and_checks_evidence(self):
+        command = [sys.executable, passes.__file__, "review", self.run, "--evidence-first"]
+        record = json.loads(subprocess.check_output(command, timeout=5))
+        self.assertEqual(set(record), {"objective", "review_mode", "instructions", "certificate",
+                                       "sources", "evidence_sha256", "basis"})
+        self.assertEqual(record["review_mode"], "evidence_first")
+        self.assertEqual(record["objective"], self.state["objective"])
+        self.assertEqual(record["certificate"], self.state["history"][0]["response"]["certificate"])
+        self.assertNotRegex(json.dumps(record), "secret-|The mass is 200 g")
+        self.assert_basis(record)
+        retained = self.run / "retained.json"
+        retained.write_text(json.dumps(record))
+        self.assertEqual(passes.check_review_evidence(retained, self.run)["files_checked"], 1)
+        retained.write_text(json.dumps(dict(record, certificate=201)))
+        with self.assertRaisesRegex(ValueError, "basis does not match"):
+            passes.check_review_evidence(retained, self.run)
+        retained.write_text(json.dumps(record))
+        (self.run / "measurements.csv").write_text("changed data")
+        with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+            passes.check_review_evidence(retained, self.run)
+        rejected = subprocess.run([*command, "--draft", self.draft], text=True, capture_output=True)
+        self.assertEqual(rejected.stdout, "")
+        self.assertEqual(rejected.returncode, 2)
+        self.assertIn("--evidence-first", rejected.stderr)
+        with self.assertRaisesRegex(ValueError, "cannot be combined"):
+            passes.run_pass(self.run, "review", draft=self.draft, evidence_first=True)
+
     def test_incorrect_scientific_draft_is_attached_without_false_validation(self):
         self.draft.write_text("Every 250 mL aliquot has mass -200 kg, regardless of density.\n")
         packet = self.review(self.draft)
@@ -443,6 +470,20 @@ class SupplementaryClaimReview(unittest.TestCase):
             "draft_review_instructions": primary["draft_review_instructions"],
         })
         self.assertEqual({path: path.read_bytes() for path in self.run.rglob("*") if path.is_file()}, before)
+
+    def test_evidence_first_selects_only_receipt_evidence(self):
+        def export():
+            return passes.run_pass(self.run, "review", claim=self.receipt.stem, evidence_first=True)
+
+        packet = export()
+        self.assertEqual(packet["claim_receipt"], {"id": self.receipt.stem, "attempt": 1})
+        self.assertEqual(packet["certificate"], [3, 4])
+        self.assertEqual(packet["evidence_sha256"], self.record["check"]["evidence_sha256"])
+        self.assertEqual(packet["sources"], [{"url": "https://example.org/data"}])
+        self.assertNotRegex(json.dumps(packet), "proposition|The optimum|Primary bound|secret-")
+        self.data.write_text("8")
+        with self.assertRaisesRegex(ValueError, "changed"):
+            export()
 
     def test_rejects_substituted_wrong_attempt_request_and_objective(self):
         for change, error in (({"objective": "Another objective"}, "objective"),

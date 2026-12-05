@@ -35,10 +35,17 @@ def verify(packet, edges):
     for source, target, weight in edges:
         if labels[target] - labels[source] > weight:
             raise ValueError(f"Labels violate the edge bound for {source} → {target}.")
+    route_sum = " + ".join(str(weights[arc]) for arc in arcs) + f" = {cost}" if len(arcs) <= 5 else str(cost)
     return {
         "status": "verified",
         "detail": "The route attains the cost. Summing edge inequalities gives the matching lower bound.",
         "verified_claim": f"The minimum total route cost from S to T is {cost}.",
+        "worked_example": (
+            f"The submitted route costs {route_sum}, so that cost is attainable. On every edge "
+            "the increase in label is at most the edge cost. Sum these inequalities along any S-to-T route. "
+            f"The intermediate labels cancel, leaving a lower bound of {labels['T']} − ({labels['S']}) = {cost}. "
+            "The submitted route attains this lower bound."
+        ),
     }
 
 
