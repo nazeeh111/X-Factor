@@ -13,7 +13,7 @@ python3 xfactor.py report research-runs/problem
 ./research --resume research-runs/problem
 ```
 
-A standalone `--native` command emits the next JSON packet for the active host. The model submits a response with `python3 xfactor.py submit RUN -` on stdin and obtains the next packet with `next RUN`. The user does not need to move these packets. Native research uses the host's existing grants and selected model. The model starts a new run only for a new investigation.
+A standalone `--native` command emits the next JSON packet for the active host. The model submits a response with `python3 xfactor.py submit RUN -` on stdin and obtains the next packet with `next RUN`. Use `python3 xfactor.py submit RUN - --next` to receive the next packet or terminal status in a single call. Standalone `submit` still prints the verifier’s receipt. The user does not need to move these packets. Native research uses the host's existing grants and selected model. The model starts a new run only for a new investigation.
 
 ## Standalone models and project tools
 

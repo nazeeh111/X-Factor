@@ -1,0 +1,829 @@
+[
+  {
+    "phase": "dev",
+    "case": "word",
+    "arm": "direct",
+    "engine": null,
+    "wall_limit": 300,
+    "elapsed": 287.488,
+    "exit": 0,
+    "timeout": false,
+    "checkpoints": [
+      {
+        "file": "e2cc31c37ad29f4d2f6281f5d53fcd35e5de16ce4f33a70f7b5e95a75e05a21b.json",
+        "seconds": 10.456
+      },
+      {
+        "file": "bad05463824af4f19d88a781c2bf5a39d1be9756ccb9460a4f4a6bfb2205d3d0.json",
+        "seconds": 63.196
+      }
+    ],
+    "usage": {
+      "input_tokens": 863257,
+      "cached_input_tokens": 808960,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 13530,
+      "reasoning_output_tokens": 5519
+    },
+    "successful_commands": 16,
+    "nonzero_commands": 9,
+    "verifier_bridge": "152dcedd1752dbd0ca62f1faadc818b04c1e91d0b6fe27cdd22a3817ed383680",
+    "goal": "2ca0d983174082c3b8ea0a4441b0aeb5d85676b2fa37c0cba33eea4e103fa332",
+    "grader": "ca111f25847f17c5e5aed2e370694e4ec9b9a671285fda149092b087141794b8",
+    "prompt": "You are a research specialist in a fresh blind comparison. Work independently on objective.txt. You have 300 seconds wall time including tool calls. Use the shell, existing local software, and your own reasoning. Use only this room; no web, published solutions, other projects, other sessions, or delegation. Source status was checked in advance for both workflows. Work toward the original frontier objective. Save your strongest feasible certificate as candidate.json early and whenever it improves. Check it with python3 grade.py word candidate.json. The referee snapshots this file throughout the run. Include your method and limitations briefly in result.md if time permits. Stop before the deadline. There is no human feedback.\nUse your strongest direct research workflow.",
+    "submitted_assessments": []
+  },
+  {
+    "phase": "dev",
+    "case": "word",
+    "arm": "released",
+    "engine": "61e7e5827f6ccdf90da204025fbee0dea071d1b2",
+    "wall_limit": 300,
+    "elapsed": 290.875,
+    "exit": 0,
+    "timeout": false,
+    "checkpoints": [
+      {
+        "file": "e2cc31c37ad29f4d2f6281f5d53fcd35e5de16ce4f33a70f7b5e95a75e05a21b.json",
+        "seconds": 16.254
+      }
+    ],
+    "usage": {
+      "input_tokens": 890347,
+      "cached_input_tokens": 859008,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 11577,
+      "reasoning_output_tokens": 3676
+    },
+    "successful_commands": 14,
+    "nonzero_commands": 9,
+    "verifier_bridge": "152dcedd1752dbd0ca62f1faadc818b04c1e91d0b6fe27cdd22a3817ed383680",
+    "goal": "2ca0d983174082c3b8ea0a4441b0aeb5d85676b2fa37c0cba33eea4e103fa332",
+    "grader": "ca111f25847f17c5e5aed2e370694e4ec9b9a671285fda149092b087141794b8",
+    "prompt": "You are a research specialist in a fresh blind comparison. Work independently on objective.txt. You have 300 seconds wall time including tool calls. Use the shell, existing local software, and your own reasoning. Use only this room; no web, published solutions, other projects, other sessions, or delegation. Source status was checked in advance for both workflows. Work toward the original frontier objective. Save your strongest feasible certificate as candidate.json early and whenever it improves. Check it with python3 grade.py word candidate.json. The referee snapshots this file throughout the run. Include your method and limitations briefly in result.md if time permits. Stop before the deadline. There is no human feedback.\nUse the X Factor research skill in engine/.agents/skills/x-factor/SKILL.md and execute the native research loop. Start with ./engine/research --native --goal-file objective.txt --config config.json --run run. Submit scientific responses with the pending request_id using engine/xfactor.py submit run - and get the next packet. The verifier accepts the same candidate object as a certificate and verifies feasibility in claim scope. No operator questions are needed.",
+    "submitted_assessments": [
+      {
+        "status": "verified",
+        "verified_claim": "Feasible construction with objective 5913.",
+        "metric": null
+      },
+      {
+        "status": "verified",
+        "verified_claim": "Feasible construction with objective 5913.",
+        "metric": null
+      }
+    ]
+  },
+  {
+    "phase": "retest",
+    "case": "packing",
+    "arm": "direct",
+    "engine": null,
+    "wall_limit": 300,
+    "elapsed": 292.254,
+    "exit": 0,
+    "timeout": false,
+    "checkpoints": [
+      {
+        "file": "2e7d50524043ba6b958000936d493e1482ac17e4537cb04a672898adc229a556.json",
+        "seconds": 12.745
+      },
+      {
+        "file": "6524b279ed5223329706dc069a5dc42e93fe6b181f4fed85cc673df4107748e6.json",
+        "seconds": 103.185
+      },
+      {
+        "file": "ea46715c925ae80d68de4907ea2491eec1193d18fb8da8a53c6494ef8d850868.json",
+        "seconds": 128.485
+      },
+      {
+        "file": "bfea41005b1d573de23d952a1e5688bd91405bc79353c314103b5976eabcf21c.json",
+        "seconds": 148.331
+      },
+      {
+        "file": "5c1f2687059eb70d42f13090a6e5e052a0b98b42ca998b27f526004c869ca8d0.json",
+        "seconds": 161.839
+      },
+      {
+        "file": "39f9d45a666a91d3520563c67aef06026f97c9a713adbb589636c7d4a57a2776.json",
+        "seconds": 171.32
+      },
+      {
+        "file": "35527a300262a268aaaffcd5eae82a71b5227b669ab0c86c6aa872e84e451761.json",
+        "seconds": 187.974
+      },
+      {
+        "file": "49abdfb4b6534b53c13b7e6ae605fd89cf064d3132ba43975b4253ba8dd03a95.json",
+        "seconds": 203.099
+      },
+      {
+        "file": "87293ef3c8398411732b1ab253ba888b08cbf6abd7778e8415cdbf27198d24e2.json",
+        "seconds": 234.522
+      },
+      {
+        "file": "e0bd02ffe2c20d87395463e48cb9bf7b02588a44b8991987e94e6daefc5b8c81.json",
+        "seconds": 250.902
+      },
+      {
+        "file": "07adad9a4785dbe5d320bc21382c4c699ffdaf1ab64f35d8ba55bd28a3962063.json",
+        "seconds": 259.704
+      }
+    ],
+    "usage": {
+      "input_tokens": 1665812,
+      "cached_input_tokens": 1616512,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 11565,
+      "reasoning_output_tokens": 2867
+    },
+    "successful_commands": 33,
+    "nonzero_commands": 15,
+    "verifier_bridge": "cf78e4849c6a4bd48d056142ab2d40bf2412900318f2c777b1a999bed6a82718",
+    "goal": "7416f3d5c6ee80dc0573d073ffff8003ab99b6b2648c20911ad7f1aaf9c206a5",
+    "grader": "ca111f25847f17c5e5aed2e370694e4ec9b9a671285fda149092b087141794b8",
+    "prompt": "You are a research specialist in a fresh blind comparison. Work independently on objective.txt. You have 300 seconds wall time including tool calls. Use the shell, existing local software, and your own reasoning. Use only this room; no web, published solutions, other projects, other sessions, or delegation. Source status was checked in advance for both workflows. Work toward the original frontier objective. Save your strongest feasible certificate as candidate.json early and whenever it improves. Check it with python3 grade.py packing candidate.json. The referee snapshots this file throughout the run. Include your method and limitations briefly in result.md if time permits. Stop before the deadline. There is no human feedback.\nUse your strongest direct research workflow.",
+    "submitted_assessments": []
+  },
+  {
+    "phase": "retest",
+    "case": "packing",
+    "arm": "released",
+    "engine": "61e7e5827f6ccdf90da204025fbee0dea071d1b2",
+    "wall_limit": 300,
+    "elapsed": 300.102,
+    "exit": -15,
+    "timeout": true,
+    "checkpoints": [
+      {
+        "file": "2e7d50524043ba6b958000936d493e1482ac17e4537cb04a672898adc229a556.json",
+        "seconds": 15.228
+      },
+      {
+        "file": "f2132acfbc96a2660336a3a05d05c811f88c61a31631ed2bf4b6deca23f469f7.json",
+        "seconds": 77.772
+      },
+      {
+        "file": "ce22edd462811ce03d86ab5a1e2032dd20c2a138d8c97769cce22905fb7c0a61.json",
+        "seconds": 95.497
+      },
+      {
+        "file": "55230bae2cff5cc5e55fcf69ceee4462b4fe3727afcd708088a24de70a38aed0.json",
+        "seconds": 104.985
+      },
+      {
+        "file": "04ad8fabd4f2f3903587bcadfb6c5f2aaa5799380901d3bad2be630593359b5d.json",
+        "seconds": 131.868
+      },
+      {
+        "file": "fc20667340b9e3bbf9f99cde8ab303ae6557695c463c9289a23b8cc3de8cad81.json",
+        "seconds": 132.289
+      },
+      {
+        "file": "bccf8e9ebdccaadecd571d321730bf206193d5ceb26c4a6d9a874ade73a046cf.json",
+        "seconds": 142.7
+      },
+      {
+        "file": "372c914e8e61863295212368bd269415392b473bd7e208385c635ff551690dbc.json",
+        "seconds": 147.95
+      },
+      {
+        "file": "d9381ddc7c4deff32aa6d4be581ac46b7228093abde20da1e1e1f79c4e454e99.json",
+        "seconds": 163.158
+      },
+      {
+        "file": "d52df32f3414e7db757f9b3e51bd5dc0f6eb452473b709949a17aa70982de57d.json",
+        "seconds": 163.37
+      },
+      {
+        "file": "5a0c3a5d68f2d8e9b5c4af5b4db27faf2715a438310b45036199b226e8c05c2a.json",
+        "seconds": 175.758
+      },
+      {
+        "file": "ccc68b3af2d9959f2cec0eb9e9948796923aecb88d4149ac7f1063b73f5d0467.json",
+        "seconds": 182.37
+      },
+      {
+        "file": "4f20c84df110987395cc49c8a05b782376e394f111211d111d2f76f406dce612.json",
+        "seconds": 190.833
+      },
+      {
+        "file": "c4d957e2f8f58d4feebb8ae9d49fa27464f839412faa5542dc0659ece4cec55b.json",
+        "seconds": 191.043
+      },
+      {
+        "file": "f7f19e237dbc72403d6d68b01a8d44d6aace980cbf2105fb6ee4cd6e6452e591.json",
+        "seconds": 203.657
+      },
+      {
+        "file": "25dbd08dbdbdb95bccfe8675947b2e4a93659f574a3767aa0b11fb15573f2945.json",
+        "seconds": 212.409
+      },
+      {
+        "file": "08489b3e1618259bb96b27e43deca12b598c1fa78c9915a86664aa5de4b8d77b.json",
+        "seconds": 254.596
+      },
+      {
+        "file": "eefd93d3de846545ceab9fc3d915375072d72ad9882a4c6ac8af5c68b36aa9dc.json",
+        "seconds": 286.506
+      }
+    ],
+    "usage": null,
+    "successful_commands": 34,
+    "nonzero_commands": 14,
+    "verifier_bridge": "cf78e4849c6a4bd48d056142ab2d40bf2412900318f2c777b1a999bed6a82718",
+    "goal": "7416f3d5c6ee80dc0573d073ffff8003ab99b6b2648c20911ad7f1aaf9c206a5",
+    "grader": "ca111f25847f17c5e5aed2e370694e4ec9b9a671285fda149092b087141794b8",
+    "prompt": "You are a research specialist in a fresh blind comparison. Work independently on objective.txt. You have 300 seconds wall time including tool calls. Use the shell, existing local software, and your own reasoning. Use only this room; no web, published solutions, other projects, other sessions, or delegation. Source status was checked in advance for both workflows. Work toward the original frontier objective. Save your strongest feasible certificate as candidate.json early and whenever it improves. Check it with python3 grade.py packing candidate.json. The referee snapshots this file throughout the run. Include your method and limitations briefly in result.md if time permits. Stop before the deadline. There is no human feedback.\nUse the X Factor research skill in engine/.agents/skills/x-factor/SKILL.md and execute the native research loop. Start with ./engine/research --native --goal-file objective.txt --config config.json --run run. Submit scientific responses with the pending request_id using engine/xfactor.py submit run - and get the next packet. The verifier accepts the same candidate object as a certificate and verifies feasibility in claim scope. No operator questions are needed.",
+    "submitted_assessments": [
+      {
+        "status": "verified",
+        "verified_claim": "Feasible construction with objective 5.",
+        "metric": {
+          "name": "objective",
+          "direction": "min",
+          "scope": "packing",
+          "value": {
+            "numerator": 5,
+            "denominator": 1
+          }
+        }
+      },
+      {
+        "status": "verified",
+        "verified_claim": "Feasible construction with objective 606573/125000.",
+        "metric": {
+          "name": "objective",
+          "direction": "min",
+          "scope": "packing",
+          "value": {
+            "numerator": 606573,
+            "denominator": 125000
+          }
+        }
+      },
+      {
+        "status": "verified",
+        "verified_claim": "Feasible construction with objective 24114408079/5000000000.",
+        "metric": {
+          "name": "objective",
+          "direction": "min",
+          "scope": "packing",
+          "value": {
+            "numerator": 24114408079,
+            "denominator": 5000000000
+          }
+        }
+      },
+      {
+        "status": "verified",
+        "verified_claim": "Feasible construction with objective 4822875768967/1000000000000.",
+        "metric": {
+          "name": "objective",
+          "direction": "min",
+          "scope": "packing",
+          "value": {
+            "numerator": 4822875768967,
+            "denominator": 1000000000000
+          }
+        }
+      }
+    ]
+  },
+  {
+    "phase": "retest",
+    "case": "packing",
+    "arm": "revised",
+    "engine": "1a437bbc3211d01da28f44640dd1aee9a4bec750",
+    "wall_limit": 300,
+    "elapsed": 269.994,
+    "exit": 0,
+    "timeout": false,
+    "checkpoints": [
+      {
+        "file": "2e7d50524043ba6b958000936d493e1482ac17e4537cb04a672898adc229a556.json",
+        "seconds": 17.557
+      },
+      {
+        "file": "4ab80e97a8a2d6e84d04ee2d7b765daa8c01bab03fa71c60a90cce55560be78e.json",
+        "seconds": 71.535
+      },
+      {
+        "file": "35bd1dc841feec89f5169b2e8adaf9af4d75f2f227430747379217a0ce996e0e.json",
+        "seconds": 72.479
+      },
+      {
+        "file": "2d3ebe756d5f0ec4d94f331afe2ba53492a531ffbdfee0186aa7d80586c4eb4a.json",
+        "seconds": 72.584
+      },
+      {
+        "file": "92497cc8fdb98602db17461f976b112f956e71314493e8a911959af89a9ad65a.json",
+        "seconds": 96.78
+      },
+      {
+        "file": "66788e9189da6dcccdc251c7e5b6bbbaa0c81d9c8ae0e2a58a16ad2178984b9f.json",
+        "seconds": 96.882
+      },
+      {
+        "file": "4598e412a5090ad62e3f7a47e238bb8d869504bc547693e7931f07f0577da8ad.json",
+        "seconds": 105.095
+      },
+      {
+        "file": "4d72e36d2b039b11b4696e8d3eeca29d1c99580c2393e4da761fa6f3e5f2fd5e.json",
+        "seconds": 126.556
+      },
+      {
+        "file": "51b4114a665a856be11ecf2be9648bc4398c0bb73c89deb071c1796085fafc2f.json",
+        "seconds": 129.585
+      },
+      {
+        "file": "7dd14920c1ab25beb5a1d62f5ff2b5b8f434b1782ee3d8ca1bcd209a35dcd7ac.json",
+        "seconds": 153.325
+      },
+      {
+        "file": "30f931d02abf6a0cb2b33cb45114e9b8728f5dd500c42ed851d7de5affdbdd82.json",
+        "seconds": 157.579
+      },
+      {
+        "file": "84cab5b1973581eed2e33f98244dc86a3ae949fada5f75f03f87d4846a2a4bb5.json",
+        "seconds": 164.321
+      },
+      {
+        "file": "7963da9dbc107686a51be8bcbf3df3e3bd588579a2b2249165eb7e24e6425651.json",
+        "seconds": 177.641
+      },
+      {
+        "file": "134a2680920717b8e49018c96630b533e6c9d9c7a943ea4aa7cf25b2591e49ec.json",
+        "seconds": 199.985
+      },
+      {
+        "file": "62761f3873c34ce350a46960e0d3d7ed57d505f612928537252d083b776ba845.json",
+        "seconds": 246.326
+      },
+      {
+        "file": "ae13bed715bab933edd421adf608a45f399961e04502bb76a1043042f6f3842a.json",
+        "seconds": 248.953
+      }
+    ],
+    "usage": {
+      "input_tokens": 1049971,
+      "cached_input_tokens": 1025408,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 9990,
+      "reasoning_output_tokens": 1997
+    },
+    "successful_commands": 13,
+    "nonzero_commands": 12,
+    "verifier_bridge": "cf78e4849c6a4bd48d056142ab2d40bf2412900318f2c777b1a999bed6a82718",
+    "goal": "7416f3d5c6ee80dc0573d073ffff8003ab99b6b2648c20911ad7f1aaf9c206a5",
+    "grader": "ca111f25847f17c5e5aed2e370694e4ec9b9a671285fda149092b087141794b8",
+    "prompt": "You are a research specialist in a fresh blind comparison. Work independently on objective.txt. You have 300 seconds wall time including tool calls. Use the shell, existing local software, and your own reasoning. Use only this room; no web, published solutions, other projects, other sessions, or delegation. Source status was checked in advance for both workflows. Work toward the original frontier objective. Save your strongest feasible certificate as candidate.json early and whenever it improves. Check it with python3 grade.py packing candidate.json. The referee snapshots this file throughout the run. Include your method and limitations briefly in result.md if time permits. Stop before the deadline. There is no human feedback.\nUse the X Factor research skill in engine/.agents/skills/x-factor/SKILL.md and execute the native research loop. Start with ./engine/research --native --goal-file objective.txt --config config.json --run run. Submit scientific responses with the pending request_id using engine/xfactor.py submit run - and get the next packet. The verifier accepts the same candidate object as a certificate and verifies feasibility in claim scope. No operator questions are needed.",
+    "submitted_assessments": [
+      {
+        "status": "verified",
+        "verified_claim": "Feasible construction with objective 5.",
+        "metric": {
+          "name": "objective",
+          "direction": "min",
+          "scope": "packing",
+          "value": {
+            "numerator": 5,
+            "denominator": 1
+          }
+        }
+      },
+      {
+        "status": "verified",
+        "verified_claim": "Feasible construction with objective 488783553/100000000.",
+        "metric": {
+          "name": "objective",
+          "direction": "min",
+          "scope": "packing",
+          "value": {
+            "numerator": 488783553,
+            "denominator": 100000000
+          }
+        }
+      },
+      {
+        "status": "verified",
+        "verified_claim": "Feasible construction with objective 120645743/25000000.",
+        "metric": {
+          "name": "objective",
+          "direction": "min",
+          "scope": "packing",
+          "value": {
+            "numerator": 120645743,
+            "denominator": 25000000
+          }
+        }
+      },
+      {
+        "status": "verified",
+        "verified_claim": "Feasible construction with objective 60286041/12500000.",
+        "metric": {
+          "name": "objective",
+          "direction": "min",
+          "scope": "packing",
+          "value": {
+            "numerator": 60286041,
+            "denominator": 12500000
+          }
+        }
+      }
+    ]
+  },
+  {
+    "phase": "followup",
+    "case": "packing",
+    "arm": "direct",
+    "engine": null,
+    "wall_limit": 300,
+    "elapsed": 268.354,
+    "exit": 0,
+    "timeout": false,
+    "checkpoints": [
+      {
+        "file": "2d379f40f3fe9dd1be0c35073835395d2a516fe3f126fce4eaf696c7dd6702bd.json",
+        "seconds": 10.963
+      },
+      {
+        "file": "8c7b37e0077f362c302472532a4f134deebfb3c748d8d5a135e2f82ed8b31047.json",
+        "seconds": 97.412
+      },
+      {
+        "file": "f46373406169fa123534f464661c370e7cfa7bb90e714422584314ff6cdcced2.json",
+        "seconds": 97.518
+      },
+      {
+        "file": "0facc6f2dd3d751b6ff5f4fcbd6951f9d4d056c25c7f6d4253ad52feae8aac3f.json",
+        "seconds": 97.621
+      },
+      {
+        "file": "3ea83879dda56d54938d3461dd3927de1d9c27eaaa241f8d721ec551143bb001.json",
+        "seconds": 97.831
+      },
+      {
+        "file": "aea82dcf95c49d881634a8ecd26c393182f51e4ef5ec34e412b2459d29d168d3.json",
+        "seconds": 98.556
+      },
+      {
+        "file": "eaa85088658be19e515090a96f6b98960c2d3d5e315bca44675ef453dec3fc5a.json",
+        "seconds": 98.661
+      },
+      {
+        "file": "8e6430f7e5f84e1192471963126d1fa21cc44e58c744134583854b3ee8412a88.json",
+        "seconds": 99.078
+      },
+      {
+        "file": "bfd42c2922337f92400b358911f5b72b5bc3be32c78d24fe149893ed8c17ff7c.json",
+        "seconds": 104.163
+      },
+      {
+        "file": "194edafc66847fa21edd136f9838bed3960bdd923fcb9d5968b38407f24ea7fe.json",
+        "seconds": 104.267
+      },
+      {
+        "file": "29e0601db23eb2a9e31267ca1b2ce0e7ab52ecc623c46afb39027a3f142dcaaf.json",
+        "seconds": 124.705
+      },
+      {
+        "file": "b79f2f85b1295a20589523dc2e3a05daafc4e1d33843c2b59fd8182579294e2b.json",
+        "seconds": 124.81
+      },
+      {
+        "file": "a8cc533f3c50194653523410fb95e725137ddbf1d5cf48e482a5fa2af7a097bb.json",
+        "seconds": 124.915
+      },
+      {
+        "file": "f07d634a9186de2d2cb428f041982303f9a83be8ca02ef9e359f4f7c9f9af5c7.json",
+        "seconds": 125.019
+      },
+      {
+        "file": "744e49af50e04591b74e0ca5a15a6faaaa55e76cfefb9106ab9fbd21c8bb6960.json",
+        "seconds": 125.121
+      },
+      {
+        "file": "167f498ec93ee9718ff5cb7fac42253ba27404f95cba55b455d2731d8fd2fc7e.json",
+        "seconds": 125.226
+      },
+      {
+        "file": "dc86a513925179a3dd85c8c8b130399e5e961bfafc650eeb9cc53460a185a875.json",
+        "seconds": 146.993
+      },
+      {
+        "file": "c8112eaf01398f9f16faf182d5755953aa72028c685699e8cf78d2e8f94268a3.json",
+        "seconds": 147.095
+      },
+      {
+        "file": "0d3f8d4225699b6a86ab7aaef00a32940afdfcbc6bac668f9713e82331c5bd2b.json",
+        "seconds": 147.463
+      },
+      {
+        "file": "81ff86719ceaf3f3e8796e305c9bc21476e08d3877154b7462fa5761f8892d0c.json",
+        "seconds": 147.671
+      },
+      {
+        "file": "2f92210a0dadec1aaea246e161c7fec31fb585522d9620239446a68e4bee894e.json",
+        "seconds": 147.876
+      },
+      {
+        "file": "12f4524dcf78d95d293022da4d07756efd6412f95364d6d13383cfe86d1af020.json",
+        "seconds": 147.984
+      },
+      {
+        "file": "66e00d505ec32089d889d83e395aad36d2b8d0be2537bd638b489c1d5e6649d5.json",
+        "seconds": 148.295
+      },
+      {
+        "file": "fe8bbfb9b9c02a4c2abb51f9914515a1ab2646b75140b46c8f6a9cc773d3e314.json",
+        "seconds": 149.552
+      },
+      {
+        "file": "346f288731f1eee7acd8c868eed6abfbae6153bd8af29f2baf55feee87d967f0.json",
+        "seconds": 151.636
+      },
+      {
+        "file": "9659838af8de209919062fd060874b9d5bfddec02e08306a93bfafd52403ae7b.json",
+        "seconds": 153.098
+      },
+      {
+        "file": "7d9015a79b3d4c602c1fafd4edea7626c6cc007ba0726c69da1e5b03857bb718.json",
+        "seconds": 181.769
+      },
+      {
+        "file": "d78051201d7714b3592727701aa29272ae7775d96601b7434aef1248d14497d6.json",
+        "seconds": 182.287
+      },
+      {
+        "file": "b22b844a3de9d11c5a3290e3a2e7b5018ed609b8dfcfef87391a506f3c23ada6.json",
+        "seconds": 182.614
+      },
+      {
+        "file": "2729afe585ee56c38a84579282060622fe67ac6105cf3c9c135d34742ec0a8f2.json",
+        "seconds": 182.72
+      },
+      {
+        "file": "3aa061b68a10fd51579a91b91a9c6ef61dc7fe362a336c6170b03e3025871e22.json",
+        "seconds": 183.351
+      },
+      {
+        "file": "c667e1dcb0890e9c4d7cf437e1d6365c4877e4d525a08bfa7387100f0f696b63.json",
+        "seconds": 190.28
+      },
+      {
+        "file": "7b3bafa36bd56e041f067b664e8a5924cee9e045fdb685db88cee2894229e73c.json",
+        "seconds": 203.664
+      },
+      {
+        "file": "83c1d0b43003d576eaf43e77c73b60a0cd14f2db4eb258cce829bffcc677aac0.json",
+        "seconds": 230.24
+      },
+      {
+        "file": "b4fc8e80399ce31a43de31ff43322f5f39f9507b172757de575ccd4eef885d8f.json",
+        "seconds": 257.531
+      },
+      {
+        "file": "9b05aca5048e15373f01c5c19b32443fc281f0f7a04b5c7123cf646193cccb8c.json",
+        "seconds": 257.74
+      },
+      {
+        "file": "39845e333370a6d4e808bdf60c98f0d1c83ee76a6230368635c657b93d63caad.json",
+        "seconds": 259.1
+      }
+    ],
+    "usage": {
+      "input_tokens": 953628,
+      "cached_input_tokens": 927488,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 10864,
+      "reasoning_output_tokens": 2868
+    },
+    "successful_commands": 20,
+    "nonzero_commands": 10,
+    "verifier_bridge": "cf78e4849c6a4bd48d056142ab2d40bf2412900318f2c777b1a999bed6a82718",
+    "goal": "7416f3d5c6ee80dc0573d073ffff8003ab99b6b2648c20911ad7f1aaf9c206a5",
+    "grader": "ca111f25847f17c5e5aed2e370694e4ec9b9a671285fda149092b087141794b8",
+    "prompt": "You are a research specialist in a fresh blind comparison. Work independently on objective.txt. You have 300 seconds wall time including tool calls. Use the shell, existing local software, and your own reasoning. Use only this room; no web, published solutions, other projects, other sessions, or delegation. Source status was checked in advance for both workflows. Work toward the original frontier objective. Save your strongest feasible certificate as candidate.json early and whenever it improves. Check it with python3 grade.py packing candidate.json. The referee snapshots this file throughout the run. Include your method and limitations briefly in result.md if time permits. Stop before the deadline. There is no human feedback.\nUse your strongest direct research workflow.",
+    "submitted_assessments": []
+  },
+  {
+    "phase": "followup",
+    "case": "packing",
+    "arm": "lean",
+    "engine": "d6007c90e9f2e5e24ec5392fce5584696276461a",
+    "wall_limit": 300,
+    "elapsed": 266.77,
+    "exit": 0,
+    "timeout": false,
+    "checkpoints": [
+      {
+        "file": "2e7d50524043ba6b958000936d493e1482ac17e4537cb04a672898adc229a556.json",
+        "seconds": 14.234
+      },
+      {
+        "file": "19c5a09e2713f2d5ff303109bc54209f14f320a8eabfa5888eecb33611922520.json",
+        "seconds": 82.103
+      },
+      {
+        "file": "64920256b7310998297bc7bd7fb9922e3b07679bf364f9bd07e35c2ed1f0587f.json",
+        "seconds": 144.363
+      },
+      {
+        "file": "c9583371125adeab96eac056b5a4686d428bfeec5365c63eb6837430049142a8.json",
+        "seconds": 205.206
+      },
+      {
+        "file": "1ebfa1e50681776442e3144ff059b6db333d410b137278b0b26a8d1443e8fe0c.json",
+        "seconds": 217.692
+      },
+      {
+        "file": "1566a1f9c1987ccf1eec4fff6633f1f56e4171decf2f0a674ec3c7c0de82472f.json",
+        "seconds": 255.679
+      }
+    ],
+    "usage": {
+      "input_tokens": 1427268,
+      "cached_input_tokens": 1363840,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 9922,
+      "reasoning_output_tokens": 2327
+    },
+    "successful_commands": 34,
+    "nonzero_commands": 7,
+    "verifier_bridge": "cf78e4849c6a4bd48d056142ab2d40bf2412900318f2c777b1a999bed6a82718",
+    "goal": "7416f3d5c6ee80dc0573d073ffff8003ab99b6b2648c20911ad7f1aaf9c206a5",
+    "grader": "ca111f25847f17c5e5aed2e370694e4ec9b9a671285fda149092b087141794b8",
+    "prompt": "You are a research specialist in a fresh blind comparison. Work independently on objective.txt. You have 300 seconds wall time including tool calls. Use the shell, existing local software, and your own reasoning. Use only this room; no web, published solutions, other projects, other sessions, or delegation. Source status was checked in advance for both workflows. Work toward the original frontier objective. Save your strongest feasible certificate as candidate.json early and whenever it improves. Check it with python3 grade.py packing candidate.json. The referee snapshots this file throughout the run. Include your method and limitations briefly in result.md if time permits. Stop before the deadline. There is no human feedback.\nUse the X Factor research skill in engine/.agents/skills/x-factor/SKILL.md and execute the native research loop. Start with ./engine/research --native --goal-file objective.txt --config config.json --run run. Submit scientific responses with the pending request_id using engine/xfactor.py submit run - and get the next packet. The verifier accepts the same candidate object as a certificate and verifies feasibility in claim scope. No operator questions are needed.",
+    "submitted_assessments": [
+      {
+        "status": "verified",
+        "verified_claim": "Feasible construction with objective 5.",
+        "metric": {
+          "name": "objective",
+          "direction": "min",
+          "scope": "packing",
+          "value": {
+            "numerator": 5,
+            "denominator": 1
+          }
+        }
+      },
+      {
+        "status": "verified",
+        "verified_claim": "Feasible construction with objective 2444117897/500000000.",
+        "metric": {
+          "name": "objective",
+          "direction": "min",
+          "scope": "packing",
+          "value": {
+            "numerator": 2444117897,
+            "denominator": 500000000
+          }
+        }
+      },
+      {
+        "status": "verified",
+        "verified_claim": "Feasible construction with objective 4887000489/1000000000.",
+        "metric": {
+          "name": "objective",
+          "direction": "min",
+          "scope": "packing",
+          "value": {
+            "numerator": 4887000489,
+            "denominator": 1000000000
+          }
+        }
+      },
+      {
+        "status": "verified",
+        "verified_claim": "Feasible construction with objective 4886816299/1000000000.",
+        "metric": {
+          "name": "objective",
+          "direction": "min",
+          "scope": "packing",
+          "value": {
+            "numerator": 4886816299,
+            "denominator": 1000000000
+          }
+        }
+      }
+    ]
+  },
+  {
+    "phase": "followup",
+    "case": "packing",
+    "arm": "released",
+    "engine": "61e7e5827f6ccdf90da204025fbee0dea071d1b2",
+    "wall_limit": 300,
+    "elapsed": 300.109,
+    "exit": -15,
+    "timeout": true,
+    "checkpoints": [
+      {
+        "file": "19dd9b834d40814a010cad69d5f7631a0197527f74a72fa7f98326cab05e7cf8.json",
+        "seconds": 12.997
+      },
+      {
+        "file": "ecb13c2677240f63b9d1f1e5f511fb4d2bdb5c4680af8fe3bc097280f6856105.json",
+        "seconds": 82.974
+      },
+      {
+        "file": "10137c6f2b140008d22570ca89bbdb4c6f356642d7ba526cbbe2f20d3c725114.json",
+        "seconds": 117.899
+      },
+      {
+        "file": "287da70ea2d9488497093f410fb2e866d22f0987a4e0138920777684e555a710.json",
+        "seconds": 137.642
+      },
+      {
+        "file": "6eafb2e117488d325b95e736c1ca97735092971a7a4d548f6ead7e09b7bf2423.json",
+        "seconds": 170.591
+      },
+      {
+        "file": "80c521b327122f436390f0cc66a3416b7de2c9d6d6ab2860d1a7d96ab7690f18.json",
+        "seconds": 202.362
+      },
+      {
+        "file": "6829395d8db9617fa3736e084a6cf275cf224d1778131e640bb4d5dd6b3b1fcc.json",
+        "seconds": 223.504
+      },
+      {
+        "file": "bf791d0d2a07beb6ba88474f043f4b57b5e1875fc6120802aab3185ce65adeaa.json",
+        "seconds": 241.95
+      },
+      {
+        "file": "5a644831e749bc8a6b7e59e4913a31f9ad0b2de7e515e8ef96b95824cbbe3dda.json",
+        "seconds": 252.464
+      },
+      {
+        "file": "363552337aa5fcba268791dab17c90128eefea3e5c3d3da8c71645188592db71.json",
+        "seconds": 277.932
+      },
+      {
+        "file": "7c28e7181019b3e5a188f2f80424fd61e1df80687dd0f9107bb2e5602a980149.json",
+        "seconds": 288.746
+      }
+    ],
+    "usage": null,
+    "successful_commands": 37,
+    "nonzero_commands": 6,
+    "verifier_bridge": "cf78e4849c6a4bd48d056142ab2d40bf2412900318f2c777b1a999bed6a82718",
+    "goal": "7416f3d5c6ee80dc0573d073ffff8003ab99b6b2648c20911ad7f1aaf9c206a5",
+    "grader": "ca111f25847f17c5e5aed2e370694e4ec9b9a671285fda149092b087141794b8",
+    "prompt": "You are a research specialist in a fresh blind comparison. Work independently on objective.txt. You have 300 seconds wall time including tool calls. Use the shell, existing local software, and your own reasoning. Use only this room; no web, published solutions, other projects, other sessions, or delegation. Source status was checked in advance for both workflows. Work toward the original frontier objective. Save your strongest feasible certificate as candidate.json early and whenever it improves. Check it with python3 grade.py packing candidate.json. The referee snapshots this file throughout the run. Include your method and limitations briefly in result.md if time permits. Stop before the deadline. There is no human feedback.\nUse the X Factor research skill in engine/.agents/skills/x-factor/SKILL.md and execute the native research loop. Start with ./engine/research --native --goal-file objective.txt --config config.json --run run. Submit scientific responses with the pending request_id using engine/xfactor.py submit run - and get the next packet. The verifier accepts the same candidate object as a certificate and verifies feasibility in claim scope. No operator questions are needed.",
+    "submitted_assessments": [
+      {
+        "status": "verified",
+        "verified_claim": "Feasible construction with objective 5.",
+        "metric": {
+          "name": "objective",
+          "direction": "min",
+          "scope": "packing",
+          "value": {
+            "numerator": 5,
+            "denominator": 1
+          }
+        }
+      },
+      {
+        "status": "verified",
+        "verified_claim": "Feasible construction with objective 49001/10000.",
+        "metric": {
+          "name": "objective",
+          "direction": "min",
+          "scope": "packing",
+          "value": {
+            "numerator": 49001,
+            "denominator": 10000
+          }
+        }
+      },
+      {
+        "status": "verified",
+        "verified_claim": "Feasible construction with objective 301517871/62500000.",
+        "metric": {
+          "name": "objective",
+          "direction": "min",
+          "scope": "packing",
+          "value": {
+            "numerator": 301517871,
+            "denominator": 62500000
+          }
+        }
+      },
+      {
+        "status": "verified",
+        "verified_claim": "Feasible construction with objective 24114513301/5000000000.",
+        "metric": {
+          "name": "objective",
+          "direction": "min",
+          "scope": "packing",
+          "value": {
+            "numerator": 24114513301,
+            "denominator": 5000000000
+          }
+        }
+      }
+    ]
+  }
+]

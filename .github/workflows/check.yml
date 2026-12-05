@@ -49,6 +49,8 @@ jobs:
           python3 -B -S evaluation/search-decisions/continuation/replay.py
           python3 -B -S evaluation/restart-benchmark/replay.py
           python3 -B -S evaluation/discovery-and-transfer/replay.py --controls
+          python3 -B -S evaluation/discovery-and-transfer/word-and-packing/replay.py
+          python3 -B -S evaluation/discovery-and-transfer/word-and-packing/controls.py -q
           python3 -B -S evaluation/discovery-and-transfer/discovery/prior_bound.py
           python3 -B -S evaluation/discovery-and-transfer/constant-weight/replay.py
           python3 -B -S evaluation/discovery-and-transfer/follow-up/replay.py

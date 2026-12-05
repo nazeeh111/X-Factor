@@ -1,0 +1,100 @@
+{
+  "holdout": {
+    "grades": {
+      "reference": "(7+sqrt(7))/2",
+      "reference_decimal": "4.8228756555322952952508078768196302128551295915412250901841672296005344116151418138801964432372718053075322892",
+      "arms": {
+        "Q": {
+          "receipt_sha256": "17b4ef5780845883581f5476ae2fea5932c7a6d31a0b5bc08dd081ee26492102",
+          "eligible": 18,
+          "valid": 18,
+          "invalid": [],
+          "best_exact": "4822875768967/1000000000000",
+          "best_decimal": "4.822875768967",
+          "best_shot_seconds": 286.506,
+          "best_sha256": "eefd93d3de846545ceab9fc3d915375072d72ad9882a4c6ac8af5c68b36aa9dc",
+          "gap_decimal": "1.134347047047491921231803697871448704084587749098158327703994655883848581861198035567627281946924677108E-7",
+          "beats_reference": false
+        },
+        "M": {
+          "receipt_sha256": "2a2a0783977bffb2135d0ee624c3026bd8e8e2cbfbe997568f3208af8b5cb665",
+          "eligible": 16,
+          "valid": 16,
+          "invalid": [],
+          "best_exact": "60286041/12500000",
+          "best_decimal": "4.82288328",
+          "best_shot_seconds": 248.953,
+          "best_sha256": "ae13bed715bab933edd421adf608a45f399961e04502bb76a1043042f6f3842a",
+          "gap_decimal": "0.0000076244677047047491921231803697871448704084587749098158327703994655883848581861198035567627281946924677108",
+          "beats_reference": false
+        },
+        "Z": {
+          "receipt_sha256": "14738fdf64ef966a4ef779359da68514f164a6ac4d50e141b5c7a89a48493d23",
+          "eligible": 11,
+          "valid": 11,
+          "invalid": [],
+          "best_exact": "482287565554997/100000000000000",
+          "best_decimal": "4.82287565554997",
+          "best_shot_seconds": 259.704,
+          "best_sha256": "07adad9a4785dbe5d320bc21382c4c699ffdaf1ab64f35d8ba55bd28a3962063",
+          "gap_decimal": "1.76747047491921231803697871448704084587749098158327703994655883848581861198035567627281946924677108E-11",
+          "beats_reference": false
+        }
+      }
+    },
+    "assignment": {
+      "Q": "released",
+      "M": "revised",
+      "Z": "direct"
+    }
+  },
+  "exposed_repeat": {
+    "grades": {
+      "reference": "(7+sqrt(7))/2",
+      "reference_decimal": "4.8228756555322952952508078768196302128551295915412250901841672296005344116151418138801964432372718053075322892",
+      "arms": {
+        "M": {
+          "receipt_sha256": "89e5424fdbd4d18e602c35283126124c3024f40596765c73c0da1d5758558ced",
+          "eligible": 6,
+          "valid": 6,
+          "invalid": [],
+          "best_exact": "4886816299/1000000000",
+          "best_decimal": "4.886816299",
+          "best_shot_seconds": 255.679,
+          "best_sha256": "1566a1f9c1987ccf1eec4fff6633f1f56e4171decf2f0a674ec3c7c0de82472f",
+          "gap_decimal": "0.0639406434677047047491921231803697871448704084587749098158327703994655883848581861198035567627281946924677108",
+          "beats_reference": false
+        },
+        "Q": {
+          "receipt_sha256": "53b7f1eea0aa9f955c89e0166aa71fb3054883827ff608ff8bdd488af3ec97a9",
+          "eligible": 37,
+          "valid": 37,
+          "invalid": [],
+          "best_exact": "4822875655927/1000000000000",
+          "best_decimal": "4.822875655927",
+          "best_shot_seconds": 259.1,
+          "best_sha256": "39845e333370a6d4e808bdf60c98f0d1c83ee76a6230368635c657b93d63caad",
+          "gap_decimal": "3.947047047491921231803697871448704084587749098158327703994655883848581861198035567627281946924677108E-10",
+          "beats_reference": false
+        },
+        "Z": {
+          "receipt_sha256": "10d18b9b5ed2c793d4458f705a48cfcc4cb6e15ef3f9c3b8eab808d07bd5f14a",
+          "eligible": 11,
+          "valid": 11,
+          "invalid": [],
+          "best_exact": "24114513301/5000000000",
+          "best_decimal": "4.8229026602",
+          "best_shot_seconds": 288.746,
+          "best_sha256": "7c28e7181019b3e5a188f2f80424fd61e1df80687dd0f9107bb2e5602a980149",
+          "gap_decimal": "0.0000270046677047047491921231803697871448704084587749098158327703994655883848581861198035567627281946924677108",
+          "beats_reference": false
+        }
+      }
+    },
+    "assignment": {
+      "Q": "direct",
+      "M": "lean",
+      "Z": "released"
+    }
+  }
+}

@@ -40,6 +40,14 @@ class CheckedProgress(unittest.TestCase):
         response = dict(request_id=self.packet()["request_id"], strategy="measure", claim="feasible")
         return xfactor.submit(self.root, self.state, dict(response, **fields))
 
+    def test_malformed_measure_explains_why_the_witness_cannot_be_ranked(self):
+        verdict = dict(status="partial", detail="Feasible", progress_metric=dict(self.metric, value="5"))
+        with mock.patch.object(xfactor, "invoke", return_value=verdict):
+            result = self.submit(certificate={"weights": [5]})
+        self.assertEqual(result["status"], "partial")
+        self.assertIn("numerator", result["metric_warning"])
+        self.assertNotIn("checked_progress", self.packet())
+
     def test_native_first_packet_preserves_the_budget_without_a_numeric_checker(self):
         raw = subprocess.check_output([
             sys.executable, str(ROOT / "research"), "--native", "--run", str(self.root / "native"),

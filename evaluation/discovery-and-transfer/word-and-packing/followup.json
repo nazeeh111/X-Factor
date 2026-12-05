@@ -1,0 +1,6 @@
+{
+  "status":"Post-hoc usability follow-up, not a fresh holdout. Repeat the previously seen packing problem with new independent sessions.",
+  "arms":["direct","released","lean"],
+  "resource_policy":"Unchanged model, medium effort, tools, blind room rules and 300-second cap. One fresh session per arm. Use the original prompts verbatim; lean skill may use the combined native submit/next command. Corrected exact metric bridge for all arms.",
+  "selection":"Remove the new search advice: direct and released produced stronger terminal witnesses on the original holdout. Test a smaller transition that avoids duplicate native output, and retain the verifier integration diagnostic. Primary acceptance for compact transition: byte-equivalent next packet and moderation of repeated output on an identical recorded sequence; final research objective independently regraded. No claim of discovery benefit from a second run on an exposed case."
+}
