@@ -95,7 +95,9 @@ Use `research --setup --customize` to save optional defaults. A first-time host 
 
 Project is the ordinary knowledge scope. New launches under an existing project use its `research-runs` store, including launches from a subdirectory. A reader can import an authorized source's historical primary findings, or eligible legacy findings, as leads to recheck locally. Source runs explicitly marked project-only or isolated stay private outside their project. A trusted configuration can narrow access. Changing setup affects future runs. To narrow a saved run’s grant now, use `equip RUN --config FILE` with its trusted configuration and the reduced knowledge scope or source list. A historical `memory: false` setting prevents sharing. External lookup is shallow and bounded; it does not search an entire vault, run peer checkers or import raw researcher notes.
 
-For a local Markdown checkpoint, run `python3 xfactor.py report RUN --handoff` and save the output in a **new** note. The note links to the source record and describes its assessment at export time. Import a selected note via `--context-file` and verify its applicability. In a Stack+ workspace the existing private knowledge writer can maintain the owning project note through `stack+ knowledge guide`. The core workflow also works with ordinary Markdown files.
+Use `research --setup --vault DIR` to connect an existing Obsidian vault, `--create-vault DIR` to create one, or `--no-vault` to skip or disconnect. Save a checked snapshot with `research --save-note RUN`. [Notebook setup](docs/connect.md#save-research-to-obsidian)
+
+For a local Markdown checkpoint elsewhere, run `python3 xfactor.py report RUN --handoff` and save the output in a **new** note. The note links to the source record and describes its assessment at export time. Import a selected note via `--context-file` and verify its applicability. In a Stack+ workspace the existing private knowledge writer can maintain the owning project note through `stack+ knowledge guide`. The core workflow also works with ordinary Markdown files.
 
 ## Research involvement
 

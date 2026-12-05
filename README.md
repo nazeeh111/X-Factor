@@ -16,7 +16,7 @@ The initial setup remembers two choices.
 - **When should I explain?** Just the result, as we go, at the end, or both.
 - **How involved would you like to be?** Work independently, send me updates, or ask me when you need me to choose.
 
-Setup also offers three optional Stack+ skills for this project. Pick the ones you want, or skip straight to research. Send a question, a paper link or your working notes. You can add evidence or correct an assumption as the investigation progresses. [Setup and handoffs](docs/connect.md#set-up-x-factor-in-a-project) · [Learning guide](docs/learning.md)
+Want a research notebook? Choose an existing Obsidian vault or create one during setup. You can also add individual Stack+ skills, or skip both and start researching. Send a question, a paper link or your working notes. You can add evidence or correct an assumption as the investigation progresses. [Setup and handoffs](docs/connect.md#set-up-x-factor-in-a-project) · [Learning guide](docs/learning.md)
 
 ## What you get
 
