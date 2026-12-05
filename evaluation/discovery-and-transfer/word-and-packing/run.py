@@ -2,9 +2,14 @@
 
 Usage: python3 run.py CASE OUTPUT ARM=ENGINE [ARM=ENGINE ...]
 Use direct=. for the direct arm. Supply the matching checkout for each native arm.
+Requires lsof and same-user process visibility on macOS or Linux. After the timed
+session, terminate same-user processes whose cwd and main executable both belong
+to the newly created arm directory. This includes native workers in other process
+groups. A system interpreter executing a room script falls outside this scope.
 """
 
 import argparse
+import ctypes
 import hashlib
 import json
 import os
@@ -95,10 +100,81 @@ def terminate(proc):
             continue
 
 
+def process_executable(pid):
+    if sys.platform == "darwin":
+        buffer = ctypes.create_string_buffer(4096)
+        if LIBPROC.proc_pidpath(pid, buffer, len(buffer)) > 0:
+            return Path(os.fsdecode(buffer.value))
+    elif sys.platform.startswith("linux"):
+        try:
+            return Path(os.readlink(f"/proc/{pid}/exe"))
+        except (FileNotFoundError, PermissionError):
+            pass
+    else:
+        raise RuntimeError("Room process cleanup requires macOS or Linux.")
+    return None
+
+
+LIBPROC = ctypes.CDLL("/usr/lib/libproc.dylib") if sys.platform == "darwin" else None
+
+
+def working_directories():
+    # lsof supplies the kernel's cwd, including for children in a new session.
+    result = subprocess.run(
+        ["lsof", "-nP", "-a", "-u", str(os.geteuid()), "-d", "cwd", "-Fpn0"],
+        capture_output=True, check=True,
+    )
+    pid = None
+    for field in result.stdout.split(b"\0"):
+        field = field.lstrip(b"\n")
+        if field.startswith(b"p"):
+            pid = int(field[1:])
+        elif field.startswith(b"n/") and pid is not None:
+            yield pid, Path(os.fsdecode(field[1:]))
+
+
+def local_workers(room):
+    # Both the kernel cwd and the main executable must be under this fresh room.
+    # System interpreters, libraries mapped from the room, and siblings are excluded.
+    for pid, cwd in working_directories():
+        if cwd.is_relative_to(room):
+            exe = process_executable(pid)
+            if exe and exe.is_relative_to(room):
+                yield pid
+
+
+def reap_local_workers(room):
+    for sig in (signal.SIGTERM, signal.SIGKILL, None):
+        workers = list(local_workers(room))
+        if not workers:
+            return
+        if sig is None:
+            raise RuntimeError(f"Room executables still running under {room}: {workers}")
+        for pid in workers:
+            # Re-read the executable immediately before each individual signal.
+            exe = process_executable(pid)
+            if exe and exe.is_relative_to(room):
+                try:
+                    os.kill(pid, sig)
+                except ProcessLookupError:
+                    pass
+        time.sleep(0.2)
+
+
 def run(case, arm, engine, parent, protocol):
-    room = parent / arm
-    audit = parent / f"audit-{arm}"
+    room = (parent / arm).resolve()
+    # Refuse to launch a solver if process inspection is unavailable.
+    if not process_executable(os.getpid()) or os.getpid() not in dict(working_directories()):
+        raise RuntimeError("Room process cleanup requires lsof and access to same-user process information.")
     prepare_room(case, arm, engine, room)
+    try:
+        run_solver(case, arm, engine, room, protocol)
+    finally:
+        reap_local_workers(room)
+
+
+def run_solver(case, arm, engine, room, protocol):
+    audit = room.parent / f"audit-{arm}"
     audit.mkdir()
     revision = None
     if arm != "direct":
