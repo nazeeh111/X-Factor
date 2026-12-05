@@ -6,7 +6,7 @@ COVERAGE = ("literature", "status", "overlap")
 SOURCE_FIELDS = ("url", "title", "version", "observation")
 TRIGGERS = {
     "moonshot": {"structural_bottleneck", "frontier_scale"},
-    "focused": {"falsifiable_subclaim"},
+    "focused": {"falsifiable_subclaim", "probe_refuted"},
 }
 
 
@@ -126,6 +126,12 @@ def current(state):
                 novelty[check["candidate"]] = check
                 if check["candidate"] == pending_novelty:
                     pending_novelty = None
+    requests = state.get("moonshot_requests", ())
+    if requests:
+        after = requests[-1]
+        if (pathway.get("attempt", 0) <= after <= len(state["history"])
+                and (after < len(state["history"]) or state["status"] == "active")):
+            pathway = {"mode": "moonshot", "origin": "operator", "after_attempt": after}
     return pathway, intake, pending_novelty, novelty
 
 
@@ -153,12 +159,26 @@ FOLLOW_UP = {
 }
 
 
+def describe_pathway(state, packet, pathway):
+    packet["pathway"] = pathway
+    if pathway.get("attempt") == len(state["history"]) and not packet.get("recheck_candidate"):
+        packet["guidance"] = "Test the recorded prediction: " + pathway["next_test"]
+    if pathway["mode"] == "moonshot":
+        packet["instructions"] += (
+            " Name the restriction shared by the tried approaches. Change the representation or mechanism"
+            " and test a small case where the predictions differ. If the probe fails, drop it; if it works,"
+            " check which part transfers to the original problem."
+        )
+    packet["instructions"] += (
+        " Optional pathway_change: to, trigger, rationale, next_test, evidence (attempts or assessed URLs)."
+        " Moonshot triggers: structural_bottleneck, frontier_scale. Focused: falsifiable_subclaim or probe_refuted."
+    )
+
+
 def describe(state, packet):
     pathway, intake, pending, novelty = current(state)
     phase = required(state, intake, pending)
-    packet["pathway"] = pathway
-    if pathway.get("attempt") == len(state["history"]):
-        packet["guidance"] = "Continue the recorded pathway decision. Evaluate its next test: " + pathway["next_test"]
+    describe_pathway(state, packet, pathway)
     packet["research_check"] = {
         "required": phase,
         "enforced_intake": state["config"].get("live_research") is True,
@@ -185,10 +205,6 @@ def describe(state, packet):
         )
     else:
         packet["instructions"] += " Before claiming novelty, request novelty_review with the exact candidate."
-    packet["instructions"] += (
-        " Optional pathway_change: to, trigger, rationale, next_test, evidence (attempts or assessed URLs)."
-        " Moonshot triggers: structural_bottleneck, frontier_scale. Focused: falsifiable_subclaim."
-    )
     locator = packet["objective"].strip()
     if is_source_url(locator):
         packet["research_check"]["objective_url"] = locator
@@ -205,7 +221,7 @@ def describe(state, packet):
         packet["instructions"] += " A tool request may precede intake."
         if state["config"].get("verifier"):
             packet["instructions"] += (
-                " A ready certificate may accompany completed intake if no pathway change or novelty review is pending."
+                " A ready certificate may accompany completed intake unless a novelty review is pending."
             )
 
 
@@ -247,10 +263,15 @@ def record(state, response, objective_url=None):
         if not isinstance(change, dict) or change.get("to") not in ("focused", "moonshot"):
             raise ValueError("pathway_change requires focused or moonshot")
         target = change["to"]
-        if target == pathway["mode"] or change.get("trigger") not in tuple(TRIGGERS[target]):
-            raise ValueError("pathway_change requires an alternate pathway and corresponding trigger")
+        revision = target == pathway["mode"]
+        if change.get("trigger") not in TRIGGERS[target] or (change["trigger"] == "probe_refuted" and pathway["mode"] != "moonshot"):
+            raise ValueError("Choose a trigger that explains this change of approach.")
+        if revision and ("attempt" not in pathway and "origin" not in pathway):
+            raise ValueError("A revision needs an existing pathway decision.")
         if not all(bounded_text(change.get(key)) for key in ("rationale", "next_test")):
             raise ValueError("pathway_change requires a rationale and concrete next_test")
+        if revision and change["next_test"].strip() == pathway.get("next_test", "").strip():
+            raise ValueError("A pathway revision needs a different next test.")
         evidence = change.get("evidence")
         urls = {source["url"] for item in (intake, check, *novelty.values()) if item
                 for source in item["sources"]}
@@ -259,13 +280,14 @@ def record(state, response, objective_url=None):
             or (isinstance(ref, str) and ref in urls) for ref in evidence
         ):
             raise ValueError("pathway_change requires references to recorded attempts or assessed sources")
-        last_switch = pathway.get("attempt", 0)
+        last_switch = pathway.get("attempt", pathway.get("after_attempt", 0))
         fresh_urls = {source["url"] for item in (intake, *novelty.values()) if item and item["attempt"] > last_switch
-                      for source in item["sources"]}
+                      for source in item["sources"] if source["url"] not in item.get("stale_sources", ())}
         if check:
-            fresh_urls.update(source["url"] for source in check["sources"])
+            fresh_urls.update(source["url"] for source in check["sources"] if source["url"] not in check.get("stale_sources", ()))
+        first_allowed = last_switch + (revision or change["trigger"] == "probe_refuted")
         if not any(
-            (type(ref) is int and ref >= last_switch) or (isinstance(ref, str) and ref in fresh_urls)
+            (type(ref) is int and ref >= first_allowed) or (isinstance(ref, str) and ref in fresh_urls)
             for ref in evidence
         ):
             raise ValueError("pathway_change requires evidence from the current or subsequent checkpoint")
@@ -278,7 +300,11 @@ def record(state, response, objective_url=None):
 
 def submission(state, packet, response, origin="model"):
     contract = packet.get("research_check")
-    if contract is None or origin == "established record":
+    if origin == "established record":
+        return {}, None
+    if contract is None:
+        if "pathway" in packet and "pathway_change" in response:
+            return record(state, {"pathway_change": response["pathway_change"]}), None
         return {}, None
     research = record(state, response, contract.get("objective_url"))
     check = research.get("assessment", {})
@@ -288,7 +314,7 @@ def submission(state, packet, response, origin="model"):
         if check.get("phase") != "intake":
             raise ValueError("submit the required intake research_check before exploration")
         if (state["config"].get("verifier") and response.get("certificate") is not None
-                and not research.get("pathway") and not research.get("novelty_review")
+                and not research.get("novelty_review")
                 and not contract.get("novelty_candidate")):
             return research, None
         return research, "Intake assessment recorded. Submit a candidate in a subsequent round."

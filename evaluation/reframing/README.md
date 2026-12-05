@@ -22,3 +22,5 @@ If the local Git history lacks either historical commit, supply the correspondin
 ```sh
 python3 -B evaluation/reframing/replay.py --baseline /path/to/released-checkout --evaluated /path/to/evaluated-checkout
 ```
+
+A [second experiment with circular calibration masks](ring-trial/README.md) compares direct and conditional guidance on the same reconstruction and measurement choice.

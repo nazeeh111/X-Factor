@@ -375,10 +375,15 @@ def render(state, check, exported_at, include_certificates=()):
             body.append(f'<p><a href="#attempt-{count}">Latest submitted attempt</a></p>')
     else:
         body.append("<p>No checker assessment has been committed.</p>")
+    pathway = xfactor.pathway_view(state, pathway)
     approach = e(pathway["mode"].capitalize())
     if pathway.get("attempt"):
         approach = f'<a href="#decision-{pathway["attempt"]}">{approach}</a>'
+    if pathway.get("origin") == "operator":
+        approach += " (requested by the operator)"
     body.append(f"<p>Research approach · {approach}</p>")
+    if pathway.get("needs_review"):
+        body.append(f"<p>{e(pathway['review_reason'])}</p>")
     if intake:
         validity = " · refresh due" if research_policy.intake_expired(intake) else ""
         body.append(

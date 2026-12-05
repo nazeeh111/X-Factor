@@ -127,8 +127,7 @@ class ResearchProtocol(unittest.TestCase):
         self.assertIn("required intake", denied.stderr)
         self.assertEqual(first, self.packet())
         pursue = self.change("moonshot", "structural_bottleneck", [SOURCE])
-        intake = self.submit(first, research_check=assessment(), pathway_change=pursue,
-                             certificate=42)
+        intake = self.submit(first, research_check=assessment(), pathway_change=pursue)
         self.assertEqual(json.loads(intake.stdout)["status"], "unresolved")
         self.engine("recheck", self.run, success=False)
         second = self.packet()
@@ -154,6 +153,44 @@ class ResearchProtocol(unittest.TestCase):
         report = self.engine("report", self.run).stdout
         self.assertIn("Model-reported novelty research assessment", report)
         self.assertIn("Exact candidate", report)
+
+    def test_ready_certificate_is_checked_even_when_the_method_changes_on_the_last_round(self):
+        self.start(steps=1)
+        reply = self.submit(self.packet(), research_check=assessment(), certificate=42,
+                            pathway_change=self.change("moonshot", "frontier_scale", [SOURCE]))
+        self.assertEqual(json.loads(reply.stdout)["status"], "verified")
+        state = json.loads((self.run / "state.json").read_bytes())
+        self.assertEqual(state["history"][0]["research"]["pathway"]["mode"], "moonshot")
+        self.assertEqual(len(state["history"]), 1)
+
+    def test_revise_probe_in_place_from_new_evidence(self):
+        self.start()
+        initial = self.change("moonshot", "structural_bottleneck", [SOURCE])
+        self.submit(self.packet(), research_check=assessment(), pathway_change=initial)
+        revised = dict(initial, next_test="Test whether the complementary counts separate the two cases.", evidence=[1])
+        self.submit(self.packet(), success=False, pathway_change=revised)
+        archive = assessment()
+        archive["sources"][0]["accessed_on"] = "2001-01-01"
+        self.submit(self.packet(), success=False, research_check=archive,
+                    pathway_change=dict(revised, evidence=[SOURCE]))
+        self.submit(self.packet(), certificate=13)
+        self.submit(self.packet(), success=False, pathway_change=dict(initial, evidence=[2]))
+        self.submit(self.packet(), pathway_change=dict(revised, evidence=[2]))
+        packet = self.packet()
+        self.assertEqual(packet["pathway"]["attempt"], 3)
+        self.assertEqual(packet["pathway"]["mode"], "moonshot")
+        self.assertIn(revised["next_test"], packet["guidance"])
+        self.assertEqual(json.loads(self.engine("progress", self.run).stdout)["next_action"], packet["guidance"])
+
+    def test_failed_probe_can_return_to_focused_research(self):
+        self.start()
+        self.submit(self.packet(), research_check=assessment(),
+                    pathway_change=self.change("moonshot", "structural_bottleneck", [SOURCE]))
+        self.submit(self.packet(), success=False, pathway_change=self.change("focused", "probe_refuted", [1]))
+        rejected = self.submit(self.packet(), certificate=13)
+        self.assertEqual(json.loads(rejected.stdout)["status"], "unresolved")
+        self.submit(self.packet(), pathway_change=self.change("focused", "probe_refuted", [2]))
+        self.assertEqual(self.packet()["pathway"]["mode"], "focused")
 
     def test_reopening_same_novelty_claim_requires_new_assessment(self):
         self.start()

@@ -13,6 +13,8 @@ https://github.com/nazeeh111/X-Factor
 
 Then ask a question in the same chat. For example, attach a paper and ask, “Can you reproduce Figure 2 from the parameters in the caption?” A bounded question can end with an answer and a working checker. For an investigation that spans sessions, ask the agent to **keep a research run**. You can return with new measurements and see how they change the earlier conclusion. [Project setup](docs/connect.md#set-up-x-factor-in-a-project) · [Resume from notes](docs/connect.md#continue-work-already-in-progress) · [Connect a model command](docs/connect.md#run-a-model-command)
 
+If work stalls, ask the agent to **try a moonshot**. It can test a different explanation or representation against a small case, then return to focused work within the same budget. Ask “Where did we leave off?” to recover the current evidence and next test. [Research controls](CLI.md)
+
 ## Learn alongside the research
 
 Choose **as we go** during setup and X Factor offers to open Study when the first verified finding is ready. The app comes with the local installation and follows the investigation in your browser. Open the exact evidence behind a finding, try an explanation in your own words, and return for practice. If you prefer **at the end**, Study waits for the closing result. You can also open it only when you ask. [Study guide](docs/learning.md)
