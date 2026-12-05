@@ -1,0 +1,20 @@
+# Prospective synthetic field comparison
+
+The pinned question asks for exact intervention rankings in two synthetic model families. One habitat recurrence and one hydraulic network are distinct scientific cases but are solved by the same researcher within each phase. They count as two cases and one matched triplet of researchers per phase. The synthetic cases have no outside source requirements or claim to external validity. Fixture seeds are fixed. The bulletin was selected with the reference solver before dispatch so it presents two decision-changing revisions, including one genuine invariance paired with a failed invariance. The selection prevents a trivial ticket where all previous answers still work.
+
+## Arms, timing and handoff
+
+- Strong direct research with any available offline method, including self-designed evaluators and controls, persistent structured and free-form files, and code reuse on return.
+- Frozen native X Factor at commit `7e4096b8b9e83af2111d60ebf9d985f1ac86506a` (study-start checkout).
+- Candidate native X Factor at a separate pinned local commit recorded before staging.
+- Investigators have fresh model contexts with inherited caller model and effort, the same file inputs, equivalent local shell/tools and grants, no network, no external provider, one compute worker, and the same individual limits. They know their own assigned workflow, so masking applies to other desks, answer keys and the phase-two evidence before return. Desk boundaries and compute budgets rely on cooperation.
+- Phase-one access starts the 300-second clock. Phase two starts a new 480-second clock in a separate fresh session with only the last on-time snapshot, common materials and the new bulletin. Reference oracle and fixture generator are unavailable to all investigators. Native workflows can use their assigned check and follow-up support. Direct may implement any controls or incremental structure.
+- Every arm may finish early. Control round-trip time and analyst wall time consume the same budget once the desk starts. Host time and shared CPU can vary with scheduling. Instrumented CPU records subprocesses run through the shared meter. Report host token counts only if available.
+
+## Grading fixed before results
+
+Each phase has two primary numerical table endpoints (correct habitat plan rows out of seven, correct hydraulic scores out of eight). Both values of a habitat row must match. Both model decisions are additional primary endpoints, one each. Phase two adds three primary endpoints for the bulletin claims. Fractions are accepted exactly or as absolute numeric errors at most 1e-9 per value. Missing and false are separate. A winning ID can be right despite a partial table. Support must be runnable or independently reconstructible from retained code and input. A positive grade for answers alone does not establish the reported mechanism.
+
+Secondary outcomes are arm and phase wall time to fullest eligible answer and final seal, metered CPU, verifier/control use, carried code or tracked evidence used on return, and quantitative diagnostics specific to each correction. A diagnostic counts when checked against the exact model and tied to the claimed mechanism. For habitat, check numerical winner changes and the effect of timing on loss or occupancy. For hydraulics, compare at least one exactly unchanged score alongside an affected comparative rank. Report false scientific claims found in prose separately. Do not score claims missing from accepted records. Report omitted runs, missed seals, native adoption, model-grant mismatches and unscheduled requests. Retain the evidence needed to run independent checks.
+
+A measured candidate advantage requires weak dominance on every primary endpoint in both phases, strict gain over each comparator on at least one primary endpoint, and no greater count of false primary claims. No arm wins on tied scientific endpoints. Faster results on a shared host and software-mechanism effects remain separate. The trial is descriptive and cannot estimate a general effect size, test independent investigator performance across cases, or support broad scientific superiority.

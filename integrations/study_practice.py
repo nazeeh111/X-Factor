@@ -49,12 +49,12 @@ def current_draft(drafts, key, expected):
     return draft if draft and all(draft[k] == value for k, value in expected.items()) else {}
 
 
-def update_draft(drafts, key, expected, form):
+def update_draft(drafts, key, expected, form, *, answer_limit=4000, number_limit=64):
     draft = current_draft(drafts, key, expected)
     if form.get("session") != expected["session"] or form.get("draft_revision", "") != draft.get("revision", ""):
         raise ValueError("A draft changed in another tab. Reopen this question to recover it.")
     answer, number = form.get("answer", ""), form.get("number", "")
-    if len(answer) > 4000 or len(number) > 64:
+    if len(answer) > answer_limit or len(number) > number_limit:
         raise ValueError("Drafts allow up to 4,000 reasoning characters and 64 numeric characters.")
     revision = token()
     # Retain an empty revision as a tombstone so late autosaves cannot restore discarded text.
@@ -66,9 +66,13 @@ def revision_key(key, focus):
     return f"{key}/revision/{focus}"
 
 
+def tutor_key(key):
+    return f"{key}/tutor"
+
+
 def discard_lesson(drafts, key):
     for slot in list(drafts):
-        if slot == key or slot.startswith(key + "/revision/"):
+        if slot in {key, tutor_key(key)} or slot.startswith(key + "/revision/"):
             drafts.pop(slot)
 
 

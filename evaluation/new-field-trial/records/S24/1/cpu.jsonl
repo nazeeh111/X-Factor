@@ -1,0 +1,7 @@
+{"command": ["python3", "audit.py"], "phase": 1, "wall": 0.0248, "user": 0.0191, "system": 0.0042, "code": 0}
+{"command": ["python3", "audit.py"], "phase": 1, "wall": 0.0388, "user": 0.0327, "system": 0.0045, "code": 0}
+{"command": ["python3", "audit.py"], "phase": 1, "wall": 0.0391, "user": 0.0329, "system": 0.0046, "code": 0}
+{"command": ["python3", "audit_check.py"], "phase": 1, "wall": 0.1936, "user": 0.187, "system": 0.0046, "code": 0}
+{"command": ["python3", "audit.py"], "phase": 1, "wall": 0.0381, "user": 0.0321, "system": 0.0045, "code": 0}
+{"command": ["python3", "engine/xfactor.py", "submit", "run", "submitted.json", "--next"], "phase": 1, "wall": 0.7195, "user": 0.6748, "system": 0.0391, "code": 0}
+{"command": ["python3", "audit_check.py"], "phase": 1, "wall": 0.2004, "user": 0.1931, "system": 0.0051, "code": 0}

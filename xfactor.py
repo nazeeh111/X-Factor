@@ -1079,7 +1079,7 @@ def prompt(root, state):
     recent, earlier, retained, progress, reframe, previous_decision = recorded
     refreshing = (outdated_packet(state, recorded) and not (root / "response.json").exists())
     scoped = claim_check_previews(root, state, snapshots)
-    if "amended_from" in state:
+    if "amended_from" in state and not state["history"]:
         from integrations.amendment import predecessor_finding
         if inherited := predecessor_finding(root, state):
             scoped["predecessor_finding"] = inherited
@@ -1155,6 +1155,11 @@ def prompt(root, state):
                                    "its earlier statement. Inspect the concern and equip an explicitly objective-scoped "
                                    "checker that tests the reconciled premises before reporting full resolution.")
     packet.update(progress)
+    if "checked_progress" in progress:
+        packet["instructions"] += (" If improving this metric serves the objective, compare a local change to the "
+                                   "checked witness with a different starting design. Save gains while time remains "
+                                   "and reproduce the strongest candidate. An optimality claim needs a matching "
+                                   "bound or exhaustive argument.")
     if policy := state.get("follow_up"):
         packet["follow_up"] = policy
         packet["instructions"] += " " + research_policy.FOLLOW_UP[policy]
@@ -1253,9 +1258,9 @@ def verify(state, response, *, apply_controls=True):
     check.pop("bound_verifier_sha256", None)
     check.pop("verifier_controls", None)
     suite = state["config"].get("verifier_controls")
-    if apply_controls and suite and check["status"] != "unresolved":
+    if apply_controls and suite:
         from integrations import check_controls
-        check = check_controls.before_accepting(state, check, suite, before, deadline)
+        check = check_controls.calibrate(state, check, suite, before, deadline)
     if (before and response.get("certificate") is not None and check["status"] != "unresolved"
             and "progress_metric" in check and checked_metric(check) is None):
         check["metric_warning"] = ("Invalid progress_metric. Use name, scope, direction (min or max) "

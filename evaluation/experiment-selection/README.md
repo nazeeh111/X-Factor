@@ -1,0 +1,21 @@
+# Experiment selection with limited measurements
+
+The bitmask prototype matched direct exact lookahead on the decision in all 14 fixture and budget combinations. Both matched the independently computed optimum and its first-experiment tie break. Greedy immediate splitting also attained the optimal worst-case remaining class count in all 14 combinations. The held-out timing gains were less than half a millisecond each and missed both frozen acceptance thresholds. The prototype remains in this evaluation.
+
+| Fixture | Role | Hypotheses → distinguishable classes | Experiments | Worst remaining classes by budget, starting at 0 | Minimum budget to identify the class | Direct median | Aid median |
+| --- | --- | ---: | ---: | --- | ---: | ---: | ---: |
+| Resistance ladder | Development | 27 → 27 | 6 | 27, 7, 3, 1 | 3 | 0.177 ms | 0.121 ms |
+| Counterfeit weight | Held out | 14 → 14 | 196 | 14, 6, 2, 1 | 3 | 1.480 ms | 1.046 ms |
+| Spring calibration | Held out | 20 → 11 | 9 | 11, 5, 3, 1, 1, 1 | 3 | 0.153 ms | 0.105 ms |
+
+The aid was faster in all seven pairs per fixture. Held-out median speedups were 1.42× and 1.46×. Each repetition solves all budgets for one fixture with a fresh solver, including equivalence grouping and solver setup. The acceptance criterion was at least 2× and at least 100 ms on both held-out fixtures.
+
+The exact policies can recommend different experiments from greedy even when both leave the same worst-case ambiguity. With three measurements available for the resistance ladder, the exact policies start at the first resistor and greedy starts with total resistance. With three available for the spring, the exact policies start at displacement −0.5 and greedy starts at 0. Every method resolves the distinguishable spring class within three measurements at a budget of three. At budgets of four and five, the exact policies can use all four or five, while greedy still needs at most three. The primary objective minimizes worst remaining classes at the chosen budget. An experiment earlier in the fixture order wins any tie, even when a later experiment would finish sooner. A caller minimizing guaranteed measurement count can use the exact policy at the smallest budget that achieves one class. The spring's direction-only sensor collapses twenty parameter combinations into eleven distinguishable classes, so a class-level success can still leave slope or preload unresolved.
+
+## Replay and scope
+
+Run `python3 evaluation/experiment-selection/run.py` from the repository root. The runner independently groups hypotheses by column intersections for the oracle, checks the first recommended exact experiment, and replays every reachable policy branch using original predictions. [Recorded results](results.json) include all measurement budgets, actual maximum depths, and individual timings. Experiment and hypothesis indices are zero-based in the fixture generator's order. The [frozen protocol](protocol.md) was committed before measurement.
+
+The minimax recurrence is exact for finite deterministic tables with unit measurement cost. After a response, the state is exactly the subset of classes predicting that response. A non-splitting test spends budget without changing the subset. By induction on the remaining budget, minimizing the largest value of any feasible child gives the optimal worst leaf. The response-arity bound follows because a policy of depth `b` has at most `r^b` leaves when no experiment has more than `r` responses. The bitmask prototype also skips experiments with identical unordered child subsets because they induce the same successor problems. The independent oracle instead asks whether there exists a first test whose every outcome admits a policy within a fixed leaf-size threshold.
+
+These are simulated calibrations from specified response models. The study includes no investigator comparison or laboratory measurement. For a future integration decision, a discriminating check would pin a real laboratory decision with a fixed measurement budget where the local split and a globally optimal policy differ, then give fresh blinded investigators the same candidate predictions and time budget to test whether the aid improves the decision or reduces practical effort against direct lookahead.

@@ -1,5 +1,7 @@
 # Research benchmarks
 
+[Two corrected scientific models](new-field-trial/README.md) compares strong direct research with frozen and revised X Factor after an interruption. All six sessions reproduced their scientific results. The release candidate produced the earliest complete return checkpoint and took the longest to finish both reports. [Measurement selection](experiment-selection/README.md) compares a new lookahead implementation against direct exact search, simple splitting and an independent oracle across 14 cases.
+
 Compare the verified result first. The frontier trials below separate new bounds from previously known results. The recovery trials check what a second researcher can reproduce.
 
 In the [matched release study](release-study/README.md), six fresh investigators all recovered the same optimal survey design value and exact corrected calibration census. A second independent enumerator checked both endpoints. The timing table separates the first complete scientific answer from the final evidence package.

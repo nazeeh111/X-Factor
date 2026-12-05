@@ -13,6 +13,8 @@ from urllib.error import URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
+from host_tutor_probe import CASES
+
 
 ROOT = Path(__file__).resolve().parents[2]
 EXAMPLE = ROOT / "examples" / "plug-in"
@@ -166,6 +168,43 @@ def visit(base, folder, browser, *, transfer=False):
             else:
                 raise AssertionError("The recovered revision did not reach its focused comparison")
             print("Chrome restored the tutor draft for its specific reasoning focus and submitted the revision.")
+            command(path + "/window/rect", {"width": 390, "height": 850})
+            question = next(iter(CASES))
+            script(f"const a=document.querySelector('#tutor-question');a.value={json.dumps(question)};"
+                   "document.querySelector('#tutor-field').value='/labels';"
+                   "a.dispatchEvent(new Event('input', {bubbles:true}));"
+                   "document.querySelector('nav a[href=history]').click()")
+            wait_for('nav a[href="history"][aria-current="page"]')
+            command(path + "/url", {"url": base + "study/2"})
+            assert script("return document.querySelector('#tutor-question').value") == question
+            assert script("return document.querySelector('#tutor-field').value") == "/labels"
+            script("document.querySelector('#tutor-question').form.querySelector('[data-discard]').click()")
+            for _ in range(50):
+                if script("return document.querySelector('#tutor-question').form"
+                          ".querySelector('[role=status]').textContent") == "Draft discarded.":
+                    break
+                time.sleep(.1)
+            else:
+                raise AssertionError("Tutor draft discard did not reach its saved state")
+            command(path + "/url", {"url": base + "study/2"})
+            assert script("return document.querySelector('#tutor-question').value") == ""
+            script(f"const a=document.querySelector('#tutor-question');a.value={json.dumps(question)};"
+                   "document.querySelector('#tutor-field').value='/labels';a.form.requestSubmit()")
+            wait_for('input[name="send"]')
+            assert script("return document.querySelector('h1').textContent") == "Review what the tutor receives"
+            packet = json.loads(script("return document.querySelector('pre').textContent"))
+            assert packet["question"] == question and packet["certificate_value"]["T"] == 7
+            assert "upper bound only" not in json.dumps(packet)
+            assert script("return document.documentElement.scrollWidth <= innerWidth"), "Preview overflow"
+            script("document.querySelector('form[action=\"tutor/2\"] button').click()")
+            wait_for('#tutor-question')
+            assert CASES[question][2] in script("return document.querySelector('main').textContent")
+            assert script("return document.querySelector('#tutor-question').value") == ""
+            script("document.querySelector('a[href*=\"field=%2Flabels&\"]').click()")
+            wait_for("#field pre")
+            assert json.loads(script("return document.querySelector('#field pre').textContent"))["S"] == 0
+            print("Chrome recovered and discarded a private tutor draft, then consented once and displayed the "
+                  "model-authored reply with its exact certificate field.")
         finally:
             command(path, method="DELETE")
     finally:
@@ -190,7 +229,10 @@ def main():
         for transfer in (False, True):
             if transfer:
                 seed_delayed_practice(run)
-            server = subprocess.Popen([ROOT / "research", "--study", run], stdout=subprocess.PIPE, text=True)
+            command = [ROOT / "research", "--study", run]
+            if not transfer:
+                command.extend(["--tutor-command", sys.executable, Path(__file__).with_name("host_tutor_probe.py")])
+            server = subprocess.Popen(command, stdout=subprocess.PIPE, text=True)
             try:
                 base = server.stdout.readline().removeprefix("Open ").strip()
                 assert urlsplit(base).hostname == "127.0.0.1", "Study launcher did not return its loopback address"

@@ -46,11 +46,13 @@ def matches(case, check):
             ("expected_claim" not in case or check.get("verified_claim") == case["expected_claim"]))
 
 
-def before_accepting(state, check, filename, snapshot, deadline):
-    """Challenge the same checker on explicitly registered examples before promoting a finding."""
+def calibrate(state, check, filename, snapshot, deadline):
+    """Calibrate verdicts and rejection diagnostics against the explicitly registered examples."""
     path = xfactor.verification_root(state) / filename
     with path.open("rb") as source:
         data = source.read(xfactor.LIMIT + 1)
+    if len(data) > xfactor.LIMIT:
+        raise ValueError("verifier_controls must fit within 1 MiB")
     if hashlib.sha256(data).hexdigest() != snapshot[filename]:
         raise ValueError("registered control suite changed during verification")
     cases = controls(xfactor.parse(data))

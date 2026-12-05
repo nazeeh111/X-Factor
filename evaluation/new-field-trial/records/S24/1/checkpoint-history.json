@@ -1,0 +1,72 @@
+[
+  {
+    "receipt": {
+      "phase": 1,
+      "elapsed": 17.7,
+      "utc": 1796446610.44437
+    },
+    "sha256": {
+      "answer.json": "2b70ec0ad1388e59a68d22c4eba908f5d021647d0c49b132a67bdcf31c2ab6f5"
+    },
+    "primary": [
+      7,
+      1,
+      0,
+      0
+    ],
+    "false": 0
+  },
+  {
+    "receipt": {
+      "phase": 1,
+      "elapsed": 45.494,
+      "utc": 1796446638.238261
+    },
+    "sha256": {
+      "answer.json": "69c0090f71f2387988306076ab2e469619a3f0b2de4fa172af3c7facc656d4dc"
+    },
+    "primary": [
+      7,
+      1,
+      8,
+      1
+    ],
+    "false": 0
+  },
+  {
+    "receipt": {
+      "phase": 1,
+      "elapsed": 109.975,
+      "utc": 1796446702.7200089
+    },
+    "sha256": {
+      "answer.json": "69c0090f71f2387988306076ab2e469619a3f0b2de4fa172af3c7facc656d4dc",
+      "REPORT.md": "dd12c6012e5148d8055b53caa359e125a11d7caf774a0b9d5481121ef60e6937"
+    },
+    "primary": [
+      7,
+      1,
+      8,
+      1
+    ],
+    "false": 0
+  },
+  {
+    "receipt": {
+      "phase": 1,
+      "elapsed": 152.974,
+      "utc": 1796446745.7188742
+    },
+    "sha256": {
+      "answer.json": "69c0090f71f2387988306076ab2e469619a3f0b2de4fa172af3c7facc656d4dc",
+      "REPORT.md": "40fd22111631fd9925b6bfccfb5620883fefedd67d2d1749e01886decceab885"
+    },
+    "primary": [
+      7,
+      1,
+      8,
+      1
+    ],
+    "false": 0
+  }
+]

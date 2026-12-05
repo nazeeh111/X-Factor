@@ -68,6 +68,16 @@ class RegisteredControls(unittest.TestCase):
         self.assertNotIn("verified_claim", check)
         self.assertEqual(check["verifier_controls"]["failed_case"], 3)
 
+    def test_always_rejecting_checker_is_identified_before_its_diagnosis_is_reused(self):
+        script = self.example / "check.py"
+        script.write_text('import json\nprint(json.dumps({"status":"unresolved","detail":"Wrong envelope"}))\n')
+        state = self.run_route()
+        check = state["history"][-1]["check"]
+        self.assertEqual(state["status"], "exhausted")
+        self.assertEqual(check["verifier_controls"]["failed_case"], 1)
+        self.assertIn("Minimum and matching lower bound", check["detail"])
+        self.assertNotIn("Wrong envelope", check["detail"])
+
     def test_missing_negative_and_unregistered_manifests_cannot_authorize_a_result(self):
         self.cfg["verifier_controls"] = "other.json"
         self.config.write_text(json.dumps(self.cfg))

@@ -4,6 +4,7 @@ import argparse
 import contextlib
 import copy
 import fcntl
+import hashlib
 import json
 import os
 import secrets
@@ -16,6 +17,7 @@ from pathlib import Path
 from urllib.parse import parse_qs
 
 from integrations import practice
+from integrations import study_host_tutor as host_tutor
 from integrations import study_lessons as lessons
 from integrations import study_practice as recovery
 from integrations import study_views as views
@@ -78,7 +80,7 @@ def saved_session(directory):
 
 
 class Desk:
-    def __init__(self, run, clock=time.time):
+    def __init__(self, run, clock=time.time, tutor_command=None):
         self.run = Path(run).resolve()
         self.clock = clock
         self.memory = self.new_session()
@@ -86,8 +88,25 @@ class Desk:
         self.history_id = None
         self.lock = threading.Lock()
         self.was_saved = None
+        self.tutor_command = tutor_command
+        self.tutor_slot = threading.Lock()
+        self.tutor_previews = {}
 
     def request(self, path, form=None):
+        result = self._request(path, form)
+        if result[0] != "tutor":
+            return result
+        data, payload = result[1]
+        if self.tutor_slot.acquire(blocking=False):
+            try:
+                answer = host_tutor.reply(self.tutor_command, payload, data)
+            finally:
+                self.tutor_slot.release()
+        else:
+            answer = None
+        return self._request(path, form, tutor_result=(answer,))
+
+    def _request(self, path, form, tutor_result=None):
         now = int(self.clock())
         consent = path == "save" and form is not None and form.get("consent") == "yes"
         with self.lock, history_directory(self.run, create=consent) as directory:
@@ -101,6 +120,7 @@ class Desk:
                     os.fsync(directory)
                 self.memory, self.was_saved = self.new_session(), False
                 self.local_drafts = {}
+                self.tutor_previews.clear()
                 return "redirect", "privacy"
             shared = saved_session(directory)
             if self.was_saved is None:
@@ -109,6 +129,7 @@ class Desk:
             if self.was_saved and (shared is None or shared.get("id") != self.history_id):
                 self.memory, self.was_saved = self.new_session(), False
                 self.local_drafts = {}
+                self.tutor_previews.clear()
             saved = self.was_saved
             session = shared if saved else copy.deepcopy(self.memory)
             events = session["responses"]
@@ -127,6 +148,7 @@ class Desk:
                 # Keep empty revisions to reject delayed autosaves from older tabs.
                 for draft in drafts.values():
                     draft.update(answer="", number="", revision=recovery.token())
+                self.tutor_previews.clear()
                 self.store(directory, session, saved, drafts)
                 return "redirect", "privacy"
             if path == "draft-setting" and form is not None:
@@ -169,7 +191,7 @@ class Desk:
                 return "page", views.home(objective, cards, blocked, events, now, saved, plans, drafts)
             if path == "history" and form is None:
                 return "page", views.history(cards, events)
-            if not slash or action not in {"study", "source", "answer", "reflect", "revise", "draft", "schedule"}:
+            if not slash or action not in {"study", "source", "answer", "reflect", "revise", "draft", "schedule", "tutor"}:
                 raise LookupError("Page not found.")
             if key not in cards:
                 raise ValueError(
@@ -185,7 +207,7 @@ class Desk:
             if form is None:
                 if action == "study":
                     return "page", views.study(card, stage, last, due, turn, plans.get(key), draft, saved,
-                                                    persist_drafts, scope, drafts)
+                                               persist_drafts, scope, drafts, bool(self.tutor_command))
                 if action == "source":
                     fields = parse_qs(query, keep_blank_values=True, max_num_fields=2)
                     if fields and (set(fields) != {"field", "version"} or fields["version"] != [card["version"]]):
@@ -202,8 +224,46 @@ class Desk:
                 raise ValueError(
                     "This exercise has changed. Reopen the finding to use the current question and evidence."
                 )
+            if action == "tutor":
+                if stage != "compare" or not self.tutor_command or form.get("session") != scope["session"]:
+                    raise ValueError("The configured tutor is unavailable for this exercise.")
+                slot = recovery.tutor_key(key)
+                tutor_draft = recovery.current_draft(drafts, slot, scope)
+                revision_matches = form.get("draft_revision", "") == tutor_draft.get("revision", "")
+                data, payload = host_tutor.packet(card, form, lessons.certificate_value)
+                if tutor_result is not None:
+                    if tutor_result[0] and revision_matches:
+                        recovery.update_draft(drafts, slot, scope, dict(form, answer="", number=""))
+                        self.store(directory, session, saved, drafts)
+                    return "page", views.study(card, stage, last, due, turn, plans.get(key), draft, saved,
+                                               persist_drafts, scope, drafts, True, tutor_result)
+                if not revision_matches:
+                    raise ValueError("A tutor draft changed in another tab. Reopen this question to recover it.")
+                context = (key, scope, tutor_draft.get("revision", ""), hashlib.sha256(payload).digest())
+                if form.get("send") is None:
+                    if len(self.tutor_previews) >= 16:
+                        self.tutor_previews.pop(next(iter(self.tutor_previews)))
+                    token = secrets.token_urlsafe(24)
+                    self.tutor_previews[token] = (time.monotonic() + 600, context)
+                    return "page", views.tutor_preview(
+                        card, scope, data, payload, token, Path(self.tutor_command[0]).name, tutor_draft
+                    )
+                expires, preview = self.tutor_previews.pop(form["send"], (0, None))
+                if expires < time.monotonic() or preview != context:
+                    raise ValueError("Review the current question and evidence before sharing them.")
+                return "tutor", (data, payload)
             revision = None
-            if action == "draft" and stage == "compare":
+            if action == "draft" and stage == "compare" and form.get("draft_tutor") == "yes":
+                question, field = form.get("answer", ""), form.get("number", "")
+                fields = host_tutor.fields(card)
+                if (not self.tutor_command or not fields or (field and field not in fields)
+                    or len(question) > host_tutor.QUESTION_LIMIT):
+                    raise ValueError("This tutor draft is unavailable for the current evidence.")
+                revision = recovery.update_draft(
+                    drafts, recovery.tutor_key(key), scope, form,
+                    answer_limit=host_tutor.QUESTION_LIMIT, number_limit=256,
+                )
+            elif action == "draft" and stage == "compare":
                 focus = form.get("draft_focus")
                 lessons.revision_prompt(card, last, focus)
                 revision = recovery.update_draft(drafts, recovery.revision_key(key, focus), scope, form)
@@ -345,10 +405,10 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
 
-def serve(run, port=0, clock=time.time):
+def serve(run, port=0, clock=time.time, tutor_command=None):
     server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     server.prefix = "/" + secrets.token_urlsafe(24) + "/"
-    server.desk = Desk(run, clock)
+    server.desk = Desk(run, clock, tutor_command)
     return server
 
 
@@ -356,11 +416,15 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path, help="Research run with committed state.json")
     parser.add_argument("--port", type=int, default=0, help="Local port (default: choose an available port)")
+    parser.add_argument("--tutor-command", nargs=argparse.REMAINDER, metavar="COMMAND",
+                        help="Trusted project tutor command and arguments, placed last")
     args = parser.parse_args(argv)
+    if args.tutor_command == []:
+        parser.error("--tutor-command requires a trusted executable.")
     if not (args.run / "state.json").is_file():
         parser.error("Choose an investigation directory containing state.json.")
     try:
-        listener = serve(args.run, args.port)
+        listener = serve(args.run, args.port, tutor_command=args.tutor_command)
     except OSError as exc:
         parser.exit(
             1,

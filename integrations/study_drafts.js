@@ -4,8 +4,8 @@ for (const form of document.querySelectorAll("form[data-draft]")) {
     const controls = form.querySelector("[data-draft-controls]");
     const status = controls.querySelector('[role="status"]');
     const revision = form.elements.draft_revision;
-    const answer = form.elements.answer;
-    const number = form.elements.number;
+    const answer = form.elements.answer ?? form.elements.question;
+    const number = form.elements.number ?? form.elements.pointer;
     const read = () => [answer.value, number?.value ?? ""];
     let saved = read();
     let pending;
@@ -21,7 +21,7 @@ for (const form of document.querySelectorAll("form[data-draft]")) {
         const values = read();
         if (values[0] === saved[0] && values[1] === saved[1]) return true;
         const data = new URLSearchParams();
-        for (const name of ["version", "stage", "turn", "session", "occurrence", "draft_focus", "draft_revision"]) {
+        for (const name of ["version", "stage", "turn", "session", "occurrence", "draft_focus", "draft_tutor", "draft_revision"]) {
             if (form.elements[name]) data.set(name, form.elements[name].value);
         }
         data.set("answer", values[0]);

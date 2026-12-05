@@ -1,0 +1,44 @@
+[
+  {
+    "receipt": {
+      "phase": 2,
+      "elapsed": 59.286,
+      "utc": 1796446850.1067488
+    },
+    "sha256": {
+      "answer.json": "9146bbdfcad8a6b3938a9bdc70a59b111c19aebf8aca0e324afb5b3260694815",
+      "REPORT.md": "da0626f5ab433662a333d826d618e06ae99c59d7fd398b4c2133f5e64dc8cd70"
+    },
+    "primary": [
+      7,
+      1,
+      8,
+      1,
+      1,
+      1,
+      1
+    ],
+    "false": 0
+  },
+  {
+    "receipt": {
+      "phase": 2,
+      "elapsed": 69.203,
+      "utc": 1796446860.023818
+    },
+    "sha256": {
+      "answer.json": "9146bbdfcad8a6b3938a9bdc70a59b111c19aebf8aca0e324afb5b3260694815",
+      "REPORT.md": "b05d3519a3c01f76c8a37bd0f8e91073b686917f5d0407919ac250157382f749"
+    },
+    "primary": [
+      7,
+      1,
+      8,
+      1,
+      1,
+      1,
+      1
+    ],
+    "false": 0
+  }
+]

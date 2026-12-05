@@ -1,0 +1,8 @@
+{
+  "request_id": "84d0bc6b7f284bc0b9add25a78ca7fac-3",
+  "strategy": "Recompute both versions exactly with independent state propagation and zero-flux checks.",
+  "claim": "Under the bulletin, H0 replaces H4 and Q3 replaces Q6. Q6 has exactly the same per-target pressures and score but drops from rank 1 to 6.",
+  "certificate": {"answer": "answer.json", "replay": "revise.py", "diagnostics": "revised-diagnostics.txt", "explanation": "REPORT.md"},
+  "sources": ["BRIEF.md", "BULLETIN.md", "habitat.json", "hydraulic.json", "phase1-answer.json"],
+  "next_action": "Complete; all revised inputs and claimed invariances checked."
+}

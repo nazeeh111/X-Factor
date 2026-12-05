@@ -4,7 +4,7 @@ import json
 from html import escape
 from urllib.parse import quote
 
-from integrations import learning, study_tutor
+from integrations import learning, study_host_tutor, study_tutor
 from integrations import study_lessons as lessons
 from integrations import study_practice as recovery
 
@@ -171,14 +171,14 @@ def quantity_figure(card, item):
             f'<caption>{h(caption)} ({h(unit)})</caption><tbody>{bars}</tbody></table></details>')
 
 
-def draft_form(key, action, hidden, controls, draft, persist_drafts):
+def draft_form(key, action, hidden, controls, draft, persist_drafts, writing="Unsubmitted answers"):
     lifetime = "on this device" if persist_drafts else "while this local server runs"
     message = "Draft recovered" if draft.get("answer") or draft.get("number") else "No draft yet"
     return (
         f'<form method="post" action="{h(action)}/{h(key)}" data-draft="draft/{h(key)}" autocomplete="off">'
         + hidden + controls
         + f'<input type="hidden" name="draft_revision" value="{h(draft.get("revision", ""))}">'
-        f'<div hidden data-draft-controls><p>Unsubmitted answers are autosaved {lifetime}. '
+        f'<div hidden data-draft-controls><p>{writing} are autosaved {lifetime}. '
         f'<span role="status">{message}.</span></p>'
         '<button type="button" data-discard>Discard draft</button></div></form>'
     )
@@ -236,7 +236,60 @@ def plan_controls(key, hidden, plan, current):
     ) + (form("cancel/" + key, revision + button("Cancel repeat practice", "secondary")) if current else "") + "</section>"
 
 
-def study(card, stage, last, due, turn, plan, draft, saved, persist_drafts, scope, drafts):
+def tutor_preview(card, scope, data, payload, token, program, draft):
+    key = card["key"]
+    hidden = guard(card["version"], scope["turn"], scope["stage"])
+    hidden += "".join(f'<input type="hidden" name="{name}" value="{h(value)}">'
+                      for name, value in (("session", scope["session"]), ("send", token),
+                                          ("pointer", data["certificate_pointer"]),
+                                          ("draft_revision", draft.get("revision", ""))))
+    title = "Review what the tutor receives"
+    content = (link("study/" + key, "Back to comparison", "back")
+               + f'<h1>{title}</h1><p>Send the text below once to <code>{h(program)}</code>. '
+               'The configured command may use an external service. Continue only if you want to share these details.</p>'
+               + f'<pre class="answer">{h(payload.decode())}</pre>'
+               + form("tutor/" + key, hidden
+                      + f'<textarea name="question" hidden>{h(data["question"])}</textarea>'
+                      + button("Send these details once")))
+    return title, content, "desk"
+
+
+def host_tutor_panel(card, hidden, result, draft, persist_drafts):
+    fields = study_host_tutor.fields(card)
+    if not fields:
+        return ""
+    key = card["key"]
+    content = '<section class="panel"><h2>Ask the configured tutor</h2>'
+    if result is not None:
+        answer = result[0]
+        if answer:
+            field = answer["certificate_pointer"]
+            target = "source/" + key + "?field=" + quote(field, safe="") + "&version=" + card["version"] + "#field"
+            content += ('<h3>Tutor reply</h3><p>Compare this explanation with the checked record.</p>'
+                        + '<p class="answer">' + h(answer["explanation"]) + '</p><p>'
+                        + link(target, "Inspect certificate field " + field) + '</p><h3>Check your understanding</h3>'
+                        + '<p class="answer">' + h(answer["check_question"]) + '</p>')
+        else:
+            content += '<p role="status">The tutor could not reply. Try again or use the worked comparison.</p>'
+    options = "".join(f'<option value="{h(field)}"'
+                      + (' selected' if field == draft.get("number") else '')
+                      + f'>{h(field)}</option>' for field in fields)
+    controls = (f'<label for="tutor-question">Your question</label><textarea id="tutor-question" name="question" '
+                f'rows="3" maxlength="{study_host_tutor.QUESTION_LIMIT}" required>{h(draft.get("answer", ""))}</textarea>'
+                '<label for="tutor-field">Certificate field to share</label>'
+                '<select id="tutor-field" name="pointer" required><option value="">Choose a field</option>'
+                + options + '</select>' + button("Review what to share", "secondary"))
+    content += (
+        '<p>Your submitted reasoning stays here. You can choose what to share with the tutor.</p>'
+        + draft_form(key, "tutor", hidden + '<input type="hidden" name="draft_tutor" value="yes">',
+                     controls, draft, persist_drafts, writing="Unsubmitted tutor questions")
+        + '</section>'
+    )
+    return content
+
+
+def study(card, stage, last, due, turn, plan, draft, saved, persist_drafts, scope, drafts,
+          configured_tutor=False, tutor_result=None):
     title = NAMES[stage]
     key = card["key"]
     content = (
@@ -287,6 +340,9 @@ def study(card, stage, last, due, turn, plan, draft, saved, persist_drafts, scop
             content += '<section class="panel"><h2>Worked comparison</h2><p>' + h(worked) + "</p></section></div>"
         content += tutor_feedback(card, last, item if last["stage"] == "followup" else None,
                                   hidden, persist_drafts, scope, drafts)
+        if configured_tutor:
+            tutor_draft = recovery.current_draft(drafts, recovery.tutor_key(key), scope)
+            content += host_tutor_panel(card, hidden, tutor_result, tutor_draft, persist_drafts)
         if "numeric_match" in last:
             match = "matches" if last["numeric_match"] else "differs from"
             # Earlier study records stored the route time under a unit-specific field.
