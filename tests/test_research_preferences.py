@@ -82,6 +82,18 @@ class ResearchPreferences(unittest.TestCase):
             self.assertEqual((check["status"], check["verifier_scope"]), ("verified", "claim"))
             self.assertEqual(json.loads(self.cli("xfactor.py", "status", run).stdout)["status"], "active")
 
+    def test_run_override_can_use_sources_authorized_by_the_supplied_config(self):
+        source = self.project / "shared"
+        source.mkdir()
+        config = self.project / "custom.json"
+        config.write_text(json.dumps({"knowledge": "authorized", "knowledge_projects": [str(source)]}))
+        run = self.project / "run"
+        self.cli("research", "--native", "--config", config, "--knowledge", "authorized", "--run", run,
+                 "Check a previous project measurement.")
+        saved = json.loads((run / "state.json").read_text())["config"]
+        self.assertEqual(saved["knowledge_projects"], [str(source)])
+        self.assertEqual(saved["knowledge"], "authorized")
+
     def test_native_and_command_respect_the_configured_limits(self):
         worker = self.project / "respond.py"
         worker.write_text("import json,sys\nfrom pathlib import Path\n"

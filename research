@@ -175,11 +175,9 @@ def main():
     knowledge = a.knowledge or preferences.get("knowledge")
     projects = preferences.get("knowledge_projects", []) if knowledge == "authorized" else []
     if a.knowledge_project:
-        if knowledge != "authorized":
+        if knowledge in ("isolated", "project"):
             p.error("--knowledge-project requires authorized knowledge.")
         projects = authorize_projects(project, a.knowledge_project)
-    if knowledge == "authorized" and not projects:
-        p.error("Authorized knowledge needs at least one --knowledge-project directory.")
     generated_config = None
     if not config:
         run.mkdir(parents=True, exist_ok=True)
