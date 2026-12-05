@@ -1,6 +1,6 @@
 # Design decisions
 
-X Factor gives the host model a durable investigation record. It retains the exact objective, alternatives, sources, observations, and checker findings. The host supplies the model, tools, and domain judgment. The engine handles checkpoints, structured requests, declared evidence hashes, and replay. [Engine contract](../CLI.md) · [Benchmark evidence](../evaluation/README.md)
+The host model investigates the question with the tools and permissions already available in the project. A bounded task can finish in one session with a solver and an independent check. When an investigation needs continuity, the engine keeps the objective, attempts, observations, evidence hashes and checker findings together for the next session. [Engine contract](../CLI.md) · [Research archive](../evaluation/README.md)
 
 ## Which mechanisms earn their cost?
 

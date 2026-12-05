@@ -36,7 +36,7 @@ Replace the example command and files with your project's trusted tools. A model
 
 The verifier receives the original objective and response and returns a JSON object with `status` and `detail`. Use `verified` only when the certificate establishes the required claim. Use `partial`, `conditional` or `unresolved` for the corresponding limits. Include a precise `verified_claim` when available. The report distinguishes the checker finding from model prose. Commands run with the caller's permissions. Choose side-effect-free verifiers and retry-safe capabilities.
 
-Use `--mailbox DIR` when the host exchanges requests and replies through files. [Mailbox adapter](integrations/mailbox.py)
+Use `--mailbox DIR` when the host exchanges requests and replies through files. To start with an existing checker, run `./research --mailbox exchange --config checker.json --goal-file objective.txt --run research-runs/first`. Supply a checker-only config. The model transport comes from the command line, while evidence paths and the checker keep their configured working directory. The responder reads a pending request, echoes its request ID and posts the reply using `python3 integrations/mailbox.py answer exchange` on standard input. [Mailbox adapter](integrations/mailbox.py)
 
 When a primary verifier can score feasible candidates in exact integer or rational units, it can include an optional `progress_metric` in its verdict:
 
@@ -121,7 +121,7 @@ Reopening a pending question uses no model rounds. The engine saves the selectio
 
 ## Learning and proof simplification
 
-The first interactive project run asks when to explain and when to involve you, then saves both choices. A native host asks in chat. The terminal accepts a number or a displayed choice. A saved profile is reused on later runs. Explicit flags select a one-run override; unattended runs use saved choices or default to results only and independent work. Resume uses the investigation’s own settings. To change them for that investigation, use `./research --resume RUN --learning both` or `--involvement updates`.
+The first interactive project run asks when to explain and when to involve you, then saves both choices. For a learner, setup also offers to open the included local Study app when the first suitable verified finding is ready. End-only learning waits for the closing checkpoint. Set this project choice with `./research --setup --study-open auto` or `manual`. A native host asks in chat. The terminal accepts a number or a displayed choice. A saved profile is reused on later runs. Explicit flags select a one-run override; unattended runs use saved choices or default to results only and independent work. Resume uses the investigation’s own settings. To change them for that investigation, use `./research --resume RUN --learning both` or `--involvement updates`.
 
 ```sh
 ./research --goal-file objective.md --learning end --run research-runs/study

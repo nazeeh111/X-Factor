@@ -201,6 +201,10 @@ def start(args, root):
     knowledge.configure(cfg, args, root)
     if getattr(args, "native", False) and (cfg.get("model") or "prompt_model" in cfg):
         raise ValueError("--native requires a configuration without a model or prompt_model command")
+    if args.packet_model is not None:
+        if cfg.get("model") or "prompt_model" in cfg:
+            raise ValueError("This config already chooses a model transport. Omit --mailbox or --codex, or use a checker-only config.")
+        cfg["model"] = json.loads(args.packet_model)
     if args.prompt_model is not None:
         cfg.pop("model", None)
         cfg.pop("prompt_workdir", None)
@@ -1113,6 +1117,7 @@ def prompt(root, state):
     history = state["history"]
     if state["pending"] and not refreshing:
         packet = dict(state["pending"], **scoped)
+        packet["remaining"] = state["steps"] - len(history)
         if "predecessor_finding" not in scoped:
             packet.pop("predecessor_finding", None)
         if "prior_recheck" not in scoped:
@@ -1581,9 +1586,23 @@ def submit(root, state, reply, origin="host submission"):
     return check
 
 
+def maybe_open_study(root, state):
+    mode = learning.mode(state)
+    if not state["history"] or mode == "off" or state["status"] == "cancelled":
+        return
+    if mode == "end" and state["status"] not in {"verified", "exhausted"}:
+        return
+    try:
+        from integrations.study_launcher import schedule
+        schedule(root, state)
+    except (OSError, ValueError, LookupError, subprocess.SubprocessError) as exc:
+        print(f"Study could not open: {exc}", file=sys.stderr)
+
+
 def show_lesson(root, state, kind, *, stop=None):
     enabled = learning.during(state) if kind == "milestone" else learning.at_end(state)
     if enabled:
+        maybe_open_study(root, state)
         try:
             print(learning.lesson(root, state, latest_check(state), kind=kind, stop=stop),
                   file=sys.stderr, flush=True)
@@ -1935,6 +1954,7 @@ def main(argv=None, *, return_external_decision=False):
     p.add_argument("--config", type=Path)
     transport = p.add_mutually_exclusive_group()
     transport.add_argument("--prompt-model", help=argparse.SUPPRESS)
+    transport.add_argument("--packet-model", help=argparse.SUPPRESS)
     transport.add_argument("--native", action="store_true", help="Use the active host with a model-free configuration")
     p.add_argument("--follow-up", choices=research_policy.FOLLOW_UP)
     p.add_argument("--steps", type=int, default=8)
@@ -2041,7 +2061,9 @@ def run_command(args, *, return_external_decision=False):
             print(json.dumps(attempt_receipt(state, args.attempt), indent=2, ensure_ascii=False))
             return
         if args.cmd == "check-claim":
-            print(json.dumps(check_claim(root, state, args), indent=2, ensure_ascii=False))
+            result = check_claim(root, state, args)
+            maybe_open_study(root, state)
+            print(json.dumps(result, indent=2, ensure_ascii=False))
             return
         checkpoint = root / "response.json"
         if checkpoint.exists() and state["history"]:
@@ -2085,6 +2107,8 @@ def run_command(args, *, return_external_decision=False):
         if stale_verified:
             # Derived from live bytes. An explicit recheck records a new verdict.
             state["status"] = "needs_recheck"
+        if args.cmd in {"drive", "next"}:
+            maybe_open_study(root, state)
         if args.cmd == "next" and state["status"] == "active" and not involvement.waiting(state):
             attempts = len(state["history"])
             revalidate_prior(root, state)
@@ -2242,6 +2266,7 @@ def run_command(args, *, return_external_decision=False):
                 if stale_verified and not replacing:
                     state["status"] = "verified"  # Input drift is derived from live bytes on each read.
                 save(path, state)
+                maybe_open_study(root, state)
                 print(json.dumps(result, indent=2, ensure_ascii=False))
                 return
             state["status"] = after_check(state, result)

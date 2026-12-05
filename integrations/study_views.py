@@ -26,7 +26,7 @@ def h(value):
     return escape(str(value), quote=True)
 
 
-def page(base, title, content, section="desk", *, path=""):
+def page(base, title, content, section="desk", *, path="", checkpoint=""):
     links = "".join(
         f'<a href="{path}"' + (' aria-current="page"' if key == section else "") + f">{name}</a>"
         for path, key, name in [
@@ -35,9 +35,13 @@ def page(base, title, content, section="desk", *, path=""):
             ("privacy", "privacy", "Privacy"),
         ]
     )
+    update = ('<aside id="research-update" hidden role="status">The research record has changed. '
+              '<a href="./" target="_blank" rel="noopener">Open current findings in a new tab</a></aside>') if checkpoint and path else ""
+    connection = ('<p id="live-connection" role="status" hidden>Study is reconnecting to this run. '
+                  'If the local server has stopped, reopen Study from your research project.</p>') if checkpoint else ""
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="{h(base)}"><title>{h(title)} · X Factor</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="study.css"><script defer src="study_drafts.js"></script></head><body>
 <a href="{h(base + path)}#main" class="skip">Skip to main content</a><header><div class="bar"><a class="brand" href="./"><img src="mark.svg" width="30" height="30" alt="">X Factor</a><nav aria-label="Study navigation">{links}</nav></div></header>
-<main id="main" tabindex="-1">{content}</main></body></html>'''
+<main id="main" tabindex="-1" data-checkpoint="{h(checkpoint)}">{update}{content}{connection}</main></body></html>'''
 
 
 def link(path, text, kind=""):
@@ -83,11 +87,11 @@ def home(objective, cards, blocked, events, now, saved, plans, drafts):
     content = f'<h1>Study desk</h1><div class="grid"><section class="panel objective"><h2>Research question</h2><p class="display">{h(objective.strip())}</p></section>'
     privacy_note = "Saved on this device" if saved else "In memory for this session"
     content += f'<aside class="panel aside"><h2>Your practice</h2><p>{len(events)} recorded response{"" if len(events) == 1 else "s"}</p><p class="muted">{privacy_note}.</p>{link("privacy", "Manage history")}</aside></div>'
-    content += '<section class="section"><h2>Checked findings</h2>'
+    content += '<section class="section" id="checked-findings" aria-live="polite"><h2>Checked findings</h2>'
     content += (
         '<ul class="findings">' + "".join(rows) + "</ul>"
         if rows
-        else "<p>No findings are ready. Study becomes available when the run has a checked certificate with registered evidence.</p>"
+        else "<p>Waiting for a checked finding. New findings appear here automatically when the researcher verifies a certificate against registered evidence.</p>"
     )
     if blocked:
         content += "<details><summary>Findings awaiting a check (" + str(len(blocked)) + ")</summary><ul>"

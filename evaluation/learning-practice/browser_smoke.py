@@ -142,7 +142,8 @@ def visit(base, folder, browser, *, journey):
                 raise AssertionError("Draft-aware navigation did not reach practice history")
             command(path + "/url", {"url": base + "study/2"})
             assert script("return document.querySelector('#answer').value") == "Tentative text from another page"
-            assert "Draft recovered" in script("return document.querySelector('[role=status]').textContent")
+            assert script("return document.querySelector('#answer').form"
+                          ".querySelector('[data-draft-controls] [role=status]').textContent") == "Draft recovered."
             print("Chrome recovered an unfinished answer after navigating away.")
             script("const answer = document.querySelector('#answer'); "
                    "answer.value = 'A feasible path and a matching lower bound certify the minimum.'; "

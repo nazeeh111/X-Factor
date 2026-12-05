@@ -12,8 +12,11 @@ import time
 def key(request_id):
     return hashlib.sha256(request_id.encode("utf-8")).hexdigest()
 
-def publish(path, obj):
-    encoded = json.dumps(obj, ensure_ascii=False, sort_keys=True, allow_nan=False).encode()
+def encoded_packet(obj):
+    return json.dumps(obj, ensure_ascii=False, sort_keys=True, allow_nan=False).encode()
+
+def publish(path, obj, *, refresh_budget=False):
+    encoded = encoded_packet(obj)
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
         f.write(encoded)
         f.flush()
@@ -22,10 +25,20 @@ def publish(path, obj):
         try:
             os.link(f.name, path)
         except FileExistsError:
-            if path.read_bytes() != encoded:
-                raise ValueError("conflicting packet for this request")
+            previous = path.read_bytes()
+            if previous == encoded:
+                return
+            if refresh_budget and type(obj.get("remaining")) is int:
+                original = json.loads(previous)
+                if isinstance(original, dict) and type(original.get("remaining")) is int:
+                    original["remaining"] = obj["remaining"]
+                    if encoded_packet(original) == encoded:
+                        # The current allocation can change while this same scientific request is pending.
+                        os.replace(f.name, path)
+                        return
+            raise ValueError("conflicting packet for this request")
     finally:
-        os.unlink(f.name)
+        Path(f.name).unlink(missing_ok=True)
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -50,7 +63,7 @@ def main():
             raise ValueError("request identity mismatch")
         publish(answer, obj)
         return
-    publish(request, obj)
+    publish(request, obj, refresh_budget=True)
     while not answer.exists():
         time.sleep(0.15)
     sys.stdout.buffer.write(answer.read_bytes())

@@ -1,10 +1,10 @@
-# Connect a model
+# Project setup and model connections
 
 ## Set up X Factor in a project
 
 Give the repository URL to your coding host and ask it to install X Factor in the current project. For a new project, place the checkout at `.x-factor/engine`. [X Factor repository](https://github.com/nazeeh111/X-Factor)
 
-**Installing for someone in chat?** Ask for missing research preferences first. Offer optional extras together: “Would you like an Obsidian notebook for checked findings, any of the three Stack+ skills below, or neither?” Use the project’s saved answers: `.x-factor/vault.json` for the notebook and `.x-factor/stack-tools.json` for the skills. If they want a notebook, ask which existing folder to use or where to create a new one. Pass their answers in one setup call. For an explicit “neither,” use `--no-vault --stack-tool none`. For unattended setup, omit unanswered options.
+From the root of the project where you want to use X Factor, run the following commands.
 
 ```sh
 mkdir -p .x-factor
@@ -12,7 +12,9 @@ git clone https://github.com/nazeeh111/X-Factor .x-factor/engine
 ./.x-factor/engine/research --setup --project .
 ```
 
-Setup registers `x-factor` in the project's `.agents/skills` directory. If your host discovers skills elsewhere, pass `--skills-dir DIR` with that project-relative directory. For example, `--skills-dir tools/skills` registers `tools/skills/x-factor`. Multiple registrations can share one checkout and the same project choices. Hosts with command execution can use the native launcher directly. A standalone model can connect through the command interface below.
+Choose the registration your host reads. From the same project, pass `--host codex` or `--host opencode` for `.agents/skills/x-factor` (the default), or `--host claude-code` for `.claude/skills/x-factor`. For another skill directory, use `--skills-dir DIR` with a project-relative path. Multiple hosts can register the same checkout and share the project’s choices. [OpenCode skill discovery](https://opencode.ai/docs/skills/#discovery) · [Claude Code skill locations](https://code.claude.com/docs/en/skills)
+
+A model command can connect over standard input and output. A host that exchanges files can use `--mailbox DIR` with a checker-only `--config FILE`. Both use the same investigation and checker format. [Model command](#run-a-model-command) · [File-based handoff](../CLI.md)
 
 For an offline setup with a trusted checkout already available, run its local setup script. This also works with a standalone X Factor checkout or a checkout staged by Stack+.
 
@@ -25,13 +27,17 @@ The first terminal setup asks for two research preferences. You can enter a numb
 - **When do you want explanations?** Choose just the result (`off`), as we go (`throughout`), at the end (`end`), or both (`both`).
 - **How involved would you like to be?** Let X Factor work independently (`autonomous`), send you progress updates (`updates`), or send updates and ask when it needs you to choose (`consult`).
 
+If you choose learning, setup asks one more question: **“Open Study automatically when the first verified finding is ready, or only when you ask?”** The local app comes with the checkout and uses your browser. Choose automatic opening for the first suitable checked finding, or manual opening if you prefer to stay in chat. With end-only learning, automatic opening waits for a closing checkpoint. The choice is saved for this project. [Study guide](learning.md)
+
 With “Ask me when you need me to choose,” X Factor handles routine work and pauses when your preference would change what it tries next. For example, “Both designs fit. Which matters more to you, a faster response or using less memory?”
 
-Unattended setup defaults to `off` and `autonomous`. A host that has already collected your choices can pass both flags in one call.
+Unattended setup defaults to `off` and `autonomous`. A host that has already collected your choices can pass the answers in one call.
 
 ```sh
-python3 .x-factor/engine/integrations/setup.py --project . --learning end --involvement updates
+python3 .x-factor/engine/integrations/setup.py --project . --learning end --involvement updates --study-open auto
 ```
+
+**Installing for someone in chat?** Select the registration for the current host and ask for missing research preferences first. Offer automatic Study only if the person chose learning. Record an explicit answer through setup and leave an unanswered preference unset. Offer optional extras together: “Would you like an Obsidian notebook for checked findings, any of the three Stack+ skills below, or neither?” Use the project’s saved answers: `.x-factor/vault.json` for the notebook and `.x-factor/stack-tools.json` for the skills. If they want a notebook, ask which existing folder to use or where to create a new one. Pass their answers in one setup call. For an explicit “neither,” use `--no-vault --stack-tool none`. For unattended setup, omit unanswered options.
 
 ### Optional Stack+ skills
 
@@ -112,7 +118,7 @@ When you authorize a new condition or a different objective, start a linked inve
 
 The receipt gives the new run directory and a `resume_argv` command. Resume it to start research. The original checkpoint keeps its objective, notes, claims, private study history and pending decisions. The successor records the source run, committed attempt count and any outstanding request or decision ID. Its model receives the revised question verbatim. Repeating the same amendment returns the same run.
 
-The default transfers the remaining authorized research rounds to the successor. An outstanding request or decision keeps one round in the source. Use `--rounds N` to transfer fewer. If you choose to authorize more, `--additional-rounds N` records the extra allowance explicitly. For example, a source with four rounds available and a pending native request can transfer three. An idle source that transfers all its rounds becomes exhausted and retains its committed findings. Each run reports its updated limit. A command driver already running finishes its current drive before the allocation takes the lock.
+The default transfers the remaining authorized research rounds to the successor. An outstanding request or decision in a live investigation keeps one round in the source. After cancellation, an explicitly requested successor can use all unspent rounds. Committed attempts still count. Use `--rounds N` to transfer fewer. If you choose to authorize more, `--additional-rounds N` records the extra allowance explicitly. For example, a source with four rounds available and a pending native request can transfer three. An idle source that transfers all its rounds becomes exhausted and retains its committed findings. Each run reports its updated limit. A command driver already running finishes its current drive before the allocation takes the lock.
 
 The successor uses the native host by default and retains learning, participation, follow-up and knowledge preferences. Provide `--config NEW.json` to equip a trusted command model, capabilities or a verifier for the revised question. A supplied verifier checks its own statement by default. For a verifier reviewed against the whole revised question, set `verifier_scope` to `objective` and `verifier_objective` to the exact revised text, including any final line ending. The engine sends that text in each verifier request and checks the configuration on setup and reconfiguration. Run the verifier against a witness that would have passed only under the old conditions. Existing checked results and their supporting files remain accessible through the original run.
 

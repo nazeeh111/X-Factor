@@ -13,6 +13,7 @@ import urllib.request
 from html.parser import HTMLParser
 from io import BytesIO
 from pathlib import Path
+from unittest.mock import patch
 from urllib.parse import urlencode
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -98,6 +99,55 @@ class Study(unittest.TestCase):
         code, headers, body = self.web.exchange(action, inputs)
         self.assertEqual(code, 303, body)
         return headers["Location"]
+
+    def test_live_checkpoint_follows_research_and_inputs_without_rechecking_on_each_poll(self):
+        committed = self.state.read_bytes()
+        waiting = json.loads(committed)
+        waiting["history"] = []
+        self.state.write_text(json.dumps(waiting))
+        desk = self.page("")
+        self.assertIn("Waiting for a checked finding", desk)
+        first = self.page("checkpoint")
+        self.assertIn(f'data-checkpoint="{first}"', desk)
+
+        self.state.write_bytes(committed)
+        self.assertNotEqual(first, self.page("checkpoint"))
+        desk = self.page("")
+        self.assertIn(self.claim, desk)
+        checked = self.page("checkpoint")
+        self.assertIn(f'data-checkpoint="{checked}"', desk)
+        with patch.object(study.lessons, "catalog", side_effect=AssertionError("unexpected recheck")):
+            self.assertEqual(self.page("checkpoint"), checked)
+            network = self.plugin / "network.json"
+            network.write_bytes(network.read_bytes() + b"\n")
+            self.assertNotEqual(self.page("checkpoint"), checked)
+        self.assertNotIn(self.claim, self.page(""))
+        self.assertFalse(self.private.exists())
+
+    def test_live_recovery_after_blocked_link_is_repaired(self):
+        network = self.plugin / "network.json"
+        external = self.plugin.parent / "external.json"
+        network.rename(external)
+        network.symlink_to(external)
+        self.assertNotIn(self.claim, self.page(""))
+        blocked = self.page("checkpoint")
+        data = external.read_bytes()
+        external.write_bytes(data + b"\n")
+        self.assertEqual(self.page("checkpoint"), blocked)
+        network.unlink()
+        network.write_bytes(data)
+        self.assertNotEqual(self.page("checkpoint"), blocked)
+        self.assertIn(self.claim, self.page(""))
+
+        # A legitimate in-project link observes changes to its target as well.
+        internal = self.plugin / "original.json"
+        network.rename(internal)
+        network.symlink_to(internal.name)
+        self.assertIn(self.claim, self.page(""))
+        checked = self.page("checkpoint")
+        internal.write_bytes(data + b"\n")
+        self.assertNotEqual(self.page("checkpoint"), checked)
+        self.assertNotIn(self.claim, self.page(""))
 
     def test_delayed_uncued_transfer_privacy_and_restart(self):
         committed = self.state.read_bytes()

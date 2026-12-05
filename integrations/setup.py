@@ -24,6 +24,7 @@ HOST_SKILLS = {"codex": SKILL, "opencode": SKILL, "claude-code": Path(".claude",
 PREFERENCES = Path(".x-factor", "preferences.json")
 STACK_OFFER = Path(".x-factor", "stack-tools.json")
 MODES = {"learning": learning.MODES, "involvement": involvement.MODES}
+STUDY_OPEN = ("manual", "auto")
 QUESTIONS = {
     "learning": ("How would you like to learn during research?",
                  ("Off (just the result)", "Throughout (as we go)", "At the end", "Both")),
@@ -113,7 +114,8 @@ def project_preferences(project: Path | str) -> dict:
         raise ValueError(f"Unsupported preferences in {path}. Inspect the existing file.")
     extra = saved.keys() - required
     expected_version = 2 if extra else 1
-    if saved["version"] != expected_version or extra - {*ADVANCED_MODES, "max_rounds", "knowledge_projects"}:
+    if (saved["version"] != expected_version or extra - {*ADVANCED_MODES, "max_rounds", "knowledge_projects", "study_open"}
+            or ("study_open" in saved and saved["study_open"] not in STUDY_OPEN)):
         raise ValueError(f"Unsupported preferences in {path}. Inspect the existing file.")
     try:
         validate_advanced(saved)
@@ -152,11 +154,19 @@ def run_preferences(workdir, *, learning=None, involvement=None, interactive=Fal
         project = project or Path(workdir).resolve()
         if project != Path.home() and project != project.parent:
             return setup_project(project, interactive=True, skills_dir=None)
+    if (interactive and saved and saved["learning"] != "off" and learning != "off"
+            and "study_open" not in saved):
+        saved = setup_project(project, interactive=True, skills_dir=None)
     return {**saved, **{name: value for name, value in explicit.items() if value is not None}}
 
 
 def ask(name, default=None):
-    if name in QUESTIONS:
+    if name == "study_open":
+        question = ("Study is included locally. Open it in your browser when each investigation has its first "
+                    "verified finding ready to study? If you chose “At the end”, Study waits until the investigation finishes.")
+        labels = ("No, I’ll open Study when I want it", "Yes, open Study automatically")
+        choices = STUDY_OPEN
+    elif name in QUESTIONS:
         question, labels = QUESTIONS[name]
         choices = MODES[name]
     else:
@@ -175,6 +185,8 @@ def ask(name, default=None):
     elif name == "involvement":
         answers.update({"ask me about consequential choices": "consult",
                         "consult me on consequential decisions": "consult"})
+    elif name == "study_open":
+        answers.update({"yes": "auto", "y": "auto", "no": "manual", "n": "manual"})
     while True:
         print(f"Choose 1–{len(choices)} or type a choice [{default}]: ", end="", file=sys.stderr, flush=True)
         answer = input().strip().casefold()
@@ -307,7 +319,7 @@ def advanced_preferences(project, current, explicit, customize, max_rounds, know
     return chosen
 
 
-def setup_project(project, *, learning=None, involvement=None, interactive=False, skills_dir=SKILL.parent, host=None,
+def setup_project(project, *, learning=None, involvement=None, study_open=None, interactive=False, skills_dir=SKILL.parent, host=None,
                   customize=False, effort=None, max_rounds=None, follow_up=None, knowledge=None, knowledge_projects=None):
     project = Path(project).resolve(strict=True)
     if host is not None:
@@ -346,8 +358,16 @@ def setup_project(project, *, learning=None, involvement=None, interactive=False
             else:
                 value = ask(name) if interactive else values[0]
             chosen[name] = value
+        if study_open is None:
+            study_open = current.get("study_open")
+            if study_open is None and interactive and chosen["learning"] != "off":
+                study_open = ask("study_open")
+        if study_open is not None:
+            if study_open not in STUDY_OPEN:
+                raise ValueError("Invalid study_open choice.")
+            chosen["study_open"] = study_open
         chosen.update(advanced_preferences(project, current, optional, customize, max_rounds, knowledge_projects))
-        for key in {*ADVANCED_MODES, "max_rounds", "knowledge_projects"}:
+        for key in {*ADVANCED_MODES, "max_rounds", "knowledge_projects", "study_open"}:
             if initial.get(key) != current.get(key) and current.get(key) != chosen.get(key):
                 raise ValueError(f"Another setup saved a different {key} choice. Review it before updating.")
         install(project, source, destination, registered, current, chosen)
@@ -434,6 +454,9 @@ def main():
                               help="Project-relative skill discovery directory (default: .agents/skills)")
     registration.add_argument("--host", choices=HOST_SKILLS, help=argparse.SUPPRESS)
     parser.add_argument("--learning", choices=MODES["learning"], help="Teaching schedule for new investigations")
+    parser.add_argument("--study-open", choices=STUDY_OPEN,
+                        help="Open local Study at the first verified finding ready to study, or launch it manually. "
+                             "End-only learning waits until the investigation finishes.")
     parser.add_argument("--involvement", choices=MODES["involvement"], help="Work independently (autonomous), send updates (updates), or ask when you need me to choose (consult)")
     parser.add_argument("--customize", action="store_true", help="Choose effort, follow-up work and knowledge scope interactively")
     parser.add_argument("--effort", choices=ADVANCED_MODES["effort"], help="Research effort for new investigations")
@@ -455,7 +478,7 @@ def main():
     folder = HOST_SKILLS[args.host].parent if args.host else args.skills_dir
     interactive = sys.stdin.isatty() and sys.stderr.isatty()
     try:
-        chosen = setup_project(project, learning=args.learning, involvement=args.involvement,
+        chosen = setup_project(project, learning=args.learning, involvement=args.involvement, study_open=args.study_open,
                                interactive=interactive, skills_dir=folder,
                                customize=args.customize, effort=args.effort, max_rounds=args.max_rounds,
                                follow_up=args.follow_up, knowledge=args.knowledge, knowledge_projects=args.knowledge_projects)
@@ -471,6 +494,8 @@ def main():
         parser.exit(1, "Setup stopped. Run setup again when you are ready.\n")
     except (OSError, ValueError) as error:
         parser.exit(1, f"Setup failed. {error}\n")
+    if chosen["learning"] != "off":
+        extras["study_command"] = shlex.join([str(ENGINE / "research"), "--study", "RUN", "--open"])
     print(json.dumps({"project": str(project.resolve()), "skill": str(Path(folder) / SKILL.name), **chosen, **extras}, indent=2))
 
 
