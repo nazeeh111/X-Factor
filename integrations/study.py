@@ -16,6 +16,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs
 
+import xfactor
 from integrations import practice
 from integrations import study_host_tutor as host_tutor
 from integrations import study_lessons as lessons
@@ -502,6 +503,10 @@ def main(argv=None):
         parser.error("Custom ports and tutor commands use foreground Study.")
     if args.stop and (args.attempt is not None or args.claim is not None):
         parser.error("--stop applies to the entire run.")
+    try:
+        args.run = xfactor.existing_run(args.run, require_checkpoint=not args.stop)
+    except argparse.ArgumentTypeError as exc:
+        parser.error(str(exc))
     if args.stop:
         from integrations.study_launcher import announce
         if not announce(args.run, "stop"):
@@ -509,8 +514,6 @@ def main(argv=None):
         return
     if args.tutor_command == []:
         parser.error("--tutor-command requires a trusted executable.")
-    if not (args.run / "state.json").is_file():
-        parser.error("Choose an investigation directory containing state.json.")
     target = ""
     if args.attempt is not None or args.claim is not None:
         key = str(args.attempt) if args.attempt is not None else args.claim

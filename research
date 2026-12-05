@@ -11,6 +11,7 @@ import stat
 import subprocess
 import sys
 import uuid
+from integrations import user_context
 from integrations.three_cubes import target
 from integrations.prior_work import cube_evidence
 from integrations.catalog import lookup
@@ -76,7 +77,7 @@ def drive(run, *overrides):
             print(json.dumps(handoff, indent=2))
             return
 
-def list_progress(directory, limit):
+def list_progress(directory, limit, json_output):
     """Read only recent project checkpoints. Detailed evidence checks require an explicit run."""
     entries = []
     if directory.is_dir() and not directory.is_symlink():
@@ -95,15 +96,44 @@ def list_progress(directory, limit):
         row = {"run": str(path.parent)}
         try:
             state = read_record(path)
+            if (not isinstance(state["objective"], str) or not isinstance(state["history"], list)
+                    or not isinstance(state["status"], str) or not state["status"].isprintable()
+                    or type(state["steps"]) is not int):
+                raise ValueError("Invalid checkpoint summary")
             row.update(objective=state["objective"][:240], recorded_status=state["status"],
                        completed_rounds=len(state["history"]), round_limit=state["steps"])
         except (OSError, ValueError, KeyError, TypeError):
             row["recorded_status"] = "unreadable"
         runs.append(row)
-    print(json.dumps({"directory": str(directory), "total": len(entries), "runs": runs}, ensure_ascii=False, indent=2))
+    if json_output:
+        print(json.dumps({"directory": str(directory), "total": len(entries), "runs": runs}, ensure_ascii=False, indent=2))
+        return
+    launcher = shell_argument(sys.argv[0])
+    if not runs:
+        print(f"No saved investigations in {shell_argument(str(directory))}.")
+        print(f"For a run saved elsewhere, use {launcher} --progress PATH.")
+        return
+    print(f"Recent investigations ({len(runs)} of {len(entries)}), newest first")
+    for row in runs:
+        print()
+        if "objective" in row:
+            title = " ".join("".join(c if c.isprintable() else " " for c in row["objective"]).split())
+            print(title)
+            print(f"  Recorded {row['recorded_status']} · {row['completed_rounds']} of {row['round_limit']} rounds")
+        else:
+            print("Unreadable checkpoint")
+        print(f"  {launcher} --progress {shell_argument(row['run'])}")
 
 
 def main():
+    if len(sys.argv) == 1 and sys.stdout.isatty():
+        launcher = shell_argument(sys.argv[0])
+        print("X Factor researches a question or continues a saved investigation.")
+        print(f"  {launcher} --setup           Set up this project")
+        print(f"  {launcher} --progress        Find saved investigations")
+        print(f"  {launcher} --help            See research and model options")
+        print("In your coding agent, ask a research question in this project to begin.")
+        return
     if sys.argv[1:2] == ["--export"]:
         from integrations.reproduce_package import main as export
         export(sys.argv[2:])
@@ -122,12 +152,13 @@ def main():
         if option == "--progress":
             parser.add_argument("run", nargs="?", type=Path, help="Omit to list recent project investigations")
             parser.add_argument("--limit", type=int, help="Number of recent runs to list (default: 10)")
+            parser.add_argument("--json", action="store_true", help="Show the project listing as JSON (automatic when piped)")
             args = parser.parse_args(sys.argv[2:])
             if args.limit is not None and (args.limit < 1 or args.run is not None):
                 parser.error("--limit needs a positive number and applies only when listing runs.")
             if args.run is None:
                 project = preference_root(Path.cwd()) or Path.cwd()
-                list_progress(project / "research-runs", args.limit or 10)
+                list_progress(project / "research-runs", args.limit or 10, args.json or not sys.stdout.isatty())
                 return
             core("progress", args.run)
         else:
@@ -221,6 +252,11 @@ def main():
             p.error("Supply a question, working notes, a goal file, or a run to resume.")
     elif not goal.strip():
         p.error("The objective must contain text")
+    context = a.context
+    if a.context_file is not None:
+        context = user_context.from_file(a.context_file)
+    elif context is not None:
+        user_context.validate(context)
     if (run / "state.json").exists():
         p.error("Run already exists. Use --resume or choose another directory.")
     if a.catalog and (a.config or not a.catalog.is_dir()):
@@ -290,7 +326,7 @@ def main():
         with config.open("x") as f:
             generated_config = os.fstat(f.fileno())
             json.dump(params, f, indent=2)
-    args = ["--goal-file", a.goal_file] if a.goal_file else (["--", goal] if goal is not None else [])
+    args = ["--", goal] if goal is not None else []
     model = ["--prompt-model", json.dumps(a.model)] if a.config and a.model else []
     if a.config and packet_model:
         model = ["--packet-model", json.dumps(packet_model)]
@@ -304,10 +340,8 @@ def main():
         options.extend(["--knowledge", knowledge])
     for folder in projects:
         options.extend(["--knowledge-project", folder])
-    if a.context_file is not None:
-        options.extend(["--context-file", a.context_file])
-    elif a.context is not None:
-        options.append("--context=" + a.context)
+    if context is not None:
+        options.append("--context=" + context)
     if follow_up:
         options.extend(["--follow-up", follow_up])
     try:

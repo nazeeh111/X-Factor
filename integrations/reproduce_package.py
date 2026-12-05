@@ -276,7 +276,7 @@ def export(run, output, *, attempt=None, claim=None, test_replay=False):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("run", type=Path)
+    parser.add_argument("run", type=xfactor.existing_run)
     choice = parser.add_mutually_exclusive_group(required=True)
     choice.add_argument("--attempt", type=int)
     choice.add_argument("--claim", metavar="RECEIPT_ID")

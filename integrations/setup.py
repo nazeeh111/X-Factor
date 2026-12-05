@@ -452,7 +452,7 @@ def main():
     registration = parser.add_mutually_exclusive_group()
     registration.add_argument("--skills-dir", default=str(SKILL.parent), metavar="DIR",
                               help="Project-relative skill discovery directory (default: .agents/skills)")
-    registration.add_argument("--host", choices=HOST_SKILLS, help=argparse.SUPPRESS)
+    registration.add_argument("--host", choices=HOST_SKILLS, help="Register the skill in this host’s project directory")
     parser.add_argument("--learning", choices=MODES["learning"], help="Teaching schedule for new investigations")
     parser.add_argument("--study-open", choices=STUDY_OPEN,
                         help="Open local Study at the first verified finding ready to study, or launch it manually. "
