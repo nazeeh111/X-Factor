@@ -47,7 +47,9 @@ def fields(card):
 
 
 def packet(card, form, certificate_value):
-    question = form.get("question", "").strip()
+    # HTML form submission uses CRLF for textarea line breaks. Canonicalize
+    # before showing the exact outgoing packet and before validating its nonce.
+    question = form.get("question", "").replace("\r\n", "\n").replace("\r", "\n").strip()
     field = form.get("pointer", "")
     if not available(card) or not 0 < len(question) <= QUESTION_LIMIT or not field:
         raise ValueError("Enter a short question and choose a field from the checked certificate.")

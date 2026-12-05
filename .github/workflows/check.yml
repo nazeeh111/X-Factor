@@ -25,6 +25,8 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Open the standalone study application in Chrome
+        run: python3 -B -S evaluation/learning-practice/browser_smoke.py
       - name: Test the research engine and checked first run
         run: |
           python3 -S -m unittest discover -s tests -q
@@ -34,8 +36,6 @@ jobs:
           python3 evaluation/research-progress/replay.py
           python3 evaluation/research-progress/replay_claim.py
           python3 -B -S evaluation/golomb-rulers/replay.py
-      - name: Open the standalone study application in Chrome
-        run: python3 -B -S evaluation/learning-practice/browser_smoke.py
       - name: Recompute the matched study and rerun all six investigators' submissions
         run: python3 -B -S evaluation/release-study/replay.py --solvers
       - name: Recheck changed signoff and evidence-grounded learning controls

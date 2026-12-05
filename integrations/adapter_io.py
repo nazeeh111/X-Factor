@@ -1,6 +1,7 @@
 """Exchange a prompt and bounded stdout with a configured POSIX command."""
 
 from contextlib import contextmanager
+import errno
 import os
 import select
 import selectors
@@ -34,33 +35,57 @@ def reap(child):
         pass
 
 
-def guard_command(owner, argv):
-    """Own the nested group until its leader exits or the controlling pipe closes."""
-    with os.fdopen(owner, "rb", buffering=0) as lifetime:
-        child = subprocess.Popen(argv, start_new_session=True)
-        try:
-            while not has_exited(child):
-                # Only the immediate caller holds a writer. Its death closes it
-                # even when an outer deadline stops the caller without unwinding.
-                if select.select([lifetime], [], [], .02)[0]:
-                    break
-        finally:
-            stop_group(child)
-            reap(child)
+def guard_command(owner, launch_status, argv):
+    """Own the command group until its leader exits or the caller disappears."""
+    wake, notify = os.pipe()
+    os.set_blocking(notify, False)
+    # This standalone process has one child. SIGCHLD wakes the same wait that
+    # watches the owner's pipe, including when the child exits during Popen.
+    signal.signal(signal.SIGCHLD, lambda signum, frame: None)
+    signal.set_wakeup_fd(notify)
+    try:
+        with selectors.DefaultSelector() as events:
+            try:
+                events.register(owner, selectors.EVENT_READ)
+                if events.select(0):
+                    return 1
+                child = subprocess.Popen(argv, start_new_session=True)
+            except OSError as exc:
+                os.write(launch_status, str(exc.errno or errno.EIO).encode("ascii"))
+                return 1
+            finally:
+                os.close(launch_status)
+            try:
+                events.register(wake, selectors.EVENT_READ)
+                signal.pthread_sigmask(signal.SIG_UNBLOCK, {signal.SIGCHLD})
+                while not has_exited(child):
+                    for key, _ in events.select():
+                        if key.fd == owner:
+                            return 1
+                        os.read(wake, 4096)
+            finally:
+                stop_group(child)
+                reap(child)
+    finally:
+        signal.set_wakeup_fd(-1)
+        os.close(notify)
+        os.close(wake)
+        os.close(owner)
     if child.returncode is None:
         return 1
     if child.returncode < 0:
-        os.kill(os.getpid(), -child.returncode)
-        return 128 - child.returncode
+        signum = -child.returncode
+        if signum not in (signal.SIGKILL, signal.SIGSTOP):
+            signal.signal(signum, signal.SIG_DFL)
+            signal.pthread_sigmask(signal.SIG_UNBLOCK, {signum})
+        os.kill(os.getpid(), signum)
+        return 128 + signum
     return child.returncode
 
 
 @contextmanager
-def managed_command(argv, *, cwd, env, stderr):
-    environment = dict(os.environ if env is None else env)
-    nested = environment.get("X_FACTOR_MANAGED_COMMAND") == "1"
-    environment["X_FACTOR_MANAGED_COMMAND"] = "1"
-    owner = writer = None
+def managed_command(argv, *, cwd, env, stderr, deadline, timeout):
+    owner = writer = launch_read = launch_write = None
     child = None
     # Defer the CLI's normal Ctrl-C only across Popen's handle acquisition.
     # The child keeps its normal signal mask and exec signal dispositions.
@@ -73,34 +98,42 @@ def managed_command(argv, *, cwd, env, stderr):
         interrupted = True
 
     try:
-        if nested:
-            owner, writer = os.pipe()
-            argv = [sys.executable, "-I", "-S", os.path.abspath(__file__), str(owner), *argv]
+        owner, writer = os.pipe()
+        launch_read, launch_write = os.pipe()
+        guardian = [sys.executable, "-I", "-S", os.path.abspath(__file__),
+                    str(owner), str(launch_write), *argv]
         if defer:
             signal.signal(signal.SIGINT, remember)
         try:
-            child = subprocess.Popen(argv, cwd=cwd, env=environment, stdin=subprocess.PIPE, stderr=stderr,
+            child = subprocess.Popen(guardian, cwd=cwd, env=env, stdin=subprocess.PIPE, stderr=stderr,
                                      stdout=subprocess.PIPE, start_new_session=True,
-                                     pass_fds=(owner,) if nested else ())
+                                     pass_fds=(owner, launch_write))
         finally:
             if defer:
                 signal.signal(signal.SIGINT, signal.default_int_handler)
         if interrupted:
             raise KeyboardInterrupt
-        yield child, nested
+        os.close(launch_write)
+        launch_write = None
+        # Preserve launch errors as OS errors so callers keep the same request
+        # pending. This private pipe is closed before the guardian waits.
+        with selectors.DefaultSelector() as startup:
+            startup.register(launch_read, selectors.EVENT_READ)
+            if not startup.select(max(0, deadline - time.monotonic())):
+                raise subprocess.TimeoutExpired(argv, timeout)
+        error = os.read(launch_read, 32)
+        if error:
+            code = int(error)
+            raise OSError(code, os.strerror(code), argv[0])
+        yield child
     finally:
-        if owner is not None:
-            os.close(owner)
-        if writer is not None:
-            os.close(writer)
+        for fd in (writer, owner, launch_read, launch_write):
+            if fd is not None:
+                os.close(fd)
         if child is not None:
-            try:
-                if not nested:
-                    stop_group(child)
-            finally:
-                child.stdin.close()
-                child.stdout.close()
-                reap(child)
+            child.stdin.close()
+            child.stdout.close()
+            reap(child)
 
 
 def exchange(argv, payload, *, cwd, env, timeout, limit, stderr=None):
@@ -108,7 +141,7 @@ def exchange(argv, payload, *, cwd, env, timeout, limit, stderr=None):
     head = bytearray()
     received = sent = 0
     drain_deadline = None
-    with managed_command(argv, cwd=cwd, env=env, stderr=stderr) as (child, nested):
+    with managed_command(argv, cwd=cwd, env=env, stderr=stderr, deadline=deadline, timeout=timeout) as child:
         with selectors.DefaultSelector() as streams:
             streams.register(child.stdout, selectors.EVENT_READ)
             streams.register(child.stdin, selectors.EVENT_WRITE)
@@ -120,8 +153,6 @@ def exchange(argv, payload, *, cwd, env, timeout, limit, stderr=None):
                     if has_exited(child):
                         # Flush buffered output without waiting indefinitely for
                         # EOF from a worker that inherited a pipe.
-                        if not nested:
-                            stop_group(child)
                         drain_deadline = min(deadline, now + .2)
                         if not child.stdin.closed:
                             streams.unregister(child.stdin)
@@ -155,4 +186,4 @@ def exchange(argv, payload, *, cwd, env, timeout, limit, stderr=None):
 
 
 if __name__ == "__main__":
-    sys.exit(guard_command(int(sys.argv[1]), sys.argv[2:]))
+    sys.exit(guard_command(int(sys.argv[1]), int(sys.argv[2]), sys.argv[3:]))

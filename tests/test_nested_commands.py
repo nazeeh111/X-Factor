@@ -80,6 +80,22 @@ class NestedCommands(unittest.TestCase):
             with (root / "lease").open() as lease:
                 fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
 
+    def test_guardian_preserves_command_launch_errors_and_exit_status(self):
+        with tempfile.TemporaryDirectory() as folder:
+            missing = Path(folder) / "missing-command"
+            with self.assertRaises(FileNotFoundError) as caught:
+                adapter_io.exchange([str(missing)], b"", cwd=folder, env=None, timeout=3, limit=20)
+            self.assertEqual(caught.exception.filename, str(missing))
+
+            for status in (75, -signal.SIGINT, -signal.SIGTERM, -signal.SIGPIPE):
+                with self.subTest(status=status):
+                    program = (f"raise SystemExit({status})" if status > 0 else
+                               f"import os,signal; signal.signal({-status}, signal.SIG_DFL); "
+                               f"os.kill(os.getpid(), {-status})")
+                    argv = [sys.executable, "-c", program]
+                    result, _, _ = adapter_io.exchange(argv, b"", cwd=folder, env=None, timeout=3, limit=20)
+                    self.assertEqual((result.args, result.returncode), (argv, status))
+
     def test_paper_compiler_exit_releases_its_worker_without_waiting_for_inherited_output(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

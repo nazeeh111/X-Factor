@@ -200,12 +200,13 @@ def visit(base, folder, browser, *, transfer=False):
             wait_for('#tutor-question')
             assert CASES[question][2] in script("return document.querySelector('main').textContent")
             assert script("return document.querySelector('#tutor-question').value") == ""
+            wait_for("#answer-tutor-check:not([hidden]):enabled")
             script("document.querySelector('#answer-tutor-check').click()")
             script(f"const a=document.querySelector('#tutor-question');a.value+={json.dumps(FOLLOWUP_ANSWER)};"
                    "a.dispatchEvent(new Event('input', {bubbles:true}));a.form.requestSubmit()")
             wait_for('input[name="send"]')
             followup = json.loads(script("return document.querySelector('pre').textContent"))
-            assert followup["question"] == FOLLOWUP_QUESTION and followup["certificate_pointer"] == "/labels"
+            assert (followup["question"], followup["certificate_pointer"]) == (FOLLOWUP_QUESTION, "/labels"), followup["question"]
             assert CASES[question][2] not in json.dumps(followup)
             script("document.querySelector('form button').click()")
             wait_for('#answer-tutor-check')

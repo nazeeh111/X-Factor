@@ -1,3 +1,4 @@
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -30,10 +31,17 @@ class Continuity(unittest.TestCase):
             )
             check = base / "checker.py"
             check.write_text(
-                "import json, sys, time\nfrom pathlib import Path\n"
+                "import fcntl, json, sys, time\nfrom pathlib import Path\n"
                 "p = json.load(sys.stdin)\n"
                 "if not Path('checking').exists():\n"
-                "    Path('checking').touch()\n    time.sleep(60)\n"
+                "    with Path('checker.lock').open('w') as held:\n"
+                "        fcntl.flock(held, fcntl.LOCK_EX)\n"
+                "        Path('checking').touch()\n"
+                "        deadline = time.monotonic() + 8\n"
+                "        while not Path('release-checker').exists() and time.monotonic() < deadline:\n"
+                "            time.sleep(.01)\n"
+                "        Path('old-checker-still-running').touch()\n"
+                "        sys.exit(1)\n"
                 "ok = p['objective'] == 'Count the lines in input.txt' and "
                 "len(Path('input.txt').read_text().splitlines()) == p['response']['certificate']\n"
                 "print(json.dumps(dict(status='verified' if ok else 'unresolved', detail='line count')))\n"
@@ -59,6 +67,22 @@ class Continuity(unittest.TestCase):
                 if process.poll() is None:
                     os.killpg(process.pid, signal.SIGKILL)
                 process.wait(timeout=5)
+            data.unlink()
+            try:
+                with (base / "checker.lock").open() as lease:
+                    deadline = time.monotonic() + 2
+                    while True:
+                        try:
+                            fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                            break
+                        except BlockingIOError:
+                            self.assertLess(time.monotonic(), deadline,
+                                            "The killed driver left its verifier running")
+                            time.sleep(.02)
+                self.assertFalse((base / "old-checker-still-running").exists())
+            finally:
+                (base / "release-checker").touch()
+            data.write_text("first\nsecond\n")
             self.assertEqual(cli("drive", run)["status"], "verified")
             self.assertEqual(cli("status", run)["completed"], 1)
             self.assertEqual(len((base / "calls").read_text().splitlines()), 1)

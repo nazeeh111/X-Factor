@@ -6,113 +6,113 @@
     "flat": {
       "milliseconds": [
         {
-          "direct": 12.967,
-          "supervised": 12.777
+          "direct": 11.26,
+          "supervised": 29.718
         },
         {
-          "supervised": 12.087,
-          "direct": 12.316
+          "supervised": 29.605,
+          "direct": 11.019
         },
         {
-          "direct": 11.626,
-          "supervised": 12.176
+          "direct": 11.847,
+          "supervised": 31.898
         },
         {
-          "supervised": 12.426,
-          "direct": 12.346
+          "supervised": 30.307,
+          "direct": 11.49
         },
         {
-          "direct": 12.658,
-          "supervised": 13.121
+          "direct": 10.98,
+          "supervised": 30.061
         },
         {
-          "supervised": 14.088,
-          "direct": 13.84
+          "supervised": 29.516,
+          "direct": 11.066
         },
         {
-          "direct": 13.523,
-          "supervised": 13.805
+          "direct": 10.932,
+          "supervised": 29.59
         },
         {
-          "supervised": 13.338,
-          "direct": 14.171
+          "supervised": 29.779,
+          "direct": 10.927
         },
         {
-          "direct": 13.419,
-          "supervised": 14.707
+          "direct": 10.792,
+          "supervised": 29.804
         },
         {
-          "supervised": 14.401,
-          "direct": 12.918
+          "supervised": 30.25,
+          "direct": 10.962
         },
         {
-          "direct": 13.809,
-          "supervised": 12.716
+          "direct": 10.649,
+          "supervised": 30.025
         },
         {
-          "supervised": 13.376,
-          "direct": 13.312
+          "supervised": 30.227,
+          "direct": 11.506
         }
       ],
       "median_ms": {
-        "direct": 13.1395,
-        "supervised": 13.2295
+        "direct": 10.999500000000001,
+        "supervised": 29.914499999999997
       }
     },
     "nested": {
       "milliseconds": [
         {
-          "direct": 43.202,
-          "supervised": 79.427
+          "direct": 36.452,
+          "supervised": 75.078
         },
         {
-          "supervised": 79.858,
-          "direct": 44.176
+          "supervised": 74.614,
+          "direct": 36.748
         },
         {
-          "direct": 46.925,
-          "supervised": 86.254
+          "direct": 36.871,
+          "supervised": 75.421
         },
         {
-          "supervised": 77.013,
-          "direct": 45.948
+          "supervised": 74.53,
+          "direct": 37.133
         },
         {
-          "direct": 43.236,
-          "supervised": 77.633
+          "direct": 36.31,
+          "supervised": 74.985
         },
         {
-          "supervised": 78.722,
-          "direct": 43.893
+          "supervised": 75.497,
+          "direct": 37.046
         },
         {
-          "direct": 42.018,
-          "supervised": 80.705
+          "direct": 36.978,
+          "supervised": 75.364
         },
         {
-          "supervised": 82.405,
-          "direct": 42.585
+          "supervised": 74.696,
+          "direct": 37.427
         },
         {
-          "direct": 42.056,
-          "supervised": 82.454
+          "direct": 36.696,
+          "supervised": 75.451
         },
         {
-          "supervised": 81.959,
-          "direct": 44.264
+          "supervised": 78.444,
+          "direct": 37.255
         },
         {
-          "direct": 43.417,
-          "supervised": 80.568
+          "direct": 37.132,
+          "supervised": 75.346
         },
         {
-          "supervised": 82.315,
-          "direct": 41.508
+          "supervised": 75.377,
+          "direct": 37.633
         }
       ],
       "median_ms": {
-        "direct": 43.326499999999996,
-        "supervised": 80.6365
+        "direct": 37.012,
+        "supervised": 75.355
       }
     }
   }
