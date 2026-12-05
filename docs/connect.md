@@ -9,7 +9,7 @@ Give the repository URL to your coding host and ask it to install X Factor in th
 ```sh
 mkdir -p .x-factor
 git clone https://github.com/nazeeh111/X-Factor .x-factor/engine
-./.x-factor/engine/research --setup
+./.x-factor/engine/research --setup --project .
 ```
 
 Setup registers `x-factor` in the project's `.agents/skills` directory. If your host discovers skills elsewhere, pass `--skills-dir DIR` with that project-relative directory. For example, `--skills-dir tools/skills` registers `tools/skills/x-factor`. Multiple registrations can share one checkout and the same project choices. Hosts with command execution can use the native launcher directly. A standalone model can connect through the command interface below.

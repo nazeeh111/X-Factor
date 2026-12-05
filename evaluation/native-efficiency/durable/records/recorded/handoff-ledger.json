@@ -1,0 +1,92 @@
+{
+  "native_run": "native-receipts.json",
+  "attempts": [
+    {
+      "phase": "phase1",
+      "receipt": "native-receipts.json",
+      "checked_answer_sha256": "42da938cf4c01547e3cfa9b8f90abed54a2acb0562f57c7c074675372e65be5c",
+      "evidence_sha256": {
+        "observations.json": "dc86ba0579da0fcd87199e453002cc3b6355b92ccf4c5989232aa8cb1fb1a939",
+        "solve.py": "7c5ef6033a49fe6871f77dac75ef0b266ae27d750fafa22911aceceedab8f8fe",
+        "answer.json": "42da938cf4c01547e3cfa9b8f90abed54a2acb0562f57c7c074675372e65be5c",
+        "triples.json": "760c481ba2870db49c73f13a6f40c8b67729f0e13ebdd2056e71a84b1176e18a",
+        "check.py": "d22342bfcc4338486185d79e05580cc2d9e2ab52a726b086430f4d400958494b",
+        "report.md": "f29b3c9c914fbad9e482a3883ae62869086a906f0569cc5328bd3818400dbd93"
+      },
+      "answer": {
+        "count": 22,
+        "mode_counts": {
+          "-1": 7,
+          "0": 8,
+          "1": 7
+        },
+        "forecast": [
+          0,
+          1,
+          5,
+          6,
+          7,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          28
+        ],
+        "worst_survivors": {
+          "3": 9,
+          "4": 6,
+          "5": 5,
+          "6": 5
+        },
+        "best_tick": 5
+      },
+      "report": "phase1/report.md"
+    },
+    {
+      "phase": "phase2",
+      "receipt": "native-receipts.json",
+      "checked_answer_sha256": "1d9246ccc7b571fe6664bba037a9b71b3e724c9923de11752baa66f9e3e1af81",
+      "evidence_sha256": {
+        "observations.json": "dc86ba0579da0fcd87199e453002cc3b6355b92ccf4c5989232aa8cb1fb1a939",
+        "update.json": "f649de5bc944f16a0c363de6010a468890a172d658a86b631745d1092aa06f14",
+        "solve.py": "f63dc279e78719e1241528e1bef7b1232690295dbd8dfbeceb19e561d539380c",
+        "answer.json": "1d9246ccc7b571fe6664bba037a9b71b3e724c9923de11752baa66f9e3e1af81",
+        "triples.json": "e122cab06fc2e8bc7ae5630ea70f1eaf26361faed58e620433d1efdf01fb4ec1",
+        "check.py": "ef0d1b613cf8cb6142687032a397703a864724d1d4e3dd0017bf931430e70a64",
+        "report.md": "256560d7165752b2a9ae3d65c02b5f152b5acfb931fef6aa3ed0e2777e11d773"
+      },
+      "answer": {
+        "count": 3,
+        "mode_counts": {
+          "-1": 0,
+          "0": 2,
+          "1": 1
+        },
+        "forecast": [
+          11,
+          21,
+          22
+        ],
+        "worst_survivors": {
+          "3": 2,
+          "4": 3,
+          "5": 3,
+          "6": 2
+        },
+        "best_tick": 3
+      },
+      "report": "phase2/report.md"
+    }
+  ],
+  "connection": "Attempt 2 conditions the same fixed triple on update.json in addition to observations.json. Both handoffs replayed in clean directories. Phase 1 replay rejected a later tied tick. Phase 2 replay regenerated both outputs byte-for-byte and rejected individual corruptions of all five answer fields without rewriting the presented answer.",
+  "archival_note": "Relative native record references point to the public extract. The phase files are preserved byte-for-byte.",
+  "original_ledger_sha256": "adcb7b5dd2df46a33a85d6d7928aaadd6000ea3df757c4e04c7fc6f677555d74"
+}

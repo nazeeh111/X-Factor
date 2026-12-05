@@ -1,0 +1,127 @@
+{
+  "files": [
+    {
+      "name": "checker.json",
+      "bytes": 274,
+      "sha256": "32e76c43c736245e9a60b4a2aeb99c000c00d1b78600ba6106d5034e1f714ba8"
+    },
+    {
+      "name": "replay-tmp/tmp_mwh_brh/REPRODUCE.md",
+      "bytes": 871,
+      "sha256": "274b68469148e699059024e4f10abbf87b89a65fb6747e7437faa51a5db513eb"
+    },
+    {
+      "name": "replay-tmp/tmp_mwh_brh/SHA256SUMS",
+      "bytes": 950,
+      "sha256": "318dea4e9616fae2b02db0a7b6268c9a310c07c5ae74a321f2a7c5f513dcd97b"
+    },
+    {
+      "name": "replay-tmp/tmp_mwh_brh/manifest.json",
+      "bytes": 3800,
+      "sha256": "272f24a3799063de60d7fd0c6cc87ef172f1a6f8cad419e4a8b1700d5febb15a"
+    },
+    {
+      "name": "replay-tmp/tmp_mwh_brh/request.json",
+      "bytes": 4515,
+      "sha256": "7ff4e7b91b3dc8dc3a447138274f90a4b257eee2e08d8fe3bd7f180b98b24b30"
+    },
+    {
+      "name": "replay-tmp/tmp_mwh_brh/work/delivery/BRIEF.md",
+      "bytes": 2371,
+      "sha256": "7eeae5c9105650d45f1a29789489940d26c250913094f6c9d703064b216f36c2"
+    },
+    {
+      "name": "replay-tmp/tmp_mwh_brh/work/delivery/amber.json",
+      "bytes": 285,
+      "sha256": "9d5d17ed365ba5f291a4c66925d0afb1aba8269a60598557a5aa56c03d7c36d6"
+    },
+    {
+      "name": "replay-tmp/tmp_mwh_brh/work/delivery/answer.json",
+      "bytes": 1558,
+      "sha256": "ab8c2ac423f68fed100842e1a91619d10e77452a26eb3abf9ff1d50e2654c13e"
+    },
+    {
+      "name": "replay-tmp/tmp_mwh_brh/work/delivery/check.py",
+      "bytes": 3969,
+      "sha256": "09e57c857c25dd3f162934f5100bf23e5d1fe3dd818e4b060db8c5b868efac8f"
+    },
+    {
+      "name": "replay-tmp/tmp_mwh_brh/work/delivery/lilac.json",
+      "bytes": 302,
+      "sha256": "abae1f4e28ab2bf17b3cac19e561c6bd9f7481fcf8b85d000925b4a0a392aa2b"
+    },
+    {
+      "name": "replay-tmp/tmp_mwh_brh/work/delivery/report.md",
+      "bytes": 2863,
+      "sha256": "f4582bb2f4c9eee72ac113b797d741055950246bce43d39560f0c0194a93c1c3"
+    },
+    {
+      "name": "replay-tmp/tmp_mwh_brh/work/delivery/solve.py",
+      "bytes": 2715,
+      "sha256": "34a1a38e5567c0291f4dc18b0d907e05873e9cfa5a7ea54f2f8894b834ddd4e7"
+    },
+    {
+      "name": "replay-tmp/tmp_mwh_brh/work/verify.py",
+      "bytes": 1094,
+      "sha256": "325ce799b624980328ee69023bc911894bf88c8f87f616f86d62fc178bd29891"
+    },
+    {
+      "name": "replay-tmp/tmpoi_k0ct8/SHA256SUMS",
+      "bytes": 950,
+      "sha256": "318dea4e9616fae2b02db0a7b6268c9a310c07c5ae74a321f2a7c5f513dcd97b"
+    },
+    {
+      "name": "replay-tmp/tmpoi_k0ct8/manifest.json",
+      "bytes": 3800,
+      "sha256": "272f24a3799063de60d7fd0c6cc87ef172f1a6f8cad419e4a8b1700d5febb15a"
+    },
+    {
+      "name": "replay-tmp/tmpoi_k0ct8/work/verify.py",
+      "bytes": 1094,
+      "sha256": "325ce799b624980328ee69023bc911894bf88c8f87f616f86d62fc178bd29891"
+    },
+    {
+      "name": "replay-tmp/xcrun_db",
+      "bytes": 1091,
+      "sha256": "8a8f2083334595eb9040e76b0e9862c6daafa608ed085c66dde25556666f654d"
+    },
+    {
+      "name": "research-run/.command.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "research-run/.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "research-run/runtime.json",
+      "bytes": 70,
+      "sha256": "051e8ab97c69686bbcb706ead665158adb3a42eb807871630e7df89a9f543d00"
+    },
+    {
+      "name": "research-run/state.json",
+      "bytes": 9836,
+      "sha256": "9642eaaaa7cbeb87a77d1cfd5b9ef1f0f780ef1b5308899cf0beb8ac29352a57"
+    },
+    {
+      "name": "submission.json",
+      "bytes": 1708,
+      "sha256": "bd9d1822a1b85d8aea7b1ec528c410b68c5629e65eb76192030b5127dd603502"
+    },
+    {
+      "name": "verify.py",
+      "bytes": 1094,
+      "sha256": "325ce799b624980328ee69023bc911894bf88c8f87f616f86d62fc178bd29891"
+    }
+  ],
+  "file_count": 23,
+  "bytes": 45210,
+  "states": [
+    {
+      "state": "research-run/state.json",
+      "status": "verified"
+    }
+  ]
+}

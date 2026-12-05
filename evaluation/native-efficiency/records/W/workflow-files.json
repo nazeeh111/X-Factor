@@ -1,0 +1,147 @@
+{
+  "files": [
+    {
+      "name": ".x-factor/preferences.json",
+      "bytes": 58,
+      "sha256": "51017628c615d252f688e70a2fdd7b63dfb9030edc6c71439f985a37ac0812c5"
+    },
+    {
+      "name": "config.json",
+      "bytes": 434,
+      "sha256": "38d286da15188b4bb39d327016d4aedafad9327c188552d60b5c8f9bf49e694c"
+    },
+    {
+      "name": "controls.json",
+      "bytes": 4713,
+      "sha256": "0b7dacf62b48ef85c5db2f009b85451f41e5093430d8c75e6b56feb734dbe9a9"
+    },
+    {
+      "name": "native/.command.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "native/.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "native/state.json",
+      "bytes": 11479,
+      "sha256": "cce1a763f1e1dfc9fef5ac1a64e5ec97a16f9d3caf599e0e6a37ada76e86311e"
+    },
+    {
+      "name": "packet.json",
+      "bytes": 4520,
+      "sha256": "fbee0503a543046bc0b0f51498ed5c104fc8417e6677ce77befbc135aef70969"
+    },
+    {
+      "name": "replay-temp/recipient/REPRODUCE.md",
+      "bytes": 1271,
+      "sha256": "5f3314c68adc38903dac6d46bc1ee82644369d699f1e1eec1512d4590580a73f"
+    },
+    {
+      "name": "replay-temp/recipient/SHA256SUMS",
+      "bytes": 1120,
+      "sha256": "a0f1a3dcb2171da3e9cf0b054a501a60872aafd31c9523cc200573375176030d"
+    },
+    {
+      "name": "replay-temp/recipient/controls/01.json",
+      "bytes": 6998,
+      "sha256": "6e3910356d87061041cf3464868da17ae2e6cf9c759d95f5324ecea949bd1bff"
+    },
+    {
+      "name": "replay-temp/recipient/controls/02.json",
+      "bytes": 6998,
+      "sha256": "f965eb8b586e39e257b49803f39784818dee9a6b09e41490632b39023a8703dd"
+    },
+    {
+      "name": "replay-temp/recipient/manifest.json",
+      "bytes": 4145,
+      "sha256": "d51f194982a7c04fdf84bcb49ad842d382a40b7be6b63e9acb448d165622f3c0"
+    },
+    {
+      "name": "replay-temp/recipient/request.json",
+      "bytes": 4533,
+      "sha256": "6e37d400af60c3270d836fba674d15dcb1ece91310ee15ddd6a77fc0ec28e862"
+    },
+    {
+      "name": "replay-temp/recipient/work/controls.json",
+      "bytes": 4713,
+      "sha256": "0b7dacf62b48ef85c5db2f009b85451f41e5093430d8c75e6b56feb734dbe9a9"
+    },
+    {
+      "name": "replay-temp/recipient/work/delivery/BRIEF.md",
+      "bytes": 2371,
+      "sha256": "7eeae5c9105650d45f1a29789489940d26c250913094f6c9d703064b216f36c2"
+    },
+    {
+      "name": "replay-temp/recipient/work/delivery/amber.json",
+      "bytes": 285,
+      "sha256": "9d5d17ed365ba5f291a4c66925d0afb1aba8269a60598557a5aa56c03d7c36d6"
+    },
+    {
+      "name": "replay-temp/recipient/work/delivery/answer.json",
+      "bytes": 670,
+      "sha256": "40f890159728fa8fade0027c5111b101bf6c1e3c29f2f5c818182a2ef6201faa"
+    },
+    {
+      "name": "replay-temp/recipient/work/delivery/check.py",
+      "bytes": 4968,
+      "sha256": "af553a73229e4596d2d5aa854a9e41dfc65f437b26213a46e62b5930568090fb"
+    },
+    {
+      "name": "replay-temp/recipient/work/delivery/lilac.json",
+      "bytes": 302,
+      "sha256": "abae1f4e28ab2bf17b3cac19e561c6bd9f7481fcf8b85d000925b4a0a392aa2b"
+    },
+    {
+      "name": "replay-temp/recipient/work/delivery/report.md",
+      "bytes": 2708,
+      "sha256": "683aed27d9981a7257e9a09845e45da956d3b8c0b79e04a9f24e1179172bb38e"
+    },
+    {
+      "name": "replay-temp/recipient/work/delivery/solve.py",
+      "bytes": 2618,
+      "sha256": "dcbc843c8b090872dc30c92e6dd6d5000d1a43726c58d5cbbb8c2d7e71f86894"
+    },
+    {
+      "name": "replay-temp/tmp8cb9j79y/controls/01.json",
+      "bytes": 6998,
+      "sha256": "6e3910356d87061041cf3464868da17ae2e6cf9c759d95f5324ecea949bd1bff"
+    },
+    {
+      "name": "replay-temp/tmp8cb9j79y/controls/02.json",
+      "bytes": 6998,
+      "sha256": "f965eb8b586e39e257b49803f39784818dee9a6b09e41490632b39023a8703dd"
+    },
+    {
+      "name": "replay-temp/tmpw35a73rp/controls/01.json",
+      "bytes": 6998,
+      "sha256": "6e3910356d87061041cf3464868da17ae2e6cf9c759d95f5324ecea949bd1bff"
+    },
+    {
+      "name": "replay-temp/tmpw35a73rp/controls/02.json",
+      "bytes": 6998,
+      "sha256": "f965eb8b586e39e257b49803f39784818dee9a6b09e41490632b39023a8703dd"
+    },
+    {
+      "name": "review-packet.json",
+      "bytes": 5437,
+      "sha256": "ad3847098258af5d295eb44b95ac2cf42dd2b95ba4fe2c103fee3f35cd6e2a60"
+    },
+    {
+      "name": "submission.json",
+      "bytes": 2584,
+      "sha256": "8ebf36ee1aa95d5028abb0fb672a427978a222d939ad795f626b7ccebe442466"
+    }
+  ],
+  "file_count": 27,
+  "bytes": 100917,
+  "states": [
+    {
+      "state": "native/state.json",
+      "status": "verified"
+    }
+  ]
+}

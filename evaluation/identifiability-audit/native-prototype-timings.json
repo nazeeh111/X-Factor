@@ -1,0 +1,109 @@
+{
+  "python": "3.14.7",
+  "machine": "arm64",
+  "engine_sha256": "f1d806a2a548f57666b5bec5f719bc2fcbad6389c4187605171dcad8854ed56f",
+  "verified_claim": "Exactly four commissioning plates and three corrected plates. Site 17 varies, B and C have identical full pair signatures and T uniquely minimizes worst-case survivors then cost.",
+  "runs": {
+    "preconfigured": [
+      {
+        "seconds": 0.5482,
+        "native_cli_calls": 3,
+        "completed_rounds": 2
+      },
+      {
+        "seconds": 0.5305,
+        "native_cli_calls": 3,
+        "completed_rounds": 2
+      },
+      {
+        "seconds": 0.5352,
+        "native_cli_calls": 3,
+        "completed_rounds": 2
+      },
+      {
+        "seconds": 0.5395,
+        "native_cli_calls": 3,
+        "completed_rounds": 2
+      },
+      {
+        "seconds": 0.5424,
+        "native_cli_calls": 3,
+        "completed_rounds": 2
+      },
+      {
+        "seconds": 0.5566,
+        "native_cli_calls": 3,
+        "completed_rounds": 2
+      }
+    ],
+    "equip_then_submit": [
+      {
+        "seconds": 0.6487,
+        "native_cli_calls": 5,
+        "completed_rounds": 2
+      },
+      {
+        "seconds": 0.6448,
+        "native_cli_calls": 5,
+        "completed_rounds": 2
+      },
+      {
+        "seconds": 0.6577,
+        "native_cli_calls": 5,
+        "completed_rounds": 2
+      },
+      {
+        "seconds": 0.6515,
+        "native_cli_calls": 5,
+        "completed_rounds": 2
+      },
+      {
+        "seconds": 0.671,
+        "native_cli_calls": 5,
+        "completed_rounds": 2
+      },
+      {
+        "seconds": 0.6763,
+        "native_cli_calls": 5,
+        "completed_rounds": 2
+      }
+    ],
+    "prototype": [
+      {
+        "seconds": 0.5397,
+        "native_cli_calls": 3,
+        "completed_rounds": 2
+      },
+      {
+        "seconds": 0.5411,
+        "native_cli_calls": 3,
+        "completed_rounds": 2
+      },
+      {
+        "seconds": 0.5588,
+        "native_cli_calls": 3,
+        "completed_rounds": 2
+      },
+      {
+        "seconds": 0.5354,
+        "native_cli_calls": 3,
+        "completed_rounds": 2
+      },
+      {
+        "seconds": 0.5538,
+        "native_cli_calls": 3,
+        "completed_rounds": 2
+      },
+      {
+        "seconds": 0.5548,
+        "native_cli_calls": 3,
+        "completed_rounds": 2
+      }
+    ]
+  },
+  "median_seconds": {
+    "preconfigured": 0.54095,
+    "equip_then_submit": 0.6546,
+    "prototype": 0.54745
+  }
+}

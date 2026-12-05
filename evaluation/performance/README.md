@@ -29,3 +29,12 @@ The measurements use synthetic state files shaped like X Factor run records. The
 The large runs took 8–9% less wall time to produce the full request. The small run is dominated by process startup, and the measured difference was about 0.7 ms. Model latency and production archive distributions were outside this benchmark. The [optional Rust exchange checker](native) has a separate scientific workload and timing protocol.
 
 The [conditional freight history replay](../conditional-history/README.md) measures native request size and recovery after 101 checked attempts, an operator correction and two changes to registered data. It also compares the retained findings with a direct calculation from the complete source history.
+
+
+### Scientific work before administration
+
+The preceding two-stage inverse problem took 74.08 s with direct research and 151.58 s with the frozen framework. Metered child CPU differed by 2.46 s. Its native trace shows an intake-only first commit and two later verified submissions with substantially the same conclusion. These observations establish redundant work in that run. They do not assign the rest of the wall time to a specific component. [Frozen trace](../identifiability-audit/records/native/native-trace.json) · [Original study](../identifiability-audit/README.md)
+
+The release uses a direct native answer for bounded work and a recorded run when the investigation needs continuity, Study or a portable checked result. A known checker goes in the starting configuration. If the checker becomes available later, `equip --next` installs it and returns the current request ID in one call. This applies the simplest useful workflow principle in [Anthropic’s engineering guidance](https://www.anthropic.com/research/building-effective-agents). The [new prospective comparison](../native-efficiency/README.md) measures time to the same externally checked handoff, separately from internal engine timings.
+
+For an ordinary fresh question with research enabled and teaching off, the emitted native packet shrank from 2,070 to 1,800 bytes. For a source URL it shrank from 2,462 to 2,050 bytes. Both still require intake. For a one-sentence justification of a wholly local calculation, the compact intake occupied 75 bytes versus 411 for the equivalent expanded JSON. These are JSON byte counts; inference latency and billed tokens depend on the host.

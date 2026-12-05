@@ -1,0 +1,66 @@
+{
+  "file_count": 15,
+  "bytes": 43104,
+  "locations": [
+    {
+      "path": "handoff-ledger.json",
+      "bytes": 2993
+    },
+    {
+      "path": "packet-equipped.json",
+      "bytes": 3778
+    },
+    {
+      "path": "packet-initial.json",
+      "bytes": 3807
+    },
+    {
+      "path": "packet-phase2-equipped.json",
+      "bytes": 5787
+    },
+    {
+      "path": "packet-phase2-initial.json",
+      "bytes": 6926
+    },
+    {
+      "path": "receipt-phase2.json",
+      "bytes": 3111
+    },
+    {
+      "path": "receipt.json",
+      "bytes": 3022
+    },
+    {
+      "path": "research-runs/phase1/.command.lock",
+      "bytes": 0
+    },
+    {
+      "path": "research-runs/phase1/.lock",
+      "bytes": 0
+    },
+    {
+      "path": "research-runs/phase1/runtime.json",
+      "bytes": 70
+    },
+    {
+      "path": "research-runs/phase1/state.json",
+      "bytes": 11337
+    },
+    {
+      "path": "submission-phase2.json",
+      "bytes": 968
+    },
+    {
+      "path": "submission.json",
+      "bytes": 775
+    },
+    {
+      "path": "verifier-phase2.json",
+      "bytes": 313
+    },
+    {
+      "path": "verifier.json",
+      "bytes": 217
+    }
+  ]
+}

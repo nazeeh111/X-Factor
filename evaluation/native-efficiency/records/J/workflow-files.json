@@ -1,0 +1,32 @@
+{
+  "files": [
+    {
+      "name": "tmp_wkfusaw/amber.json",
+      "bytes": 285,
+      "sha256": "9d5d17ed365ba5f291a4c66925d0afb1aba8269a60598557a5aa56c03d7c36d6"
+    },
+    {
+      "name": "tmp_wkfusaw/answer.json",
+      "bytes": 1558,
+      "sha256": "ab8c2ac423f68fed100842e1a91619d10e77452a26eb3abf9ff1d50e2654c13e"
+    },
+    {
+      "name": "tmp_wkfusaw/check.py",
+      "bytes": 4008,
+      "sha256": "6ec099ff62df2742f3bfad21f667a1e61217855d5f4cb67a90fa6e04fffa0ae9"
+    },
+    {
+      "name": "tmp_wkfusaw/lilac.json",
+      "bytes": 302,
+      "sha256": "abae1f4e28ab2bf17b3cac19e561c6bd9f7481fcf8b85d000925b4a0a392aa2b"
+    },
+    {
+      "name": "tmp_wkfusaw/solve.py",
+      "bytes": 2924,
+      "sha256": "83beccd540e8cd7c4849a3c0af97741f4e2f5da334c16b3685f4d3aeae740f48"
+    }
+  ],
+  "file_count": 5,
+  "bytes": 9077,
+  "states": []
+}

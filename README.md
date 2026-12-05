@@ -1,33 +1,37 @@
 # <img src="docs/media/masthead.svg" width="860" alt="X Factor">
 
-**An autonomous research framework for algorithmic discovery, mathematical proof and computational science.** Give your model an open problem or the notes from an investigation already underway. X Factor checks what is known, tests competing approaches and keeps the strongest result it can verify.
+**X Factor helps your coding agent investigate open questions in mathematics, science and engineering.** Give it a conjecture, a paper to reproduce, or notes from unfinished work. It uses your selected model and tools to check prior work, test an idea and explain what the evidence establishes.
 
-## Start an investigation
+## Start in your project
 
-Paste this into an AI agent that can edit files and run commands in your project.
+Open your project in an agent that can read files and run commands. Paste this into the chat.
 
 ```text
-Install this in my project.
+Install X Factor in this project.
 https://github.com/nazeeh111/X-Factor
 ```
 
-The initial setup remembers two choices.
+Then ask your question. For example, *“If I add the same cost to every edge of a graph, does the cheapest route stay the same? Give me a proof or a counterexample.”*
 
-- **When should I explain?** Just the result, as we go, at the end, or both.
-- **How involved would you like to be?** Work independently, send me updates, or ask me when you need me to choose.
+The agent can answer a bounded question in the chat. For work you want to resume or independently check, ask it to keep a research run. The run saves attempts, evidence and open questions in your project. You choose when to get explanations or take part in decisions. [Project setup and preferences](docs/connect.md#set-up-x-factor-in-a-project) · [Continue from existing notes](docs/connect.md#continue-work-already-in-progress)
 
-Want a research notebook? Choose an existing Obsidian vault or create one during setup. You can also add individual Stack+ skills, or skip both and start researching. Send a question, a paper link or your working notes. You can add evidence or correct an assumption as the investigation progresses. [Setup and handoffs](docs/connect.md#set-up-x-factor-in-a-project) · [Learning guide](docs/learning.md)
+## Replay a checked result
 
-To learn alongside a running investigation, open its local study app with `./research --study RUN` and follow the printed address. Open a specific finding with `./research --study RUN --attempt N`. You can bring a question and its selected evidence field back to your current research chat. Explain a checked finding in your own words, follow a question back to the evidence, and revise your reasoning. After transfer practice, you can schedule another session. The app recovers unfinished answers during the session and lets you choose whether to save drafts across restarts. Research can keep running when you close the app. If you configure a tutor command, you can ask your own question or answer its follow-up inside the app. Each send previews the exact question and evidence. [Study and private practice](docs/learning.md)
+What is the cheapest route from S to T? In this bundled example, a search finds a route costing **7**. A separate checker verifies its cost and proves that every route costs at least 7.
 
-## What you get
+<img src="docs/media/route-certificate.svg" width="470" alt="Directed network. The highlighted route goes from S to A for 2, A to B for 1 and B to T for 4. Other edges are S to B for 4, B to A for 1 and A to T for 6.">
 
-Ask for a proof, a reproducible experiment, a working implementation or a paper for a particular audience. For a LaTeX paper, you receive editable source and a compiled PDF. [Prepare a paper](docs/paper.md)
+From the repository root on a POSIX system with Python 3.10+, run the offline replay. It uses a scripted model adapter and the Python standard library.
 
-You can export a checked finding with its certificate, inputs and assumptions. Add `--test-replay` to run the trusted portable Python checker on the exact public packet before the archive is published. If a constraint changes, the researcher can open a linked investigation for the revised question and transfer an explicit share of the remaining rounds. The first result stays available under its original assumptions. [Portable reproduction](docs/passes.md#reproduce-a-checked-certificate-on-another-machine) · [Amending a question](docs/connect.md#change-the-research-question)
+```sh
+python3 -S examples/plug-in/test.py
+```
 
-Resume from the best checked result, see what remains open, or inspect why an approach failed. You can also request a simpler proof and have a fresh reviewer check it against the original statement and assumptions. [Research workflow](docs/passes.md)
+The search labels S, A, B and T with 0, 2, 3 and 7. The checker confirms that each edge costs at least the increase in its label. Along any route, those increases add up to 7. The replay verifies the minimum in two rounds and rejects a route costing 8 claimed as optimal. [Inspect the checker](examples/plug-in/check.py) · [Adapt the example to your project](examples/plug-in/README.md)
 
-For a long investigation, `./research --progress RUN` shows the latest committed assessment, round budget and next action while the model or checker is working. Use `./research --cancel RUN` to end further rounds and keep the evidence.
+## Research records
 
-[Run a checked example](examples/plug-in/README.md) · [Research evaluations](evaluation/README.md) · [CLI reference](CLI.md) · [Stack+ integration](https://github.com/nazeeh111/Stack-Plus/blob/main/docs/stackplus-selections.md#run-an-x-factor-investigation) · [MIT license](LICENSE)
+- **A finite result for an open conjecture.** An Erdős–Straus investigation found the sharp search cutoff on 179,468 primes in six residue classes below 100 million. The record includes the witnesses and an independent check. The certificate covers that finite domain. [Read the investigation](examples/erdos-straus/README.md)
+- **A counterexample you can study.** On a three-vertex graph, adding 2 to every edge reverses the cheapest route. The notebook preserves both attempts and the checker's calculation. [Read the worked example](examples/learning-journey/README.md) · [Study a finding from your run](docs/learning.md)
+
+[Export a finding for replay](docs/passes.md#reproduce-a-checked-certificate-on-another-machine) · [Prepare a paper](docs/paper.md) · [CLI reference](CLI.md) · [Research archive](evaluation/README.md) · [MIT license](LICENSE)

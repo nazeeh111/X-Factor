@@ -1,0 +1,58 @@
+{
+  "representation": "Extracted native history and scientific evidence digests. Absolute local paths omitted.",
+  "source_state_sha256": "57b9ee67b5ce7501fc2d9ed8e95180428e7b03f7c774b49c84a61b4b4ac91ca8",
+  "run": "research-runs/phase1",
+  "status": "verified",
+  "attempts": [
+    {
+      "attempt": 1,
+      "claim": "There are 22 feasible triples across all three acceleration modes; tick 5 is the earliest minimax choice with five worst-case survivors.",
+      "check": {
+        "status": "verified",
+        "detail": "Independent recurrence, phase intersections, observation histograms and triple list agree.",
+        "evidence_sha256": {
+          "observations.json": "dc86ba0579da0fcd87199e453002cc3b6355b92ccf4c5989232aa8cb1fb1a939",
+          "solve.py": "7c5ef6033a49fe6871f77dac75ef0b266ae27d750fafa22911aceceedab8f8fe",
+          "answer.json": "42da938cf4c01547e3cfa9b8f90abed54a2acb0562f57c7c074675372e65be5c",
+          "triples.json": "760c481ba2870db49c73f13a6f40c8b67729f0e13ebdd2056e71a84b1176e18a",
+          "check.py": "d22342bfcc4338486185d79e05580cc2d9e2ab52a726b086430f4d400958494b",
+          "report.md": "f29b3c9c914fbad9e482a3883ae62869086a906f0569cc5328bd3818400dbd93"
+        }
+      },
+      "linked_evidence": {
+        "phase1/observations.json": "dc86ba0579da0fcd87199e453002cc3b6355b92ccf4c5989232aa8cb1fb1a939",
+        "phase1/solve.py": "7c5ef6033a49fe6871f77dac75ef0b266ae27d750fafa22911aceceedab8f8fe",
+        "phase1/answer.json": "42da938cf4c01547e3cfa9b8f90abed54a2acb0562f57c7c074675372e65be5c",
+        "phase1/triples.json": "760c481ba2870db49c73f13a6f40c8b67729f0e13ebdd2056e71a84b1176e18a",
+        "phase1/check.py": "d22342bfcc4338486185d79e05580cc2d9e2ab52a726b086430f4d400958494b",
+        "phase1/report.md": "f29b3c9c914fbad9e482a3883ae62869086a906f0569cc5328bd3818400dbd93"
+      }
+    },
+    {
+      "attempt": 2,
+      "claim": "Three distinct fixed triples remain with forecasts 11, 21, and 22 at tick 9; on the next restarted replicate tick 3 minimizes the worst case, with at most two survivors.",
+      "check": {
+        "status": "verified",
+        "detail": "Independent recurrence, phase intersections, observation histograms and triple list agree.",
+        "evidence_sha256": {
+          "observations.json": "dc86ba0579da0fcd87199e453002cc3b6355b92ccf4c5989232aa8cb1fb1a939",
+          "update.json": "f649de5bc944f16a0c363de6010a468890a172d658a86b631745d1092aa06f14",
+          "solve.py": "f63dc279e78719e1241528e1bef7b1232690295dbd8dfbeceb19e561d539380c",
+          "answer.json": "1d9246ccc7b571fe6664bba037a9b71b3e724c9923de11752baa66f9e3e1af81",
+          "triples.json": "e122cab06fc2e8bc7ae5630ea70f1eaf26361faed58e620433d1efdf01fb4ec1",
+          "check.py": "ef0d1b613cf8cb6142687032a397703a864724d1d4e3dd0017bf931430e70a64",
+          "report.md": "256560d7165752b2a9ae3d65c02b5f152b5acfb931fef6aa3ed0e2777e11d773"
+        }
+      },
+      "linked_evidence": {
+        "phase2/observations.json": "dc86ba0579da0fcd87199e453002cc3b6355b92ccf4c5989232aa8cb1fb1a939",
+        "phase2/update.json": "f649de5bc944f16a0c363de6010a468890a172d658a86b631745d1092aa06f14",
+        "phase2/solve.py": "f63dc279e78719e1241528e1bef7b1232690295dbd8dfbeceb19e561d539380c",
+        "phase2/answer.json": "1d9246ccc7b571fe6664bba037a9b71b3e724c9923de11752baa66f9e3e1af81",
+        "phase2/triples.json": "e122cab06fc2e8bc7ae5630ea70f1eaf26361faed58e620433d1efdf01fb4ec1",
+        "phase2/check.py": "ef0d1b613cf8cb6142687032a397703a864724d1d4e3dd0017bf931430e70a64",
+        "phase2/report.md": "256560d7165752b2a9ae3d65c02b5f152b5acfb931fef6aa3ed0e2777e11d773"
+      }
+    }
+  ]
+}
