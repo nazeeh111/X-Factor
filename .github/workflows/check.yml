@@ -15,9 +15,11 @@ jobs:
       - name: Compile and recheck the LaTeX source archive
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends texlive-latex-base
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended
           command -v pdflatex
           python3 -B -S -m unittest discover -s tests -p test_paper.py -v
+      - name: Reproduce the scheduling paper and rebuild its complete archive
+        run: python3 -B -S evaluation/release-field/paper/package.py --out "$RUNNER_TEMP/ta32-paper"
   replay:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
@@ -36,6 +38,10 @@ jobs:
         run: python3 -B -S evaluation/learning-practice/browser_smoke.py
       - name: Recompute the matched study and rerun all six investigators' submissions
         run: python3 -B -S evaluation/release-study/replay.py --solvers
+      - name: Check the interrupted field study and fresh native first use
+        run: |
+          python3 -B -S evaluation/release-field/replay.py
+          python3 -B -S integrations/check_controls.py --config evaluation/journeys/necklaces/checker.json --goal-file evaluation/journeys/necklaces/objective.txt --controls evaluation/journeys/necklaces/controls.json
       - name: Resume the broader physics investigation after a verified witness
         run: python3 -B -S evaluation/field-research/three-state-relaxation/replay.py --engine . --run "$RUNNER_TEMP/physics-scope"
       - name: Reproduce the field investigations

@@ -1,0 +1,11 @@
+{
+  "verifier": [
+    "python3",
+    "check_necklaces.py",
+    "--check"
+  ],
+  "evidence_files": [
+    "check_necklaces.py"
+  ],
+  "verifier_scope": "objective"
+}

@@ -1,0 +1,35 @@
+{
+  "objective": "A binary necklace has 14 beads, exactly six of them blue. How many different necklaces are there if rotations count as the same and mirror images count as different? Give me a short, reproducible explanation.",
+  "status": "verified",
+  "rounds": 1,
+  "learning": "off",
+  "involvement": "autonomous",
+  "knowledge": "isolated",
+  "certificate": {
+    "count": 217,
+    "fixed_by_rotation": [
+      3003,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      35,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "check": {
+    "status": "verified",
+    "detail": "Enumerated all 3,003 placements, canonicalizing only their 14 rotations. The full fixed-point vector agrees.",
+    "verified_claim": "There are 217 rotation classes of 14 beads with six blue, with no quotient by reflection.",
+    "evidence_sha256": {
+      "check_necklaces.py": "75c9ba9f93b3f8c23fc58e5e11e43133b8b26d09cca54fe167003edbe802c868"
+    }
+  }
+}

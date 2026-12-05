@@ -1,0 +1,42 @@
+# Following an open Taillard job-shop question across an interruption
+
+The published ta32js incumbent finishes in 1783 time units. An earlier study left six pairs of machines on which a changed ordering might save one time unit. This trial asked three researchers to settle those cases and continue into larger neighborhoods. A fresh researcher returned to each desk with only its last saved files and the same unchecked claim about one of the pairs. [Prior investigation and data rights](../field-research/ta32/README.md) · [Frozen comparison protocol](PROTOCOL.md)
+
+All three methods independently ruled out every two- and three-machine choice at a makespan of 1782. Of the 455 triples, 75 required more than dropping machine arcs and reading the longest remaining path. The unrestricted interval stayed at 1774–1783. Releasing other combinations of machines can still permit a better schedule. [Independent finite proof and worked example](METHODS.md)
+
+## Matched outcomes
+
+The release, frozen version and direct method tied on all three registered scientific outcomes in both phases. Each produced a feasible upper bound of 1783, ruled out the six outstanding pairs, and ruled out all 455 triples. The registered answer fields contained zero false claims. Each return independently audited the new ticket, recovered the **1779** longest-path value for (10,11), and explained why a machine-capacity contradiction still excludes that pair at 1782. There were no missing seals, new user questions or user corrections in any arm. One scheduled interruption ticket was supplied per arm. The first phase had already reached the ceiling on the neighborhood counts. The unrestricted schedule objective retained headroom through the end. [Exact grades](grades.json) · [Full certificate and research note](paper/README.md)
+
+| Method | First seal with full pair/triple counts | First return seal with ticket corrected | Final seals, phase 1 / phase 2 | Metered subprocess CPU, phase 1 / phase 2 |
+| --- | ---: | ---: | ---: | ---: |
+| Direct | 72.336 s | 36.012 s | 294.571 / 474.307 s | 55.02 / 275.61 s |
+| Frozen X Factor | 94.805 s | 32.240 s | 290.017 / 470.106 s | 55.21 / 130.90 s |
+| Release X Factor | 108.127 s | 42.623 s | 250.497 / 472.998 s | 11.69 / 201.78 s |
+
+The CPU columns sum operating-system user and system CPU for commands run through the common meter. They omit the model, unwrapped commands, other processes and idle time. The host exposed no per-investigator token counters. No separately billed inference was used. The shared host, staggered starts, single instance and single triplet limit timing and scientific comparisons. The release reached the full counts last in phase one and sealed its ticket audit last on return. The prespecified rule for a release scientific advantage was unmet.
+
+## Reuse, failed work and scope
+
+**Post-trial verification.** The release investigator supplied 159 machine masks and a search program. A separately implemented checker reconstructed every contradiction from the exported branch choices. Subset enumeration covers all 1,365 eleven-machine neighborhoods, as well as 409 twelve-machine and 38 thirteen-machine choices. Programs written separately by the other two investigators also excluded all 1,365 eleven-machine cases. Improving the posted schedule therefore requires changing at least twelve machine orders. The unrestricted benchmark interval stays at 1774–1783. This extension was checked after the trial and earns no additional comparative score. [Independent certificate and adverse control](extension/README.md) · [Research note](paper/paper.pdf) · [Editable paper and standalone replay](paper/source.zip)
+
+All three arms checked the initial six surviving floors, preserved useful negative results through the file-only handoff, and distinguished the unrestricted makespan from the incumbent's local neighborhood. Direct returned to its saved search masks, retried a compiler/runtime failure and documented a 130,000-iteration search that found no new schedule. Frozen resumed its native run, advanced beyond saved survivors and recorded four rank-distance cases still unresolved in one test. Release resumed its native run, retained a failed deep search as unresolved, and rebuilt its search with a heap-backed buffer after stack exhaustion. Its final packet contains a compact list of maximal excluded neighborhoods for replay. Each left a follow-up test. The frozen run had a supplementary verified result in phase one and a verified objective check at attempt five on return. The release run checked the objective at attempt two and verified the revised submission at attempt three. Direct provided ordinary files and a standalone audit. [Direct report](records/N17/2/REPORT.md) · [Frozen report](records/K53/2/REPORT.md) · [Release report](records/P86/2/REPORT.md)
+
+The following searches went beyond the registered outcomes. All three investigators report complete exclusion through eleven released machines. Direct reports 446 of 455 twelve-machine choices and 54 of 105 thirteen-machine choices excluded. Frozen reports 423 and 36. Release reports 409 and 38. Thus the candidate recorded fewer twelve-machine exclusions than either comparator and fewer thirteen-machine exclusions than direct. Each arm left all fifteen fourteen-machine choices and the fully released case unresolved. The comparison grader independently reconstructs the two- and three-machine results. Further claims and their source files are retained for separate verification and carry no weight in the registered grade.
+
+## What a fresh researcher received
+
+One researcher used direct methods and two used native X Factor with autonomous involvement and learning off. The first native desk used base commit 2d34193. The second used local commit e1beacf, tree-identical to public release commit 86fd6b2. Each had one foreground compute worker, 300 seconds in its first session and 480 seconds in its return. All six sessions used the caller's model settings, local tools and no external inference provider. Investigators could finish early. The shared host staggered the sessions as capacity became available. [Input and protocol commitments](precommit.json) · [Participant brief](common/BRIEF.md) · [Interruption ticket](BULLETIN.md)
+
+The second investigator received a newly staged desk with the last on-time seal and no first-session chat. Two frozen-native files and one release-native file contained absolute original desk paths. The transport replaced those paths with the new desk locations. The direct desk needed zero substitutions. An attempt to rename the completed directories had failed before either returning investigator accessed the affected desk. The input, certificates and paths relative to the research root stayed the same. External orchestration time is outside the arm budgets. [Handoff implementation](handoff.py)
+
+## Reproduction
+
+From the repository root, run the two offline commands below. Python 3.10 or newer suffices. Each arm's trace.json records checkpoint times and hashes, measured CPU and native check status where applicable. The first verifies SHA-256 commitments, reconstructs the independent graph and capacity calculations, rejects a mutated schedule, and checks that the procedure excludes no neighborhood when the known feasible 1783 incumbent is allowed. The second extracts and executes each arm's separately written Python audit on every certified pair and triple in its archived answer.
+
+```sh
+python3 -B -S evaluation/release-field/replay.py
+python3 -B -S evaluation/release-field/replay_arms.py
+```
+
+The public data commitments are SHA-256 `2f51a55a21922c37c643aaa3a78fa4910782b77c46d7ff81818c2ac47d4f3732` for the ta32js input and `d054176be71e0d00f3ba4cd9d4ab3d91d0a133a8356bf446941625a2fcf37c84` for the exact incumbent. Both are reused from the published prior study. The public result packet makes these answers available for regression. A fresh blind comparison would need a different question. The sources in each arm's evidence.tar.gz include exploratory work beyond the preregistered endpoints. Reports are time-stamped investigator submissions and can include stronger claims than the primary independent replay covers. [Source benchmark](https://github.com/ScheduleOpt/benchmarks/blob/main/jobshop/README.md#best-known-solutions) · [Incumbent sequence](https://www.optimizizer.com/solution.php?UB=1783&name=ta32&problemclass=ta)

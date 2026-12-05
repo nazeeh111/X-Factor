@@ -4,6 +4,8 @@ Compare the verified result first. The frontier trials below separate new bounds
 
 In the [matched release study](release-study/README.md), six fresh investigators all recovered the same optimal survey design value and exact corrected calibration census. A second independent enumerator checked both endpoints. The timing table separates the first complete scientific answer from the final evidence package.
 
+The [interrupted Taillard study](release-field/README.md) tested three workflows on an open scheduling benchmark across two research sessions each. All three settled the registered machine-order cases and recovered the corrected path bound. Their unregistered extensions differed. The study records exact scores, timings, observed compute and missed opportunities separately.
+
 ## X-DiscoveryBench
 
 A fresh comparison tied at 5,913 symbols on a seven-symbol superpermutation. On an unseen 18-square packing, direct research came closest to the published upper bound. We removed the proposed strategy instruction and separately measured a leaner research transition. [Exact certificates, paired results and replay](discovery-and-transfer/word-and-packing/README.md)

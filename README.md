@@ -26,4 +26,6 @@ Ask for a proof, a reproducible experiment, a working implementation or a paper 
 
 Resume from the best checked result, see what remains open, or inspect why an approach failed. You can also request a simpler proof and have a fresh reviewer check it against the original statement and assumptions. [Research workflow](docs/passes.md)
 
+For a long investigation, `./research --progress RUN` shows the latest committed assessment, round budget and next action while the model or checker is working. Use `./research --cancel RUN` to end further rounds and keep the evidence.
+
 [Run a checked example](examples/plug-in/README.md) · [Research evaluations](evaluation/README.md) · [CLI reference](CLI.md) · [Stack+ integration](https://github.com/nazeeh111/Stack-Plus/blob/main/docs/stackplus-selections.md#run-an-x-factor-investigation) · [MIT license](LICENSE)

@@ -68,6 +68,18 @@ def visit(base, folder, browser):
             else:
                 raise AssertionError("The submitted teach-back did not reach feedback")
             print("Chrome submitted a private teach-back and received the worked comparison.")
+            script("document.querySelector('button[name=rating][value=revisit]').click()")
+            for _ in range(50):
+                if script("return !!document.querySelector('table.quantities')"):
+                    break
+                time.sleep(.1)
+            else:
+                raise AssertionError("Extra practice did not offer the route comparison")
+            script("document.querySelector('table.quantities').closest('details').querySelector('summary').click()")
+            values = script("return [...document.querySelectorAll('table.quantities tr')].map(row => "
+                            "[row.cells[0].textContent, row.cells[2].textContent])")
+            assert values == [["S", "0"], ["A", "2"], ["B", "3"], ["T", "7"]], values
+            print("Extra practice displayed the four checked potentials with text equivalents.")
         finally:
             command(path, method="DELETE")
     finally:

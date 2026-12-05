@@ -1884,7 +1884,7 @@ def main(argv=None, *, return_external_decision=False):
         if name == "extend":
             p.add_argument("steps", type=int)
     values = sys.argv[1:] if argv is None else argv
-    if values[:1] == ["context"]:
+    if values and values[0] == "context":
         # Python 3.10–3.12 need intermixed parsing for context RUN --attempt N TEXT.
         context_parser = sub.choices["context"]
         args = context_parser.parse_intermixed_args(values[1:])

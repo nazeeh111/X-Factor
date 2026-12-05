@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=0.8in,bottom=0.82in,left=0.94in,right=0.94in]{geometry}
+\usepackage{amsmath,graphicx,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\heading}[1]{\vspace{3pt}{\large\bfseries#1}\par}
+\begin{document}
+{\small Computational scheduling \hfill X Factor research note, 4 December 2026}\par
+\vspace{9pt}
+{\LARGE\bfseries Improving the posted Ta32 schedule requires\\ changing at least twelve machine orders}\par
+\vspace{3pt}
+\textbf{Abstract.} For Taillard's 30-job, 15-machine instance Ta32, we certify that every schedule differing from a published incumbent on at most eleven machine orders has makespan at least 1783. The incumbent attains this value. An elementary propagation test settles all 455 three-machine neighborhoods. A separate family of 159 finite branching certificates covers all eleven-machine neighborhoods by containment. An independent checker reconstructs every contradiction and tests the posted schedule as a feasible control. The published unrestricted interval remains $[1774,1783]$.
+
+\heading{Instance and claim}
+Each of 30 jobs specifies a sequence of 15 operations with positive integer durations. Each machine processes at most one operation at a time, without preemption. The makespan is the time the last operation finishes. We use Taillard's instance\,\cite{taillard}, the machine orders credited to Liu, Li and Gao\,\cite{schedule}, and the corresponding archived job-by-job start times. The ScheduleOpt registry lists a machine-load lower bound of 1774 and a feasible upper bound of 1783\,\cite{registry}.
+
+A \emph{released triple} is a set of three machines whose operation orders may change arbitrarily. All job precedences and the incumbent orders on the other twelve machines remain fixed. The released machines retain their unit-capacity constraints. Thus a neighborhood includes every ordering on those machines, however many adjacent swaps it takes to reach it.
+
+\textbf{Three-machine result.} Every one of the $\binom{15}{3}=455$ released triples has optimum 1783. The posted schedule attains 1783 in every neighborhood. The exclusions on the next page establish the matching lower bounds. A modification on one or two machines is included in a three-machine neighborhood, so any strictly better schedule must change at least four orders. The stronger certificate on page 3 extends this necessary condition to twelve changed orders.
+
+\begin{center}
+\includegraphics[width=0.9\linewidth]{floors.pdf}\\[5pt]
+\parbox{0.91\linewidth}{\small\textbf{Figure 1.} Lower bounds for the 75 triples that survive the first screen. The remaining 380 triples already have a path of length 1783. Each bar counts triples sharing a retained-path bound. A value below 1783 leaves a search candidate; restoring machine capacity can still exclude it.}
+\end{center}
+
+\newpage
+\heading{A finite exclusion test}
+For a fixed choice of released machines, build a directed graph with job arcs and arcs between consecutive operations on each fixed machine. In any acyclic graph, let $r_i$ be the longest path duration before operation $i$, $p_i$ its own duration, and $q_i$ the longest path duration after it. A schedule ending by $H$ must run $i$ inside $[r_i,H-q_i]$. Integer durations justify using $H=1782$. Any strictly better feasible schedule would induce acyclic machine orders whose earliest-start schedule has integer makespan at most 1782.
+
+A directed cycle or an operation with $r_i+p_i+q_i>H$ excludes the neighborhood. For operations $i,j$ sharing a released machine, the order $i$ before $j$ would require
+\[
+r_i+p_i+p_j+q_j\leq H .
+\]
+If this fails, add the necessary arc $j\to i$. Recompute the longest paths after each batch of forced arcs. For an interval $[a,b]$ on a released machine, sum the durations of operations with $r_i\geq a$ and $H-q_i\leq b$. If this sum exceeds $b-a$, they cannot all fit. The checker tests observed release and deadline thresholds, stopping at the first contradiction. If propagation stalls, the checker reports the case as undecided. Each exclusion uses only necessary conditions.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Released set & Total & Initial path & Capacity & Forced cycle & Forced path\\
+\midrule
+Two machines   & 105 & 99  & 6  & 0 & 0\\
+Three machines & 455 & 380 & 69 & 4 & 2\\
+\bottomrule
+\end{tabular}\\[3pt]
+{\small Table 1. First contradiction reported at horizon 1782.}
+\end{center}
+
+\textbf{One exclusion by hand.} Release machines 10 and 11 (zero-based), for which the retained-path bound is only 1779. On machine 11 the operations $(24,13)$, $(21,13)$ and $(25,11)$ in job--step coordinates have release times 1461, 1507 and 1533, and latest completion times 1600, 1555 and 1623. All three must run within $[1461,1623]$. Their durations sum to $71+19+73=163$, one unit more than the available 162. No ordering within those two machines meets the target.
+
+\heading{Checks and scope}
+At horizon 1783 the same exclusion rules gave zero contradictions in all 560 pair and triple cases. A separate interval checker verified the incumbent's finish, job precedences and nonoverlap. These controls detect a false exclusion at a feasible horizon and independently establish the upper bound. The \href{https://github.com/nazeeh111/X-Factor/tree/2d34193d9d70540f62b7eb9ede65931778337a31/evaluation/field-research/ta32}{archived two-swap calculation} examined 95,250 order changes; the present check covers arbitrary permutations on each selected machine set. The branching certificates on page 3 extend the checked neighborhood beyond the elementary calculation. The standard-library replay in the accompanying archive reconstructs the table from the instance and the posted schedule. The figure uses the same per-triple records.
+
+\newpage
+\heading{A finite certificate for eleven-machine neighborhoods}
+The timed investigation produced candidate exclusion sets and search programs. After the comparison closed, we exported their pairwise branching choices and independently checked them. The certificate records 159 masks of released machines and a binary tree for each mask. A split chooses two distinct operations on the same released machine. Every feasible schedule satisfies exactly one of the two orders. At a leaf the checker must derive a contradiction from the branch decisions, the retained orders and the target horizon. A leaf token alone supplies no proof.
+
+The independent checker strengthens the bounds on page 2 in two ways. For an operation $v$, its known ancestors on any one machine must all fit before $v$. If they have lower release bounds $r_1\leq\cdots\leq r_t$, then $v$ cannot start before
+\[
+   \max_{1\leq k\leq t}\left(r_k+\sum_{j=k}^t p_j\right).
+\]
+Topological sweeps use this bound in both time directions. Next, take the set $S$ of operations on one machine whose latest completion is at most $D$. For any threshold $a$, all members of $S$ released at or after $a$ must fit in $[a,D]$. If adding an operation $x\notin S$ with $r_x\geq a$ would overload this interval, $x$ cannot precede a member of $S$. Otherwise $x$ would finish by $D$ alongside all of $S$, contradicting the interval bound. The checker therefore forces all of $S$ before $x$. The reverse-time rule is symmetric. All forced orders are necessary, including when several are added together.
+
+\textbf{Coverage.} At $H=1782$ the verifier closed 902 contradiction leaves after visiting 743 binary splits. Two internal nodes closed before their supplied splits were needed. At $H=1783$ it followed the incumbent-compatible branch in all 159 trees, checking that every inferred order and time bound along each path admitted the known schedule. Every one of the $\binom{15}{11}=1365$ eleven-machine sets is a subset of a certified mask. Freeing fewer machines only adds order constraints. Thus the minimum over schedules changing at most eleven machine orders is 1783. Among larger sets these certificates also cover 409 of 455 twelve-machine choices and 38 of 105 thirteen-machine choices. The uncovered sets have unknown status under this check.
+
+\heading{Reproduction and attribution}
+Extract the source archive and run \texttt{python3 reproduce.py} with Python 3.10 or newer. The optional \texttt{--extended} flag also compiles a C++17 checker and replays the branch trees at both horizons. The JSON contains split choices; the verifier recomputes exclusions from the original instance and incumbent. The 159 certificates came from the release workflow's search. Post-trial replay leaves the timed scientific scores unchanged. Model assistance was used for research, verification code and drafting. No publication-priority claim is made.
+
+\begin{thebibliography}{3}\setlength{\itemsep}{0pt}
+\bibitem{taillard} E. Taillard. Benchmarks for basic scheduling problems. European Journal of Operational Research 64 (1993), 278--285. \href{https://doi.org/10.1016/0377-2217(93)90182-M}{doi:10.1016/0377-2217(93)90182-M}.
+\bibitem{schedule} Q. Liu, X. Li and L. Gao. Ta32 solution, makespan 1783. \href{https://www.optimizizer.com/solution.php?UB=1783&name=ta32&problemclass=ta}{Optimizizer machine orders} and \href{https://www.optimizizer.com/infoUB.php?UB=1783&name=ta32&problemclass=ta}{contributor record}, accessed 4 December 2026.
+\bibitem{registry} ScheduleOpt. JSPLib benchmark registry, record ta32js. \href{https://github.com/ScheduleOpt/benchmarks/blob/main/jobshop/solutions/bks.json}{Bounds and history}, accessed 4 December 2026.
+\end{thebibliography}
+\end{document}

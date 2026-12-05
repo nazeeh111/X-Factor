@@ -1,0 +1,15 @@
+{
+  "utc_epoch": 1796440538.8863192,
+  "sha256": {
+    "../field-research/ta32/DATA-LICENSE.txt": "23ee78c8bae49cf08ea2f0c84945c66b987ebe4520881fb51b3dad4fb43d07c2",
+    "../field-research/ta32/ta32.txt": "2f51a55a21922c37c643aaa3a78fa4910782b77c46d7ff81818c2ac47d4f3732",
+    "../field-research/ta32/verify.py": "1fbb81820e3f5e3995d9e29d2263d3b7b167527d067391741d2507a182a3128d",
+    "../field-research/ta32/witness.json": "d054176be71e0d00f3ba4cd9d4ab3d91d0a133a8356bf446941625a2fcf37c84",
+    "BULLETIN.md": "4bb81c124845d90837c2427462e5ef9e3f307f1f6ffab3b60b88930f44e55c9b",
+    "PROTOCOL.md": "ba79ae3194b4eae8acee09b0577960bea0459eb2ecc5e2701898f89d88917ca4",
+    "common/BRIEF.md": "50dfa98ef6c1b795cfcd220502bf0e7d30b274cdd35e080a93919a51c44aaa42",
+    "common/clock.py": "ed408164984f1e17928a91ac5754d30dcc0c556e3d5e0260255c0a6415925f26",
+    "common/meter.py": "cc56417e6097d066878719cffbd275c262dcc9a30dd8c6e52a227b6c1f587307",
+    "stage.py": "933d62cce53ac06b88b72e03370dbb5b07b0b45da58ef2d0151d19d09b569493"
+  }
+}
