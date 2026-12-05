@@ -9,6 +9,7 @@ import shlex
 import shutil
 import subprocess
 import tempfile
+from xml.etree import ElementTree
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
@@ -91,23 +92,45 @@ def compile_source(build, main, engine):
     env.update(openin_any="p", openout_any="p", TEXMFHOME=str(build / ".empty"),
                TEXMFLOCAL=str(build / ".empty"), SOURCE_DATE_EPOCH="946684800")
     log = build / (job + ".log")
+    inputs = set()
     if engine == "tectonic":
         output = execute([engine, "--untrusted", "--keep-logs", "--makefile-rules", ".inputs", main], build, env)
         deps = (build / ".inputs").read_text().replace("\\\n", " ").split(" : ", 1)[1]
-        if any(not (build / name).resolve().is_relative_to(build) for name in shlex.split(deps)):
-            raise ValueError("Manuscript uses an input outside the source archive")
+        for name in shlex.split(deps):
+            path = (build / name).resolve()
+            if not path.is_relative_to(build):
+                raise ValueError("Manuscript uses an input outside the source archive")
+            inputs.add(path.relative_to(build).as_posix())
         if "errors were issued by BibTeX" in output:
             raise ValueError("BibTeX reported errors; check the bibliography and style files")
     else:
         tex = [engine, "-no-shell-escape", "-interaction=nonstopmode", "-halt-on-error", "-recorder", main]
-        execute(tex, build, env)
+        recorded = set()
+
+        def tex_pass():
+            execute(tex, build, env)
+            for row in (build / (job + ".fls")).read_text(errors="replace").splitlines():
+                if row.startswith("INPUT "):
+                    recorded.add((build / row[6:]).resolve())
+
+        tex_pass()
         aux = (build / (job + ".aux")).read_text(errors="replace")
-        if (build / (job + ".bcf")).exists() and not (build / (job + ".bbl")).exists():
+        # BibTeX and Biber are separate processes whose reads are absent from the TeX recorder.
+        for command, names in re.findall(r"\\(bibdata|bibstyle)\{([^{}]+)\}", aux):
+            suffix = ".bib" if command == "bibdata" else ".bst"
+            for name in names.split(","):
+                name = name.strip()
+                inputs.add(str(Path(name if name.endswith(suffix) else name + suffix)))
+        bcf = build / (job + ".bcf")
+        if bcf.exists():
+            inputs.update(str(Path(node.text.strip())) for node in ElementTree.parse(bcf).iterfind(".//{*}datasource")
+                          if node.text and node.text.strip())
+        if bcf.exists() and not (build / (job + ".bbl")).exists():
             execute(["biber", job], build, env)
         elif "\\bibdata{" in aux and not (build / (job + ".bbl")).exists():
             execute(["bibtex", job], build, env)
         for _ in range(4):
-            execute(tex, build, env)
+            tex_pass()
             if not UNRESOLVED.search(log.read_text(errors="replace")):
                 break
         roots = [build]
@@ -117,11 +140,11 @@ def compile_source(build, main, engine):
                 roots.append(Path(value).resolve())
         configuration = {Path(name).resolve() for name in
                          execute(["kpsewhich", "--all", "texmf.cnf"], build, env).splitlines()}
-        for row in (build / (job + ".fls")).read_text(errors="replace").splitlines():
-            if row.startswith("INPUT "):
-                file = (build / row[6:]).resolve()
-                if file not in configuration and not any(file.is_relative_to(root) for root in roots):
-                    raise ValueError(f"Manuscript uses an input outside its archive or TeX distribution: {file}")
+        for file in recorded:
+            if file not in configuration and not any(file.is_relative_to(root) for root in roots):
+                raise ValueError(f"Manuscript uses an input outside its archive or TeX distribution: {file}")
+            if file.is_relative_to(build):
+                inputs.add(file.relative_to(build).as_posix())
     final_log = log.read_text(errors="replace")
     problem = UNRESOLVED.search(final_log)
     if problem:
@@ -129,7 +152,18 @@ def compile_source(build, main, engine):
     pdf = build / (job + ".pdf")
     if not pdf.is_file() or not pdf.read_bytes().startswith(b"%PDF-"):
         raise ValueError("The TeX processor produced no PDF")
-    return pdf
+    return pdf, inputs
+
+
+def build_archive(archive_path, build, files, main, engine):
+    with ZipFile(archive_path, "w") as archive:
+        for name in sorted(files):
+            entry = ZipInfo(name)
+            entry.external_attr = 0o100644 << 16
+            archive.writestr(entry, files[name], compress_type=ZIP_DEFLATED)
+    with ZipFile(archive_path) as archive:
+        archive.extractall(build)
+    return compile_source(build, main, engine)
 
 
 def package(main, out, includes=(), engine=None):
@@ -140,20 +174,20 @@ def package(main, out, includes=(), engine=None):
     engine = engine or next((cmd for cmd in ENGINES if shutil.which(cmd)), None)
     if engine not in ENGINES or not shutil.which(engine):
         raise ValueError("Install a supported TeX processor or choose one with --engine")
+    includes = [str(Path(name)) for name in includes]
     files = read_sources(main, includes)
     out = out.resolve()
     with tempfile.TemporaryDirectory(dir=out.parent) as work:
         stage = Path(work) / "delivery"
         stage.mkdir()
-        with ZipFile(stage / "source.zip", "w") as archive:
-            for name in sorted(files):
-                entry = ZipInfo(name)
-                entry.external_attr = 0o100644 << 16
-                archive.writestr(entry, files[name], compress_type=ZIP_DEFLATED)
-        build = (Path(work) / "build").resolve()
-        with ZipFile(stage / "source.zip") as archive:
-            archive.extractall(build)
-        pdf = compile_source(build, main.name, engine)
+        archive = stage / "source.zip"
+        pdf, used = build_archive(archive, Path(work) / "build", files, main.name, engine)
+        # Literal names in an unused macro or conditional can refer to unpublished material.
+        # Retain explicit additions and compile the actual delivery from a fresh extraction.
+        keep = used.union(includes, {main.name})
+        if files.keys() - keep:
+            files = {name: data for name, data in files.items() if name in keep}
+            pdf, _ = build_archive(archive, Path(work) / "final", files, main.name, engine)
         shutil.copyfile(pdf, stage / "paper.pdf")
         # Reserve the name exclusively even if another build finished while TeX ran.
         out.mkdir()

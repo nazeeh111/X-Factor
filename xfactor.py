@@ -683,8 +683,8 @@ def run_capability(root, state, request, name, spec, query):
 
 def research_check(check):
     """Leave the checker's optional teaching text in the source record."""
-    if "worked_example" in check:
-        return {key: value for key, value in check.items() if key != "worked_example"}
+    if "worked_example" in check or "study_exercise" in check:
+        return {key: value for key, value in check.items() if key not in ("worked_example", "study_exercise")}
     return check
 
 
@@ -699,8 +699,7 @@ def unchanged_finding(previous, current):
 
 
 def scientific_fields(check):
-    fields = dict(check)
-    fields.pop("worked_example", None)
+    fields = dict(research_check(check))
     if check.get("verified_claim"):
         fields.pop("detail", None)
     metric = checked_metric(check)
@@ -1564,9 +1563,43 @@ def locked(path):
         yield lock
 
 
+def honour_cancellation(root, state):
+    if state["status"] != "cancelled" and (root / "cancel.request").is_file():
+        state["status"] = "cancelled"
+        save(root / "state.json", state)
+    return state["status"] == "cancelled"
+
+
+def request_cancellation(root):
+    # Signal before taking the state lock. A checker may hold it until its
+    # current observation and any external-operation receipt are safely saved.
+    state = read_record(root / "state.json")
+    marker = root / "cancel.request"
+    if (state["status"] == "verified" and not marker.exists()
+            and not (latest_check(state) or {}).get("needs_recheck")):
+        return {"run": str(root), "status": "verified", "completed": len(state["history"])}
+    try:
+        marker.touch(exist_ok=False)
+    except FileExistsError:
+        pass
+    directory = os.open(root, os.O_RDONLY)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
+    with (root / ".lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return {"run": str(root), "status": "cancellation_requested"}
+        state = read_record(root / "state.json")
+        honour_cancellation(root, state)
+        return {"run": str(root), "status": "cancelled", "completed": len(state["history"])}
+
+
 @contextmanager
 def accept_context_during_model(root, state, lock):
-    # All engine operations except context intake still hold the outer command lock.
+    # Context intake and cancellation can update state during an external model call.
     # Keeping the snapshot open makes an atomic replacement detectable even after
     # several concurrent notes. Read the full state only if it actually changed.
     path = root / "state.json"
@@ -1606,7 +1639,7 @@ def drive(root, state, checkpoint, lock):
     if len(state["history"]) > attempts:
         show_update(state)
         show_lesson(root, state, "milestone")
-    while state["status"] == "active":
+    while state["status"] == "active" and not honour_cancellation(root, state):
         packet = prompt(root, state)
         if checkpoint.exists():
             response = read_record(checkpoint)
@@ -1622,6 +1655,8 @@ def drive(root, state, checkpoint, lock):
                     response = invoke(state, "model", packet)
             except RejectedModelOutput as exc:
                 failure = exc
+            if honour_cancellation(root, state):
+                return None
             if packet.get("user_context") != user_context.project(state):
                 # The model used a round but never saw the new notes. Keep only an
                 # accounting receipt. Its proposed actions and claims are inapplicable.
@@ -1636,6 +1671,8 @@ def drive(root, state, checkpoint, lock):
             origin = "model command"
         else:
             return packet
+        if honour_cancellation(root, state):
+            return None
         submit(root, state, response, origin)
         show_update(state)
         show_lesson(root, state, "milestone")
@@ -1686,6 +1723,8 @@ def handoff_note(root, state):
         status = "The previous assessment needs a fresh check."
     elif state["status"] == "verified":
         status = "The checker accepted the candidate without current registered evidence."
+    elif state["status"] == "cancelled":
+        status = "The researcher cancelled this run."
     elif state["status"] == "exhausted":
         status = "The objective remains open after the attempt budget ran out."
     else:
@@ -1721,7 +1760,9 @@ def handoff_note(root, state):
         parts.append("The researcher added working notes after this submission.")
     parts.append(f"[{locator}]({(root / 'state.json').as_uri()})")
     if not resolved:
-        if check.get("needs_recheck"):
+        if state["status"] == "cancelled":
+            action = "Use this handoff to start a new investigation if you wish to continue."
+        elif check.get("needs_recheck"):
             action = "Inspect the registered inputs and recheck the saved attempt."
         elif (decision := involvement.waiting(state)) and decision_basis(state, latest_check(state))[1](decision):
             action = "Answer the pending research decision to resume this run."
@@ -1760,7 +1801,7 @@ def main(argv=None, *, return_external_decision=False):
     p.add_argument("--steps", type=int, default=8)
     p.add_argument("--learning", choices=learning.MODES, default="off")
     p.add_argument("--involvement", choices=involvement.MODES, default="autonomous")
-    for name in ["next", "submit", "drive", "context", "status", "extend", "report", "equip", "recheck", "check-claim"]:
+    for name in ["next", "submit", "drive", "cancel", "context", "status", "extend", "report", "equip", "recheck", "check-claim"]:
         p = sub.add_parser(name)
         p.add_argument("run", type=Path)
         if name == "report":
@@ -1808,6 +1849,9 @@ def main(argv=None, *, return_external_decision=False):
 
 def run_command(args, *, return_external_decision=False):
     root = args.run.resolve()
+    if args.cmd == "cancel":
+        print(json.dumps(request_cancellation(root), indent=2))
+        return
     if args.cmd == "start":
         root.mkdir(parents=True, exist_ok=True)
     command_lock = nullcontext() if args.cmd == "context" else locked(root / ".command.lock")
@@ -1818,6 +1862,11 @@ def run_command(args, *, return_external_decision=False):
         else:
             with path.open() as f:
                 state = restore_state(json.load(f))
+            if honour_cancellation(root, state):
+                if args.cmd not in {"next", "drive", "status", "report"}:
+                    raise ValueError("Research was cancelled. Use report --handoff to continue in a new run.")
+                if args.cmd == "drive":
+                    args.cmd = "next"
         if args.cmd == "report" and args.save_note is not None:
             print(vault.save(args.save_note.resolve(strict=True), state["objective"], handoff_note(root, state)))
             return
@@ -2051,6 +2100,9 @@ def run_command(args, *, return_external_decision=False):
             except (OSError, ValueError, KeyError, subprocess.SubprocessError):
                 show_lesson(root, state, "recap", stop="Research stopped on an error. Resume from the saved checkpoint when resolved.")
                 raise
+        # A cancellation during a checker or capability takes effect after its receipt.
+        if args.cmd in {"next", "drive", "submit"} and honour_cancellation(root, state):
+            result = None
         # Share live file digests only within this summary, after any tool or verifier returned.
         snapshots = {}
         if result is None:

@@ -81,6 +81,8 @@ For a native investigation with a verifier configuration, use `./research --nati
 
 ## Continue work already in progress
 
+When the user authorizes a materially different objective, start a successor investigation. Export the original run with `python3 xfactor.py report OLD_RUN --handoff > handoff.md`, append the authorized change and its reason to that handoff, then start the new run with `./research --native --goal-file revised-objective.md --context-file handoff.md`. The successor records the revised objective, the authorization and a link to the earlier evidence. Select a verifier whose scope matches the new question. For a correction within the original objective, add a working note to the active run.
+
 Keep the original question as the objective. Supply the part a new researcher would otherwise have to reconstruct, such as a calibration log, the assumptions behind a partial proof, or which paper and version you are reproducing. Distinguish measurements and checked results from hypotheses. Cite the files or sources behind them.
 
 ```sh

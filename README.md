@@ -18,6 +18,8 @@ The initial setup remembers two choices.
 
 Want a research notebook? Choose an existing Obsidian vault or create one during setup. You can also add individual Stack+ skills, or skip both and start researching. Send a question, a paper link or your working notes. You can add evidence or correct an assumption as the investigation progresses. [Setup and handoffs](docs/connect.md#set-up-x-factor-in-a-project) · [Learning guide](docs/learning.md)
 
+To learn alongside a running investigation, open its local study app with `./research --study RUN` and follow the printed address. Choose a checked finding, try explaining it, and come back for recall and a new application. You choose whether to save your answers. Research can keep running when you close the app. [Study and private practice](docs/learning.md)
+
 ## What you get
 
 Ask for a proof, a reproducible experiment, a working implementation or a paper for a particular audience. For a LaTeX paper, you receive editable source and a compiled PDF. [Prepare a paper](docs/paper.md)

@@ -66,6 +66,15 @@ def assessment(value):
     }
     if value["phase"] == "novelty":
         result["candidate"] = value["candidate"]
+        if "comparison" in value:
+            match = value["comparison"]
+            if not isinstance(match, dict) or type(match.get("source")) is not int or not 1 <= match["source"] <= len(sources):
+                raise ValueError("comparison.source must select a dated source by its one-based position")
+            if match.get("relation") not in ("implies_candidate", "weaker", "incomparable", "uncertain"):
+                raise ValueError("comparison requires the relation of the published result to the candidate")
+            if not all(bounded_text(match.get(key)) for key in ("locator", "published_result", "reasoning")):
+                raise ValueError("comparison requires a source locator, published result and reasoning about scope")
+            result["comparison"] = {key: match[key] for key in ("source", "locator", "published_result", "relation", "reasoning")}
     return result
 
 
@@ -164,7 +173,10 @@ def describe(state, packet):
         packet["instructions"] += (
             " Match research_check.candidate to the pending text. Test equivalent formulations and stronger"
             " published results. Identify the specialization or the missing hypothesis. For a construction,"
-            " check whether a relabeling or symmetry gives a known witness. Credit known consequences."
+            " check whether a relabeling or symmetry gives a known witness. When you find a comparable result,"
+            " include comparison with source (1-based index in sources), locator (table, theorem or page),"
+            " published_result, relation (implies_candidate, weaker, incomparable or uncertain) and reasoning"
+            " about the assumptions and direction. Credit known consequences."
         )
     else:
         packet["instructions"] += " Before claiming novelty, request novelty_review with the exact candidate."
