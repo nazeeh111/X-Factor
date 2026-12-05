@@ -1077,6 +1077,10 @@ def prompt(root, state):
                 or recent[-1]["check"].get("verifier_scope") == "claim"):
             strategy = ("Work on the implication left open by the last check. Try to extend the result or "
                         "construct the case that would refute the extension. Check what you obtain.")
+        if checked_metric(recent[-1]["check"]) and "checked_progress" in progress:
+            strategy = ("Keep the best checked witness. Before scaling this search, test whether its allowed "
+                        "changes can improve the measured objective. If a small case or bound exposes a "
+                        "restriction, change the method and compare against the same measure.")
     # Intake, recalling data, and an absent checker can all return "unresolved"
     # without testing a scientific candidate.
     if (len(recent) >= 2 and state["config"].get("verifier")
@@ -1203,6 +1207,10 @@ def verify(state, response):
     check.pop("verifier_scope", None)
     check.pop("evidence_sha256", None)
     check.pop("bound_verifier_sha256", None)
+    if (before and response.get("certificate") is not None and check["status"] != "unresolved"
+            and "progress_metric" in check and checked_metric(check) is None):
+        check["metric_warning"] = ("Invalid progress_metric. Use name, scope, direction (min or max) "
+                                   "and an integer value or {numerator, denominator} with a positive denominator.")
     if not before or response.get("certificate") is None or checked_metric(check) is None:
         check.pop("progress_metric", None)
     if check["status"] == "verified" and state["config"].get("verifier_scope") == "claim":
