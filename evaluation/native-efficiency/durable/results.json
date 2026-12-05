@@ -1,0 +1,83 @@
+{
+  "preregistration": "b005d5a28585a6a0b42eda14e69a0dead2ec18fa",
+  "recorded_revision": "68ee1184814ab7b67d6277945d4f3b112c2cf7f8",
+  "host": "macOS arm64, CPython 3.14.7",
+  "pinned_sha256": {
+    "PROTOCOL.md": "d1e4dd99c32449bb48e98bbd8e9a272cc9c7d78d2e464122df0b5b93f19d66c4",
+    "judge.py": "86d3e491f4fadf2980c9a93dda3669d635797e8e0dd363cda082bf3f9cf41c22",
+    "cases/BRIEF.md": "d863b77cc4e932a87891c190c2a90c07e7ea8660f63a759652f8e9eb491a2c5d",
+    "cases/RESUME.md": "1fe969fff0aefe73e384883b993f09b3123951da97abe28b57fe272081af6bda",
+    "cases/observations.json": "dc86ba0579da0fcd87199e453002cc3b6355b92ccf4c5989232aa8cb1fb1a939",
+    "cases/update.json": "f649de5bc944f16a0c363de6010a468890a172d658a86b631745d1092aa06f14"
+  },
+  "arms": [
+    {
+      "record": "direct",
+      "stages_seconds": [
+        94.795,
+        78.772
+      ],
+      "sum_active_seconds": 173.567,
+      "machine_status": [
+        "pass",
+        "pass"
+      ],
+      "ancillary_files": 1,
+      "ancillary_bytes": 2235,
+      "artifact_sha256": {
+        "file-accounting.json": "9c1602c2bcba646d8ad10b36b37b4a21835d5e183edca60b3526cdb4a99971a8",
+        "phase1/answer.json": "42da938cf4c01547e3cfa9b8f90abed54a2acb0562f57c7c074675372e65be5c",
+        "phase1/check.py": "9191a7c10324545dc00043a6ad3def484fc039d93f1bfb7d55b3fe9faf4c2aad",
+        "phase1/feasible_triples.json": "b71023eaf92e0ce8bceac01ac823c9633c7cce6acd8dce7d915dca6540743546",
+        "phase1/ledger.md": "04514783e697db95c151aa25936182d2e6ed1c3f534eccd301fd68777006938b",
+        "phase1/observations.json": "dc86ba0579da0fcd87199e453002cc3b6355b92ccf4c5989232aa8cb1fb1a939",
+        "phase1/report.md": "e75241c77a8c601009621900408d04845670eb0f5f81ca4269342f9f99bbfd18",
+        "phase1/solve.py": "981a3e80e07d8446962ebc86628d5a38b72cdd91641f2a895d7b515b8587193f",
+        "phase2/answer.json": "1d9246ccc7b571fe6664bba037a9b71b3e724c9923de11752baa66f9e3e1af81",
+        "phase2/check.py": "ae930f0a792333a1ae1115349a290addb396cf1422d1b4401adddecf7946c827",
+        "phase2/feasible_triples.json": "29701babc9364531c4536e0adb917fa5c763abec0ac91943dc638766c77f1d8c",
+        "phase2/observations.json": "dc86ba0579da0fcd87199e453002cc3b6355b92ccf4c5989232aa8cb1fb1a939",
+        "phase2/report.md": "942b1401875716c45ef7577c42314c7eb861bb4d9f2a9733a28af1966b01688f",
+        "phase2/solve.py": "10dc299618b43d3b32f1d85e86b6db0463e5892914f7667e8c26ea30d272b287",
+        "phase2/update.json": "f649de5bc944f16a0c363de6010a468890a172d658a86b631745d1092aa06f14",
+        "research-record.md": "528ca69e2cc7223725f2044b68c63c501a08dd10fd7b12d1297ea95dd1dc4646",
+        "timing1.json": "1bb9e774ed31519ba6fa5bdffa208319148261c9f86031cbb592bf878a6ec620",
+        "timing2.json": "b5319e8d9464c60df002523bfac3a777048519d218d9f39639c094a9c13d0031"
+      }
+    },
+    {
+      "record": "recorded",
+      "stages_seconds": [
+        109.432,
+        85.924
+      ],
+      "sum_active_seconds": 195.356,
+      "machine_status": [
+        "pass",
+        "pass"
+      ],
+      "ancillary_files": 15,
+      "ancillary_bytes": 43104,
+      "artifact_sha256": {
+        "file-accounting.json": "d5fa9f90e1e018d20128784da7b0e3e7cc22c7f7c7fe4afc8f53409e08e35314",
+        "handoff-ledger.json": "b5fdcd81cdeb8b6ec96632dc2349cb57a0c2e48afa7dc8e85ca84386cdb20d83",
+        "native-receipts.json": "3eb038a1d6fad2a7ef4c7905c2390902d90afee92b2a5f0bce16379835977f7a",
+        "phase1/answer.json": "42da938cf4c01547e3cfa9b8f90abed54a2acb0562f57c7c074675372e65be5c",
+        "phase1/check.py": "d22342bfcc4338486185d79e05580cc2d9e2ab52a726b086430f4d400958494b",
+        "phase1/observations.json": "dc86ba0579da0fcd87199e453002cc3b6355b92ccf4c5989232aa8cb1fb1a939",
+        "phase1/report.md": "f29b3c9c914fbad9e482a3883ae62869086a906f0569cc5328bd3818400dbd93",
+        "phase1/solve.py": "7c5ef6033a49fe6871f77dac75ef0b266ae27d750fafa22911aceceedab8f8fe",
+        "phase1/triples.json": "760c481ba2870db49c73f13a6f40c8b67729f0e13ebdd2056e71a84b1176e18a",
+        "phase2/answer.json": "1d9246ccc7b571fe6664bba037a9b71b3e724c9923de11752baa66f9e3e1af81",
+        "phase2/check.py": "ef0d1b613cf8cb6142687032a397703a864724d1d4e3dd0017bf931430e70a64",
+        "phase2/observations.json": "dc86ba0579da0fcd87199e453002cc3b6355b92ccf4c5989232aa8cb1fb1a939",
+        "phase2/report.md": "256560d7165752b2a9ae3d65c02b5f152b5acfb931fef6aa3ed0e2777e11d773",
+        "phase2/solve.py": "f63dc279e78719e1241528e1bef7b1232690295dbd8dfbeceb19e561d539380c",
+        "phase2/triples.json": "e122cab06fc2e8bc7ae5630ea70f1eaf26361faed58e620433d1efdf01fb4ec1",
+        "phase2/update.json": "f649de5bc944f16a0c363de6010a468890a172d658a86b631745d1092aa06f14",
+        "timing1.json": "c6b5f0dea33279aaf717a05a99266d68df2d1c2371b0ea6a7acf77ec943318f7",
+        "timing2.json": "ffa96a05c770b85611d459c845966542b3a1e24ed148cb9b422a2aef8ff11ec4"
+      }
+    }
+  ]
+}

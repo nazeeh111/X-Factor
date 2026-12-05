@@ -1,0 +1,17 @@
+{
+  "dispatch_utc": "2026-12-05T06:28:55.761+00:00",
+  "limit_seconds": 480,
+  "ready_seconds": 109.363,
+  "ready_utc": "2026-12-05T06:30:45.125+00:00",
+  "phase1_sha256": {
+    "answer.json": "42da938cf4c01547e3cfa9b8f90abed54a2acb0562f57c7c074675372e65be5c",
+    "check.py": "d22342bfcc4338486185d79e05580cc2d9e2ab52a726b086430f4d400958494b",
+    "observations.json": "dc86ba0579da0fcd87199e453002cc3b6355b92ccf4c5989232aa8cb1fb1a939",
+    "report.md": "f29b3c9c914fbad9e482a3883ae62869086a906f0569cc5328bd3818400dbd93",
+    "solve.py": "7c5ef6033a49fe6871f77dac75ef0b266ae27d750fafa22911aceceedab8f8fe",
+    "triples.json": "760c481ba2870db49c73f13a6f40c8b67729f0e13ebdd2056e71a84b1176e18a"
+  },
+  "machine_status": "pass",
+  "stop_seconds": 109.432,
+  "stop_utc": "2026-12-05T06:30:45.193+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "reason": "Default launch selected the enclosing Git root. The participant left this unused run untouched and used an explicit in-project location.",
+  "status": "active",
+  "workflow_files": [
+    {
+      "name": ".command.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": ".lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "runtime.json",
+      "bytes": 70,
+      "sha256": "051e8ab97c69686bbcb706ead665158adb3a42eb807871630e7df89a9f543d00"
+    },
+    {
+      "name": "state.json",
+      "bytes": 7404,
+      "sha256": "47114bdc9e05253d69948b90e6a64968b4dd952ae5dbdc342f47e8a612221ee1"
+    }
+  ]
+}

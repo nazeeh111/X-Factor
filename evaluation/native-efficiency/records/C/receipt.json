@@ -1,0 +1,9 @@
+{
+  "dispatch_utc": "2026-12-05T06:25:20.459+00:00",
+  "limit_seconds": 600,
+  "ready_seconds": 152.259,
+  "ready_utc": "2026-12-05T06:27:52.719+00:00",
+  "machine_status": "pass",
+  "stop_seconds": 152.334,
+  "stop_utc": "2026-12-05T06:27:52.794+00:00"
+}

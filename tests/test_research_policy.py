@@ -102,6 +102,22 @@ class ResearchProtocol(unittest.TestCase):
         return {"to": target, "trigger": trigger, "rationale": "An example obstruction",
                 "next_test": "Check the smaller subclaim against a counterexample", "evidence": evidence}
 
+    def test_local_intake_shorthand_records_only_inapplicable_coverage(self):
+        import research_policy
+        reason = "Only the supplied finite table is being counted."
+        check = research_policy.assessment({"local_calculation": reason})
+        self.assertEqual(check["phase"], "intake")
+        self.assertEqual(check["sources"], [])
+        for area in ("literature", "status", "overlap"):
+            self.assertEqual(check["coverage"][area], {"status":"not_applicable", "detail":reason})
+        with self.assertRaises(ValueError):
+            research_policy.assessment({"local_calculation": " "})
+        with self.assertRaises(ValueError):
+            research_policy.assessment({"local_calculation": reason, "phase": "novelty"})
+        with self.assertRaises(ValueError):
+            research_policy.record({"history":[]}, {"research_check":{"local_calculation": reason}},
+                                   objective_url="https://example.org/study")
+
     def test_intake_pathway_switches_and_novelty_refresh(self):
         self.start()
         first = self.packet()

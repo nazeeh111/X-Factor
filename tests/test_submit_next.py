@@ -51,6 +51,42 @@ class SubmitNext(unittest.TestCase):
     def advance(self, **kwargs):
         return self.cli("submit", self.run, "-", "--next", reply=self.reply, **kwargs)
 
+    def test_equip_next_returns_the_request_without_invoking_a_configured_model(self):
+        config = self.base / "model.json"
+        config.write_text(json.dumps(dict(model=[sys.executable, "-c", "raise SystemExit(6)"])))
+        packet, _ = self.cli("equip", self.run, "--config", config, "--next")
+        self.assertEqual((packet["remaining"], packet["previous"]), (3, []))
+        self.assertEqual(self.cli("next", self.run)[0], packet)
+        self.assertEqual(self.cli("status", self.run)[0]["completed"], 0)
+
+    def test_equip_next_uses_one_stable_request_and_preserves_a_checkpoint(self):
+        config = self.base / "new.json"
+        settings = json.loads((self.base / "config.json").read_bytes())
+        config.write_text(json.dumps(dict(settings, verifier="check.py")))
+        issue = self.cli("equip", self.run, "--config", config, "--next", success=False)
+        self.assertIn("argv list", issue)
+        self.assertEqual(self.cli("next", self.run)[0]["request_id"], self.reply["request_id"])
+        config.write_text(json.dumps(dict(settings, verifier_scope="claim")))
+        packet, _ = self.cli("equip", self.run, "--config", config, "--next")
+        self.assertNotEqual(packet["request_id"], self.reply["request_id"])
+        self.assertEqual(self.cli("equip", self.run, "--config", config, "--next"), (packet, ""))
+        self.assertIn("stale", self.advance(success=False))
+        self.reply["request_id"] = packet["request_id"]
+        busy = self.base / "busy"
+        busy.touch()
+        self.advance(success=False)
+        config.write_text(json.dumps(dict(settings, verifier_scope="claim", knowledge="isolated")))
+        recovered, _ = self.cli("equip", self.run, "--config", config, "--next")
+        self.assertEqual(recovered["request_id"], self.reply["request_id"])
+        self.assertEqual(recovered["previous"], [])
+        self.assertEqual(json.loads((self.run / "state.json").read_bytes())["config"]["knowledge"], "isolated")
+        busy.unlink()
+        self.verdict("verified")
+        next_packet, _ = self.cli("drive", self.run)
+        self.assertEqual(next_packet["previous"][-1]["check"]["verifier_scope"], "claim")
+        self.assertEqual(next_packet["remaining"], 2)
+        self.assertEqual((self.base / "checks").read_text().splitlines(), ["checked"])
+
     def test_retry_after_timeout_returns_one_stable_packet_and_one_lesson(self):
         busy = self.base / "busy"
         busy.touch()

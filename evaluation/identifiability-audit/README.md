@@ -15,6 +15,20 @@ Both fresh investigators scored **7/7** and reproduced both sealed JSON files by
 
 The [native trace](records/native/native-trace.json) records three submissions and a terminal verified status. Its registered checker accepted the sealed answer and rejected a counterfactual claim of unique recovery from complete pair counts. The [direct report](records/direct/final/report.md), [native report](records/native/final/report.md) and [graded results](results.json) preserve the underlying claims. This single compact task provides a matched tie on scientific outcomes. The observed timing, study population and cooperative desk isolation limit inference. The study measured the frozen runtime before later release repairs. Multi-day research quality remains unmeasured by this pair.
 
+## Where the native time went
+
+The direct investigator delivered a solver and explanation. The native investigator also built a separate checker. The two final native submissions carried the same scientific certificate. The first verified a subclaim against three registered files. Thirty seconds later, a revised checker verified the full objective against seven files, including the sealed results, solver and report. The final checker independently enumerated the structures and reran the solver in a clean directory. The records do not time how long writing the checker or each activity took. [Per-attempt bindings](records/native/checker-bindings.json) · [Independent checker](records/native/check.py)
+
+For a mechanical comparison, `python3 -B evaluation/identifiability-audit/native_path.py --repeats 6` runs the archived solver through both phases, checks its output against the original sealed bytes, submits one interim assessment and one final certificate, and runs the final independent checker. All modes produce the same objective-level receipt for the same files. Six runs per mode on one Mac gave these median wall times, from native launch to final receipt. Preparatory file copies, model reasoning and writing a checker are outside this timing. [Individual runs](native-path-timings.json)
+
+| When the checker is available | Native CLI invocations | Median elapsed |
+|---|---:|---:|
+| At startup | 3 | 0.551 s |
+| After the first assessment, separate `equip` and `next` | 5 | 0.670 s |
+| After the first assessment, `equip --next` | 4 | 0.612 s |
+
+The retained command saved one CLI invocation and 0.058 s in this replay. A development prototype at `ec1fb97` combined changing the checker and submitting the answer. Its separate six-run series measured 0.547 s, compared with 0.655 s for separate equipment and refresh and 0.541 s with a checker at startup. That design needed a second checkpoint representation to bind a trusted checker to an outstanding response. The release keeps the existing response checkpoint and request refresh behavior. The old 77.50 s difference includes investigator work beyond these CLI timings. To reproduce the prototype measurements from a full checkout, run `python3 evaluation/native-efficiency/reconstruct.py ec1fb97 /tmp/xfactor-prototype` with a fresh output path, then run the current replay with `--engine /tmp/xfactor-prototype --prototype --repeats 6`. [Prototype measurements](native-prototype-timings.json)
+
 ## Scientific result
 
 There are 116,280 ways to choose seven interior sites from 21. Under the commissioning register, four arrangements survive. The corrected orientation rejects all four. Three different arrangements satisfy the corrected observation and the restored zero count at lag 12. In lexicographic order they are

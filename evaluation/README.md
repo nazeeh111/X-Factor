@@ -1,5 +1,7 @@
 # Research benchmarks
 
+[Native workflow efficiency](native-efficiency/README.md) compares time to the same independently checked scientific delivery and separately tests an interrupted investigation. It preserves the original runs and labels the same-case routing retest.
+
 [Inverse-structure audit](identifiability-audit/README.md) compares independent direct and native investigators on an unfamiliar two-phase problem with multiple observationally equivalent solutions. [Conditional-history replay](conditional-history/README.md) tests loss and recovery of scientific premises across 101 attempts, corrections and evidence changes.
 
 [Frontier design search](frontier-resource-trial/README.md) tests three unfamiliar placements of 46 sites under matched time limits. Independent geometry checks recovered the same best scores for direct research and the candidate.

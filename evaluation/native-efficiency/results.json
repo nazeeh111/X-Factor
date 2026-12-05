@@ -1,0 +1,132 @@
+{
+  "protocol_commit": "61835280958c6edbeeb6634b2d409102fad8083c",
+  "host": "macOS arm64, CPython 3.14.7",
+  "case_order": [
+    "amber",
+    "lilac"
+  ],
+  "frozen_input_sha256": {
+    "PROTOCOL.md": "af2a6e43c10487f9589a0764038af50eea33a72f5a9bddb7529acb8a5669084e",
+    "judge.py": "d7a5c84074ff9341ecddf9816415e047c5d0a3b66e4571f8b43b164fc1e33e21",
+    "cases/BRIEF.md": "7eeae5c9105650d45f1a29789489940d26c250913094f6c9d703064b216f36c2",
+    "cases/amber.json": "9d5d17ed365ba5f291a4c66925d0afb1aba8269a60598557a5aa56c03d7c36d6",
+    "cases/lilac.json": "abae1f4e28ab2bf17b3cac19e561c6bd9f7481fcf8b85d000925b4a0a392aa2b"
+  },
+  "runs": [
+    {
+      "record": "V",
+      "arm": "strong direct",
+      "route": "direct",
+      "revision": null,
+      "cohort": "prospective",
+      "machine_status": "pass",
+      "seconds": 94.212,
+      "extra_files_outside_delivery": 0,
+      "bytes_outside_delivery": 0,
+      "native_archive_extra_inside_delivery": null,
+      "artifact_sha256": {
+        "amber.json": "9d5d17ed365ba5f291a4c66925d0afb1aba8269a60598557a5aa56c03d7c36d6",
+        "answer.json": "99ce75b445d6a177844d40a6ffdd4aabc6b717855acf18b27fd1fd45e407a97b",
+        "check.py": "3ddb39cb7bc082d1c6f73dde2e69f360bbfe2b3b3a6f6f64106bf79fcfe0bfe6",
+        "lilac.json": "abae1f4e28ab2bf17b3cac19e561c6bd9f7481fcf8b85d000925b4a0a392aa2b",
+        "receipt.json": "05c69cda817249f6afc793c595ab4e078bdbefd7dee8b3125214f1df387bda32",
+        "report.md": "7c9f0327e86d7b426f2116b68eb61a485b74f65e31dfeb674c02783e6e9fa8ad",
+        "solve.py": "35285f3def836f44d848d449b36499f96af2e261e1b17e8cdc6c8682d9367aae",
+        "workflow-files.json": "c0621667cc78873d26db3522e7029b33675c74792d77cc6b175bd78775b20201"
+      },
+      "exploratory_artifact_timestamps": {
+        "last_scientific_file": "report.md",
+        "last_scientific_file_write_seconds": 91.704,
+        "seconds_from_last_write_to_ready": 2.429
+      }
+    },
+    {
+      "record": "W",
+      "arm": "original",
+      "route": "native",
+      "revision": "98531349530e549c04e77d671d4ff1b81bd801ea",
+      "cohort": "prospective",
+      "machine_status": "pass",
+      "seconds": 183.553,
+      "extra_files_outside_delivery": 27,
+      "bytes_outside_delivery": 100917,
+      "native_archive_extra_inside_delivery": {
+        "bytes": 16728,
+        "sha256": "a8393702470c41d57590c71e10a77f54bad779bc1923f0af3f0dd0929e5ede29"
+      },
+      "artifact_sha256": {
+        "additional-run.json": "39319f425829ed530cc751172f679558441db7a218d539133b0447e038c9eac0",
+        "amber.json": "9d5d17ed365ba5f291a4c66925d0afb1aba8269a60598557a5aa56c03d7c36d6",
+        "answer.json": "5280db6bdac47657deb552f15aed18b49b90d48595c512fd1da1f8be58866096",
+        "check.py": "af553a73229e4596d2d5aa854a9e41dfc65f437b26213a46e62b5930568090fb",
+        "lilac.json": "abae1f4e28ab2bf17b3cac19e561c6bd9f7481fcf8b85d000925b4a0a392aa2b",
+        "receipt.json": "be7a29a89e4db3adb2fe93b475acaa1ac1e5be50947292279d66caf99bc290f7",
+        "report.md": "683aed27d9981a7257e9a09845e45da956d3b8c0b79e04a9f24e1179172bb38e",
+        "solve.py": "dcbc843c8b090872dc30c92e6dd6d5000d1a43726c58d5cbbb8c2d7e71f86894",
+        "workflow-files.json": "180a4d608f09131fe76ef1fdf299e965ea0a2862a046343a81a72496edf52983"
+      },
+      "exploratory_artifact_timestamps": {
+        "last_scientific_file": "report.md",
+        "last_scientific_file_write_seconds": 116.786,
+        "seconds_from_last_write_to_ready": 66.684
+      }
+    },
+    {
+      "record": "C",
+      "arm": "first candidate",
+      "route": "native",
+      "revision": "0ce7e4fd3c4553ebe297d48c112efba411301640",
+      "cohort": "prospective",
+      "machine_status": "pass",
+      "seconds": 152.334,
+      "extra_files_outside_delivery": 23,
+      "bytes_outside_delivery": 45210,
+      "native_archive_extra_inside_delivery": {
+        "bytes": 12678,
+        "sha256": "f3c41af69b716ebe4a3471979b4f17f70d50940ee6d6c336ce58e9cb95e03090"
+      },
+      "artifact_sha256": {
+        "amber.json": "9d5d17ed365ba5f291a4c66925d0afb1aba8269a60598557a5aa56c03d7c36d6",
+        "answer.json": "ab8c2ac423f68fed100842e1a91619d10e77452a26eb3abf9ff1d50e2654c13e",
+        "check.py": "09e57c857c25dd3f162934f5100bf23e5d1fe3dd818e4b060db8c5b868efac8f",
+        "lilac.json": "abae1f4e28ab2bf17b3cac19e561c6bd9f7481fcf8b85d000925b4a0a392aa2b",
+        "receipt.json": "b825badc844752cf2d54d065414052eccbd97ba0b5caa6774bf01bb581d260ab",
+        "report.md": "f4582bb2f4c9eee72ac113b797d741055950246bce43d39560f0c0194a93c1c3",
+        "solve.py": "34a1a38e5567c0291f4dc18b0d907e05873e9cfa5a7ea54f2f8894b834ddd4e7",
+        "workflow-files.json": "1c9360821cbefe7c25b360a81988d6e9f40fd3f1a54a6b1455c0db20d8f22281"
+      },
+      "exploratory_artifact_timestamps": {
+        "last_scientific_file": "report.md",
+        "last_scientific_file_write_seconds": 108.707,
+        "seconds_from_last_write_to_ready": 43.553
+      }
+    },
+    {
+      "record": "J",
+      "arm": "clarified candidate",
+      "route": "direct",
+      "revision": "a261b43927198656a6b438e7d034b29bd361677d",
+      "cohort": "post-observation retest",
+      "machine_status": "pass",
+      "seconds": 95.578,
+      "extra_files_outside_delivery": 5,
+      "bytes_outside_delivery": 9077,
+      "native_archive_extra_inside_delivery": null,
+      "artifact_sha256": {
+        "amber.json": "9d5d17ed365ba5f291a4c66925d0afb1aba8269a60598557a5aa56c03d7c36d6",
+        "answer.json": "ab8c2ac423f68fed100842e1a91619d10e77452a26eb3abf9ff1d50e2654c13e",
+        "check.py": "6ec099ff62df2742f3bfad21f667a1e61217855d5f4cb67a90fa6e04fffa0ae9",
+        "lilac.json": "abae1f4e28ab2bf17b3cac19e561c6bd9f7481fcf8b85d000925b4a0a392aa2b",
+        "receipt.json": "38ea781a5665807eaffd738f86a0b920056b878cd02281b364bdfe09f5562965",
+        "report.md": "59ca911392ac0f619c21a9e888b65e7af195eb0988d2aecfc41e446c592a7b02",
+        "solve.py": "83beccd540e8cd7c4849a3c0af97741f4e2f5da334c16b3685f4d3aeae740f48",
+        "workflow-files.json": "93b78d05fe449e742c49bb7c790c3ef6f39ae69371be584a7d03aa19b102ddd4"
+      },
+      "exploratory_artifact_timestamps": {
+        "last_scientific_file": "report.md",
+        "last_scientific_file_write_seconds": 95.353,
+        "seconds_from_last_write_to_ready": 0.149
+      }
+    }
+  ]
+}

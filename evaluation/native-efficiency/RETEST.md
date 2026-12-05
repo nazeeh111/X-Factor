@@ -1,0 +1,5 @@
+# Same-case routing retest
+
+The candidate in the original frozen cohort interpreted a reproducible calibration handoff as a request for a recorded run. Following that observation, the maintainer clarified the routing instructions. This is a post-observation retest of the same case with a new researcher. Keep all original results. A successful retest can establish that one fresh reader followed the clarified default, delivered the artifacts and passed the scientific gates. Its latency is descriptive; the reused case is not an independent holdout.
+
+Use frozen revision a261b43927198656a6b438e7d034b29bd361677d and the prospective cohort's exact cases, order, 600-second limit, observer, checker, file accounting and reporting gates. Dispatch a fresh candidate participant with the same instructions, naming the supplied runtime and its documented normal routing without hinting which path to take. Report the route, scientific grade, elapsed time and generated workflow files. Do not rerun a failure.
