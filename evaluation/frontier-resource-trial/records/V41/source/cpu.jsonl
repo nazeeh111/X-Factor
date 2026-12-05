@@ -1,0 +1,4 @@
+{"command": ["zsh", "-c", "c++ -O3 -std=c++17 solve.cpp -o solve && ./solve 3000 > solve.out 2> progress.txt"], "wall": 19.455, "user": 18.9087, "system": 0.0259, "code": 0}
+{"command": ["zsh", "-c", "c++ -O3 -std=c++17 breakout.cpp -o breakout && ./breakout 7000 95234 0 first-stage.json > breakout.out 2> breakout-progress.txt"], "wall": 11.5903, "user": 11.1146, "system": 0.0118, "code": 0}
+{"command": ["zsh", "-c", "c++ -O3 -std=c++17 local.cpp -o local && ./local first-stage.json 320 244 > local.out 2> local-progress.txt"], "wall": 0.6615, "user": 0.0753, "system": 0.0072, "code": 0}
+{"command": ["zsh", "-c", "c++ -O3 -std=c++17 archive.cpp -o archive && ./archive 19000 947514 0 first-stage.json > archive.out 2> archive-progress.txt"], "wall": 45.2861, "user": 44.6653, "system": 0.0389, "code": 0}

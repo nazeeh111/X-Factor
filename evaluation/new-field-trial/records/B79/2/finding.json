@@ -1,0 +1,8 @@
+{
+  "request_id": "84d0bc6b7f284bc0b9add25a78ca7fac-2",
+  "strategy": "Compute the exact rational winners, independently check state propagation and node fluxes, and test same-count and single-edge counterfactuals.",
+  "claim": "H4 is the feasible habitat winner with nursery sum 0.673876356027 and terminal loss 0.981863248608. Q6 wins hydraulics at squared error 11.611853131690. A same-count swap in H4 reverses its edge over H5. Q6's AD edit alone beats Q3, whereas its other two edits without AD lose to Q3.",
+  "certificate": {"answer":"answer.json","report":"REPORT.md","solver":"solve.py","checks":"checks.py","diagnostics":"diagnostics.txt"},
+  "sources": [],
+  "next_action": "Phase 1 is complete. Revalidate upon receipt of the Phase 2 evidence."
+}

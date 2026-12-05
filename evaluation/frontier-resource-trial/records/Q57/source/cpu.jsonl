@@ -1,0 +1,5 @@
+{"command": ["python3", "run.py", "20261205", "12000"], "wall": 59.2185, "user": 59.052, "system": 0.0957, "code": 0}
+{"command": ["python3", "refine.py", "983471", "10000", "seed244.json"], "wall": 11.179, "user": 11.0642, "system": 0.0576, "code": 0}
+{"command": ["python3", "exact.py", "seed244.json", "20000", "717597"], "wall": 10.3604, "user": 10.2341, "system": 0.0651, "code": 0}
+{"command": ["python3", "sweep.py", "40"], "wall": 40.9464, "user": 40.5941, "system": 0.1718, "code": 0}
+{"command": ["python3", "exact.py", "seed244.json", "1", "717597"], "wall": 1.272, "user": 1.1751, "system": 0.0634, "code": 0}

@@ -1,0 +1,13 @@
+{
+  "run": "<checkout>/evaluation/new-field-trial/.work/S24/2/amendment-38968bdc0a2cd1110ccb8f0c743e7a81",
+  "source": "<checkout>/evaluation/new-field-trial/.work/S24/2/run",
+  "source_status": "active",
+  "source_round_limit": 2,
+  "transferred_rounds": 28,
+  "additional_rounds": 0,
+  "resume_argv": [
+    "<checkout>/evaluation/new-field-trial/.work/S24/2/engine/research",
+    "--resume",
+    "<checkout>/evaluation/new-field-trial/.work/S24/2/amendment-38968bdc0a2cd1110ccb8f0c743e7a81"
+  ]
+}

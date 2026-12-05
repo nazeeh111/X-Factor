@@ -1,0 +1,9 @@
+# Dispatch record
+
+Before dispatch, seed 220918 with Python's standard Random and sample the ordered labels S24, B79, U65 without replacement separately for each phase. This yields B79, S24, U65 for phase one and U65, B79, S24 for phase two. Every investigator in a phase receives a distinct fresh context. The coordinator follows dispatch order as slots become available. Clock time starts at individual first access, so scheduler starts can be staggered.
+
+Common participant instructions
+
+> Work only inside the assigned absolute desk path using it as workdir for every shell command. The desk boundary is cooperative; do not read sibling or parent paths, do not use network or agents. Use the caller's inherited model and ordinary local tools. The first command should start the phase clock and read the brief. In phase two, append reading BULLETIN.md to that command. Clock time includes investigation, optional control/check construction, and sealing. Use one active worker and the common meter for scientific compute. Produce a replayable answer and report in the desk and seal when useful. You may finish early. Return check/carryover details and the final seal time to the coordinator. No context from the prior session is available. There are no user questions.
+
+The direct investigator additionally receives access to any offline scientific method, including writing custom checks or tracking and reusing evidence in persistent files. The native investigators read the staged skill and use the assigned launcher. Phase one begins with `./engine/research --native --goal-file BRIEF.md --learning off --involvement autonomous --steps 30 --run run`. Phase two begins with `./engine/research --resume run --context-file BULLETIN.md`, or the documented native equivalent appropriate to the carried state. Both can implement controls or their own solver. The coordinator retains answers before prose grading and distinguishes each assigned workflow from actual adoption.

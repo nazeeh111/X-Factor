@@ -1,0 +1,4 @@
+{"command": ["sh", "-c", "c++ -O3 -std=c++17 search.cpp -o search && ./search 166 86"], "wall": 42.7455, "user": 0.4305, "system": 0.0447, "code": -9}
+{"command": ["sh", "-c", "c++ -O3 -std=c++17 pressure.cpp -o pressure && ./pressure 112 138 stage1.json"], "wall": 51.7826, "user": 0.4194, "system": 0.0438, "code": -9}
+{"command": ["sh", "-c", "c++ -O3 -std=c++17 local.cpp -o local && ./local 67 86"], "wall": 44.4109, "user": 0.5738, "system": 0.0443, "code": -9}
+{"command": ["./search", "8", "86"], "wall": 8.1065, "user": 7.9678, "system": 0.0185, "code": 0}

@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from decimal import Decimal
 
 import xfactor
-from integrations import learning, practice, user_context
+from integrations import learning, practice, study_tutor, user_context
 
 DAY = 24 * 60 * 60
 
@@ -184,6 +184,8 @@ def numeric_check(card, stage="transfer", item=None):
 
 def certificate_value(card, pointer):
     """Resolve a bounded JSON Pointer against this checked certificate only."""
+    if pointer == "" and not isinstance(card["certificate"], (dict, list)):
+        return card["certificate"]
     if not isinstance(pointer, str) or len(pointer) > 256 or not pointer.startswith("/"):
         raise ValueError("Choose a field in this certificate.")
     parts = pointer[1:].split("/")
@@ -234,6 +236,15 @@ def followup(card, event):
 
 
 def exercise(card, stage):
+    if stage == "repeat":
+        question, worked = exercise(card, "recall")
+        return (
+            question + " Then describe a different situation where you could use that reasoning. "
+            "What condition would make the reasoning fail there?",
+            worked + " Check that your example identifies the corresponding objects and that its "
+            "failure condition removes an assumption the argument actually needs.",
+        )
+
     """Return the prompt and comparison separately. Only send comparisons after a response."""
     finding = card["finding"]
     evidence = f"{card['claim']} {finding['detail']}" if card["claim"] != finding["detail"] else card["claim"]
@@ -303,13 +314,54 @@ def exercise(card, stage):
     return question, worked
 
 
-def status(card, events, now):
+def tutor_rules(card, stage, item=None):
+    if item is None:
+        item = authored(card, stage)
+    if item:
+        rows = item.get("reasoning_prompts")
+    elif stage in {"teachback", "repair", "recall"} and route_example(card):
+        rows = study_tutor.ROUTE_PROMPTS
+    else:
+        return ()
+    return study_tutor.rules(rows, lambda pointer: certificate_value(card, pointer))
+
+
+def response_tutor_rules(card, event, item=None):
+    if event.get("requested_tutor") is not True or event["version"] != card["version"]:
+        return ()
+    return tutor_rules(card, event["stage"], item)
+
+
+def revision_prompt(card, last, focus):
+    item = followup(card, last) if last["stage"] == "followup" else None
+    rows = response_tutor_rules(card, last, item)
+    prompts = {str(index): row for index, row in enumerate(rows)}
+    if "tutor_revision" in last or focus not in prompts:
+        raise ValueError("Choose a follow-up from the current response.")
+    return prompts[focus]
+
+
+def record_tutor_revision(card, events, last, form, now):
+    focus = form.get("focus")
+    prompt = revision_prompt(card, last, focus)
+    response = form.get("answer", "").strip()
+    if not response or len(response) > 4000:
+        raise ValueError("Write a response of 1–4,000 characters.")
+    events.append(dict(last, question=prompt["question"], answer=response,
+                       answered_at=now, tutor_revision=int(focus)))
+
+
+def status(card, events, now, plan=None):
     relevant = [e for e in events if e["lesson"] == card["key"] and e["version"] == card["version"]]
     if not relevant:
         return "teachback", None, None
     last = relevant[-1]
     if "reflection" not in last:
         return "compare", last, None
+    if plan and (last["stage"] == "repeat" or last["stage"] == "transfer" and last["reflection"] == "ready"):
+        return ("repeat_waiting" if now < plan["due"] else "repeat"), last, plan["due"]
+    if last["stage"] == "repeat":
+        return "complete", last, None
     if last["reflection"] == "retry_transfer":
         return "transfer", last, None
     if last["reflection"] == "followup":
@@ -347,6 +399,8 @@ def record_response(card, events, stage, form, now, last=None):
         "answer": response,
         "answered_at": now,
     }
+    if form.get("tutor") == "yes" and tutor_rules(card, stage, item):
+        event["requested_tutor"] = True
     check = numeric_check(card, stage, item)
     if item:
         event["trigger"] = decimal_text(item["when"])

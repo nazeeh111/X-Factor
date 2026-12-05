@@ -1,0 +1,11 @@
+{"command": ["c++", "-std=c++17", "-O3", "solve.cpp", "-o", "solve"], "wall": 0.7268, "user": 0.339, "system": 0.1847, "code": 0}
+{"command": ["./solve"], "wall": 67.5773, "user": 67.3452, "system": 0.0674, "code": -9}
+{"command": ["c++", "-std=c++17", "-O3", "solve.cpp", "-o", "solve"], "wall": 0.4298, "user": 0.3668, "system": 0.0432, "code": 0}
+{"command": ["./solve", "4837241", "180", "1000000", "1"], "wall": 17.4847, "user": 17.3729, "system": 0.0116, "code": 0}
+{"command": ["c++", "-std=c++17", "-O3", "repair.cpp", "-o", "repair"], "wall": 0.6098, "user": 0.564, "system": 0.0425, "code": 0}
+{"command": ["sh", "-c", "for r in 1 2 3; do ./repair 257 \"$r\" 40000; done"], "wall": 0.1413, "user": 0.0039, "system": 0.0051, "code": 1}
+{"command": ["c++", "-std=c++17", "-O3", "solve.cpp", "-o", "solve"], "wall": 0.4678, "user": 0.4115, "system": 0.0434, "code": 0}
+{"command": ["./solve", "92613511", "625", "1000000", "2"], "wall": 32.3011, "user": 32.212, "system": 0.0228, "code": -9}
+{"command": ["c++", "-std=c++17", "-O3", "solve.cpp", "-o", "solve"], "wall": 0.4331, "user": 0.3701, "system": 0.0414, "code": 0}
+{"command": ["./solve", "907031", "10000", "256", "0", "replay.json"], "wall": 6.0161, "user": 5.91, "system": 0.0131, "code": 0}
+{"command": ["./solve", "19318549", "95", "1000000", "2"], "wall": 9.6446, "user": 9.5466, "system": 0.0106, "code": 0}

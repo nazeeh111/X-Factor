@@ -1,0 +1,6 @@
+{"command": ["python3", "solve.py"], "phase": 1, "wall": 0.0254, "user": 0.0198, "system": 0.0042, "code": 0}
+{"command": ["python3", "checks.py"], "phase": 1, "wall": 0.0329, "user": 0.0265, "system": 0.0047, "code": 0}
+{"command": ["python3", "-"], "phase": 1, "wall": 0.0218, "user": 0.015, "system": 0.0049, "code": 0}
+{"command": ["python3", "revise.py"], "phase": 2, "wall": 0.0371, "user": 0.0303, "system": 0.0051, "code": 0}
+{"command": ["python3", "-c", "from solve import load, habitat_trace; h=load(\"habitat.json\"); print(*[float(habitat_trace(h,[s])[1][1]) for s in (\"low\",\"high\")])"], "phase": 2, "wall": 0.0242, "user": 0.0168, "system": 0.0054, "code": 0}
+{"command": ["python3", "revise.py"], "phase": 2, "wall": 0.0352, "user": 0.0286, "system": 0.0048, "code": 0}

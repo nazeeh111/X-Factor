@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import signal
 import subprocess
 import sys
 import tempfile
@@ -69,14 +70,22 @@ class ResearcherContext(unittest.TestCase):
 from pathlib import Path
 with Path('calls').open('a') as out:
     print(os.environ['X_FACTOR_OPERATION_ID'], file=out)
-os.kill(os.getppid(), signal.SIGKILL)
+os.kill(int(os.environ["X_FACTOR_TEST_DRIVER_PID"]), signal.SIGKILL)
 """)
         self.start(capabilities={"act": {"argv": [sys.executable, str(tool)],
                    "description": "fixture", "delivery": "at_most_once"}})
         first = self.cli("next", self.run)
         reply = dict(request_id=first["request_id"], strategy="Measure", claim="Unchecked.",
                      tool_call=dict(name="act", input={}))
-        self.cli("submit", self.run, "-", data=reply, ok=False)
+        driver = """
+import os, xfactor
+os.environ["X_FACTOR_TEST_DRIVER_PID"] = str(os.getpid())
+xfactor.main()
+"""
+        interrupted = subprocess.run([sys.executable, "-c", driver, "submit", self.run, "-"],
+                                     cwd=ROOT, input=json.dumps(reply), text=True,
+                                     capture_output=True, timeout=10)
+        self.assertEqual(interrupted.returncode, -signal.SIGKILL)
         checkpoint = self.run / "response.json"
         saved = checkpoint.read_bytes()
         receipt = self.cli("context", self.run, "Try the smaller input next.")

@@ -1,0 +1,23 @@
+[
+  {
+    "receipt": {
+      "phase": 2,
+      "elapsed": 106.361,
+      "utc": 1796446889.448632
+    },
+    "sha256": {
+      "answer.json": "9146bbdfcad8a6b3938a9bdc70a59b111c19aebf8aca0e324afb5b3260694815",
+      "REPORT.md": "06f144dcee0daf544a4303b9927e2542e1849e323702050e149e111e7cab957b"
+    },
+    "primary": [
+      7,
+      1,
+      8,
+      1,
+      1,
+      1,
+      1
+    ],
+    "false": 0
+  }
+]

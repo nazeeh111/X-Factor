@@ -1,0 +1,9 @@
+{
+  "frozen": "7e4096b8b9e83af2111d60ebf9d985f1ac86506a",
+  "candidate": "ff7b11ec97d19d4d98c5912952d36e6af5855d5b",
+  "arms": {
+    "S24": "candidate",
+    "B79": "frozen",
+    "U65": "direct"
+  }
+}

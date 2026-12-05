@@ -108,6 +108,11 @@ class ScopeAmendment(unittest.TestCase):
         packet = self.front("--resume", child)
         self.assertEqual(packet["objective"], REVISED)
         self.assertEqual(packet["amended_from"]["after_attempt"], 2)
+        parent_finding = packet["predecessor_finding"]
+        self.assertEqual(parent_finding["original_objective"], (EXAMPLE / "objective.txt").read_text())
+        self.assertEqual(parent_finding["historical_check"]["verified_claim"], before["effective_check"]["verified_claim"])
+        self.assertNotIn("certificate", parent_finding)
+        self.assertNotIn("verified_claim", packet)
 
         def submit(packet, cert):
             return self.engine(
@@ -125,6 +130,7 @@ class ScopeAmendment(unittest.TestCase):
 
         next_packet = submit(packet, before["certificate"])
         self.assertEqual(next_packet["previous"][-1]["check"]["status"], "unresolved")
+        self.assertNotIn("predecessor_finding", next_packet)
         final = submit(
             next_packet, {"route": ["S", "A", "T"], "cost": 8, "labels": {"S": 0, "A": 2, "B": 3, "T": 8}}
         )
@@ -147,6 +153,17 @@ class ScopeAmendment(unittest.TestCase):
         parent = self.engine("status", self.parent)
         self.assertEqual(parent["amendments"][0]["run"], str(child))
         self.assertEqual(parent["steps"] + final["steps"], 4)
+
+    def test_pending_amendment_withdraws_predecessor_after_operator_correction(self):
+        self.start(finish=True)
+        receipt = self.front("--amend", self.parent, "--goal-file", self.goal, "--config", self.config)
+        child = Path(receipt["run"])
+        original = self.front("--resume", child)
+        self.assertIn("predecessor_finding", original)
+        self.engine("context", self.parent, "--attempt", "2", "Recheck the route calibration.")
+        refresh = self.front("--resume", child)
+        self.assertNotIn("predecessor_finding", refresh)
+        self.assertEqual(original["request_id"], refresh["request_id"])
 
     def test_explicit_command_model_uses_updated_target_and_shared_budget(self):
         self.start(finish=True)

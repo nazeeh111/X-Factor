@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+from itertools import chain
 import json
 import os
 from pathlib import Path
@@ -75,6 +76,51 @@ def prepare(source, parent, child_id, objective, config_path, rounds, additional
         if field in parent:
             successor[field] = parent[field]
     return successor, transferred
+
+
+def predecessor_finding(root, state):
+    """Present a checked historical witness only across the operator's exact local amendment."""
+    link = state.get("amended_from")
+    if not isinstance(link, dict):
+        return None
+    try:
+        source = Path(link["run"])
+        child = root.resolve()
+        if source.parent != child.parent or source.is_symlink() or source == child:
+            return None
+        parent = xfactor.restore_state(xfactor.read_record(source / "state.json"))
+        key = hashlib.sha256(state["objective"].encode()).hexdigest()
+        receipt = parent.get("amendments", {}).get(key, {})
+        if (parent["id"] != link["id"] or receipt.get("id") != state["id"] or receipt.get("run") != str(child)
+                or hashlib.sha256(parent["objective"].encode()).hexdigest() != link["objective_sha256"]):
+            return None
+        cutoff = link["after_attempt"]
+        if type(cutoff) != int or not 0 < cutoff <= len(parent["history"]):
+            return None
+        snapshots = {}
+        saved = xfactor.attempt_checks(parent)
+        ranking = xfactor.checked_progress(parent, saved, snapshots)
+        best = ranking["best"]["attempt"] if ranking else None
+        for number in chain((best,), (n for n in range(cutoff, 0, -1) if n != best)):
+            if not number or number > cutoff or xfactor.user_context.affects(parent, number):
+                continue
+            check, owner = saved(number)
+            if (owner is not parent or check.get("status") not in ("partial", "conditional", "verified")
+                    or not isinstance(check.get("verified_claim"), str) or not check["verified_claim"].strip()
+                    or not check.get("evidence_sha256")
+                    or set(check["evidence_sha256"]) != set(parent["config"].get("evidence_files", []))
+                    or parent["history"][number - 1]["response"].get("certificate") is None
+                    or xfactor.current_evidence(check, parent, snapshots) is not check):
+                continue
+            evidence = {k: check[k] for k in ("status", "verified_claim", "assumptions", "verifier_scope")
+                        if k in check}
+            result = dict(original_objective=parent["objective"], attempt=number, historical_check=evidence,
+                          request_id=parent["history"][number - 1]["response"]["request_id"])
+            if len(xfactor.canonical_json(result)) <= 3500:
+                return result
+    except (OSError, TypeError, ValueError, KeyError):
+        return None
+    return None
 
 
 def allocate(source, objective, *, config_path=None, rounds=None, additional=0):

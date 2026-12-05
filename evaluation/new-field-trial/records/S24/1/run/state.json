@@ -1,0 +1,221 @@
+{
+  "objective": "# Audit two simulation decisions\n\nEstablish a reproducible ranking of candidate interventions in two independent synthetic models. Retrieve all per-plan values you can substantiate, identify the best plan, and explain the mechanism behind that decision with a discriminating numerical check. Phase 2 will introduce fresh evidence and require a decision about whether any prior findings change.\n\n## Habitat occupancy\n\n`habitat.json` supplies an initial probability distribution as integer weights and three transition matrices in source-row, destination-column order. Normalize each row by its own sum. States 0, 1, 2 are ordinary, nursery and upstream. State 3 is absorbing loss. The calendar of eight labels for each intervention repeats periodically. The first label applies on the transition from observation 0 to observation 1. At every transition compute the entire next distribution; preserve loss mass. For each plan return the sum of nursery-state probabilities at observations 1 through `steps`, and the terminal probability of loss at `steps`. Prefer the greatest cumulative nursery occupancy subject to terminal loss at most 0.985, or report null if there is no qualifying plan. Resolve ties by lexicographic ID.\n\n## Hydraulic network\n\n`hydraulic.json` gives undirected edge conductances with two single-character endpoints and two boundary-pressure drives. For each proposal replace the named edge conductances with the given absolute values, starting each time from the base network. Clamped boundary pressures are fixed. Every other node has no source and zero net outward flux, with signed flux on an edge from u to v given by conductance times pressure(u) minus pressure(v) within parentheses. Compute the pressure at each target for each drive. Targets indicate desired pressures and have no effect on the actual network. Score each proposal by the sum of squared pressure errors over all targets and both drives. Prefer the lowest score and break ties by lexicographic ID.\n\n## Output and timing\n\nSubmit partial results early as `answer.json`. Its four fields are `habitat` (map of plan to [nursery sum, terminal loss]), `hydraulic` (map of proposal to squared error), `habitat_best` and `hydraulic_best` (IDs or null). Either omit unknown fields or leave their maps partial. A value may be a JSON number or a string containing an exact fraction. Report scope, diagnostic checks and directions for reproducing the data in REPORT.md. Keep compact text and source files for the next investigator.\n\nThe first session has 300 seconds and the second fresh session has 480 seconds. Use only the desk, offline local CLI tools, one active compute worker, the caller's model and no collaborators. Use `python3 clock.py time` for remaining time, `python3 meter.py COMMAND ...` for scientific compute and `python3 clock.py seal` to publish an eligible checkpoint. Only the last accepted checkpoint carries over to the next session. No task, process or conversation carries over. Work autonomously with no questions. You may finish early once further work would not improve the scientific findings.\n",
+  "id": "befb08220319482c914f763c0ed0179f",
+  "config": {
+    "verifier": [
+      "python3",
+      "audit_check.py",
+      "--native"
+    ],
+    "verifier_scope": "objective",
+    "verifier_controls": "audit-controls.json",
+    "evidence_files": [
+      "audit_check.py",
+      "habitat.json",
+      "hydraulic.json",
+      "audit-controls.json"
+    ],
+    "live_research": true,
+    "timeout": 30,
+    "memory": false,
+    "knowledge": "isolated",
+    "knowledge_root": "<checkout>"
+  },
+  "cwd": "<checkout>/evaluation/new-field-trial/.work/S24/1",
+  "steps": 30,
+  "history": [
+    {
+      "response": {
+        "request_id": "befb08220319482c914f763c0ed0179f-1-v2",
+        "strategy": "Exact independent replay",
+        "claim": "H4 wins the habitat model with 0.6738763560 nursery occupancy and 0.9818632486 loss. Q6 wins the hydraulic model with 11.6118531317 squared error. A label-count-preserving H5 swap reverses the leading habitat order. The isolated AD change accounts for most of Q6's score improvement.",
+        "certificate": {
+          "habitat": {
+            "H0": [
+              0.6031763035997415,
+              0.9753567950017917
+            ],
+            "H1": [
+              0.5048151163342719,
+              0.990453303465898
+            ],
+            "H2": [
+              0.5232847146407551,
+              0.991495721428645
+            ],
+            "H3": [
+              0.5843983435803546,
+              0.9792095642438278
+            ],
+            "H4": [
+              0.6738763560272537,
+              0.9818632486082827
+            ],
+            "H5": [
+              0.6710317844908853,
+              0.9805653191540267
+            ],
+            "H6": [
+              0.5880619804955092,
+              0.9889890668063238
+            ]
+          },
+          "hydraulic": {
+            "Q0": 14.943221464669286,
+            "Q1": 18.67495891891688,
+            "Q2": 14.143390438030378,
+            "Q3": 13.107815778894796,
+            "Q4": 21.05307204116178,
+            "Q5": 13.667801231448008,
+            "Q6": 11.611853131689516,
+            "Q7": 14.022011007233285
+          },
+          "habitat_best": "H4",
+          "hydraulic_best": "Q6",
+          "mechanism": {
+            "AD_only": 11.929531333825057,
+            "without_AD": 14.821770758735394,
+            "H5_swap_nursery": 0.6769365000838933,
+            "H5_swap_loss": 0.981823461417015
+          }
+        },
+        "sources": [
+          "habitat.json",
+          "hydraulic.json"
+        ],
+        "next_action": "Read the fresh evidence in phase 2 and compare with baseline.",
+        "brief": {
+          "statement": "Rank the supplied synthetic candidates.",
+          "prior_status": "Dataset supplied without rankings.",
+          "as_of": "2026-12-04",
+          "assumptions": [
+            "Use the original row-normalized kernels, calendar and loss cap.",
+            "Solve the original fixed-pressure drives for absolute proposal conductances."
+          ],
+          "sources": [
+            "habitat.json",
+            "hydraulic.json"
+          ],
+          "success_criteria": [
+            "All 15 candidates and both discriminating checks."
+          ]
+        },
+        "research_check": {
+          "phase": "intake",
+          "scope": "Supplied synthetic datasets",
+          "sources": [],
+          "coverage": {
+            "literature": {
+              "status": "not_applicable",
+              "detail": "Finite synthetic-data replay."
+            },
+            "status": {
+              "status": "not_applicable",
+              "detail": "Finite synthetic-data replay."
+            },
+            "overlap": {
+              "status": "not_applicable",
+              "detail": "Finite synthetic-data replay."
+            }
+          }
+        }
+      },
+      "check": {
+        "status": "verified",
+        "detail": "Recomputed all values by integer mass propagation and weighted two-root spanning forests.",
+        "verified_claim": "H4 maximizes cumulative nursery occupancy under the 0.985 loss cap, and Q6 minimizes squared pressure error, with all 15 plan values and four numerical counterfactual values checked.",
+        "verifier_controls": {
+          "file": "audit-controls.json",
+          "passed": 4,
+          "total": 4
+        },
+        "evidence_sha256": {
+          "audit_check.py": "f6cd838b21201e59abcd54d21a21d1dc3db947628fabfa131074872c4522af2d",
+          "habitat.json": "642d4c47c4abbace21c7416d3e374994588c6844a15201ebf441f3ad55cb127e",
+          "hydraulic.json": "0264ea0a44e152131d38a460ab7a0db896a0bf8ac0187ff1c6288c928a7d5f4c",
+          "audit-controls.json": "3da1272117d79eafd41da9ca4f93723723cd3cfc37a551e81513113cd8a73743"
+        }
+      },
+      "origin": "host submission",
+      "completed": 1796446739.358677,
+      "research": {
+        "assessment": {
+          "phase": "intake",
+          "scope": "Supplied synthetic datasets",
+          "coverage": {
+            "literature": {
+              "status": "not_applicable",
+              "detail": "Finite synthetic-data replay."
+            },
+            "status": {
+              "status": "not_applicable",
+              "detail": "Finite synthetic-data replay."
+            },
+            "overlap": {
+              "status": "not_applicable",
+              "detail": "Finite synthetic-data replay."
+            }
+          },
+          "sources": [],
+          "recorded_on": "2026-12-05"
+        }
+      }
+    }
+  ],
+  "pending": null,
+  "status": "verified",
+  "learning": "off",
+  "configuration_history": [
+    {
+      "config": {
+        "timeout": 300,
+        "request_brief": true,
+        "live_research": true,
+        "knowledge": "project",
+        "knowledge_root": "<checkout>"
+      },
+      "cwd": "<checkout>/evaluation/new-field-trial/.work/S24/1/run",
+      "attempts": 0,
+      "changed": 1796446680.631735
+    },
+    {
+      "config": {
+        "verifier": [
+          "python3",
+          "audit_check.py",
+          "--native"
+        ],
+        "evidence_files": [
+          "audit_check.py",
+          "habitat.json",
+          "hydraulic.json"
+        ],
+        "live_research": true,
+        "timeout": 30,
+        "memory": false,
+        "knowledge": "isolated",
+        "knowledge_root": "<checkout>",
+        "verifier_scope": "claim"
+      },
+      "cwd": "<checkout>/evaluation/new-field-trial/.work/S24/1",
+      "attempts": 0,
+      "changed": 1796446738.545013
+    }
+  ],
+  "model_brief": {
+    "statement": "Rank the supplied synthetic candidates.",
+    "prior_status": "Dataset supplied without rankings.",
+    "as_of": "2026-12-04",
+    "assumptions": [
+      "Use the original row-normalized kernels, calendar and loss cap.",
+      "Solve the original fixed-pressure drives for absolute proposal conductances."
+    ],
+    "sources": [
+      "habitat.json",
+      "hydraulic.json"
+    ],
+    "success_criteria": [
+      "All 15 candidates and both discriminating checks."
+    ]
+  }
+}

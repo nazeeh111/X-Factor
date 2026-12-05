@@ -1,0 +1,6 @@
+{"command": ["python3", "solve.py"], "phase": 1, "wall": 0.0277, "user": 0.0216, "system": 0.0044, "code": 0}
+{"command": ["python3", "verify.py"], "phase": 1, "wall": 0.0689, "user": 0.0626, "system": 0.0047, "code": 0}
+{"command": ["python3", "solve.py"], "phase": 1, "wall": 0.0277, "user": 0.0217, "system": 0.0044, "code": 0}
+{"command": ["python3", "audit.py"], "phase": 1, "wall": 0.0691, "user": 0.0627, "system": 0.0047, "code": 0}
+{"command": ["python3", "ticket.py"], "phase": 2, "wall": 0.1423, "user": 0.1344, "system": 0.006, "code": 0}
+{"command": ["python3", "ticket.py"], "phase": 2, "wall": 0.1352, "user": 0.1286, "system": 0.0049, "code": 0}

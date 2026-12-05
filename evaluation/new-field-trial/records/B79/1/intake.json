@@ -1,0 +1,26 @@
+{
+  "request_id": "84d0bc6b7f284bc0b9add25a78ca7fac-1",
+  "strategy": "Exact rational evaluation with model-specific independent checks",
+  "claim": "Both models are fully specified by the local synthetic inputs.",
+  "certificate": "BRIEF.md, habitat.json, hydraulic.json",
+  "sources": [],
+  "next_action": "Compute all interventions and validate the rankings.",
+  "brief": {
+    "statement": "Reproduce both finite-model rankings and explain their winning mechanisms.",
+    "prior_status": "Synthetic inputs supplied; results uncomputed at intake.",
+    "as_of": "2026-12-04",
+    "assumptions": ["Read the input tables literally and apply the rules in BRIEF.md."],
+    "sources": ["BRIEF.md", "habitat.json", "hydraulic.json"],
+    "success_criteria": ["All plan metrics, rankings and discriminating numerical checks." ]
+  },
+  "research_check": {
+    "phase": "intake",
+    "scope": "Closed synthetic instances; inputs and constraints are supplied locally.",
+    "sources": [],
+    "coverage": {
+      "literature": {"status":"not_applicable", "detail":"Exact reproduction of supplied synthetic models."},
+      "status": {"status":"not_applicable", "detail":"No priority or open-problem status claim."},
+      "overlap": {"status":"not_applicable", "detail":"No external investigations needed to establish instance values."}
+    }
+  }
+}

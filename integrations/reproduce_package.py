@@ -3,6 +3,7 @@
 
 import argparse
 import hashlib
+from io import BytesIO
 import json
 import os
 from pathlib import Path
@@ -167,8 +168,32 @@ def export(run, output, *, attempt=None, claim=None):
               "The request contains the selected certificate and request ID. Dependencies of the original "
               "verifier outside the registered files, including any additional response fields it consumes, "
               "require separate review. Exporting the package does not run the verifier.\n")
-    documents = {"manifest.json": json_bytes(manifest), "request.json": json_bytes(request),
-                 "REPRODUCE.md": guide.encode()}
+    documents = {"request.json": json_bytes(request)}
+    if suite := config.get("verifier_controls"):
+        from integrations import check_controls
+        member = (prefix / portable(suite)).as_posix()
+        path, digest = sources[member]
+        data = BytesIO()
+        digest_source(path, digest, data)
+        cases = check_controls.controls(xfactor.parse(data.getvalue()))
+        receipt = check.get("verifier_controls")
+        if receipt != {"file": suite, "passed": len(cases), "total": len(cases)}:
+            raise ValueError("Recheck this finding with its registered controls before exporting.")
+        calibration = []
+        for number, case in enumerate(cases, 1):
+            name = f"controls/{number:02d}.json"
+            response = check_controls.control_response(case, number, state["objective"])
+            documents[name] = json_bytes({"objective": state["objective"], "response": response})
+            calibration.append({"request": name, **{k: case[k] for k in ("name", "expected_status", "expected_claim") if k in case}})
+        manifest["verifier_controls"] = {"source": member, "cases": calibration}
+        guide += ("\nThis finding also passed the registered calibration cases. Supply each request under "
+                  "controls/ to the same trusted checker from the same directory. Compare every status "
+                  "and any exact expected claim with verifier_controls.cases in manifest.json.\n")
+        if recipe:
+            guide += ('\n```sh\nfor request in controls/*.json; do\n  echo "$request"\n  (cd work && '
+                      + shlex.join(recipe) + ' < "../$request")\ndone\n```\n')
+    documents["manifest.json"] = json_bytes(manifest)
+    documents["REPRODUCE.md"] = guide.encode()
     checksums = {name: hashlib.sha256(data).hexdigest() for name, data in documents.items()}
     checksums.update(manifest["registered_evidence"])
     documents["SHA256SUMS"] = "".join(f"{digest}  {name}\n" for name, digest in sorted(checksums.items())).encode()

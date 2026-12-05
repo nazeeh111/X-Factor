@@ -1,0 +1,173 @@
+score 149
+score 153
+score 160
+score 162
+score 164
+score 169
+score 170
+score 173
+score 178
+score 193
+score 196
+score 197
+score 200
+score 202
+score 205
+score 208
+score 212
+score 218
+score 229
+score 233
+20 target 234 minE 11
+score 234
+score 241
+40 target 242 minE 44
+60 target 242 minE 44
+80 target 242 minE 33
+100 target 242 minE 33
+120 target 242 minE 88
+140 target 242 minE 443
+160 target 242 minE 88
+180 target 250 minE 1411
+200 target 242 minE 88
+220 target 242 minE 22
+240 target 242 minE 22
+260 target 242 minE 88
+280 target 242 minE 1646
+300 target 242 minE 88
+320 target 242 minE 88
+340 target 242 minE 88
+360 target 250 minE 839
+380 target 242 minE 88
+400 target 242 minE 88
+420 target 242 minE 267
+440 target 242 minE 77
+460 target 242 minE 88
+480 target 242 minE 77
+500 target 242 minE 88
+520 target 242 minE 22
+540 target 250 minE 1320
+560 target 242 minE 102
+580 target 242 minE 88
+600 target 242 minE 88
+620 target 242 minE 22
+640 target 242 minE 22
+660 target 242 minE 88
+680 target 242 minE 88
+700 target 242 minE 1196
+720 target 250 minE 1350
+740 target 242 minE 33
+760 target 242 minE 88
+780 target 242 minE 88
+800 target 242 minE 88
+820 target 242 minE 88
+840 target 242 minE 918
+860 target 242 minE 88
+880 target 242 minE 22
+900 target 250 minE 1411
+920 target 242 minE 22
+940 target 242 minE 33
+960 target 242 minE 88
+980 target 242 minE 286
+1000 target 242 minE 44
+1020 target 242 minE 77
+1040 target 242 minE 44
+1060 target 242 minE 88
+1080 target 250 minE 1387
+1100 target 242 minE 44
+1120 target 242 minE 1133
+1140 target 242 minE 44
+1160 target 242 minE 88
+1180 target 242 minE 22
+1200 target 242 minE 44
+1220 target 242 minE 22
+1240 target 242 minE 22
+1260 target 250 minE 2406
+1280 target 242 minE 88
+1300 target 242 minE 88
+1320 target 242 minE 88
+1340 target 242 minE 22
+1360 target 242 minE 22
+1380 target 242 minE 88
+1400 target 242 minE 297
+1420 target 242 minE 22
+1440 target 250 minE 1209
+1460 target 242 minE 77
+1480 target 242 minE 88
+1500 target 242 minE 88
+1520 target 242 minE 88
+1540 target 242 minE 2688
+1560 target 242 minE 88
+1580 target 242 minE 88
+1600 target 242 minE 33
+1620 target 250 minE 1411
+1640 target 242 minE 88
+1660 target 242 minE 88
+1680 target 242 minE 3092
+1700 target 242 minE 88
+1720 target 242 minE 88
+1740 target 242 minE 22
+1760 target 242 minE 88
+1780 target 242 minE 77
+1800 target 250 minE 1089
+1820 target 242 minE 215
+1840 target 242 minE 88
+1860 target 242 minE 88
+1880 target 242 minE 33
+1900 target 242 minE 44
+1920 target 242 minE 22
+1940 target 242 minE 88
+1960 target 242 minE 426
+1980 target 250 minE 1411
+2000 target 242 minE 88
+2020 target 242 minE 88
+2040 target 242 minE 88
+2060 target 242 minE 88
+2080 target 242 minE 33
+2100 target 242 minE 489
+2120 target 242 minE 88
+2140 target 242 minE 88
+2160 target 250 minE 737
+2180 target 242 minE 22
+2200 target 242 minE 33
+2220 target 242 minE 88
+score 242
+2240 target 244 minE 3088
+2260 target 244 minE 14
+2280 target 244 minE 14
+2300 target 244 minE 14
+2320 target 244 minE 14
+2340 target 252 minE 1738
+2360 target 244 minE 14
+2380 target 244 minE 1296
+2400 target 244 minE 14
+2420 target 244 minE 14
+2440 target 244 minE 14
+2460 target 244 minE 14
+2480 target 244 minE 14
+2500 target 244 minE 14
+2520 target 252 minE 1879
+2540 target 244 minE 14
+2560 target 244 minE 14
+2580 target 244 minE 14
+2600 target 244 minE 14
+2620 target 244 minE 14
+2640 target 244 minE 14
+2660 target 244 minE 844
+2680 target 244 minE 14
+2700 target 252 minE 1637
+2720 target 244 minE 14
+2740 target 244 minE 14
+2760 target 244 minE 14
+2780 target 244 minE 14
+2800 target 244 minE 1338
+2820 target 244 minE 14
+2840 target 244 minE 14
+2860 target 244 minE 14
+2880 target 252 minE 1335
+2900 target 244 minE 14
+2920 target 244 minE 14
+2940 target 244 minE 19
+2960 target 244 minE 14
+2980 target 244 minE 14
+3000 target 244 minE 14

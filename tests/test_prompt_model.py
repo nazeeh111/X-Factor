@@ -1,3 +1,4 @@
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -12,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MODEL = """
 import json
 from pathlib import Path
+import subprocess
 import sys
 import time
 
@@ -22,8 +24,14 @@ assert "request_id" not in packet and "request_id," not in packet["instructions"
 assert packet["objective"] == "Check the café count"
 assert sys.argv[1:] == ["--profile", "spaces ; $()"]
 if Path("pause").exists():
+    subprocess.Popen([sys.executable, "worker.py", "model"])
+    while not Path("model.ready").exists():
+        time.sleep(.01)
     Path("started").touch()
     time.sleep(30)
+if Path("oversized").exists():
+    sys.stdout.write("x" * (2 ** 20 + 723))
+    sys.exit(0)
 if Path("malformed").exists():
     print("not JSON")
     sys.exit(0)
@@ -45,6 +53,34 @@ print(json.dumps(answer))
 """
 
 
+WORKER = """
+import fcntl
+from pathlib import Path
+import sys
+import time
+
+name = sys.argv[1]
+with Path(name + ".lock").open("w") as lock:
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    Path(name + ".ready").touch()
+    deadline = time.monotonic() + 10
+    while not Path(name + ".release").exists() and time.monotonic() < deadline:
+        time.sleep(.01)
+    Path(name + ".survived").touch()
+"""
+
+SPAWN_WORKER = """
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+subprocess.Popen([sys.executable, "worker.py", role])
+while not Path(role + ".ready").exists():
+    time.sleep(.01)
+"""
+
+
 class PromptModel(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
@@ -52,6 +88,7 @@ class PromptModel(unittest.TestCase):
         self.cwd = Path(temp.name)
         self.run = self.cwd / "run"
         (self.cwd / "model script.py").write_text(MODEL)
+        (self.cwd / "worker.py").write_text(WORKER)
         self.start = [
             sys.executable, str(ROOT / "research"), "Check the café count",
             "--run", str(self.run), "--steps", "2", "--learning", "off",
@@ -77,6 +114,23 @@ class PromptModel(unittest.TestCase):
         config.write_text(json.dumps(values))
         return ["--config", str(config)]
 
+    def assert_worker_stopped(self, role):
+        ready = self.cwd / f"{role}.ready"
+        self.assertTrue(ready.exists())
+        release = self.cwd / f"{role}.release"
+        self.addCleanup(release.touch)
+        with (self.cwd / f"{role}.lock").open("r") as lock:
+            deadline = time.monotonic() + 2
+            while True:
+                try:
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    break
+                except BlockingIOError:
+                    self.assertLess(time.monotonic(), deadline, f"{role} worker is still running")
+                    time.sleep(.02)
+        self.assertFalse((self.cwd / f"{role}.survived").exists(),
+                         f"{role} worker continued after its adapter ended")
+
     def test_plain_command_keeps_live_intake_and_needs_independent_checker(self):
         result = self.cli(self.start + self.model)
         self.assertEqual(result["status"], "exhausted")
@@ -87,8 +141,9 @@ class PromptModel(unittest.TestCase):
         self.assertEqual(self.state()["config"]["prompt_model"], self.model[1:])
 
     def test_existing_config_supplies_only_trusted_tools_and_checker(self):
-        (self.cwd / "tool.py").write_text('print("{\\"count\\": 1}")')
+        (self.cwd / "tool.py").write_text('role = "tool"\n' + SPAWN_WORKER + 'print("{\\"count\\": 1}")')
         (self.cwd / "check.py").write_text(
+            'role = "verifier"\n' + SPAWN_WORKER +
             'import json, sys\n'
             'r = json.load(sys.stdin)["response"]\n'
             'assert r["certificate"] == 1 and r["request_id"].endswith("-2")\n'
@@ -103,6 +158,8 @@ class PromptModel(unittest.TestCase):
         self.assertEqual(result["status"], "verified")
         self.assertEqual(result["completed"], 2)
         self.assertEqual(result["latest"]["detail"], "Certificate equals one")
+        self.assert_worker_stopped("tool")
+        self.assert_worker_stopped("verifier")
 
     def test_switching_model_replaces_its_working_directory(self):
         previous = self.cwd / "previous service"
@@ -138,11 +195,22 @@ class PromptModel(unittest.TestCase):
             self.assertEqual(entry["check"]["status"], "unresolved")
             self.assertEqual((self.run / entry["check"]["raw_output"]).read_bytes(), b"not JSON\n")
 
+    def test_oversized_stdout_retains_bounded_record(self):
+        (self.cwd / "oversized").touch()
+        result = self.cli(self.start + self.model)
+        self.assertEqual(result["status"], "exhausted")
+        for entry in self.state()["history"]:
+            self.assertEqual(entry["origin"], "invalid model output")
+            check = entry["check"]
+            self.assertEqual(check["output_bytes"], 2 ** 20 + 723)
+            self.assertEqual((self.run / check["raw_output"]).stat().st_size, 2 ** 20)
+
     def test_timeout_keeps_original_request_pending(self):
         marker = self.cwd / "pause"
         marker.touch()
         stderr = self.cli(self.start + self.config(timeout=0.5) + self.model, status=1)
         self.assertIn("timed out", stderr)
+        self.assert_worker_stopped("model")
         pending = self.state()["pending"]["request_id"]
         self.assertEqual(self.state()["history"], [])
         marker.unlink()
@@ -176,6 +244,7 @@ class PromptModel(unittest.TestCase):
             finally:
                 if proc.poll() is None:
                     os.killpg(proc.pid, signal.SIGKILL)
+        self.assert_worker_stopped("model")
         pending = self.state()["pending"]["request_id"]
         self.assertEqual(self.state()["history"], [])
         marker.unlink()

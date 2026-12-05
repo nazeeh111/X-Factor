@@ -1,0 +1,13 @@
+{"command": ["clang++", "-O3", "-std=c++17", "search.cpp", "-o", "search"], "wall": 0.3816, "user": 0.3318, "system": 0.04, "code": 0}
+{"command": ["./search", "483921"], "wall": 49.1667, "user": 48.2244, "system": 0.4483, "code": -9}
+{"command": ["clang++", "-O3", "-std=c++17", "repair.cpp", "-o", "repair"], "wall": 0.5126, "user": 0.4703, "system": 0.0402, "code": 0}
+{"command": ["./repair", "934327", "16"], "wall": 0.2412, "user": 0.071, "system": 0.0021, "code": 0}
+{"command": ["clang++", "-O3", "-std=c++17", "ensemble.cpp", "-o", "ensemble"], "wall": 0.3495, "user": 0.336, "system": 0.0378, "code": 0}
+{"command": ["./ensemble", "871027", "1800"], "wall": 31.0578, "user": 30.8812, "system": 0.0133, "code": -9}
+{"command": ["clang++", "-O3", "-std=c++17", "ensemble.cpp", "-o", "ensemble"], "wall": 0.4556, "user": 0.382, "system": 0.0561, "code": 0}
+{"command": ["./ensemble", "233843", "555"], "wall": 23.2406, "user": 23.0159, "system": 0.0445, "code": 0}
+{"command": ["clang++", "-O3", "-std=c++17", "repair.cpp", "-o", "repair"], "wall": 0.7352, "user": 0.6687, "system": 0.0415, "code": 0}
+{"command": ["./repair", "934327", "160"], "wall": 0.1873, "user": 0.1341, "system": 0.0019, "code": 0}
+{"command": ["./repair", "938937", "460"], "wall": 1.9872, "user": 1.9536, "system": 0.003, "code": 0}
+{"command": ["python3", "replay.py"], "wall": 2.9811, "user": 2.5416, "system": 0.3567, "code": 1}
+{"command": ["python3", "replay.py"], "wall": 3.0233, "user": 2.5388, "system": 0.3957, "code": 0}

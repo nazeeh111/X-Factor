@@ -1,0 +1,9 @@
+{
+  "verifier": ["python3", "audit_check.py", "--native"],
+  "verifier_scope": "objective",
+  "verifier_controls": "audit-controls.json",
+  "evidence_files": ["audit_check.py", "habitat.json", "hydraulic.json", "audit-controls.json"],
+  "live_research": true,
+  "timeout": 30,
+  "memory": false
+}

@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import signal
 import sqlite3
 import subprocess
 import sys
@@ -9,6 +10,11 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 ENGINE = ROOT / "xfactor.py"
+CRASH_DRIVER = [sys.executable, "-c", """
+import os, xfactor
+os.environ["X_FACTOR_TEST_DRIVER_PID"] = str(os.getpid())
+xfactor.main()
+"""]
 
 
 class RequestReplay(unittest.TestCase):
@@ -133,7 +139,7 @@ else:
             db.execute("insert into effects values (?)", (op,))
     if Path("kill-parent").exists():
         Path("kill-parent").unlink()
-        os.kill(os.getppid(), signal.SIGKILL)
+        os.kill(int(os.environ["X_FACTOR_TEST_DRIVER_PID"]), signal.SIGKILL)
         sys.exit(0)
     if Path("fail").exists():
         sys.exit(1)
@@ -168,7 +174,7 @@ else:
         self.invoke("equip", self.run, "--config", self.config)
         first = self.tool("action", {"v": [1], "x": "tag"})
         (self.base / "kill-parent").touch()
-        self.submit(first, success=False)
+        self.assertEqual(self.submit(first, engine=CRASH_DRIVER, success=False).returncode, -signal.SIGKILL)
         self.assertTrue(self.checkpoint.exists())
         self.assertFalse(json.loads(self.state.read_bytes())["history"])
         operation, = self.calls()
@@ -214,7 +220,7 @@ xfactor.main()
         self.configure_tools()
         first = self.tool("measure", {"v": 1, "tag": "sample"})
         (self.base / "kill-parent").touch()
-        self.submit(first, success=False)
+        self.assertEqual(self.submit(first, engine=CRASH_DRIVER, success=False).returncode, -signal.SIGKILL)
         recovered = self.submit(first)
         op = recovered["observation"]["id"]
         self.assertEqual(self.calls(), [op, op])

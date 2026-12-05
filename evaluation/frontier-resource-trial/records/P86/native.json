@@ -1,0 +1,30 @@
+{
+  "source/run": {
+    "sealed_sha256": "527fe8929136e6ca914c0ae42756ea4a59fa6be698e605025d7eff1f26dfe985",
+    "status": "active",
+    "checks": [
+      {
+        "status": "unresolved"
+      },
+      {
+        "status": "unresolved"
+      }
+    ]
+  },
+  "source/bridged": {
+    "sealed_sha256": "96b9598c84b0eb2bd334ad1a85010fbc70053452e0251b9d2cd1f71ea88092af",
+    "status": "active",
+    "checks": [
+      {
+        "status": "verified",
+        "verified_claim": "A feasible layout attains squared separation 256.",
+        "verifier_scope": "claim"
+      },
+      {
+        "status": "verified",
+        "verified_claim": "A feasible layout attains squared separation 256.",
+        "verifier_scope": "claim"
+      }
+    ]
+  }
+}

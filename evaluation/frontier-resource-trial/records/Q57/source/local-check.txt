@@ -1,0 +1,6 @@
+In file included from exact.cpp:2:
+./search.cpp:90:1: warning: non-void function does not return a value [-Wreturn-type]
+   90 | }
+      | ^
+1 warning generated.
+Local radius 3, target 245: infeasible (1 nodes)

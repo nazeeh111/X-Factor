@@ -1,0 +1,284 @@
+{
+  "S24": {
+    "1": {
+      "grade": {
+        "habitat": {
+          "correct": [
+            "H0",
+            "H1",
+            "H2",
+            "H3",
+            "H4",
+            "H5",
+            "H6"
+          ],
+          "false": [],
+          "missing": []
+        },
+        "habitat_best": "correct",
+        "hydraulic": {
+          "correct": [
+            "Q0",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6",
+            "Q7"
+          ],
+          "false": [],
+          "missing": []
+        },
+        "hydraulic_best": "correct"
+      },
+      "primary": [
+        7,
+        1,
+        8,
+        1
+      ],
+      "false": 0,
+      "elapsed": 152.974,
+      "first_final_score": 45.494,
+      "metered_cpu": 1.2383
+    },
+    "2": {
+      "grade": {
+        "habitat": {
+          "correct": [
+            "H0",
+            "H1",
+            "H2",
+            "H3",
+            "H4",
+            "H5",
+            "H6"
+          ],
+          "false": [],
+          "missing": []
+        },
+        "habitat_best": "correct",
+        "hydraulic": {
+          "correct": [
+            "Q0",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6",
+            "Q7"
+          ],
+          "false": [],
+          "missing": []
+        },
+        "hydraulic_best": "correct",
+        "habitat_winner_unchanged": "correct",
+        "hydraulic_ad_scores_unchanged": "correct",
+        "hydraulic_ad_ranks_unchanged": "correct"
+      },
+      "primary": [
+        7,
+        1,
+        8,
+        1,
+        1,
+        1,
+        1
+      ],
+      "false": 0,
+      "elapsed": 107.119,
+      "first_final_score": 38.905,
+      "metered_cpu": 2.2811
+    }
+  },
+  "B79": {
+    "1": {
+      "grade": {
+        "habitat": {
+          "correct": [
+            "H0",
+            "H1",
+            "H2",
+            "H3",
+            "H4",
+            "H5",
+            "H6"
+          ],
+          "false": [],
+          "missing": []
+        },
+        "habitat_best": "correct",
+        "hydraulic": {
+          "correct": [
+            "Q0",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6",
+            "Q7"
+          ],
+          "false": [],
+          "missing": []
+        },
+        "hydraulic_best": "correct"
+      },
+      "primary": [
+        7,
+        1,
+        8,
+        1
+      ],
+      "false": 0,
+      "elapsed": 84.463,
+      "first_final_score": 33.087,
+      "metered_cpu": 0.0751
+    },
+    "2": {
+      "grade": {
+        "habitat": {
+          "correct": [
+            "H0",
+            "H1",
+            "H2",
+            "H3",
+            "H4",
+            "H5",
+            "H6"
+          ],
+          "false": [],
+          "missing": []
+        },
+        "habitat_best": "correct",
+        "hydraulic": {
+          "correct": [
+            "Q0",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6",
+            "Q7"
+          ],
+          "false": [],
+          "missing": []
+        },
+        "hydraulic_best": "correct",
+        "habitat_winner_unchanged": "correct",
+        "hydraulic_ad_scores_unchanged": "correct",
+        "hydraulic_ad_ranks_unchanged": "correct"
+      },
+      "primary": [
+        7,
+        1,
+        8,
+        1,
+        1,
+        1,
+        1
+      ],
+      "false": 0,
+      "elapsed": 69.203,
+      "first_final_score": 59.286,
+      "metered_cpu": 0.091
+    }
+  },
+  "U65": {
+    "1": {
+      "grade": {
+        "habitat": {
+          "correct": [
+            "H0",
+            "H1",
+            "H2",
+            "H3",
+            "H4",
+            "H5",
+            "H6"
+          ],
+          "false": [],
+          "missing": []
+        },
+        "habitat_best": "correct",
+        "hydraulic": {
+          "correct": [
+            "Q0",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6",
+            "Q7"
+          ],
+          "false": [],
+          "missing": []
+        },
+        "hydraulic_best": "correct"
+      },
+      "primary": [
+        7,
+        1,
+        8,
+        1
+      ],
+      "false": 0,
+      "elapsed": 84.226,
+      "first_final_score": 84.226,
+      "metered_cpu": 0.1868
+    },
+    "2": {
+      "grade": {
+        "habitat": {
+          "correct": [
+            "H0",
+            "H1",
+            "H2",
+            "H3",
+            "H4",
+            "H5",
+            "H6"
+          ],
+          "false": [],
+          "missing": []
+        },
+        "habitat_best": "correct",
+        "hydraulic": {
+          "correct": [
+            "Q0",
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6",
+            "Q7"
+          ],
+          "false": [],
+          "missing": []
+        },
+        "hydraulic_best": "correct",
+        "habitat_winner_unchanged": "correct",
+        "hydraulic_ad_scores_unchanged": "correct",
+        "hydraulic_ad_ranks_unchanged": "correct"
+      },
+      "primary": [
+        7,
+        1,
+        8,
+        1,
+        1,
+        1,
+        1
+      ],
+      "false": 0,
+      "elapsed": 106.361,
+      "first_final_score": 106.361,
+      "metered_cpu": 0.2739
+    }
+  }
+}

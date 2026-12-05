@@ -1,0 +1,20 @@
+score 242
+500 target 242 minE 33
+1000 target 244 minE 76
+1500 target 242 minE 44
+2000 target 244 minE 29
+2500 target 237 minE 0
+3000 target 244 minE 95
+3500 target 238 minE 0
+4000 target 244 minE 160
+4500 target 241 minE 0
+5000 target 244 minE 28
+5500 target 242 minE 44
+score 244
+6000 target 245 minE 342
+6500 target 241 minE 0
+7000 target 245 minE 262
+7500 target 242 minE 132
+8000 target 245 minE 120
+8500 target 240 minE 0
+9000 target 245 minE 472

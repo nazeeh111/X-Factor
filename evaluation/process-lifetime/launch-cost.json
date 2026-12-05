@@ -1,0 +1,119 @@
+{
+  "python": "3.14.7",
+  "system": "Darwin",
+  "architecture": "arm64",
+  "observations": {
+    "flat": {
+      "milliseconds": [
+        {
+          "direct": 11.26,
+          "supervised": 29.718
+        },
+        {
+          "supervised": 29.605,
+          "direct": 11.019
+        },
+        {
+          "direct": 11.847,
+          "supervised": 31.898
+        },
+        {
+          "supervised": 30.307,
+          "direct": 11.49
+        },
+        {
+          "direct": 10.98,
+          "supervised": 30.061
+        },
+        {
+          "supervised": 29.516,
+          "direct": 11.066
+        },
+        {
+          "direct": 10.932,
+          "supervised": 29.59
+        },
+        {
+          "supervised": 29.779,
+          "direct": 10.927
+        },
+        {
+          "direct": 10.792,
+          "supervised": 29.804
+        },
+        {
+          "supervised": 30.25,
+          "direct": 10.962
+        },
+        {
+          "direct": 10.649,
+          "supervised": 30.025
+        },
+        {
+          "supervised": 30.227,
+          "direct": 11.506
+        }
+      ],
+      "median_ms": {
+        "direct": 10.999500000000001,
+        "supervised": 29.914499999999997
+      }
+    },
+    "nested": {
+      "milliseconds": [
+        {
+          "direct": 36.452,
+          "supervised": 75.078
+        },
+        {
+          "supervised": 74.614,
+          "direct": 36.748
+        },
+        {
+          "direct": 36.871,
+          "supervised": 75.421
+        },
+        {
+          "supervised": 74.53,
+          "direct": 37.133
+        },
+        {
+          "direct": 36.31,
+          "supervised": 74.985
+        },
+        {
+          "supervised": 75.497,
+          "direct": 37.046
+        },
+        {
+          "direct": 36.978,
+          "supervised": 75.364
+        },
+        {
+          "supervised": 74.696,
+          "direct": 37.427
+        },
+        {
+          "direct": 36.696,
+          "supervised": 75.451
+        },
+        {
+          "supervised": 78.444,
+          "direct": 37.255
+        },
+        {
+          "direct": 37.132,
+          "supervised": 75.346
+        },
+        {
+          "supervised": 75.377,
+          "direct": 37.633
+        }
+      ],
+      "median_ms": {
+        "direct": 37.012,
+        "supervised": 75.355
+      }
+    }
+  }
+}

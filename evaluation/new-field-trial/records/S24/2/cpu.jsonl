@@ -1,0 +1,12 @@
+{"command": ["python3", "audit.py"], "phase": 1, "wall": 0.0248, "user": 0.0191, "system": 0.0042, "code": 0}
+{"command": ["python3", "audit.py"], "phase": 1, "wall": 0.0388, "user": 0.0327, "system": 0.0045, "code": 0}
+{"command": ["python3", "audit.py"], "phase": 1, "wall": 0.0391, "user": 0.0329, "system": 0.0046, "code": 0}
+{"command": ["python3", "audit_check.py"], "phase": 1, "wall": 0.1936, "user": 0.187, "system": 0.0046, "code": 0}
+{"command": ["python3", "audit.py"], "phase": 1, "wall": 0.0381, "user": 0.0321, "system": 0.0045, "code": 0}
+{"command": ["python3", "engine/xfactor.py", "submit", "run", "submitted.json", "--next"], "phase": 1, "wall": 0.7195, "user": 0.6748, "system": 0.0391, "code": 0}
+{"command": ["python3", "audit_check.py"], "phase": 1, "wall": 0.2004, "user": 0.1931, "system": 0.0051, "code": 0}
+{"command": ["python3", "revised.py"], "phase": 2, "wall": 0.0451, "user": 0.038, "system": 0.0054, "code": 0}
+{"command": ["python3", "revised_check.py"], "phase": 2, "wall": 0.3057, "user": 0.2985, "system": 0.0054, "code": 0}
+{"command": ["python3", "engine/xfactor.py", "submit", "amendment-38968bdc0a2cd1110ccb8f0c743e7a81", "revised-submitted.json", "--next"], "phase": 2, "wall": 1.5966, "user": 1.5497, "system": 0.0404, "code": 0}
+{"command": ["python3", "revised.py"], "phase": 2, "wall": 0.0421, "user": 0.0358, "system": 0.0046, "code": 0}
+{"command": ["python3", "revised_check.py"], "phase": 2, "wall": 0.3051, "user": 0.2983, "system": 0.005, "code": 0}

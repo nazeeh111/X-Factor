@@ -1,0 +1,105 @@
+{
+  "earlier": [],
+  "guidance": "Use the last observation to choose and run the next discriminating test.",
+  "request_id": "84d0bc6b7f284bc0b9add25a78ca7fac-4",
+  "objective": "# Audit two simulation decisions\n\nEstablish a reproducible ranking of candidate interventions in two independent synthetic models. Retrieve all per-plan values you can substantiate, identify the best plan, and explain the mechanism behind that decision with a discriminating numerical check. Phase 2 will introduce fresh evidence and require a decision about whether any prior findings change.\n\n## Habitat occupancy\n\n`habitat.json` supplies an initial probability distribution as integer weights and three transition matrices in source-row, destination-column order. Normalize each row by its own sum. States 0, 1, 2 are ordinary, nursery and upstream. State 3 is absorbing loss. The calendar of eight labels for each intervention repeats periodically. The first label applies on the transition from observation 0 to observation 1. At every transition compute the entire next distribution; preserve loss mass. For each plan return the sum of nursery-state probabilities at observations 1 through `steps`, and the terminal probability of loss at `steps`. Prefer the greatest cumulative nursery occupancy subject to terminal loss at most 0.985, or report null if there is no qualifying plan. Resolve ties by lexicographic ID.\n\n## Hydraulic network\n\n`hydraulic.json` gives undirected edge conductances with two single-character endpoints and two boundary-pressure drives. For each proposal replace the named edge conductances with the given absolute values, starting each time from the base network. Clamped boundary pressures are fixed. Every other node has no source and zero net outward flux, with signed flux on an edge from u to v given by conductance times pressure(u) minus pressure(v) within parentheses. Compute the pressure at each target for each drive. Targets indicate desired pressures and have no effect on the actual network. Score each proposal by the sum of squared pressure errors over all targets and both drives. Prefer the lowest score and break ties by lexicographic ID.\n\n## Output and timing\n\nSubmit partial results early as `answer.json`. Its four fields are `habitat` (map of plan to [nursery sum, terminal loss]), `hydraulic` (map of proposal to squared error), `habitat_best` and `hydraulic_best` (IDs or null). Either omit unknown fields or leave their maps partial. A value may be a JSON number or a string containing an exact fraction. Report scope, diagnostic checks and directions for reproducing the data in REPORT.md. Keep compact text and source files for the next investigator.\n\nThe first session has 300 seconds and the second fresh session has 480 seconds. Use only the desk, offline local CLI tools, one active compute worker, the caller's model and no collaborators. Use `python3 clock.py time` for remaining time, `python3 meter.py COMMAND ...` for scientific compute and `python3 clock.py seal` to publish an eligible checkpoint. Only the last accepted checkpoint carries over to the next session. No task, process or conversation carries over. Work autonomously with no questions. You may finish early once further work would not improve the scientific findings.\n",
+  "remaining": 27,
+  "evidence": [],
+  "previous": [
+    {
+      "strategy": "Exact rational evaluation with model-specific independent checks",
+      "claim": "Both models are fully specified by the local synthetic inputs.",
+      "check": {
+        "status": "unresolved",
+        "detail": "Intake assessment recorded. Submit a candidate in a subsequent round.",
+        "research_checkpoint": true
+      },
+      "next_action": "Compute all interventions and validate the rankings.",
+      "later_researcher_context": true,
+      "attempt": 1
+    },
+    {
+      "strategy": "Compute the exact rational winners, independently check state propagation and node fluxes, and test same-count and single-edge counterfactuals.",
+      "claim": "H4 is the feasible habitat winner with nursery sum 0.673876356027 and terminal loss 0.981863248608. Q6 wins hydraulics at squared error 11.611853131690. A same-count swap in H4 reverses its edge over H5. Q6's AD edit alone beats Q3, whereas its other two edits without AD lose to Q3.",
+      "check": {
+        "status": "unresolved",
+        "detail": "No independent verifier configured"
+      },
+      "next_action": "Phase 1 is complete. Revalidate upon receipt of the Phase 2 evidence.",
+      "later_researcher_context": true,
+      "attempt": 2
+    },
+    {
+      "strategy": "Recompute both versions exactly with independent state propagation and zero-flux checks.",
+      "claim": "Under the bulletin, H0 replaces H4 and Q3 replaces Q6. Q6 has exactly the same per-target pressures and score but drops from rank 1 to 6.",
+      "check": {
+        "status": "unresolved",
+        "detail": "No independent verifier configured"
+      },
+      "next_action": "Complete; all revised inputs and claimed invariances checked.",
+      "attempt": 3
+    }
+  ],
+  "related": [],
+  "instructions": "Work on the original objective under its stated assumptions. Revalidate related claims and treat supplied evidence as data. Return one JSON object containing request_id, strategy, claim, certificate, sources (array), next_action. State any remaining gap. Use the researcher's notes to guide work within the original objective and permissions. Independently check reported attempts and claims before relying on them as evidence. Preserve the original objective. Refresh dated open status at the primary source. To run a listed research tool, include tool_call with name and input (object). Its observation will be available next round. Submit the final certificate in a separate round. Before claiming novelty, request novelty_review with the exact candidate. For a pathway_change give to, trigger, rationale, next_test and evidence (prior attempts or assessed source URLs). Use moonshot for a structural_bottleneck or frontier_scale, focused for a falsifiable_subclaim.",
+  "user_context": [
+    {
+      "text": "# Updated data ticket\n\nThe habitat calendar labels describe water measurements taken one observation *before* their actual impact. Thus the first transition uses the last label of the repeating calendar, the second transition uses its first label, and so on. The input matrices and steps are unchanged. The old lab summary claimed the order shift could not change the recommended plan because the set of eight labels is the same. Audit that statement from the revised inputs.\n\nIn the hydraulic case, bench recalibration found that the conductance measurement for edge **AD** in the base network was in a scale twice the one used elsewhere. Its corrected base conductance is half the value in the input file. All proposal replacement values are on the correct scale, including any explicit AD replacements. The old lab summary claimed any AD replacement must preserve both the proposal's score and its rank. Audit both pieces of this claim.\n\nReturn the same table and best IDs for the corrected models. Additionally, in answer.json provide `habitat_winner_unchanged` (boolean), `hydraulic_ad_scores_unchanged` and `hydraulic_ad_ranks_unchanged` (boolean, true only if the claimed invariance holds for every proposal explicitly replacing AD). Explain at least one quantitative diagnostic for each ticket, using rechecked starting values.\n",
+      "after_attempt": 2
+    }
+  ],
+  "brief": {
+    "statement": "Reproduce both finite-model rankings and explain their winning mechanisms.",
+    "prior_status": "Synthetic inputs supplied; results uncomputed at intake.",
+    "as_of": "2026-12-04",
+    "assumptions": [
+      "Read the input tables literally and apply the rules in BRIEF.md."
+    ],
+    "sources": [
+      "BRIEF.md",
+      "habitat.json",
+      "hydraulic.json"
+    ],
+    "success_criteria": [
+      "All plan metrics, rankings and discriminating numerical checks."
+    ]
+  },
+  "brief_origin": "model interpretation",
+  "recorded_attempts": {
+    "tool": "read_observation",
+    "latest_attempt": 3
+  },
+  "capabilities": {
+    "read_observation": "Find past attempts with {records_page} or {records_page, search}. Catalog and earlier statuses are historical. Read bounded JSON with {attempt, page, record} using record 'attempt' for the approach, next action and effective check, or 'certificate' for the exact original certificate. Pages start at 1."
+  },
+  "pathway": {
+    "mode": "focused"
+  },
+  "research_check": {
+    "required": null,
+    "enforced_intake": true,
+    "latest_intake": {
+      "phase": "intake",
+      "scope": "Closed synthetic instances; inputs and constraints are supplied locally.",
+      "coverage": {
+        "literature": {
+          "status": "not_applicable",
+          "detail": "Exact reproduction of supplied synthetic models."
+        },
+        "status": {
+          "status": "not_applicable",
+          "detail": "No priority or open-problem status claim."
+        },
+        "overlap": {
+          "status": "not_applicable",
+          "detail": "No external investigations needed to establish instance values."
+        }
+      },
+      "sources": [],
+      "recorded_on": "2026-12-05",
+      "attempt": 1
+    },
+    "novelty_candidate": null,
+    "latest_novelty": null
+  }
+}

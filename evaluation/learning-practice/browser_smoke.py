@@ -13,6 +13,8 @@ from urllib.error import URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
+from host_tutor_probe import CASES, FOLLOWUP_ANSWER, FOLLOWUP_QUESTION, FOLLOWUP_REPLY
+
 
 ROOT = Path(__file__).resolve().parents[2]
 EXAMPLE = ROOT / "examples" / "plug-in"
@@ -88,6 +90,22 @@ def visit(base, folder, browser, *, transfer=False):
                 wait_for("input#number")
                 assert script("return document.querySelector('h1').textContent") == "Practice a related problem"
                 print("A mapped miss opened the exact potential value 7 and a separately keyed transfer exercise.")
+                script("document.querySelector('button[value=retry_transfer]').click()")
+                wait_for('form[data-draft] input[name="stage"][value="transfer"]')
+                script("document.querySelector('#number').value='10';"
+                       "const a=document.querySelector('#answer');a.value='The press is the least costly plan.';"
+                       "a.form.requestSubmit()")
+                wait_for('button[value="ready"]')
+                script("document.querySelector('button[value=ready]').click()")
+                wait_for("select#days")
+                script("const days=document.querySelector('#days');days.value='3';days.form.requestSubmit()")
+                wait_for('form[action="cancel/2"]')
+                assert script("return document.querySelector('h1').textContent") == "Repeat practice scheduled"
+                script("document.querySelector('form[action=\"cancel/2\"] button').click()")
+                wait_for('nav a[href="privacy"][aria-current="page"]')
+                command(path + "/url", {"url": base + "study/2"})
+                assert script("return document.querySelector('h1').textContent") == "Practice complete"
+                print("Chrome scheduled and cancelled repeat practice after transfer.")
                 return
             for width in (390, 1280):
                 command(path + "/window/rect", {"width": width, "height": 850})
@@ -97,6 +115,19 @@ def visit(base, folder, browser, *, transfer=False):
                 assert script("return document.documentElement.scrollWidth <= innerWidth"), "Horizontal overflow"
                 viewport = script("return innerWidth")
                 print(f"Rendered the checked route lesson and labeled form at {viewport} CSS pixels.")
+            script("const a=document.querySelector('#answer');a.value='Tentative text from another page';"
+                   "a.dispatchEvent(new Event('input', {bubbles:true}));"
+                   "document.querySelector('nav a[href=history]').click()")
+            for _ in range(50):
+                if script("return document.querySelector('h1')?.textContent") == "Practice history":
+                    break
+                time.sleep(.1)
+            else:
+                raise AssertionError("Draft-aware navigation did not reach practice history")
+            command(path + "/url", {"url": base + "study/2"})
+            assert script("return document.querySelector('#answer').value") == "Tentative text from another page"
+            assert "Draft recovered" in script("return document.querySelector('[role=status]').textContent")
+            print("Chrome recovered an unfinished answer after navigating away.")
             script("const answer = document.querySelector('#answer'); "
                    "answer.value = 'A feasible path and a matching lower bound certify the minimum.'; "
                    "answer.form.requestSubmit();")
@@ -119,6 +150,73 @@ def visit(base, folder, browser, *, transfer=False):
                             "[row.cells[0].textContent, row.cells[2].textContent])")
             assert values == [["S", "0"], ["A", "2"], ["B", "3"], ["T", "7"]], values
             print("Extra practice displayed the four checked potentials with text equivalents.")
+            script("document.querySelector('input[name=tutor]').checked=true;"
+                   "const a=document.querySelector('#answer');"
+                   "a.value='A feasible route proves the answer outright.';a.form.requestSubmit()")
+            wait_for("#revise-0")
+            script("const a=document.querySelector('#revise-0');a.value='It gives an upper bound only.';"
+                   "a.dispatchEvent(new Event('input', {bubbles:true}));"
+                   "document.querySelector('nav a[href=history]').click()")
+            wait_for('nav a[href="history"][aria-current="page"]')
+            command(path + "/url", {"url": base + "study/2"})
+            assert script("return document.querySelector('#revise-0').value") == "It gives an upper bound only."
+            script("document.querySelector('button[name=focus][value=\"0\"]').click()")
+            for _ in range(50):
+                if script("return [...document.querySelectorAll('h2')].some(e=>e.textContent==='Check your revised reasoning')"):
+                    break
+                time.sleep(.1)
+            else:
+                raise AssertionError("The recovered revision did not reach its focused comparison")
+            print("Chrome restored the tutor draft for its specific reasoning focus and submitted the revision.")
+            command(path + "/window/rect", {"width": 390, "height": 850})
+            question = next(iter(CASES))
+            script(f"const a=document.querySelector('#tutor-question');a.value={json.dumps(question)};"
+                   "document.querySelector('#tutor-field').value='/labels';"
+                   "a.dispatchEvent(new Event('input', {bubbles:true}));"
+                   "document.querySelector('nav a[href=history]').click()")
+            wait_for('nav a[href="history"][aria-current="page"]')
+            command(path + "/url", {"url": base + "study/2"})
+            assert script("return document.querySelector('#tutor-question').value") == question
+            assert script("return document.querySelector('#tutor-field').value") == "/labels"
+            script("document.querySelector('#tutor-question').form.querySelector('[data-discard]').click()")
+            for _ in range(50):
+                if script("return document.querySelector('#tutor-question').form"
+                          ".querySelector('[role=status]').textContent") == "Draft discarded.":
+                    break
+                time.sleep(.1)
+            else:
+                raise AssertionError("Tutor draft discard did not reach its saved state")
+            command(path + "/url", {"url": base + "study/2"})
+            assert script("return document.querySelector('#tutor-question').value") == ""
+            script(f"const a=document.querySelector('#tutor-question');a.value={json.dumps(question)};"
+                   "document.querySelector('#tutor-field').value='/labels';a.form.requestSubmit()")
+            wait_for('input[name="send"]')
+            assert script("return document.querySelector('h1').textContent") == "Review what the tutor receives"
+            packet = json.loads(script("return document.querySelector('pre').textContent"))
+            assert packet["question"] == question and packet["certificate_value"]["T"] == 7
+            assert "upper bound only" not in json.dumps(packet)
+            assert script("return document.documentElement.scrollWidth <= innerWidth"), "Preview overflow"
+            script("document.querySelector('form[action=\"tutor/2\"] button').click()")
+            wait_for('#tutor-question')
+            assert CASES[question][2] in script("return document.querySelector('main').textContent")
+            assert script("return document.querySelector('#tutor-question').value") == ""
+            wait_for("#answer-tutor-check:not([hidden]):enabled")
+            script("document.querySelector('#answer-tutor-check').click()")
+            script(f"const a=document.querySelector('#tutor-question');a.value+={json.dumps(FOLLOWUP_ANSWER)};"
+                   "a.dispatchEvent(new Event('input', {bubbles:true}));a.form.requestSubmit()")
+            wait_for('input[name="send"]')
+            followup = json.loads(script("return document.querySelector('pre').textContent"))
+            assert (followup["question"], followup["certificate_pointer"]) == (FOLLOWUP_QUESTION, "/labels"), followup["question"]
+            assert CASES[question][2] not in json.dumps(followup)
+            script("document.querySelector('form button').click()")
+            wait_for('#answer-tutor-check')
+            assert FOLLOWUP_REPLY[2] in script("return document.querySelector('main').textContent")
+            print("A second explicit consent sent the learner's answer and received a sign correction.")
+            script("document.querySelector('a[href*=\"field=%2Flabels&\"]').click()")
+            wait_for("#field pre")
+            assert json.loads(script("return document.querySelector('#field pre').textContent"))["S"] == 0
+            print("Chrome recovered and discarded a private tutor draft, then consented once and displayed the "
+                  "model-authored reply with its exact certificate field.")
         finally:
             command(path, method="DELETE")
     finally:
@@ -143,7 +241,10 @@ def main():
         for transfer in (False, True):
             if transfer:
                 seed_delayed_practice(run)
-            server = subprocess.Popen([ROOT / "research", "--study", run], stdout=subprocess.PIPE, text=True)
+            command = [ROOT / "research", "--study", run]
+            if not transfer:
+                command.extend(["--tutor-command", sys.executable, Path(__file__).with_name("host_tutor_probe.py")])
+            server = subprocess.Popen(command, stdout=subprocess.PIPE, text=True)
             try:
                 base = server.stdout.readline().removeprefix("Open ").strip()
                 assert urlsplit(base).hostname == "127.0.0.1", "Study launcher did not return its loopback address"
