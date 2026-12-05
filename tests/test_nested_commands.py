@@ -1,0 +1,94 @@
+import fcntl
+import os
+import signal
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+from unittest import mock
+
+from integrations import adapter_io, paper
+
+
+class NestedCommands(unittest.TestCase):
+    def test_outer_deadline_stops_a_worker_of_a_nested_verifier(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "worker.py").write_text(
+                "import fcntl,time\n"
+                "with open('held', 'w') as f:\n"
+                " fcntl.flock(f, fcntl.LOCK_EX); f.write('ready'); f.flush(); time.sleep(3)\n")
+            (root / "nested.py").write_text(
+                "import sys\n"
+                "from integrations import adapter_io\n"
+                "adapter_io.exchange([sys.executable, 'worker.py'], b'', cwd='.', env=None, timeout=5, limit=100)\n")
+            env = dict(os.environ, PYTHONPATH=str(Path(adapter_io.__file__).resolve().parents[1]))
+            with self.assertRaises(subprocess.TimeoutExpired):
+                adapter_io.exchange([sys.executable, "nested.py"], b"", cwd=folder, env=env, timeout=.8, limit=100)
+            with (root / "held").open() as lease:
+                self.assertEqual(lease.read(), "ready")
+                for _ in range(20):
+                    try:
+                        fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                        break
+                    except BlockingIOError:
+                        time.sleep(.02)
+                else:
+                    self.fail("a nested verifier worker retained its lock past the parent deadline")
+
+    def test_nested_deadline_stops_descendants_before_the_caller_continues(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "child.py").write_text(
+                "import subprocess,sys,time\n"
+                "subprocess.Popen([sys.executable, '-c', \"import fcntl,time; f=open('held','w'); "
+                "fcntl.flock(f,fcntl.LOCK_EX); f.write('ready'); f.flush(); time.sleep(3)\"])\n"
+                "time.sleep(3)\n")
+            (root / "batch.py").write_text(
+                "import fcntl,subprocess,sys\nfrom integrations import adapter_io\n"
+                "try: adapter_io.exchange([sys.executable,'child.py'], b'', cwd='.', env=None, timeout=.6, limit=100)\n"
+                "except subprocess.TimeoutExpired: pass\n"
+                "with open('held') as f:\n assert f.read()=='ready'; fcntl.flock(f,fcntl.LOCK_EX | fcntl.LOCK_NB)\n"
+                "print('batch continued')\n")
+            env = dict(os.environ, PYTHONPATH=str(Path(adapter_io.__file__).resolve().parents[1]))
+            result, output, _ = adapter_io.exchange([sys.executable, "batch.py"], b"", cwd=folder, env=env,
+                                                    timeout=4, limit=150)
+            self.assertEqual((result.returncode, output.strip()), (0, b"batch continued"))
+
+    def test_ctrl_c_during_popen_releases_the_spawned_worker(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            real_popen = subprocess.Popen
+
+            def interrupt_launch(*args, **kwargs):
+                proc = real_popen(*args, **kwargs)
+                for _ in range(200):
+                    if (root / "ready").exists():
+                        break
+                    time.sleep(.005)
+                signal.raise_signal(signal.SIGINT)
+                return proc
+
+            worker = ("import fcntl,time; from pathlib import Path; f=open('lease','w'); "
+                      "fcntl.flock(f,fcntl.LOCK_EX); Path('ready').touch(); time.sleep(3)")
+            with mock.patch.object(adapter_io.subprocess, "Popen", side_effect=interrupt_launch):
+                with self.assertRaises(KeyboardInterrupt):
+                    adapter_io.exchange([sys.executable, "-c", worker], b"", cwd=folder, env=None,
+                                        timeout=3, limit=20)
+            with (root / "lease").open() as lease:
+                fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+    def test_paper_compiler_exit_releases_its_worker_without_waiting_for_inherited_output(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "compile.py").write_text(
+                "import subprocess,sys,time\nfrom pathlib import Path\n"
+                "subprocess.Popen([sys.executable, '-c', \"import time; from pathlib import Path; "
+                "Path('ready').touch(); time.sleep(3); Path('unexpected').touch()\"])\n"
+                "while not Path('ready').exists(): time.sleep(.01)\n"
+                "print('compiler detail', file=sys.stderr, flush=True)\n")
+            started = time.monotonic()
+            self.assertIn("compiler detail", paper.execute([sys.executable, "compile.py"], root, os.environ))
+            self.assertLess(time.monotonic() - started, 2)

@@ -9,6 +9,8 @@ import stat
 import subprocess
 from tempfile import TemporaryDirectory
 
+from integrations import adapter_io
+
 SOURCE = "https://github.com/nazeeh111/Stack-Plus.git"
 REVISION = "916dc8aef8dc22c964789464f2e0db45f5c01795"
 CHOICES = {
@@ -58,10 +60,10 @@ def git(cwd, *args):
     }
     env = {key: value for key, value in os.environ.items() if key not in inherited_paths}
     try:
-        result = subprocess.run(
-            ["git", "-c", "core.hooksPath=/dev/null", "-c", "core.autocrlf=false", *args],
+        result, _, _ = adapter_io.exchange(
+            ["git", "-c", "core.hooksPath=/dev/null", "-c", "core.autocrlf=false", *args], b"",
             cwd=cwd, env={**env, "GIT_TERMINAL_PROMPT": "0", "GIT_NO_REPLACE_OBJECTS": "1"},
-            stdin=subprocess.DEVNULL, capture_output=True, timeout=90, check=False,
+            stderr=subprocess.DEVNULL, limit=0, timeout=90,
         )
     except subprocess.TimeoutExpired as error:
         raise ValueError("Timed out downloading the selected Stack+ skills.") from error

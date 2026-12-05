@@ -412,7 +412,7 @@ class ProjectSetup(unittest.TestCase):
         integration.mkdir(parents=True)
         for source in (SETUP, ROOT / "integrations" / "learning.py", ROOT / "integrations" / "involvement.py",
                        ROOT / "integrations" / "three_cubes.py", ROOT / "integrations" / "knowledge.py",
-                       ROOT / "integrations" / "stack_tools.py", ROOT / "integrations" / "vault.py"):
+                       ROOT / "integrations" / "stack_tools.py", ROOT / "integrations" / "adapter_io.py", ROOT / "integrations" / "vault.py"):
             shutil.copyfile(source, integration / source.name)
         skill = engine / setup.SKILL
         skill.mkdir(parents=True)

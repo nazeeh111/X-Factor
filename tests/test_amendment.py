@@ -108,6 +108,11 @@ class ScopeAmendment(unittest.TestCase):
         packet = self.front("--resume", child)
         self.assertEqual(packet["objective"], REVISED)
         self.assertEqual(packet["amended_from"]["after_attempt"], 2)
+        parent_finding = packet["predecessor_finding"]
+        self.assertEqual(parent_finding["original_objective"], (EXAMPLE / "objective.txt").read_text())
+        self.assertEqual(parent_finding["historical_check"]["verified_claim"], before["effective_check"]["verified_claim"])
+        self.assertNotIn("certificate", parent_finding)
+        self.assertNotIn("verified_claim", packet)
 
         def submit(packet, cert):
             return self.engine(

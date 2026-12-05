@@ -8,9 +8,15 @@ import re
 import shlex
 import shutil
 import subprocess
+import sys
 import tempfile
 from xml.etree import ElementTree
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from integrations import adapter_io
 
 
 ENGINES = ("pdflatex", "xelatex", "tectonic")
@@ -78,11 +84,12 @@ def read_sources(main, includes):
 
 
 def execute(args, build, env):
-    result = subprocess.run(args, cwd=build, env=env, capture_output=True, text=True,
-                            errors="replace", timeout=180)
+    result, data, _ = adapter_io.exchange(args, b"", cwd=build, env=env, timeout=180,
+                                          limit=None, stderr=subprocess.STDOUT)
+    output = data.decode(errors="replace")
     if result.returncode:
-        raise ValueError(f"{Path(args[0]).name} failed\n" + (result.stdout + result.stderr)[-2400:])
-    return result.stdout + result.stderr
+        raise ValueError(f"{Path(args[0]).name} failed\n" + output[-2400:])
+    return output
 
 
 def compile_source(build, main, engine):

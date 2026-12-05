@@ -146,7 +146,10 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
                     continue
                 if check["status"] == "unresolved":
                     response = attempt["response"]
-                    if (historical_only or attempt_receipt is None or response.get("certificate") is None or "tool_call" in response
+                    if (isinstance(check.get("verifier_controls"), dict) and "failed_case" in check["verifier_controls"]):
+                        continue
+                    if (historical_only or attempt_receipt is None
+                            or response.get("certificate") is None or "tool_call" in response
                             or not shared_objective - DIAGNOSTIC_GENERIC):
                         continue
                     finding = check["detail"][:800]

@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import time
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -35,6 +36,47 @@ def controls(document):
     return document["cases"]
 
 
+def control_response(case, number, objective):
+    return {"request_id": f"control-{number}", "strategy": "Check the supplied certificate.",
+            "claim": objective, "sources": [], **case.get("response", {}), "certificate": case["certificate"]}
+
+
+def matches(case, check):
+    return (check["status"] == case["expected_status"] and
+            ("expected_claim" not in case or check.get("verified_claim") == case["expected_claim"]))
+
+
+def before_accepting(state, check, filename, snapshot, deadline):
+    """Challenge the same checker on explicitly registered examples before promoting a finding."""
+    path = xfactor.verification_root(state) / filename
+    with path.open("rb") as source:
+        data = source.read(xfactor.LIMIT + 1)
+    if hashlib.sha256(data).hexdigest() != snapshot[filename]:
+        raise ValueError("registered control suite changed during verification")
+    cases = controls(xfactor.parse(data))
+    if (len(cases) > 16 or not any(case["expected_status"] == "unresolved" for case in cases)
+            or not any(case["expected_status"] != "unresolved" for case in cases)):
+        raise ValueError("verifier_controls needs a positive and a negative case and at most 16 cases")
+    result = {"file": filename, "passed": 0, "total": len(cases)}
+    for number, case in enumerate(cases, 1):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise subprocess.TimeoutExpired(state["config"]["verifier"], state["config"].get("timeout", 60))
+        bounded = dict(state, config=dict(state["config"], timeout=remaining))
+        response = control_response(case, number, state["objective"])
+        observed = xfactor.invoke(bounded, "verifier", {"objective": state["objective"], "response": response})
+        if observed.get("status") not in xfactor.STATUSES or not isinstance(observed.get("detail"), str):
+            raise ValueError("invalid verifier output on a registered control")
+        if not matches(case, observed):
+            result["failed_case"] = number
+            label = case["name"][:180]
+            return {"status": "unresolved", "detail": f"Verifier control {number} ({label}) disagreed "
+                    "with its registered expectation. Inspect the checker and control before using this finding.",
+                    "verifier_controls": result}
+        result["passed"] += 1
+    return dict(check, verifier_controls=result)
+
+
 def evaluate(config, objective, cases):
     cfg, cwd = xfactor.configuration(config)
     state = dict(config=cfg, cwd=cwd, objective=objective)
@@ -51,19 +93,17 @@ def evaluate(config, objective, cases):
               "evidence_status": "registered" if baseline else "unregistered",
               "evidence_sha256": baseline, "case_count": len(cases), "cases": results}
     for number, case in enumerate(cases, 1):
-        response = {"request_id": f"control-{number}", "strategy": "Check the supplied certificate.",
-                    "claim": objective, "sources": [], **case.get("response", {}), "certificate": case["certificate"]}
+        response = control_response(case, number, objective)
         result = {"name": case["name"], "expected_status": case["expected_status"], "passed": False}
         if "expected_claim" in case:
             result["expected_claim"] = case["expected_claim"]
         results.append(result)
         try:
-            check = xfactor.verify(state, response)
+            check = xfactor.verify(state, response, apply_controls=False)
             result.update(actual_status=check["status"], detail=check["detail"])
             if "verified_claim" in check:
                 result["verified_claim"] = check["verified_claim"]
-            result["passed"] = (check["status"] == case["expected_status"] and
-                                ("expected_claim" not in case or check.get("verified_claim") == case["expected_claim"]))
+            result["passed"] = matches(case, check)
             if files and check["evidence_sha256"] != baseline:
                 result["passed"] = False
                 report["error"] = "registered evidence differs from the control suite snapshot"

@@ -22,11 +22,22 @@ For a first session with a reproducible checked finding, run these commands from
 
 Each answer stays attached to its finding and evidence version. When the checker revises an assessment or its registered inputs change, the affected lesson restarts and its earlier answers appear as historical. Other findings retain their progress. A later researcher note may change the premises while the registered files stay identical. An unscoped note affects preceding submissions. A note added with `xfactor.py context RUN --attempt N -- TEXT` applies to that attempt. Unaffected lessons keep their progress. It also withholds unresolved, stale, unregistered and superseded findings.
 
+### Return after transfer
+
+After reviewing your response to the transfer problem, you can schedule repeat practice every 3, 7 or 14 days. The interval starts when you set it or finish a repeat exercise and mark your reasoning as matching. The Study desk shows the next date and opens an uncued recall-and-application exercise when it is due. A request to practice again keeps the exercise available immediately. You can change the interval from the finding or cancel the schedule in Privacy. A revised or withdrawn finding stops its old schedule from opening exercises. You can cancel that schedule in Privacy or finish the new lesson and schedule a new one.
+
+Schedules stay in that launch's memory until you select **Save history on this device**. The Study desk displays dates when you open it. Scheduling sends no notifications.
+
 ### Your private history
 
 Tabs using the URL from one launch share one local learner session. By default, closing the server discards its responses. **Save history on this device** opts into `RUN/.learner-practice/study/session.json` with owner-only file and directory permissions. Later launches resume it. Two launches already practicing in memory keep separate sessions until persistence is chosen. If another launch saved a different history first, the app offers export so neither history is overwritten. This app is intended for one learner on a private machine. Anyone with access to your account, the running app's URL or a downloaded copy can read that history.
 
-**Download history** exports only study responses, their dates, self-ratings, numeric checks and evidence references. **Erase my study history** removes the app's saved and in-memory history for this run and turns persistence off. Downloads remain under your control. The native tutor's separate session and scientific record are independent of the study desk. Run a research export through its normal research command to keep private learning records out of it.
+**Download history** exports study responses and practice schedules. It includes dates, self-ratings, numeric checks and evidence versions. **Erase my study history** removes responses, practice schedules and unfinished drafts and turns persistence off. Downloads remain under your control. The native tutor's separate session and scientific record are independent of the study desk. Run a research export through its normal research command to keep private learning records out of it.
+
+With JavaScript enabled, exercise forms autosave unfinished answer text and numeric input to the local server. Return to the same question to recover the most recent successful save. The browser does not use local storage. Drafts stay in memory even when history is saved unless you separately choose to save drafts on this device. You can switch back to session-only drafts in Privacy. That switch removes draft text from the study file and keeps the current launch's drafts in memory. Unfinished text never appears in an export. Closing a session-only server loses its drafts. If the browser or server stops mid-save, text since the last successful save may be lost.
+
+Submitting a response removes its draft. You can also discard it in the exercise, or discard all drafts from Privacy. If the question, evidence, or another tab's draft changes, the app rejects a late save. Keep a personal copy of any unsaved text you want to recover before reopening a stale form. Each tutor follow-up keeps its own unfinished revision. Submitting a revision or leaving the comparison by choosing a reflection discards the remaining revision drafts for that response.
+
 
 ### Provide a subject-specific exercise
 
@@ -53,6 +64,28 @@ A trusted verifier may include `study_exercise` in a checked finding. The app us
 An optional prerequisite figure compares two to twelve nonnegative quantities in a shared unit. During extra practice the learner can reveal the bars and their exact values. The built-in route lesson uses the submitted potential labels to show their change along the path. Delayed recall and transfer open without these cues.
 
 Each supplied exercise needs a question and worked answer of up to 4,000 characters each. The prerequisite hint is optional. Numeric checking is optional and uses exact decimal equality. Supply a short label and an integer or decimal string without exponent notation. A missing or unusable exercise falls back to a built-in question about the recorded evidence or its scope. The app renders checker text as plain text. Only the feedback page for the submitted response presents the exercise's worked answer. The raw checker receipt contains the teaching material, so a trusted host with filesystem access can inspect it.
+
+### Ask for a follow-up on written reasoning
+
+Where a lesson offers **Ask a follow-up about my reasoning**, select it before submitting. The desk opens a follow-up question when your answer mentions one recognizable topic. If several topics match or your wording is unfamiliar, choose a focus from the available questions. The route lesson can ask what a feasible route establishes or how the potential labels give a lower bound. Each prompt links to the relevant part of the current certificate. Write a response to it and compare it with the focused worked explanation, or use the original worked comparison and continue. Follow-up submissions are stored in the same private history as other responses. Draft recovery covers the main exercise forms.
+
+The desk selects a topic by matching a phrase across adjacent words. Matching ignores case and repeated spacing and preserves word boundaries and punctuation. A mention can be a quotation, a negation or a question, so it only determines which prompt opens. You assess the reasoning yourself. The follow-up uses the current certificate and runs locally with no model provider. A revision addresses the written reasoning. To change a numeric answer, use **Practice again** on the original exercise.
+
+A trusted verifier can give a prerequisite or transfer exercise up to twelve `reasoning_prompts` inside that exercise object. Each needs a short `focus` label, one to eight `phrases` of two to twelve words each, a `question`, a `worked_answer` and a `certificate_pointer` that resolves within this finding's checked certificate. Use phrases that name a topic, then ask a question that helps a learner check a concrete inference. For the mixing lesson, if the certificate contains both concentrations under `readings`, use a prompt like this one.
+
+```json
+{
+  "focus": "Account for both pours",
+  "phrases": ["added the concentrations", "sum of the concentrations"],
+  "question": "How many equal contributions are represented in this total?",
+  "worked_answer": "Two equal volumes contribute, so divide the total by two.",
+  "certificate_pointer": "/readings/1"
+}
+```
+
+The comparison replay feeds ten fresh route answers to three selectors. Static comparison opened no prompt. Unordered word matching chose four relevant prompts and two irrelevant prompts. Adjacent phrase matching chose four relevant prompts and zero irrelevant prompts. Both matchers missed two valid paraphrases, which can be handled by choosing a focus. Another replay exercises a verifier-authored mixing exercise, revision and restart, and shows that changed evidence invalidates old forms and links. These are software checks of selection and evidence handling. [Study tutor replay](../tests/test_study_tutor.py)
+
+The design draws on the Geometry Explanation Tutor's short written self-explanation cycle and LearnHarness's use of questions to distinguish competing interpretations. The study desk uses authored prompts, an evidence link, and the learner's own comparison with a worked example. [Geometry Explanation Tutor pilot](https://pact.cs.cmu.edu/koedinger/pubs/Aleven%2CPopescu%2C%20%26%20%20Koedinger%202002.pdf) · [LearnHarness prober](https://github.com/amosblomqvist/learnharness/blob/3b57d219ad0341d1541824de4219e75d944891df/src/agent/prompts/prober/10-probe-doctrine.md#choose-questions-that-reveal-how-the-learner-thinks)
 
 ### Offer a related problem for a particular answer
 

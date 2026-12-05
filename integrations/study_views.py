@@ -4,8 +4,9 @@ import json
 from html import escape
 from urllib.parse import quote
 
-from integrations import learning
+from integrations import learning, study_tutor
 from integrations import study_lessons as lessons
+from integrations import study_practice as recovery
 
 NAMES = {
     "teachback": "Teach it back",
@@ -16,6 +17,8 @@ NAMES = {
     "transfer": "Try a new problem",
     "followup": "Practice a related problem",
     "complete": "Practice complete",
+    "repeat_waiting": "Repeat practice scheduled",
+    "repeat": "Repeat practice due",
 }
 
 
@@ -32,7 +35,7 @@ def page(base, title, content, section="desk", *, path=""):
             ("privacy", "privacy", "Privacy"),
         ]
     )
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="{h(base)}"><title>{h(title)} · X Factor</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="study.css"></head><body>
+    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="{h(base)}"><title>{h(title)} · X Factor</title><link rel="icon" href="mark.svg"><link rel="stylesheet" href="study.css"><script defer src="study_drafts.js"></script></head><body>
 <a href="{h(base + path)}#main" class="skip">Skip to main content</a><header><div class="bar"><a class="brand" href="./"><img src="mark.svg" width="30" height="30" alt="">X Factor</a><nav aria-label="Study navigation">{links}</nav></div></header>
 <main id="main" tabindex="-1">{content}</main></body></html>'''
 
@@ -56,14 +59,20 @@ def guard(version, turn, stage):
     )
 
 
-def home(objective, cards, blocked, events, now, saved):
+def home(objective, cards, blocked, events, now, saved, plans, drafts):
     rows = []
     for card in reversed(cards.values()):
-        stage, _, due = lessons.status(card, events, now)
+        plan = recovery.current_plan(card, plans)
+        stage, _, due = lessons.status(card, events, now, plan)
         tag = NAMES[stage] if stage != "waiting" else f"Recall due {lessons.when(due)}"
+        if stage == "repeat_waiting":
+            tag = f"Repeat due {lessons.when(due)}"
+        draft = drafts.get(card["key"], {})
+        if (draft.get("answer") or draft.get("number")) and draft.get("version") == card["version"] and draft.get("stage") == stage:
+            tag += " · Draft available"
         title = (
             card["claim"]
-            if stage not in {"waiting", "recall", "transfer", "followup"}
+            if stage not in {"waiting", "recall", "transfer", "followup", "repeat_waiting", "repeat"}
             else f"Finding from {card['label'].lower()}"
         )
         revised = any(e["lesson"] == card["key"] and e["version"] != card["version"] for e in events)
@@ -162,7 +171,72 @@ def quantity_figure(card, item):
             f'<caption>{h(caption)} ({h(unit)})</caption><tbody>{bars}</tbody></table></details>')
 
 
-def study(card, stage, last, due, turn):
+def draft_form(key, action, hidden, controls, draft, persist_drafts):
+    lifetime = "on this device" if persist_drafts else "while this local server runs"
+    message = "Draft recovered" if draft.get("answer") or draft.get("number") else "No draft yet"
+    return (
+        f'<form method="post" action="{h(action)}/{h(key)}" data-draft="draft/{h(key)}" autocomplete="off">'
+        + hidden + controls
+        + f'<input type="hidden" name="draft_revision" value="{h(draft.get("revision", ""))}">'
+        f'<div hidden data-draft-controls><p>Unsubmitted answers are autosaved {lifetime}. '
+        f'<span role="status">{message}.</span></p>'
+        '<button type="button" data-discard>Discard draft</button></div></form>'
+    )
+
+
+def tutor_feedback(card, event, followup, hidden, persist_drafts, scope, drafts):
+    rows = lessons.response_tutor_rules(card, event, followup)
+    if not rows:
+        return ""
+    revision = event.get("tutor_revision")
+    if type(revision) is int and 0 <= revision < len(rows):
+        return ('<section class="panel"><h2>Check your revised reasoning</h2><p>'
+                + h(rows[revision]["question"]) + '</p><p>' + h(rows[revision]["worked_answer"])
+                + '</p></section>')
+
+    matched = study_tutor.select(rows, event["answer"])
+    options = []
+    for index, row in enumerate(rows):
+        field = row["certificate_pointer"]
+        evidence = link("source/" + card["key"] + "?field=" + quote(field, safe="")
+                        + "&version=" + card["version"] + "#field", "Inspect certificate field " + field)
+        draft = recovery.current_draft(drafts, recovery.revision_key(card["key"], index), scope)
+        controls = (f'<label for="revise-{index}">Your revised reasoning</label>'
+                    f'<textarea id="revise-{index}" name="answer" rows="4" maxlength="4000" required>{h(draft.get("answer", ""))}</textarea>'
+                    f'<button class="primary" name="focus" value="{index}">Compare revised reasoning</button>')
+        body = '<p>' + h(row["question"]) + "</p><p>" + evidence + "</p>"
+        body += draft_form(card["key"], "revise",
+                           hidden + f'<input type="hidden" name="draft_focus" value="{index}">',
+                           controls, draft, persist_drafts)
+        if matched and index == matched[0]:
+            options.append((index, '<details open><summary>' + h(row["focus"]) + '</summary>'
+                            + '<p>Your response mentions “' + h(matched[1]) + '”.</p>' + body + '</details>'))
+        else:
+            open_draft = " open" if draft.get("answer") else ""
+            options.append((index, f'<details{open_draft}><summary>' + h(row["focus"]) + '</summary>' + body + '</details>'))
+    notice = "" if matched else "<p>The tutor found no single focus. Choose what you want to examine.</p>"
+    if matched:
+        options.sort(key=lambda option: option[0] != matched[0])
+    return ('<section class="panel"><h2>Follow up on your reasoning</h2>' + notice
+            + "".join(body for _, body in options) + "</section>")
+
+
+def plan_controls(key, hidden, plan, current):
+    choices = "".join(
+        f'<option value="{days}"' + (' selected' if days == (current or {}).get("days", 7) else "")
+        + f'>Every {days} days</option>'
+        for days in recovery.INTERVALS
+    )
+    revision = f'<input type="hidden" name="plan" value="{h((plan or {}).get("id", ""))}">'
+    label = "Change practice schedule" if current else "Schedule repeat practice"
+    return '<section class="section"><h2>Repeat practice</h2>' + form(
+        "schedule/" + key,
+        hidden + revision + '<label for="days">Practice interval</label><select id="days" name="days">'
+        + choices + "</select>" + button(label),
+    ) + (form("cancel/" + key, revision + button("Cancel repeat practice", "secondary")) if current else "") + "</section>"
+
+
+def study(card, stage, last, due, turn, plan, draft, saved, persist_drafts, scope, drafts):
     title = NAMES[stage]
     key = card["key"]
     content = (
@@ -170,6 +244,16 @@ def study(card, stage, last, due, turn):
         + f'<p class="meta">{h(card["label"])} · {h(card["scope"])}</p><h1>{title}</h1>'
     )
     hidden = guard(card["version"], turn, stage)
+    hidden += f'<input type="hidden" name="session" value="{h(scope["session"])}">'
+    current = plan if plan and plan["version"] == card["version"] else None
+    if current and stage == "repeat":
+        hidden += f'<input type="hidden" name="occurrence" value="{h(current["id"])}">'
+    if stage == "repeat_waiting":
+        content += f"<p>Return on or after <strong>{h(lessons.when(due))}</strong> for another recall and application exercise.</p>"
+    if stage in {"complete", "repeat_waiting", "repeat"}:
+        if not saved:
+            content += '<p>This schedule lasts until the local server stops. ' + link("privacy", "Save history in Privacy") + ' to keep it for a future launch.</p>'
+        content += plan_controls(key, hidden, plan, current)
     resume = '<button name="rating" value="retry_transfer">Return to the original problem</button>'
     item = lessons.followup(card, last) if stage in {"compare", "followup"} else None
     evidence = ""
@@ -179,6 +263,8 @@ def study(card, stage, last, due, turn):
                         "Inspect certificate field " + field)
     if stage == "waiting":
         content += f"<p>Return on or after <strong>{h(lessons.when(due))}</strong> to reconstruct this finding from memory.</p><p>Recall opens 24 hours after your reflection. Save your history in Privacy to resume after closing the app.</p>"
+    elif stage == "repeat_waiting":
+        pass
     elif stage == "complete":
         content += (
             "<p>You recorded a teach-back, delayed recall and a response to a different problem.</p>"
@@ -194,7 +280,13 @@ def study(card, stage, last, due, turn):
             + h(last["answer"])
             + "</p></section>"
         )
-        content += '<section class="panel"><h2>Worked comparison</h2><p>' + h(worked) + "</p></section></div>"
+        if last.get("requested_tutor") is True:
+            content += ('<section class="panel"><details><summary>Show worked comparison</summary><p>'
+                        + h(worked) + "</p></details></section></div>")
+        else:
+            content += '<section class="panel"><h2>Worked comparison</h2><p>' + h(worked) + "</p></section></div>"
+        content += tutor_feedback(card, last, item if last["stage"] == "followup" else None,
+                                  hidden, persist_drafts, scope, drafts)
         if "numeric_match" in last:
             match = "matches" if last["numeric_match"] else "differs from"
             # Earlier study records stored the route time under a unit-specific field.
@@ -226,7 +318,11 @@ def study(card, stage, last, due, turn):
         number = ""
         check = lessons.numeric_check(card, stage, item)
         if check:
-            number = f'<label for="number">{h(check[0])}</label><input id="number" name="number" type="text" inputmode="decimal" maxlength="64" required>'
+            number = f'<label for="number">{h(check[0])}</label><input id="number" name="number" type="text" inputmode="decimal" maxlength="64" value="{h(draft.get("number", ""))}" required>'
+        tutor = ""
+        if lessons.tutor_rules(card, stage, item):
+            tutor = ('<label><input type="checkbox" name="tutor" value="yes"> '
+                     'Ask a follow-up about my reasoning</label>')
         content += '<section class="exercise"><h2>Your turn</h2><p class="question">' + h(question) + "</p>"
         if stage == "repair":
             item = lessons.authored(card, stage)
@@ -236,10 +332,11 @@ def study(card, stage, last, due, turn):
             content += quantity_figure(card, item)
         controls = (
             number
-            + '<label for="answer">Your reasoning</label><textarea id="answer" name="answer" rows="4" maxlength="4000" required></textarea>'
+            + f'<label for="answer">Your reasoning</label><textarea id="answer" name="answer" rows="4" maxlength="4000" required>{h(draft.get("answer", ""))}</textarea>'
+            + tutor
             + button("Compare my response")
         )
-        content += form("answer/" + key, hidden + controls) + "</section>"
+        content += draft_form(key, "answer", hidden, controls, draft, persist_drafts) + "</section>"
         if stage == "followup":
             content += form("reflect/" + key, hidden + resume)
     return title, content, "desk"
@@ -266,7 +363,7 @@ def history(cards, events):
     return "Practice history", content, "history"
 
 
-def privacy(saved, events):
+def privacy(saved, events, plans, drafts, persist_drafts):
     mode = "Saved on this device" if saved else "Session only"
     count = len(events)
     explanation = (
@@ -277,15 +374,36 @@ def privacy(saved, events):
     content = f'<h1>Privacy</h1><section class="panel reading"><h2>{mode}</h2><p>{explanation}</p>'
     if not saved:
         content += form(
-            "save", '<input type="hidden" name="consent" value="yes">' + button("Save history on this device")
+            "save", '<input type="hidden" name="consent" value="yes">'
+            '<label><input type="checkbox" name="persist_drafts" value="yes"> Also save unfinished drafts on this device</label>'
+            + button("Save history on this device")
         )
-    content += f'</section><section class="section"><h2>Your study history</h2><p>{count} response{"" if count == 1 else "s"}. An export includes your written answers, self-ratings, dates and evidence versions.</p>'
+    content += f'</section><section class="section"><h2>Your study history</h2><p>{count} response{"" if count == 1 else "s"}. An export includes written answers, self-ratings, dates, evidence versions and practice schedules.</p>'
     content += form(
         "export",
         '<input type="hidden" name="download" value="yes">' + button("Download history", "secondary"),
     )
-    if count or saved:
-        content += "<details><summary>Erase study history</summary><p>Erase all study responses for this run and return to session-only mode. Copies you downloaded stay on your device.</p>"
+    if plans:
+        content += "<h3>Practice schedules</h3>"
+        for key, plan in plans.items():
+            content += (
+                f"<p>{link('study/' + key, 'Finding ' + key)} · Every {plan['days']} days · "
+                f"{h(lessons.when(plan['due']))} · Evidence <code>{h(plan['version'][:12])}</code></p>"
+                + form("cancel/" + key, f'<input type="hidden" name="plan" value="{h(plan["id"])}">'
+                       + button("Cancel this schedule", "secondary"))
+            )
+    content += ('<h3>Unfinished drafts</h3><p>Draft recovery works in this study desk. '
+                'Drafts are excluded from downloads. Anyone with access to the app URL or your account can read them.</p>')
+    if saved:
+        setting = "no" if persist_drafts else "yes"
+        label = "Keep drafts in this session only" if persist_drafts else "Save drafts on this device"
+        content += form("draft-setting", f'<input type="hidden" name="enabled" value="{setting}">'
+                        + button(label, "secondary"))
+    if recovery.has_drafts(drafts):
+        content += form("discard-drafts", '<input type="hidden" name="confirm" value="discard">'
+                        + button("Discard all unfinished drafts", "secondary"))
+    if count or saved or plans or drafts:
+        content += "<details><summary>Erase study history</summary><p>Erase study responses, schedules and unfinished drafts for this run and return to session-only mode. Copies you downloaded stay on your device.</p>"
         content += (
             form(
                 "erase",

@@ -88,6 +88,22 @@ def visit(base, folder, browser, *, transfer=False):
                 wait_for("input#number")
                 assert script("return document.querySelector('h1').textContent") == "Practice a related problem"
                 print("A mapped miss opened the exact potential value 7 and a separately keyed transfer exercise.")
+                script("document.querySelector('button[value=retry_transfer]').click()")
+                wait_for('form[data-draft] input[name="stage"][value="transfer"]')
+                script("document.querySelector('#number').value='10';"
+                       "const a=document.querySelector('#answer');a.value='The press is the least costly plan.';"
+                       "a.form.requestSubmit()")
+                wait_for('button[value="ready"]')
+                script("document.querySelector('button[value=ready]').click()")
+                wait_for("select#days")
+                script("const days=document.querySelector('#days');days.value='3';days.form.requestSubmit()")
+                wait_for('form[action="cancel/2"]')
+                assert script("return document.querySelector('h1').textContent") == "Repeat practice scheduled"
+                script("document.querySelector('form[action=\"cancel/2\"] button').click()")
+                wait_for('nav a[href="privacy"][aria-current="page"]')
+                command(path + "/url", {"url": base + "study/2"})
+                assert script("return document.querySelector('h1').textContent") == "Practice complete"
+                print("Chrome scheduled and cancelled repeat practice after transfer.")
                 return
             for width in (390, 1280):
                 command(path + "/window/rect", {"width": width, "height": 850})
@@ -97,6 +113,19 @@ def visit(base, folder, browser, *, transfer=False):
                 assert script("return document.documentElement.scrollWidth <= innerWidth"), "Horizontal overflow"
                 viewport = script("return innerWidth")
                 print(f"Rendered the checked route lesson and labeled form at {viewport} CSS pixels.")
+            script("const a=document.querySelector('#answer');a.value='Tentative text from another page';"
+                   "a.dispatchEvent(new Event('input', {bubbles:true}));"
+                   "document.querySelector('nav a[href=history]').click()")
+            for _ in range(50):
+                if script("return document.querySelector('h1')?.textContent") == "Practice history":
+                    break
+                time.sleep(.1)
+            else:
+                raise AssertionError("Draft-aware navigation did not reach practice history")
+            command(path + "/url", {"url": base + "study/2"})
+            assert script("return document.querySelector('#answer').value") == "Tentative text from another page"
+            assert "Draft recovered" in script("return document.querySelector('[role=status]').textContent")
+            print("Chrome recovered an unfinished answer after navigating away.")
             script("const answer = document.querySelector('#answer'); "
                    "answer.value = 'A feasible path and a matching lower bound certify the minimum.'; "
                    "answer.form.requestSubmit();")
@@ -119,6 +148,24 @@ def visit(base, folder, browser, *, transfer=False):
                             "[row.cells[0].textContent, row.cells[2].textContent])")
             assert values == [["S", "0"], ["A", "2"], ["B", "3"], ["T", "7"]], values
             print("Extra practice displayed the four checked potentials with text equivalents.")
+            script("document.querySelector('input[name=tutor]').checked=true;"
+                   "const a=document.querySelector('#answer');"
+                   "a.value='A feasible route proves the answer outright.';a.form.requestSubmit()")
+            wait_for("#revise-0")
+            script("const a=document.querySelector('#revise-0');a.value='It gives an upper bound only.';"
+                   "a.dispatchEvent(new Event('input', {bubbles:true}));"
+                   "document.querySelector('nav a[href=history]').click()")
+            wait_for('nav a[href="history"][aria-current="page"]')
+            command(path + "/url", {"url": base + "study/2"})
+            assert script("return document.querySelector('#revise-0').value") == "It gives an upper bound only."
+            script("document.querySelector('button[name=focus][value=\"0\"]').click()")
+            for _ in range(50):
+                if script("return [...document.querySelectorAll('h2')].some(e=>e.textContent==='Check your revised reasoning')"):
+                    break
+                time.sleep(.1)
+            else:
+                raise AssertionError("The recovered revision did not reach its focused comparison")
+            print("Chrome restored the tutor draft for its specific reasoning focus and submitted the revision.")
         finally:
             command(path, method="DELETE")
     finally:

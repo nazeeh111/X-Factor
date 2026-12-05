@@ -17,6 +17,7 @@ from urllib.parse import parse_qs
 
 from integrations import practice
 from integrations import study_lessons as lessons
+from integrations import study_practice as recovery
 from integrations import study_views as views
 
 
@@ -51,7 +52,7 @@ def history_directory(run, create):
             os.close(fd)
 
 
-def saved_events(directory):
+def saved_session(directory):
     if directory is None:
         return None
     try:
@@ -70,14 +71,19 @@ def saved_events(directory):
         history = json.load(source)
     if history.get("format") != 1 or not isinstance(history.get("responses"), list):
         raise ValueError("This study history format is unsupported.")
-    return history["responses"]
+    for name in ("plans", "drafts"):
+        if not isinstance(history.get(name, {}), dict):
+            raise ValueError("This study history format is unsupported.")
+    return history
 
 
 class Desk:
     def __init__(self, run, clock=time.time):
         self.run = Path(run).resolve()
         self.clock = clock
-        self.memory = []
+        self.memory = self.new_session()
+        self.local_drafts = {}
+        self.history_id = None
         self.lock = threading.Lock()
         self.was_saved = None
 
@@ -85,7 +91,7 @@ class Desk:
         now = int(self.clock())
         consent = path == "save" and form is not None and form.get("consent") == "yes"
         with self.lock, history_directory(self.run, create=consent) as directory:
-            # Recovery and deletion also work when a research source is unavailable.
+            # Privacy operations also work when a research source is unavailable.
             if path == "erase" and form is not None:
                 if form.get("confirm") != "erase":
                     raise ValueError("Confirm deletion in the privacy screen.")
@@ -93,49 +99,93 @@ class Desk:
                     for name in (practice.SESSION, practice.STAGING):
                         practice.remove_file(directory, name)
                     os.fsync(directory)
-                self.memory, self.was_saved = [], False
+                self.memory, self.was_saved = self.new_session(), False
+                self.local_drafts = {}
                 return "redirect", "privacy"
-            shared = saved_events(directory)
+            shared = saved_session(directory)
             if self.was_saved is None:
                 self.was_saved = shared is not None
-            if self.was_saved and shared is None:
-                self.memory, self.was_saved = [], False
+                self.history_id = shared.get("id") if shared else None
+            if self.was_saved and (shared is None or shared.get("id") != self.history_id):
+                self.memory, self.was_saved = self.new_session(), False
+                self.local_drafts = {}
             saved = self.was_saved
-            events = shared if saved else copy.deepcopy(self.memory)
+            session = shared if saved else copy.deepcopy(self.memory)
+            events = session["responses"]
+            plans = session.setdefault("plans", {})
+            persist_drafts = session.get("persist_drafts", False)
+            drafts = session.setdefault("drafts", {}) if saved and persist_drafts else copy.deepcopy(self.local_drafts)
             if path == "export" and form is not None:
-                return "export", json.dumps({"format": 1, "responses": events}, ensure_ascii=False, indent=2)
+                return "export", json.dumps(
+                    {"format": 1, "responses": events, "practice_plans": plans}, ensure_ascii=False, indent=2
+                )
             if path == "privacy" and form is None:
-                return "page", views.privacy(saved, events)
+                return "page", views.privacy(saved, events, plans, drafts, persist_drafts)
+            if path == "discard-drafts" and form is not None:
+                if form.get("confirm") != "discard":
+                    raise ValueError("Confirm draft deletion in the privacy screen.")
+                # Keep empty revisions to reject delayed autosaves from older tabs.
+                for draft in drafts.values():
+                    draft.update(answer="", number="", revision=recovery.token())
+                self.store(directory, session, saved, drafts)
+                return "redirect", "privacy"
+            if path == "draft-setting" and form is not None:
+                if not saved or form.get("enabled") not in {"yes", "no"}:
+                    raise ValueError("Save study history before choosing disk recovery for drafts.")
+                enabled = form["enabled"] == "yes"
+                session.update(persist_drafts=enabled, drafts=drafts if enabled else {})
+                self.persist(directory, session)
+                self.local_drafts = {} if enabled else drafts
+                return "redirect", "privacy"
             if path == "save" and form is not None:
                 if form.get("consent") != "yes":
                     raise ValueError("Choose Save history on this device in Privacy.")
-                if shared is not None and not saved and self.memory:
+                if shared is not None and not saved and (events or plans or recovery.has_drafts(drafts)):
                     raise ValueError(
-                        "Another launch saved its own history. Download this session in Privacy to keep a copy. Reopen the app to resume the saved history."
+                        "Another launch saved its own history. Download this session in Privacy to keep a copy, "
+                        "or copy unfinished reasoning from the exercise. Reopen the app to resume the saved history."
                     )
                 if shared is None:
-                    self.persist(directory, events)
-                self.memory, self.was_saved = [], True
+                    persist_drafts = form.get("persist_drafts") == "yes"
+                    session.update(persist_drafts=persist_drafts, drafts=drafts if persist_drafts else {})
+                    self.persist(directory, session)
+                    shared = session
+                    if persist_drafts:
+                        self.local_drafts = {}
+                self.history_id = shared.get("id")
+                self.memory, self.was_saved = self.new_session(), True
                 return "redirect", "privacy"
             path, _, query = path.partition("?")
+            action, slash, key = path.partition("/")
+            if action == "cancel" and form is not None:
+                # Cancellation remains available after a finding is revised or withdrawn.
+                recovery.update_plan(action, form, {"key": key}, plans, None, now)
+                if drafts.get(key, {}).get("stage") == "repeat":
+                    drafts.pop(key)
+                self.store(directory, session, saved, drafts)
+                return "redirect", "privacy"
             objective, cards, blocked = lessons.catalog(self.run)
             if not path and form is None:
-                return "page", views.home(objective, cards, blocked, events, now, saved)
+                return "page", views.home(objective, cards, blocked, events, now, saved, plans, drafts)
             if path == "history" and form is None:
                 return "page", views.history(cards, events)
-            action, slash, key = path.partition("/")
-            if not slash or action not in {"study", "source", "answer", "reflect"}:
+            if not slash or action not in {"study", "source", "answer", "reflect", "revise", "draft", "schedule"}:
                 raise LookupError("Page not found.")
             if key not in cards:
                 raise ValueError(
                     "This finding has no current checked evidence. Return to the study desk to see the latest assessment."
                 )
             card = cards[key]
-            stage, last, due = lessons.status(card, events, now)
+            plan = recovery.current_plan(card, plans)
+            stage, last, due = lessons.status(card, events, now, plan)
             turn = sum(e["lesson"] == key for e in events)
+            scope = recovery.scope(card, stage, turn, plan)
+            scope["session"] = session.get("id") or "legacy"
+            draft = recovery.current_draft(drafts, key, scope)
             if form is None:
                 if action == "study":
-                    return "page", views.study(card, stage, last, due, turn)
+                    return "page", views.study(card, stage, last, due, turn, plans.get(key), draft, saved,
+                                                    persist_drafts, scope, drafts)
                 if action == "source":
                     fields = parse_qs(query, keep_blank_values=True, max_num_fields=2)
                     if fields and (set(fields) != {"field", "version"} or fields["version"] != [card["version"]]):
@@ -146,16 +196,40 @@ class Desk:
                 card["version"] != form.get("version")
                 or str(turn) != form.get("turn")
                 or stage != form.get("stage")
+                or scope["plan"] != form.get("occurrence", "")
+                or form.get("session", scope["session"]) != scope["session"]
             ):
                 raise ValueError(
                     "This exercise has changed. Reopen the finding to use the current question and evidence."
                 )
-            if action == "answer" and stage in {"teachback", "repair", "recall", "transfer", "followup"}:
+            revision = None
+            if action == "draft" and stage == "compare":
+                focus = form.get("draft_focus")
+                lessons.revision_prompt(card, last, focus)
+                revision = recovery.update_draft(drafts, recovery.revision_key(key, focus), scope, form)
+            elif action == "draft" and stage in recovery.QUESTION_STAGES:
+                revision = recovery.update_draft(drafts, key, scope, form)
+            elif action == "schedule":
+                recovery.update_plan(action, form, card, plans, stage, now)
+                if drafts.get(key, {}).get("stage") == "repeat":
+                    drafts.pop(key)
+            elif action == "answer" and stage in recovery.QUESTION_STAGES:
+                if "draft_revision" in form and form["draft_revision"] != draft.get("revision", ""):
+                    raise ValueError("A draft changed in another tab. Reopen this question to recover it.")
                 lessons.record_response(card, events, stage, form, now, last)
+                drafts.pop(key, None)
+            elif action == "revise" and stage == "compare":
+                slot = recovery.revision_key(key, form.get("focus"))
+                revision_draft = recovery.current_draft(drafts, slot, scope)
+                if "draft_revision" in form and form["draft_revision"] != revision_draft.get("revision", ""):
+                    raise ValueError("A draft changed in another tab. Reopen this question to recover it.")
+                lessons.record_tutor_revision(card, events, last, form, now)
+                recovery.discard_lesson(drafts, key)
             elif action == "reflect" and form.get("rating") == "retry_transfer" and (
                 stage == "followup" or (stage == "compare" and last["stage"] == "followup")
             ):
                 last.update(reflection="retry_transfer", reviewed_at=now)
+                recovery.discard_lesson(drafts, key)
             elif action == "reflect" and stage == "compare" and form.get("rating") in {"revisit", "ready", "followup"}:
                 rating = form["rating"]
                 if rating == "followup" and (last["stage"] != "transfer" or not lessons.followup(card, last)):
@@ -163,6 +237,9 @@ class Desk:
                 if last.get("numeric_match") is False and rating == "ready":
                     raise ValueError("Try the calculation again before completing this exercise.")
                 last.update(reflection=rating, reviewed_at=now)
+                recovery.discard_lesson(drafts, key)
+                if last["stage"] == "repeat" and plan and rating == "ready":
+                    recovery.advance(plan, now)
             else:
                 raise ValueError("This action is unavailable for the current exercise.")
             # Reject an outdated answer if registered evidence changed during the operation.
@@ -171,16 +248,29 @@ class Desk:
                 raise ValueError(
                     "The evidence changed while you were responding. Reopen the current finding."
                 )
-            if saved:
-                self.persist(directory, events)
-            else:
-                self.memory = events
+            self.store(directory, session, saved, drafts)
+            if revision is not None:
+                return "draft", json.dumps({"revision": revision})
             return "redirect", "study/" + key
 
     @staticmethod
-    def persist(directory, events):
+    def new_session():
+        return {"format": 1, "id": recovery.token(), "responses": [], "plans": {}}
+
+    def store(self, directory, session, saved, drafts):
+        if saved:
+            if session.get("persist_drafts"):
+                session["drafts"] = drafts
+            self.persist(directory, session)
+        else:
+            self.memory = session
+        if not saved or not session.get("persist_drafts"):
+            self.local_drafts = drafts
+
+    @staticmethod
+    def persist(directory, session):
         practice.remove_file(directory, practice.STAGING)
-        practice.save_session(directory, {"format": 1, "responses": events})
+        practice.save_session(directory, session)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -217,16 +307,19 @@ class Handler(BaseHTTPRequestHandler):
                 if any(len(v) != 1 for v in fields.values()):
                     raise ValueError("Unexpected repeated form field.")
                 form = {k: v[0] for k, v in fields.items()}
-            if not post and path in {"study.css", "mark.svg"}:
+            if not post and path in {"study.css", "study_drafts.js", "mark.svg"}:
                 root = Path(__file__).resolve().parent
-                resource = root / "study.css" if path == "study.css" else root.parent / "docs/media/mark.svg"
-                mime = "text/css" if path == "study.css" else "image/svg+xml"
+                resource = root.parent / "docs/media/mark.svg" if path == "mark.svg" else root / path
+                mime = {"study.css": "text/css", "study_drafts.js": "text/javascript",
+                        "mark.svg": "image/svg+xml"}[path]
                 body = resource.read_bytes()
             else:
                 kind, value = self.server.desk.request(path, form)
                 if kind == "redirect":
                     code, body = 303, b""
                     extra["Location"] = prefix + value
+                elif kind == "draft":
+                    mime, body = "application/json", value.encode()
                 elif kind == "export":
                     mime, body = "application/json", value.encode()
                     extra["Content-Disposition"] = 'attachment; filename="x-factor-study-history.json"'
@@ -243,7 +336,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Referrer-Policy", "same-origin")
         self.send_header(
             "Content-Security-Policy",
-            "default-src 'none'; base-uri 'self'; style-src 'self'; img-src 'self'; form-action 'self'; frame-ancestors 'none'",
+            "default-src 'none'; base-uri 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; img-src 'self'; form-action 'self'; frame-ancestors 'none'",
         )
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Content-Type", mime)
