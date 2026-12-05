@@ -123,7 +123,7 @@ def serve_window(run, control):
                             if action not in (b"open", b"auto"):
                                 continue
                             destination = url + target.decode("ascii")
-                            threading.Thread(target=webbrowser.open, args=(destination,), daemon=True).start()
+                            threading.Thread(target=webbrowser.open_new_tab, args=(destination,), daemon=True).start()
                             deadline = time.monotonic() + IDLE_SECONDS
                             client.sendall(destination.encode("ascii") + b"\n")
                         except OSError:
