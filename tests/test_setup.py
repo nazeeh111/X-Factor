@@ -105,6 +105,94 @@ class ProjectSetup(unittest.TestCase):
             self.assertNotIn(question, repeated)
         self.assertEqual(setup.project_preferences(self.project), {"learning": "both", "involvement": "consult"})
 
+    def test_guided_customization_defaults_and_explicit_choices(self):
+        output = self.terminal("--customize", choices=b"\n\n\n\n\n")
+        for question, _ in (*setup.QUESTIONS.values(), *setup.ADVANCED_QUESTIONS.values()):
+            self.assertEqual(output.count(question), 1)
+        self.assertEqual(setup.project_preferences(self.project),
+                         {"learning": "off", "involvement": "autonomous", **setup.ADVANCED_DEFAULTS})
+        other = self.project.parent / "project with spaces"
+        other.mkdir()
+        choices = f"custom\nzero\n7\nrelated\nauthorized\n{other}\n\n".encode()
+        output = self.terminal("--customize", choices=choices)
+        self.assertIn("positive whole number", output)
+        stored = setup.project_preferences(self.project)
+        self.assertEqual((stored["effort"], stored["max_rounds"], stored["follow_up"]), ("custom", 7, "related"))
+        self.assertEqual((stored["knowledge"], stored["knowledge_projects"]), ("authorized", [str(other)]))
+        previous = self.preferences.stat()
+        self.terminal("--customize", choices=b"\n\n\n\n\n")
+        self.assertEqual(self.preferences.stat().st_ino, previous.st_ino)
+
+    def test_explicit_flags_upgrade_v1_and_replace_or_revoke_dependent_settings(self):
+        self.cli("--learning", "end")
+        other = self.project.parent / "second project"
+        other.mkdir()
+        self.cli("--effort", "custom", "--max-rounds", "5", "--follow-up", "related",
+                 "--knowledge", "authorized", "--knowledge-project", "../second project",
+                 "--knowledge-project", str(other))
+        profile = json.loads(self.preferences.read_text())
+        self.assertEqual(profile, {"version": 2, "learning": "end", "involvement": "autonomous",
+                                   "effort": "custom", "max_rounds": 5, "follow_up": "related",
+                                   "knowledge": "authorized", "knowledge_projects": [str(other)]})
+        self.assertEqual(setup.run_preferences(self.project, learning="off", involvement="updates")["knowledge_projects"],
+                         [str(other)])
+        self.cli("--knowledge-project", ".")
+        self.assertEqual(setup.project_preferences(self.project)["knowledge_projects"], [str(self.project)])
+        self.cli("--effort", "maximum", "--knowledge", "isolated")
+        after = setup.project_preferences(self.project)
+        self.assertNotIn("max_rounds", after)
+        self.assertNotIn("knowledge_projects", after)
+        self.assertEqual(after["follow_up"], "related")
+
+    def test_invalid_and_cancelled_customization_preserves_current_preferences(self):
+        self.cli()
+        before = self.preferences.read_bytes()
+        for flags in (("--customize",), ("--knowledge-project", "."), ("--knowledge", "authorized"),
+                      ("--knowledge", "authorized", "--knowledge-project", "missing"),
+                      ("--effort", "custom"), ("--effort", "custom", "--max-rounds", "-1"),
+                      ("--max-rounds", "5")):
+            with self.subTest(flags=flags):
+                self.cli(*flags, succeeds=False)
+                self.assertEqual(self.preferences.read_bytes(), before)
+        with patch("builtins.input", side_effect=["custom", "6", EOFError]), patch("sys.stderr"):
+            with self.assertRaises(EOFError):
+                setup.setup_project(self.project, interactive=True, customize=True)
+        self.assertEqual(self.preferences.read_bytes(), before)
+
+    def test_setup_and_run_share_knowledge_directory_limits(self):
+        self.cli()
+        prior = self.preferences.read_bytes()
+        directory = self.project / "real"
+        (directory / "nested").mkdir(parents=True)
+        alias = self.project / "alias"
+        alias.symlink_to(directory, target_is_directory=True)
+        cases = ([alias], ["alias/nested"], [Path.home()], [Path("/")], [directory] * 17)
+        for paths in cases:
+            with self.subTest(paths=paths):
+                flags = [arg for path in paths for arg in ("--knowledge-project", str(path))]
+                self.cli("--knowledge", "authorized", *flags, succeeds=False)
+                run = self.project / "started"
+                launch = subprocess.run([sys.executable, ROOT / "research", "--native", "--run", run,
+                                         "--knowledge", "authorized", *flags, "Check this question"],
+                                        cwd=self.project, capture_output=True, text=True)
+                self.assertNotEqual(launch.returncode, 0, launch.stdout)
+                self.assertFalse((run / "state.json").exists())
+                self.assertEqual(self.preferences.read_bytes(), prior)
+        self.assertEqual(setup.authorize_projects(self.project, ["real/nested", directory / "nested"]),
+                         [str(directory / "nested")])
+        self.cli("--knowledge", "authorized", "--knowledge-project", "real/nested")
+        moved = self.project / "moved"
+        directory.rename(moved)
+        directory.symlink_to(moved, target_is_directory=True)
+        run = self.project / "saved-grant-run"
+        launch = subprocess.run([sys.executable, ROOT / "research", "--native", "--run", run, "Check this question"],
+                                cwd=self.project, capture_output=True, text=True)
+        self.assertNotEqual(launch.returncode, 0, launch.stdout)
+        self.assertIn("actual knowledge directory", launch.stderr)
+        self.assertFalse((run / "state.json").exists())
+        self.cli("--knowledge", "isolated")
+        self.assertNotIn("knowledge_projects", setup.project_preferences(self.project))
+
     def test_terminal_accepts_the_displayed_preference_labels(self):
         output = self.terminal(choices=b"At the end\nSend me updates\n")
         self.assertNotIn("Choose a listed number", output)
@@ -202,6 +290,7 @@ class ProjectSetup(unittest.TestCase):
             profile = project / ".x-factor/preferences.json"
             profile.parent.mkdir()
             profile.write_text('{"version":99}')
+            self.assertEqual(setup.run_preferences(project, learning="off", involvement="autonomous")["knowledge"], "isolated")
             run = project / "run"
             raw = subprocess.run([sys.executable, str(ROOT / "research"), "--native", "--run", str(run),
                                   "--learning", "off", "--involvement", "autonomous", "An open question"],
@@ -301,7 +390,7 @@ class ProjectSetup(unittest.TestCase):
         integration = engine / "integrations"
         integration.mkdir(parents=True)
         for source in (SETUP, ROOT / "integrations" / "learning.py", ROOT / "integrations" / "involvement.py",
-                       ROOT / "integrations" / "three_cubes.py"):
+                       ROOT / "integrations" / "three_cubes.py", ROOT / "integrations" / "knowledge.py"):
             shutil.copyfile(source, integration / source.name)
         skill = engine / setup.SKILL
         skill.mkdir(parents=True)

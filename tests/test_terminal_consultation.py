@@ -155,6 +155,22 @@ print(json.dumps(dict(strategy="Count each case", claim="More cases remain", dec
         self.assertIn("• 1", output)
         self.assertEqual(self.calls()[1]["operator_decision"]["choice"], choices[0])
 
+    def test_rethink_with_a_note_then_answer_a_later_question(self):
+        choices = [{"id": "wait", "label": "Reconsider"}, {"id": "go", "label": "Proceed"}]
+        (self.project / "first.json").write_text(json.dumps(dict(QUESTION, choices=choices)))
+        output, _ = self.terminal(self.start + ["--involvement", "consult"] + self.model, [
+            ("type /reconsider followed by an optional note", b"/reconsider The sample is unavailable.\n"),
+            (SECOND["question"], b"2\n"),
+        ])
+        self.assertEqual(output.count(QUESTION["question"]), 1)
+        self.assertIn('"status": "exhausted"', output)
+        _, reconsidered, later, answered = self.calls()
+        self.assertNotIn("operator_decision", reconsidered)
+        self.assertEqual(reconsidered["reconsidered_decision"]["choices"], choices)
+        self.assertEqual(reconsidered["user_context"], [dict(after_attempt=1, text="The sample is unavailable.")])
+        self.assertNotIn("reconsidered_decision", later)
+        self.assertEqual(answered["operator_decision"]["choice"]["id"], "pairs")
+
     def test_interrupt_gives_an_executable_resume_command(self):
         unusual_run = self.project / "run\x1bname"
         args = list(self.start)

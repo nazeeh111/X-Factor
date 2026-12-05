@@ -39,6 +39,25 @@ In a fresh host trial, the agent installed from an offline mirror, saved the `of
 
 For a native investigation with a verifier configuration, use `./research --native --config verifier.json --run research-runs/first --goal-file objective.txt`. The verifier, its working directory, and its evidence files come from the configuration. An explicitly configured model command requires its own transport choice.
 
+## Continue work already in progress
+
+Keep the original question as the objective. Supply the part a new researcher would otherwise have to reconstruct, such as a calibration log, the assumptions behind a partial proof, or which paper and version you are reproducing. Distinguish measurements and checked results from hypotheses. Cite the files or sources behind them.
+
+```sh
+./research --native --goal-file objective.txt --context-file handoff.md --run research-runs/calibration
+./research --resume research-runs/calibration --context-file followup.md
+```
+
+Use the first command when the earlier work happened outside X Factor. Use the second to update an active run. For a quick correction, use `./research --resume RUN --context "The offset was measured before warm-up."` Large files are snapshotted and paged. The model can read their exact contents even after the original changes. Limits are 256 KiB per note and 1 MiB across 16 notes. A context note guides investigation; register the actual files with a verifier when a scientific claim depends on them.
+
+To carry a result to another project or Obsidian vault, export a Markdown snapshot to a new file. It records the objective and latest assessment at export time. Its local file link opens the source run state on the same machine, and the link label identifies the attempt. Regenerate the note after an input or verdict changes. Pass the chosen note with `--context-file` to give a new investigation a lead it can check against its own evidence.
+
+```sh
+python3 xfactor.py report research-runs/calibration --handoff > calibration-result.md
+```
+
+For additional preferences, run `./research --setup --customize`. Effort sets the maximum model rounds. Follow-up scope guides what to try with the remaining rounds if a route stalls. Knowledge settings govern access to prior investigations. [Flags and defaults](../CLI.md)
+
 ## Run a model command
 
 These examples run from the X Factor checkout. To use your installed project’s preferences from its root, invoke `./.x-factor/engine/research` with the same arguments.

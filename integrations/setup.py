@@ -16,12 +16,11 @@ ENGINE = Path(__file__).resolve().parents[1]
 if not __package__:
     sys.path.insert(0, str(ENGINE))
 
-from integrations import involvement, learning
+from integrations import involvement, knowledge, learning
 
 SKILL = Path(".agents", "skills", "x-factor")
 HOST_SKILLS = {"codex": SKILL, "opencode": SKILL, "claude-code": Path(".claude", "skills", "x-factor")}
 PREFERENCES = Path(".x-factor", "preferences.json")
-VERSION = 1
 MODES = {"learning": learning.MODES, "involvement": involvement.MODES}
 QUESTIONS = {
     "learning": ("How would you like to learn during research?",
@@ -29,6 +28,23 @@ QUESTIONS = {
     "involvement": ("How involved would you like to be in the research?",
                     ("Let X Factor run independently", "Send me updates", "Ask me when you need me to choose")),
 }
+
+ROUND_LIMITS = {"efficient": 2, "balanced": 4, "maximum": 12}
+ADVANCED_MODES = {
+    "effort": ("efficient", "balanced", "maximum", "custom"),
+    "follow_up": ("focused", "related", "dynamic"),
+    "knowledge": knowledge.MODES,
+}
+ADVANCED_QUESTIONS = {
+    "effort": ("How much effort should a new investigation use?",
+               tuple(f"{mode.title()} ({limit} rounds)" for mode, limit in ROUND_LIMITS.items()) + ("Custom round limit",)),
+    "follow_up": ("If the question remains unresolved, what should X Factor pursue?",
+                  ("Stay focused on the original question", "Investigate related questions", "Choose based on the evidence")),
+    "knowledge": ("Which past research may a new investigation use?",
+                  ("Only this investigation", "Other investigations in this project", "This project and specific projects I authorize")),
+}
+ADVANCED_DEFAULTS = {"effort": "balanced", "follow_up": "dynamic", "knowledge": "project"}
+PROFILE_LIMIT = 8192
 
 
 def local_directory(path, *, create=False):
@@ -49,7 +65,29 @@ def unique_object(pairs):
     return result
 
 
-def project_preferences(project: Path | str) -> dict[str, str]:
+def validate_advanced(choices):
+    for name, modes in ADVANCED_MODES.items():
+        if name in choices and choices[name] not in modes:
+            raise ValueError(f"Invalid {name} choice.")
+    if choices.get("effort") == "custom":
+        if type(choices.get("max_rounds")) is not int or choices["max_rounds"] < 1:
+            raise ValueError("Custom effort requires a positive --max-rounds value.")
+    elif "max_rounds" in choices:
+        raise ValueError("--max-rounds requires custom effort.")
+    if choices.get("knowledge") == "authorized":
+        roots = choices.get("knowledge_projects")
+        if isinstance(roots, list) and len(roots) > knowledge.MAX_PROJECTS:
+            raise ValueError(f"Choose at most {knowledge.MAX_PROJECTS} knowledge projects.")
+        if (not isinstance(roots, list) or not roots
+                or any(not isinstance(root, str) or not Path(root).is_absolute()
+                       or ".." in Path(root).parts or "\0" in root for root in roots)
+                or len(set(roots)) != len(roots)):
+            raise ValueError("Authorized knowledge requires at least one explicit --knowledge-project directory.")
+    elif "knowledge_projects" in choices:
+        raise ValueError("--knowledge-project requires authorized knowledge.")
+
+
+def project_preferences(project: Path | str) -> dict:
     """Read the saved choices for new runs. An absent file yields no choices."""
     path = Path(project) / PREFERENCES
     local_directory(path.parent)
@@ -60,18 +98,26 @@ def project_preferences(project: Path | str) -> dict[str, str]:
     with os.fdopen(fd, "rb") as source:
         if not stat.S_ISREG(os.fstat(source.fileno()).st_mode):
             raise ValueError(f"{path} must be a local regular file.")
-        body = source.read(8193)
+        body = source.read(PROFILE_LIMIT + 1)
     try:
-        if len(body) > 8192:
+        if len(body) > PROFILE_LIMIT:
             raise ValueError("Preferences exceed 8 KiB.")
         saved = json.loads(body, object_pairs_hook=unique_object)
     except ValueError as error:
         raise ValueError(f"Invalid preferences in {path}. Inspect the existing file.") from error
-    if (not isinstance(saved, dict) or set(saved) != {"version", *MODES}
-            or type(saved["version"]) is not int or saved["version"] != VERSION
+    required = {"version", *MODES}
+    if (not isinstance(saved, dict) or not required <= saved.keys() or type(saved["version"]) is not int
             or any(saved[name] not in values for name, values in MODES.items())):
         raise ValueError(f"Unsupported preferences in {path}. Inspect the existing file.")
-    return {name: saved[name] for name in MODES}
+    extra = saved.keys() - required
+    expected_version = 2 if extra else 1
+    if saved["version"] != expected_version or extra - {*ADVANCED_MODES, "max_rounds", "knowledge_projects"}:
+        raise ValueError(f"Unsupported preferences in {path}. Inspect the existing file.")
+    try:
+        validate_advanced(saved)
+    except ValueError as error:
+        raise ValueError(f"Invalid preferences in {path}. {error}") from error
+    return {name: value for name, value in saved.items() if name != "version"}
 
 
 def preference_root(workdir):
@@ -92,10 +138,14 @@ def preference_root(workdir):
 def run_preferences(workdir, *, learning=None, involvement=None, interactive=False):
     """Apply run overrides and initialize project defaults on a first interactive launch."""
     explicit = {"learning": learning, "involvement": involvement}
-    if all(explicit.values()):
-        return explicit
     project = preference_root(workdir)
-    saved = project_preferences(project) if project is not None else {}
+    try:
+        saved = project_preferences(project) if project is not None else {}
+    except ValueError:
+        if all(explicit.values()):
+            # The legacy override can bypass a damaged profile without expanding its knowledge scope.
+            return {**explicit, "knowledge": "isolated"}
+        raise
     if interactive and not saved and not any(explicit.values()):
         project = project or Path(workdir).resolve()
         if project != Path.home() and project != project.parent:
@@ -103,9 +153,14 @@ def run_preferences(workdir, *, learning=None, involvement=None, interactive=Fal
     return {**saved, **{name: value for name, value in explicit.items() if value is not None}}
 
 
-def ask(name):
-    question, labels = QUESTIONS[name]
-    choices = MODES[name]
+def ask(name, default=None):
+    if name in QUESTIONS:
+        question, labels = QUESTIONS[name]
+        choices = MODES[name]
+    else:
+        question, labels = ADVANCED_QUESTIONS[name]
+        choices = ADVANCED_MODES[name]
+    default = default or choices[0]
     print(question, file=sys.stderr)
     for number, label in enumerate(labels, 1):
         print(f"  {number}. {label}", file=sys.stderr)
@@ -115,13 +170,13 @@ def ask(name):
         answers.update({"just the result": "off", "results only": "off",
                         "as we go": "throughout", "as work progresses": "throughout",
                         "as we go and at the end": "both", "as work progresses and at the end": "both"})
-    else:
+    elif name == "involvement":
         answers.update({"ask me about consequential choices": "consult",
                         "consult me on consequential decisions": "consult"})
     while True:
-        print(f"Choose 1–{len(choices)} or type a choice [{choices[0]}]: ", end="", file=sys.stderr, flush=True)
+        print(f"Choose 1–{len(choices)} or type a choice [{default}]: ", end="", file=sys.stderr, flush=True)
         answer = input().strip().casefold()
-        value = answers.get(answer, answer or choices[0])
+        value = answers.get(answer, answer or default)
         if value in choices:
             return value
         print("Choose a listed number or mode.", file=sys.stderr)
@@ -158,8 +213,11 @@ def install(project, source, destination, registered, current, chosen):
             with NamedTemporaryFile(dir=settings.parent, prefix=".preferences-", mode="w",
                                     encoding="utf-8", delete=False) as out:
                 temporary = Path(out.name)
-                json.dump(dict(version=VERSION, **chosen), out, indent=2)
-                out.write("\n")
+                version = 2 if chosen.keys() - MODES.keys() else 1
+                body = json.dumps(dict(version=version, **chosen), indent=2) + "\n"
+                if len(body.encode()) > PROFILE_LIMIT:
+                    raise ValueError("Preferences exceed 8 KiB.")
+                out.write(body)
                 out.flush()
                 os.fsync(out.fileno())
         if not registered:
@@ -183,7 +241,72 @@ def install(project, source, destination, registered, current, chosen):
             temporary.unlink(missing_ok=True)
 
 
-def setup_project(project, *, learning=None, involvement=None, interactive=False, skills_dir=SKILL.parent, host=None):
+def choose_round_limit(previous):
+    while True:
+        hint = f" [{previous}]" if previous is not None else ""
+        print(f"Maximum research rounds{hint}: ", end="", file=sys.stderr, flush=True)
+        value = input().strip()
+        if not value and previous is not None:
+            return previous
+        try:
+            rounds = int(value)
+        except ValueError:
+            rounds = 0
+        if rounds > 0:
+            return rounds
+        print("Enter a positive whole number.", file=sys.stderr)
+
+
+def authorize_projects(project, paths):
+    if len(paths) > knowledge.MAX_PROJECTS:
+        raise ValueError(f"Choose at most {knowledge.MAX_PROJECTS} knowledge projects.")
+    return list(dict.fromkeys(str(knowledge.directory(value, project)) for value in paths))
+
+
+def choose_projects(project, previous):
+    if previous:
+        print("Currently authorized projects:", *previous, sep="\n  ", file=sys.stderr)
+    print("Enter one project directory per line. A blank line finishes the list.", file=sys.stderr)
+    paths = []
+    while True:
+        print("Project directory: ", end="", file=sys.stderr, flush=True)
+        answer = input().strip()
+        if answer:
+            try:
+                paths = authorize_projects(project, [*paths, answer])
+            except (OSError, ValueError) as error:
+                print(error, file=sys.stderr)
+        elif paths or previous:
+            return paths or previous
+        else:
+            print("Authorize at least one project directory.", file=sys.stderr)
+
+
+def advanced_preferences(project, current, explicit, customize, max_rounds, knowledge_projects):
+    chosen = {}
+    for name, value in explicit.items():
+        if value is None:
+            value = ask(name, current.get(name, ADVANCED_DEFAULTS[name])) if customize else current.get(name)
+        if value is not None:
+            chosen[name] = value
+        if name == "effort" and value == "custom" and max_rounds is None:
+            max_rounds = current.get("max_rounds")
+            if customize:
+                max_rounds = choose_round_limit(max_rounds)
+        if name == "knowledge" and value == "authorized" and knowledge_projects is None:
+            previous = current.get("knowledge_projects", [])
+            if customize or previous:
+                knowledge_projects = choose_projects(project, previous) if customize else previous
+    if max_rounds is not None:
+        chosen["max_rounds"] = max_rounds
+    if knowledge_projects is not None:
+        chosen["knowledge_projects"] = authorize_projects(project, knowledge_projects)
+    validate_advanced(chosen)
+    return chosen
+
+
+def setup_project(project, *, learning=None, involvement=None, interactive=False, skills_dir=SKILL.parent, host=None,
+                  customize=False, effort=None, max_rounds=None, follow_up=None, knowledge=None, knowledge_projects=None):
     project = Path(project).resolve(strict=True)
     if host is not None:
         if host not in HOST_SKILLS or skills_dir != SKILL.parent:
@@ -195,7 +318,10 @@ def setup_project(project, *, learning=None, involvement=None, interactive=False
         if not str(skills_dir) or directory.is_absolute() or ".." in directory.parts:
             raise ValueError("The skills directory must be project-relative with no '..' components.")
         destination = project / directory / SKILL.name
+    if customize and not interactive:
+        raise ValueError("--customize requires an interactive terminal. Use the preference flags for unattended setup.")
     explicit = {"learning": learning, "involvement": involvement}
+    optional = {"effort": effort, "follow_up": follow_up, "knowledge": knowledge}
     source = (ENGINE / SKILL).resolve()
     if destination is not None and not (source / "SKILL.md").is_file():
         raise ValueError("This checkout is missing its X Factor skill.")
@@ -218,7 +344,14 @@ def setup_project(project, *, learning=None, involvement=None, interactive=False
             else:
                 value = ask(name) if interactive else values[0]
             chosen[name] = value
+        chosen.update(advanced_preferences(project, current, optional, customize, max_rounds, knowledge_projects))
+        for key in {*ADVANCED_MODES, "max_rounds", "knowledge_projects"}:
+            if initial.get(key) != current.get(key) and current.get(key) != chosen.get(key):
+                raise ValueError(f"Another setup saved a different {key} choice. Review it before updating.")
         install(project, source, destination, registered, current, chosen)
+        if interactive and not current and not customize:
+            print("You can also set a round budget, follow-up direction and past projects with --setup --customize.",
+                  file=sys.stderr)
     finally:
         os.close(directory)
     return chosen
@@ -233,12 +366,21 @@ def main():
     registration.add_argument("--host", choices=HOST_SKILLS, help=argparse.SUPPRESS)
     parser.add_argument("--learning", choices=MODES["learning"], help="Teaching schedule for new investigations")
     parser.add_argument("--involvement", choices=MODES["involvement"], help="Work independently (autonomous), send updates (updates), or ask when you need me to choose (consult)")
+    parser.add_argument("--customize", action="store_true", help="Choose effort, follow-up work and knowledge scope interactively")
+    parser.add_argument("--effort", choices=ADVANCED_MODES["effort"], help="Research effort for new investigations")
+    parser.add_argument("--max-rounds", type=int, help="Positive round limit for custom effort")
+    parser.add_argument("--follow-up", choices=ADVANCED_MODES["follow_up"], help="What to pursue when an objective remains unresolved")
+    parser.add_argument("--knowledge", choices=ADVANCED_MODES["knowledge"], help="Scope of prior investigations to consult")
+    parser.add_argument("--knowledge-project", dest="knowledge_projects", action="append", metavar="PATH",
+                        help="Project directory to authorize for reading (repeat per directory, relative to the setup project)")
     args = parser.parse_args()
     project = args.project or preference_root(Path.cwd()) or Path.cwd()
     folder = HOST_SKILLS[args.host].parent if args.host else args.skills_dir
     try:
         chosen = setup_project(project, learning=args.learning, involvement=args.involvement,
-                               interactive=sys.stdin.isatty() and sys.stderr.isatty(), skills_dir=folder)
+                               interactive=sys.stdin.isatty() and sys.stderr.isatty(), skills_dir=folder,
+                               customize=args.customize, effort=args.effort, max_rounds=args.max_rounds,
+                               follow_up=args.follow_up, knowledge=args.knowledge, knowledge_projects=args.knowledge_projects)
     except (EOFError, KeyboardInterrupt):
         parser.exit(1, "Setup stopped. Run setup again when you are ready.\n")
     except (OSError, ValueError) as error:

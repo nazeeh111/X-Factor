@@ -48,7 +48,9 @@ def proposal(value):
     return dict(question=question.strip(), choices=result)
 
 
-def offer(state, request_id, proposed, basis, matches):
+def offer(state, request_id, proposed, basis, matches, reconsidered=None):
+    if reconsidered and all(proposed[key] == reconsidered[key] for key in ("question", "choices")):
+        return
     for answer in state.get("operator_decisions", {}).values():
         if (not answer.get("expired") and proposed["question"] == answer["question"]
                 and proposed["choices"] == answer["choices"] and matches(answer)):
@@ -100,4 +102,20 @@ def decide(state, decision_id, choice_id):
 def answer_for_next_packet(state):
     if answer := current_answer(state):
         return {key: answer[key] for key in ("id", "question", "choice")}
+    return None
+
+
+def reconsider(state, decision_id=None):
+    pending = waiting(state)
+    if not pending or (decision_id is not None and pending["id"] != decision_id):
+        raise ValueError("No matching pending decision to reconsider.")
+    state["reconsideration"] = dict(attempt=len(state["history"]),
+                                    decision={key: pending[key] for key in ("id", "question", "choices")})
+    state.pop("pending_decision")
+
+
+def reconsidered_for_next_packet(state):
+    entry = state.get("reconsideration")
+    if mode(state) == "consult" and entry and entry["attempt"] == len(state["history"]):
+        return entry["decision"]
     return None

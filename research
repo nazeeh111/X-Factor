@@ -13,12 +13,12 @@ import uuid
 from integrations.three_cubes import target
 from integrations.prior_work import cube_evidence
 from integrations.catalog import lookup
+from integrations.setup import ADVANCED_MODES, ROUND_LIMITS, authorize_projects, preference_root, run_preferences
 from integrations.learning import MODES
 from integrations.involvement import MODES as INVOLVEMENT_MODES
 from xfactor import configuration, main as engine_main
 
 HERE = Path(__file__).resolve().parent
-RUNS = Path.cwd() / "research-runs"
 
 def core(*args, **options):
     return engine_main(list(map(str, args)), **options)
@@ -44,21 +44,29 @@ def ask_decision(decision):
     if numbered:
         answers.update(numbers)
         prompt = f"Choose 1–{len(choices)} or type a listed answer: "
+    command = "reconsider"
+    while any(label.split()[0] == command for label in answers):
+        command = "/" + command
+    print(f"To rethink these options, type {command} followed by an optional note.", file=sys.stderr)
     while True:
         print(prompt, end="", file=sys.stderr, flush=True)
-        answer = input().strip().casefold()
-        if answer in answers:
-            return answers[answer]
+        answer = input().strip()
+        if answer.casefold() in answers:
+            return ("--decide", decision["id"], answers[answer.casefold()])
+        words = answer.split(maxsplit=1)
+        if words and words[0].casefold() == command:
+            note = ("--context=" + words[1],) if len(words) > 1 else ()
+            return ("--reconsider", decision["id"], *note)
         print("Please choose one of the listed answers.", file=sys.stderr)
 
 
 def drive(run, *overrides):
     interactive = (sys.stdin.isatty() and sys.stderr.isatty() and sys.stdout.isatty()
-                   and "--decide" not in overrides)
+                   and "--decide" not in overrides and "--reconsider" not in overrides)
     while handoff := core("drive", run, *overrides, return_external_decision=interactive):
         decision = handoff["decision"]
         try:
-            choice = ask_decision(decision)
+            overrides = ask_decision(decision)
         except (EOFError, KeyboardInterrupt) as stop:
             resume = f"{shell_argument(str(HERE / 'research'))} --resume {shell_argument(handoff['run'])}"
             print(f"\nQuestion saved. To answer later, run {resume}", file=sys.stderr)
@@ -66,7 +74,6 @@ def drive(run, *overrides):
                 raise
             print(json.dumps(handoff, indent=2))
             return
-        overrides = ("--decide", decision["id"], choice)
 
 def main():
     if sys.argv[1:2] == ["--setup"]:
@@ -77,15 +84,25 @@ def main():
     group.add_argument("objective", nargs="?", help="Problem name, URL or full objective")
     group.add_argument("--goal-file", type=Path, help="UTF-8 objective, preserved verbatim")
     group.add_argument("--resume", type=Path, help="Resume a run using its original settings")
+    notes = p.add_mutually_exclusive_group()
+    notes.add_argument("--context", help="A new measurement, correction, or other working note")
+    notes.add_argument("--context-file", type=Path, help="Include working notes, or add them on resume")
+    p.add_argument("--effort", choices=ADVANCED_MODES["effort"], help="Round budget: 2, 4, 12 or custom")
+    p.add_argument("--follow-up", choices=ADVANCED_MODES["follow_up"], help="How to use remaining rounds if progress stalls")
+    p.add_argument("--knowledge", choices=ADVANCED_MODES["knowledge"], help="Which prior investigations may supply leads")
+    p.add_argument("--knowledge-project", action="append", type=Path, help="Explicit source for authorized knowledge; repeat to select several")
     p.add_argument("--catalog", type=Path, help="Trusted directory of named problem cards")
     p.add_argument("--run", type=Path)
     p.add_argument("--config", type=Path, help="Trusted JSON config with argv and evidence")
-    p.add_argument("--steps", type=int, help="Maximum model rounds (default 4)")
+    p.add_argument("--steps", "--max-rounds", type=int, help="Explicit round limit, overriding the effort preset")
     p.add_argument("--learning", choices=MODES, help="Learning schedule. A new interactive run asks once.")
-    p.add_argument("--involvement", choices=INVOLVEMENT_MODES,
-                   help="Work independently, send updates, or ask me which research step to take")
-    p.add_argument("--decide", nargs=2, metavar=("DECISION_ID", "CHOICE"),
-                   help="Answer a pending research decision on resume")
+    direction = p.add_mutually_exclusive_group()
+    direction.add_argument("--involvement", choices=INVOLVEMENT_MODES,
+                           help="Work independently, send updates, or ask me which research step to take")
+    direction.add_argument("--decide", nargs=2, metavar=("DECISION_ID", "CHOICE"),
+                           help="Answer a pending research decision on resume")
+    direction.add_argument("--reconsider", action="store_true",
+                           help="Rethink the pending decision on resume, optionally with new context")
     transport = p.add_mutually_exclusive_group()
     transport.add_argument("--native", action="store_true", help="Emit requests for the active host model (default)")
     transport.add_argument("--mailbox", type=Path, help="Drive automatically through a connected host responder")
@@ -96,7 +113,8 @@ def main():
     if a.model is not None and (not a.model or not a.model[0] or a.model[0].startswith("-")):
         p.error("--model requires an executable followed by its arguments")
     if a.resume:
-        if a.run or a.catalog or a.config or a.native or a.mailbox or a.codex or a.model or a.steps is not None:
+        if (a.run or a.catalog or a.config or a.native or a.mailbox or a.codex or a.model
+                or a.steps is not None or a.effort or a.follow_up or a.knowledge or a.knowledge_project):
             p.error("--resume uses the saved run settings")
         overrides = []
         if a.learning:
@@ -105,13 +123,26 @@ def main():
             overrides += ["--involvement", a.involvement]
         if a.decide:
             overrides += ["--decide", *a.decide]
+        if a.reconsider:
+            overrides.append("--reconsider")
+        if a.context_file is not None or a.context is not None:
+            if a.reconsider:
+                overrides += (["--context-file", a.context_file] if a.context_file is not None
+                              else ["--context=" + a.context])
+            else:
+                note = ["--file", a.context_file] if a.context_file is not None else ["--", a.context]
+                with redirect_stdout(None):
+                    core("context", a.resume, *note)
         drive(a.resume, *overrides)
         return
     if a.decide:
         p.error("--decide answers an existing --resume RUN decision")
+    if a.reconsider:
+        p.error("--reconsider requires an existing --resume RUN decision")
     if a.steps is not None and a.steps < 1:
         p.error("--steps must be positive")
-    run = a.run or RUNS / uuid.uuid4().hex
+    project = preference_root(Path.cwd()) or Path.cwd()
+    run = a.run or project / "research-runs" / uuid.uuid4().hex
     goal = a.goal_file.read_bytes().decode("utf-8") if a.goal_file else a.objective
     if not goal.strip():
         p.error("The objective must contain text")
@@ -132,11 +163,24 @@ def main():
             found = shutil.which(executable, path=search_path)
         if not found:
             p.error(f"--model executable not found or not executable: {executable}")
-    from integrations.setup import run_preferences
     preferences = run_preferences(Path.cwd(), learning=a.learning, involvement=a.involvement,
                                   interactive=sys.stdin.isatty() and sys.stderr.isatty())
     learning = preferences.get("learning", "off")
     involvement = preferences.get("involvement", "autonomous")
+    effort = a.effort or preferences.get("effort", "balanced")
+    rounds = a.steps or (preferences.get("max_rounds") if effort == "custom" else ROUND_LIMITS[effort])
+    if rounds is None:
+        p.error("Custom effort needs --max-rounds N.")
+    follow_up = a.follow_up or preferences.get("follow_up")
+    knowledge = a.knowledge or preferences.get("knowledge")
+    projects = preferences.get("knowledge_projects", []) if knowledge == "authorized" else []
+    if a.knowledge_project:
+        if knowledge != "authorized":
+            p.error("--knowledge-project requires authorized knowledge.")
+        projects = authorize_projects(project, a.knowledge_project)
+    if knowledge == "authorized" and not projects:
+        p.error("Authorized knowledge needs at least one --knowledge-project directory.")
+    generated_config = None
     if not config:
         run.mkdir(parents=True, exist_ok=True)
         config = run / "runtime.json"
@@ -150,6 +194,7 @@ def main():
             params["evidence_root"] = str(HERE)
             params["evidence_files"] = ["integrations/three_cubes.py"]
             params.update(cube_evidence(goal))
+            params["verifier_origin"] = "problem_name"
             params["capabilities"] = {"cube_search": {"argv":[sys.executable, str(HERE / "integrations" / "cube_search.py")],
                                        "description":"Search all integer triples in [-radius,radius], 0 <= radius <= 500. Input {radius: integer}."}}
         else:
@@ -169,14 +214,33 @@ def main():
             else:
                 params["workdir"] = str(Path.cwd())
         with config.open("x") as f:
+            generated_config = os.fstat(f.fileno())
             json.dump(params, f, indent=2)
     args = ["--goal-file", a.goal_file] if a.goal_file else ["--", goal]
     model = ["--prompt-model", json.dumps(a.model)] if a.config and a.model else []
     if a.config and a.native:
         model = ["--native"]
-    with redirect_stdout(None):
-        core("start", "--config", config, "--steps", a.steps or 4, "--run", run, "--learning", learning,
-             "--involvement", involvement, *model, *args)
+    owner = run.resolve() if project in (Path.home().resolve(), Path(project.anchor)) else project
+    options = ["--knowledge-root", owner]
+    if knowledge:
+        options.extend(["--knowledge", knowledge])
+    for folder in projects:
+        options.extend(["--knowledge-project", folder])
+    if a.context_file is not None:
+        options.extend(["--context-file", a.context_file])
+    elif a.context is not None:
+        options.append("--context=" + a.context)
+    if follow_up:
+        options.extend(["--follow-up", follow_up])
+    try:
+        with redirect_stdout(None):
+            core("start", "--config", config, "--steps", rounds, "--run", run, "--learning", learning,
+                 "--involvement", involvement, *options, *model, *args)
+    except (OSError, ValueError, KeyboardInterrupt):
+        if (generated_config and not (run / "state.json").exists() and config.exists()
+                and os.path.samestat(config.stat(follow_symlinks=False), generated_config)):
+            config.unlink()
+        raise
     print(f"Run directory: {shell_argument(str(run.resolve()))}", file=sys.stderr)
     drive(run)
 
