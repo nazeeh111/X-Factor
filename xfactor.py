@@ -1778,6 +1778,7 @@ def main(argv=None, *, return_external_decision=False):
             p.add_argument("--attempt", type=int, metavar="N", help="Recheck a saved attempt in place (default: latest)")
         if name == "submit":
             p.add_argument("response", type=Path)
+            p.add_argument("--next", action="store_true", help="Return the next packet or run status after submission")
         if name in {"equip", "recheck", "check-claim"}:
             p.add_argument("--config", type=Path, required=name != "recheck",
                            help="Trusted checker configuration")
@@ -1790,6 +1791,13 @@ def main(argv=None, *, return_external_decision=False):
     if (args.cmd == "drive" and args.reconsider is None
             and (args.context is not None or args.context_file is not None)):
         parser.error("drive accepts context with --reconsider; use the context command to add a note independently")
+    if args.cmd == "submit" and args.next:
+        run_command(args)
+        args.cmd = "next"
+    return run_command(args, return_external_decision=return_external_decision)
+
+
+def run_command(args, *, return_external_decision=False):
     root = args.run.resolve()
     if args.cmd == "start":
         root.mkdir(parents=True, exist_ok=True)
@@ -1893,6 +1901,8 @@ def main(argv=None, *, return_external_decision=False):
                 show_lesson(root, state, "milestone")
                 if state["status"] != "active":
                     show_lesson(root, state, "recap")
+            if args.next:
+                return
             decision = involvement.waiting(state)
             if decision and decision["id"] == reply.get("request_id", "") + "-decision":
                 check = latest_check(state)
