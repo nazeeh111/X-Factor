@@ -2,6 +2,8 @@
 
 **25 of 44 questions retrieved a requested record first** in a new set of four investigations. Adding the missing receipt alone got 17. All four readers returned irrelevant material on every question that required abstention. The test locates historical evidence. A reply carries unresolved status even for a once-verified result. Check the certificate again for the current question.
 
+A later [component test and corrections](development.md) show which changes helped on these now-public tasks. The read-only `./research --recall RUN "question"` searches within a saved grant without spending a round.
+
 ## Confirmation on saved runs
 
 [Protocol](confirmation-protocol.md) · [Frozen readers](confirm-pins.json) · [Case commitment](confirm-holdout.sha256) · [Independent review](confirmation-review/review.md) · [All rankings](native/outcomes.json) · [Time samples](native/cost.json)
