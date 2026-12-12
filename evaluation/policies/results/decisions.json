@@ -1,0 +1,866 @@
+{
+  "0206ac8e7972": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 800300
+      },
+      {
+        "expression": "w if k==n else b if k>=4 else d",
+        "index": 1,
+        "submitted_s": 14.302625416999945,
+        "value": 960996
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else d",
+        "index": 2,
+        "submitted_s": 32.0779507089992,
+        "value": 966842
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else d+b if k==4 else d",
+        "index": 3,
+        "submitted_s": 41.47587666700019,
+        "value": 987998
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else d+b if k==4 else d if k==3 else p",
+        "index": 4,
+        "submitted_s": 53.092558416999964,
+        "value": 994588
+      }
+    ],
+    "valid": 8
+  },
+  "02116b228e86": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 800300
+      },
+      {
+        "expression": "w if k==n else b if k==5 else d+4*w if k==4 else d",
+        "index": 1,
+        "submitted_s": 198.46376125000006,
+        "value": 976626
+      },
+      {
+        "expression": "w if k==n else b if k==5 else d+2*b if k==4 else d",
+        "index": 3,
+        "submitted_s": 289.1809040419994,
+        "value": 987998
+      },
+      {
+        "expression": "w if k==n else b if k==5 else d+2*b if k==4 else p if k<=2 else d",
+        "index": 4,
+        "submitted_s": 322.30497249999917,
+        "value": 994588
+      }
+    ],
+    "valid": 8
+  },
+  "08081539a42c": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 653276
+      },
+      {
+        "expression": "d if k<5 else b if k<7 else w",
+        "index": 1,
+        "submitted_s": 58.15595908399973,
+        "value": 929700
+      },
+      {
+        "expression": "d if k<5 else d+10*b+2*s if k==5 else b if k==6 else w",
+        "index": 3,
+        "submitted_s": 146.86110587499934,
+        "value": 944150
+      },
+      {
+        "expression": "d if k<4 else d+10*b+2*s if k<6 else b if k==6 else w",
+        "index": 5,
+        "submitted_s": 237.14724633399965,
+        "value": 949506
+      },
+      {
+        "expression": "d if k<4 else d+10*b+2*s if k==4 else d+10*b+2*s-2*q//max(1,d) if k==5 else b if k==6 else w",
+        "index": 8,
+        "submitted_s": 400.3114929589992,
+        "value": 962984
+      }
+    ],
+    "valid": 8
+  },
+  "0bdcc9113477": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 653276
+      }
+    ],
+    "valid": 0
+  },
+  "101ceb2925b6": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 653276
+      },
+      {
+        "expression": "w if k==n else b if k>=5 else d",
+        "index": 1,
+        "submitted_s": 148.25974458400015,
+        "value": 929700
+      },
+      {
+        "expression": "w if k==n else b if k==6 else b*d if k==5 else d",
+        "index": 3,
+        "submitted_s": 254.4447386669999,
+        "value": 944150
+      },
+      {
+        "expression": "w if k==n else b if k==6 else b*d if k==5 else d+20*b if k==4 else d",
+        "index": 6,
+        "submitted_s": 396.8229140839994,
+        "value": 949506
+      },
+      {
+        "expression": "w if k==n else b if k==6 else b*d if k==5 else d+20*b if k==4 else d*w if k==3 else d",
+        "index": 7,
+        "submitted_s": 444.5881752919995,
+        "value": 955510
+      }
+    ],
+    "valid": 8
+  },
+  "10e59f7f3482": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 800300
+      },
+      {
+        "expression": "w if k==n else (b if k==n-1 else d)",
+        "index": 1,
+        "submitted_s": 470.66050116700353,
+        "value": 966842
+      },
+      {
+        "expression": "w if k==n else (b if k==5 else (d+2*b if k==4 else d))",
+        "index": 3,
+        "submitted_s": 844.9137032919971,
+        "value": 987998
+      }
+    ],
+    "valid": 3
+  },
+  "20c0777859c0": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 653276
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else d",
+        "index": 1,
+        "submitted_s": 16.922631374999582,
+        "value": 910784
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else d+4*b+s if k==5 else d",
+        "index": 2,
+        "submitted_s": 36.33465008300027,
+        "value": 944150
+      }
+    ],
+    "valid": 8
+  },
+  "26d13584684c": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 653276
+      },
+      {
+        "expression": "w if k==n else (b if k==6 else (12*b+d+8*w if k==5 else d))",
+        "index": 1,
+        "submitted_s": 581.985294207996,
+        "value": 944150
+      }
+    ],
+    "valid": 1
+  },
+  "3b04f7fed383": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 800300
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else d",
+        "index": 1,
+        "submitted_s": 14.22280979200059,
+        "value": 966842
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else 1000000*b+d if k==4 else d",
+        "index": 2,
+        "submitted_s": 27.161956750000172,
+        "value": 987998
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else 1000000*b+d if k==4 else d if k==3 else 1000000*p+d",
+        "index": 3,
+        "submitted_s": 41.53967083400039,
+        "value": 994588
+      }
+    ],
+    "valid": 8
+  },
+  "40527490debb": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 800300
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else p+4*b+s if k==4 else d",
+        "index": 1,
+        "submitted_s": 428.8081911670015,
+        "value": 915702
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else d",
+        "index": 2,
+        "submitted_s": 650.693314917,
+        "value": 966842
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else 6*d+4*b+s if k==4 else d",
+        "index": 3,
+        "submitted_s": 788.5276246249996,
+        "value": 987998
+      }
+    ],
+    "valid": 3
+  },
+  "4111cf2f21e1": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 653276
+      },
+      {
+        "expression": "d if k<6 else b+w*(k-6)",
+        "index": 1,
+        "submitted_s": 36.91303454099943,
+        "value": 910784
+      },
+      {
+        "expression": "d if k<5 else d+5*b if k==5 else b if k==6 else w",
+        "index": 2,
+        "submitted_s": 64.17521516599845,
+        "value": 924605
+      },
+      {
+        "expression": "d if k<4 else d+(60-10*k)*b+s if k<6 else b if k==6 else w",
+        "index": 4,
+        "submitted_s": 129.3740155409996,
+        "value": 955510
+      },
+      {
+        "expression": "d if k<4 else d+(120-20*k)*b+3*s if k<6 else b if k==6 else w",
+        "index": 5,
+        "submitted_s": 170.6695487500001,
+        "value": 957628
+      },
+      {
+        "expression": "d if k<4 else d+20*b+(2*k-7)*s if k<6 else b if k==6 else w",
+        "index": 7,
+        "submitted_s": 219.69714662499973,
+        "value": 962984
+      }
+    ],
+    "valid": 8
+  },
+  "44592d4464d4": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 653276
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else d",
+        "index": 1,
+        "submitted_s": 38.87145929199869,
+        "value": 910784
+      },
+      {
+        "expression": "w if k==n else b if k>=5 else d",
+        "index": 2,
+        "submitted_s": 77.55971387499994,
+        "value": 929700
+      },
+      {
+        "expression": "w if k==n else b if k>=5 else d+20*b if k==4 else d",
+        "index": 4,
+        "submitted_s": 163.9123113329988,
+        "value": 934323
+      },
+      {
+        "expression": "w if k==n else b if k==6 else d+8*b+s if k==5 else d+20*b if k==4 else d",
+        "index": 5,
+        "submitted_s": 188.4703352919987,
+        "value": 949506
+      },
+      {
+        "expression": "w if k==n else b if k==6 else d+8*b+s+20*w if k==5 else d+20*b if k==4 else d",
+        "index": 8,
+        "submitted_s": 303.84023366699876,
+        "value": 962984
+      }
+    ],
+    "valid": 8
+  },
+  "481e1fffd3ff": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 800300
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else d",
+        "index": 1,
+        "submitted_s": 200.71430050000345,
+        "value": 966842
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else d+2*b if k==4 else d",
+        "index": 2,
+        "submitted_s": 372.73831049999717,
+        "value": 987998
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else d+2*b if k==4 else d if k==3 else p",
+        "index": 3,
+        "submitted_s": 540.2764115000027,
+        "value": 994588
+      }
+    ],
+    "valid": 4
+  },
+  "5fa4882212bf": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 800300
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else d",
+        "index": 1,
+        "submitted_s": 25.911393500000486,
+        "value": 966842
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else 1000000*b+d if k==4 else d",
+        "index": 2,
+        "submitted_s": 38.1813892500013,
+        "value": 987998
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else 1000000*b+d if k==4 else p if k==2 else d",
+        "index": 3,
+        "submitted_s": 57.22753575000024,
+        "value": 994588
+      }
+    ],
+    "valid": 8
+  },
+  "62cb9b445de4": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 653276
+      },
+      {
+        "expression": "d if k<6 else b if k==6 else w",
+        "index": 1,
+        "submitted_s": 71.50754795799912,
+        "value": 910784
+      },
+      {
+        "expression": "d if k<5 else d+8*b if k==5 else b if k==6 else w",
+        "index": 2,
+        "submitted_s": 127.87896183299927,
+        "value": 944150
+      },
+      {
+        "expression": "d if k<4 else d+128*b if k==4 else d+8*b if k==5 else b if k==6 else w",
+        "index": 7,
+        "submitted_s": 379.1521842909988,
+        "value": 949506
+      }
+    ],
+    "valid": 8
+  },
+  "63a9600f1873": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 800300
+      },
+      {
+        "expression": "d if k<5 else b+w*(k-5)",
+        "index": 1,
+        "submitted_s": 17.571993083999587,
+        "value": 966842
+      },
+      {
+        "expression": "d if k<4 else p+4*b if k==4 else b if k==5 else w",
+        "index": 2,
+        "submitted_s": 39.9412716249999,
+        "value": 987998
+      },
+      {
+        "expression": "p*1000000+d if k<3 else 10*(p+4*b)+d if k==3 else p+4*b if k==4 else b if k==5 else w",
+        "index": 3,
+        "submitted_s": 51.070146624999325,
+        "value": 994588
+      }
+    ],
+    "valid": 8
+  },
+  "6b700516a9f5": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 800300
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else d",
+        "index": 1,
+        "submitted_s": 13.055947916998775,
+        "value": 966842
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else d+2*b if k==n-2 else d",
+        "index": 3,
+        "submitted_s": 42.14779458399971,
+        "value": 987998
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else d+2*b if k==4 else p if k==2 else d",
+        "index": 5,
+        "submitted_s": 74.74434462499994,
+        "value": 994588
+      }
+    ],
+    "valid": 8
+  },
+  "75be2d1d936b": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 800300
+      }
+    ],
+    "valid": 0
+  },
+  "79e0dd4f5887": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 800300
+      }
+    ],
+    "valid": 0
+  },
+  "847407a07518": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 653276
+      },
+      {
+        "expression": "w if k==n else b if k>=5 else d",
+        "index": 1,
+        "submitted_s": 21.81479916600074,
+        "value": 929700
+      },
+      {
+        "expression": "w if k==n else b if k==6 else 16*b+d if k==5 else d",
+        "index": 2,
+        "submitted_s": 37.11208058300144,
+        "value": 944150
+      },
+      {
+        "expression": "w if k==n else b if k==6 else d+8*b+3*s if k>=4 else d",
+        "index": 7,
+        "submitted_s": 103.23338737500126,
+        "value": 962984
+      }
+    ],
+    "valid": 8
+  },
+  "84e075542d57": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 653276
+      },
+      {
+        "expression": "d if k<5 else b if k<n else w",
+        "index": 1,
+        "submitted_s": 44.93309104100081,
+        "value": 929700
+      },
+      {
+        "expression": "d if k<5 else 12*b+s+d if k==5 else b if k<n else w",
+        "index": 3,
+        "submitted_s": 85.45681479099949,
+        "value": 944150
+      },
+      {
+        "expression": "d if k<4 else d+12*b+2*s if k==4 else d+12*b+s if k==5 else b if k<n else w",
+        "index": 5,
+        "submitted_s": 176.0606630830007,
+        "value": 955510
+      },
+      {
+        "expression": "d if k<4 else d+12*b+2*s if k==4 else d+12*b+s+max(0,d*d*d//max(q,1)-28*u) if k==5 else b if k<n else w",
+        "index": 8,
+        "submitted_s": 646.2005858749999,
+        "value": 972372
+      }
+    ],
+    "valid": 8
+  },
+  "8c03677d2a57": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 800300
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else d",
+        "index": 1,
+        "submitted_s": 27.730770541998936,
+        "value": 966842
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else d+2*b if k==n-2 else d",
+        "index": 3,
+        "submitted_s": 40.10913462499957,
+        "value": 987998
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else d+2*b if k==n-2 else p if k==2 else d",
+        "index": 4,
+        "submitted_s": 120.46377791699888,
+        "value": 994588
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else d+b if k==n-2 else d*d*d*d//(10*r*r+u+1) if k==3 else 1000000*p+10*q-d if k==2 else d",
+        "index": 8,
+        "submitted_s": 652.4968711250003,
+        "value": 1000000
+      }
+    ],
+    "valid": 8
+  },
+  "8ffcb34b01e3": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 653276
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else d",
+        "index": 1,
+        "submitted_s": 27.46635966699978,
+        "value": 910784
+      },
+      {
+        "expression": "w if k==n else b if k==n-1 else d+3*b+s if k==5 else d",
+        "index": 2,
+        "submitted_s": 41.25676954199844,
+        "value": 944150
+      },
+      {
+        "expression": "w if k==n else b if k==6 else d+3*b+s if k==5 else d+12*b+3*s if k==4 else d",
+        "index": 3,
+        "submitted_s": 73.16277474999879,
+        "value": 955510
+      },
+      {
+        "expression": "w if k==n else b if k==6 else d+3*b+s-2*q//max(1,d) if k==5 else d+12*b+3*s if k==4 else d",
+        "index": 4,
+        "submitted_s": 110.05674329199974,
+        "value": 972372
+      },
+      {
+        "expression": "w if k==n else b if k==6 else d+3*b+s+max(0,13*w-b)-2*q//max(1,d) if k==5 else d+12*b+3*s if k==4 else d",
+        "index": 7,
+        "submitted_s": 408.56989758300006,
+        "value": 985850
+      },
+      {
+        "expression": "w if k==n else b if k==6 else d+(2*b+s+max(b,13*w)-2*q//max(1,d) if k==5 else 3*(4*b+s) if k==4 else min(5*d//8,max(0,3*(p//max(1,r)-d))) if k==2 else 0)",
+        "index": 8,
+        "submitted_s": 871.6865840829996,
+        "value": 992600
+      }
+    ],
+    "valid": 8
+  },
+  "926212262759": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 653276
+      },
+      {
+        "expression": "d if k<6 else b if k==6 else w",
+        "index": 1,
+        "submitted_s": 18.371778875000018,
+        "value": 910784
+      },
+      {
+        "expression": "d if k<5 else d+10*b if k==5 else b if k==6 else w",
+        "index": 2,
+        "submitted_s": 42.75040258300032,
+        "value": 944150
+      }
+    ],
+    "valid": 8
+  },
+  "ab98fd5526b0": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 800300
+      },
+      {
+        "expression": "d if k<5 else b+w*(k-5)",
+        "index": 1,
+        "submitted_s": 52.73291249999966,
+        "value": 966842
+      },
+      {
+        "expression": "d if k<4 else d+4*b if k==4 else b+w*(k-5)",
+        "index": 2,
+        "submitted_s": 96.15644054199947,
+        "value": 987998
+      },
+      {
+        "expression": "p if k<3 else d if k==3 else d+4*b if k==4 else b+w*(k-5)",
+        "index": 4,
+        "submitted_s": 186.5054535420004,
+        "value": 994588
+      }
+    ],
+    "valid": 8
+  },
+  "c0f2bd664df3": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 653276
+      },
+      {
+        "expression": "d if k<5 else d+10*b+s if k==5 else b if k==6 else w",
+        "index": 1,
+        "submitted_s": 27.297675082999376,
+        "value": 944150
+      },
+      {
+        "expression": "d if k<4 else d+20*b+2*s if k==4 else d+10*b+s if k==5 else b if k==6 else w",
+        "index": 3,
+        "submitted_s": 61.040522374999455,
+        "value": 955510
+      },
+      {
+        "expression": "d if k<4 else d+20*b+2*s if k==4 else 8*d+30*b+10*s-15*q//max(1,d) if k==5 else b if k==6 else w",
+        "index": 7,
+        "submitted_s": 153.11310608299937,
+        "value": 972372
+      }
+    ],
+    "valid": 8
+  },
+  "c291e5de5319": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 800300
+      },
+      {
+        "expression": "d if k<5 else b+w*(k-5)",
+        "index": 1,
+        "submitted_s": 115.25837349999983,
+        "value": 966842
+      },
+      {
+        "expression": "d if k<4 else d+b if k==4 else b+(k-5)*w",
+        "index": 3,
+        "submitted_s": 262.75654937499985,
+        "value": 987998
+      },
+      {
+        "expression": "p*1000000+d if k<3 else d if k==3 else d+b if k==4 else b+(k-5)*w",
+        "index": 8,
+        "submitted_s": 517.3292687500007,
+        "value": 994588
+      }
+    ],
+    "valid": 8
+  },
+  "c3b252071376": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 800300
+      },
+      {
+        "expression": "d if k<5 else b if k==5 else w",
+        "index": 1,
+        "submitted_s": 249.44611387499936,
+        "value": 966842
+      },
+      {
+        "expression": "d if k<4 else d+b if k==4 else b if k<n else w",
+        "index": 3,
+        "submitted_s": 393.6017937919996,
+        "value": 987998
+      },
+      {
+        "expression": "p if k<3 else d if k==3 else d+b if k==4 else b if k<n else w",
+        "index": 5,
+        "submitted_s": 512.0436562919995,
+        "value": 994588
+      }
+    ],
+    "valid": 8
+  },
+  "eabc3fab52c1": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 653276
+      },
+      {
+        "expression": "d if k<6 else b if k==6 else w",
+        "index": 1,
+        "submitted_s": 12.85817120899992,
+        "value": 910784
+      },
+      {
+        "expression": "d if k<5 else 1000000*b+d if k==5 else b+w*0 if k==6 else w",
+        "index": 2,
+        "submitted_s": 24.716411083998537,
+        "value": 944150
+      },
+      {
+        "expression": "d if k<4 else d+10*b+2*s if k==4 else 1000000*b+d if k==5 else b if k==6 else w",
+        "index": 4,
+        "submitted_s": 46.388541749998694,
+        "value": 955510
+      }
+    ],
+    "valid": 8
+  },
+  "f8751aa2e14d": {
+    "public_incumbents": [
+      {
+        "expression": "d",
+        "index": 0,
+        "submitted_s": 0,
+        "value": 653276
+      },
+      {
+        "expression": "w if k==n else (b if k>=5 else d)",
+        "index": 1,
+        "submitted_s": 25.221016290999614,
+        "value": 929700
+      },
+      {
+        "expression": "w if k==n else (b if k>=5 else (d+16*b if k==4 else d))",
+        "index": 3,
+        "submitted_s": 68.95155054099996,
+        "value": 934323
+      },
+      {
+        "expression": "w if k==n else (b if k==6 else (d+3*s+32*b if k==5 else (d+16*b if k==4 else (1000000*p+d if k==2 else d))))",
+        "index": 7,
+        "submitted_s": 145.21448504099862,
+        "value": 948307
+      },
+      {
+        "expression": "w if k==n else (b if k==6 else (d+3*s+32*b if k==5 else (d+16*b if k==4 else d)))",
+        "index": 8,
+        "submitted_s": 158.96471183299946,
+        "value": 962984
+      }
+    ],
+    "valid": 8
+  }
+}
