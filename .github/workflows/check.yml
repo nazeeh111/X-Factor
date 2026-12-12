@@ -76,6 +76,11 @@ jobs:
           python3 -B -S evaluation/retest/score.py "$RUNNER_TEMP/correction.jsonl"
       - name: Rebuild both cube searches, the thermal proof and both scheduling checks
         run: python3 -B -S evaluation/frontiers/replay.py --full
+      - name: Verify the sharp heating cutoff and the independent local calculations
+        run: |
+          python3 -B -S evaluation/frontiers/power/verify.py --both
+          python3 -B -S evaluation/frontiers/power/review/check_contact.py
+          python3 -B -S evaluation/frontiers/power/review/hessian.py
       - name: Recheck every archived discovery proof and both transfer stages
         run: python3 -B -S evaluation/discovery-and-transfer/replay.py --timeout 900
   replay:

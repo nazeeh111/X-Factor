@@ -10,6 +10,10 @@ The three investigations below began from the public X Factor research archive. 
 
 The [open continuations](continuations/README.md) start from these findings. Their [pre-trial reviews](continuations/review/README.md) examine which new claims would change the known bounds.
 
+## Work outside the timed comparison
+
+For the specified physical rounding region, the [power-divergence threshold](power/README.md) is near **208.564336067119**. The proof locates the unique equality, gives the greatest guaranteed integer power and checks a reversal at 209. [Mathematical review](power/review/mathematics.md) · [Interval audit](power/review/numerics.md).
+
 ## Replay
 
 Use a POSIX environment with Python 3.10+ and a C++17 compiler named `c++` that supports unsigned 128-bit integers. No model, network, commercial solver or precompiled binary is needed. Run from the repository root.
