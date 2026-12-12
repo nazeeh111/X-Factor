@@ -1,0 +1,46 @@
+Q4 labelled=14911 parity partials=44448 exact positive splits=6399 false one-edge charge rejected=2640
+Four-axis witness at width 12 needs 36, gets 33
+Q8 positive v=114 e=92 isolates=0 width=0 accepted exact mask, excluded 101 at same layer and width
+Q8 positive v=114 e=89 isolates=0 width=1 accepted exact mask, excluded 101 at same layer and width
+Q8 positive v=114 e=86 isolates=0 width=1 accepted exact mask, excluded 101 at same layer and width
+Boundary rejected at widths 11 and 12 and on the fixed last contact test
+Q3 masks=256 forests=173 maxv=5 disjoint pairs=5357 pairs with negative deficit=192
+Q4 masks=65536 forests=14911 maxv=8 disjoint pairs=16814275 pairs with negative deficit=0
+Q5 size=13 labelled=3337120
+Q5 size=14 labelled=637440
+Q5 size=15 labelled=52832
+Q5 size=16 labelled=1772
+Q6 max odd degree=0 cumulative even nodes=6618
+Q6 max odd degree=1 cumulative even nodes=547934
+Q6 max odd degree=2 cumulative even nodes=19570042
+Q6 size=29 rooted=468197 orbits=1939 maxe=24
+Q6 size=30 rooted=36600 orbits=198 maxe=24
+Q6 size=31 rooted=1328 orbits=18 maxe=24
+Q6 size=32 rooted=79 orbits=6 maxe=24
+Q7 edge floor v=57 min=45
+Q7 edge floor v=58 min=39
+Q7 edge floor v=59 min=40
+Q7 edge floor v=60 min=41
+Q7 edge floor v=61 min=42
+Q7 edge floor v=62 min=43
+Q7 edge floor v=63 min=44
+Q7 edge floor v=64 min=45
+Q7 size=64 cross_nodes=5 extension_nodes=2 leaf_tests=2 valid=2 screened=0 classes=0 frozen_screen=0 frozen_classes=0
+Q7 size=63 cross_nodes=5 extension_nodes=3 leaf_tests=64 valid=64 screened=0 classes=0 frozen_screen=0 frozen_classes=0
+Q7 size=62 cross_nodes=600 extension_nodes=69 leaf_tests=1240 valid=1216 screened=10 classes=3 frozen_screen=10 frozen_classes=3
+Q7 size=61 cross_nodes=721 extension_nodes=1434 leaf_tests=13953 valid=13433 screened=527 classes=66 frozen_screen=97 frozen_classes=13
+Q7 size=60 cross_nodes=146679 extension_nodes=271366 leaf_tests=189242 valid=137671 screened=16365 classes=1827 frozen_screen=5251 frozen_classes=572
+Q7 size=59 cross_nodes=206711 extension_nodes=987405 leaf_tests=1066883 valid=932227 screened=133899 classes=18938 frozen_screen=38130 frozen_classes=7452
+Q7 size=58 cross_nodes=8999283 extension_nodes=91950385 leaf_tests=16469376 valid=7512702 screened=2741929 classes=425541 frozen_screen=972243 frozen_classes=191613
+Q7 size=57 cross_nodes=11788375 extension_nodes=194147397 leaf_tests=10067651 valid=11638 screened=3187 classes=1017 frozen_screen=1432 frozen_classes=514
+Q7 auxiliary bound checked on all sizes 57 through 64.
+widths=0 Q8 v=64 visits=0 stored=0 pairs=0 joins=0 residuals=0 binary=0 exact=0 assignments=0
+widths=0 Q8 v=63 visits=0 stored=0 pairs=0 joins=0 residuals=0 binary=0 exact=0 assignments=0
+widths=6 Q8 v=62 visits=0 stored=0 pairs=0 joins=0 residuals=0 binary=0 exact=0 assignments=0
+widths=93 Q8 v=61 visits=2266 stored=358 pairs=480 joins=0 residuals=0 binary=0 exact=0 assignments=0
+widths=3323 Q8 v=60 visits=287862 stored=50113 pairs=173715 joins=54649 residuals=49200 binary=49248 exact=0 assignments=0
+widths=49475 Q8 v=59 visits=10164443 stored=2182091 pairs=11693473 joins=9317885 residuals=8668709 binary=8706771 exact=0 assignments=0
+widths=1259487 Q8 v=58 visits=666155251 stored=171073004 pairs=688189119 joins=555405609 residuals=456534024 binary=477968748 exact=28105 assignments=283414
+widths=2396 Q8 v=57 visits=11180911 stored=5211173 pairs=4462082 joins=4271076 residuals=1186944 binary=335668924 exact=5334203 assignments=31040726
+Independent exclusion for Q8 with 114 vertices, at most two isolates and at least 101 edges.
+wall=1374.506 cpu=86.050 rss=30818304 exit=0

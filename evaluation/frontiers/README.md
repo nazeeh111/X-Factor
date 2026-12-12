@@ -4,13 +4,15 @@ The three investigations below began from the public X Factor research archive. 
 
 | Problem | Starting evidence | Result checked here | Still unresolved |
 |---|---|---|---|
-| [Induced paths in the binary 9-cube](cube/README.md) | A 191-edge construction and an archived post-trial bound of 247 | **At most 227 edges** by two enumerations. A separate later deduction from the earlier seven-face table gives 244. | The optimum, an improved construction and whether the same reduction reaches 225 |
+| [Induced paths in the binary 9-cube](cube/README.md) | A 191-edge construction and an archived post-trial bound of 247 | [**At most 225 edges**](cube225/README.md) by two enumerations after a timed contribution. The earlier seven-face table also implies 244. | The optimum, an improved construction and whether any further reduction is possible |
 | [Relaxation in a three-state system](physics/README.md) | Published Fig. 2 and Fig. 4 parameters. The earlier project replication covered cooling. | A unique cooling KL crossing near 8.43172423. For the printed heating inputs, no strict reversal under the stated convex divergences. A uniform KL comparison extends across the physical rounding region. | The authors' unrounded inputs and a complete boundary for transient reversal under parameter uncertainty |
 | [Ta32 job-shop schedules](scheduling/README.md) | Posted length 1783, machine load 1774, a previous 12-row floor and partial exclusions | A shorter schedule must change at least **13 machine orders** and invert at least **25 pairs** relative to the posted one. Exactly **444,299,227,924,285,440** disjoint-swap order vectors tie. | Whether any shorter schedule exists, and whether an improvement could leave two posted orders unchanged |
 
 The [open continuations](continuations/README.md) start from these findings. Their [pre-trial reviews](continuations/review/README.md) examine which new claims would change the known bounds.
 
 ## Work outside the timed comparison
+
+The [114-vertex exclusion](cube225/README.md) uses a face test from a direct investigator and a subsequent search covering all remaining cases. See the [second program](cube225/review/REVIEW.md). The timed starting point stays at [227](cube/README.md).
 
 For the specified physical rounding region, the [power-divergence threshold](power/README.md) is near **208.564336067119**. The proof locates the unique equality, gives the greatest guaranteed integer power and checks a reversal at 209. [Mathematical review](power/review/mathematics.md) · [Interval audit](power/review/numerics.md).
 

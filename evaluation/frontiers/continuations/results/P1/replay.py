@@ -27,6 +27,7 @@ def run(folder,args,*,bounded=False):
             raise ArithmeticError("Expected the completed upper subregion and the recorded cutoff")
     else:
         r.check_returncode()
+    return r.stdout
 
 
 def one(n):
@@ -45,13 +46,17 @@ def one(n):
         for index,(src,opts,params) in enumerate(programs.get(n,[])):
             binfile=p/(src+str(index)+'.bin')
             run(p,['c++','-O3','-std=c++17','-fno-fast-math','-ffp-contract=off',*opts,'evidence/'+src+'.cpp','-o',binfile.name])
-            run(p,['./'+binfile.name,*params],bounded=n=='08' and params==['200000'])
+            log = run(p,['./'+binfile.name,*params],bounded=n=='08' and params==['200000'])
+            if n == '08' and params == ['30000000']:
+                for region in (1, 0):
+                    if not any(s.startswith(f"region {region} nodes ") for s in log.splitlines()):
+                        raise ArithmeticError(f"Missing completion of region {region}")
 sources={'01':'affine.hpp cover.cpp reversal.py sharp.py'.split(),'02':'scalars.py witness.py'.split(),'03':'bounds.hpp prove.cpp witness.py'.split()}
 programs={'01':[('cover',['-DPART=0'],[]),('cover',[],[])],'03':[('prove',[],[])]}
 sources.update({'04':['cover.cpp','witness.py'],'05':['witness.py'],'06':['witness.py','refined.py'],'07':['witness.py'],'09':['affine.hpp','cover.cpp','reversal.py'],'11':['witness.py']})
 programs.update({'04':[('cover',['-O1'],[])],'09':[('cover',[],[])]})
 sources.update({'08':'box.hpp cover.cpp scalars.py witness.py'.split(),'10':'core.hpp plane.hpp scalars.py verify.cpp witness.py'.split()})
-programs.update({'08':[('cover',[],['200000'])],'10':[('verify',['-O1'],[])]})
+programs.update({'08':[('cover',[],['200000']),('cover',[],['30000000'])],'10':[('verify',['-O1'],[])]})
 sources.update({'12':['lower.py','witness.py'],'14':['scalars.py','witness.py'],'16':['uniform.cpp','witness.py']})
 programs.update({'16':[('uniform',[],[])]})
 sources['13']=['cover.cpp','refined.py','witness.py']

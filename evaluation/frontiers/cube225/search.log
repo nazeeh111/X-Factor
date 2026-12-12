@@ -1,0 +1,27 @@
+Q5  v=13  labelled=3337120
+Q5  v=14  labelled=637440
+Q5  v=15  labelled=52832
+Q5  v=16  labelled=1772
+Q6  v=29  joins=164511  orbits=1939  max edges=24
+Q6  v=30  joins=20757  orbits=198  max edges=24
+Q6  v=31  joins=1632  orbits=18  max edges=24
+Q6  v=32  joins=102  orbits=6  max edges=24
+Q7  v=64  candidates=0  orbits=0
+Q7  v=63  candidates=0  orbits=0
+Q7  v=62  candidates=10  orbits=3
+Q7  v=61  candidates=97  orbits=13
+Q7  v=60  candidates=5251  orbits=572
+Q7  v=59  candidates=38130  orbits=7452
+Q7  v=58  candidates=972243  orbits=191613
+Q7  v=57  candidates=1432  orbits=514
+Q8 crossing controls passed.
+Q8 vA=64 widths=0 subsets=0 joins=0 independent=0 residual=0 free=0 possible=0
+Q8 vA=63 widths=0 subsets=0 joins=0 independent=0 residual=0 free=0 possible=0
+Q8 vA=62 widths=0 subsets=0 joins=0 independent=0 residual=0 free=0 possible=0
+Q8 vA=61 widths=3 subsets=436 joins=6 independent=6 residual=6 free=0 possible=0
+Q8 vA=60 widths=409 subsets=55247 joins=4586 independent=4586 residual=4538 free=0 possible=0
+Q8 vA=59 widths=12783 subsets=4207666 joins=490189 independent=489366 residual=490272 free=0 possible=0
+Q8 vA=58 widths=338319 subsets=254821112 joins=24181495 independent=23992302 residual=24095329 free=0 possible=0
+Q8 vA=57 widths=955 subsets=3276799 joins=109194 independent=107949 residual=271854 free=5872 possible=0
+Verified: an induced Q8 linear forest on 114 vertices with <=2 isolates has at most 100 edges.
+.validation/cube225/final  39.90s user 1.50s system 2% cpu 27:26.03 total

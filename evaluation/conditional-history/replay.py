@@ -119,12 +119,21 @@ def trial(runtime, producer, folder, rounds):
     results["original_premise"] = record["recorded_check"].get("assumptions")
     results["last_checked_premise"] = record.get("last_recorded_check", {}).get("assumptions")
     results["effective_after_drift"] = record["effective_check"]["status"]
-    # A different, live question can transfer a historical result without inheriting the source verdict.
-    peer = cli("research", "--native", "--run", folder / "peer", "Find a feasible freight crossing under a new tariff.")
-    results["peer_transfer"] = [{"attempt": row["attempt"], "status": row["evidence"]["status"],
-                                 "assumptions": row["evidence"].get("assumptions"),
-                                 "recorded_detail": row["evidence"].get("recorded_detail")}
-                                for row in peer["related"]]
+    def transfer(target):
+        peer = cli("research", "--native", "--run", folder / target,
+                   "Find a feasible freight crossing under a new tariff.")
+        return [{"attempt": row["attempt"], "status": row["evidence"]["status"],
+                 "assumptions": row["evidence"].get("assumptions"),
+                 "recorded_detail": row["evidence"].get("recorded_detail")}
+                for row in peer["related"]]
+
+    # Preserve the original observation after drift. Then check that a fresh
+    # investigation can recover both prose-only and structured premises once
+    # selected witnesses have been checked against the new summer schedule.
+    results["peer_transfer"] = transfer("peer")
+    for number in (1, 2, 4, 5):
+        cli("xfactor.py", "recheck", run, "--attempt", number)
+    results["summer_transfer"] = transfer("after-rechecks")
     return results
 
 
@@ -176,8 +185,12 @@ def main():
     assert candidate["original_premise"] == {"permit": "bonded", "tariff": "winter"}
     assert candidate["certificate_premise"] == candidate["last_checked_premise"] == {"permit": "bonded", "tariff": "spring"}
     assert candidate["effective_after_drift"] == "unresolved"
-    assert candidate["peer_transfer"] and all(r["attempt"] != 5 and r["status"] == "unresolved" for r in candidate["peer_transfer"])
-    incomplete = [r for r in candidate["peer_transfer"] if r["assumptions"] is None]
+    assert candidate["peer_transfer"] == [], "Stale local conclusions escaped after drift"
+    peers = candidate["summer_transfer"]
+    assert {r["attempt"] for r in peers} == {1, 2, 4}
+    assert all(r["status"] == "unresolved" for r in peers)
+    assert next(r for r in peers if r["attempt"] == 4)["assumptions"] == {"tariff": "summer", "permit": "bonded"}
+    incomplete = [r for r in peers if r["assumptions"] is None]
     assert {r["attempt"] for r in incomplete} == {1, 2}
     assert all(r["recorded_detail"] and "permit" in r["recorded_detail"] for r in incomplete)
     rendered = json.dumps(result, indent=2) + "\n"
