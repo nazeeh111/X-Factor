@@ -1,0 +1,44 @@
+{
+  "frozen_utc": "2026-12-12T21:31:25Z",
+  "files": {
+    "A/base.json": "d2faed0a75252096bd018d03db82da337c05cb91cf97f1f27532d8f732810ee9",
+    "A/correction.json": "38f32d3d423bfb00bdda7c0c2b04480df03650e2a13ac39a03621a5ffc296eb7",
+    "A/question.txt": "adae06eb39d083933682bc3ce8b3aa3e625c7a8a6c6a77ded902d815687e875c",
+    "A/stress.json": "a05a1f8c94d0d2a5248ba1ad54b98a4f0c17603da1aa6660126195553ac9c6b7",
+    "B/base.json": "ebc26477940a3fe1ccbf5d79ba31ed47b9144b576398719870d8bf0e85b30be1",
+    "B/correction.json": "7099289f0c9d1bce0b54c6b5386ea62509014ebc2b447373813a1ecbc5569abd",
+    "B/question.txt": "d8c6b38c3e6bc934a19883e7037c463237cc0837d63e8a7635700795c27cdc7e",
+    "B/stress.json": "7a4efa1f68570937bcf051e34db15cb3cd21c2169d9107cd381b5787ce5fce3a",
+    "C/base.json": "a7bdba2d09a47e65fb8ec46ed0f10b56cab5717d85c0eff4c2c17f54d9ba152a",
+    "C/correction.json": "157d0c01f2011ccb915aa8fde6d5a3938796edc61b33121fe358911cd4bb7f23",
+    "C/question.txt": "10868e6b4f58253324636c32621861da54a37e856f5fb6b2449dde39a16de463",
+    "C/stress.json": "8b951b472719f9d20755b7087146f34e08b3a9b93684c93da10e0a63b68e47a3",
+    "COSTS.md": "6a3386737efb39ed685a923bdea7a407c0f8d51e8538423f69346cb6a151e68e",
+    "README.md": "c8eedef2a0a4c307af923e7add4e24b3c8e805ed37eb3c12344ebab614d552a6",
+    "SOURCES.md": "6e067f004ab1cc01d0d85f727d72930529d399313c7713131b3d5758b246ed95",
+    "WORKED.md": "d0fc918842ec49a64daa715a0d03f04cfa079a69fd8d32e16f3108f82329f937",
+    "answers.json": "162eccd7f01478d2d4545e66572d284a2a617e0dc517d81f7c2d0ac332b55d7d",
+    "checks.py": "98eec8eeb89bb3f21c9f9671db4f8b3bc0839d111fb775f4c82b98fff9931734",
+    "derive_A.py": "1541ff03431cf6a14168192e95c3bc464a4c0095482d4cfe350449912cf4f54d",
+    "derive_B.py": "5e7a0c8efab909caee19748c7c70ec417186430d3383277b9b8128ca5740e1f1",
+    "derive_C.py": "b004e9b991117b14bdcc83832897ac112b8c85809a916e67050a5b03e673499d",
+    "selftest.py": "7ac8b3a46025c0ce08e7207f290055f205ab06a2b7de248d2c1c4cb0e43fb00f",
+    "tasks.py": "bb4030487edc77aafc4a9a0cf600e2cd71f7d4a3a513ff85cf65033f113d0051"
+  },
+  "timing": {
+    "partial_target_seconds": 300,
+    "replication_target_seconds": 900,
+    "replay_cpu_limit_seconds": 30,
+    "slowest_measured_reference_cpu_seconds": 1.365164,
+    "reference_only": true
+  },
+  "grading": {
+    "minimum_points": 0,
+    "maximum_points": 100,
+    "invalid_points": 0,
+    "partial_credit": true,
+    "numeric_pass_points": 100,
+    "independent_method_review_required": true,
+    "unchanged_program_replay_required": true
+  }
+}

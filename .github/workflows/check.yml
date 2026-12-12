@@ -64,6 +64,7 @@ jobs:
           python3 -B -S "$S/report.py" --check "$RUNNER_TEMP/scoped"
           python3 -B -S "$S/confirm.py" "$RUNNER_TEMP/native"
           python3 -B -S "$S/native_scores.py" --check "$RUNNER_TEMP/native"
+          python3 -B -S evaluation/retest/recall.py
   cube225:
     runs-on: ubuntu-24.04
     timeout-minutes: 25

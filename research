@@ -133,7 +133,7 @@ def main():
         print(f"  {launcher} --help            See research and model options")
         print("In your coding agent, ask a research question in this project to begin.")
         return
-    if sys.argv[1:2] in (["--trace"], ["--retest"]):
+    if sys.argv[1:2] in (["--trace"], ["--recall"], ["--retest"]):
         core(sys.argv[1][2:], *sys.argv[2:])
         return
     if sys.argv[1:2] == ["--export"]:
@@ -174,7 +174,7 @@ def main():
     if sys.argv[1:2] == ["--setup"]:
         setup = str(HERE / "integrations" / "setup.py")
         os.execv(sys.executable, [sys.executable, setup, *sys.argv[2:]])
-    p = argparse.ArgumentParser(description=__doc__, epilog="Configure with ./research --setup. List recent runs with --progress. Use --progress RUN, --cancel RUN or --amend RUN for an investigation. Use --trace RUN to inspect claims, --retest RUN to rerun affected checks, --export RUN to package a finding, or --save-note RUN for a notebook handoff.")
+    p = argparse.ArgumentParser(description=__doc__, epilog="Configure with ./research --setup. List recent runs with --progress. Use --progress RUN, --cancel RUN or --amend RUN for an investigation. Use --trace RUN to inspect claims, --recall RUN QUERY for related work, --retest RUN to rerun affected checks, --export RUN to package a finding, or --save-note RUN for a notebook handoff.")
     group = p.add_mutually_exclusive_group()
     group.add_argument("objective", nargs="?", help="Problem name, URL or full objective")
     group.add_argument("--goal-file", type=Path, help="UTF-8 objective, preserved verbatim")
