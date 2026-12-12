@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 
 import bench
+import integrity
 import outcome
 import training
 from report import aggregate
@@ -29,6 +30,7 @@ def read(path):
 
 def validate(receipts):
     require([x["plan"] for x in receipts] == bench.matrix(), "Every scheduled trial is required")
+    pins = bench.verify()
     for row in receipts:
         plan = row["plan"]
         require(row["state"] == "sealed" and row["inference_tokens"] is None, "Unknown receipt")
@@ -48,11 +50,8 @@ def validate(receipts):
             require(math.isfinite(v) and v >= 0, "Unmeasured cost")
         if stop != "no_start":
             require(row["utc_ns"] > 0, "Missing opening clock")
-        for name in ("ask.py", "priority.py", "training.py", "panels.py", "training.json"):
-            require(row["materials"].get(name) == digest((HERE/name).read_bytes()), "Wrong inputs")
-        spec = f"Task {plan['task']}. L = {training.TASKS[plan['task']]}.\n\n"
-        task = spec.encode() + (HERE/"question.txt").read_bytes()
-        require(row["materials"]["task.txt"] == digest(task), "Different participant question")
+        integrity.inventory(row, pins)
+        integrity.timeline(row)
         last = 0
         for n, rec in enumerate(row["feedback"]):
             require(rec["index"] == n and last <= rec["time"], "Disordered feedback")
@@ -97,8 +96,17 @@ def population_seed(raw, pins):
 
 def replay(folder, *, generate=False):
     pins = bench.verify()
+    if folder.resolve() == (HERE / "results").resolve():
+        # Bind the released comparison to the commit made before disclosing the seed.
+        for name, value in {
+            "receipts.json": "337805955b47ca627e7f8a1ccdb81b27888964f57f8dca31d14697d5b565c555",
+            "decisions.json": "c6bcd43780a273f02cec4f789a02e689468391a43611df8802399f74c6047e16",
+        }.items():
+            require(digest((folder / name).read_bytes()) == value, f"Pre-disclosure file changed: {name}")
     rows, choices, expressions = select(folder)
     print("Public selection verified for all", len(rows), "trials", flush=True)
+    if folder.resolve() == (HERE / "results").resolve() or (folder / "feedback.jsonl.gz").exists():
+        integrity.console(folder, rows)
     seed = population_seed((folder/"seed.txt").read_bytes(), pins)
     result = evaluate(rows, choices, expressions, seed)
     target = folder/"scores.json"
