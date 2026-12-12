@@ -462,8 +462,16 @@ def equipped_configuration(path, state):
     return config, cwd
 
 
+def reconfigures(state, config, cwd):
+    # Re-adopting an explicitly objective-scoped checker after a concern is a
+    # substantive change: inherited results were restricted to a subclaim.
+    reopened = state.get("completion_review", {}).get("revision") == len(state.get("configuration_history", []))
+    return (not same_json(config, state["config"]) or cwd != state["cwd"]
+            or (reopened and config.get("verifier_scope") == "objective"))
+
+
 def equip(root, state, config, cwd):
-    if same_json(config, state["config"]) and cwd == state["cwd"]:
+    if not reconfigures(state, config, cwd):
         return
     old = dict(config=state["config"], cwd=state["cwd"], attempts=len(state["history"]), changed=time.time())
     if "preflight" in state:
@@ -2389,7 +2397,7 @@ def run_command(args, *, return_external_decision=False):
         elif args.cmd == "equip":
             cfg, cwd = equipped_configuration(args.config, state)
             if args.next:
-                if not same_json(cfg, state["config"]) or cwd != state["cwd"]:
+                if reconfigures(state, cfg, cwd):
                     argv = cfg.get("verifier")
                     if argv is not None and (not isinstance(argv, list) or not all(isinstance(arg, str) for arg in argv)
                                              or (argv and not argv[0])):
@@ -2401,12 +2409,10 @@ def run_command(args, *, return_external_decision=False):
             equip(root, state, cfg, cwd)
         elif args.cmd == "recheck":
             cfg, cwd = equipped_configuration(args.config, state) if args.config else (state["config"], state["cwd"])
-            replacing = args.config is not None and (
-                not same_json(cfg, state["config"]) or cwd != state["cwd"]
-            )
+            replacing = args.config is not None and reconfigures(state, cfg, cwd)
             if not state["history"] or not cfg.get("verifier"):
                 raise ValueError("recheck requires a recorded candidate and configured verifier")
-            if checkpoint.exists() or (state["pending"] and args.attempt is None and not replacing):
+            if checkpoint.exists() or (state["pending"] and args.attempt is None and args.config is None):
                 raise ValueError("finish the outstanding request before rechecking")
             number = len(state["history"]) if args.attempt is None else args.attempt
             if not 1 <= number <= len(state["history"]):

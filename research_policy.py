@@ -122,8 +122,16 @@ def current(state):
             pathway = dict(recorded["pathway"], attempt=index)
         if "novelty_review" in recorded:
             pending_novelty = recorded["novelty_review"]
-        if "assessment" in recorded and not user_context.affects(state, index):
+        if "assessment" in recorded:
             check = dict(recorded["assessment"], attempt=index)
+            if user_context.affects(state, index):
+                # Withdraw the disputed comparison, retaining bibliographic history
+                # so a correction alone never forces another paid intake round.
+                check["later_researcher_context"] = True
+                check.pop("prior_bounds", None)
+                check.pop("comparison", None)
+                if check["phase"] == "novelty":
+                    continue
             if check["phase"] == "intake":
                 intake = check
             else:
@@ -173,7 +181,7 @@ def describe_pathway(state, packet, pathway):
             " and test a small case where the predictions differ. If the probe fails, drop it; if it works,"
             " check which part transfers to the original problem."
         )
-    if state["history"] or pathway["mode"] == "moonshot":
+    if state["history"] or pathway["mode"] == "moonshot" or any(k in state["config"] for k in ("model", "prompt_model")):
         packet["instructions"] += (
             " Optional pathway_change takes to, trigger, rationale, next_test, evidence (attempts or assessed URLs)."
             " Use structural_bottleneck or frontier_scale for moonshot, falsifiable_subclaim or probe_refuted for focused."

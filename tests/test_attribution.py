@@ -71,3 +71,23 @@ class Attribution(unittest.TestCase):
                            ("metric", dict(self.prior["metric"], value=True)), ("assumptions", "all")):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 research_policy.assessment(dict(self.assessment, prior_bounds=[dict(self.prior, **{key:value})]))
+
+    def test_exact_implication_outweighs_a_looser_numeric_baseline(self):
+        earlier = deepcopy(self.assessment)
+        earlier["prior_bounds"][0]["metric"]["value"] = 255
+        later = dict(self.assessment,phase="novelty",candidate=self.check["verified_claim"],
+                     comparison=dict(source=1,locator="Theorem 2",published_result="uniform bound",
+                                     relation="implies_candidate",reasoning="Take the three-state case."))
+        del later["prior_bounds"]
+        def entry(report):
+            return {"research":{"assessment":research_policy.assessment(report)}}
+        state = dict(history=[entry(earlier),entry(later)])
+        result = attribution.for_finding(state,self.check,1)
+        self.assertEqual(result["relation"], "reported_prior_implication")
+        self.assertEqual(result["phase"], "later_review")
+        self.assertEqual(result["signed_gain"], "5")
+        self.assertEqual(result["priority"], "unestablished")
+        state["user_context"]=[dict(applies_to_attempt=2,after_attempt=2)]
+        self.assertEqual(attribution.for_finding(state,self.check,1)["relation"], "candidate_improvement")
+        state["history"][0]["research"]["assessment"]["stale_sources"] = [self.assessment["sources"][0]["url"]]
+        self.assertEqual(attribution.for_finding(state,self.check,1)["relation"], "refresh_required")

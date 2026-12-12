@@ -263,3 +263,31 @@ class Lineage(unittest.TestCase):
         trace = self.call(CLI,"--retest",self.run)
         self.assertEqual(trace["rechecked"],[1])
         self.assertEqual(trace["findings"][0]["state"],"unresolved")
+
+    def test_strong_prior_survives_weaker_intake_and_later_dispute(self):
+        def assessment(value):
+            return dict(phase="intake",scope="Calibration tests",coverage={
+                k:dict(status="checked",detail="table") for k in ("literature","status","overlap")},
+                sources=[dict(title="Channel bound",url=f"https://example.org/{value}?private=omit",
+                              observation="Table reference",version="v1",accessed_on=date.today().isoformat())],
+                prior_bounds=[dict(source=1,locator="Table 1",derivation="Sum all channel estimates.",
+                    assumptions=["metres"],metric=dict(name="cost",scope="all cases",direction="min",value=value))])
+        settings = json.loads((self.d/"settings.json").read_bytes())
+        (self.d/"live.json").write_text(json.dumps(dict(settings,live_research=True)))
+        self.request = self.call(ENGINE,"equip",self.run,"--config","live.json","--next")
+        self.submit("a",fields={"research_check":assessment(255)})
+        self.assertEqual(self.call(ENGINE,"status",self.run)["prior_work"]["signed_gain"],"5")
+        self.submit("b",fields={"research_check":assessment(247)})
+        self.submit("c",fields={"research_check":assessment(255)})
+        review = self.call(CLI,"--trace",self.run)["findings"]
+        self.assertEqual([r["prior_work"]["signed_gain"] for r in review],["-3"]*3)
+        self.assertEqual(review[0]["prior_work"]["phase"],"later_review")
+        self.assertEqual(review[1]["prior_work"]["relation"],"prior_implies_candidate")
+        paper = self.call(ROOT/"integrations/manuscript.py",self.run)
+        self.assertEqual(paper["primary"]["prior_work"]["baseline"]["metric"]["value"],247)
+        self.assertNotIn("private=omit",json.dumps(paper))
+        self.call(ENGINE,"context",self.run,"--attempt","3","Withdraw the latest source.")
+        self.assertEqual(self.call(ENGINE,"status",self.run)["prior_work"]["relation"],"unchecked")
+        remaining = self.call(CLI,"--trace",self.run)["findings"]
+        self.assertEqual(remaining[0]["prior_work"]["baseline"]["assessment_attempt"],2)
+        self.assertEqual(remaining[2]["state"],"disputed")

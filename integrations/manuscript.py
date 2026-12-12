@@ -54,6 +54,8 @@ def search_assessment(record, sources, exact_locators):
     if record is None:
         return None
     result = {key: record[key] for key in ("attempt", "phase", "recorded_on", "scope", "coverage")}
+    if record.get("later_researcher_context"):
+        result["later_researcher_context"] = True
     if "candidate" in record:
         result["candidate"] = record["candidate"]
     refs = source_references(record["sources"], sources, exact_locators)

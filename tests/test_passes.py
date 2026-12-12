@@ -90,7 +90,7 @@ class OptionalPasses(unittest.TestCase):
             self.proposal["basis"] = passes.proof_basis(self.state, self.finding)
             replacement = dict(self.finding, proof_complexity={"unit": "steps", "value": 2})
             config = directory / "config.json"
-            config.write_text(json.dumps(self.state["config"]), encoding="utf-8")
+            config.write_text(json.dumps(dict(self.state["config"], verifier=["different-checker"])), encoding="utf-8")
 
             def verify(state, response):
                 if response == self.response:

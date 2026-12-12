@@ -74,6 +74,11 @@ class ReviewCheckpoint(unittest.TestCase):
         self.run.start(verifier_scope="claim")
         self.run.submit(claim="First candidate", certificate=fixtures.CERTIFICATE)
         self.run.submit(claim="Newer candidate", certificate={"cost": 0})
+        # An unchanged retry keeps both checks. A new verifier scope retires them.
+        self.run.cli("xfactor.py", "equip", self.run.run_dir, "--config", self.run.config)
+        self.check_both(certificate={"cost": 0}, claim="Newer candidate")
+        settings = json.loads(self.run.config.read_bytes())
+        self.run.config.write_text(json.dumps(dict(settings, verifier_scope="objective")))
         self.run.cli("xfactor.py", "equip", self.run.run_dir, "--config", self.run.config)
         self.run.cli("xfactor.py", "recheck", self.run.run_dir, "--attempt", "1")
         self.check_both(error="recheck attempt 2")
