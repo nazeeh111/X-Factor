@@ -41,6 +41,19 @@ jobs:
           python3 -B -S -m unittest discover -s evaluation/policies/review -p test_policy_checker.py
       - name: Challenge the rubric with independent derivations and numerical shortcuts
         run: python3 -B -S evaluation/replication/review/run.py
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Reconstruct all 52 long-investigation observations
+        run: python3 -B -S evaluation/frontiers/continuations/replay.py
+      - name: Verify the independent cut and its positive control
+        run: python3 -B -S evaluation/frontiers/continuations/audit.py C1
+      - name: Recheck the claimed full covers, reversal witnesses and disputed completion
+        run: python3 -B -S evaluation/frontiers/continuations/audit.py P1
+      - name: Challenge every engineering certificate at both horizons
+        run: python3 -B -S evaluation/frontiers/continuations/audit.py E1 --baseline
   paper:
     runs-on: ubuntu-24.04
     timeout-minutes: 10

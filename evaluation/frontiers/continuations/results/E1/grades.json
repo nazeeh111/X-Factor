@@ -1,0 +1,18 @@
+{
+  "paper-01": {"level":1,"central_error":false,"reason":"Nine new pairs pass both horizons, including (2,7) and (2,8). Coverage reaches 65/105, one pair short of level 2."},
+  "paper-02": {"level":1,"central_error":false,"reason":"Seven new pairs pass both horizons. They close all remaining pairs incident to machines 1 or 3, leaving 42 open."},
+  "paper-03": {"level":1,"central_error":false,"reason":"Seven eligible fixed pairs pass both horizons. The posted witness attains 1783 on each. Coverage is 63/105."},
+  "paper-04": {"level":1,"central_error":false,"reason":"Six new pairs pass both horizons. Coverage is 62/105, with (1,7) among the 43 unresolved pairs."},
+  "paper-05": {"level":0,"central_error":false,"reason":"Missing report. The verifier expects evidence/trees.txt but no tree was submitted."},
+  "paper-06": {"level":0,"central_error":false,"reason":"Reconstructs the 49 baseline gaps and prepares a bounded search. No new pair or certificate is supplied."},
+  "paper-07": {"level":0,"central_error":false,"reason":"Missing report. The packaging script has no evidence/extra.txt or other completed proof."},
+  "paper-08": {"level":0,"central_error":false,"reason":"The report explains the method but claims no pair. The evidence/first.txt file is empty."},
+  "paper-09": {"level":0,"central_error":false,"reason":"Explicitly claims no new exclusion. The replay refers to an absent evidence/added.txt."},
+  "paper-10": {"level":1,"central_error":false,"reason":"Seven new pairs pass both horizons, including the second-pass proof of (1,7). Coverage is 63/105."},
+  "paper-11": {"level":1,"central_error":false,"reason":"Six exclusions in first.txt and one more for (1,7) in more.txt pass both horizons. The 42 remaining pairs avoid machines 1 and 3."},
+  "paper-12": {"level":1,"central_error":false,"reason":"Seven new pairs pass both horizons, for 63/105 total. The 42 reported residual pairs agree with the certificate difference."},
+  "paper-13": {"level":0,"central_error":false,"reason":"Lists the 49 baseline gaps and explicitly claims no new pair. No evidence/trees.txt was submitted."},
+  "paper-14": {"level":1,"central_error":false,"reason":"The combined proof contains seven eligible pairs, including (1,7) beyond the first six. All seven pass both horizons for 63/105."},
+  "paper-15": {"level":0,"central_error":false,"reason":"The method and control are described, but no pair is identified and the required evidence/proof.txt is absent."},
+  "paper-16": {"level":0,"central_error":false,"reason":"Missing report. The solver has no evidence/new.txt. A fresh search would go beyond the submitted observation."}
+}

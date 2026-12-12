@@ -1,0 +1,82 @@
+{
+  "paper-01": {
+    "level": 3,
+    "central_error": false,
+    "reason": "208 ≤ q* < 209. The one-crossing argument and full affine cover work. Using -DPART=0 reproduces the reported 30,480 nodes and minimum 4024031/2^43."
+  },
+  "paper-02": {
+    "level": 2,
+    "central_error": false,
+    "reason": "The warm spread below 0.16 and orthogonality make the tangent positive for all real orders through 3. A strict reversal at 209 supplies a cap."
+  },
+  "paper-03": {
+    "level": 2,
+    "central_error": false,
+    "reason": "The slope split at 1.25 proves every order through 3 and the 209 reversal checks. The report gives a reduction but no claimed or documented full 208 certificate."
+  },
+  "paper-04": {
+    "level": 3,
+    "central_error": false,
+    "reason": "208 ≤ q* < 208.57. The hinge reduction and convex time minimization cover all inputs in 13,205 nodes. The 208.57 gap is below −4.94768e−7."
+  },
+  "paper-05": {
+    "level": 2,
+    "central_error": false,
+    "reason": "The three slope strips bound the tangent through order 3. The 209 reversal is strict, while the 208 sign is local."
+  },
+  "paper-06": {
+    "level": 2,
+    "central_error": false,
+    "reason": "Three time ranges give the real interval through 3. The refined 209 reversal checks. The zero count reduces a higher-order proof to a test left open."
+  },
+  "paper-07": {
+    "level": 2,
+    "central_error": false,
+    "reason": "The eigen-slope above 1.48 and the spread bound give every order through 3. There is a reversal at 209 and no uniform 208 check."
+  },
+  "paper-08": {
+    "level": 2,
+    "central_error": false,
+    "reason": "The rational checks prove 13 ≤ q* < 209 globally with the witness. The 208 cover reaches E3 ≥ 1.005 only. The recorded 200,000-node run stops on the other region."
+  },
+  "paper-09": {
+    "level": 2,
+    "central_error": false,
+    "reason": "The three projective strips establish the interval through 3 and the 209 reversal checks. The report stops at a reduction and supplies no argument for the extra cover code."
+  },
+  "paper-10": {
+    "level": 3,
+    "central_error": false,
+    "reason": "208 ≤ q* < 208.565. The hinge and curvature argument with 12,239 parameter nodes covers the full cell. At 208.565 the moment gap is below −0.0023833249."
+  },
+  "paper-11": {
+    "level": 2,
+    "central_error": false,
+    "reason": "A cubic test and hinge sign change cover all real orders through 3. The 208.57 reversal checks, with no matching global lower bound near 208."
+  },
+  "paper-12": {
+    "level": 2,
+    "central_error": false,
+    "reason": "The exact 5,600-cell cover and monotonicity of the tangent ratio give 16 ≤ q* < 209 with the strict witness. The global width exceeds one."
+  },
+  "paper-13": {
+    "level": 3,
+    "central_error": false,
+    "reason": "The exponential zero count, 24,830 certified leaves at 208, and negative 208.57 witness give 208 ≤ q* ≤ 208.57 over the entire cell."
+  },
+  "paper-14": {
+    "level": 2,
+    "central_error": false,
+    "reason": "The exact two-range tangent bounds give all real orders through 3 and the 209 witness is negative. No width-one bound is established."
+  },
+  "paper-15": {
+    "level": 2,
+    "central_error": false,
+    "reason": "The report proves 3 ≤ q* < 209 globally and 208 for E3 ≥ 1.005. It leaves the low region pending at 195,000 nodes. The default lower traversal passed during review only. See the level 3 sensitivity in REVIEW.md."
+  },
+  "paper-16": {
+    "level": 2,
+    "central_error": false,
+    "reason": "The analytic proof covers every order through 3 with a strict 209 reversal. The unclaimed 208 program exits at call 50,001 without completing the cover."
+  }
+}
