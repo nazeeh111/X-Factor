@@ -13,15 +13,22 @@ def check(name):
 def cap():
     resource.setrlimit(resource.RLIMIT_CPU,(90,92))
     resource.setrlimit(resource.RLIMIT_FSIZE,(12000000,12000000))
-def run(folder,args):
+def run(folder,args,*,bounded=False):
     start=time.perf_counter()
-    try:
-        r=subprocess.run(args,cwd=folder,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=1800,preexec_fn=cap,text=True)
-    except subprocess.TimeoutExpired:
-        print('TIMEOUT',args,flush=True)
-        return
+    r=subprocess.run(args,cwd=folder,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=1800,preexec_fn=cap,text=True)
     print(' '.join(args),f'  exit {r.returncode} after {time.perf_counter()-start:.3f}s',flush=True)
     print(r.stdout if len(r.stdout)<=12000 else r.stdout[:5000]+"\n...\n"+r.stdout[-5000:],flush=True)
+    if bounded:
+        # This particular probe certifies region 1, then reaches a declared
+        # limit. A compiler error, crash or earlier stop is not a pass.
+        lines = r.stdout.splitlines()
+        if not (r.returncode == 3 and any(s.startswith("region 1 nodes ") for s in lines)
+                and any(s.startswith("limit 200000 ") for s in lines)):
+            raise ArithmeticError("Expected the completed upper subregion and the recorded cutoff")
+    else:
+        r.check_returncode()
+
+
 def one(n):
     label='paper-'+n
     print(label,flush=True)
@@ -38,7 +45,7 @@ def one(n):
         for index,(src,opts,params) in enumerate(programs.get(n,[])):
             binfile=p/(src+str(index)+'.bin')
             run(p,['c++','-O3','-std=c++17','-fno-fast-math','-ffp-contract=off',*opts,'evidence/'+src+'.cpp','-o',binfile.name])
-            if binfile.exists():run(p,['./'+binfile.name,*params])
+            run(p,['./'+binfile.name,*params],bounded=n=='08' and params==['200000'])
 sources={'01':'affine.hpp cover.cpp reversal.py sharp.py'.split(),'02':'scalars.py witness.py'.split(),'03':'bounds.hpp prove.cpp witness.py'.split()}
 programs={'01':[('cover',['-DPART=0'],[]),('cover',[],[])],'03':[('prove',[],[])]}
 sources.update({'04':['cover.cpp','witness.py'],'05':['witness.py'],'06':['witness.py','refined.py'],'07':['witness.py'],'09':['affine.hpp','cover.cpp','reversal.py'],'11':['witness.py']})
