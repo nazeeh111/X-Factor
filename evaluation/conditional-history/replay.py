@@ -83,7 +83,7 @@ def trial(runtime, producer, folder, rounds):
 
     # Each reader resumes older native state. Both source and target branches run the actual checker.
     page = cli("research", "--native", QUESTION, "--steps", rounds + 20, "--config", cfg, "--run", run,
-               "--learning", "off", "--involvement", "autonomous", engine=producer)
+               "--involvement", "autonomous", engine=producer)
     for permit in ("voucher", "standard"):
         page = submit(page, {"certificate": {"route": "bridge", "permit": permit}}, producer)
     first = packet()
@@ -120,8 +120,7 @@ def trial(runtime, producer, folder, rounds):
     results["last_checked_premise"] = record.get("last_recorded_check", {}).get("assumptions")
     results["effective_after_drift"] = record["effective_check"]["status"]
     # A different, live question can transfer a historical result without inheriting the source verdict.
-    peer = cli("research", "--native", "--run", folder / "peer", "--learning", "off",
-               "Find a feasible freight crossing under a new tariff.")
+    peer = cli("research", "--native", "--run", folder / "peer", "Find a feasible freight crossing under a new tariff.")
     results["peer_transfer"] = [{"attempt": row["attempt"], "status": row["evidence"]["status"],
                                  "assumptions": row["evidence"].get("assumptions"),
                                  "recorded_detail": row["evidence"].get("recorded_detail")}

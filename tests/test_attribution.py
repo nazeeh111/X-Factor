@@ -1,0 +1,73 @@
+"""Replay actual timed results, then vary provenance, metric, assumptions and evidence."""
+from copy import deepcopy
+from datetime import date
+import json
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+import research_policy
+from integrations import attribution
+
+
+class Attribution(unittest.TestCase):
+    def setUp(self):
+        metric = dict(name="cost", scope="all cases", direction="min", value=250)
+        self.check = dict(status="partial", verified_claim="A bound", evidence_sha256={"check": "0"*64},
+                          progress_metric=metric)
+        self.prior = dict(source=1, locator="Appendix", derivation="Counting", metric=dict(metric, value=247),
+                          assumptions=[])
+        self.assessment = dict(phase="intake", scope="search", prior_bounds=[self.prior],
+            sources=[dict(url="https://example.org/paper", title="Bound", observation="Table",
+                          version="v1", accessed_on=date.today().isoformat())],
+            coverage={k: dict(status="checked", detail="read") for k in research_policy.COVERAGE})
+
+    def test_frozen_nine_cube_scores_and_late_implication(self):
+        audit = Path(__file__).resolve().parents[1] / "evaluation/discovery-and-transfer/discovery/credit.py"
+        result = json.loads(subprocess.check_output([sys.executable, "-B", "-S", audit]))
+        self.assertEqual((result["supplied"], result["literature_implied"]), (255, 247))
+        self.assertEqual(result["review"]["phase"], "post_run")
+        self.assertEqual(result["review"]["investigator_credit"], 0)
+        rows = result["timed"]
+        self.assertEqual(len(rows), 6)
+        self.assertEqual({(r["arm"], r["block"]): r["edges"] for r in rows},
+                         {(arm, block): score for arm, scores in
+                          (("direct", [250, 254]), ("xfactor", [254, 254]), ("autoresearch", [250, 250]))
+                          for block, score in enumerate(scores, 1)})
+        for row in rows:
+            self.assertEqual(row["gain_vs_brief"], 255 - row["edges"])
+            self.assertLess(row["gain_vs_implication"], 0)
+            self.assertEqual(row["relation"], "prior_implies_candidate")
+
+    def test_exact_metrics_both_directions_strongest_prior_and_ties(self):
+        for value, direction, expected in ((247, "min", "prior_implies_candidate"),
+                                            (250, "max", "candidate_improvement"),
+                                            ({"numerator": 493, "denominator": 2}, "min", "candidate_improvement")):
+            check = deepcopy(self.check)
+            check["progress_metric"].update(value=value, direction=direction)
+            self.prior["metric"]["direction"] = direction
+            weak = dict(self.prior, metric=dict(self.prior["metric"], value=255 if direction=="min" else 240))
+            result = attribution.compare(check, [weak, self.prior], post_run=True)
+            self.assertEqual((result["phase"], result["relation"], result["priority"]),
+                             ("post_run", expected, "unestablished"))
+            self.assertEqual(result["baseline"], self.prior)
+
+    def test_dissimilar_scope_and_obsolete_finding(self):
+        for key, value in (("scope", "fixed prefix"), ("direction", "max"), ("name", "other")):
+            altered = dict(self.prior, metric=dict(self.prior["metric"], **{key: value}))
+            self.assertEqual(attribution.compare(self.check, [altered])["relation"], "no_matching_baseline")
+        for change in (dict(needs_recheck=True), dict(evidence_sha256={}), dict(status="unresolved"),
+                       dict(later_researcher_context=True), dict(verified_claim="")):
+            self.assertEqual(attribution.compare(dict(self.check, **change), [self.prior])["relation"], "unchecked")
+        guarded = dict(self.check, status="conditional", assumptions=["different tariff"])
+        self.assertEqual(attribution.compare(guarded, [self.prior])["relation"], "no_matching_baseline")
+        self.assertEqual(attribution.compare(dict(guarded, assumptions=[]), [self.prior])["relation"],
+                         "uncertain_premises")
+
+    def test_prior_requires_scoped_evidence_not_a_floating_number(self):
+        self.assertEqual(research_policy.assessment(self.assessment)["prior_bounds"], [self.prior])
+        for key, value in (("source", 2), ("source", True), ("locator", ""), ("derivation", " "),
+                           ("metric", dict(self.prior["metric"], value=True)), ("assumptions", "all")):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                research_policy.assessment(dict(self.assessment, prior_bounds=[dict(self.prior, **{key:value})]))

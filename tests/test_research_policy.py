@@ -80,8 +80,7 @@ class ResearchProtocol(unittest.TestCase):
         objective = self.folder / "objective.txt"
         objective.write_bytes(f" {OBJECTIVE_URL}\r\n".encode())
         result = subprocess.run(
-            [sys.executable, str(ENGINE.with_name("research")), "--native", "--learning", "off",
-             "--goal-file", str(objective), "--run", str(self.run)], text=True, capture_output=True,
+            [sys.executable, str(ENGINE.with_name("research")), "--native", "--goal-file", str(objective), "--run", str(self.run)], text=True, capture_output=True,
         )
         self.assertEqual(result.returncode, 0, result.stderr)
         packet = json.loads(result.stdout)

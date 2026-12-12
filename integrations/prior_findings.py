@@ -121,7 +121,18 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
             # The ranker only uses terms shared with the query.
             shared_objective = query.intersection(WORD.findall(goal.casefold()))
             matches = []
+            def usable(number, check, response):
+                if "depends_on" not in response and not peer.get("config", {}).get("evidence_groups"):
+                    return True
+                # External grants cover the ledger alone. Never open its referenced disk paths.
+                if historical_only:
+                    return "depends_on" not in response
+                return (attempt_receipt is not None and response.get("certificate") is not None
+                        and attempt_receipt(peer, number)["evidence_status"] == "current")
+
             for number, attempt, check, recheck, retired in checked_attempts(peer):
+                if not usable(number, check, attempt["response"]):
+                    continue
                 if user_context.affects(peer, number):
                     continue
                 if retired is not None:
@@ -196,7 +207,7 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
                 latest = next((r["check"] for r in reversed(peer.get("rechecks", []))
                                if r["attempt"] == number), last["check"])
                 response = last["response"]
-                if (latest["status"] != "unresolved" or
+                if usable(number, latest, response) and (latest["status"] != "unresolved" or
                         (response.get("certificate") is None and "tool_call" not in response
                          and not peer.get("config", {}).get("verifier") and "evidence_sha256" not in latest)):
                     lead = historical_lead(path, goal, number, latest["detail"][:800],

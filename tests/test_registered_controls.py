@@ -29,7 +29,7 @@ class RegisteredControls(unittest.TestCase):
     def run_route(self):
         run = self.folder / "run"
         cmd = [ROOT / "research", "--config", self.config, "--goal-file", self.example / "objective.txt",
-               "--run", run, "--steps", "2", "--learning", "off"]
+               "--run", run, "--steps", "2"]
         result = subprocess.run(cmd, capture_output=True, text=True, timeout=15)
         self.assertEqual(result.returncode, 0, result.stderr)
         return json.loads((run / "state.json").read_text())

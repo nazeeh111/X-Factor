@@ -68,7 +68,6 @@ def collect(label):
             "native_steps": state["steps"],
             "final_state": state["status"],
             "completed_native_rounds": len(state["history"]),
-            "learning": state["learning"],
             "involvement": state.get("involvement", "autonomous"),
             "objective_identical_to_brief": state["objective"]
             == (desk / "BRIEF.md").read_text(),

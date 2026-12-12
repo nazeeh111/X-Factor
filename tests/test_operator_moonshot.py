@@ -27,7 +27,7 @@ class OperatorMoonshot(unittest.TestCase):
         self.settings = {"verifier": [sys.executable, "check.py"], "memory": False}
         self.config.write_text(json.dumps(self.settings))
         self.start = ["--goal-file", self.goal, "--config", self.config, "--run", self.run_dir,
-                      "--steps", "3", "--learning", "off", "--knowledge", "isolated"]
+                      "--steps", "3", "--knowledge", "isolated"]
 
     def cli(self, program, *args, reply=None, ok=True):
         p = subprocess.run([sys.executable, str(ROOT / program), *map(str, args)], cwd=self.project,

@@ -22,22 +22,19 @@ For an offline setup with a trusted checkout already available, run its local se
 python3 /path/to/X-Factor/integrations/setup.py --project /path/to/project
 ```
 
-The first terminal setup asks for two research preferences. You can enter a number, the displayed choice, or its mode name.
+The first terminal setup asks how you want to participate. You can enter a number, the displayed choice, or its mode name.
 
-- **When do you want explanations?** Choose just the result (`off`), as we go (`throughout`), at the end (`end`), or both (`both`).
 - **How involved would you like to be?** Let X Factor work independently (`autonomous`), send you progress updates (`updates`), or send updates and ask when it needs you to choose (`consult`).
-
-If you choose learning, setup asks one more question: **“Open Study automatically when the first verified finding is ready, or only when you ask?”** The local app comes with the checkout and uses your browser. Choose automatic opening for the first suitable checked finding, or manual opening if you prefer to stay in chat. With end-only learning, automatic opening waits for a closing checkpoint. The choice is saved for this project. [Study guide](learning.md)
 
 With “Ask me when you need me to choose,” X Factor handles routine work and pauses when your preference would change what it tries next. For example, “Both designs fit. Which matters more to you, a faster response or using less memory?”
 
-Unattended setup defaults to `off` and `autonomous`. A host that has already collected your choices can pass the answers in one call.
+Unattended setup defaults to `autonomous`. A host that has already collected your choices can pass the answers in one call.
 
 ```sh
-python3 .x-factor/engine/integrations/setup.py --project . --learning end --involvement updates --study-open auto
+python3 .x-factor/engine/integrations/setup.py --project . --involvement updates
 ```
 
-**Installing for someone in chat?** Select the registration for the current host and ask for missing research preferences first. Offer automatic Study only if the person chose learning. Record an explicit answer through setup and leave an unanswered preference unset. Offer optional extras together: “Would you like an Obsidian notebook for checked findings, any of the three Stack+ skills below, or neither?” Use the project’s saved answers: `.x-factor/vault.json` for the notebook and `.x-factor/stack-tools.json` for the skills. If they want a notebook, ask which existing folder to use or where to create a new one. Pass their answers in one setup call. For an explicit “neither,” use `--no-vault --stack-tool none`. For unattended setup, omit unanswered options.
+**Installing for someone in chat?** Select the registration for the current host and confirm any requested involvement preference. Record an explicit answer through setup and leave an unanswered preference unset. Offer optional extras together: “Would you like an Obsidian notebook for checked findings, any of the three Stack+ skills below, or neither?” Use the project’s saved answers: `.x-factor/vault.json` for the notebook and `.x-factor/stack-tools.json` for the skills. If they want a notebook, ask which existing folder to use or where to create a new one. Pass their answers in one setup call. For an explicit “neither,” use `--no-vault --stack-tool none`. For unattended setup, omit unanswered options.
 
 ### Optional Stack+ skills
 
@@ -77,11 +74,11 @@ The returned path identifies the Markdown snapshot. In Obsidian, choose **Open f
 
 ### Saved preferences
 
-The first interactive investigation also asks both research preference questions and saves the answers in `.x-factor/preferences.json`. From a subdirectory, setup and new runs use the nearest existing X Factor profile, registered project or Git worktree. A nested Git project has its own settings. With no project marker, your working directory becomes the project. In the home directory or filesystem root, use `--setup --project PATH` to choose where to save defaults. One-run flags take precedence over saved choices. When a run supplies a preference flag, any unspecified choice uses its saved value or the default. Unattended runs use the same fallback. Both leave a new profile uninitialized until interactive first use or explicit setup. Ending input during first-use questions cancels the launch before saving a profile. Setup reports the skill path it registered. Rerun setup without the preference flags to keep the saved choices and recognize an existing registration of the same checkout. To update preferences offline, run setup from that checkout again with the flag for the choice you want to change. Existing project instructions, other skills, and active runs retain their settings. If the skill name is already occupied or a preferences file uses an unsupported schema, inspect the existing entry before retrying.
+To upgrade, update the engine checkout at the same path. Keep the surrounding project, `.x-factor/preferences.json`, `research-runs` and private files in place. Older preference formats are read on launch and converted on explicit setup. Opening a run keeps its original objective, attempt budget and pending request when the evidence is unchanged. Use `--trace RUN` to inspect it before authorizing any verifier. The [upgrade replay](../evaluation/upgrade.py) exercises the three host registrations in disposable projects.
+
+The first interactive investigation also asks how you want to participate and saves your choice in `.x-factor/preferences.json`. From a subdirectory, setup and new runs use the nearest existing X Factor profile, registered project or Git worktree. A nested Git project has its own settings. With no project marker, your working directory becomes the project. In the home directory or filesystem root, use `--setup --project PATH` to choose where to save defaults. One-run flags take precedence over saved choices. When a run supplies a preference flag, any unspecified choice uses its saved value or the default. Unattended runs use the same fallback. Both leave a new profile uninitialized until interactive first use or explicit setup. Ending input during first-use questions cancels the launch before saving a profile. Setup reports the skill path it registered. Rerun setup without the preference flags to keep the saved choices and recognize an existing registration of the same checkout. To update preferences offline, run setup from that checkout again with the flag for the choice you want to change. Existing project instructions, other skills, and active runs retain their settings. If the skill name is already occupied or a preferences file uses an unsupported schema, inspect the existing entry before retrying.
 
 Project setup verifies the local registration and saves your choices. To run research with live inference, use the active model in your coding host or supply a working model command below. Model access and authentication come from that existing setup.
-
-In a fresh host trial, the agent installed from an offline mirror, saved the `off` and `consult` settings, and paused when two feasible designs required the owner to choose a priority. Six independent checker controls passed. A second run kept the two preferences and started without the earlier decision. The three user replies in this trial were simulated. [Trial receipt](../evaluation/journeys/results/project-setup.json) · [Repeatable setup tests](../tests/test_setup.py)
 
 From a standard project installation, start a native investigation with `./.x-factor/engine/research --native --config verifier.json --run research-runs/first --goal-file objective.txt`. The verifier, its working directory, and its evidence files come from the configuration. An explicitly configured model command requires its own transport choice.
 
@@ -106,7 +103,7 @@ Keep the original question as the objective. Supply the part a new researcher wo
 
 If the note already describes the question, `./.x-factor/engine/research --native --context-file handoff.md` is enough. X Factor asks the model to state its interpretation and continue. Use the first command when the earlier work happened outside X Factor. Use the second to update a run, including a later concern about a completed result. Attach a note just to attempt N with `--context-attempt N`. For a quick correction, use `./.x-factor/engine/research --resume RUN --context "The offset was measured before warm-up."` Large files are snapshotted and paged. The model can read their exact contents even after the original changes. Limits are 256 KiB per note and 1 MiB across 16 notes. A context note guides investigation; register the actual files with a verifier when a scientific claim depends on them.
 
-If a correction concerns a single submission, use `python3 .x-factor/engine/xfactor.py context RUN --attempt 2 "Only the second measurement used the old scale."` Unscoped notes can affect all submissions already made. Affected checker results remain available in the source run, with a marker on manuscript and review exports. Peer reuse and learning can resume on a newly checked submission whose request included the note. Determine from the argument and the registered evidence whether the submission resolves the concern. Other submissions remain eligible under their own evidence. Rechecking the old certificate tests its registered inputs again.
+If a correction concerns a single submission, use `python3 .x-factor/engine/xfactor.py context RUN --attempt 2 "Only the second measurement used the old scale."` Unscoped notes can affect all submissions already made. Affected checker results remain available in the source run, with a marker on manuscript and review exports. Peer reuse can resume on a newly checked submission whose request included the note. Determine from the argument and the registered evidence whether the submission resolves the concern. Other submissions remain eligible under their own evidence. Rechecking the old certificate tests its registered inputs again.
 
 To carry a result to another project or Obsidian vault, export a Markdown snapshot to a new file. It records the objective and latest assessment at export time. Its local file link opens the source run state on the same machine, and the link label identifies the attempt. Regenerate the note after an input or verdict changes. Pass the chosen note with `--context-file` to give a new investigation a lead it can check against its own evidence.
 
@@ -124,11 +121,11 @@ When you authorize a new condition or a different objective, start a linked inve
 ./.x-factor/engine/research --amend research-runs/routes --goal-file route-with-closure.txt
 ```
 
-The receipt gives the new run directory and a `resume_argv` command. Resume it to start research. The original checkpoint keeps its objective, notes, claims, private study history and pending decisions. The successor records the source run, committed attempt count and any outstanding request or decision ID. Its model receives the revised question verbatim. Repeating the same amendment returns the same run.
+The receipt gives the new run directory and a `resume_argv` command. Resume it to start research. The original checkpoint keeps its objective, notes, claims and pending decisions. The successor records the source run, committed attempt count and any outstanding request or decision ID. Its model receives the revised question verbatim. Repeating the same amendment returns the same run.
 
 The default transfers the remaining authorized research rounds to the successor. An outstanding request or decision in a live investigation keeps one round in the source. After cancellation, an explicitly requested successor can use all unspent rounds. Committed attempts still count. Use `--rounds N` to transfer fewer. If you choose to authorize more, `--additional-rounds N` records the extra allowance explicitly. For example, a source with four rounds available and a pending native request can transfer three. An idle source that transfers all its rounds becomes exhausted and retains its committed findings. Each run reports its updated limit. A command driver already running finishes its current drive before the allocation takes the lock.
 
-The successor uses the native host by default and retains learning, participation, follow-up and knowledge preferences. Provide `--config NEW.json` to equip a trusted command model, capabilities or a verifier for the revised question. A supplied verifier checks its own statement by default. For a verifier reviewed against the whole revised question, set `verifier_scope` to `objective` and `verifier_objective` to the exact revised text, including any final line ending. The engine sends that text in each verifier request and checks the configuration on setup and reconfiguration. Run the verifier against a witness that would have passed only under the old conditions. Existing checked results and their supporting files remain accessible through the original run.
+The successor uses the native host by default and retains participation, follow-up and knowledge preferences. Provide `--config NEW.json` to equip a trusted command model, capabilities or a verifier for the revised question. A supplied verifier checks its own statement by default. For a verifier reviewed against the whole revised question, set `verifier_scope` to `objective` and `verifier_objective` to the exact revised text, including any final line ending. The engine sends that text in each verifier request and checks the configuration on setup and reconfiguration. Run the verifier against a witness that would have passed only under the old conditions. Existing checked results and their supporting files remain accessible through the original run.
 
 ## Run a model command
 
@@ -140,7 +137,7 @@ Put your model command at the end of the research command. X Factor sends a UTF-
 ./research "Your research question" --model your-model --your-option value
 ```
 
-Everything after `--model` is passed as literal command arguments. Put X Factor options such as `--goal-file`, `--learning off` and `--run` before it. Without an explicit config, relative model paths start from your current directory. With `--config`, they start from the config’s working directory. The command runs with your ordinary user permissions and environment.
+Everything after `--model` is passed as literal command arguments. Put X Factor options such as `--goal-file` and `--run` before it. Without an explicit config, relative model paths start from your current directory. With `--config`, they start from the config’s working directory. The command runs with your ordinary user permissions and environment.
 
 ## Use a model you already have
 

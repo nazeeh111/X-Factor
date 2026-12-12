@@ -38,9 +38,9 @@ class ObservationContext(unittest.TestCase):
     def engine(self, *args, input=None):
         return self.run_cli("xfactor.py", *args, input=input)
 
-    def start(self, steps=20, learning="off"):
+    def start(self, steps=20):
         self.engine("start", "Inspect the fixture", "--config", self.config, "--run", self.run,
-                    "--steps", str(steps), "--learning", learning)
+                    "--steps", str(steps))
 
     def packet(self):
         return self.engine("next", self.run)

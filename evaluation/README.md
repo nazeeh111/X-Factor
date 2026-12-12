@@ -16,7 +16,7 @@ python3 -B -S evaluation/constructive-search/check_ceiling.py
 | Which structure fits the instrument after an orientation correction? | The original and corrected solution sets, unresolved possibilities and a [measurement that distinguishes them](identifiability-audit/README.md#scientific-result). |
 | How far must the Erdős–Straus search go on a finite prime domain? | Generators and an independent checker for the sharp shift of 107 on 179,468 primes in six residue classes below 100 million. [Finite-domain investigation](../examples/erdos-straus/README.md) |
 
-## Study records
+## Comparisons
 
 Each comparison documents its tasks, methods and observed outcomes. Timing, scientific correctness and recovery after an interruption are distinct measurements.
 
@@ -24,6 +24,6 @@ Each comparison documents its tasks, methods and observed outcomes. Timing, scie
 - **Bounds and witnesses.** [Words and packing](discovery-and-transfer/word-and-packing/README.md) · [Constant-weight codes](discovery-and-transfer/constant-weight/README.md) · [No-three-in-line](discovery-and-transfer/grid-75/README.md)
 - **Correction and transfer.** [Changed signoff](amended-investigation/README.md) · [Two corrected models](new-field-trial/README.md) · [Conditional history](conditional-history/README.md) · [Diagnostic retrieval](research-followup/README.md) · [Inverse problems](discovery-and-transfer/inverse-problems/README.md)
 - **Handoffs.** [Interrupted research](discovery-and-transfer/README.md#x-harnessbench) · [Calibration restart](restart-benchmark/README.md) · [Scheduling study](release-field/README.md) · [Matched release study](release-study/README.md)
-- **Using the framework.** [Direct and recorded workflows](native-efficiency/README.md) · [Learning and practice](learning-practice/README.md) · [Runtime measurements](performance/README.md) · [Context-size replay](journeys/observation_size.py)
+- **Using the framework.** [Direct and recorded workflows](native-efficiency/README.md) · [Runtime measurements](performance/README.md) · [Context-size replay](journeys/observation_size.py)
 
 [Evaluation criteria](../docs/research-criteria.md) · [Field investigations](field-research/README.md) · [Earlier studies and measurements](earlier-studies.md)

@@ -68,7 +68,7 @@ def summarize(items, checks):
             continue
         basis = {key: metric[key] for key in ("name", "scope", "direction")}
         basis.update(conditional=check["status"] == "conditional", assumptions=check.get("assumptions"))
-        key = xfactor.canonical_json(basis)
+        key = xfactor.canonical_json([basis, check.get("evidence_sha256")])
         if key not in group_indexes:
             group_indexes[key] = len(groups)
             groups.append(dict(basis, best_id=item["id"], best_value=metric["value"]))
@@ -93,7 +93,7 @@ def probe(config_path, goal_path, packet, *, standalone=False):
     if "bound_verifier_sha256" in packet and packet["bound_verifier_sha256"] != binding:
         raise ValueError("the probe configuration differs from the run's equipped verifier; align the config or equip the intended verifier")
     root = xfactor.verification_root(state)
-    files = cfg.get("evidence_files", [])
+    files = xfactor.lineage.all_files(cfg)
     initial = xfactor.evidence_snapshot(root, files)
     if not initial:
         raise ValueError("register the checker and its inputs in evidence_files")
@@ -104,7 +104,8 @@ def probe(config_path, goal_path, packet, *, standalone=False):
         response = {"request_id": "probe-" + item["id"], "strategy": "Check this exploratory certificate.",
                     "claim": objective, "sources": [], "certificate": item["certificate"]}
         check = xfactor.verify(state, response)
-        if check["evidence_sha256"] != initial:
+        selected = xfactor.lineage.files(cfg, response)
+        if check["evidence_sha256"] != {name: initial[name] for name in selected}:
             raise ValueError("registered evidence changed during the batch")
         checks.append(check)
     if (xfactor.evidence_snapshot(root, files) != initial or goal_path.read_bytes() != objective.encode("utf-8")

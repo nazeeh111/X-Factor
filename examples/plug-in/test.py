@@ -35,16 +35,6 @@ def main():
         assert (summary["status"], summary["completed"]) == ("verified", 2), summary
         state = json.loads((replay / "state.json").read_text())
         candidate = state["history"][-1]["response"]
-        state_path = replay / "state.json"
-        committed = state_path.read_bytes()
-        changed = dict(candidate["certificate"], cost=candidate["certificate"]["cost"] + 1)
-        trial_path = directory / "alternative.json"
-        trial_path.write_text(json.dumps(changed))
-        explanation = subprocess.check_output(
-            [sys.executable, str(ROOT / "integrations/passes.py"), "lesson", str(replay),
-             "--try-certificate", str(trial_path)], text=True)
-        assert "Alternative certificate** — unresolved" in explanation
-        assert state_path.read_bytes() == committed
         assert state["history"][0]["check"]["observation"] == candidate["certificate"]
         assert summary["latest"]["verified_claim"] == "The minimum total route cost from S to T is 7."
 

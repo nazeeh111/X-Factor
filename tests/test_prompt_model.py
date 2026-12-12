@@ -91,8 +91,7 @@ class PromptModel(unittest.TestCase):
         (self.cwd / "worker.py").write_text(WORKER)
         self.start = [
             sys.executable, str(ROOT / "research"), "Check the café count",
-            "--run", str(self.run), "--steps", "2", "--learning", "off",
-        ]
+            "--run", str(self.run), "--steps", "2", ]
         self.model = ["--model", sys.executable, "model script.py", "--profile", "spaces ; $()"]
 
     def cli(self, command, status=0):

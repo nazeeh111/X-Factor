@@ -109,7 +109,7 @@ print(json.dumps(dict(strategy="Count each case", claim="More cases remain", dec
             self.assertEqual(len(self.calls()), 1)
             return b"5\n"
         output, _ = self.terminal(self.start + self.model, [
-            ("[off]:", b"1\n"), ("[autonomous]:", b"3\n"),
+            ("[autonomous]:", b"3\n"),
             ("type a listed answer:", invalid_answer), ("Please choose one", b"2\n"),
             (SECOND["question"], b"COMPARE PAIRS\n"),
         ])

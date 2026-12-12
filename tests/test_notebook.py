@@ -50,7 +50,6 @@ class NotebookTest(unittest.TestCase):
             "cwd": str(self.run),
             "steps": 2,
             "status": "verified",
-            "learning": "both",
             "history": [
                 {
                     "response": {"claim": "Proposed sample", "sources": ["file:///tmp/private.txt"]},
@@ -98,8 +97,6 @@ class NotebookTest(unittest.TestCase):
         self.assertNotIn("script", outline.tags)
         self.assertIn("&lt;img", page)
         self.assertIn("The original method excluded a case.", page)
-        self.assertIn("Learning milestone", page)
-        self.assertIn("Learning recap", page)
         self.assertIn("refresh due", page)
         self.assertIn("#attempt-1", outline.hrefs)
         self.assertIn("#source-1-1", outline.hrefs)
@@ -113,8 +110,7 @@ class NotebookTest(unittest.TestCase):
         self.assertEqual(self.export().returncode, 1)
         self.assertEqual(self.path.read_text(encoding="utf-8"), "an unrelated file")
 
-    def test_stale_finding_and_disabled_learning(self):
-        self.state["learning"] = "off"
+    def test_stale_finding(self):
         self.write_state()
         self.evidence.write_text("changed", encoding="utf-8")
         result = self.export()
@@ -124,11 +120,8 @@ class NotebookTest(unittest.TestCase):
         self.assertIn("Needs recheck", current)
         self.assertNotIn("A sample meets the bound", current)
         self.assertIn("A sample meets the bound", history)
-        self.assertNotIn("Learning milestone", page)
-        self.assertNotIn("Learning recap", page)
-        self.assertNotIn("Compare with the recorded research decision", page)
 
-    def test_decision_practice_uses_only_cited_historical_evidence(self):
+    def test_decision_uses_only_cited_historical_evidence(self):
         self.state["history"][0]["research"]["assessment"]["sources"][0]["observation"] = (
             "The prior argument assumed equal lengths."
         )
@@ -141,19 +134,16 @@ class NotebookTest(unittest.TestCase):
         result = self.export()
         self.assertEqual(result.returncode, 0, result.stderr)
         page = self.path.read_text(encoding="utf-8")
-        exercise = page.split('id="decision-2"', 1)[1].split("</details>", 1)[0]
-        prompt, answer = exercise.split("<details>", 1)
+        prompt = page.split('id="decision-2"', 1)[1].split("</section>", 1)[0]
         self.assertIn('href="#attempt-1"', prompt)
         self.assertIn("Checker at that attempt · unresolved. The original test failed.", prompt)
         self.assertIn('href="#source-1-1"', prompt)
         self.assertIn("Model-reported source observation · The prior argument assumed equal lengths.", prompt)
-        self.assertIn("Which assumption or method would you change", prompt)
         self.assertNotIn("Unrelated observation.", prompt)
-        self.assertNotIn("A sample meets the bound.", exercise)
+        self.assertNotIn("A sample meets the bound.", prompt)
         self.assertNotIn(self.unsafe_url, page)
-        self.assertNotIn("The original method excluded a case.", prompt)
-        self.assertIn("The original method excluded a case.", answer)
-        self.assertIn("Check that case.", answer)
+        self.assertIn("The original method excluded a case.", prompt)
+        self.assertIn("Check that case.", prompt)
         self.assertIn("Needs recheck", page)
 
     def test_committed_snapshot_can_exceed_protocol_message_limit(self):
@@ -168,7 +158,6 @@ class NotebookTest(unittest.TestCase):
         self.assertNotIn("x" * 100, page)
 
     def test_explicit_certificate_is_escaped_and_stays_with_its_attempt(self):
-        self.state["learning"] = "off"
         first, second = self.state["history"]
         first["response"]["certificate"] = {"unpublished": "withheld-witness"}
         second["response"]["certificate"] = {"route": ["S", "T"], "comment": "<iframe>reviewed</iframe>"}

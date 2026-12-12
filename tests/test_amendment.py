@@ -88,8 +88,6 @@ class ScopeAmendment(unittest.TestCase):
             self.parent,
             "--involvement",
             "updates",
-            "--learning",
-            "end",
             "--follow-up",
             "focused",
         )
@@ -204,8 +202,8 @@ class ScopeAmendment(unittest.TestCase):
         self.assertNotIn("Private calibration", json.dumps(packet))
         successor = json.loads((child / "state.json").read_text())
         self.assertEqual(
-            (successor["involvement"], successor["follow_up"], successor["learning"]),
-            ("updates", "focused", "end"),
+            (successor["involvement"], successor["follow_up"]),
+            ("updates", "focused"),
         )
         self.assertEqual(successor["config"]["knowledge"], "isolated")
         self.assertFalse({"model", "verifier", "capabilities"} & successor["config"].keys())

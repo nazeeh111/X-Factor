@@ -36,10 +36,6 @@ Four large tool results previously consumed **942,279 bytes** in the next CLI pa
 
 In one controlled case, an investigation recovered an earlier checked finding after the previous run ended on a failed induction. The earlier engine missed it. The new question stayed open until the finding could be revalidated. [Before-and-after comparison](transfer/README.md)
 
-## Learning evidence
-
-The four schedules delivered explanations at the requested times. A native researcher also walked a simulated user through a counterexample. Understanding and retention in **human learners remain unmeasured**. [Read the actual exchange](../examples/learning-journey/README.md)
-
 <details>
 <summary>Reproduce a result from the repository root</summary>
 
@@ -49,22 +45,16 @@ The four schedules delivered explanations at the requested times. A native resea
 python3 evaluation/score.py --grades evaluation/blinded-grades.json --duplicates submission-2 submission-3
 ```
 
-**Workflow reliability** — use a fresh output directory. The published release passed 95/95 assertions.
+**Workflow reliability** — exercise the current interruption controls.
 
 ```sh
-python3 evaluation/journeys/replay.py --repo . --output evaluation/journeys/.work/replay-release --label release
+python3 -B -S -m unittest discover -s tests -p test_request_replay.py
 ```
 
 **Prior finding recovery** — the finite finding should be present in the follow-up, which should still require its own intake.
 
 ```sh
 python3 evaluation/transfer/replay.py
-```
-
-**Teaching schedule** — inspect milestone and recap counts for each mode.
-
-```sh
-python3 evaluation/journeys/timing.py --repo . --output evaluation/journeys/.work/replay-learning
 ```
 
 </details>

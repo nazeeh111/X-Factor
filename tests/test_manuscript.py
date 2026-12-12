@@ -364,8 +364,7 @@ else:
         draft.write_text("The optimum in the registered fixture is 6.\n")
 
         for command in (("integrations/manuscript.py", self.run_dir),
-                        ("integrations/passes.py", "review", self.run_dir, "--claim", path.stem, "--draft", draft),
-                        ("integrations/passes.py", "practice", self.run_dir, "--start-local", "--claim", path.stem)):
+                        ("integrations/passes.py", "review", self.run_dir, "--claim", path.stem, "--draft", draft)):
             with self.subTest(command=command):
                 result = subprocess.run([sys.executable, ROOT / command[0], *command[1:]],
                                         text=True, capture_output=True)
@@ -422,7 +421,6 @@ print(json.dumps(verify(packet, json.loads(Path("network.json").read_text()))))
         self.assertEqual(json.loads(self.export())["primary"]["scope"], "unresolved")
         self.submit(certificate=CERTIFICATE)
         state = json.loads(self.state.read_text())
-        state.pop("learning")
         state["history"][-1]["check"].pop("verified_claim")
         state["history"][-1].pop("origin")
         self.state.write_text(json.dumps(state))
@@ -438,7 +436,7 @@ print(json.dumps(verify(packet, json.loads(Path("network.json").read_text()))))
     def test_source_objective_keeps_the_intake_record_and_redirect(self):
         requested = "https://records.test/collection?id=7#claim"
         opened = "https://records.test/paper?version=2#claim"
-        self.cli("research", requested, "--run", self.run_dir, "--native", "--learning", "off")
+        self.cli("research", requested, "--run", self.run_dir, "--native")
         sources = [dict(url=opened, title="Test paper", version="v2",
                         accessed_on=datetime.now(timezone.utc).date().isoformat(),
                         observation="The paper studies the three-node case.")]

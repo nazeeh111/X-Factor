@@ -71,7 +71,7 @@ class CheckedProgress(unittest.TestCase):
     def test_native_first_packet_preserves_the_budget_without_a_numeric_checker(self):
         raw = subprocess.check_output([
             sys.executable, str(ROOT / "research"), "--native", "--run", str(self.root / "native"),
-            "--learning", "off", "--involvement", "autonomous", "Prove a qualitative implication",
+            "--involvement", "autonomous", "Prove a qualitative implication",
         ], cwd=self.root)
         packet = json.loads(raw)
         self.assertNotIn("checked_progress", packet)
@@ -209,6 +209,8 @@ class CheckedProgress(unittest.TestCase):
         self.assertEqual(measure(2, status="conditional", assumptions=["A"])["best"]["attempt"], 9)
         self.assertEqual(measure(4)["best"]["value"], 3)
         xfactor.equip(self.root, self.state, self.config.copy(), str(self.root))
+        self.assertEqual(self.packet()["checked_progress"]["best"]["value"], 3)
+        xfactor.equip(self.root, self.state, dict(self.config, verifier_scope="claim"), str(self.root))
         self.assertNotIn("checked_progress", self.packet())
         # A recheck of a boundary attempt belongs to the newly selected revision.
         self.state["rechecks"] = [dict(attempt=12, revision=1, check=self.state["history"][-1]["check"])]

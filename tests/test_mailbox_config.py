@@ -29,7 +29,7 @@ class MailboxConfig(unittest.TestCase):
         self.config.write_text(json.dumps(self.settings))
         self.start = [str(ENGINE / "research"), "--config", str(self.config), "--mailbox", self.mailbox.name,
                       "--goal-file", str(inputs / "objective.txt"), "--run", str(self.run), "--steps", "2",
-                      "--learning", "off", "--involvement", "autonomous"]
+                      "--involvement", "autonomous"]
 
     def answer(self, request, cost, route, labels):
         packet = {"request_id": request["request_id"], "strategy": "Check the route and edge labels.",

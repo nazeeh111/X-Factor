@@ -32,7 +32,7 @@ def main():
             return json.loads(result.stdout)
 
         packet = run("research", "--goal-file", "brief.md", "--config", "config.json",
-                     "--run", "run", "--learning", "off")
+                     "--run", "run")
         request = packet["request_id"]
         response = {"request_id": request, "strategy": "Replay the original primary check",
                     "claim": "Feasible packing and resource-price bound", "certificate": primary}

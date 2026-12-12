@@ -25,10 +25,6 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-      - name: Open the standalone study application in Chrome
-        run: python3 -B -S evaluation/learning-practice/browser_smoke.py
-      - name: Follow a checked finding into the automatic Study companion
-        run: node evaluation/learning-practice/companion_smoke.mjs
       - name: Test the research engine and checked first run
         run: |
           python3 -S -m unittest discover -s tests -q
@@ -40,7 +36,7 @@ jobs:
           python3 -B -S evaluation/golomb-rulers/replay.py
       - name: Recompute the matched study and rerun all six investigators' submissions
         run: python3 -B -S evaluation/release-study/replay.py --solvers
-      - name: Recheck changed signoff and evidence-grounded learning controls
+      - name: Recheck changed signoff and research controls
         run: |
           python3 -B -S evaluation/amended-investigation/replay.py --solvers
           python3 -B -S evaluation/new-field-trial/replay.py --native-controls
@@ -51,7 +47,6 @@ jobs:
           python3 -B -S evaluation/conditional-history/replay.py --candidate-only --rounds 12
           python3 -B -S evaluation/frontier-resource-trial/replay.py --native-smoke
           python3 -B -S evaluation/experiment-selection/run.py > "$RUNNER_TEMP/experiment-selection.json"
-          python3 -B -S evaluation/learning-practice/checked-prerequisites/replay.py
       - name: Check the interrupted field study and fresh native first use
         run: |
           python3 -B -S evaluation/release-field/replay.py
@@ -60,10 +55,9 @@ jobs:
         run: python3 -B -S evaluation/field-research/three-state-relaxation/replay.py --engine . --run "$RUNNER_TEMP/physics-scope"
       - name: Reproduce the field investigations
         run: python3 -B -S evaluation/field-research/replay.py
-      - name: Replay the frozen manuscript and learning practice evidence
+      - name: Replay the frozen manuscript and research evidence
         run: |
           python3 -B -S evaluation/manuscripts/replay.py
-          python3 -B -S evaluation/learning-practice/replay.py
           python3 -B -S evaluation/revisions/replay.py
           python3 -B -S evaluation/transfer/withdrawal.py --check
           python3 -B -S evaluation/labs100/replay.py

@@ -53,7 +53,7 @@ class ProjectVault(unittest.TestCase):
         self.assertEqual(self.setup("--no-vault")["vault"], None)
         self.assertEqual((renamed / personal.name).read_text(), "Private existing notes.")
         self.assertEqual(json.loads((self.project / ".x-factor/preferences.json").read_bytes()),
-                         {"version": 1, "learning": "off", "involvement": "autonomous"})
+                         {"version": 3, "involvement": "autonomous"})
 
     def test_deferred_cancel_and_failed_publication(self):
         self.setup()

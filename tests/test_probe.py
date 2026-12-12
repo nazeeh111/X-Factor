@@ -280,7 +280,7 @@ class ProbeTest(unittest.TestCase):
                 before = self.count()
                 model_before = self.count("model-calls")
                 subprocess.run([sys.executable, str(ROOT / "research"), "--config", str(config), "--steps", "6",
-                                "--goal-file", str(self.goal), "--learning", "off", "--involvement", "autonomous",
+                                "--goal-file", str(self.goal), "--involvement", "autonomous",
                                 "--run", str(run), "--model", sys.executable, "command.py", mode], cwd=self.work,
                                capture_output=True, check=True)
                 state = json.loads((run / "state.json").read_text())

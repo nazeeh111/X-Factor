@@ -44,7 +44,7 @@ class Handoff(unittest.TestCase):
 
     def start(self, goal=GOAL):
         self.config.write_text(json.dumps(self.cfg))
-        self.cli("start", goal, "--run", self.run, "--config", self.config, "--learning", "end")
+        self.cli("start", goal, "--run", self.run, "--config", self.config)
         self.cli("context", self.run, "Private working note")
 
     def submit(self, value):

@@ -52,6 +52,9 @@ def module(name, path):
 
 def freeze_inputs():
     for relative, digest in read_json(ROOT / "inputs.json").items():
+        # The original desk initializer is an inert, byte-identical historical input.
+        if relative == "transfer/prepare.py":
+            relative = "transfer/preparation-source.txt"
         checked_file(ROOT, relative, digest)
 
 
@@ -283,6 +286,10 @@ def replay(results, ref, writing, evidence_root):
         grades = {digest: ref.discovery_result(path) for digest, path in files.items()}
         review_proofs(case, files, record, grades, evidence_root)
         for digest, grade in grades.items():
+            if (grade["rooted"] or {}).get("status") == "independent replay pending":
+                prefix = grade["rooted"]["prefix_edges"]
+                raise ValueError(f"Verification timed out for {case['id']} at prefix {prefix}. "
+                                 "No score was changed. Retry with a larger --timeout in seconds.")
             if (grade["global_upper"] and grade["global_upper"]["status"] != "verified") or (grade["rooted"] and grade["rooted"]["status"] != "verified"):
                 print(f"Review required for {case['id']} / {digest}", file=sys.stderr)
         best = discovery_score(grades.values())

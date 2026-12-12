@@ -22,7 +22,7 @@ def prepare(cli,source,base,case):
     config={"verifier":["python3","-B","checkpoint.py"],"verifier_scope":"claim","memory":False,"live_research":False,"evidence_files":["campaign.json","archive.jsonl","oracle.py","validate.py","checkpoint.py"]}
     (common/"config.json").write_text(json.dumps(config,indent=2)+"\n")
     shutil.copy2(common/"config.json",dst/"config.json")
-    execute(cli,"start","--goal-file",common/"GOAL.txt","--config",common/"config.json","--run",dst/"native","--steps","32","--learning","off")
+    execute(cli,"start","--goal-file",common/"GOAL.txt","--config",common/"config.json","--run",dst/"native","--steps","32")
     old=json.loads((src/"previous.json").read_text())
     archived=collections.defaultdict(list)
     for line in (src/"archive.jsonl").read_text().splitlines():

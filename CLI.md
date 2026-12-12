@@ -57,7 +57,31 @@ python3 xfactor.py check-claim RUN --attempt N \
 
 The checker receives the exact original objective. Status, report and the next research packet show recent supplementary checks and their source records. A changed input withdraws the finding pending recheck. Repeating the command with unchanged inputs reuses the record. The primary verdict keeps its original scope.
 
+## Trace a claim and test a correction
+
+```sh
+./research --trace RUN
+./research --retest RUN
+./research --retest RUN --all
+```
+
+The trace reads the existing ledger and hashes the registered inputs. Each row names the attempt, checker statement, assumptions, sources and prerequisite attempts. Only a current finding has its recorded support. A trace runs no commands. Retest runs **the trusted verifier from that run**. Inspect its configuration before using it on a copied run. Retest saves each new verdict before moving on. The default follows changed evidence through its dependents. `--all` also checks unchanged registered certificates. Neither spends a model round. For a withdrawal or question about interpretation, add a [researcher note](#join-work-in-progress) to the relevant attempt. A new submission must address that concern.
+
+For separate inputs, keep the checker and every shared file in `evidence_files`. The trusted configuration can add `"evidence_groups":{"north":["north.csv"],"south":["south.csv"]}`. Each checked certificate then selects one group with `"evidence_group":"north"`. A registered control suite can use other groups, so a calibrated verdict conservatively binds all groups. For small shared inputs, use one flat manifest.
+
+When an argument uses the checked statements of attempts 1 and 3, include `"depends_on":[1,3]` alongside its certificate. The verifier receives their checker statements and assumptions under `premises`, keyed by attempt number. It must check the implication and carry conditional assumptions into a conditional verdict. Each earlier attempt must still have registered evidence under the selected checker. A changed or disputed premise blocks dependent conclusions. An interrupted submission with changed support remains unresolved until explicitly rechecked. These relationships are declared. No automatic analysis can detect an undeclared external input or a missing mathematical premise.
+
+Use [the calibrated panels replay](evaluation/retest/README.md) for a worked example and [detached replay](docs/passes.md) to export the ancestor requests and evidence.
+
 ## Live sources and research pathways
+
+For a bound, record a prior implication in the applicable intake or exact-claim review. In this example the cited table and the arithmetic would need independent inspection.
+
+```json
+{"prior_bounds":[{"source":1,"locator":"Appendix D, table of seven-dimensional forests","derivation":"Sum the 7-face caps and apply the layer degree identity.","metric":{"name":"edge upper bound","scope":"unrestricted induced paths in the binary 9-cube","direction":"min","value":247},"assumptions":[]}]}
+```
+
+`source` selects the 1-based entry in that assessment's dated sources. Use the same exact metric, scope, direction and assumptions list as the verifier. Status and trace report the strongest matching undisputed reference across the run. Positive signed gain measures numerical improvement against those reported references only. A later comparison cannot establish earlier priority. A reported implication holds back improvement credit, and a disputed or stale finding is unchecked. [Nine-cube regression](evaluation/discovery-and-transfer/discovery/credit.py)
 
 New standard research runs request a live intake before candidate verification. A supplied trusted config opts in with `live_research: true`. The established cube witness retains its offline exact-check path. Repeated bounded three-cube searches can use the [optional Rust search tool](evaluation/performance/native/README.md#bounded-three-cube-search). Old pending packets retain their original contract.
 
@@ -109,7 +133,7 @@ For a local Markdown checkpoint elsewhere, run `python3 xfactor.py report RUN --
 
 ## Research involvement
 
-Research involvement controls how the investigator communicates with the operator. Choose `autonomous` for ordinary unattended research, `updates` for brief progress on stderr, or `consult` for those updates and a pause when a consequential choice needs the operator. A saved run keeps its mode. Learning has its own setting.
+Research involvement controls how the investigator communicates with the operator. Choose `autonomous` for ordinary unattended research, `updates` for brief progress on stderr, or `consult` for those updates and a pause when a consequential choice needs the operator. A saved run keeps its mode.
 
 ```sh
 python3 xfactor.py start --run RUN --involvement consult --goal-file objective.md
@@ -123,20 +147,9 @@ A model request in `consult` mode includes a `consultation` example. Return an o
 
 Reopening a pending question uses no model rounds. The engine saves the selection before requesting more research and passes it to the model as `operator_decision`. Later requests in the same consulted run may include the most recent choice as `previous_operator_decision`, after checking its original evidence and configuration. This helps a fresh host remember the user's preference across intervening work. The separate field records historical context. After an interrupted answer, retry the same decision ID and choice ID. If the engine rejects a stale ID, read the current packet and show any new question before asking for a selection. Changed findings, assumptions, registered inputs or configuration can expire a choice. A completed investigation or exhausted attempt budget takes priority. To release a pending question, run `python3 xfactor.py drive RUN --involvement autonomous` or select `updates`. A choice directs work within the existing objective and permissions. All scientific conclusions still require independent evidence.
 
-## Learning and proof simplification
-
-The first interactive project run asks when to explain and when to involve you, then saves both choices. For a learner, setup also offers to open the included local Study app when the first suitable verified finding is ready. End-only learning waits for the closing checkpoint. Set this project choice with `./research --setup --study-open auto` or `manual`. A native host asks in chat. The terminal accepts a number or a displayed choice. A saved profile is reused on later runs. Explicit flags select a one-run override; unattended runs use saved choices or default to results only and independent work. Resume uses the investigation’s own settings. To change them for that investigation, use `./research --resume RUN --learning both` or `--involvement updates`.
-
-```sh
-./research --goal-file objective.md --learning end --run research-runs/study
-python3 integrations/passes.py lesson research-runs/study --kind recap
-```
-
-Scheduled lessons use stderr so model packets on stdout remain valid JSON. The default transport exposes those packets to the active host independently of provider. For an unattended command model supply a trusted config. [Runnable external adapter and checker](examples/plug-in/README.md)
+## Notebook and proof simplification
 
 For a readable offline snapshot, run `python3 integrations/notebook.py RUN --output notebook.html` and open the file in a browser. The notebook separates current evidence from historical assessments and connects pathway decisions to the corresponding attempts. Use the per-attempt retrieval command to inspect a witness locally. Add `--include-certificate N` to embed a reviewed certificate of up to 2 KiB in the exported notebook. Choose a new output path. Review the contents before sharing a private investigation.
-
-Ask the native researcher for a hint, a guided explanation, or a worked answer. The host uses `python3 integrations/passes.py learn RUN --pace guided` with the chosen pace (`hints`, `guided` or `answers`). This produces an instruction packet grounded in the actual state. The host explains what the evidence shows and may offer an exercise. The research loop can continue independently.
 
 Ask for a simpler proof after verification. The host runs `python3 integrations/passes.py simplify RUN`, obtains the basis, and submits an alternative certificate to `python3 integrations/passes.py check-simplification RUN -`. The trusted verifier must check both certificates for the same stated claim and evidence, and measure a strict reduction in the same named unit. The accepted alternative is a companion. The original stays in the run. If the checker cannot establish the comparison, retain the original. [Checker contract and limitations](docs/passes.md) · [Worked example](examples/passes/README.md)
 
@@ -180,7 +193,7 @@ Use this command to attach a reviewed configuration and recheck the latest saved
 python3 xfactor.py recheck RUN --config FILE
 ```
 
-The explicit configuration option invalidates any unsubmitted request. Recover a response already saved for checking before using this option. The configuration is saved before the verifier runs. If the verifier fails, fix the cause and retry `recheck RUN` or repeat the same command. With no outstanding request, reusing the same configuration and working directory keeps the existing revision.
+A changed configuration invalidates an unsubmitted request. Repeating the same configuration leaves its revision and pending request intact. To recheck while that request is outstanding, select the committed attempt explicitly. Recover a response already saved for checking before using this option. The configuration is saved before the verifier runs. If the verifier fails, fix the cause and retry `recheck RUN` or repeat the same command. With no outstanding request, reusing the same configuration and working directory keeps the existing revision.
 
 When a verifier is attached during live research, it defaults to `"verifier_scope": "claim"`. Its accepted statement remains verified while the investigation continues within its remaining budget. A trusted configuration can specify `"verifier_scope": "objective"` when the checker covers the original question in full. A preconfigured verifier supplied at the start keeps its existing completion behavior unless the configuration selects claim scope. A model response cannot change the verifier’s scope.
 
@@ -189,7 +202,6 @@ To calibrate a new checker, run `python3 integrations/check_controls.py --config
 A resumed packet can also expose `recorded_attempts` for this run. Search the catalog by method or finding, read the effective check for an attempt, or reconstruct its previously submitted certificate. [Packet examples and paging](docs/connect.md#resume-a-run)
 
 A saved configuration records its working directory. After moving or copying a run, equip a configuration pointing to the intended destination before rechecking. Keep blind trials in separate collections and turn off sibling memory via `memory: false`. A live run can surface a scoped finding from a matching earlier attempt even if that investigation ended on a failed approach. Its record path and attempt number let the model inspect the original certificate. A spare result slot can carry both a primary construction and a supplementary claim about the same attempt. A matching failed certificate may appear as `candidate_diagnostic` with the registered checker’s observation and request ID. Recheck the original inputs and assumptions before applying either finding to a new problem.
-
 
 ### Calibrate a verifier during research
 

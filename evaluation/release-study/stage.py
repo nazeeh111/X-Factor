@@ -51,14 +51,17 @@ def digest_tree(engine):
 
 
 def deploy_snapshot(engine):
+    """For an exact historical comparison, require a full clone with the pinned runtime."""
     manifest = json.loads((BASE / "runtimes" / "candidate-freeze.json").read_text())
-    delta = BASE / "runtimes" / "candidate-delta.zip"
-    if hashlib.sha256(delta.read_bytes()).hexdigest() != manifest["delta_sha256"]:
-        raise ValueError("Incorrect revised runtime delta")
+    index = json.loads((BASE.parent / "historical-runtimes.json").read_text())
+    name = "evaluation/release-study/runtimes/candidate-delta.zip"
+    delta = subprocess.check_output(["git", "show", index["revision"] + ":" + name], cwd=ROOT)
+    if hashlib.sha256(delta).hexdigest() != manifest["delta_sha256"]:
+        raise ValueError("Incorrect historical runtime delta")
     deploy(engine, manifest["base"])
     for name in manifest["removed"]:
         (engine / name).unlink()
-    with zipfile.ZipFile(delta) as zipped:
+    with zipfile.ZipFile(io.BytesIO(delta)) as zipped:
         for name in zipped.namelist():
             target = engine / name
             if (

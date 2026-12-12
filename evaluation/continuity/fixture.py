@@ -7,8 +7,6 @@ import sys
 FAILURE_NOTE = "The residual case exceeds this fixture's configured domain; narrow the next test."
 BASE_CLAIM = "The list [1, 2, 1] is invariant under reversal."
 REJECTION = "The proposed universal reversal argument fails on [1, 2, 4]."
-PRIVATE_RESPONSE = "CONTROL_PRIVATE_TUTOR_RESPONSE"
-PRIVATE_RUBRIC = "CONTROL_PRIVATE_TUTOR_RUBRIC"
 RAW_LOG = "CONTROL_RAW_LOG_NOT_FOR_RESEARCH"
 
 

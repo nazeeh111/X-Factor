@@ -358,6 +358,8 @@ print(json.dumps(dict(status=status, detail="Checked independently.")))
 
     def test_configuration_change_expires_pending_choice(self):
         _, decision_id, _ = self.partial_consultation()
+        self.assertEqual(self.cli("equip", "--config", self.config)[0]["status"], "awaiting_decision")
+        self.config.write_text(json.dumps(dict(json.loads(self.config.read_bytes()),verifier_scope="claim")))
         self.assertEqual(self.cli("equip", "--config", self.config)[0]["status"], "active")
         self.assertNotEqual(self.command("drive", self.run_dir, "--decide", decision_id, "enumerate").returncode, 0)
         packet, _ = self.cli("next")

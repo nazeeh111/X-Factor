@@ -1,0 +1,265 @@
+"""Use the public launcher and a real process verifier across an interrupted recalibration."""
+import json
+from datetime import date
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from zipfile import ZipFile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+ENGINE = ROOT / "xfactor.py"
+CLI = ROOT / "research"
+CHECK = '''import json, sys
+from pathlib import Path
+p = json.load(sys.stdin)
+c = p["response"]["certificate"]
+group = c["evidence_group"]
+with Path("calls").open("a") as log: print(group, file=log)
+if Path(group + ".busy").exists(): sys.exit(75)
+v = int(Path(group + ".txt").read_text())
+ok = v == c["reading"]
+print(json.dumps(dict(status=c.get("status","partial") if ok else "unresolved", detail="Read calibrated integer.",
+    verified_claim=f"Channel {group} reads {v}." if ok else None,
+    assumptions=c.get("assumptions",["metres"]), progress_metric=dict(name="cost", scope="all cases", direction="min", value=v))))
+'''
+
+
+class Lineage(unittest.TestCase):
+    def call(self, *args, data=None, ok=True):
+        r = subprocess.run([sys.executable, "-B", "-S", *args], input=json.dumps(data), cwd=self.d,
+                           capture_output=True, text=True, timeout=120)
+        self.assertEqual(ok, r.returncode == 0, r.stderr + r.stdout[:500])
+        return json.loads(r.stdout) if ok else r.stderr
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.d = Path(temp.name)
+        self.run = self.d / "research-runs" / "flow"
+        self.path = self.run / "state.json"
+        (self.d / "verify.py").write_text(CHECK)
+        groups = {letter: [letter+".txt"] for letter in "abcd"}
+        for letter in groups:
+            (self.d / (letter+".txt")).write_text("250")
+        settings = dict(verifier=[sys.executable,"verify.py"], evidence_files=["verify.py"],
+                        evidence_groups=groups, memory=False)
+        (self.d / "settings.json").write_text(json.dumps(settings))
+        self.request = self.call(CLI, "--native", "--config", "settings.json", "--run", self.run,
+                                 "--steps", "8", "Estimate the four flow channels.")
+        self.calls = self.d / "calls"
+
+    def submit(self, letter, parents=(), ok=True, *, fields=None, certificate=None):
+        data = dict(request_id=self.request["request_id"], strategy="recompute", claim="estimate",
+                    certificate=dict(evidence_group=letter, reading=250), sources=["paper appendix A"])
+        data.update(fields or {})
+        data["certificate"].update(certificate or {})
+        if parents:
+            data["depends_on"] = list(parents)
+        result = self.call(ENGINE, "submit", self.run, "-", data=data, ok=ok)
+        if ok:
+            self.request = self.call(ENGINE, "next", self.run)
+        return result
+
+    def branch(self):
+        self.submit("a")
+        self.submit("b",[1])
+        self.submit("c",[2])
+        self.submit("d")
+        self.assertEqual(self.calls.read_text().split(), list("abcd"))
+        self.original = json.loads(self.path.read_text())["history"]
+
+    def test_transitive_drift_noop_and_fresh(self):
+        self.branch()
+        before = self.path.read_bytes()
+        self.assertEqual(self.call(CLI,"--retest",self.run)["rechecked"], [])
+        self.assertEqual(self.path.read_bytes(),before)
+        (self.d/"a.txt").write_text("250\n")
+        trace = self.call(CLI,"--trace",self.run)
+        self.assertEqual([r["state"] for r in trace["findings"]],["stale","blocked","blocked","current"])
+        self.assertEqual(trace["findings"][2]["depends_on"],[2])
+        self.assertEqual(trace["findings"][0]["sources"],["paper appendix A"])
+        self.assertEqual(trace["findings"][0]["assumptions"],["metres"])
+        self.assertEqual(self.path.read_bytes(),before)
+        summary=self.call(CLI,"--retest",self.run)
+        self.assertEqual(summary["rechecked"],[1,2,3])
+        self.assertEqual(self.calls.read_text().split(),list("abcdabc"))
+        self.assertEqual(summary["remaining"],4)
+        self.assertEqual(json.loads(self.path.read_text())["history"],self.original)
+        full=self.call(CLI,"--retest",self.run,"--all")
+        self.assertEqual(full["rechecked"],[1,2,3,4])
+        self.assertEqual(self.calls.read_text().split(),list("abcdabcabcd"))
+        self.assertEqual(summary["findings"],full["findings"])
+
+    def test_contradiction_does_not_promote_descendants(self):
+        self.branch()
+        (self.d/"a.txt").write_text("7")
+        self.assertTrue(self.call(ENGINE,"status",self.run,"--attempt","3")["effective_check"]["needs_recheck"])
+        summary=self.call(CLI,"--retest",self.run)
+        self.assertEqual(summary["rechecked"],[1])
+        self.assertEqual([r["state"] for r in summary["findings"]],["unresolved","blocked","blocked","current"])
+        self.assertEqual(self.calls.read_text().split(),list("abcda"))
+        self.assertIn("pending", self.call(CLI,"--export",self.run,"--attempt","3","--out","b.zip",ok=False))
+        self.assertFalse((self.d/"b.zip").exists())
+        (self.d/"a.txt").write_text("250 ")
+        self.assertEqual(self.call(CLI,"--retest",self.run)["rechecked"],[1,2,3])
+
+    def test_detached_replay_checks_every_ancestor_and_omits_other_panels(self):
+        self.branch()
+        self.call(CLI,"--export",self.run,"--attempt","3","--out","current.zip","--test-replay")
+        with ZipFile(self.d/"current.zip") as f:
+            manifest=json.loads(f.read("manifest.json"))
+            self.assertEqual(manifest["format"],2)
+            self.assertEqual([x["source_record"]["attempt"] for x in manifest["support"]],[1,2])
+            self.assertEqual(set(manifest["registered_evidence"]),{"work/verify.py","work/a.txt","work/b.txt","work/c.txt"})
+            self.assertNotIn("work/d.txt",f.namelist())
+            self.assertEqual(json.loads(f.read("request.json"))["premises"]["2"]["verified_claim"],
+                             "Channel b reads 250.")
+        self.assertEqual(self.calls.read_text().split(),list("abcd"))
+
+    def test_conflicting_context_and_interruption(self):
+        self.branch()
+        (self.d/"a.txt").write_text("250 ")
+        (self.d/"b.busy").touch()
+        self.call(CLI,"--retest",self.run,ok=False)
+        self.assertEqual(self.calls.read_text().split(),list("abcdab"))
+        (self.d/"b.busy").unlink()
+        self.assertEqual(self.call(CLI,"--retest",self.run)["rechecked"],[2,3])
+        self.call(ENGINE,"context",self.run,"--attempt","1","Calibration disputed")
+        summary=self.call(CLI,"--retest",self.run)
+        self.assertEqual([r["state"] for r in summary["findings"]],["disputed","blocked","blocked","current"])
+        self.assertNotIn("Calibration disputed",json.dumps(summary))
+
+    def test_dependency_must_be_checked_earlier_and_group_declared(self):
+        for parents in [[1],[True],[0],[-1],["1"]]:
+            self.assertIn("depends_on",self.submit("a",parents,ok=False))
+        self.assertIn("evidence_group",self.submit("z",ok=False))
+        self.assertFalse((self.run/"response.json").exists())
+        self.submit("a")
+        self.assertIn("depends_on",self.submit("b",[1,1],ok=False))
+        self.assertEqual(self.submit("b",[1])["status"],"partial")
+
+    def test_interrupted_child_then_revised_parent_can_resume(self):
+        self.submit("a")
+        (self.d / "b.busy").touch()
+        self.submit("b", [1], ok=False)
+        self.assertTrue((self.run / "response.json").exists())
+        (self.d / "b.busy").unlink()
+        (self.d / "a.txt").write_text("250 ")
+        self.request = self.call(CLI, "--resume", self.run)
+        self.assertEqual(self.request["remaining"], 6)
+        self.assertFalse((self.run / "response.json").exists())
+        trace = self.call(CLI, "--retest", self.run)
+        self.assertEqual(trace["rechecked"], [1])
+        self.assertEqual(trace["findings"][1]["state"], "unregistered")
+        self.assertEqual(self.calls.read_text().split(), ["a","b","a"])
+        self.call(ENGINE,"recheck",self.run,"--attempt", "2")
+        self.assertEqual(self.call(CLI, "--trace", self.run)["findings"][1]["state"], "current")
+
+    def test_no_default_group_and_malformed_model_attempt_costs_one_round(self):
+        data = dict(request_id=self.request["request_id"], strategy="prose", claim="absent")
+        self.assertIn("evidence_group", self.call(ENGINE,"submit",self.run,"-",data=data,ok=False))
+        self.assertFalse((self.run/"response.json").exists())
+        settings = json.loads((self.d / "settings.json").read_text())
+        settings["model"] = [sys.executable, "model.py"]
+        (self.d/"m.json").write_text(json.dumps(settings))
+        (self.d/"model.py").write_text(
+            'import sys,json\nwith open("calls","a") as f: print("bad",file=f)\n'
+            'print(json.dumps(dict(request_id=json.load(sys.stdin)["request_id"],'
+            'strategy="solve",claim="x",certificate={"evidence_group":"none"})))')
+        run = self.run.with_name("trial")
+        self.call(CLI,"--config","m.json","--run",run,"--steps","1","Estimate channel a.")
+        self.call(CLI,"--resume",run)
+        self.assertEqual(self.calls.read_text().split(),["bad"])
+        state = json.loads((run/"state.json").read_text())
+        self.assertEqual(state["status"],"exhausted")
+        self.assertEqual(state["history"][0]["origin"],"invalid model output")
+
+    def test_missing_pins_and_idempotent_configuration(self):
+        self.submit("a")
+        self.submit("b",[1])
+        before = self.path.read_bytes()
+        self.call(ENGINE,"equip",self.run,"--config","settings.json")
+        self.assertEqual(self.path.read_bytes(),before)
+        self.call(ENGINE,"recheck",self.run,"--attempt","2","--config","settings.json")
+        record = json.loads(self.path.read_text())
+        self.assertEqual(record["pending"]["request_id"], self.request["request_id"])
+        self.assertFalse(record.get("configuration_history"))
+        del record["rechecks"][-1]["check"]["dependency_sha256"]
+        self.path.write_text(json.dumps(record))
+        self.assertTrue(self.call(ENGINE,"status",self.run)["latest"]["needs_recheck"])
+        self.assertEqual(self.call(CLI,"--trace",self.run)["findings"][-1]["state"],"blocked")
+        self.call(CLI,"--export",self.run,"--attempt","2","--out","bad.zip",ok=False)
+        self.assertEqual(self.call(CLI,"--retest",self.run)["rechecked"],[2])
+
+    def test_conditional_chain_requires_assumptions_and_preserves_them(self):
+        condition = dict(status="conditional",assumptions=["dry day"])
+        self.submit("a", certificate=condition)
+        self.assertEqual(self.submit("b",[1],certificate={"status":"verified"})["status"],"unresolved")
+        self.assertEqual(self.submit("c",[1],certificate={"status":"conditional"})["status"],"unresolved")
+        result = self.submit("d",[1],certificate=condition)
+        self.assertEqual(result["status"],"conditional")
+        self.assertEqual(result["assumptions"],["dry day"])
+        self.call(CLI,"--export",self.run,"--attempt","4","--out","dry.zip","--test-replay")
+
+    def test_correction_of_upstream_premise_reopens_verified_objective(self):
+        self.submit("a")
+        self.submit("b",[1],certificate=dict(status="verified"))
+        self.assertEqual(json.loads(self.path.read_text())["status"], "verified")
+        (self.d / "a.txt").write_text("7")
+        self.assertEqual(self.call(CLI,"--retest",self.run)["rechecked"], [1])
+        self.assertEqual(self.call(CLI,"--resume",self.run)["remaining"],6)
+        (self.d / "a.txt").write_text("250 ")
+        self.assertEqual(self.call(CLI,"--retest",self.run)["rechecked"], [1,2])
+        self.assertEqual(json.loads(self.path.read_text())["status"],"verified")
+        result = self.call(ENGINE,"context",self.run,"--attempt","1","Calibration disputed.")
+        self.assertTrue(result["completion_reopened"])
+        self.assertEqual(self.call(CLI,"--resume",self.run)["remaining"],6)
+
+    def test_record_page_refreshed_without_altering_history(self):
+        self.submit("a")
+        self.submit("b",[1])
+        call = dict(name=self.request["recorded_attempts"]["tool"],
+                    input=dict(record="attempt",attempt=2,page=1))
+        data = dict(request_id=self.request["request_id"],strategy="read",claim="inspect",tool_call=call)
+        self.call(ENGINE,"submit",self.run,"-",data=data)
+        original = json.loads(self.path.read_text())["history"]
+        (self.d / "a.txt").write_text("7")
+        self.call(CLI,"--retest",self.run)
+        result = self.call(CLI,"--resume",self.run)
+        page = result["previous"][-1]["check"]["observation"]
+        self.assertEqual(json.loads(page["json_text"])["effective_check"]["status"],"unresolved")
+        self.assertEqual(json.loads(self.path.read_text())["history"],original)
+
+    def test_supplementary_claim_rechecks_its_selected_files(self):
+        first = self.request["request_id"]
+        self.submit("a")
+        candidate = dict(request_id=first,certificate=dict(evidence_group="b",reading=250))
+        (self.d / "claim.json").write_text(json.dumps(candidate))
+        args = (ENGINE,"check-claim",self.run,"--attempt","1","--config","settings.json","--certificate","claim.json")
+        check = self.call(*args)["check"]
+        self.assertEqual(set(check["evidence_sha256"]),{"verify.py","b.txt"})
+        (self.d / "b.txt").write_text("7")
+        self.call(*args,ok=False)
+        self.assertEqual(self.calls.read_text().split(),["a","b","b"])
+
+    def test_cross_group_controls_are_inputs_to_the_verdict(self):
+        settings = json.loads((self.d / "settings.json").read_text())
+        settings["evidence_files"].append("controls.json")
+        settings["verifier_controls"] = "controls.json"
+        cases = [dict(name=status,certificate=dict(evidence_group="b",reading=value),expected_status=status)
+                 for value,status in [(250,"partial"), (7,"unresolved")]]
+        (self.d / "controls.json").write_text(json.dumps({"cases":cases}))
+        (self.d / "suite.json").write_text(json.dumps(settings))
+        (self.d / "goal").write_text("Estimate the four flow channels.")
+        report = self.call(ROOT/"integrations/check_controls.py","--config","suite.json",
+                           "--goal-file","goal","--controls","controls.json")
+        self.assertTrue(report["passed"])
+        self.request = self.call(ENGINE,"equip",self.run,"--config","suite.json","--next")
+        self.assertEqual(self.submit("a")["status"],"partial")
+        (self.d / "b.txt").write_text("7")
+        trace = self.call(CLI,"--retest",self.run)
+        self.assertEqual(trace["rechecked"],[1])
+        self.assertEqual(trace["findings"][0]["state"],"unresolved")

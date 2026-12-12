@@ -122,7 +122,7 @@ xfactor.main()
 
     def cli_frontdoor(self, objective, *flags):
         proc = subprocess.run([sys.executable, ROOT / "research", objective, "--native", "--run", self.run,
-                               "--learning", "off", "--involvement", "autonomous", *flags],
+                               "--involvement", "autonomous", *flags],
                               cwd=self.base, capture_output=True, text=True, timeout=10)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         return json.loads(proc.stdout)

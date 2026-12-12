@@ -1,52 +1,4 @@
-# Learning and optional proof simplification
-
-## Choose when to learn
-
-```sh
-./research "Sum of three cubes for 42" --learning both
-./research --resume RUN
-```
-
-A new interactive terminal investigation asks for a choice once. Use the numbered options or type their names. Chat hosts should ask before starting unless the caller chose a schedule already, then pass it explicitly. An explicit flag bypasses the terminal question. Unattended launches default to `off`.
-
-| Mode | Automatic lessons |
-| --- | --- |
-| `off` | None |
-| `throughout` | A milestone as each round or independent recheck is committed |
-| `end` | A recap at a verified result, exhausted budget, interruption, or recoverable research stop |
-| `both` | Milestones and the recap |
-
-The run saves its schedule independently of the model and verifier settings. Resume and equip carry it forward. `./research --resume RUN --learning MODE` is an explicit change for the same investigation. The pending request keeps its scientific request ID. Its optional teaching instructions follow the new choice immediately. Runs without a saved schedule behave as `off`.
-
-The CLI prints automatic lessons on stderr and leaves research JSON on stdout. A native request that is waiting for a model response is an ordinary handoff. Replay a finished run with the lesson command below. For chat, surface the lesson to the caller from the tool output or render it with the commands below. A successful subprocess or saved checkpoint alone does not establish that a host showed a lesson.
-
-## Replay and work at your pace
-
-```sh
-python3 integrations/passes.py lesson RUN
-python3 integrations/passes.py lesson RUN --kind milestone --attempt 2 --answers
-python3 integrations/passes.py learn RUN --pace guided
-```
-
-`lesson` renders readable Markdown from the last committed checkpoint, including during an in-progress model call. Replay a particular attempt with `--kind milestone --attempt N`. The default recap for an active investigation summarizes progress so far. If a process loses its output or is terminated before printing, replay is available from committed evidence. A run without a committed attempt shows that boundary and an exercise based on the objective.
-
-Scheduled recaps open with the latest checked statement and its scope, the checker’s reason, and a checkpoint link. Milestones add one optional reasoning question. A recap following a milestone leaves that question out. Replay a lesson to see the witness excerpt, registered verification inputs, recorded sources and a next test when available. Check status and certificate excerpts come from the investigation. Model-proposed explanations, exercises, answers and next tests are labeled as unchecked. A lesson may use a partial result or an observed example while identifying the gap to the objective. Answers are hidden by default. For read-only tutoring, ask for a hint, a guided explanation, or the worked answer. The host uses `learn` with `--pace hints|guided|answers` and links its explanation to the packet’s `checkpoint_record` inside the run directory. In `guided` mode offer feedback on one exercise at a time and keep research moving while the learner decides whether to respond.
-
-For a practice session that responds to your reasoning, ask the native host to start [local practice](learning.md). The host requests permission to save the session and uses the current checker evidence to guide a prerequisite exercise or a fresh transfer problem.
-
-Scheduled runs can request optional teaching text in the same research round. The checker receives the research response with the teaching field removed. The renderer supplies an exercise from the checkpoint when a model leaves the teaching field out. Off mode requests no teaching and performs no extra inference. Replay uses the committed record and needs no model invocation.
-
-LearnHarness uses prediction followed by explanation and practice, with linked reasoning records. X Factor borrows the self-explanation prompt and deferred feedback. Learner responses are optional and do not affect the research loop. [LearnHarness](https://github.com/amosblomqvist/learnharness#how-it-works)
-
-Understand-Anything pairs a guided tour with drill-down to the underlying code and relationships. X Factor uses the same navigation pattern with a chronological recap and links to specific attempt and recheck records. A flat sequence serves the current run model. [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything#3-explore-the-dashboard)
-
-In the offline notebook, a recorded change of approach can serve as a practice exercise. Read the cited source observations and earlier checker outcomes, propose a discriminating test, then reveal the recorded rationale and test. The linked evidence comes from the committed decision and describes what was observed at that point. The recorded decision is feedback on the historical reasoning. The notebook offers this exercise during milestone learning or with a completed recap. It needs no network, model call, or learner response. [Understand-Anything tour design](https://github.com/Egonex-AI/Understand-Anything/blob/main/understand-anything-plugin/agents/tour-builder.md) · [LearnHarness fork practice design](https://github.com/1unarzDev/learn_harness/blob/main/docs/architecture.md#7-practice--strengthening-not-assessment-owner-ruling-2026-09-29)
-
-Practice followed by corrective feedback informs pacing. Butler, Karpicke and Roediger measured prose recall after multiple-choice practice. X Factor’s teaching study recorded one successful transfer response from a fresh simulated learner. Human comprehension and retention remain unmeasured. [Learning study](../evaluation/learning-practice/README.md) · [Butler, Karpicke and Roediger, 2008](https://learninglab.psych.purdue.edu/downloads/2008/2008_Butler_Karpicke_Roediger_JEPLMC.pdf)
-
-## Test your prediction
-
-For a numeric or structured witness, write a proposed alternative as one JSON value in a new file. Run `python3 integrations/passes.py lesson RUN --try-certificate alternative.json` to execute the same trusted verifier once on the latest verified objective. The lesson prints its actual verdict and explanation alongside the original record. Replacing the route cost 7 with 8 in the plug-in example fails the route-sum condition. The run stays byte-identical. This optional operation needs current registered evidence and can cost as much as a verifier call. Standard lessons use the committed snapshot without running a checker. [Executable example](../examples/plug-in/test.py)
+# Independent verification and proof simplification
 
 ## Handoff for a fresh review
 
@@ -75,7 +27,7 @@ python3 integrations/passes.py check-review-evidence review.json ROOT
 
 The command checks the packet basis and every SHA-256 in its nonempty evidence manifest. It reports missing or changed inputs and reads the supplied files without changing them. A match records byte consistency. Scientific review and source attribution use the draft and evidence separately. If the reviewer can receive only selected inputs, compare their individual digests to `evidence_sha256` and identify any inputs required for the review that remain unavailable.
 
-To review the scientific text a reader will see, use `python3 integrations/passes.py review RUN --draft FILE`. The optional attachment preserves the exact authorized UTF-8 text of a regular `.md`, `.txt` or `.tex` file up to 1 MiB and its raw-byte SHA-256, both covered by the packet's basis. It adds no draft path, past verdict, or learner record. Private learner directories, including resolved symlink targets, are refused. Changed draft bytes, file identity, evidence, or committed state invalidate the export. Up to 32 nonprinting-character signals include Unicode codes and one-based line/column coordinates, with a total count. Ordinary newlines, CRLF and indentation tabs are allowed; interior tabs are signals for review. A reviewer must compare the actual draft's quantifiers, signs, units and numerical identities against the certificate and authorized raw evidence. These byte and format checks do not verify mathematics or guarantee that a final chat response uses the attached bytes. The standard review command retains its existing packet format and basis.
+To review the scientific text a reader will see, use `python3 integrations/passes.py review RUN --draft FILE`. The optional attachment preserves the exact authorized UTF-8 text of a regular `.md`, `.txt` or `.tex` file up to 1 MiB and its raw-byte SHA-256, both covered by the packet's basis. It omits draft paths and past verdicts. Private data directories, including resolved symlink targets, are refused. Changed draft bytes, file identity, evidence, or committed state invalidate the export. Up to 32 nonprinting-character signals include Unicode codes and one-based line/column coordinates, with a total count. Ordinary newlines, CRLF and indentation tabs are allowed; interior tabs are signals for review. A reviewer must compare the actual draft's quantifiers, signs, units and numerical identities against the certificate and authorized raw evidence. These byte and format checks do not verify mathematics or guarantee that a final chat response uses the attached bytes. The standard review command retains its existing packet format and basis.
 
 For a supplementary result, select its 64-character receipt ID from the manuscript's `supplementary[].record.path` (`claim-checks/ID.json`).
 
@@ -92,7 +44,7 @@ python3 integrations/passes.py simplify RUN
 python3 integrations/passes.py check-simplification RUN proposal.json
 ```
 
-The first command reads the recorded finding and the original certificate. If the host finds an eligible simplification, submit a JSON object with the packet’s `basis` and the new `certificate`. The proposal can also be piped on stdin with `-`. Keep the original when independent proof review is unavailable or when the selected measure does not improve. A clearer explanation can still be presented as teaching prose.
+The first command reads the recorded finding and the original certificate. If the host finds an eligible simplification, submit a JSON object with the packet’s `basis` and the new `certificate`. The proposal can also be piped on stdin with `-`. Keep the original when independent proof review is unavailable or when the selected measure does not improve.
 
 The selected verifier must bind the check to the exact objective and pin the formal statement, assumptions, dependencies and evidence separately from any model-provided claim. When the theorem depends on premises, return them in `assumptions`. Simplification compares these on the recorded result, the rechecked original and the proposed replacement. The manuscript packet carries them with the supported statement. For this optional pass the verifier must return a stable `verified_claim` and `proof_complexity` with a nonempty `unit` and nonnegative integer `value` computed by the verifier. Choose the measure for the proof representation under review. For instance, an exact checker can count steps in a fixed proof language, or a proof assistant adapter can count terms under a pinned syntax. A verifier that checks only a special case must never report the original broader proposition. Register all local verification inputs in `evidence_files`.
 
@@ -137,7 +89,7 @@ The recipient extracts the ZIP into an empty directory and follows `REPRODUCE.md
 
 Export is read-only and never runs a checker. After reviewing and trusting the source, a recipient can run the supplied command for a registered Python checker with no arguments or a fixed `--check` or `--verify` mode. Other commands require the operator to supply the reviewed runtime and invocation. Compare the actual output with the manifest. Python packages, proof assistants, external services and response fields outside the certificate and request ID may be needed by a particular verifier.
 
-Review the actual objective, certificate, scientific conditions and registered files before sharing. They are copied as supplied. Use regular, single-link evidence files with portable, non-hidden relative names. The exporter omits private learner sessions, raw working notes, model strategy and adapter settings. File hashes let the recipient check the received bytes against the manifest. Establish the source of the archive separately. The detached necklace test reproduced 217 rotation classes and rejected a certificate reporting 216. [Detached replay and adverse controls](../tests/test_reproduce_package.py)
+Review the actual objective, certificate, scientific conditions and registered files before sharing. They are copied as supplied. Use regular, single-link evidence files with portable, non-hidden relative names. The exporter omits private records, raw working notes, model strategy and adapter settings. File hashes let the recipient check the received bytes against the manifest. Establish the source of the archive separately. The detached necklace test reproduced 217 rotation classes and rejected a certificate reporting 216. [Detached replay and adverse controls](../tests/test_reproduce_package.py)
 
 For delivery to another investigator, add `--test-replay` to the export command. It runs the selected **trusted** Python checker in a fresh directory with the exact public request and registered bytes, then tests every declared control. It compares the scientific fields, including assumptions and metric, and verifies the registered files after each invocation. The ZIP is published only if these checks pass. This tests portability on the current host. A checker can still depend on installed packages or external services.
 

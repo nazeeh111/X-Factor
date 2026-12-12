@@ -69,7 +69,7 @@ def prepare(source, parent, child_id, objective, config_path, rounds, additional
         "steps": transferred + additional,
         "amended_from": predecessor,
     }
-    for field in ("learning", "involvement", "follow_up"):
+    for field in ("involvement", "follow_up"):
         if field in parent:
             successor[field] = parent[field]
     return successor, transferred

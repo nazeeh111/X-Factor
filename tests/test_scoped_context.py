@@ -6,7 +6,6 @@ import subprocess
 import sys
 import unittest
 
-from integrations import study_lessons
 import test_manuscript as fixtures
 
 
@@ -40,10 +39,9 @@ class ScopedContext(unittest.TestCase):
         return subprocess.run([sys.executable, fixtures.ROOT / args[0], *args[1:]],
                               text=True, capture_output=True, timeout=20)
 
-    def test_notes_bind_to_their_attempt_and_never_become_peer_or_teaching_content(self):
+    def test_notes_bind_to_their_attempt_and_never_become_peer_content(self):
         first_peer = json.loads(self.case.cli("xfactor.py", "next", self.peer))
         self.assertEqual(first_peer["related"][0]["attempt"], 2)
-        self.case.cli("integrations/passes.py", "practice", self.run, "--start-local", "--attempt", "2")
         before = json.loads(self.case.cli("xfactor.py", "next", self.run))
         private = "The second input used the wrong calibration unit, private fixture 742."
         add = self.case.cli("xfactor.py", "context", self.run, "--attempt", "2", private)
@@ -65,13 +63,6 @@ class ScopedContext(unittest.TestCase):
         self.assertTrue(packet["primary"]["later_researcher_context"])
         self.assertNotIn("later_researcher_context", packet["prior_findings"][0])
         self.assertNotIn("later_researcher_context", packet["supplementary"][0])
-        self.assertEqual(set(study_lessons.catalog(self.run)[1]), {"1", self.receipt})
-        learn = self.case.cli("integrations/passes.py", "learn", self.run)
-        self.assertTrue(json.loads(learn)["finding"]["later_researcher_context"])
-        self.assertNotIn("The square of 4 is 16.", learn)
-        replay = self.case.cli("integrations/passes.py", "lesson", self.run, "--answers")
-        self.assertIn("The square of 3 is 9.", replay)
-        self.assertNotIn("The square of 4 is 16.", replay)
         handoff = self.case.cli("xfactor.py", "report", self.run, "--handoff")
         self.assertIn("working notes after this submission", handoff)
         review = json.loads(self.case.cli("integrations/passes.py", "review", self.run, "--evidence-first"))
@@ -80,17 +71,13 @@ class ScopedContext(unittest.TestCase):
         private_page = self.case.directory / "notebook.html"
         self.case.cli("integrations/notebook.py", self.run, "--output", private_page)
         self.assertIn("later researcher note", private_page.read_text())
-        blocked = self.command("integrations/passes.py", "practice", self.run, "--handoff")
-        self.assertNotEqual(blocked.returncode, 0)
-        self.assertIn("later researcher note", blocked.stderr)
-        self.assertNotIn(private, json.dumps([peer, packet, learn, replay, handoff, review,
-                                              private_page.read_text(), blocked.stderr]))
+        self.assertNotIn(private, json.dumps([peer, packet, handoff, review,
+                                              private_page.read_text()]))
 
         # The same bytes may be supplied for a distinct finding. A later submission can use both.
         other = self.case.cli("xfactor.py", "context", self.run, "--attempt", "1", private)
         self.assertTrue(json.loads(other)["added"])
         self.assertEqual(json.loads(self.case.cli("xfactor.py", "next", self.peer))["related"], [])
-        self.assertEqual(study_lessons.catalog(self.run)[1], {})
         report = self.case.cli("xfactor.py", "report", self.run)
         rechecks, supplements = report.split("## Independent recheck")[1].split("## Supplementary claim checks")
         self.assertIn("later researcher note", rechecks)
@@ -100,7 +87,6 @@ class ScopedContext(unittest.TestCase):
         self.assertNotIn("later_researcher_context", final["primary"])
         self.assertTrue(final["prior_findings"][0]["later_researcher_context"])
         self.assertTrue(final["supplementary"][0]["later_researcher_context"])
-        self.assertEqual(set(study_lessons.catalog(self.run)[1]), {"3"})
 
     def test_unscoped_legacy_note_keeps_its_cutoff(self):
         # Older inline notes carried only these two fields.
@@ -110,9 +96,7 @@ class ScopedContext(unittest.TestCase):
         packet = json.loads(self.case.export("--prior-attempt", "1"))
         self.assertNotIn("later_researcher_context", packet["primary"])
         self.assertTrue(packet["prior_findings"][0]["later_researcher_context"])
-        self.assertEqual(set(study_lessons.catalog(self.run)[1]), {"2"})
         self.case.cli("xfactor.py", "context", self.run, "Both counters need recalibration.")
-        self.assertEqual(study_lessons.catalog(self.run)[1], {})
         self.assertEqual(json.loads(self.case.cli("xfactor.py", "next", self.peer))["related"], [])
 
     def test_peer_fast_path_waits_for_a_checked_submission_that_saw_the_note(self):

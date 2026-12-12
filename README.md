@@ -15,10 +15,6 @@ Then ask a question in the same chat. For example, attach a paper and ask, “Ca
 
 If work stalls, ask the agent to **try a moonshot**. It can test a different explanation or representation against a small case, then return to focused work within the same budget. Ask “Where did we leave off?” to recover the current evidence and next test. [Research controls](CLI.md)
 
-## Learn alongside the research
-
-Choose **as we go** during setup and X Factor offers to open Study when the first verified finding is ready. The app comes with the local installation and follows the investigation in your browser. Open the exact evidence behind a finding, try an explanation in your own words, and return for practice. If you prefer **at the end**, Study waits for the closing result. You can also open it only when you ask. [Study guide](docs/learning.md)
-
 ## Inside an investigation
 
 **Can an initially hotter system get closer to equilibrium first?** In a reproduction of a three-state model, the hot and cold relaxation curves crossed as reported. Using the parameters printed in the paper, a second researcher found that the slowest relaxation mode reached its peak near a temperature of 0.401. The paper reports about 0.418. The note gives the inputs and separates the reproduced effect from the numerical discrepancy. [Read the physics note (PDF)](evaluation/field-research/three-state-relaxation/mpemba-research-note.pdf) · [Reproduce the calculation](evaluation/field-research/three-state-relaxation/README.md)

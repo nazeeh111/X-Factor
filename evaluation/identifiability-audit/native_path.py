@@ -41,7 +41,7 @@ def run(mode, desk, engine):
 
     start = time.perf_counter()
     launch = [engine / "research", "--native", "--goal-file", "BRIEF.md", "--run", "run",
-              "--steps", "2", "--learning", "off", "--knowledge", "isolated"]
+              "--steps", "2", "--knowledge", "isolated"]
     if mode == "preconfigured":
         launch.extend(["--config", config])
     packet = native(*launch)

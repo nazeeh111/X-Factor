@@ -98,7 +98,7 @@ class NativeCubeSearch(unittest.TestCase):
                 run = self.work / name / "run"
                 goal = "Sum of three cubes for 36"
                 request = json.loads(subprocess.check_output([sys.executable, ROOT / "research", "--native",
-                                     "--learning", "off", "--run", run, goal], stderr=subprocess.PIPE))
+                                     "--run", run, goal], stderr=subprocess.PIPE))
                 response = dict(request_id=request["request_id"], strategy="Search bounded triples",
                                 claim="Find a witness", tool_call={"name": "cube_search", "input": {"radius": 15}})
                 receipt = json.loads(subprocess.check_output([sys.executable, ROOT / "xfactor.py", "submit", run, "-"],

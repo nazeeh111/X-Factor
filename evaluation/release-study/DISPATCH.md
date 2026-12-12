@@ -9,5 +9,5 @@ All investigators received the following directions, with DESK replaced by its p
 The direct condition selected direct research using the investigator's own method. The two framework conditions selected the skill and engine inside the desk. Their instructions additionally asked each investigator to open `engine/.agents/skills/x-factor/SKILL.md`, start with the native command below and follow the native workflow, submitting through the engine as well as the clock. Local CLI help was permitted. J41's initial message used `independent` for the involvement value. A correction supplying `autonomous` was sent just after dispatch. The actual native run settings and receipt times are archived. All later framework instructions use the supported spelling.
 
 ```sh
-./engine/research --native --goal-file BRIEF.md --learning off --involvement autonomous --steps 30 --run run
+./engine/research --native --goal-file BRIEF.md --involvement autonomous --steps 30 --run run
 ```

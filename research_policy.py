@@ -70,6 +70,9 @@ def assessment(value):
         "sources": [{key: source[key] for key in (*SOURCE_FIELDS, "accessed_on")}
                     for source in sources],
     }
+    if "prior_bounds" in value:
+        from integrations.attribution import bounds
+        result["prior_bounds"] = bounds(value["prior_bounds"], sources)
     if value["phase"] == "novelty":
         result["candidate"] = value["candidate"]
         if "comparison" in value:
@@ -108,6 +111,7 @@ def objective_source(value, requested_url, sources):
 
 
 def current(state):
+    from integrations import user_context
     pathway = {"mode": "focused"}
     intake = None
     novelty = {}
@@ -118,7 +122,7 @@ def current(state):
             pathway = dict(recorded["pathway"], attempt=index)
         if "novelty_review" in recorded:
             pending_novelty = recorded["novelty_review"]
-        if "assessment" in recorded:
+        if "assessment" in recorded and not user_context.affects(state, index):
             check = dict(recorded["assessment"], attempt=index)
             if check["phase"] == "intake":
                 intake = check
@@ -169,10 +173,11 @@ def describe_pathway(state, packet, pathway):
             " and test a small case where the predictions differ. If the probe fails, drop it; if it works,"
             " check which part transfers to the original problem."
         )
-    packet["instructions"] += (
-        " Optional pathway_change: to, trigger, rationale, next_test, evidence (attempts or assessed URLs)."
-        " Moonshot triggers: structural_bottleneck, frontier_scale. Focused: falsifiable_subclaim or probe_refuted."
-    )
+    if state["history"] or pathway["mode"] == "moonshot":
+        packet["instructions"] += (
+            " Optional pathway_change takes to, trigger, rationale, next_test, evidence (attempts or assessed URLs)."
+            " Use structural_bottleneck or frontier_scale for moonshot, falsifiable_subclaim or probe_refuted for focused."
+        )
 
 
 def describe(state, packet):
@@ -189,10 +194,10 @@ def describe(state, packet):
     if phase in {"intake", "novelty"}:
         packet["instructions"] += (
             f" Submit research_check with phase {phase}, scope, sources and coverage. For literature, status"
-            " and overlap give status (checked, limited, unavailable or not_applicable) and detail. For discovery,"
-            " search primary sources and status registers; record queries and limits. Each source needs url,"
-            " title, version, accessed_on (YYYY-MM-DD) and observation. On a closed calculation mark"
-            " irrelevant searches not_applicable. Bound novelty claims to the search."
+            " and overlap give status (checked, limited, unavailable or not_applicable) and detail."
+            " Sources require url, title, version, accessed_on (YYYY-MM-DD) and observation."
+            " Check primary tables and status registers for implied results. Optional prior_bounds entries"
+            " take source (1-based), locator, derivation, assumptions (list) and metric (name, scope, direction, value)."
         )
     if phase == "novelty":
         packet["instructions"] += (
@@ -204,7 +209,7 @@ def describe(state, packet):
             " about the assumptions and direction. Credit known consequences."
         )
     else:
-        packet["instructions"] += " Before claiming novelty, request novelty_review with the exact candidate."
+        packet["instructions"] += " Request novelty_review with the exact claim before claiming novelty."
     locator = packet["objective"].strip()
     if is_source_url(locator):
         packet["research_check"]["objective_url"] = locator
@@ -216,12 +221,12 @@ def describe(state, packet):
                 " give the attempted route and remaining uncertainty in detail."
             )
     if phase == "intake" and not is_source_url(locator):
-        packet["instructions"] += ' For a calculation wholly defined by supplied inputs, research_check may be {"local_calculation":"why external coverage is inapplicable"}.'
+        packet["instructions"] += ' For supplied inputs alone, research_check may be {"local_calculation":"reason"}.'
     if phase == "intake" and packet["research_check"]["enforced_intake"]:
-        packet["instructions"] += " A tool request may precede intake."
+        packet["instructions"] += " Tools may precede intake."
         if state["config"].get("verifier"):
             packet["instructions"] += (
-                " A ready certificate may accompany completed intake unless a novelty review is pending."
+                " Combine intake and certificate unless review is pending."
             )
 
 

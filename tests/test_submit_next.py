@@ -30,7 +30,7 @@ class SubmitNext(unittest.TestCase):
         config.write_text(json.dumps(dict(verifier=[sys.executable, "check.py"],
                                           evidence_files=[self.evidence.name], timeout=0.5)))
         self.cli("start", "Count the sample", "--run", self.run, "--steps", "3",
-                 "--learning", "both", "--involvement", "consult", "--config", config)
+                 "--involvement", "consult", "--config", config)
         packet, _ = self.cli("next", self.run)
         self.reply = dict(request_id=packet["request_id"], strategy="count", claim="one", certificate=1)
 
@@ -87,16 +87,15 @@ class SubmitNext(unittest.TestCase):
         self.assertEqual(next_packet["remaining"], 2)
         self.assertEqual((self.base / "checks").read_text().splitlines(), ["checked"])
 
-    def test_retry_after_timeout_returns_one_stable_packet_and_one_lesson(self):
+    def test_retry_after_timeout_returns_one_stable_packet(self):
         busy = self.base / "busy"
         busy.touch()
         self.advance(success=False)
         self.assertTrue((self.run / "response.json").exists())
         busy.unlink()
-        packet, lesson = self.advance()
+        packet, _ = self.advance()
         self.assertNotEqual(packet["request_id"], self.reply["request_id"])
         self.assertEqual(packet["previous"][-1]["check"]["status"], "partial")
-        self.assertEqual(lesson.count("## Learning milestone"), 1)
         self.assertEqual(self.advance(), (packet, ""))
         self.assertEqual(self.cli("next", self.run), (packet, ""))
         self.assertEqual((self.base / "checks").read_text().splitlines(), ["checked"])
@@ -117,9 +116,8 @@ class SubmitNext(unittest.TestCase):
 
     def test_terminal_status_stale_evidence_and_recheck(self):
         self.verdict("verified")
-        done, lesson = self.advance()
+        done, _ = self.advance()
         self.assertEqual((done["status"], done["completed"], done["objective"]), ("verified", 1, "Count the sample"))
-        self.assertEqual(lesson.count("## Learning recap"), 1)
         self.assertEqual(self.cli("next", self.run), (done, ""))
         self.assertEqual(self.advance(), (done, ""))
         self.verdict("partial")

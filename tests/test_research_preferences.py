@@ -74,7 +74,7 @@ class ResearchPreferences(unittest.TestCase):
                     for area in ("literature", "status", "overlap")}
         for when in ("initial", "midway", "old-run"):
             run = self.project / when
-            args = ["--native", "--run", run, "--learning", "off", "--involvement", "autonomous"]
+            args = ["--native", "--run", run, "--involvement", "autonomous"]
             if when == "initial":
                 args.extend(["--context", note])
             packet = json.loads(self.cli("research", *args, goal).stdout)

@@ -176,8 +176,7 @@ class ReproductionPackage(unittest.TestCase):
         records = json.loads((fixture / "receipt.json").read_text())
         for name in ("check_necklaces.py", "checker.json"):
             shutil.copyfile(fixture / name, self.folder / name)
-        request = json.loads(self.case.cli("research", "--native", "--run", self.run, "--learning", "off",
-                             "--knowledge", "isolated", "--involvement", "autonomous", "--config",
+        request = json.loads(self.case.cli("research", "--native", "--run", self.run, "--knowledge", "isolated", "--involvement", "autonomous", "--config",
                              self.folder / "checker.json", records["objective"]))
         self.case.cli("xfactor.py", "submit", self.run, "-", reply=dict(request_id=request["request_id"],
                       strategy="Count rotational orbits.", claim=records["check"]["verified_claim"],

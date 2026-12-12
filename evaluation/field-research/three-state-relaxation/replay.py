@@ -68,7 +68,7 @@ def engine_replay(engine, run):
     """Exercise the contract with small authored fixtures, not saved host responses."""
     cli = engine / "xfactor.py"
     packet = command(
-        engine / "research", "--native", "--learning", "off", "--steps", 5,
+        engine / "research", "--native", "--steps", 5,
         "--run", run, OBJECTIVE,
     )
 

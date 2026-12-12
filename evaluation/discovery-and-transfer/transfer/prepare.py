@@ -24,7 +24,7 @@ def prepare(source, root, engine):
             capture_output=True,cwd=common,input=json.dumps(response) if response is not None else None,
             env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
         return json.loads(result.stdout)
-    call('start','--goal-file',desk/'GOAL.txt','--config',common/'config.json','--run',native,'--steps',12,'--learning','off')
+    call('start','--goal-file',desk/'GOAL.txt','--config',common/'config.json','--run',native,'--steps',12)
     sample=json.loads((source/'survey.json').read_text())
     for j,hist in enumerate(sample['witnesses']):
         packet=call('next',native)

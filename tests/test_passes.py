@@ -77,31 +77,6 @@ class OptionalPasses(unittest.TestCase):
         with patch.object(passes.xfactor, "verify", side_effect=[self.finding, OSError("offline")]):
             self.assertEqual(passes.compare(self.state, self.finding, self.basis, self.proposal)["decision"], "retain")
 
-    def test_learning_exposes_latest_finding_even_when_evidence_is_stale(self):
-        stale = {"status": "unresolved", "needs_recheck": True}
-        packet = passes.learning_packet(self.state, stale, "hints")
-        self.assertEqual(packet["finding"], stale)
-        self.assertEqual(packet["pace"], "hints")
-        self.assertNotIn("request_id", packet["attempt_context"])
-
-
-    def test_learning_reads_committed_state_while_drive_lock_is_held(self):
-        root = Path(__file__).resolve().parents[1]
-        with tempfile.TemporaryDirectory(prefix=".passes-test-", dir=root) as directory:
-            directory = Path(directory)
-            starting = dict(self.state, history=[], status="active")
-            passes.xfactor.save(directory / "state.json", starting)
-            with (directory / ".lock").open("a") as lock:
-                fcntl.flock(lock, fcntl.LOCK_EX)
-                response = subprocess.check_output(
-                    [sys.executable, str(root / "integrations" / "passes.py"),
-                     "learn", str(directory), "--pace", "guided"],
-                    timeout=5,
-                )
-            packet = json.loads(response)
-            self.assertEqual(packet["objective"], self.state["objective"])
-            self.assertIsNone(packet["finding"])
-
     def test_reconfiguration_during_verification_invalidates_companion(self):
         root = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory(prefix=".passes-test-", dir=root) as directory:
