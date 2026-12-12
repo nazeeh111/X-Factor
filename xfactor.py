@@ -2228,7 +2228,11 @@ def main(argv=None, *, return_external_decision=False):
         if name == "submit":
             p.add_argument("response", type=Path)
         if name in {"equip", "submit"}:
-            p.add_argument("--next", action="store_true", help="Return the next packet or run status")
+            output = p.add_mutually_exclusive_group()
+            output.add_argument("--next", action="store_true", help="Return the next packet or run status")
+            if name == "submit":
+                output.add_argument("--changes", action="store_true",
+                                    help="Return lossless changes for a continuing host, or a full packet")
         if name in {"equip", "recheck", "check-claim"}:
             p.add_argument("--config", type=Path, required=name != "recheck",
                            help="Trusted checker configuration")
@@ -2250,6 +2254,8 @@ def main(argv=None, *, return_external_decision=False):
     if (args.cmd == "drive" and args.reconsider is None
             and (args.context is not None or args.context_file is not None)):
         parser.error("drive accepts context with --reconsider; use the context command to add a note independently")
+    if args.cmd == "submit" and args.changes:
+        args.next = True
     if args.cmd in {"equip", "submit"} and args.next:
         run_command(args)
         args.cmd = "next"
@@ -2365,8 +2371,11 @@ def run_command(args, *, return_external_decision=False):
         elif args.cmd == "submit":
             reply = parse(sys.stdin.buffer.read(LIMIT + 1)) if str(args.response) == "-" else read(args.response)
             attempts = len(state["history"])
+            previous_packet = state["pending"] if args.changes and not has_checkpoint(root, state) else None
             result = submit(root, state, reply)
             if len(state["history"]) > attempts:
+                if previous_packet:
+                    args.parent_packet = previous_packet
                 show_update(state)
             if args.next:
                 return
@@ -2547,7 +2556,12 @@ def run_command(args, *, return_external_decision=False):
         if (return_external_decision and args.cmd == "drive" and involvement.waiting(state)
                 and (state["config"].get("model") or "prompt_model" in state["config"])):
             return result
-        print(json.dumps(result, indent=2, ensure_ascii=False))
+        if getattr(args, "parent_packet", None) and args.cmd == "next":
+            from integrations.continuation import changes
+            result = changes(args.parent_packet, result)
+            print(json.dumps(result, separators=(",", ":"), ensure_ascii=False))
+        else:
+            print(json.dumps(result, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":

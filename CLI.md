@@ -15,6 +15,21 @@ python3 xfactor.py report research-runs/problem
 
 A standalone `--native` command emits the next JSON packet for the active host. The model submits a response with `python3 xfactor.py submit RUN -` on stdin and obtains the next packet with `next RUN`. Use `python3 xfactor.py submit RUN - --next` to receive the next packet or terminal status in a single call. Standalone `submit` still prints the verifier’s receipt. The user does not need to move these packets. Native research uses the host's existing grants and selected model. The model starts a new run only for a new investigation.
 
+### Keep a previous request in a host
+
+A host that already retains the last full request can use `python3 xfactor.py submit RUN - --changes`. Read the returned JSON object and expand it against that same request before using the result. This opt-in reduces [data transferred on continuing runs](evaluation/update-cost/README.md). Default requests, cold starts and the on-disk research record stay self-contained.
+
+```python
+from integrations.continuation import expand
+
+try:
+    current = expand(previous, message)
+except ValueError:
+    current = fetch_next()  # Have the host run python3 xfactor.py next RUN
+```
+
+`expand` also accepts a full request or status. Keep `current` as the base for the next submission only when it has a request ID. For a missing base, lost response or interrupted session, use `next RUN` or `./research --resume RUN`. The digest detects reconstruction mistakes. Trust and permissions still come from the caller. A host that passes the expanded request to a new model context pays for the full input.
+
 ## Record a result you already have
 
 Save the question as `objective.md` and the response as `answer.json`. Supply a trusted project checker if available. This example assumes a closed calculation on supplied data.
