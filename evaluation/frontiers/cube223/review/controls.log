@@ -1,0 +1,7 @@
+Q4 forests=14911 fixed=5361 stricter quota rejected=3704 arbitrary-width thresholds=88033 positive=17968 partial choices=44448 stricter source cap=0 false one-edge allowance loses=2640
+Q8 fixture vertices=113 edges=91 tiny=0 directions 0 2 10 22 28 29 0 0 exact recovered, extra edge rejected, all opposite masks below 100
+Q8 fixture vertices=113 edges=88 tiny=0 directions 29 25 26 1 2 2 2 1 exact recovered, extra edge rejected, all opposite masks below 100
+Q8 fixture vertices=113 edges=85 tiny=1 directions 28 24 27 1 2 1 1 1 exact recovered, extra edge rejected, all opposite masks below 100
+Q8 fixture vertices=100 edges=95 tiny=0 directions 22 12 19 11 4 23 2 2 exact recovered, extra edge rejected, all opposite masks below 100
+Q8 boundary widths 11,12 at v114 target 101 reject
+{"start": "2026-12-12T20:55:48.247020+00:00", "command": ["./check"], "exit": 0, "log": "controls.log", "cpu": 0.06137, "rss": 2179072, "wall": 1.455}

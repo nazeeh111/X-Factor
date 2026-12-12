@@ -1,0 +1,5 @@
+Q4 labelled=14911 exact masks=5361 negative quota=3704 range checks=57454 positives=10744
+Q8 control v=113 e=91 t=0 exact mask recovered, extra edge rejected, threshold 100 excluded.
+Q8 control v=113 e=88 t=1 exact mask recovered, extra edge rejected, threshold 100 excluded.
+Q8 control v=113 e=85 t=1 exact mask recovered, extra edge rejected, threshold 100 excluded.
+Q8 control v=100 e=95 t=2 exact mask recovered, extra edge rejected, threshold 100 excluded.

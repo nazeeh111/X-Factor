@@ -1,0 +1,1 @@
+{"start": "2026-12-12T21:19:44.282399+00:00", "command": ["c++", "-std=c++17", "-O3", "-Wall", "-Wextra", "-Werror", "inspect_catalogue.cpp", "-o", "inspect_catalogue"], "exit": 0, "log": "inspect-build.log", "cpu": 2.24826, "rss": 91291648, "wall": 41.515}

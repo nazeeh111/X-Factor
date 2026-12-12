@@ -1,0 +1,1 @@
+{"start": "2026-12-12T21:13:16.588320+00:00", "command": ["c++", "-O2", "-std=c++17", "-fsanitize=undefined", "-fno-sanitize-recover=all", "fast_stress.cpp", "-o", "fast_stress"], "exit": 0, "log": "fast-stress-build.log", "cpu": 8.10234, "rss": 126943232, "wall": 241.553}

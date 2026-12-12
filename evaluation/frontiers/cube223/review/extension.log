@@ -1,0 +1,8 @@
+Q4 path cuts=2264 exact upper tight=816 omission choices=5840 lost by insisting on no S endpoint=992
+191-edge witness cuts retained at exact crossings=18
+Q8 witness v=112 edges=104 small=0 orders 14 14 14 14 14 14 14 14 axes 0 0 0 16 28 28 24 8
+p=0 k=16 minimum forced omissions=56 maximum opposite size bound=83
+p=1 k=15 minimum forced omissions=53 maximum opposite size bound=87
+p=2 k=14 minimum forced omissions=50 maximum opposite size bound=91
+valid crossing choices=129 overall opposite bound=91
+{"start": "2026-12-12T21:57:23.031083+00:00", "command": ["./more/diagnostic"], "exit": 0, "log": "extension.log", "cpu": 0.0414, "rss": 12288000, "wall": 0.684}

@@ -10,7 +10,7 @@ python3 -B -S evaluation/constructive-search/check_ceiling.py
 
 | Question | How to check it |
 | --- | --- |
-| What follows from earlier work? | [Replay the six 9-cube scores](discovery-and-transfer/discovery/credit.py) against both 255 and 247. [Read the later 244 deduction](frontiers/cube/review/literature-244.md) and [reproduce the 225 bound](frontiers/cube225/README.md). |
+| What follows from earlier work? | [Replay the six 9-cube scores](discovery-and-transfer/discovery/credit.py) against both 255 and 247. [Read the later 244 deduction](frontiers/cube/review/literature-244.md) and [reproduce the 223 bound](frontiers/cube223/README.md). |
 | Which open problems advanced? | [X-DiscoveryBench investigations](frontiers/README.md) include separate programs for the 9-cube and Ta32, and an independent thermodynamics calculation. |
 | Did longer investigations yield more progress? | [All 26 open investigations](frontiers/continuations/README.md) include a 10-minute cutoff and a 30-minute cutoff, blinded technical grading and executable checks. |
 | Did optimizing a training score help? | [30 trials with five methods](policies/README.md) compare three selection cutoffs against 48 unseen panels. [A separate audit](policies/review/POLICY_AUDIT.md) tests scoring errors, shared shortcuts and ranking instability. |

@@ -1,0 +1,14 @@
+{"args": ["c++", "-O3", "-std=c++17", "pilot.cpp", "-o", "pilot"], "status": 0, "elapsed": 22.6696, "cpu": 2.000499, "rss": 124551168}
+{"args": ["./pilot", "7", "80"], "status": 0, "elapsed": 28.4899, "cpu": 2.369337, "rss": 66338816}
+{"args": ["c++", "-O3", "-std=c++17", "gen.cpp", "-o", "gen"], "status": 0, "elapsed": 21.0377, "cpu": 1.825318, "rss": 126795776}
+{"args": ["./gen", "7", "12", "sample.bin"], "status": 0, "elapsed": 77.8827, "cpu": 5.013284, "rss": 76021760}
+{"args": ["c++", "-O3", "-std=c++17", "probes.cpp", "-o", "probes"], "status": 0, "elapsed": 18.135, "cpu": 1.646954, "rss": 124321792}
+{"args": ["./probes", "sample.bin", "8"], "status": 0, "elapsed": 22.5089, "cpu": 1.192325, "rss": 4325376}
+{"args": ["python3", "-IBS", "examples.py"], "status": 0, "elapsed": 2.9509, "cpu": 0.147139, "rss": 15187968}
+{"args": ["c++", "-O3", "-std=c++17", "-Wall", "-Wextra", "-Werror", "verify.cpp", "-o", "verify"], "status": 0, "elapsed": 32.5988, "cpu": 2.180768, "rss": 124747776}
+{"args": ["./verify"], "status": -24, "elapsed": 110.8724, "cpu": 8.013619, "rss": 82640896}
+{"args": ["c++", "-std=c++17", "-O2", "-fsanitize=undefined", "-fno-sanitize-recover=undefined", "differential.cpp", "-o", "differential"], "status": 0, "elapsed": 27.079, "cpu": 2.374459, "rss": 145244160}
+{"args": ["./differential"], "status": 0, "elapsed": 6.235, "cpu": 0.435807, "rss": 12386304}
+{"args": ["c++", "-std=c++17", "-O3", "-Wall", "-Wextra", "-Werror", "verify.cpp", "-o", "verify"], "status": 0, "elapsed": 22.0686, "cpu": 1.870782, "rss": 129679360}
+{"args": ["./verify"], "status": 0, "elapsed": 3190.2654, "cpu": 185.779968, "rss": 178618368}
+{"args": ["python3", "-IBS", "check_reductions.py"], "status": 0, "elapsed": 5.9087, "cpu": 0.328836, "rss": 14958592}

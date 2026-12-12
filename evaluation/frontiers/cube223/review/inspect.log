@@ -1,0 +1,9 @@
+Q7 size=64 masks=0 scalar widths=0 scalar 112/100/1 masks=0 scalar 112/99/2 masks=0 distribution cpu=0.008469
+Q7 size=63 masks=0 scalar widths=0 scalar 112/100/1 masks=0 scalar 112/99/2 masks=0 distribution cpu=0.008659
+Q7 size=62 masks=0 scalar widths=0 scalar 112/100/1 masks=0 scalar 112/99/2 masks=0 distribution cpu=0.008779
+Q7 size=61 masks=6 scalar widths=12 scalar 112/100/1 masks=6 scalar 112/99/2 masks=6 distribution e48=6 cpu=0.009052
+Q7 size=60 masks=619 scalar widths=1713 scalar 112/100/1 masks=611 scalar 112/99/2 masks=619 distribution e43=2 e44=8 e45=291 e46=284 e47=21 e48=13 cpu=0.011898
+Q7 size=59 masks=16315 scalar widths=43606 scalar 112/100/1 masks=8165 scalar 112/99/2 masks=16315 distribution e40=1 e41=1092 e42=964 e43=7849 e44=4835 e45=1195 e46=336 e47=37 e48=6 cpu=0.080885
+Q7 size=58 masks=281937 scalar widths=1157349 scalar 112/100/1 masks=265952 scalar 112/99/2 masks=281937 distribution e39=11955 e40=37754 e41=44218 e42=135503 e43=36225 e44=13739 e45=1943 e46=575 e47=21 e48=4 cpu=1.26492
+Q7 size=57 masks=4208966 scalar widths=16449415 scalar 112/100/1 masks=3702442 scalar 112/99/2 masks=4208966 distribution e38=381542 e39=880269 e40=1647852 e41=892822 e42=304730 e43=79513 e44=18835 e45=2900 e46=442 e47=55 e48=6 cpu=18.703
+{"start": "2026-12-12T21:20:26.384203+00:00", "command": ["./inspect_catalogue"], "exit": 0, "log": "inspect.log", "cpu": 18.70325, "rss": 1785856, "wall": 538.434}

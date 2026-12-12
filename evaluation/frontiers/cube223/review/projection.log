@@ -1,0 +1,24 @@
+Q3 masks=256 submask scans=6561 component cap exceeds actual maximum on 9 masks
+Q4 masks=65536 submask scans=43046721 component cap exceeds actual maximum on 27085 masks
+Face extraction agrees for 8820 masks and axis choices
+Earlier four-face example permits width at most 12 by the component cap
+Q8 side bit=0 value=0 minimum=2 counts 2 2 24 5 5 15 13 7
+Q8 side bit=0 value=1 minimum=0 counts 0 2 11 4 4 11 26 22
+Q8 side bit=1 value=0 minimum=1 counts 1 4 19 6 7 11 12 14
+Q8 side bit=1 value=1 minimum=0 counts 1 0 16 3 2 15 27 24
+Q8 side bit=2 value=0 minimum=1 counts 1 2 14 5 4 6 21 24
+Q8 side bit=2 value=1 minimum=1 counts 1 2 21 4 5 20 8 14
+Q8 side bit=3 value=0 minimum=1 counts 1 4 12 6 6 13 12 21
+Q8 side bit=3 value=1 minimum=0 counts 1 0 23 3 3 26 17 17
+Q8 side bit=4 value=0 minimum=2 counts 2 2 12 4 15 19 18 16
+Q8 side bit=4 value=1 minimum=0 counts 0 2 23 5 11 20 11 22
+Q8 side bit=5 value=0 minimum=0 counts 0 2 12 5 15 20 17 16
+Q8 side bit=5 value=1 minimum=2 counts 2 2 23 4 11 19 12 22
+Q8 side bit=6 value=0 minimum=2 counts 2 2 5 5 7 15 16 25
+Q8 side bit=6 value=1 minimum=0 counts 0 2 4 4 19 24 13 13
+Q8 side bit=7 value=0 minimum=0 counts 0 17 7 3 12 19 15 20
+Q8 side bit=7 value=1 minimum=2 counts 2 18 2 6 14 20 14 18
+Q8 side bit=8 value=0 minimum=2 counts 2 17 5 5 11 18 16 20
+Q8 side bit=8 value=1 minimum=2 counts 2 18 4 4 15 21 13 18
+Checked 191 edges, layers=18 directional splits=144 least=23 exact recoveries=2
+{"start": "2026-12-12T21:13:12.788023+00:00", "command": ["./projection"], "exit": 0, "log": "projection.log", "cpu": 0.08956, "rss": 2179072, "wall": 2.19}

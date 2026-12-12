@@ -1,0 +1,1 @@
+{"start": "2026-12-12T21:11:46.631628+00:00", "command": ["c++", "-std=c++17", "-O3", "-Wall", "-Wextra", "-Werror", "projection.cpp", "-o", "projection"], "exit": 0, "log": "projection-build.log", "cpu": 2.98145, "rss": 102400000, "wall": 83.973}

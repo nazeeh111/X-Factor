@@ -1,0 +1,14 @@
+64 0 {'layers': 0, 'widths': 0, 'visits': 0, 'stored': 0, 'pairs': 0, 'joins': 0, 'residual': 0, 'branches': 0, 'degreeOK': 0, 'fills': 0, 'attempts': 0, 'complete': 0, 'graphs': 0}
+63 0 {'layers': 0, 'widths': 0, 'visits': 0, 'stored': 0, 'pairs': 0, 'joins': 0, 'residual': 0, 'branches': 0, 'degreeOK': 0, 'fills': 0, 'attempts': 0, 'complete': 0, 'graphs': 0}
+62 0 {'layers': 0, 'widths': 0, 'visits': 0, 'stored': 0, 'pairs': 0, 'joins': 0, 'residual': 0, 'branches': 0, 'degreeOK': 0, 'fills': 0, 'attempts': 0, 'complete': 0, 'graphs': 0}
+61 6 {'layers': 5, 'widths': 5, 'visits': 295, 'stored': 30, 'pairs': 0, 'joins': 0, 'residual': 0, 'branches': 0, 'degreeOK': 0, 'fills': 0, 'attempts': 0, 'complete': 0, 'graphs': 0}
+60 619 {'layers': 384, 'widths': 450, 'visits': 35574, 'stored': 4886, 'pairs': 24838, 'joins': 3179, 'residual': 2357, 'branches': 3557, 'degreeOK': 0, 'fills': 0, 'attempts': 0, 'complete': 0, 'graphs': 0}
+59 16315 {'layers': 8558, 'widths': 13330, 'visits': 2195406, 'stored': 418878, 'pairs': 989534, 'joins': 126993, 'residual': 121268, 'branches': 182663, 'degreeOK': 0, 'fills': 0, 'attempts': 0, 'complete': 0, 'graphs': 0}
+58 281937 {'layers': 221339, 'widths': 410069, 'visits': 130253465, 'stored': 31149758, 'pairs': 74832016, 'joins': 13624776, 'residual': 13086341, 'branches': 17898784, 'degreeOK': 42, 'fills': 22, 'attempts': 725, 'complete': 0, 'graphs': 0}
+57 4208966 {'layers': 2570923, 'widths': 6555938, 'visits': 3570193697, 'stored': 912748901, 'pairs': 2189317520, 'joins': 376831670, 'residual': 367776511, 'branches': 911465417, 'degreeOK': 2576204, 'fills': 534356, 'attempts': 8403370, 'complete': 695409, 'graphs': 0}
+Total masks 4507843
+Total stages {'layers': 2801209, 'widths': 6979792, 'visits': 3702678437, 'stored': 944322453, 'pairs': 2265163908, 'joins': 390586618, 'residual': 380986477, 'branches': 929550421, 'degreeOK': 2576246, 'fills': 534378, 'attempts': 8404095, 'complete': 695409, 'graphs': 0}
+Proof runs, CPU seconds 160.84924
+All 113 work in the calculation ledger, CPU seconds 250.42235
+All ledger entries so far, CPU seconds 262.96317
+Verified input digests, cardinalities, contiguous complete intervals, receipts and terminal result.
