@@ -39,7 +39,17 @@ def decode_object(data):
     def invalid(number):
         raise ValueError("invalid JSON number: " + number)
 
-    obj = json.loads(data, object_pairs_hook=unique, parse_constant=invalid)
+    def decimal_value(number):
+        from decimal import Decimal, InvalidOperation
+        value = float(number)
+        try:
+            if Decimal(number) == Decimal(str(value)) and abs(value) != float("inf"):
+                return value
+        except InvalidOperation:
+            pass
+        raise ValueError("JSON number changes value in transit. Use an exact integer, fraction or string.")
+
+    obj = json.loads(data, object_pairs_hook=unique, parse_constant=invalid, parse_float=decimal_value)
     if not isinstance(obj, dict):
         raise ValueError("expected a JSON object")
     return obj
@@ -184,8 +194,12 @@ def configuration(path):
     return cfg, str(cwd)
 
 
+def has_checkpoint(root, state):
+    return "recording" in state or (root / "response.json").exists()
+
+
 def attach_context(root, state, text, *, attempt=None):
-    pending = (state.get("pending") or {}) if (root / "response.json").exists() else {}
+    pending = (state.get("pending") or {}) if has_checkpoint(root, state) else {}
     receipt = user_context.add(state, text, attempt=attempt, pending_request_id=pending.get("request_id"))
     config = state["config"]
     if (receipt["added"] and state["status"] == "verified"
@@ -216,8 +230,9 @@ def start(args, root):
         raise ValueError("run already exists")
     cfg, cwd = configuration(args.config)
     knowledge.configure(cfg, args, root)
-    if getattr(args, "native", False) and (cfg.get("model") or "prompt_model" in cfg):
-        raise ValueError("--native requires a configuration without a model or prompt_model command")
+    record = getattr(args, "record", None)
+    if (getattr(args, "native", False) or record) and (cfg.get("model") or "prompt_model" in cfg):
+        raise ValueError(("--record" if record else "--native") + " requires a configuration without a model or prompt_model command")
     if args.packet_model is not None:
         if cfg.get("model") or "prompt_model" in cfg:
             raise ValueError("This config already chooses a model transport. Omit --mailbox or --codex, or use a checker-only config.")
@@ -251,7 +266,25 @@ def start(args, root):
         state["follow_up"] = args.follow_up
     if args.involvement != "autonomous":
         state["involvement"] = args.involvement
+    if record:
+        if os.path.lexists(root / "response.json"):
+            raise ValueError("Choose a new run directory without an existing response checkpoint.")
+        reply = parse(sys.stdin.buffer.read(LIMIT + 1)) if str(record) == "-" else read(record)
+        if ("request_id" in reply or "tool_call" in reply or reply.get("certificate") is None
+                or reply.get("objective", goal) != goal):
+            raise ValueError("Record a new result with a matching objective and certificate, without a request_id or tool_call.")
+        # Bind a ready result to the first request. Never replace an outstanding
+        # request, execute a model or solicit an unnecessary round of context.
+        pending = prompt(root, state, recording=True)
+        reply["request_id"] = pending["request_id"]
+        validate_submission(state, pending, research_response(reply), "recorded result")
+        # The first durable state must already contain the response. A crash here
+        # cannot turn a supplied result into a blank request or a configured example.
+        state["recording"] = reply
     save(root / "state.json", state)
+    if record:
+        submit(root, state, reply, origin="recorded result")
+        show_update(state)
     return state
 
 
@@ -478,7 +511,7 @@ def equip(root, state, config, cwd):
         old["preflight"] = state.pop("preflight")
     state.setdefault("configuration_history", []).append(old)
     state.update(config=config, cwd=cwd, status="active" if len(state["history"]) < state["steps"] else "exhausted")
-    if not (root / "response.json").exists():
+    if not has_checkpoint(root, state):
         state["pending"] = None
     expire_decision(root, state)
     save(root / "state.json", state)
@@ -1215,7 +1248,7 @@ def packet_scope(state):
     return None
 
 
-def prompt(root, state):
+def prompt(root, state, *, recording=False):
     if state["status"] != "active":
         raise ValueError("run is " + state["status"])
     if expire_decision(root, state):
@@ -1223,7 +1256,7 @@ def prompt(root, state):
     snapshots = {}
     recorded = history_context(root, state, snapshots)
     recent, earlier, retained, progress, reframe, previous_decision = recorded
-    refreshing = (outdated_packet(state, recorded, snapshots) and not (root / "response.json").exists())
+    refreshing = (outdated_packet(state, recorded, snapshots) and not has_checkpoint(root, state))
     scoped = claim_check_previews(root, state, snapshots)
     if "amended_from" in state and not state["history"]:
         from integrations.amendment import predecessor_finding
@@ -1231,7 +1264,7 @@ def prompt(root, state):
             scoped["predecessor_finding"] = inherited
     live = state["config"].get("live_research") is True
     # A peer can revoke sharing while any request is pending.
-    scoped["related"] = context(root, state)
+    scoped["related"] = [] if recording else context(root, state)
     prior = state.get("preflight", {})
     candidate = reusable_candidate(root, state, Path(prior["source"])) if prior.get("check") else None
     if candidate and candidate["source_request"] == prior["source_request"]:
@@ -1246,7 +1279,7 @@ def prompt(root, state):
         if "prior_recheck" not in scoped:
             packet.pop("prior_recheck", None)
         # A checkpointed response keeps its request ID while its verifier retries.
-        if (root / "response.json").exists() and not previous_decision:
+        if has_checkpoint(root, state) and not previous_decision:
             packet.pop("previous_operator_decision", None)
         packet["previous"] = recent
         if live:
@@ -1392,7 +1425,8 @@ def prompt(root, state):
     if "prior_recheck" in scoped:
         packet["prior_recheck"] = scoped["prior_recheck"]
     state["pending"] = packet
-    save(root / "state.json", state)
+    if not recording:
+        save(root / "state.json", state)
     return dict(packet, **scoped)
 
 
@@ -1654,12 +1688,16 @@ def submit(root, state, reply, origin="host submission"):
     if not state["pending"] or request != state["pending"]["request_id"]:
         raise ValueError("stale or missing request_id")
     snapshots = {}
-    if not (root / "response.json").exists() and outdated_packet(state, history_context(root, state, snapshots), snapshots):
+    if not has_checkpoint(root, state) and outdated_packet(state, history_context(root, state, snapshots), snapshots):
         prompt(root, state)
         raise ValueError("the request evidence or intake changed; retrieve the refreshed request")
     path = root / "response.json"
-    recovering = path.exists()
-    if recovering and not same_json(read_record(path), reply):
+    recovering = has_checkpoint(root, state)
+    if "recording" in state:
+        if not same_json(state["recording"], reply) or "tool_call" in reply or path.exists():
+            raise ValueError("pending response differs from recorded result")
+        origin = "recorded result"
+    elif recovering and not same_json(read_record(path), reply):
         raise ValueError("pending response differs from checkpoint")
     interrupted = None
     try:
@@ -1735,8 +1773,10 @@ def submit(root, state, reply, origin="host submission"):
     if consulting and involvement.mode(state) == "consult" and state["status"] == "active":
         if proposed := involvement.proposal(reply.get("decision")):
             involvement.offer(state, request, proposed, *decision_basis(state, check), reconsidered=reconsidered)
+    inline = state.pop("recording", None)
     save(root / "state.json", state)
-    path.unlink()
+    if inline is None:
+        path.unlink()
     return check
 
 
@@ -1803,6 +1843,14 @@ def pathway_next_action(state, pathway):
         return "Try a different explanation or representation on a case that can distinguish it from the current approach."
 
 
+def absent_evidence(check):
+    if (check and check.get("status") in {"verified", "conditional", "partial"}
+            and not check.get("evidence_sha256")):
+        return {"evidence_status": "unregistered",
+                "evidence_warning": "Past checker verdict only. No registered inputs to detect changes."}
+    return {}
+
+
 def progress_snapshot(root):
     """Read the atomic checkpoint while the driver is working, without taking its locks."""
     state = restore_state(read_record(root / "state.json"))
@@ -1829,7 +1877,7 @@ def progress_snapshot(root):
                   if later_note else "Review the findings before authorizing additional rounds.")
     elif (decision := involvement.waiting(state)) and decision_basis(state, check)[1](decision):
         status, action = "awaiting_decision", decision["question"]
-    elif (root / "response.json").is_file() and state["pending"]:
+    elif has_checkpoint(root, state) and state["pending"]:
         action = "A response is checkpointed for checking. Resume if the driver was interrupted."
     elif later_note:
         action = "Reconcile the later researcher note with this submission before relying on the finding."
@@ -1838,7 +1886,10 @@ def progress_snapshot(root):
     result = {"run": str(root), "objective": state["objective"], "status": status,
               "completed_rounds": len(state["history"]), "round_limit": state["steps"],
               "command_timeout_seconds": state["config"].get("timeout", 60),
-              "latest_assessment": summary or None, "next_action": action}
+              "latest_assessment": summary or None, "next_action": action,
+              **absent_evidence(check)}
+    if status == "verified" and result.get("evidence_warning"):
+        result["next_action"] = "Register the checker and its inputs before relying on the result."
     if pathway != {"mode": "focused"}:
         result["pathway"] = pathway
     if best := best_finding(root, state, snapshots):
@@ -1913,6 +1964,12 @@ def drive(root, state, checkpoint, lock):
     if len(state["history"]) > attempts:
         show_update(state)
     while state["status"] == "active" and not honour_cancellation(root, state):
+        if "recording" in state:
+            submit(root, state, state["recording"], origin="recorded result")
+            show_update(state)
+            if involvement.waiting(state):
+                return None
+            continue
         packet = prompt(root, state)
         if checkpoint.exists():
             response = read_record(checkpoint)
@@ -2131,6 +2188,7 @@ def main(argv=None, *, return_external_decision=False):
     transport.add_argument("--prompt-model", help=argparse.SUPPRESS)
     transport.add_argument("--packet-model", help=argparse.SUPPRESS)
     transport.add_argument("--native", action="store_true", help="Use the active host with a model-free configuration")
+    transport.add_argument("--record", type=Path, help="Record an existing result as the first submission")
     p.add_argument("--follow-up", choices=research_policy.FOLLOW_UP)
     p.add_argument("--steps", type=int, default=8)
     p.add_argument("--involvement", choices=involvement.MODES, default="autonomous")
@@ -2195,7 +2253,7 @@ def main(argv=None, *, return_external_decision=False):
 def run_command(args, *, return_external_decision=False):
     root = args.run.resolve()
     if args.cmd == "trace":
-        print(json.dumps(lineage.trace(restore_state(read_record(root / "state.json"))), indent=2, ensure_ascii=False))
+        print(json.dumps(lineage.trace(restore_state(read_record(root / "state.json")), root=root), indent=2, ensure_ascii=False))
         return
     if args.cmd == "progress":
         print(json.dumps(progress_snapshot(root), indent=2, ensure_ascii=False))
@@ -2235,7 +2293,7 @@ def run_command(args, *, return_external_decision=False):
             receipt.update(run=str(root), status=state["status"])
             if involvement.waiting(state):
                 receipt["status"] = "awaiting_decision"
-            if (root / "response.json").exists():
+            if has_checkpoint(root, state):
                 receipt["checkpoint_pending"] = True
             print(json.dumps(receipt, indent=2))
             return
@@ -2283,7 +2341,7 @@ def run_command(args, *, return_external_decision=False):
         if args.cmd == "drive" and args.moonshot and state["status"] == "active":
             after = len(state["history"])
             # Finish a saved verifier reply or already-issued model exchange under its original request.
-            if state["pending"] and (checkpoint.exists() or state["config"].get("model")
+            if state["pending"] and (has_checkpoint(root, state) or state["config"].get("model")
                                      or "prompt_model" in state["config"]):
                 after += 1
             requests = state.get("moonshot_requests", [])
@@ -2317,6 +2375,8 @@ def run_command(args, *, return_external_decision=False):
             print("\nRun status: " + ("awaiting_decision" if involvement.waiting(state) else state["status"]))
             if current:
                 print("\nCurrent checker assessment: " + current["status"] + " — " + current["detail"])
+                if warning := absent_evidence(current):
+                    print(warning["evidence_warning"])
                 if user_context.affects(state, len(state["history"])):
                     print(user_context.PENDING_REVIEW)
                 if current.get("verifier_scope") == "claim":
@@ -2412,7 +2472,7 @@ def run_command(args, *, return_external_decision=False):
             replacing = args.config is not None and reconfigures(state, cfg, cwd)
             if not state["history"] or not cfg.get("verifier"):
                 raise ValueError("recheck requires a recorded candidate and configured verifier")
-            if checkpoint.exists() or (state["pending"] and args.attempt is None and args.config is None):
+            if has_checkpoint(root, state) or (state["pending"] and args.attempt is None and args.config is None):
                 raise ValueError("finish the outstanding request before rechecking")
             number = len(state["history"]) if args.attempt is None else args.attempt
             if not 1 <= number <= len(state["history"]):
@@ -2467,6 +2527,7 @@ def run_command(args, *, return_external_decision=False):
             result.update(progress_context(root, state, snapshots=snapshots))
             if "latest" in result and args.cmd in {"drive", "next", "status"}:
                 result.setdefault("objective", state["objective"])
+                result.update(absent_evidence(result["latest"]))
                 if result["latest"] and (prior_work := attribution.for_finding(
                         state, result["latest"], len(state["history"]))):
                     result["prior_work"] = prior_work

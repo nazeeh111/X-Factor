@@ -1,0 +1,17 @@
+Plan follow-up observations of a possible transiting planet with two detections. Investigate which periods remain possible, including uncertainty in both observed transit centers.
+
+The two nominal centers come from TIC 1504460 in Hawthorn et al., Table A2. Use this self-contained scenario. Relative to the first nominal center, the separation rounds to 732723 ticks. Each tick is 0.001 day. The timing bounds, observing windows and period prior below are hypothetical. All times are real. Assume strictly periodic centers t_j = E + jP for integer j. The two detections are t_0 = E and t_n = B, with unknown positive integer n. An alias is a value of n.
+
+Data
+{"epoch":[-19,19],"second":[732700,732746],"period":[27000,93000],"nulls":[[91596,91660],[104612,104719],[183120,183185],[244184,244295],[366354,366369]],"control":13,"target":22,"future_index":33,"campaign":[1099044,1099121]}
+
+E, B and P must respectively belong to the closed epoch, second and period intervals. No center may fall strictly inside any null interval. The window endpoints are allowed. These intervals already account for transit duration. There are no other constraints. The campaign is a proposed future observation and has no result yet.
+
+Report these exact results. The numbers in parentheses are points out of 100.
+* span (8) gives [smallest n,largest n] ignoring all nulls. Use every null in all remaining fields.
+* survive (16) lists all aliases with at least one allowed timing. control (8) is the minimum of 13 times t_14 for n=13.
+* For n=22 only, period (6 per endpoint) gives [minimum,maximum] of 22P. forecast (18) gives the full set of attainable values of 2 times t_33 as maximal closed intervals [low,high], sorted and merged wherever they touch. first (8) and last (8) each give one feasible [E,B] attaining respectively the earliest and latest points of this forecast. Integer witnesses exist.
+* Over all surviving aliases, possible (8) lists those for which at least one allowed timing puts some center in the closed campaign interval. guaranteed (14) lists those for which every allowed timing puts some center there.
+
+Return a single JSON object of at most 32768 bytes. This contract maps fields to types. Use integers in [-1000000000,1000000000]. List aliases once each in increasing order. Omit unsolved fields for partial credit. Unknown fields, duplicate keys or numbers outside this integer format invalidate the submission.
+{"span":"int[2]","survive":"int[]","control":"int","period":"int[2]","forecast":"int[][2]","first":"int[2]","last":"int[2]","possible":"int[]","guaranteed":"int[]"}

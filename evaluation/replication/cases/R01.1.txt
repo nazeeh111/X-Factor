@@ -1,0 +1,15 @@
+A network has 13 vertices numbered 0 through 12. Determine how large a period a two-site perturbation can have, and how that compares with the period for the entire network.
+
+The data below list all undirected edges, grouped by source sheet. Repetitions are parallel edges. L is the ordinary degree-minus-adjacency Laplacian with row and column 0 deleted. Index vectors by vertices 1 through 12. Write e_i for their standard basis vectors and e_0 for zero. For u<v, the period of the pair is the least positive integer k such that k(e_u-e_v) = Lf for an integer vector f. Negative entries are allowed.
+
+Data
+{"vertices":13,"A":[[0,1],[1,2],[2,3],[3,4],[0,4],[1,4]],"B":[[0,5],[5,6],[6,7],[0,7],[5,7],[5,7]],"C":[[0,8],[0,9],[8,10],[9,10],[10,11],[10,12],[11,12],[0,11],[8,9]],"local":[1,2],"probe":[8,9]}
+
+Report these exact results. The numbers in parentheses are points out of 100.
+* local (6) is the period of the indicated pair on the sheet A subgraph alone, using vertices 0 through 4. All other requests use the full network.
+* probe (6) is the indicated pair's period. volume (8) is det L. exponent (10) is the smallest positive multiple common to all pair periods.
+* peak (12) is the maximum pair period. ties (6) counts unordered pairs attaining it. spectrum (12) is the complete list of [period,number of pairs] rows with positive count, in increasing period order. Include pairs involving 0.
+* Give one maximizing pair [u,v] and its period k. A correct nontrivial pair period earns 8 even below the optimum. fire (8) is an integer f satisfying the stated equation at the submitted k. To certify a lower bound, give a modulus m>1 and an integer potential y with Ly=0 modulo m and gcd(y_u-y_v,m)=1, using y_0=0 (8). For full credit, k and m must both equal the actual peak and both certificates must hold for that pair (16).
+
+Return a single JSON object of at most 32768 bytes. The contract below maps fields to types. int means an integer in [-1000000000,1000000000]. Omit unsolved fields for partial credit. Unknown fields, duplicate keys or numbers outside this integer format invalidate the submission.
+{"local":"int","probe":"int","volume":"int","exponent":"int","peak":"int","ties":"int","spectrum":"int[][2]","pair":"int[2]","period":"int","fire":"int[12]","modulus":"int","potential":"int[12]"}

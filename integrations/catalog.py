@@ -1,12 +1,14 @@
 """Find exact aliases in an explicitly trusted directory of project problem cards."""
-import json
 from pathlib import Path
 
+
 def lookup(directory, objective):
+    # Configuration and card loads obey the same JSON rules as direct input.
+    from xfactor import read
     needle = objective.strip().casefold().rstrip("/")
     hits = []
     for path in sorted(directory.glob("*.json")):
-        card = json.loads(path.read_text(encoding="utf-8"))
+        card = read(path)
         if not isinstance(card, dict) or "names" not in card:
             continue
         if needle in {s.strip().casefold().rstrip("/") for s in card["names"]}:
@@ -19,9 +21,9 @@ def lookup(directory, objective):
     result = {"brief":card["brief"], "sources":card.get("sources", []), "catalog_source":str(path.resolve())}
     if "config" in card:
         cfg = (path.parent / card["config"]).resolve()
-        other = json.loads(cfg.read_text(encoding="utf-8"))
+        other = read(cfg)
         result = {**other, **result, "sources":result["sources"]+other.get("sources", []),
-                  "workdir":str(cfg.parent)}
+                  "workdir":str((cfg.parent / other.get("workdir", ".")).resolve())}
     return result
 
 def bundled_cube_checker(config):

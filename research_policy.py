@@ -326,7 +326,8 @@ def submission(state, packet, response, origin="model"):
     if contract.get("enforced_intake") and contract.get("required") == "intake":
         if check.get("phase") != "intake":
             raise ValueError("submit the required intake research_check before exploration")
-        if (state["config"].get("verifier") and response.get("certificate") is not None
+        if ((state["config"].get("verifier") or origin == "recorded result")
+                and response.get("certificate") is not None
                 and not research.get("novelty_review")
                 and not contract.get("novelty_candidate")):
             return research, None

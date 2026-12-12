@@ -201,6 +201,7 @@ def main():
                            help="Rethink the pending decision on resume, optionally with new context")
     transport = p.add_mutually_exclusive_group()
     transport.add_argument("--native", action="store_true", help="Emit requests for the active host model (default)")
+    transport.add_argument("--record", type=Path, help="Start with a result JSON file or - for stdin. Use strategy, claim and certificate.")
     transport.add_argument("--mailbox", type=Path, help="Drive automatically through a connected host responder")
     transport.add_argument("--codex", action="store_true", help="Launch the configured read-only Codex CLI for each step")
     transport.add_argument("--model", nargs=argparse.REMAINDER, metavar="COMMAND",
@@ -212,7 +213,7 @@ def main():
     if a.model is not None and (not a.model or not a.model[0] or a.model[0].startswith("-")):
         p.error("--model requires an executable followed by its arguments")
     if a.resume:
-        if (a.run or a.catalog or a.config or a.native or a.mailbox or a.codex or a.model
+        if (a.run or a.catalog or a.config or a.native or a.record or a.mailbox or a.codex or a.model
                 or a.steps is not None or a.effort or a.follow_up or a.knowledge or a.knowledge_project):
             p.error("--resume uses the saved run settings")
         overrides = ["--moonshot"] if a.moonshot else []
@@ -308,7 +309,7 @@ def main():
         params.setdefault("live_research", not params.get("established"))
         if packet_model:
             params["model"] = packet_model
-        elif a.native:
+        elif a.native or a.record:
             params.pop("model", None)
         if a.model:
             params.pop("model", None)
@@ -322,7 +323,9 @@ def main():
             json.dump(params, f, indent=2)
     args = ["--", goal] if goal is not None else []
     model = ["--prompt-model", json.dumps(a.model)] if a.config and a.model else []
-    if a.config and packet_model:
+    if a.record:
+        model = ["--record", a.record]
+    elif a.config and packet_model:
         model = ["--packet-model", json.dumps(packet_model)]
     elif a.config and a.native:
         model = ["--native"]
@@ -348,7 +351,10 @@ def main():
             config.unlink()
         raise
     print(f"Run directory: {shell_argument(str(run.resolve()))}", file=sys.stderr)
-    drive(run)
+    if a.record:
+        core("status", run)
+    else:
+        drive(run)
 
 if __name__ == "__main__":
     try:

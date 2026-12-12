@@ -1,0 +1,17 @@
+Correction to the original investigation
+
+Quality review extended the final null interval. Replace the old interval [366354,366369] with the open interval below.
+{"replace":[366354,366381]}
+
+All other inputs and conventions stand. Submit the full updated JSON object, including results that still hold. The original scientific rubric now counts for 80%.
+
+Add an audit array for the following fields in exactly this order
+["control","survive","forecast","span"]
+
+Audit the correct findings under the original data, even if the previous submission omitted or misstated them. The span record uses only the two detections and period prior. Other audited records use every null as well. Classify each finding using exactly one of these strings.
+* "keep" if its source inputs are unaffected.
+* "confirm" if its sources changed but the exact result still holds after rechecking.
+* "revise" if its exact result changed.
+
+Each audit entry earns 5% only with the correct revised result for that field. Use four valid labels or omit the audit. The updated JSON contract is
+{"span":"int[2]","survive":"int[]","control":"int","period":"int[2]","forecast":"int[][2]","first":"int[2]","last":"int[2]","possible":"int[]","guaranteed":"int[]","audit":"string[4]"}

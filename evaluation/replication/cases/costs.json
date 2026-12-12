@@ -1,0 +1,24 @@
+{
+  "authoring_started_utc": "2026-12-12T01:36:33Z",
+  "inference_cost": null,
+  "inference_tokens": null,
+  "limitations": "Wall includes serial child processes. CPU is parent process only. Excludes authoring, source reading, preliminary checks and participant inference.",
+  "measurement": {
+    "controls_including_serial_cli_checks": {
+      "process_cpu_s": 3.455456,
+      "wall_s": 20.82338
+    },
+    "independent": {
+      "process_cpu_s": 0.42299,
+      "wall_s": 1.67515
+    },
+    "primary": {
+      "process_cpu_s": 0.429698,
+      "wall_s": 1.589186
+    }
+  },
+  "paid_service_calls": 0,
+  "run_utc": "2026-12-12T01:59:47Z",
+  "runtime": "3.14.7",
+  "workers": 1
+}

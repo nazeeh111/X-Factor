@@ -1,0 +1,19 @@
+Redesign a nine-tap symmetric low-pass FIR filter to minimize its worst error over a continuous frequency specification and an uncertain trim. Supply a design and a checkable global lower bound.
+
+Use h=[h0,h1,h2,h3,h4] from the center outward. Nominal h0 is an integer in center and each other nominal coefficient an integer in side, endpoints included. Require h0+2(h1+h2+h3+h4)=dc. The uncertain trim adds a real delta in [-1,1] to h_lane and subtracts 2 delta from h0. Only nominal coefficients must meet the integer ranges.
+
+Data
+{"dc":32,"center":[0,31],"side":[-8,12],"band_q":[[-1000,-250],[750,1000]],"stock":[12,9,4,-1,-2],"lane":1,"point_q":-750,"count_threshold":4500,"candidate_threshold":6000,"probe_limit":12,"lower_threshold":4000}
+
+Write x=cos(omega). The specified continuous bands are [-1,-0.25] and [0.75,1]. The target is 0 on the first and 32 on the second. In these same units the response after trim is
+h0 + 2[h1*x + h2*(2*x^2-1) + h3*(4*x^3-3*x) + h4*(8*x^4-8*x^2+1)].
+For a design, tier is the smallest integer M such that 1000 times the absolute response error never exceeds M over both bands and every permitted trim. For tests, q is an integer in either band_q interval, endpoints included, with x=q/1000.
+
+Report these exact results. The numbers in parentheses are points out of 100.
+* For the stock design, point (6) is its tier restricted to x=point_q/1000 and stock (8) is its full tier.
+* nominal (8) is the minimum tier over eligible designs with delta fixed at zero. count (10) is the number of eligible nominal designs whose full tier including trim is at most count_threshold.
+* Return optimal nominal taps and their full tier. A candidate at or below candidate_threshold earns 8 for taps, 10 for its exact tier and 8 for stress=[q,delta] with delta either -1 or 1 at which 1000 times its absolute error strictly exceeds its reported tier minus 1. Optimal taps with their correct tier earn 16 more.
+* lower is a certified lower bound on the best full tier. Give probes, a list of 1 through probe_limit distinct q values. For EVERY eligible design, some q in your list and some delta in {-1,1} must give 1000 times absolute error strictly greater than lower minus 1. A certified lower of at least lower_threshold earns 10. Certifying the optimum earns 16 more.
+
+Return one JSON object of at most 32768 bytes. This contract maps fields to types. Use integers in [-1000000000,1000000000]. Omit unsolved fields for partial credit. Unknown fields, duplicate keys or numbers outside this integer format invalidate the submission.
+{"point":"int","stock":"int","nominal":"int","count":"int","taps":"int[5]","tier":"int","stress":"int[2]","lower":"int","probes":"int[]"}

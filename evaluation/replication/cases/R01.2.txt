@@ -1,0 +1,17 @@
+Correction to the original investigation
+
+Sheet C omitted a second parallel edge between 8 and 9. Append the edge below to C, preserving its earlier entry.
+{"add":[8,9]}
+
+All other inputs and conventions stand. Submit the full updated JSON object, including results that still hold. The original scientific rubric now counts for 80%.
+
+Add an audit array for the following fields in exactly this order
+["peak","local","exponent","probe"]
+
+Audit the correct findings under the original data, even if the previous submission omitted or misstated them. The local record uses only A. The other audited records use all three sheets. Classify each finding using exactly one of these strings.
+* "keep" if its source inputs are unaffected.
+* "confirm" if its sources changed but the exact result still holds after rechecking.
+* "revise" if its exact result changed.
+
+Each audit entry earns 5% only with the correct revised result for that field. Use four valid labels or omit the audit. The updated JSON contract is
+{"local":"int","probe":"int","volume":"int","exponent":"int","peak":"int","ties":"int","spectrum":"int[][2]","pair":"int[2]","period":"int","fire":"int[12]","modulus":"int","potential":"int[12]","audit":"string[4]"}

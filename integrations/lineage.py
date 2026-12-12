@@ -44,6 +44,12 @@ def digest(value):
                                      allow_nan=False).encode()).hexdigest()
 
 
+def claim_digest(response, check):
+    """A stable link from a dependent verdict to a version of a supporting attempt."""
+    import xfactor
+    return digest([response["request_id"], response["certificate"], xfactor.scientific_fields(check)])
+
+
 def dependencies(state, response, *, before=None, snapshots=None):
     """Bind earlier checked statements, conditions, certificates and all upstream evidence."""
     import xfactor
@@ -79,7 +85,7 @@ def dependencies(state, response, *, before=None, snapshots=None):
                 raise ValueError(f"depends_on attempt {i} has changed premises")
             if xfactor.current_inputs(check, state, snapshots) is not check:
                 raise ValueError(f"depends_on attempt {i} has stale evidence")
-            snapshots[key] = digest([entry["request_id"], entry["certificate"], xfactor.scientific_fields(check)])
+            snapshots[key] = claim_digest(entry, check)
         result[str(i)] = snapshots[key]
     return result
 
@@ -122,7 +128,7 @@ def ancestors(state, response):
     return sorted(found)
 
 
-def rows(state):
+def rows(state, *, project=True):
     import xfactor
     lookup = xfactor.attempt_checks(state)
     snapshots = {}
@@ -147,10 +153,20 @@ def rows(state):
             status = "unresolved"
         else:
             status = "current"
-        row = dict(attempt=number, state=status, depends_on=parents, status=check["status"],
+        if not project:
+            yield dict(attempt=number, state=status, depends_on=parents)
+            continue
+        row = dict(attempt=number, request_id=reply.get("request_id"), state=status, depends_on=parents,
+                   status=check["status"],
                    statement=check.get("verified_claim"), assumptions=check.get("assumptions", []),
                    sources=reply.get("sources", []), evidence_sha256=check.get("evidence_sha256", {}),
                    certificate_sha256=digest(reply["certificate"]))
+        if "request_id" in reply and check.get("verified_claim"):
+            row["claim_sha256"] = claim_digest(reply, check)
+        if "verifier_scope" in check:
+            row["verifier_scope"] = check["verifier_scope"]
+        if metric := xfactor.checked_metric(check):
+            row["progress_metric"] = metric
         if "dependency_sha256" in check:
             row["dependency_sha256"] = check["dependency_sha256"]
         if error:
@@ -162,23 +178,41 @@ def rows(state):
         yield row
 
 
-def trace(state, rechecked=()):
-    return dict(objective=state["objective"], remaining=state["steps"] - len(state["history"]),
-                rechecked=list(rechecked), findings=list(rows(state)))
+def trace(state, rechecked=(), *, root=None):
+    result = dict(objective=state["objective"], remaining=state["steps"] - len(state["history"]),
+                  rechecked=list(rechecked), findings=list(rows(state)))
+    assessments = [dict(assessment, attempt=i)
+                   for i, entry in enumerate(state["history"], 1)
+                   if (assessment := entry.get("research", {}).get("assessment")) and assessment.get("sources")]
+    if assessments:
+        result["source_assessments"] = assessments
+    if state["config"].get("sources"):
+        result["objective_sources"] = state["config"]["sources"]
+    if root is not None and state["config"].get("verifier"):
+        # No environment, adapter credentials or untrusted command text in the instructions.
+        result["retest_argv"] = [str(Path(__file__).resolve().parents[1]/"research"), "--retest", str(root), "--all"]
+    return result
 
 
 def retest(root, state, *, fresh):
     """Recompute in submission order. Commit each finished check before spending more."""
     import xfactor
-    if (root / "response.json").exists():
+    if xfactor.has_checkpoint(root, state):
         raise ValueError("Finish the saved response before retesting.")
     if not state["config"].get("verifier"):
         raise ValueError("Retesting requires the original trusted verifier.")
     checked = []
-    for row in rows(state):
+    for row in rows(state, project=False):
         number = row["attempt"]
-        if row["state"] in ("disputed", "unregistered"):
+        if row["state"] == "disputed":
             continue
+        if row["state"] == "unregistered":
+            # No drift detection is possible here. Only explicitly re-run the
+            # same checker. A replaced authority or interrupted premise needs review.
+            saved, owner = xfactor.attempt_checks(state)(number)
+            if (not fresh or owner is not state or saved.get("needs_recheck")
+                    or all_files(state["config"])):
+                continue
         if row["state"] not in {"stale", "blocked"} and not fresh and not row["depends_on"]:
             continue
         candidate = state["history"][number - 1]["response"]
@@ -196,7 +230,7 @@ def retest(root, state, *, fresh):
             break
         xfactor.recheck_attempt(root, state, number, candidate)
         checked.append(number)
-    return trace(state, checked)
+    return trace(state, checked, root=root)
 
 
 def require_conditions(check, inputs):

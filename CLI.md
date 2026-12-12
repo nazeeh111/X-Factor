@@ -15,6 +15,28 @@ python3 xfactor.py report research-runs/problem
 
 A standalone `--native` command emits the next JSON packet for the active host. The model submits a response with `python3 xfactor.py submit RUN -` on stdin and obtains the next packet with `next RUN`. Use `python3 xfactor.py submit RUN - --next` to receive the next packet or terminal status in a single call. Standalone `submit` still prints the verifier’s receipt. The user does not need to move these packets. Native research uses the host's existing grants and selected model. The model starts a new run only for a new investigation.
 
+## Record a result you already have
+
+Save the question as `objective.md` and the response as `answer.json`. Supply a trusted project checker if available. This example assumes a closed calculation on supplied data.
+
+```json
+{
+  "strategy": "Read the supplied measurement.",
+  "claim": "The value in the file is seven.",
+  "certificate": 7,
+  "research_check": {"local_calculation": "The question asks only about this file."}
+}
+```
+
+```sh
+./research --record answer.json --goal-file objective.md --config project.json --run research-runs/value
+./research --trace research-runs/value
+```
+
+Use exact integers, fraction objects or strings when a decimal would change value on a JSON float round trip. The engine rejects such numeric literals. Use a configuration without a model command. A catalog card referencing a configuration uses its declared `workdir`, resolved relative to that configuration. Omit both `request_id` and `tool_call`. For stdin use `--record -`. A supplied objective must match the original byte for byte in UTF-8. Provide the usual intake for an external result and name its sources. A first submission binds one request, uses one attempt and returns status without a model call. A missing checker leaves the claim unresolved. If a checker stops after the reply is saved, use `--resume RUN` to retry. Use the ordinary submit command for a pending request.
+
+Use [the evidence guide](docs/evidence.md) to check assumptions, source attribution and changes in dependent results. See the [paired timing experiment](evaluation/record-cost/README.md) for the cost of keeping a ledger.
+
 ## Standalone models and project tools
 
 For a model that accepts a prompt on stdin, start with `./research "Your question" --model YOUR_COMMAND`. The driver supplies the prompt and the request ID. Add `--config project.json` **before** `--model` to use a project checker or tool. [Model connection guide](docs/connect.md)
@@ -65,7 +87,7 @@ The checker receives the exact original objective. Status, report and the next r
 ./research --retest RUN --all
 ```
 
-The trace reads the existing ledger and hashes the registered inputs. Each row names the attempt, checker statement, assumptions, sources and prerequisite attempts. Only a current finding has its recorded support. A trace runs no commands. Retest runs **the trusted verifier from that run**. Inspect its configuration before using it on a copied run. Retest saves each new verdict before moving on. The default follows changed evidence through its dependents. `--all` also checks unchanged registered certificates. Neither spends a model round. For a withdrawal or question about interpretation, add a [researcher note](#join-work-in-progress) to the relevant attempt. A new submission must address that concern.
+The trace reads the existing ledger and hashes the registered inputs. Each row names the attempt, checker statement, assumptions, sources and prerequisite attempts. Only a current finding has its recorded support. The `source_assessments` list identifies the exact research attempts that recorded literature or novelty evidence. A trace runs no commands. Retest runs **the trusted verifier from that run**. Inspect its configuration before using it on a copied run. Retest saves each new verdict before moving on. The default follows changed evidence through its dependents. `--all` also checks unchanged certificates and reruns the current checker when it had no registered inputs. A result without registered inputs describes a past invocation. Its current validity cannot be inferred even if the checker reported success. Neither spends a model round. For a withdrawal or question about interpretation, add a [researcher note](#join-work-in-progress) to the relevant attempt. A new submission must address that concern.
 
 For separate inputs, keep the checker and every shared file in `evidence_files`. The trusted configuration can add `"evidence_groups":{"north":["north.csv"],"south":["south.csv"]}`. Each checked certificate then selects one group with `"evidence_group":"north"`. A registered control suite can use other groups, so a calibrated verdict conservatively binds all groups. For small shared inputs, use one flat manifest.
 
@@ -99,7 +121,7 @@ The model can also change course on its own. A `pathway_change` names the destin
 
 Run `./research --progress` from your project to find its ten most recently updated checkpoints under `research-runs/`. Use `--progress --limit 25` for a longer list. In a terminal the list shows recorded status and a command to inspect each run. Redirecting output or adding `--json` gives machine-readable results. `--progress RUN` checks the current evidence and shows the next action, including a proposed test or a correction that needs attention. Pass the explicit path for runs saved elsewhere. To authorize extra rounds, use `python3 xfactor.py extend RUN N`.
 
-A focused response can finish in one round when it includes the live intake and a certificate accepted by an already configured verifier. A pathway change or pending novelty review keeps the investigation open. An old intake is refreshed on resume when its recording date precedes the previous UTC day. Repeating a novelty request reopens that specific claim for a fresh check.
+A focused response can finish in one round when it includes the live intake and a certificate accepted by an already configured verifier. A change of approach can accompany a checked certificate. A pending novelty review still requires a separate assessment. An old intake is refreshed on resume when its recording date precedes the previous UTC day. Repeating a novelty request reopens that specific claim for a fresh check.
 
 A matching project problem card supplies the investigation’s statement and assumptions. A model may propose an interpretation. The configured brief governs subsequent research packets and manuscript exports. Equipping another verifier keeps that brief unless the new configuration explicitly supplies a replacement. A signed-integer identity inherited by older card-based runs is shown as a subclaim when the engine reopens them.
 
