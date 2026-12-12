@@ -1,0 +1,23 @@
+{
+  "commitment": "c3e844c69a166f9be734fbeca68c7c91bc72d544c328ee9dd66010028827d315",
+  "engines": {
+    "frozen": "2004ba7ab214a18873fef6569d129b4780b48c3c55b48450e7036056d570138a",
+    "candidate": "5edc53e28261254a2622e69d522f69b04040dca318cf1c0229362a7d1acf0425",
+    "record": "a0710ac40a4656209e37e22a212047b5b2b91d36b5fd7341f84aef144cca8515"
+  },
+  "revisions": {
+    "frozen": "45fef7e96c6bfeaa657dfe7e4381d8e22ce9542a",
+    "candidate": "195ed44492e1c128518ee28060e78866f296d139",
+    "record": "a8a0e2025f5745bda32374b209317bfa47c38009"
+  },
+  "instrumentation": {
+    "replication/desks.py": "1bc3a9c6e60a8e7af0c571d2f55d33ad387d9864a18f6ee2e4f3cc82a82cc506",
+    "replication/participant.py": "635ccf59014d14fbc46566c09453ef1a642c078c7f7b0c6ebad6716a6cfc99f3",
+    "replication/public.py": "ccfc6dca2ed68a26bbc66fbe61a8764dd258222c5f59f328d346c6b9c20283c9",
+    "discovery-and-transfer/baseline.json": "66fb911232ead83fb73dd55efd08e3fa055fc4e1d1def0df921725b4557b8cbb",
+    "confirmation/protocol.md": "d83667219e8e7a9feef8d6ef88383d7b06f7aa864591353fc91adfb5b7464db0",
+    "confirmation/bench.py": "fa24e9fa88949284b000e5dd243a426497804f0386ce1bd1169b96d839f0f3b6"
+  },
+  "schedule": "cd0a513cb9a36bbc1005d2935de29ae247b9f6973cc369093085073ecc144b45",
+  "trials": 36
+}

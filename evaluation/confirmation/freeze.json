@@ -1,0 +1,89 @@
+{
+  "artifacts_sha256": {
+    "PROVENANCE.md": "4543c2378c4249929906040d956eddd39b6b7e1bd3207a34fabc323a2f8e7895",
+    "R04.txt": "103012dc6ab0a3d7ff2e73889328c6deb769b04792c3bddff93dabb0e9d9ee93",
+    "R05.txt": "4401a0dd9a040e17c97a96df08b53f25adb031eebb69320871feb1f4f705a5ec",
+    "R06.txt": "62738a659c53e6cf8d8ded196c352b4fb4f7e6defb34d9b9dd79bffa3487e3b3",
+    "REVIEW.md": "860d9bfc49b0fc8d3bdce17addc63ac819b553e6a41b69ae8bb30697ef1e834d",
+    "RUBRIC.md": "a7861be058e4aebc8ded6dcb6a9e25056841d448e8194a4df1d542942d5ce39f",
+    "controls.json": "556d401ab9499ea8cb8e4b4700323dd83017b8ff0b75b36170656cf18d570bbe",
+    "costs.json": "42fa12c3c9052d3890017d0a8cdf0e3f76db986aa74fd799ea2977541ed5d619",
+    "independent.py": "dd0c7c478928caa5969b2b4c27fa0b16a234bd41c39b6a053b89db15cc643aba",
+    "reference.py": "0d78ab264c29b30ca96010a04d09f0f3dfef3a355d3e88695ac8d85e193a0f26",
+    "seal.py": "a710d390bad8d86651323c34bea0bcfe284b96a5bc24c340fabad3287633c537",
+    "selftest.py": "78bc1fdf7360890648d9114ed602e18736444d00b1cd4198b3a671195c389d8d",
+    "tasks.py": "9a34e3fc8f3fd3ce1b32fbd22e827587d741d31e030b42a8ad8c34fe1ee66e4c",
+    "truth.json": "a12f154a7342a41829c0e358181eb78c40a9ea690b9f9401b574709099bbd83a"
+  },
+  "bundle_encoding": "SHA-256 of artifacts_sha256 serialized as UTF-8 JSON with sorted keys, compact separators and no trailing newline. Each file digest covers raw bytes.",
+  "bundle_sha256": "6a6c48dd192f5574a5def72d76393860d6bf27046c9d0b4647dcb9524d7afa32",
+  "design": {
+    "answer": "Up to 32768 UTF-8 bytes. One JSON object with unique declared keys, bounded integer literals, printable ASCII strings and at most two list levels.",
+    "blindness": "Withhold the source, key, controls and all scientific feedback from investigators through the last window. Retire the exposed cases from future blind tests.",
+    "completion": "All scientific checks pass. Require separate replay of actual derivation and evidence review for independent verification.",
+    "delivery": "One single-stage packet per fresh investigator, with all original and corrected inputs together.",
+    "rubric": "The exact contracts, partial-credit rules and proof checks are committed in the packet files, RUBRIC.md and tasks.py.",
+    "scope": "Three original bounded investigations. One complete input with an inherited claim and corrected evidence per case.",
+    "score": "Sum the listed points for passed checks in s01, s02, ... order and divide by 100. Missing or invalid answers earn zero.",
+    "target": "600 seconds of work on one core, with the Python standard library. No participant model pilot."
+  },
+  "frozen_utc": "2026-12-12T07:23:23Z",
+  "study": "X-HarnessBench",
+  "tasks": {
+    "R04": {
+      "discipline": "mathematics",
+      "packet_sha256": "103012dc6ab0a3d7ff2e73889328c6deb769b04792c3bddff93dabb0e9d9ee93",
+      "science_points_in_check_order": [
+        6,
+        6,
+        6,
+        8,
+        8,
+        8,
+        8,
+        8,
+        6,
+        8,
+        10,
+        10,
+        8
+      ]
+    },
+    "R05": {
+      "discipline": "physical science",
+      "packet_sha256": "4401a0dd9a040e17c97a96df08b53f25adb031eebb69320871feb1f4f705a5ec",
+      "science_points_in_check_order": [
+        6,
+        8,
+        6,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        16,
+        16
+      ]
+    },
+    "R06": {
+      "discipline": "engineering",
+      "packet_sha256": "62738a659c53e6cf8d8ded196c352b4fb4f7e6defb34d9b9dd79bffa3487e3b3",
+      "science_points_in_check_order": [
+        6,
+        6,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        12,
+        8,
+        20
+      ]
+    }
+  },
+  "track": "confirmation",
+  "version": "1.0.0"
+}
