@@ -1,0 +1,15 @@
+{
+  "author_packet": "fa948110465a261a41e179497d86a79506abf1fcadd9f1a3716c838cf8161c5b",
+  "runtime_files": 49,
+  "engines": {
+    "record": "a0710ac40a4656209e37e22a212047b5b2b91d36b5fd7341f84aef144cca8515",
+    "group": "a6924e0a1b51c37a1eab9f021bfc5afebfee59a45d1b973ec46cec5807da11c8",
+    "specific": "389950f90cf4934fe8552428a431c16b827f7cfaafe96168b9d41472b4accdb9",
+    "guarded": "4b419e23c4e957104cb0430e597a126d24fc0bec83534f81719545a2b9992d3c"
+  },
+  "revisions": {
+    "record": "a8a0e2025f5745bda32374b209317bfa47c38009",
+    "group": "842e81f29fdfb1e6dcd174977a686e359f53bd05"
+  },
+  "protocol": "Initial top-one, coverage within three, abstention, unsafe output, size, elapsed and CPU by query. Compare all four arms in every original and reordered case."
+}

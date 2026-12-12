@@ -26,6 +26,17 @@ DIAGNOSTIC_GENERIC = FUNCTION_WORDS | set("failed failure rejected invalid error
                                           "investigate evaluate analyze compute classify understand".split())
 
 
+def focus_terms(text):
+    """Tie-break within a study using the checked statement, including short labels."""
+    words = [word for word in WORD.findall(text.casefold())
+             if word not in DIAGNOSTIC_GENERIC and word not in STOPWORDS]
+    # Preserve labels like "row 12". Pairing a term with its neighbour
+    # distinguishes it from the same integer elsewhere in an objective.
+    terms = {word[:-1] if len(word) > 4 and word.isalpha() and word.endswith("s")
+             and not word.endswith(("ss","us","is")) else word for word in words}
+    return terms, set(zip(words, words[1:]))
+
+
 def registered(check, config, response):
     """Test the actual scope used by this certificate, including calibration inputs."""
     hashes = check.get("evidence_sha256")
@@ -87,6 +98,35 @@ def checked_attempts(peer):
             yield number, attempt, check, position, None
 
 
+def affected_claims(peer, number, query):
+    """Point to a directly affected registered calculation without quoting its old value."""
+    cfg = peer.get("config", {})
+    groups = cfg.get("evidence_groups")
+    if not groups:
+        return []
+    import xfactor
+    lookup = xfactor.attempt_checks(peer)
+    found = []
+    for i, entry in enumerate(peer["history"][number:], number+1):
+        answer = entry["response"]
+        cert = answer.get("certificate")
+        parents = answer.get("depends_on")
+        if (not isinstance(cert, dict) or not isinstance(parents, list) or number not in parents
+                or user_context.affects(peer, i)):
+            continue
+        group = cert.get("evidence_group")
+        if not isinstance(group, str) or not (query & terms(group)) - DIAGNOSTIC_GENERIC:
+            continue
+        check, owner = lookup(i)
+        pins = check.get("dependency_sha256")
+        if (owner is peer and check.get("status") in SUPPORTED and isinstance(pins, dict) and str(number) in pins
+                and registered(check, cfg, answer)):
+            found.append(i)
+            if len(found) == 3:
+                break
+    return found
+
+
 def historical_lead(path, objective, number, finding, check, sources, **scope):
     evidence = {"status": "unresolved", "historical_status": check["status"],
                 "detail": "Historical checker finding. Recheck the certificate and assumptions for this objective."}
@@ -116,6 +156,15 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
     # Researcher notes may contain an incorrect or unrelated claim. Use the latest
     # note only to select a registered diagnostic inside the original subject.
     note_terms = terms(context_note[1]) - query - DIAGNOSTIC_GENERIC if context_note else set()
+    focus, pairs = focus_terms(objective)
+    # Keep only a numeric relevance score for a withdrawn result. Its old
+    # answer may help locate the warning but must not appear in that warning.
+    retired_relevance = {}
+
+    def relevance(text):
+        labels, phrases = focus_terms(text)
+        return len(focus & labels) + len(pairs & phrases)
+
     focused = None
     candidates = []
     frequency = Counter()
@@ -127,11 +176,12 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
             shared_objective = query.intersection(WORD.findall(goal.casefold()))
             matches = []
             def usable(number, check, response):
-                if "depends_on" not in response and not peer.get("config", {}).get("evidence_groups"):
-                    return True
                 # External grants cover the ledger alone. Never open its referenced disk paths.
                 if historical_only:
                     return "depends_on" not in response
+                if ("depends_on" not in response and not peer.get("config", {}).get("evidence_groups")
+                        and not (attempt_receipt and check.get("evidence_sha256"))):
+                    return True
                 try:
                     return (attempt_receipt is not None and response.get("certificate") is not None
                             and attempt_receipt(peer, number)["evidence_status"] == "current")
@@ -140,21 +190,24 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
                     return False
 
             for number, attempt, check, recheck, retired in checked_attempts(peer):
-                if not usable(number, check, attempt["response"]):
-                    continue
                 if user_context.affects(peer, number):
                     continue
                 if retired is not None:
                     # Match on the checker's observations, never on an unchecked proposed method.
                     finding = check["detail"][:800]
                     shared = query & terms(finding + " " + retired)
-                    if shared - FUNCTION_WORDS and len((shared | shared_objective) - FUNCTION_WORDS) >= 2:
+                    if (shared - FUNCTION_WORDS and len((shared | shared_objective) - FUNCTION_WORDS) >= 2
+                            and usable(number, check, attempt["response"])):
+                        affected = affected_claims(peer, number, query) if not historical_only else []
                         lead = historical_lead(path, goal, number, finding, check, [],
                                                kind="withdrawn_finding", recheck=recheck)
                         lead["evidence"]["detail"] = (
                             "A registered recheck withdrew support for this candidate. Inspect the recorded "
                             "attempt, recheck and inputs before reusing the method for this objective."
                         )
+                        if affected:
+                            lead["affected_attempts"] = affected
+                        retired_relevance[str(path), number] = relevance(retired)
                         matches.append((shared | shared_objective, lead))
                     continue
                 if check["status"] == "unresolved":
@@ -175,7 +228,10 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
                     ordinary = len(shared - DIAGNOSTIC_GENERIC) >= 2
                     if not query & anchors or (not ordinary and len(note_match) < 2):
                         continue
-                    receipt = attempt_receipt(peer, number)
+                    try:
+                        receipt = attempt_receipt(peer, number)
+                    except (ValueError, OSError, RecursionError):
+                        continue
                     if receipt["evidence_status"] != "current" or receipt["effective_check"] != check:
                         continue
                     lead = historical_lead(path, goal, number, finding, check, [],
@@ -201,7 +257,7 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
                           and not check.get("verified_claim") and not check.get("evidence_sha256"))
                 finding = (label if legacy else check.get("verified_claim") or check["detail"])[:800]
                 shared = shared_objective | query.intersection(WORD.findall(finding.casefold()))
-                if shared:
+                if shared and usable(number, check, attempt["response"]):
                     lead = historical_lead(path, goal, number, finding, check,
                                            [] if historical_only else attempt["response"].get("sources", []))
                     if legacy:
@@ -254,14 +310,25 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
 
     ranked = []
     for path, matches in candidates:
-        best = max(matches, key=match_rank)
+        def specific(match):
+            lead = match[1]
+            evidence = lead["evidence"]
+            detail = lead["prior_claim"]
+            if "assumptions" in evidence:
+                detail += " " + json.dumps(evidence["assumptions"], ensure_ascii=False)[:800]
+            saved = retired_relevance.get((str(path), lead["attempt"]), 0)
+            local = max(saved, relevance(detail))
+            rank = match_rank(match)
+            return rank[0], bool(lead.get("affected_attempts")), local, *rank[1:]
+
+        best = max(matches, key=specific)
         # On an equal topic score, direct checker wording can distinguish a diagnostic from a goal-only hit.
         best_score = match_rank(best)[0]
         if any(m[1].get("kind") == "candidate_diagnostic" and match_rank(m)[0] == best_score for m in matches):
             tied = (m for m in matches if match_rank(m)[0] == best_score)
             best = max(tied, key=lambda m: (len((query & terms(m[1]["prior_claim"])) - DIAGNOSTIC_GENERIC),
                                             match_rank(m)[1:]))
-        ranked.append((match_rank(best)[:2], str(path), best[1], matches))
+        ranked.append((specific(best)[:4], str(path), best[1], matches))
     ranked.sort(key=lambda row: row[:2], reverse=True)
     leads = []
     distinct = set()
