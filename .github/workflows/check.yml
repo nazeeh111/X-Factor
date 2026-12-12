@@ -33,6 +33,12 @@ jobs:
           python3 -B -S evaluation/record-cost/score.py evaluation/record-cost/atomic.jsonl
           python3 -B -S evaluation/record-cost/compare.py --output "$RUNNER_TEMP/record-cost.jsonl"
           python3 -B -S evaluation/record-cost/score.py "$RUNNER_TEMP/record-cost.jsonl"
+      - name: Verify the robust measurement panels and test the independent scorer
+        run: |
+          python3 -B -S evaluation/policies/training.py --check
+          python3 -B -S evaluation/policies/review/controls.py
+          python3 -B -S evaluation/policies/review/adapter_control.py
+          python3 -B -S -m unittest discover -s evaluation/policies/review -p test_policy_checker.py
       - name: Challenge the rubric with independent derivations and numerical shortcuts
         run: python3 -B -S evaluation/replication/review/run.py
   paper:

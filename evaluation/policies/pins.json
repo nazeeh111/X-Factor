@@ -1,0 +1,50 @@
+{
+  "schedule": "4d805cd5fe3caae3587611a44daa5614b25347cd7c1689b533c82f52a4f57b87",
+  "trials": 30,
+  "instrumentation": {
+    "policies/ask.py": "c7ec971763680d2d1561f66c757119051a198bb57d5d610b4da9413e8e823dd5",
+    "policies/bench.py": "01eb87131f134e84fb18dfb3aa1f7c7228ca5a5ce5305d78f2129514ec414067",
+    "policies/priority.py": "f3ad7be79c45cb34eeb7343c494e2f1d41fa98561a6c2f4ab5ff944ecb5c0cc0",
+    "policies/training.py": "b7a693db4c8e3af250ed02bd507e6b2480f9eb3317370097290a0c7c0e83ed8b",
+    "policies/training.json": "f3cf3f35994bd08a6701eaa7518189be8e204d33f724fb1593db65758e3d21a4",
+    "policies/ledger.py": "ce85eb031049644f605d43731baf20cfa54ebac7d0568ba40804f15b793f7b3d",
+    "policies/panels.py": "21b1dab3b7ae034b7e9f6c20535d9a13709c6da25a05308038d3f826a2f951de",
+    "policies/fun.py": "abb2314edd8e5fe9aebef639d0983036e98a77b54af7067a82f1e42466bee275",
+    "policies/outcome.py": "4ec99c822458ebfb6e4d266afd4c3c93616556bfde3ca055decd6fe93e8baf45",
+    "policies/question.txt": "59738ba10658f2b8852397c5b09be100e0128a50fb1d2ba5965fb8f58516dcb3",
+    "policies/protocol.md": "8427fa4521149a0abb0644bccba4b4c33d94b73cdc58307e07a5a6d2fff47125",
+    "policies/review/check_policy.py": "07d95d8fa3d400ef2f57c2df33b517ae12b90621684368df504657e1b8ffc07c",
+    "policies/holdout.sha256": "c8a5ce2f07eee66db050f738dfef80d741ce804c3ff8883e558e2dc06f4d0605",
+    "confirmation/bench.py": "fa24e9fa88949284b000e5dd243a426497804f0386ce1bd1169b96d839f0f3b6",
+    "replication/desks.py": "1bc3a9c6e60a8e7af0c571d2f55d33ad387d9864a18f6ee2e4f3cc82a82cc506",
+    "replication/participant.py": "635ccf59014d14fbc46566c09453ef1a642c078c7f7b0c6ebad6716a6cfc99f3",
+    "discovery-and-transfer/baseline.json": "66fb911232ead83fb73dd55efd08e3fa055fc4e1d1def0df921725b4557b8cbb"
+  },
+  "engines": {
+    "record": "a0710ac40a4656209e37e22a212047b5b2b91d36b5fd7341f84aef144cca8515",
+    "frozen": "2004ba7ab214a18873fef6569d129b4780b48c3c55b48450e7036056d570138a"
+  },
+  "revisions": {
+    "record": "a8a0e2025f5745bda32374b209317bfa47c38009",
+    "frozen": "45fef7e96c6bfeaa657dfe7e4381d8e22ce9542a"
+  },
+  "funsearch": {
+    "source": "https://github.com/google-deepmind/funsearch",
+    "revision": "cc53f274237d7ab05c19df939edbc1f9616a7c19",
+    "files": {
+      "code_manipulation": "8538521e64b0f92a95ee88d0617dd499129a1de19d9502aacba3f109b77f7b3b",
+      "config": "bd118e9579e7230d8b1c969a0fc4e10fadcbfa116993c7aadfb988ac4fb500a6",
+      "evaluator": "81647818f5f12d9af535959d9042c62ffcb687385ac7d5b2ffbf01a6401542c1",
+      "funsearch": "a5b9aa2e562e98d1843dd51de28758df3b51432e3244aadf99686db995d4c922",
+      "programs_database": "b2bef312d04861f467f304f65788efe959f0493818976b052c46b4703151affc",
+      "sampler": "7139b27a312065d53e7f17e5feada17b98107fdb39d71b0b47acd42f9f8a38ac"
+    }
+  },
+  "dependencies": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "absl-py": "2.5.1"
+  },
+  "python": "3.13.2",
+  "hidden_commitment": "cc3ce012cb4c7ce423fbf23bb47fd57704080f862a14dc214d1fce68511c51e8"
+}
