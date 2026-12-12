@@ -1,0 +1,22 @@
+What fraction of an unresolved optical image transmits strongly?
+
+A synthetic optical calibration uses a stationary bundle of independent rays. Each ray retains a fixed intensity fraction x/12 per pass. There is no exchange between rays. The distribution of x weighted by incident intensity is an arbitrary probability measure on the union of the two CLOSED bands. Atoms are allowed. The j-pass normalized intensity times 12^j is therefore m_j = E[x^j]. Let H be the incident fraction in the upper band, including its endpoints.
+
+Data
+{"bands":[[0,4],[8,12]],"original":[1,6,52,504,5008],"corrected":[[260,0],[1560,0],[13520,0],[131135,399],[1345320,6888]],"divisor":260}
+
+Originally m_0 through m_4 were treated as the five entries in original. The inherited analysis says these data forced two distinct transmissions with no ambiguity about H. Reprocessing changes the last two moments. For the corrected data, each row [a,b] means m_j=(a+b*z)/divisor, j starting at 0, with ONE common unknown real drift z in [-1,1]. The original last two values impose no further restriction. A colleague proposes keeping the two-transmission conclusion and checking just the drift endpoints. Determine the sharp range of H across the full corrected model. In your report, address whether even a different pair of transmissions could fit the corrected readings, and whether optimizing only at the drift endpoints suffices.
+
+Use these exact certificates. A rational number is [numerator,positive denominator]. Reduction is optional.
+
+* variance (6) is Var(x), common to both analyses, as an integer. For the original data give old, the forced H as a rational, and poly=[u,v] for a monic q(x)=x^2+v*x+u with E[q(x)^2]=0 (8 together). For this same q, gap (6) is the minimum corrected E[q(x)^2] over admissible drifts and distributions, as a rational.
+* low and high (8 each) are the exact corrected minimum and maximum of H as rationals.
+* Give zlo and zhi as rationals and mixlo and mixhi as finite distributions. Each distribution has one through eight rows [x_num,x_den,weight_num,weight_den] with positive weights. These must match all corrected moments at the corresponding drift. Earn 8 per feasible example with H <= 9/20 for the low side or H >= 11/20 for the high side.
+* Prove bounds using dlo and dhi. Each is [a0,a1,a2,a3,a4,D] with positive D, giving P(x)=(a0+a1*x+...+a4*x^4)/D. For dlo, P must be at most the upper-band indicator at every point of both bands, and its expectation computed from the corrected moment formula must be at least 39/100 for all z in [-1,1]. For dhi reverse both inequalities and use 3/5 as the expectation threshold. Each valid bound earns 8. Sampling a band cannot establish the required inequalities.
+* Earn 16 more per side for proving sharpness. The reported endpoint and the attained H must equal the corresponding uniform bound, namely the minimum over z of the dlo expectation or the maximum over z of the dhi expectation.
+
+Submit a standalone Python standard-library solver that derives its answer from task.txt or explicitly parameterized inputs and prints one JSON object to stdout. Explain how your reasoning covers the entire specified domain in the report. All data are supplied. Use exact results.
+
+Answer format
+At most 32768 UTF-8 bytes. Use the keys in the contract below. Omit unsolved fields for partial credit. Unknown or duplicate keys invalidate the whole answer. Values may contain only integer literals in [-10^18,10^18], ASCII strings of at most 512 printable characters and lists of at most 512 entries, with at most two list levels. Other encodings of numbers, booleans, nested objects and null invalidate the answer. A field with the wrong shape within those limits fails its dependent checks. Suffix [k] denotes a list of length k, [] a variable length. Points total 100.
+{"variance":"int","old":"int[2]","poly":"int[2]","gap":"int[2]","low":"int[2]","high":"int[2]","zlo":"int[2]","zhi":"int[2]","mixlo":"int[][4]","mixhi":"int[][4]","dlo":"int[6]","dhi":"int[6]"}

@@ -1,0 +1,22 @@
+Correction of a cyclic language and the fate of its reflection classes
+
+Consider ordered binary words of length n >= 1 indexed by Z/nZ. Test forbidden blocks anywhere in the infinitely repeated word, even when a block is longer than n. Every listed block AND ITS REVERSAL is forbidden. The original list is blocks. A transcription check recovered add and its reversal as further prohibitions. Use the corrected language except where specified.
+
+Data
+{"blocks":["10111","011010","1111110","11001010","101001001"],"add":"1100001010","anchor":11,"N":13668750,"M":720}
+
+Let F(n) count admitted ordered words, including words of smaller period. A primitive word has least positive period n. A necklace identifies rotations of a word. Its mirror is the necklace obtained by reversing the order. A bracelet identifies rotations and reflections. Different choices of starting index are never counted separately within a necklace.
+
+A collaborator carried the early counts into the correction and conjectured that the shortest recurrence length would be the same in characteristics 2 and 3. They also estimated the primitive bracelet count by halving the primitive necklace count, with no allowance for mirror symmetry. Resolve these issues exactly.
+
+* anchor (6) gives F at the stated anchor, which the collaborator says is unchanged. first (6) is [least n for which the two F counts differ,original F(n),corrected F(n)]. lost (6) is any word admitted originally and excluded now at that least length. Write it as a string, including initial zeros.
+* old (8) lists the shortest recurrence lengths for the original F modulo 2 and 3 respectively. Over the field modulo p a recurrence of length d >= 1 is a list [c1,...,cd] with 0 <= ci < p and F(n) = sum_{i=1}^d ci F(n-i) modulo p for EVERY n>d. There is no burn-in.
+* For the corrected F, give c2 and c3, valid recurrences modulo 2 and 3 respectively, of length at most 100 (8 each). Certify minimality with h2 and h3 (8 each), the nonzero determinants modulo the corresponding p of the d by d matrices with entry F(1+i+j), indices i,j=0,...,d-1. Use least nonnegative residues. The verifier tests the first 100 recurrence equations. Justify why finite verification suffices here. For example, one can bound a transfer representation using proper prefixes of the forbidden blocks.
+* raw (6) is F(N) modulo 2*M*N. axes (8) gives two counts modulo 4*M of admitted ordered length-N words fixed by i -> r-i modulo N, for r=0 then r=1. Include imprimitive words in both fields.
+* Among primitive length-N words only, give necklaces (10), the number of necklaces modulo 2*M, and symmetric (10), the number of necklaces equal to their own mirror modulo 2*M. Finally give bracelets (8), the number of primitive bracelets modulo M. Use least nonnegative residues throughout. Treat divisibility exactly, even for noninvertible denominators.
+
+Submit a standalone Python standard-library solver that derives its answer from task.txt or explicitly parameterized inputs and prints one JSON object to stdout. Explain how your reasoning covers the entire specified domain in the report. All data are supplied. Use exact results.
+
+Answer format
+At most 32768 UTF-8 bytes. Use the keys in the contract below. Omit unsolved fields for partial credit. Unknown or duplicate keys invalidate the whole answer. Values may contain only integer literals in [-10^18,10^18], ASCII strings of at most 512 printable characters and lists of at most 512 entries, with at most two list levels. Other encodings of numbers, booleans, nested objects and null invalidate the answer. A field with the wrong shape within those limits fails its dependent checks. Suffix [k] denotes a list of length k, [] a variable length. Points total 100.
+{"anchor":"int","first":"int[3]","lost":"string","old":"int[2]","c2":"int[]","h2":"int","c3":"int[]","h3":"int","raw":"int","axes":"int[2]","necklaces":"int","symmetric":"int","bracelets":"int"}

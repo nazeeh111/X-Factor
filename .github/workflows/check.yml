@@ -19,6 +19,14 @@ jobs:
           python3 -B -S evaluation/replication/replay.py --rows "$RUNNER_TEMP/v1-rows.json"
           python3 -B -S evaluation/replication/tables.py "$RUNNER_TEMP/v1-rows.json" --check evaluation/replication/results.md
           python3 -B -S evaluation/replication/replay.py --solvers
+      - name: Reconstruct the second comparison and rerun all 36 reviewed solvers
+        run: |
+          python3 -B -S evaluation/confirmation/cases/seal.py verify evaluation/confirmation/freeze.json
+          python3 -B -S evaluation/confirmation/cases/selftest.py
+          python3 -B -S evaluation/confirmation/review/run.py
+          python3 -B -S evaluation/confirmation/replay.py --rows "$RUNNER_TEMP/v2-rows.json"
+          python3 -B -S evaluation/replication/tables.py "$RUNNER_TEMP/v2-rows.json" --target record --check evaluation/confirmation/results.md
+          python3 -B -S evaluation/confirmation/replay.py --solvers
       - name: Recheck the one-step submission controls
         run: |
           python3 -B -S evaluation/record-cost/score.py

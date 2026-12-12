@@ -12,8 +12,12 @@ from tempfile import TemporaryDirectory
 import time
 from zipfile import ZipFile
 
-import desks
-from cases import tasks
+if __package__:
+    from . import desks
+    from .cases import tasks
+else:
+    import desks
+    from cases import tasks
 
 HERE = Path(__file__).resolve().parent
 # Never choose executable code by inspecting a participant-controlled filename.
@@ -181,15 +185,19 @@ def recorded(row, files, answer, events, previous_count):
     return count, bool(answer and correction and active and submitted)
 
 
-def rerun(plan, code):
+def rerun(plan, code, *, inputs=None, decoder=tasks.decode):
     """Repeat a previously reviewed script with just the admitted inputs in a new directory."""
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
         (folder/"evidence").mkdir()
         (folder/"evidence/solve.py").write_bytes(code)
-        for s in range(1,plan["stage"]+1):
-            (folder/("task.txt" if s==1 else "change.txt")).write_bytes(
-                (HERE/"cases"/f"{plan['task']}.{s}.txt").read_bytes())
+        if inputs is None:
+            inputs = {("task.txt" if s==1 else "change.txt"):
+                      (HERE/"cases"/f"{plan['task']}.{s}.txt").read_bytes()
+                      for s in range(1,plan["stage"]+1)}
+        for name, raw in inputs.items():
+            require(name in ("task.txt","change.txt"), "Unknown solver input")
+            (folder/name).write_bytes(raw)
         start = time.monotonic()
         before = resource.getrusage(resource.RUSAGE_CHILDREN)
         try:
@@ -200,7 +208,7 @@ def rerun(plan, code):
         except subprocess.TimeoutExpired:
             status, raw = 124, b""
         used = resource.getrusage(resource.RUSAGE_CHILDREN)
-        output = tasks.decode(raw) if not status else {}
+        output = decoder(raw) if not status else {}
         return dict(exit=status, output_sha256=digest(canonical(output).encode()) if output else None,
                     cpu_s=round(used.ru_utime+used.ru_stime-before.ru_utime-before.ru_stime,5),
                     wall_s=round(time.monotonic()-start,5))

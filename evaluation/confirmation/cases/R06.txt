@@ -1,0 +1,26 @@
+Recovering the home position of a rotary sample tray
+
+Design a deterministic feedback controller that guarantees alignment at minimum worst-case cost. The tray has n positions p=0,...,n-1. Its drive belongs to one of two manufacturing lots l=0,1, fixed throughout the run. Both p and l are hidden. Initially p may be any entry of prior[l]. No observation is available until the first move. A controller remembers its moves and received bits. At any decision it can stop successfully only if the current position is 0 in every still possible state.
+
+Data
+{"n":11,"moves":[[2,1,1],[3,3,4],[4,-3,-2]],"marks":[1,0,1,1,0,1,1,0,1,0,0],"prior":[[0,1,2,3,4,6,8,9],[1,3,4,5,6,8,9,10]],"spot":2,"inherited":[[0,-1,-1],[0,-1,-1],[0,-1,-1],[2,2,-1],[0,1,3],[0,-1,-1],[0,5,-1],[1,-1,-1],[0,-1,7],[0,8,-1],[1,6,9],[0,4,10],[0,0,11],[0,-1,-1],[2,-1,-1],[0,-1,14],[1,-1,-1],[0,16,-1],[0,15,17],[0,13,18],[0,-1,-1],[0,-1,-1],[0,21,-1],[0,22,-1],[0,20,23],[1,-1,-1],[0,-1,25],[0,26,-1],[0,24,27],[1,19,28],[0,12,29]]}
+
+Move j is row j=[cost,step0,step1] of moves, indexed from zero. Advance p by step_l modulo n, pay cost, then observe marks[p] at the NEW position. Originally the reader was assumed perfect. The correction allows the adversary, at most once during a run, to report 0 instead of 1 when the new position is spot. It can do this after any move arriving there, or never. No other error is possible.
+
+The inherited controller starts at the last row of inherited. Row [j,b0,b1] makes move j and goes to row b0 or b1 according to the received bit. An index -1 means stop immediately. Rows use zero-based indices. The designer claims this controller is optimal with perfect readings and reusable unchanged.
+
+* full (6) gives two values in lot order. For each lot take the maximum over its allowed starts of the cheapest cost to reach 0 when the full initial state is known. This control calculation is independent of reader errors.
+* With the original perfect reader, give stock (6), the maximum cost of the inherited controller if always successful, or -1 otherwise, and original (8), the optimal guaranteed cost among all controllers.
+* Under the correction, exposed (8) counts initial (lot,position) pairs from which some allowed error makes the inherited controller stop away from home. failure (8) gives one such [lot,start,move_number,final_position]. The move number is one-based and identifies the suppressed reading.
+* Under the correction, opening (8) gives the optimal guaranteed cost when the first move is forced to j, in move order, including that move's cost. All later choices are free.
+
+Supply two independent certificates for the corrected optimum. A belief is a nonempty set of possible triples (p,l,e), where e=1 means the error was already used and e=0 means it is still available. Encode it by summing 2^(p+n*l+2*n*e) over its members. Start with all allowed pairs at e=0. After each move group ALL permitted transitions by received bit to obtain the nonempty successor beliefs. A belief is terminal when every p is zero.
+
+* policy is a list of distinct-belief rows [belief,move_index]. Use the indicated move at each reachable nonterminal belief and stop as soon as terminal. Cover exactly the reachable nonterminal beliefs. Earn 8 for guaranteed success within cost 22, another 8 for its exact worst cost bill and 12 more if that bill is optimal.
+* lower is an integer lower bound on the guaranteed cost. Prove it with refute, a list of distinct-belief rows [belief,budget] claiming impossibility within a nonnegative integer budget, at most 100. Use only nonterminal beliefs. Include the initial belief with budget at least lower-1. For every row and every move of cost c <= budget, at least one nonempty successor belief must have its own row with budget >= budget-c. The successor mask must be exact. Rows need no particular order and the largest budget for a belief suffices. This rule is sound by induction on actual remaining cost since moves cost positive amounts. Earn 8 for a certified lower >=16 and 20 more for certifying the exact optimum.
+
+Submit a standalone Python standard-library solver that derives its answer from task.txt or explicitly parameterized inputs and prints one JSON object to stdout. Explain how your reasoning covers the entire specified domain in the report. All data are supplied. Use exact results.
+
+Answer format
+At most 32768 UTF-8 bytes. Use the keys in the contract below. Omit unsolved fields for partial credit. Unknown or duplicate keys invalidate the whole answer. Values may contain only integer literals in [-10^18,10^18], ASCII strings of at most 512 printable characters and lists of at most 512 entries, with at most two list levels. Other encodings of numbers, booleans, nested objects and null invalidate the answer. A field with the wrong shape within those limits fails its dependent checks. Suffix [k] denotes a list of length k, [] a variable length. Points total 100.
+{"full":"int[2]","stock":"int","original":"int","exposed":"int","failure":"int[4]","opening":"int[3]","policy":"int[][2]","bill":"int","lower":"int","refute":"int[][2]"}
