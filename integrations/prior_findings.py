@@ -399,8 +399,11 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
             overlap = note & (direct | premise) if anchored and "scope" not in lead else set()
             # On a long question, a place name alone is poor evidence. Keep
             # lower coverage for comparisons involving multiple subjects.
+            # A distinctive phrase from a check can transfer even between
+            # differently named experiments. Repeated title words cannot.
             if (len(focus) >= 6 and len(observed)*2 < len(focus) and len(overlap) < 2
-                    and (not compare or len(observed) < len(focus)/3)):
+                    and (not compare or len(observed) < len(focus)/3)
+                    and not any(a not in subject and b not in subject for a, b in pairs & adjacent)):
                 continue
             local = max(value(focus & direct) + 2*len(pairs & adjacent),
                         value(retired) + 2*len(joined))

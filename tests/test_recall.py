@@ -85,6 +85,15 @@ class Search(unittest.TestCase):
         self.assertEqual(leads[0]["attempt"], 1)
         self.assertEqual(len(leads), 1)
 
+    def test_distinctive_measurement_transfers_across_different_project_titles(self):
+        question = "Could sample aliasing affect a rapidly varying seismic waveform?"
+        checked = experiment("Qualify the motion sensor.", "Test identified sample aliasing at 20 Hz.")
+        row, = related_findings([(self.peer, checked)], question)
+        self.assertEqual(row["evidence"]["status"], "unresolved")
+        checked["objective"] = "Detect sample aliasing."
+        checked["history"][0]["check"]["verified_claim"] = "The material lasts a year."
+        self.assertFalse(related_findings([(self.peer, checked)], question))
+
     def test_ambiguous_measures_stay_distinct_and_statements_outrank_premises(self):
         peer = experiment("Compare harmonic distortion of the Alto sound card.",
                           "Alto harmonic distortion rises in decibels.",
