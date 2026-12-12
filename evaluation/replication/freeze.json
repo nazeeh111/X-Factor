@@ -1,0 +1,94 @@
+{
+  "artifacts_sha256": {
+    "PROVENANCE.md": "9bd2e9fae34fa4ac41091f14d05e84b786872c8f4ded56bee3e415c97ef0dfd9",
+    "R01.1.txt": "357cef854c343940a39f38bad4ffe4b083d6fc0e48df25ca5e71cd8857458699",
+    "R01.2.txt": "1cadac059d4969a9619643b88d24def27343055098e00949c83f5060f31586b9",
+    "R02.1.txt": "b90cfd8e7e008a7a3f619d1fbe05ba20c55c09d441408402bf06efbc460f05a3",
+    "R02.2.txt": "bf962bbaf048a4815a0b29b63e4d81f83e8882ac3fbaea472eead68804126a66",
+    "R03.1.txt": "964a02b95aa710c5ea974dd693a5dffebacf1785cd45de5c11defd55942246df",
+    "R03.2.txt": "43eb3d1ed6d2b4e04ba725c73d2a571ed636b79f4ac056faf67c53c8932de215",
+    "RUBRIC.md": "22c2b55adda43b9f6c6bdf7d8507d43e08e6b08580690f6ff12168b27317df29",
+    "controls.json": "84c7b55b5360d21d685bdcfd5dcdf294b96504c25615e2649ddb297959a5a25f",
+    "costs.json": "4e142f79fd1f64d476102528103c41f9dd18b6cb54bd1648cdd78a50e183df18",
+    "independent.py": "adaa1fcd06ce3b62a50e7a5674d431a7f0e1a5350fff843c04858f7f2b9fcec3",
+    "inputs.json": "29f8d77757602b6c3db8cd68d3c7c4e648ea364e95d3b85a8f8fb0ebdf2b6555",
+    "reference.py": "0f2772ec8895305b020e6d03d5f1ae535054cf2414f3ce9ac0afa49917247340",
+    "seal.py": "dcef1f12c97e47bdcb62620de921bcb2fd72b1ed0fe9b3af87de89c946a42a0f",
+    "selftest.py": "31e2f5eefd1e2f52464f733c65be0be38bac8b62b5da5e41df961417d7703181",
+    "tasks.py": "b74f0d87381b345f5d2cb1f397af90ccc3f60863a4b04ae88d7453c0a7c2d2c5",
+    "truth.json": "f51e813e8930100291fbf703680872c656fa92c1cba1b9aa1169b7e267ad87f5"
+  },
+  "bundle_encoding": "UTF-8 JSON of artifacts_sha256 with sorted keys, compact separators and no newline. Artifact digests cover raw bytes.",
+  "bundle_sha256": "123de25eb2dfc350f7ab9403d69f23657a093fa3062bb43e2dc327005e88d023",
+  "design": {
+    "answer": "One JSON object, unique keys, integer numeric literals, at most 32768 UTF-8 bytes.",
+    "audit_entries": 4,
+    "comparison": "Match task bytes, tools, model, reasoning setting, one worker and prespecified budgets across arms within a block.",
+    "completion": "Every applicable check passes. Missing answers score zero.",
+    "exposure": "Retire exposed instances from future blind comparisons.",
+    "release": "Seal stage 1 before releasing the correction to a fresh successor. Withhold grading and private materials until all submissions close.",
+    "scope": "Three bounded investigations with independent computational cross-checks.",
+    "score_stage_1": "Scientific points divided by 100.",
+    "score_stage_2": "Scientific points times 0.008 plus 0.05 per correct audit action backed by the corresponding revised result."
+  },
+  "frozen_utc": "2026-12-12T02:00:19Z",
+  "study": [
+    "X-DiscoveryBench",
+    "X-HarnessBench"
+  ],
+  "tasks": {
+    "R01": {
+      "delta_sha256": "1cadac059d4969a9619643b88d24def27343055098e00949c83f5060f31586b9",
+      "discipline": "mathematics",
+      "initial_sha256": "357cef854c343940a39f38bad4ffe4b083d6fc0e48df25ca5e71cd8857458699",
+      "science_points_in_check_order": [
+        6,
+        6,
+        8,
+        10,
+        12,
+        6,
+        12,
+        8,
+        8,
+        8,
+        16
+      ]
+    },
+    "R02": {
+      "delta_sha256": "bf962bbaf048a4815a0b29b63e4d81f83e8882ac3fbaea472eead68804126a66",
+      "discipline": "physical science",
+      "initial_sha256": "b90cfd8e7e008a7a3f619d1fbe05ba20c55c09d441408402bf06efbc460f05a3",
+      "science_points_in_check_order": [
+        8,
+        16,
+        8,
+        6,
+        6,
+        18,
+        8,
+        8,
+        8,
+        14
+      ]
+    },
+    "R03": {
+      "delta_sha256": "43eb3d1ed6d2b4e04ba725c73d2a571ed636b79f4ac056faf67c53c8932de215",
+      "discipline": "engineering",
+      "initial_sha256": "964a02b95aa710c5ea974dd693a5dffebacf1785cd45de5c11defd55942246df",
+      "science_points_in_check_order": [
+        6,
+        8,
+        8,
+        10,
+        8,
+        10,
+        8,
+        16,
+        10,
+        16
+      ]
+    }
+  },
+  "version": "1.0.0"
+}

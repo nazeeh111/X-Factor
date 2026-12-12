@@ -6,6 +6,16 @@ The records below include the original questions, inputs, submitted results and 
 python3 -B -S evaluation/constructive-search/check_ceiling.py
 ```
 
+## Current evidence
+
+| Question | How to check it |
+| --- | --- |
+| What follows from earlier work? | [Replay the six 9-cube scores](discovery-and-transfer/discovery/credit.py) against both 255 and 247. [Read the later 244 deduction](frontiers/cube/review/literature-244.md). |
+| Which open problems advanced? | [X-DiscoveryBench investigations](frontiers/README.md) include separate programs for the 9-cube and Ta32, and an independent thermodynamics calculation. |
+| Is selective reuse worth its cost? | [Paired correction replay](retest/README.md) compares selective checks, complete rechecks and a fresh reconstruction. |
+| What survives an interruption? | [X-HarnessBench version 1](replication/protocol.md) uses new investigators, changed scientific inputs and a separately registered fresh-start condition. |
+| Can a longer prompt substitute for exact comparison? | [Local inference ablation](decision-cost/README.md) reports 108 decisions, token counts and the first-option failure. |
+
 ## Investigations to reproduce
 
 | Question | What you can inspect |

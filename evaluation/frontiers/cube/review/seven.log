@@ -1,0 +1,30 @@
+Q3 masks=256 forests=173 maxv=5 disjoint pairs=5357 pairs with negative deficit=192
+Q4 masks=65536 forests=14911 maxv=8 disjoint pairs=16814275 pairs with negative deficit=0
+Q5 size=13 labelled=3337120
+Q5 size=14 labelled=637440
+Q5 size=15 labelled=52832
+Q5 size=16 labelled=1772
+Q6 max odd degree=0 cumulative even nodes=6618
+Q6 max odd degree=1 cumulative even nodes=547934
+Q6 max odd degree=2 cumulative even nodes=19570042
+Q6 size=29 rooted=468197 orbits=1939 maxe=24
+Q6 size=30 rooted=36600 orbits=198 maxe=24
+Q6 size=31 rooted=1328 orbits=18 maxe=24
+Q6 size=32 rooted=79 orbits=6 maxe=24
+edge floor A(57)=49
+edge floor A(58)=42
+edge floor A(59)=40
+edge floor A(60)=40
+edge floor A(61)=40
+edge floor A(62)=40
+edge floor A(63)=40
+edge floor A(64)=40
+Q7 size=64 cross_nodes=8027 extension_nodes=47 leaf_tests=3 valid=3 screened=2 classes=2 frozen_screen=2 frozen_classes=2
+Q7 size=63 cross_nodes=21146 extension_nodes=4617 leaf_tests=68 valid=68 screened=64 classes=7 frozen_screen=48 frozen_classes=6
+Q7 size=62 cross_nodes=209883 extension_nodes=120941 leaf_tests=1250 valid=1226 screened=854 classes=68 frozen_screen=574 frozen_classes=58
+Q7 size=61 cross_nodes=383595 extension_nodes=443295 leaf_tests=14132 valid=13446 screened=7225 classes=549 frozen_screen=2659 frozen_classes=226
+Q7 size=60 cross_nodes=2814955 extension_nodes=6391180 leaf_tests=206922 valid=150523 screened=42308 classes=4258 frozen_screen=16435 frozen_classes=1883
+Q7 size=59 cross_nodes=4773888 extension_nodes=14519661 leaf_tests=1068751 valid=932227 screened=133899 classes=18938 frozen_screen=38130 frozen_classes=7452
+Q7 size=58 cross_nodes=31696960 extension_nodes=247785046 leaf_tests=8142026 valid=902356 screened=41012 classes=11943 frozen_screen=16289 frozen_classes=5585
+Q7 size=57 cross_nodes=40100685 extension_nodes=409388977 leaf_tests=3138894 valid=0 screened=0 classes=0 frozen_screen=0 frozen_classes=0
+Finished Q7 proof. No exception at >=57 vertices and >=49 edges.

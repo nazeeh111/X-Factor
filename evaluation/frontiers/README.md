@@ -1,0 +1,33 @@
+# X-DiscoveryBench | Reproducible investigations
+
+The three investigations below began from the public X Factor research archive. The authors knew the selected problems. Separate computational reviewers received scoped source packets and challenged the proofs, assumptions, prior results and negative controls. Each reviewer used a fresh context from the same model family. These are open research records and regression cases. No blind solve rate, human peer review or claim of priority follows.
+
+| Problem | Starting evidence | Result checked here | Still unresolved |
+|---|---|---|---|
+| [Induced paths in the binary 9-cube](cube/README.md) | A 191-edge construction and an archived post-trial bound of 247 | **At most 227 edges** by two enumerations. A separate later deduction from the earlier seven-face table gives 244. | The optimum, an improved construction and whether the same reduction reaches 225 |
+| [Relaxation in a three-state system](physics/README.md) | Published Fig. 2 and Fig. 4 parameters. The earlier project replication covered cooling. | A unique cooling KL crossing near 8.43172423. For the printed heating inputs, no strict reversal under the stated convex divergences. A uniform KL comparison extends across the physical rounding region. | The authors' unrounded inputs and a complete boundary for transient reversal under parameter uncertainty |
+| [Ta32 job-shop schedules](scheduling/README.md) | Posted length 1783, machine load 1774, a previous 12-row floor and partial exclusions | A shorter schedule must change at least **13 machine orders** and invert at least **25 pairs** relative to the posted one. Exactly **444,299,227,924,285,440** disjoint-swap order vectors tie. | Whether any shorter schedule exists, and whether an improvement could leave two posted orders unchanged |
+
+## Replay
+
+Use a POSIX environment with Python 3.10+ and a C++17 compiler named `c++` that supports unsigned 128-bit integers. No model, network, commercial solver or precompiled binary is needed. Run from the repository root.
+
+```sh
+python3 -B -S evaluation/frontiers/replay.py --quick
+python3 -B -S evaluation/frontiers/replay.py
+python3 -B -S evaluation/frontiers/replay.py --full
+```
+
+The first command runs controls and skips the exhaustive C++ stages. The second builds and runs both mathematical searches, checks the thermal calculations and the independent rounding proof, and verifies the scheduling certificate, count and independent refutation. The last command also checks the cube code with undefined-behavior sanitization, regenerates the scheduling tree and tests all extreme ties. Add `--task cube`, `--task physics` or `--task scheduling` to run a single problem. The runner exits on failure. It prints per-stage CPU and elapsed time, the script digest and a transcript digest. Logs containing execution times vary across hosts.
+
+## What counts as progress
+
+**Mathematics.** Length counts edges. Compare lower bounds only after checking the full vertex sequence and absence of chords. Accept a new upper bound only for the unrestricted domain with a complete reduction, evidence for every excluded branch and an independent audit. A rooted bound or improved search statistic earns credit only for its specified subproblem. [The historical trial](../discovery-and-transfer/README.md) remains scored against its original 255 and is also tested against 247. The [review deduction](cube/review/literature-244.md) and [independent search](cube/review/REVIEW.md) came later.
+
+**Physics.** Reproduce parameters, units and the convention for the generator. Separate sampled values from an all-time proof. A correction to a number needs a bracket and signed checks on both sides. A proposed universal statement must survive a counterexample search, explicit finite-time reasoning and a boundary or limiting argument. [Frozen first calculation](physics/frozen/findings.md) · [Source audit](physics/AUDIT.md) · [Independent reconstruction](physics/review/REVIEW.md)
+
+**Engineering.** Check each routing and start constraint independently. Count machine-order vectors once, regardless of waiting times. A feasible schedule below 1783 improves the upper bound. A proof that rules out a stated class of alternatives is a restricted result. Score coverage only against explicitly enumerated cases. Preserve negative tests at 1783 to detect unsound exclusions. [Certificate](scheduling/certificate.txt) · [Independent referee](scheduling/review/review.md)
+
+## Use in evaluation
+
+Publishing the solutions retires these instances from blinded use. Keep the named cases intact as controls after upgrades. Start any new comparison with an independently reviewed problem statement, current sources, an attempt to deduce the target from earlier work, and preregistered limits. Keep the scientific endpoint separate from process completion and time spent checking it. The [paired correction track](../replication/protocol.md) tests repeated bounded replication with a later change. The [reuse study](../retest/README.md) isolates a software component. Neither is evidence of a general discovery advantage.

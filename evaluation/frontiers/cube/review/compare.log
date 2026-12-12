@@ -1,0 +1,27 @@
+Q5  v=13  labelled=3337120
+Q5  v=14  labelled=637440
+Q5  v=15  labelled=52832
+Q5  v=16  labelled=1772
+Q6  v=29  joins=164511  orbits=1939  max edges=24
+Q6  v=30  joins=20757  orbits=198  max edges=24
+Q6  v=31  joins=1632  orbits=18  max edges=24
+Q6  v=32  joins=102  orbits=6  max edges=24
+Q7  v=64  candidates=2  orbits=2
+Q7  v=63  candidates=48  orbits=6
+Q7  v=62  candidates=574  orbits=58
+Q7  v=61  candidates=2659  orbits=226
+Q7  v=60  candidates=16435  orbits=1883
+Q7  v=59  candidates=38130  orbits=7452
+Q7  v=58  candidates=16289  orbits=5585
+Q7  v=57  candidates=0  orbits=0
+Exact Q6 v=29 equal classes=1939
+Exact Q6 v=30 equal classes=198
+Exact Q6 v=31 equal classes=18
+Exact Q6 v=32 equal classes=6
+Exact Q7 v=58 equal classes=5585
+Exact Q7 v=59 equal classes=7452
+Exact Q7 v=60 equal classes=1883
+Exact Q7 v=61 equal classes=226
+Exact Q7 v=62 equal classes=58
+Exact Q7 v=63 equal classes=6
+Exact Q7 v=64 equal classes=2

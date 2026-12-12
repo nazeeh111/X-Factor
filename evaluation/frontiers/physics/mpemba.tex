@@ -1,0 +1,256 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.88in,top=.74in,bottom=.83in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\definecolor{ink}{HTML}{123F4A}
+\definecolor{accent}{HTML}{086959}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=ink,
+ pdftitle={Testing two published three-state Mpemba protocols}]{hyperref}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\newcommand{\head}[2]{\noindent{\small\color{accent}\textbf{#1}\hfill #2}\par
+{\color{ink}\hrule height .7pt}\vspace{8pt}}
+\newcommand{\sect}[1]{\par\medskip{\large\bfseries\color{ink}#1}\par\nopagebreak}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb{R}}
+\begin{document}
+\head{X FACTOR \quad / \quad STATISTICAL PHYSICS}{Research note \quad 12 December 2026}
+{\LARGE\bfseries\color{ink}Testing two published three-state\\[2pt]Mpemba protocols}\par
+\medskip
+\textbf{The cooling reversal reproduces. The printed heating pair never reverses.}
+For Lu and Raz's three-state chains [1], we find one relative-entropy crossing
+in cooling at $\Gamma t=8.43172423\ldots$ and exclude a crossing for any continuous
+convex $f$-divergence in heating. Even independent rounding of every nonreference
+heating input cannot yield the reported long-time slow-mode ordering under the
+barrier constraint below. The heating generator does allow inverse relaxation for
+a different preparation. These conclusions concern only the two specified Markov models.
+
+\sect{1 \quad Two protocols and a common rate convention}
+Use $k_B=1$, column probabilities, $\tau=\Gamma t$ and $\pi(T)_i\propto e^{-E_i/T}$.
+Put $\pi=\pi(T_b)$. In $dp/d\tau=Rp$ the rate from $j$ to $i\ne j$ is
+$R_{ij}=\exp[(E_j-B_{ij})/T_b]$, with $B_{ij}=B_{ji}$ and zero column sums.
+This gives $R_{ij}\pi_j=R_{ji}\pi_i$. Substituting $\ln\pi_i=-E_i/T_b-\ln Z_b$
+in [1, Eq.~5] gives $\KL(p\Vert\pi)=\sum_i p_i\ln(p_i/\pi_i)$.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Source [1] & $(E_1,E_2,E_3)$ & $(B_{12},B_{13},B_{23})$ & $(T_b,T_c,T_h)$\\
+\midrule
+Fig.~2, cooling & $(0,0.1,0.7)$ & $(1.5,0.8,1.2)$ & $(0.1,0.42,1.3)$\\
+Fig.~4, heating & $(0,0.1,1)$ & $(2,1.01,10)$ & $(10,0.3,0.78)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $F$ be the preparation farther from the bath in temperature and $N$ the
+nearer one. Write $H=-R$ on the zero-sum plane and $s<f$ for its decay rates.
+Detailed balance makes $H$ self-adjoint in
+$\langle x,y\rangle_\pi=\sum_i x_i y_i/\pi_i$.
+For $d=\pi(T)-\pi$, the slow part is $P_s d=(fI-H)d/(f-s)$.
+Put $W(T)=\|P_s d\|_\pi^2$. Then
+$\KL=\tfrac12 W(T)e^{-2s\tau}+o(e^{-2s\tau})$ at late times.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & $s$ & $f$ & $W_F/W_N$ & stationary $T$\\
+\midrule
+Cooling & $0.00002356740$ & $0.37494712$ & $0.62909787$ & $0.40095158$\\
+Heating & $1.67270461$ & $2.65406516$ & $1.91889023$ & $0.31587447$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column locates an extremum of the signed slow amplitude.
+Represent a left slow functional by $(u,v,0)$ on displacements, with
+$(u,v)=(-H_{21},f-H_{22})$ after eliminating the third coordinate.
+With $x=e^{-E_2/T}$ and $m=E_3/E_2$, its Gibbs derivative has the sign of
+\[
+ (v-u)-mu x^{m-1}-(m-1)v x^m .
+\]
+In both cases the constant is positive, the value at one is negative and the
+nonzero coefficients change sign once. Thus the unique positive root locates a
+maximum. In cooling the amplitude stays positive above the bath, since it starts
+at zero and its infinite-temperature limit is positive. Every pair above this
+maximum therefore satisfies $W_F<W_N$. The reported $0.418$ [1] is already
+on the decreasing branch. Changing $\Gamma$ cannot move the maximum.
+
+\newpage
+\head{TWO DECAY RATES}{Time-dependent order}
+\sect{2 \quad A finite test for every time and every convex divergence}
+For any two finite-state paths with the same positive equilibrium and the same
+two active decay rates, write
+\[
+ \frac{p_i(\tau)}{\pi_i}-1=e^{-s\tau}X_i(r),\qquad
+ X_i(r)=A_i+rC_i,\qquad r=e^{-(f-s)\tau}.
+\]
+Use $Y$ similarly for the other path. Each vector has zero $\pi$-weighted mean.
+Write $X\succeq Y$ if $\sum_i\pi_i\phi(X_i)\ge\sum_i\pi_i\phi(Y_i)$ for
+every continuous convex $\phi$. This order is invariant under a common positive
+affine change. Applied to $p_i/\pi_i$ it gives thermomajorization [3].
+
+\textbf{Finite test.} On any closed subinterval of $[0,1]$, $X\succeq Y$ throughout
+if and only if it holds at both endpoints and every isolated interior tie
+$X_i=X_j$. Thus at most $2+\binom n2$ evaluations suffice. At $r=0$ test the
+limiting rescaled vectors. Continuity justifies including this endpoint.
+
+\textit{Proof.} Put $L_X(w)=\sum_i\pi_i(X_i-w)_+$, where $(x)_+=\max(x,0)$.
+The order is equivalent to $L_X(w)\ge L_Y(w)$ for every $w$, by piecewise
+linear interpolation of a convex function on the combined support. It suffices
+to check $w=X_i$ [3]. Between these knots the difference is concave in $w$,
+and outside the support the two tails follow from the extreme knots and equal
+means. Between consecutive ties of $X$, $L_X(X_i)$ is affine in $r$ whereas
+$L_Y(X_i)$ is convex. The minimum of the difference occurs at an endpoint.
+Identically equal lines require no subdivision. \hfill$\diamond$
+
+\textbf{Heating.} Take $X=F$, $Y=N$. At $r=0,1$ the range of $X$ strictly
+contains that of $Y$ and the respective middle-knot margins exceed $0.0386$
+and $0.1071$. At the only internal tie $r=0.55302293\ldots$, $X$ takes two
+values, $-0.71564$ and $0.32539$ approximately. All entries of $Y$ lie
+strictly inside this interval. The test excludes an inverse crossing for every
+continuous convex $f$-divergence. In particular $D_F-D_N>0.00455$ at
+$\tau=0.77$ for KL. The lack of any crossing contradicts [1,2] for this pair
+regardless of the time scale.
+
+A separate KL bound follows from the range comparison in [4]. Set
+$z_i=p_i/\pi_i-1$ and $g(z)=\int_0^1(1-u)/(1+uz)\,du$. Then
+$D=\sum_i\pi_i z_i^2 g(z_i)$. Each $z_i$ stays inside its initial global
+range by stationarity, and $g$ decreases. Write $V$ for the squared fast
+weight. Orthogonality gives, at every finite time,
+\[
+ \frac{D_F}{D_N}\ge
+ \min\!\left(\frac{W_F}{W_N},\frac{V_F}{V_N}\right)
+ \frac{g(\max z_F(0))}{g(\min z_N(0))}>1.24218 .
+\]
+
+Changing just $T_c$ from $0.3$ to $0.1$ gives $W_F/W_N=0.48865\ldots$
+and a KL crossing in $(1.43183,1.43184)$. This example shows that the
+inverse mechanism survives with other preparations. It does not identify the
+original authors' inputs.
+
+\textbf{Cooling.} Set $X=N$, $Y=F$. The first dominance occurs at $Y_3=X_2$,
+or $\tau=16.87374802\ldots$, consistent with [3]. Earlier $Y_3>\max X$.
+From that tie down to $r=0$ the order $X_1<X_3<X_2$ stays fixed, the
+ranges nest and the endpoint middle margins exceed $0.00879$. KL therefore
+has strictly reversed order there. On $[0,9]$ direct interval evaluation gives
+$(D_F-D_N)'<-0.00037$ and on $[9,17]$ gives $D_F-D_N<-0.00077$.
+The opposite signs at $8.43172423063426$ and $8.43172423063427$ thus
+bracket the unique KL crossing.
+
+\newpage
+\head{FIXED PREPARATIONS}{Barrier sensitivity}
+\sect{3 \quad Sharp distances to a change of slow-mode ordering}
+Fix the energies, the bath and both preparations. Let $d_F,d_N$ be their
+initial displacements. Put $u=d_F+d_N$, $v=d_F-d_N$ and
+$\sigma=\operatorname{sgn}\det(u,v)$, taking determinants in coordinates
+$(x_1,x_2)$ on $x_3=-x_1-x_2$. Assume $\sigma\ne0$ and
+$\langle u,v\rangle_\pi>0$. For distinct rates define $Q(x)=\det(x,Hx)$.
+Then
+\[
+ W_F<W_N \quad\Longleftrightarrow\quad
+ \sigma Q(u)>0 \quad\mathrm{and}\quad -\sigma Q(v)>0 .
+\]
+\textit{Proof.} Use an oriented orthonormal basis ordered fast, slow.
+The sign of $Q(x)$ is that of $(s-f)x_f x_s$. Also
+$W_F-W_N=u_s v_s$. If $u_s v_s<0$ the acute angle forces $u_f v_f>0$.
+Thus $\sigma=\operatorname{sgn}(u_f v_s)$ and the two signs follow.
+Conversely the two inequalities give opposite signs for $u_fv_f$ and $u_sv_s$.
+If $u_sv_s>0$ then $\sigma Q(u)<0$, a contradiction. \hfill$\diamond$
+
+With $k_{ij}=e^{-B_{ij}/T_b}$ and $y_i=x_i e^{E_i/T_b}$, direct expansion gives
+\[
+ Q(x)=k_{12}x_3(y_1-y_2)-k_{13}x_2(y_1-y_3)+k_{23}x_1(y_2-y_3).
+\]
+Each inequality is linear in the three conductances. For either signed form,
+let $P,M$ be the sums of its positive terms and of the magnitudes of its
+negative terms. If both are positive, the signed distance to zero in
+$\|\delta B\|_\infty$ is
+\[
+ \rho=\frac{T_b}{2}\log(P/M).
+\]
+Indeed the minimum and maximum over a box of radius $d$ are
+$P e^{\mp d/T_b}-M e^{\pm d/T_b}$. These are exact for independent barrier
+changes before physical constraints. A feasible extremizing corner retains
+sharpness under those constraints.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+& $\rho$ for $\sigma Q(u)$ & $\rho$ for $-\sigma Q(v)$ & First boundary\\
+\midrule
+Cooling & $0.62040161$ & $0.13573080$ & loss of strict reversal\\
+Heating & $4.00811385$ & $-3.52085882$ & onset boundary\\
+\bottomrule
+\end{tabular}
+\end{center}
+In both cases $\delta B=(d,d,-d)$ reaches the second boundary first and
+preserves $B_{ij}\ge\max(E_i,E_j)$. The larger first margin keeps that
+inequality strict. This proves sharp infima of $0.135730798331\ldots$ and
+$3.520858817003\ldots$ for changing the respective order. At equality the
+slow weights tie, and the strict heating reversal occurs just beyond it.
+The thresholds concern the two fixed preparations, a different question from
+finding \emph{some} pair of temperatures at given rates [5].
+
+\sect{4 \quad Why checking just the endpoints can fail}
+In the heating protocol change only $E_2=0.149$, $B_{12}=2.49$, $T_c=0.251$.
+Both endpoints pass $F\succeq N$, but the interior tie near $\tau=1.09$ fails.
+For the convex function $\phi(x)=(x-1.042)_++0.001(x-1)^2$ evaluated on
+$p_i/\pi_i$, the differences $D_F-D_N$ at $\tau=0,1.09,2$ are approximately
+$0.12406,-0.00014952,3.985\times10^{-8}$. The reversal is transient.
+
+\newpage
+\head{PRINTED PRECISION}{Conditional conclusions and sources}
+\sect{5 \quad Can rounding explain the reported results?}
+\textbf{Heating.} Hold $E_1=0$. Allow independent half-units of the last
+displayed decimal, including both endpoints, with $B_{ij}\ge\max(E_i,E_j)$.
+Thus $e=E_2\in[0.05,0.15]$, $d=E_3\in[0.5,1.015]$ after the barrier cap,
+$B_{12}\in[1.5,2.5]$, $B_{13}\in[1.005,1.015]$, $B_{23},T_b\in[9.5,10.5]$,
+$T_c\in[0.25,0.35]$, $T_h\in[0.775,0.785]$.
+Every point of this physical region gives $W_F>W_N$.
+
+To see this, scale $u,v$ separately by their positive third-coordinate
+magnitudes to the form $(z,1-z,-1)$. For Gibbs chords the ratio
+$z=\Delta\pi_1/(-\Delta\pi_3)$ is a weighted average of the increasing slope
+\[
+ \frac{d\pi_1/d\beta}{-d\pi_3/d\beta}
+ =\frac{e\exp[(d-e)\beta]+d}{d+(d-e)\exp(-e\beta)},\qquad \beta=1/T .
+\]
+The $u$ chord sum includes the lower-slope bath-to-hot segment.
+Hence $0<z_u<z_v$, with $z_v$ maximal at $T_c=0.25,T_h=0.775$
+for fixed energies. Direct interval evaluation over 37 energy boxes gives
+$z_v<1.45$. In the formula on page 3, $Q(z,1-z,-1)$ is convex since
+$k_{13}-k_{23}\exp(e/T_b)>0$. Its values at $0$ and $1.45$ are strictly
+negative throughout the box. Therefore both determinants are negative.
+In the orthonormal basis both vectors have the same sign of $x_f x_s$,
+and the acute angle gives $u_sv_s>0$. The acute angle follows from
+$\langle u,v\rangle_\pi=\|d_F\|_\pi^2-\|d_N\|_\pi^2>0$.
+Indeed $\|d(\beta)\|_\pi^2+1=Z(\beta_b)Z(2\beta-\beta_b)/Z(\beta)^2$
+increases for $\beta>\beta_b$ by strict convexity of $\log Z$.
+
+\textbf{Cooling.} At fixed energies and temperatures, alignment of
+$x=T^2\pi'(T)$ with the fast axis requires $Q(x)=0$. At $T=0.418$ the
+smallest barrier radius is $0.04673541241\ldots$ by page 3. The extremizing
+corner selects the fast axis by its Rayleigh quotient. Yet if all three barriers
+vary by at most $0.05$, a peak in $[0.4175,0.4185]$ forces $B_{13}>0.84$
+by the strict negative sign of $Q(x)$ below that cutoff. Above it,
+$D_F-D_N>0.00106$ at $\tau=9.5$. Thus barrier rounding alone cannot
+also give a permanent reversal by $\tau=9.5$. This uses a specified time
+unit and tolerance. Varying the energies or bath can fit both numbers
+nonuniquely. For example, add $0.00650907748$ to every barrier and use
+$E_2=0.10622115394$, or add $0.04613860282$ and use $T_b=0.13065060365$.
+Both illustrations give a peak near $0.418$ and a KL crossing near $9$.
+The companion calculations retain more digits.
+
+\sect{Reproduction and references}
+{\small
+Run \texttt{python3 -B -S replay.py}. It repeats a spectral calculation and
+Poisson propagation, then checks the interval proof by a separate reduction.
+The companion files give the rounding model, controls and search limits.
+No original figure data were used. Priority for the extensions is unestablished.
+
+{}[1] Z. Lu and O. Raz, \href{https://doi.org/10.1073/pnas.1701264114}{PNAS 114, 5083 (2017)}, Eqs.~2--5 and Figs.~2, 4.\\
+{}[2] G. Teza et al., \href{https://doi.org/10.1016/j.physrep.2025.10.009}{Physics Reports 1164, 1 (2026)}, pp.~15--16 and 19--20.\\
+{}[3] T. Van Vu and H. Hayakawa, \href{https://doi.org/10.1103/PhysRevLett.134.107101}{Phys. Rev. Lett. 134, 107101 (2025)}, Fig.~3.\\
+{}[4] M. Taye, \href{https://arxiv.org/abs/2610.41591v1}{arXiv:2610.41591v1} and \href{https://arxiv.org/abs/2610.40704v1}{arXiv:2610.40704v1} (2026).\\
+{}[5] D. Gelbwaser-Klimovsky, \href{https://arxiv.org/abs/2609.09988v1}{arXiv:2609.09988v1} (2026), Sec.~I.}
+\end{document}

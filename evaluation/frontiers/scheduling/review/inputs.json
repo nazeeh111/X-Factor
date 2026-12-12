@@ -1,0 +1,50 @@
+{
+  "files": [
+    {
+      "path": ".validation/scheduling-audit.md",
+      "sha256": "7f03d1b2a0e0268b6fd0a2513d38ed104424ff099474612edc6e3002e9171fcc",
+      "archive_copy": "requirements.md"
+    },
+    {
+      "path": "evaluation/field-research/ta32/ta32.txt",
+      "sha256": "2f51a55a21922c37c643aaa3a78fa4910782b77c46d7ff81818c2ac47d4f3732"
+    },
+    {
+      "path": "evaluation/field-research/ta32/witness.json",
+      "sha256": "d054176be71e0d00f3ba4cd9d4ab3d91d0a133a8356bf446941625a2fcf37c84"
+    },
+    {
+      "path": "evaluation/frontiers/scheduling/README.md",
+      "sha256": "edb560691d7a2f0698b2ca6410b6cd0385bb8d06c9f317984de088c9b0037868",
+      "archive_copy": "frozen.txt"
+    },
+    {
+      "path": "evaluation/frontiers/scheduling/certificate.txt",
+      "sha256": "78876c4af5e94cc321d6b04629505e49319d3c6d21ede065731475071a864a04"
+    },
+    {
+      "path": "evaluation/frontiers/scheduling/check.cpp",
+      "sha256": "f0de1892243d280a018a6904828d347f9025ba41a30e8f8b319bf1b423430f89"
+    },
+    {
+      "path": "evaluation/frontiers/scheduling/plateau.py",
+      "sha256": "24a5c468f6b2f3d463ec5b7f10d4ee07fd961564e059de3fb8c842fde77850a9"
+    },
+    {
+      "path": "evaluation/frontiers/scheduling/profile.json",
+      "sha256": "b893c0c7d64806c6bdc87c59a0ab28d3317ab6166841e43b4a5284f482b4d705"
+    },
+    {
+      "path": "evaluation/frontiers/scheduling/replay.py",
+      "sha256": "03f01ffeb5f683381862065ce05aa32db24084e60c1dc1ef1ace7a572e827f08"
+    },
+    {
+      "path": "evaluation/frontiers/scheduling/search.cpp",
+      "sha256": "c496965018c86af097ec8dba084b657eed08b2c3f55706aab4d813803cd598af"
+    },
+    {
+      "path": "evaluation/release-field/paper/README.md",
+      "sha256": "c684a54c8064cd7e833baf9008a2fcbd9e4d4e83bdb9b7aeadfbcc6eb6ee7f3d"
+    }
+  ]
+}

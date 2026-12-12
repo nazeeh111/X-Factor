@@ -1,6 +1,6 @@
 # <img src="docs/media/masthead.svg" width="860" alt="X Factor">
 
-**X Factor is a research framework for coding agents.** Give your model a conjecture, a paper to reproduce, or an experiment that stopped halfway through. It can test competing explanations, check a result against the original question, and leave the code and evidence another researcher needs to reproduce it.
+**X Factor helps coding agents investigate open questions and check their answers.** Use your current model and tools. For research that spans sessions, keep the original question, remaining budget, evidence and failed attempts in a local run. If an input changes, retest the conclusions that used it.
 
 ## Start in your project
 
@@ -15,11 +15,26 @@ Then ask a question in the same chat. For example, attach a paper and ask, “Ca
 
 If work stalls, ask the agent to **try a moonshot**. It can test a different explanation or representation against a small case, then return to focused work within the same budget. Ask “Where did we leave off?” to recover the current evidence and next test. [Research controls](CLI.md)
 
-## Inside an investigation
+## Check the research
 
-**Can an initially hotter system get closer to equilibrium first?** In a reproduction of a three-state model, the hot and cold relaxation curves crossed as reported. Using the parameters printed in the paper, a second researcher found that the slowest relaxation mode reached its peak near a temperature of 0.401. The paper reports about 0.418. The note gives the inputs and separates the reproduced effect from the numerical discrepancy. [Read the physics note (PDF)](evaluation/field-research/three-state-relaxation/mpemba-research-note.pdf) · [Reproduce the calculation](evaluation/field-research/three-state-relaxation/README.md)
+**How long can an induced path in a 9-cube be?** The archived investigators improved the supplied upper bound of 255 to 250 at best. A later reading of the literature implied 247. A further argument during review gives 244. Two independent programs now support a computer-assisted upper bound of **227 edges**. The longest supplied construction has 191 edges. The exact answer and priority remain open. [Reduction and code](evaluation/frontiers/cube/README.md) · [Independent search](evaluation/frontiers/cube/review/REVIEW.md) · [Original trial](evaluation/discovery-and-transfer/README.md)
 
-**How many machine orders must change to improve a schedule?** For the published Ta32 schedule of length 1783, improving it requires changing the order of jobs on at least twelve machines. The paper ships with editable source, the schedule, and the certificates that rule out improvements through eleven machines. [Read the scheduling paper (PDF)](evaluation/release-field/paper/paper.pdf) · [Inspect the certificates and rebuild the paper](evaluation/release-field/paper/README.md)
+**Does the printed heating example reverse?** The cooling effect reproduces near time 8.4317 in the paper's units. The printed three-state heating parameters give no strict reversal for any continuous convex divergence of the stated form. A separate proof covers relative entropy throughout a specified physical rounding region. [Four-page note](evaluation/frontiers/physics/mpemba.pdf) · [Inputs and assumptions](evaluation/frontiers/physics/README.md) · [Rounding proof](evaluation/frontiers/physics/review/ROUNDING.md)
+
+**How far must a shorter schedule move?** A strict improvement on the posted Ta32 schedule must change at least **13 of 15 machine orders** and reverse at least **25 pairs**. A second implementation reproduced the count of 444,299,227,924,285,440 ties in one specified swap neighborhood. The unrestricted optimum remains between 1774 and 1783. [Evidence and limitations](evaluation/frontiers/scheduling/README.md) · [Independent audit](evaluation/frontiers/scheduling/review/review.md)
+
+These are separate research investigations. They provide no estimate of how often a workflow will make a discovery. [Open questions and replays](evaluation/frontiers/README.md) · [Matched corrections](evaluation/replication/protocol.md) · [What it costs to reuse evidence](evaluation/retest/README.md)
+
+## Continue after a correction
+
+```sh
+./research --progress
+./research --trace RUN
+./research --retest RUN
+./research --resume RUN
+```
+
+Replace `RUN` with a local run directory. The trace reads the record without executing its programs. Retest uses the configured verifier. Review that command and its inputs before using it on another person's run. For an interpretation or assumption that changed, attach a note with `--resume RUN --context "…"`. [Register inputs, earlier premises and prior bounds](CLI.md#trace-a-claim-and-test-a-correction)
 
 ## Replay a checked result
 

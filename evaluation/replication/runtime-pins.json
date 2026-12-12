@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "baseline": "45fef7e96c6bfeaa657dfe7e4381d8e22ce9542a",
+  "baseline_tree": "acb4f27ec631327ca10757656aad77df94c99d76",
+  "encoding": "SHA-256 of json.dumps(relative file path to SHA-256 map, sort_keys=True), default separators",
+  "sha256": {
+    "frozen": "2004ba7ab214a18873fef6569d129b4780b48c3c55b48450e7036056d570138a",
+    "candidate": "5edc53e28261254a2622e69d522f69b04040dca318cf1c0229362a7d1acf0425"
+  },
+  "runtime": [
+    "research",
+    "xfactor.py",
+    "research_policy.py",
+    "integrations",
+    "docs",
+    "CLI.md",
+    "catalog",
+    ".agents/skills/x-factor"
+  ],
+  "loop_source": "https://github.com/gaasher/Agent-Loop-Skills/tree/f1169e6db0b0f8a83ced3a18562b7c57e14a748a",
+  "loop": {
+    "LICENSE": "e7d366254d99ffa6067375e1a2516ac713fdddadae679c0da7a0962c28924145",
+    "SKILL.md": "f8392011370d2100a5d391fa09a3ac15c28eff137e5633ba478aaf3d806d1e7a"
+  },
+  "auto_manifest": "66fb911232ead83fb73dd55efd08e3fa055fc4e1d1def0df921725b4557b8cbb",
+  "custody_manifest": "6c51c07e4f080745e735a6154ae03e92a42cf7f9b0084fc1284ab86055148ad5",
+  "schedule": "3a9511d595edafe7931c461a20db887ca6a1f90e0b7796e0c2ef0717edb62e69",
+  "slots": {
+    "primary": 54,
+    "with_exploratory": 66
+  }
+}
