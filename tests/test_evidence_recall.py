@@ -55,7 +55,7 @@ class EvidenceRecall(unittest.TestCase):
         (self.root/"pulse").write_text("new waveform")
         self.peer["rechecks"] = [dict(attempt=1, revision=0, check=dict(self.check,evidence_sha256=self.pins()))]
         row, = self.recall()
-        self.assertEqual((row["kind"], row["recheck"]), ("withdrawn_finding", 1))
+        self.assertEqual((row["kind"], row["recheck"], row["request_id"]), ("withdrawn_finding", 1, "r-1"))
         self.assertNotIn("distinct", str(row))
         (self.root/"scope.py").write_text("new checker")
         self.assertFalse(self.recall())
@@ -87,6 +87,53 @@ class EvidenceRecall(unittest.TestCase):
         for order in (self.peer["history"], self.peer["history"][::-1]):
             self.peer["history"] = order
             self.assertEqual(self.recall()[0]["prior_claim"], "Channel 0 has range [2, 19].")
+
+    def test_direct_measurement_outranks_an_identical_premise(self):
+        self.peer["objective"] = "Estimate the two pulse bands of sensor 0 and sensor 1."
+        self.query = "What is the upper limit for sensor 0?"
+        direct = "Sensor 0 has upper limit 7."
+        self.check.update(status="partial", verified_claim=direct)
+        child = dict(self.entry, request_id="r-2")
+        shared = dict(self.check, status="conditional", verified_claim="The shared limit is 6.",
+                      assumptions=[direct, "Sensor 1 has upper limit 6."])
+        self.peer["history"].append(dict(response=child, check=shared))
+        self.assertEqual(self.recall()[0]["prior_claim"], direct)
+        self.query = "What is the shared limit for sensor 0 and sensor 1?"
+        self.assertEqual(self.recall()[0]["attempt"], 2)
+
+    def test_note_selects_the_right_scoped_measurement_without_extending_the_subject(self):
+        self.peer["objective"] = "Measure pulse clock offset under two loads."
+        entries = self.peer["history"]
+        self.check.update(status="conditional", verified_claim="Pulse clock offset fell by one.",
+                          assumptions=["Only with the small load."])
+        other = deepcopy(entries[0])
+        other["response"]["request_id"] = "r-2"
+        other["check"].update(verified_claim="Pulse clock offset was constant.",
+                              assumptions=["Only with the large load."])
+        entries.append(other)
+        note = (1, "Use the small load.")
+        found = related_findings([(self.root, self.peer)], "What was the pulse clock offset?",
+                                 context_note=note, attempt_receipt=xfactor.attempt_receipt)
+        self.assertEqual((found[0]["attempt"], found[0]["context_note"]), (1, 1))
+        self.query = "Compare the small and large load pulse clock offsets."
+        self.assertEqual({r["attempt"] for r in self.recall()}, {1, 2})
+        self.assertFalse(related_findings([(self.root, self.peer)], "How many loads left the depot on time?",
+                                          context_note=note, attempt_receipt=xfactor.attempt_receipt))
+
+    def test_filename_changes_do_not_pick_different_scientific_evidence(self):
+        records = []
+        for value in [8, 9, 12, 15]:
+            peer = deepcopy(self.peer)
+            peer["history"][0]["check"].update(status="partial", verified_claim=f"Pulse offset was {value}.")
+            records.append(peer)
+
+        def get(peers):
+            pairs = [(self.root / str(i), p) for i, p in enumerate(peers)]
+            return [r["prior_claim"] for r in related_findings(
+                pairs, "What was the pulse offset?", attempt_receipt=xfactor.attempt_receipt)]
+
+        self.assertEqual(len(get(records)), 3)
+        self.assertEqual(get(records), get(reversed(records)))
 
     def test_consequence_warning_contains_no_retired_values(self):
         self.peer["objective"] = "Calibrate the pulse clock and calculate offset storage."

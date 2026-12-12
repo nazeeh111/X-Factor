@@ -1,0 +1,12 @@
+--- a/integrations/prior_findings.py
++++ b/integrations/prior_findings.py
+@@ -205,6 +205,9 @@
+                             "A registered recheck withdrew support for this candidate. Inspect the recorded "
+                             "attempt, recheck and inputs before reusing the method for this objective."
+                         )
++                        request_id = attempt["response"].get("request_id")
++                        if isinstance(request_id, str) and request_id:
++                            lead["request_id"] = request_id[:200]
+                         if affected:
+                             lead["affected_attempts"] = affected
+                         retired_relevance[str(path), number] = relevance(retired)

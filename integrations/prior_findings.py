@@ -154,7 +154,7 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
     if not query:
         return []
     # Researcher notes may contain an incorrect or unrelated claim. Use the latest
-    # note only to select a registered diagnostic inside the original subject.
+    # note only within the original subject. Never import the note as evidence.
     note_terms = terms(context_note[1]) - query - DIAGNOSTIC_GENERIC if context_note else set()
     focus, pairs = focus_terms(objective)
     # Keep only a numeric relevance score for a withdrawn result. Its old
@@ -164,6 +164,12 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
     def relevance(text):
         labels, phrases = focus_terms(text)
         return len(focus & labels) + len(pairs & phrases)
+
+    def relevant(goal_match, finding_match):
+        # A lone word in a long question can just be a coincidence. Keep
+        # short searches and a term shared by both the subject and finding.
+        exact = (goal_match | finding_match) - DIAGNOSTIC_GENERIC
+        return len(focus) <= 3 or len(exact) >= 2 or bool(exact & goal_match & finding_match)
 
     focused = None
     candidates = []
@@ -205,6 +211,9 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
                             "A registered recheck withdrew support for this candidate. Inspect the recorded "
                             "attempt, recheck and inputs before reusing the method for this objective."
                         )
+                        request_id = attempt["response"].get("request_id")
+                        if isinstance(request_id, str) and request_id:
+                            lead["request_id"] = request_id[:200]
                         if affected:
                             lead["affected_attempts"] = affected
                         retired_relevance[str(path), number] = relevance(retired)
@@ -242,10 +251,11 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
                         "The registered verifier returned this observation for the submitted certificate. "
                         "Inspect that attempt before drawing a conclusion about other candidates."
                     )
-                    if ordinary:
+                    if ordinary or (len(note_match) >= 2 and len(shared_objective - DIAGNOSTIC_GENERIC) >= 2):
                         matches.append((shared | shared_objective, lead))
                     if len(note_match) >= 2:
-                        priority = (len(note_match), len(shared_objective - DIAGNOSTIC_GENERIC), number, str(path))
+                        priority = (len(note_match), len(shared_objective - DIAGNOSTIC_GENERIC), number,
+                                    finding, goal, str(path))
                         if focused is None or priority > focused[0]:
                             focused = (priority, lead)
                     continue
@@ -256,16 +266,21 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
                 legacy = (isinstance(label, str) and label.strip() and check["status"] == "verified"
                           and not check.get("verified_claim") and not check.get("evidence_sha256"))
                 finding = (label if legacy else check.get("verified_claim") or check["detail"])[:800]
-                shared = shared_objective | query.intersection(WORD.findall(finding.casefold()))
-                if shared and usable(number, check, attempt["response"]):
+                finding_terms = query.intersection(WORD.findall(finding.casefold()))
+                shared = shared_objective | finding_terms
+                if (shared and relevant(shared_objective, finding_terms)
+                        and usable(number, check, attempt["response"])):
                     lead = historical_lead(path, goal, number, finding, check,
                                            [] if historical_only else attempt["response"].get("sources", []))
                     if legacy:
                         lead["claim_source"] = "model_reported_label"
                     if historical_only and isinstance(attempt["response"].get("request_id"), str):
                         lead["request_id"] = attempt["response"]["request_id"][:200]
+                    if "assumptions" in lead["evidence"]:
+                        shared |= query & terms(json.dumps(lead["evidence"]["assumptions"], ensure_ascii=False))
                     matches.append((shared, lead))
             if (not historical_only and not matches and shared_objective
+                    and relevant(shared_objective, set())
                     and not user_context.affects(peer, len(peer["history"]))):
                 last = peer["history"][-1]
                 number = len(peer["history"])
@@ -289,7 +304,8 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
                     matches.append((shared | shared_objective, lead))
             if matches:
                 frequency.update(set.union(*(row[0] for row in matches)))
-                candidates.append((path, matches))
+                anchored = not historical_only and len(shared_objective - DIAGNOSTIC_GENERIC) >= 2
+                candidates.append((path, matches, anchored))
         except (KeyError, TypeError, AttributeError):
             continue
 
@@ -308,28 +324,47 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
         # Reserve at most one slot for a note. Keep the strongest original leads.
         return [*leads[:2], dict(best, context_note=context_note[0])]
 
+    def conditions(lead):
+        if "assumptions" not in lead["evidence"]:
+            return set()
+        return query & terms(json.dumps(lead["evidence"]["assumptions"], ensure_ascii=False))
+
     ranked = []
-    for path, matches in candidates:
+    for path, matches, anchored in candidates:
         def specific(match):
             lead = match[1]
-            evidence = lead["evidence"]
-            detail = lead["prior_claim"]
-            if "assumptions" in evidence:
-                detail += " " + json.dumps(evidence["assumptions"], ensure_ascii=False)[:800]
+            statement = lead["prior_claim"]
+            detail = statement
+            if "assumptions" in lead["evidence"]:
+                detail += " " + json.dumps(lead["evidence"]["assumptions"], ensure_ascii=False)[:800]
+            direct = relevance(statement)
             saved = retired_relevance.get((str(path), lead["attempt"]), 0)
-            local = max(saved, relevance(detail))
+            local = max(saved, direct if detail == statement else relevance(detail))
+            # Use a return note only when the question anchors this local
+            # investigation. Prefer a direct result to its use as a premise.
+            hit = len(note_terms & terms(detail)) if anchored and note_terms and "scope" not in lead else 0
             rank = match_rank(match)
-            return rank[0], bool(lead.get("affected_attempts")), local, *rank[1:]
+            return hit if hit >= 2 else 0, rank[0], bool(lead.get("affected_attempts")), local, direct, *rank[1:]
 
-        best = max(matches, key=specific)
-        # On an equal topic score, direct checker wording can distinguish a diagnostic from a goal-only hit.
-        best_score = match_rank(best)[0]
-        if any(m[1].get("kind") == "candidate_diagnostic" and match_rank(m)[0] == best_score for m in matches):
-            tied = (m for m in matches if match_rank(m)[0] == best_score)
-            best = max(tied, key=lambda m: (len((query & terms(m[1]["prior_claim"])) - DIAGNOSTIC_GENERIC),
-                                            match_rank(m)[1:]))
-        ranked.append((specific(best)[:4], str(path), best[1], matches))
-    ranked.sort(key=lambda row: row[:2], reverse=True)
+        scored = [(specific(m), m) for m in matches]
+        key, best = max(scored, key=lambda pair: pair[0])
+        if key[0]:
+            best[1]["context_note"] = context_note[0]
+        ranked.append((key[:6], str(path), best[1], matches))
+        # A query may explicitly name two different experimental conditions.
+        # Do not lose one simply because both occurred in the same notebook.
+        primary = conditions(best[1])
+        if primary:
+            for score, alternate in scored:
+                other = conditions(alternate[1])
+                if primary - other and other - primary:
+                    ranked.append((score[:6], str(path), alternate[1], []))
+    def evidence_order(row):
+        # Filenames and creation order are arbitrary after a project move.
+        rank, path, lead = row[:3]
+        return rank, lead["prior_claim"], lead["objective"], path
+
+    ranked.sort(key=evidence_order, reverse=True)
     leads = []
     distinct = set()
     for _, _, lead, _ in ranked:
@@ -356,7 +391,7 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
                     and (different_premises or (supplementary_pair and
                          (query & terms(other["prior_claim"])) - FUNCTION_WORDS))):
                 companions.append((match_rank(match)[:2], path, other))
-    for _, _, other in sorted(companions, key=lambda row: row[:2], reverse=True):
+    for _, _, other in sorted(companions, key=evidence_order, reverse=True):
         scope = claim_scope(other)
         if scope not in seen:
             seen.add(scope)
