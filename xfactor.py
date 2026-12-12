@@ -337,6 +337,8 @@ def verifier_identity_sha256(state):
 
 def current_evidence(check, state, snapshots=None, *, response=None):
     if check and ("dependency_sha256" in check or response and "depends_on" in response):
+        if snapshots is None:
+            snapshots = {}
         if error := lineage.dependency_error(state, check, snapshots, response):
             return dict(status="unresolved", needs_recheck=True, detail=error + " Retest the supporting claims.")
     if (check and response and state.get("config", {}).get("evidence_groups")

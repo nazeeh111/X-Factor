@@ -62,23 +62,32 @@ def compare(check, priors, *, post_run=False):
                 baseline=best, signed_gain=str(gain))
 
 
-def for_finding(state, check, attempt):
-    """Keep every applicable report. Reassessment can retract a source or a finding."""
-    import research_policy
+def assessments(state):
+    """Read the applicable source assessments once for a complete trace."""
     from integrations import user_context
-
-    priors, reviews = [], []
+    priors, reviews = [], {}
     for index, entry in enumerate(state["history"], 1):
         record = entry.get("research", {}).get("assessment")
         if not record or user_context.affects(state, index):
             continue
-        if record.get("phase") == "novelty" and record.get("candidate") == check.get("verified_claim"):
-            reviews.append(dict(record, attempt=index))
+        if record.get("phase") == "novelty" and isinstance(record.get("candidate"), str):
+            reviews.setdefault(record["candidate"], []).append(dict(record, attempt=index))
         for item in record.get("prior_bounds", []):
             source = record["sources"][item["source"] - 1]
             priors.append(dict(item, source=source["url"], version=source["version"],
                                accessed_on=source["accessed_on"], assessment_attempt=index,
                                stale_at_assessment=source["url"] in record.get("stale_sources", [])))
+    return priors, reviews
+
+
+def for_finding(state, check, attempt, *, reports=None):
+    """Keep every applicable report. Reassessment can retract a source or a finding."""
+    import research_policy
+    from integrations import user_context
+
+    priors, indexed = reports if reports is not None else assessments(state)
+    claim = check.get("verified_claim")
+    reviews = indexed.get(claim, []) if isinstance(claim, str) else []
     if not priors and not reviews:
         return None
     if user_context.affects(state, attempt):

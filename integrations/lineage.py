@@ -50,47 +50,76 @@ def claim_digest(response, check):
     return digest([response["request_id"], response["certificate"], xfactor.scientific_fields(check)])
 
 
+def _parents(config, response, before):
+    if "depends_on" not in response:
+        return ()
+    refs = response["depends_on"]
+    if (not isinstance(refs, list) or not refs or len(refs) > 64
+            or any(type(i) is not int or not 1 <= i < before for i in refs) or len(set(refs)) != len(refs)
+            or response.get("certificate") is None or "tool_call" in response or not config.get("evidence_files")):
+        raise ValueError("depends_on requires distinct earlier checked attempt numbers and a registered certificate")
+    return sorted(refs)
+
+
 def dependencies(state, response, *, before=None, snapshots=None):
-    """Bind earlier checked statements, conditions, certificates and all upstream evidence."""
-    import xfactor
+    """Check ancestors in depth-first order. Every link must point strictly backwards."""
     if "depends_on" not in response:
         return {}
-    refs = response["depends_on"]
+    import xfactor
     history = state["history"]
     if before is None:
         before = next((i for i, entry in enumerate(history, 1)
                        if entry["response"]["request_id"] == response["request_id"]), len(history) + 1)
-    if (not isinstance(refs, list) or not refs or len(refs) > 64
-            or any(type(i) is not int or not 1 <= i < before for i in refs) or len(set(refs)) != len(refs)
-            or response.get("certificate") is None or "tool_call" in response or not state["config"].get("evidence_files")):
-        raise ValueError("depends_on requires distinct earlier checked attempt numbers and a registered certificate")
+    refs = _parents(state["config"], response, before)
     if snapshots is None:
         snapshots = {}
-    lookup = xfactor.attempt_checks(state)
-    result = {}
-    for i in sorted(refs):
-        entry = history[i - 1]["response"]
-        check, owner = lookup(i)
-        key = ("claim", id(state), i)
-        if key not in snapshots:
-            if (owner is not state or user_context.affects(state, i) or entry.get("certificate") is None
-                    or check.get("status") not in ("verified", "partial", "conditional")
-                    or not isinstance(check.get("verified_claim"), str) or not check["verified_claim"].strip()
-                    or (check["status"] == "conditional" and not observations.usable_premises(check.get("assumptions")))
-                    or not check.get("evidence_sha256")
-                    or set(files(state["config"], entry)) != check["evidence_sha256"].keys()):
-                raise ValueError(f"depends_on attempt {i} needs a current checked claim")
-            # An older claim can only cite smaller attempt numbers, even in a restored ledger.
-            if dependencies(state, entry, before=i, snapshots=snapshots) != check.get("dependency_sha256", {}):
-                raise ValueError(f"depends_on attempt {i} has changed premises")
-            if xfactor.current_inputs(check, state, snapshots) is not check:
-                raise ValueError(f"depends_on attempt {i} has stale evidence")
-            snapshots[key] = claim_digest(entry, check)
-        result[str(i)] = snapshots[key]
-    return result
+    # Peer queries can visit many ledgers. Keep one ledger by identity so that
+    # even two short-lived peers with reused Python IDs cannot share verdicts.
+    cache = snapshots.get("support")
+    revision = (len(history), len(state.get("rechecks", [])), len(state.get("user_context", [])),
+                len(state.get("configuration_history", [])))
+    if cache is None or cache[0] is not state or cache[1] != revision:
+        cache = snapshots["support"] = (state, revision, xfactor.attempt_checks(state), {}, {})
+    _, _, lookup, checked, failed = cache
+    for parent in refs:
+        stack = [parent]
+        try:
+            while stack:
+                i = stack[-1]
+                if i in failed:
+                    raise ValueError(failed[i])
+                if i in checked:
+                    stack.pop()
+                    continue
+                entry = history[i-1]["response"]
+                check, owner = lookup(i)
+                if (owner is not state or user_context.affects(state, i) or entry.get("certificate") is None
+                        or check.get("status") not in ("verified", "partial", "conditional")
+                        or not isinstance(check.get("verified_claim"), str) or not check["verified_claim"].strip()
+                        or (check["status"] == "conditional" and not observations.usable_premises(check.get("assumptions")))
+                        or not check.get("evidence_sha256")
+                        or set(files(state["config"], entry)) != check["evidence_sha256"].keys()):
+                    raise ValueError(f"depends_on attempt {i} needs a current checked claim")
+                earlier = _parents(state["config"], entry, i)
+                missing = next((n for n in earlier if n not in checked), None)
+                if missing is not None:
+                    stack.append(missing)
+                    continue
+                if {str(n):checked[n] for n in earlier} != check.get("dependency_sha256", {}):
+                    raise ValueError(f"depends_on attempt {i} has changed premises")
+                if xfactor.current_inputs(check, state, snapshots) is not check:
+                    raise ValueError(f"depends_on attempt {i} has stale evidence")
+                checked[i] = claim_digest(entry, check)
+                stack.pop()
+        except ValueError as error:
+            # Only the active path depends on this failure. Unvisited siblings
+            # must be checked independently, even inside this same read.
+            failed.update((i, str(error)) for i in stack)
+            raise
+    return {str(i):checked[i] for i in refs}
 
 
-def dependency_error(state, check, snapshots, response=None):
+def dependency_error(state, check, snapshots, response=None, *, before=None):
     pins = check.get("dependency_sha256")
     if response is not None:
         refs = response.get("depends_on", [])
@@ -104,7 +133,7 @@ def dependency_error(state, check, snapshots, response=None):
         return "The supporting attempts are unavailable."
     try:
         refs = [int(n) for n in pins]
-        latest = (dependencies(state, response, snapshots=snapshots) if response is not None else
+        latest = (dependencies(state, response, before=before, snapshots=snapshots) if response is not None else
                   dependencies(state, {"depends_on": refs, "certificate": True},
                                before=len(state["history"]) + 1, snapshots=snapshots))
         if latest != pins:
@@ -128,18 +157,27 @@ def ancestors(state, response):
     return sorted(found)
 
 
-def rows(state, *, project=True):
+def rows(state, *, project=True, snapshots=None):
     import xfactor
-    lookup = xfactor.attempt_checks(state)
-    snapshots = {}
+    if snapshots is None:
+        snapshots = {}
+    revision = -1
+    if project:
+        reports = attribution.assessments(state)
     for number, entry in enumerate(state["history"], 1):
+        if revision != len(state.get("rechecks", [])):
+            # A verifier may have changed files or superseded any earlier
+            # result since this iterator yielded. Discard both views.
+            snapshots.clear()
+            revision = len(state.get("rechecks", []))
+            lookup = xfactor.attempt_checks(state)
         reply = entry["response"]
         if ("tool_call" in reply or entry["check"].get("research_checkpoint")
                 or reply.get("certificate") is None):
             continue
         check, owner = lookup(number)
         parents = reply.get("depends_on", [])
-        error = dependency_error(state, check, snapshots, reply)
+        error = dependency_error(state, check, snapshots, reply, before=number)
         diagnostic = None
         if user_context.affects(state, number):
             status = "disputed"
@@ -180,7 +218,7 @@ def rows(state, *, project=True):
             row["changed_inputs"] = diagnostic["changed_inputs"]
             row["changed_input_count"] = diagnostic["changed_input_count"]
         if status == "current":
-            assessment = attribution.for_finding(state, check, number)
+            assessment = attribution.for_finding(state, check, number, reports=reports)
             if assessment:
                 row["prior_work"] = assessment
         yield row
@@ -210,7 +248,8 @@ def retest(root, state, *, fresh):
     if not state["config"].get("verifier"):
         raise ValueError("Retesting requires the original trusted verifier.")
     checked = []
-    for row in rows(state, project=False):
+    snapshots = {}
+    for row in rows(state, project=False, snapshots=snapshots):
         number = row["attempt"]
         if row["state"] == "disputed":
             continue
@@ -221,18 +260,15 @@ def retest(root, state, *, fresh):
             if (not fresh or owner is not state or saved.get("needs_recheck")
                     or all_files(state["config"])):
                 continue
-        if row["state"] not in {"stale", "blocked"} and not fresh and not row["depends_on"]:
+        if row["state"] not in {"stale", "blocked"} and not fresh:
             continue
         candidate = state["history"][number - 1]["response"]
         if row["depends_on"]:
-            # Re-read after each parent recheck. A rejected premise blocks its descendants.
+            # A changed but valid premise needs a new check. An unsupported
+            # premise must first be repaired. The verifier itself reads afresh.
             try:
-                current = dependencies(state, candidate, before=number)
+                dependencies(state, candidate, before=number, snapshots=snapshots)
             except ValueError:
-                continue
-            saved = xfactor.attempt_checks(state)(number)[0]
-            if (not fresh and row["state"] != "stale" and current == saved.get("dependency_sha256")
-                    and xfactor.current_inputs(saved, state) is saved):
                 continue
         if xfactor.honour_cancellation(root, state):
             break

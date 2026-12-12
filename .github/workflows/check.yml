@@ -143,6 +143,8 @@ jobs:
           python3 -B -S evaluation/discovery-and-transfer/discovery/credit.py
           python3 -B -S evaluation/decision-cost/trial.py
           python3 -B -S evaluation/update-cost/compare.py --check
+          python3 -B -S evaluation/lineage-cost/compare.py
+          python3 -B -S evaluation/lineage-cost/compare.py --rounds 1 --measure "$RUNNER_TEMP/lineage.jsonl"
           python3 -B -S evaluation/retest/score.py
           python3 -B -S evaluation/retest/compare.py --repeats 1 --output "$RUNNER_TEMP/correction.jsonl"
           python3 -B -S evaluation/retest/score.py "$RUNNER_TEMP/correction.jsonl"

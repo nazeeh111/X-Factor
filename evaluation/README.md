@@ -14,6 +14,7 @@ python3 -B -S evaluation/constructive-search/check_ceiling.py
 | Which open problems advanced? | [X-DiscoveryBench investigations](frontiers/README.md) include separate programs for the 9-cube and Ta32, and an independent thermodynamics calculation. |
 | Did longer investigations yield more progress? | [All 26 open investigations](frontiers/continuations/README.md) include a 10-minute cutoff and a 30-minute cutoff, blinded technical grading and executable checks. |
 | Did optimizing a training score help? | [30 trials with five methods](policies/README.md) compare three selection cutoffs against 48 unseen panels. [A separate audit](policies/review/POLICY_AUDIT.md) tests scoring errors, shared shortcuts and ranking instability. |
+| Does a long chain still check? | [The 1,200-claim failure and four paired replays](lineage-cost/README.md) test stack depth, blocked descendants and the cost of unchanged evidence. |
 | Can we find the right prior evidence? | [53 simulated and 52 native questions](recall/README.md) include changes of scope, wrong matches and private records. |
 | Does a host need the whole history again? | [Rebuild all 79 prompts from the design comparison](update-cost/README.md) and measure bytes, tokens and CPU. |
 | Is selective reuse worth its cost? | [Paired correction replay](retest/README.md) compares selective checks, complete rechecks and a fresh reconstruction. |
