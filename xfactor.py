@@ -364,8 +364,14 @@ def current_inputs(check, state, snapshots=None):
                 current = evidence_snapshot(root, files)
             else:
                 if key not in snapshots:
+                    # Groups often share the same instrument and inputs. Reuse file
+                    # digests only inside this read. Verification always reads afresh.
+                    inputs = snapshots.setdefault(("inputs", root), {})
+                    missing = [name for name in files if name not in inputs]
                     try:
-                        snapshots[key] = evidence_snapshot(root, files)
+                        if missing:
+                            inputs.update(evidence_snapshot(root, missing))
+                        snapshots[key] = {name: inputs[name] for name in files}
                     except (OSError, ValueError) as exc:
                         snapshots[key] = exc
                 current = snapshots[key]

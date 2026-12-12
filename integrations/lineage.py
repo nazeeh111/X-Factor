@@ -140,15 +140,20 @@ def rows(state, *, project=True):
         check, owner = lookup(number)
         parents = reply.get("depends_on", [])
         error = dependency_error(state, check, snapshots, reply)
+        diagnostic = None
         if user_context.affects(state, number):
             status = "disputed"
         elif owner is not state or not check.get("evidence_sha256"):
             status = "unregistered"
         elif error:
             status = "blocked"
-        elif (set(files(state["config"], reply)) != check["evidence_sha256"].keys()
-              or xfactor.current_inputs(check, state, snapshots) is not check):
+        elif set(files(state["config"], reply)) != check["evidence_sha256"].keys():
             status = "stale"
+            error = "The registered evidence manifest changed."
+        elif (current := xfactor.current_inputs(check, state, snapshots)) is not check:
+            status = "stale"
+            diagnostic = current
+            error = current["detail"]
         elif check["status"] == "unresolved":
             status = "unresolved"
         else:
@@ -171,6 +176,9 @@ def rows(state, *, project=True):
             row["dependency_sha256"] = check["dependency_sha256"]
         if error:
             row["reason"] = error
+        if diagnostic and "changed_inputs" in diagnostic:
+            row["changed_inputs"] = diagnostic["changed_inputs"]
+            row["changed_input_count"] = diagnostic["changed_input_count"]
         if status == "current":
             assessment = attribution.for_finding(state, check, number)
             if assessment:

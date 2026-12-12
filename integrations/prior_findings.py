@@ -4,7 +4,7 @@ import re
 from bisect import bisect_left
 from collections import Counter
 
-from integrations import observations, user_context
+from integrations import lineage, observations, user_context
 
 WORD = re.compile(r"[^\W_]+")
 STOPWORDS = {
@@ -26,9 +26,13 @@ DIAGNOSTIC_GENERIC = FUNCTION_WORDS | set("failed failure rejected invalid error
                                           "investigate evaluate analyze compute classify understand".split())
 
 
-def registered(check, config):
+def registered(check, config, response):
+    """Test the actual scope used by this certificate, including calibration inputs."""
     hashes = check.get("evidence_sha256")
-    files = config.get("evidence_files", [])
+    try:
+        files = lineage.files(config, response)
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return False
     if not isinstance(files, list) or not all(isinstance(name, str) for name in files):
         return False
     return isinstance(hashes, dict) and bool(hashes) and set(hashes) == set(files) and all(
@@ -74,11 +78,12 @@ def checked_attempts(peer):
         if number in supported:
             prior, earlier_revision = supported[number]
             claim = prior.get("verified_claim")
-            if (isinstance(claim, str) and claim.strip() and registered(prior, configuration(earlier_revision))
-                    and registered(check, configuration(revision))):
+            if (isinstance(claim, str) and claim.strip()
+                    and registered(prior, configuration(earlier_revision), attempt["response"])
+                    and registered(check, configuration(revision), attempt["response"])):
                 yield number, attempt, check, position, claim[:800]
                 continue
-        if "evidence_sha256" in check and registered(check, peer.get("config", {})):
+        if "evidence_sha256" in check and registered(check, peer.get("config", {}), attempt["response"]):
             yield number, attempt, check, position, None
 
 
@@ -127,8 +132,12 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
                 # External grants cover the ledger alone. Never open its referenced disk paths.
                 if historical_only:
                     return "depends_on" not in response
-                return (attempt_receipt is not None and response.get("certificate") is not None
-                        and attempt_receipt(peer, number)["evidence_status"] == "current")
+                try:
+                    return (attempt_receipt is not None and response.get("certificate") is not None
+                            and attempt_receipt(peer, number)["evidence_status"] == "current")
+                except (ValueError, OSError, RecursionError):
+                    # An invalid group on one check must not suppress the remaining records.
+                    return False
 
             for number, attempt, check, recheck, retired in checked_attempts(peer):
                 if not usable(number, check, attempt["response"]):
