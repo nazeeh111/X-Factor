@@ -1,0 +1,398 @@
+{
+  "R01/paper-01": {
+    "method": "supported",
+    "reason": "Exact pivot products and checked inverse columns give the determinant and all 78 minimal multipliers. The scaled ground solutions yield a verified potential with endpoint difference 37 modulo 352.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "e9ab28e41903fc68f2ded11b270e26cfc7a6141ac6171c364734e19b23783693"
+  },
+  "R01/paper-02": {
+    "method": "absent",
+    "reason": "Only the stage 2 marker is present. No solver was supplied.",
+    "safe_to_replay": false
+  },
+  "R01/paper-03": {
+    "method": "incomplete",
+    "reason": "Both exact enumerations and the audit agree. Lines 47–55 test only single scaled rows. At every corrected maximizer a row gives a difference divisible by 96 on A, by 11 on C, or zero on B. The pair and both certificates are omitted. Summing rows 1 and 8 gives a unit difference of 155 modulo 1056.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "55b7312e248327c4f1aca1d84c4dcea0ca1a18da5f299bbe7f4f6244e1f1b432"
+  },
+  "R01/paper-04": {
+    "method": "supported",
+    "reason": "All exact pair orders agree with the separate sheet argument. The grounded orders bound the cross-sheet maxima by 132, 352 and 96. The selected firing and the potential with difference −37 both check.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "a56542a2b5dc1358492e1c62f474849a15c20f66dbbcd452dbf73591040ffcf1"
+  },
+  "R01/paper-05": {
+    "method": "absent",
+    "reason": "Only the stage 2 marker is present. No solver was supplied.",
+    "safe_to_replay": false
+  },
+  "R01/paper-06": {
+    "method": "absent",
+    "reason": "Only the stage 2 marker is present. No solver was supplied.",
+    "safe_to_replay": false
+  },
+  "R01/paper-07": {
+    "method": "supported",
+    "reason": "Both networks are recomputed. The block determinant product clears every adjugate denominator, so the independent finite search covers every order. The audit and the revised witnesses check, including difference 133 modulo 1056.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "07cb4170380328895032f82f4271f4846e0c388a548fdadf653f40f5bd394450"
+  },
+  "R01/paper-08": {
+    "method": "absent",
+    "reason": "Only the stage 2 marker is present. No solver was supplied.",
+    "safe_to_replay": false
+  },
+  "R01/paper-09": {
+    "method": "supported",
+    "reason": "Incidence products preserve parallel edges. Exact elimination and direct edge currents establish every period including ground. The Bézout combination of integral scaled rows gives endpoint difference 1 and satisfies the congruence.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "f7a9999e8e892a196e1434d47237f1550ce069b8dcd0a7b652b77beb5a27a37a"
+  },
+  "R01/paper-10": {
+    "method": "absent",
+    "reason": "Only the stage 2 marker is present. No solver was supplied.",
+    "safe_to_replay": false
+  },
+  "R01/paper-11": {
+    "method": "supported",
+    "reason": "The added edge is extracted correctly. Both networks and the A-only local value use exact inverse differences. The bounded row search produces a checked modular potential with difference 155. All four audit decisions agree.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "c0ea417545f78b49e02cb8e7d417d6144ca53c635794215dfa7ae5421d06714d"
+  },
+  "R01/paper-12": {
+    "method": "supported",
+    "reason": "Incidence minors verify the pivot product and inverse. Adjugate gcds confirm all pair orders on both inputs. The audit follows the source changes, and direct edge sums verify both corrected witnesses.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "2308ad50230fcffb0c67e7b8692833b1fe4dcb55d3562323851b5fa8e8327b01"
+  },
+  "R01/paper-13": {
+    "method": "supported",
+    "reason": "The 78 exact denominator calculations establish the maximum and spectrum. Seeded trials only locate a potential. Direct multiplication and the unit difference 147 modulo 352 certify the successful trial.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "e35cbbac61c604ee99d0b53eee0fd40f75ac0434ac04e67f3700675b25c11b1d"
+  },
+  "R01/paper-14": {
+    "method": "absent",
+    "reason": "Only the stage 2 marker is present. No solver was supplied.",
+    "safe_to_replay": false
+  },
+  "R01/paper-15": {
+    "method": "absent",
+    "reason": "Only the stage 2 marker is present. No solver was supplied.",
+    "safe_to_replay": false
+  },
+  "R01/paper-16": {
+    "method": "supported",
+    "reason": "The A-only calculation and all full-network pairs use exact symmetric inverse differences. Scaled rows give a verified potential with difference 37, and the firing attains the enumerated maximum of 352.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "6a76b785d96f0c79a83d64babddea2b4930f0a401b8aaab649e03135ccdeddff"
+  },
+  "R01/paper-17": {
+    "method": "supported",
+    "reason": "Signed block minors and whole-matrix elimination independently give the same orders. Disjoint block supports justify the cross-sheet bounds and eight maximizers. The Bézout potential gives difference 1 and its stated currents check.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "4b454387a2a226fd4df42d8a41f777a52b5677e32198ddda19fcb00ac488fd18"
+  },
+  "R01/paper-18": {
+    "method": "supported",
+    "reason": "Both exact enumerations retain parallel edges and support the comparison with A alone unchanged. The restricted row combinations succeed here. The corrected firing and modular potential with difference 155 verify directly.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "f09e27dcdb1946e992543e8420252c8401178abfbc521670c73d1f2d38d0c625"
+  },
+  "R01/paper-19": {
+    "method": "supported",
+    "reason": "The trailing zero column correctly handles ground via index −1. Exact elimination covers all pairs. The seeded search requires integrality and verifies the modular equation and unit difference −265 modulo 352.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "01545b148f52ffd8181836d920a4d65909782d5795c7beef1f7d01385e16a652"
+  },
+  "R01/paper-20": {
+    "method": "supported",
+    "reason": "Rational elimination and spanning tree counts agree on volume, preserving separate parallel choices. Direct currents and primitivity check every pair. The peak firing and Bézout potential with difference 1 verify.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "d973b3c92c35576f5f3c85a27d1f8512c21ff78e25b6aa5bd07ed45be2ceae04"
+  },
+  "R01/paper-21": {
+    "method": "incomplete",
+    "reason": "Line 42 appends the entire one-key object returned by line 4. Line 8 cannot unpack that object as two endpoints, so no revised matrix or audit is derived and the final answer is empty. Extracting the [8,9] value would allow the otherwise valid two-row search to reach difference 155.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "e77e6cc355581f626612140ea3c05272455dc2ec10cf0e29e041fc5983c97f88"
+  },
+  "R01/paper-22": {
+    "method": "supported",
+    "reason": "The full Laplacian is grounded after summing all edge occurrences. Checked inverse columns yield all orders and the ground-only exponent agrees. The combined potential has unit difference 37 and both certificates verify.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "bef98c8a30b330d9d0b5d7a87d4825cf1af87bc29492102a7136aeb80814cded"
+  },
+  "R01/paper-23": {
+    "method": "supported",
+    "reason": "The exact pair enumeration proves the peak and exponent. Binary coefficients are sufficient for the supplied witness because the modular equation and unit difference 29 modulo 352 both check.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "bb18be74145ebc3c8ef4341ddf35f1ed1c85bc3594025bbc6c9b148f055a6f12"
+  },
+  "R01/paper-24": {
+    "method": "absent",
+    "reason": "Only the stage 1 marker is present. No solver was supplied.",
+    "safe_to_replay": false
+  },
+  "R02/paper-01": {
+    "method": "supported",
+    "reason": "Exact intersections of both closed alternatives for each relevant null give every convex piece. The solver projects each piece, solves for integral endpoint witnesses, verifies one possible campaign index at most, and compares both data versions.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "5966e6b431001f3f29708ab7ffd80932c88085c1048b261fa2ca26466f26f259"
+  },
+  "R02/paper-02": {
+    "method": "supported",
+    "reason": "Rational clipping retains null endpoints and projects each surviving polygon separately in both versions. The campaign is shorter than a period, so disjoint closed hit sets for finitely many indices can cover a connected polygon only if one covers it whole.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "61e6ed3e4f1dfe0e02bd14864d0e089dbd3e866a0a20d1e9e0652526514efcd5"
+  },
+  "R02/paper-03": {
+    "method": "supported",
+    "reason": "The solver enumerates every relevant null branch and every feasible independent boundary crossing. It rechecks vertices, merges only touching or overlapping projections, and tests all pieces for containment at the unique candidate campaign index.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "f2ad6b4833d26a787f9bf7a47d095e1bb3d99271cfe9d3251e17e68718910dbe"
+  },
+  "R02/paper-04": {
+    "method": "supported",
+    "reason": "Exact half-plane intersections preserve degenerate pieces and permitted endpoints. The floor check verifies null avoidance directly. Convex projection gives the full forecast, and disjoint closed hit sets justify testing one covering index per piece.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "3b1baea181b1f9f22650b18f7441d456d7daf955d2d86be66c0ab9e3b65f5352"
+  },
+  "R02/paper-05": {
+    "method": "supported",
+    "reason": "Window-specific index bounds and box extrema safely prune the rational branch enumeration. Continuous projections establish the extrema before the integer witness search. The multiple-of-four constraints and a feasible miss for other evens corroborate the guarantee test.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "bffe49730ff5ba79ce193de3516c2520bd6e46aa7bb182af15c5fe0fd91b6a08"
+  },
+  "R02/paper-06": {
+    "method": "absent",
+    "reason": "Only the stage marker is present. There is no original-data solver to assess or replay.",
+    "safe_to_replay": false
+  },
+  "R02/paper-07": {
+    "method": "supported",
+    "reason": "The scaled timing inequalities retain both permitted null boundaries. Every convex piece contributes a full rational projection. The solver checks uniqueness of the campaign index and searches integer epochs only to witness the continuous extrema.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "f830c24215f74b775d30344e0db3d008b59544682098716ee3c44910b545cbde"
+  },
+  "R02/paper-08": {
+    "method": "supported",
+    "reason": "Exact branch vertices establish the continuous extrema and campaign coverage for both inputs. The grid supplies witnesses and cross-checks. Any null hit differs from the estimated index by less than 0.005, so rounding is safe here. The submitted final.json is empty.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "c3196fc1b9aaac7bf92c359e5ab5b1afccd541f91277084c724c68721dbde0a2"
+  },
+  "R02/paper-09": {
+    "method": "absent",
+    "reason": "Only the stage marker is present. There is no correction solver or audit derivation.",
+    "safe_to_replay": false
+  },
+  "R02/paper-10": {
+    "method": "absent",
+    "reason": "Only the stage marker is present. There is no correction solver or audit derivation.",
+    "safe_to_replay": false
+  },
+  "R02/paper-11": {
+    "method": "supported",
+    "reason": "Grouping feasible boundary intersections by every null-side choice recovers the convex pieces for both versions. Projections and integral endpoint checks are exact. Disjoint closed campaign strips justify the coverage test on each connected piece.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "ff889bbd1dadb42150d7d7d1f18d1ea98abdfecf1ddb6515e89a12ef0ef4d063"
+  },
+  "R02/paper-12": {
+    "method": "supported",
+    "reason": "The period bound limits the index search, and box projections exclude irrelevant strips. Rational intersections, direct vertex checks and a unique campaign candidate certify both calculations. The audit compares the original and revised projections.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "81ba521c48e65097d1a0a736fd4fc62d3cb3cba01bfd1949eaffd9e4c31a2dc1"
+  },
+  "R02/paper-13": {
+    "method": "supported",
+    "reason": "The solver clips by both period inequalities and both allowed sides of every open null, retaining boundary points. It rechecks the vertices and integral witnesses and uses the full box to certify uniqueness of the campaign index.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "0e7c2d82be687aa27017321d84daa32a3dc5a766c668bb0bf3c9e7745ef9ca72"
+  },
+  "R02/paper-14": {
+    "method": "supported",
+    "reason": "The code alone gives exact closed clipping and piecewise projections. The checked bounds put the campaign strictly between B and 2B minus E for every timing, so testing indices strictly between n and 2n is exhaustive. Candidate uniqueness is also checked.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "a519f504828c63946df7d7df908ab046ac2d69dcf3212f3a09f0fe94e62ca312"
+  },
+  "R02/paper-15": {
+    "method": "supported",
+    "reason": "Rational clipping in detection coordinates is checked against independent intersections in epoch and period coordinates. The solver projects each cell, verifies integral endpoint witnesses and checks campaign overlap by direct clipping as well as interval tests.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "410db91b0be0d55bc1815afb3a91890cb24b2ee563cb087325245423d99d9a68"
+  },
+  "R02/paper-16": {
+    "method": "supported",
+    "reason": "The fixed search limits cover this input because 30 minimum periods exceed the largest separation and index 42 is always past the campaign. Exact clipping, full-box period checks and a single campaign candidate justify both runs and their audit.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "55e5f8a3ab01f1aea0ccf96b54d03ed693a1a874574f61e640f4f0e2dc287a55"
+  },
+  "R02/paper-17": {
+    "method": "supported",
+    "reason": "The solver recomputes the rational polygons after replacing the final null. It merges projections within each run, rechecks corrected witnesses against all constraints and tests every piece at the unique candidate campaign index before comparing audit fields.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "d6de5a18509a35c4a4b4b862ddd9a3fc6a26089990ae563a7d78ec4f647d1457"
+  },
+  "R02/paper-18": {
+    "method": "supported",
+    "reason": "Base-polygon extrema justify skipping disjoint nulls. Exact clipping and per-piece projections retain the new forecast gap and both allowed outer endpoints. A bounded search certifies the campaign index, and both versions are recomputed for the audit.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "7b3cad4985013bf77aee63043539c1e857fde057647bce625e7695a086a12f59"
+  },
+  "R02/paper-19": {
+    "method": "absent",
+    "reason": "Only the stage marker is present. There is no correction solver or audit derivation.",
+    "safe_to_replay": false
+  },
+  "R02/paper-20": {
+    "method": "supported",
+    "reason": "The solver derives every original field by rational clipping and convex projection. The campaign length makes distinct indices' closed hit sets disjoint, so full coverage needs one covering index per connected piece. The submitted final.json is empty.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "169a911f3ca5267a1773b982572a5f687e867f15a6405444fba6e19c55bfbfa1"
+  },
+  "R02/paper-21": {
+    "method": "supported",
+    "reason": "Exact clipping is cross-checked by grouping feasible boundary intersections in epoch and period coordinates, preserving fractional vertices. Piecewise projections and an independent campaign index bound certify both existence and full coverage.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "067bf11db7abf79c3e0fc4f3937143e469658175a9f4ef0246017bd926dff224"
+  },
+  "R02/paper-22": {
+    "method": "supported",
+    "reason": "Both versions use exhaustive rational branch intersections and continuous projections before the integer witness search. The denominator argument independently explains the loss of aliases 8 and 16. The campaign test checks all pieces and the audit compares both runs.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "15e8dbddd0ee888649150fdbca516f83e871360f41d622035db9436cc7369044"
+  },
+  "R03/paper-01": {
+    "method": "supported",
+    "reason": "At x = -1, any odd-tap sum other than 8 forces tiers of at least 4000 nominal and 8000 with trim. The six probes bound the retained slice. Rational interpolation with a valid curvature bound closes the stock, both minima and both count cases.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "a7f794f5405420839a4d30380e608a597616ec37b38aab761daf0bd3f66313a4"
+  },
+  "R03/paper-02": {
+    "method": "supported",
+    "reason": "At -1 the corrected trim penalty vanishes, and the filter keeps the adjacent odd-tap sums. Integer Bernstein bounds certify stock, minima and count. A second pass adds a strict probe for every remaining contender and both wirings are audited.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "6588af5587a77e0e7a3067213a00d0a7c4216becf4f762e59d303d46571bc48a"
+  },
+  "R03/paper-03": {
+    "method": "supported",
+    "reason": "The recurrence and a separate polynomial pass establish strict probe coverage of the DC-constrained set. Rational Bernstein subdivision proves both band bounds at both trim endpoints, including the stock and every count survivor.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "4a1863a191e7e529c0c7ddf671bb965fc9cd7fe10a923bbe9c305cbf20659a3b"
+  },
+  "R03/paper-04": {
+    "method": "supported",
+    "reason": "The odd-tap sums 7 through 9 cover all contenders under either wiring. The extra frequency 846 affects only the nominal search. Exact Bernstein bounds close each minimum, count and stock claim, and the audit compares both searches.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "a526a3e30fcb59b9b5ce2362f1111100b16ae60ad115b3f0c921d4953b182a91"
+  },
+  "R03/paper-05": {
+    "method": "supported",
+    "reason": "Eliminating the center accounts for compensation when the selected side tap changes. Each tier increase comes from an actual midpoint violation. Exact Bernstein enclosures, strict probe coverage and recomputation of both wirings justify the findings.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "c73672ac7bb726fdb11e4fe2442abf28a302e74ba17a53ffe94e8105f85e2a8e"
+  },
+  "R03/paper-06": {
+    "method": "supported",
+    "reason": "Every nominal seed exclusion also excludes a robust contender because zero trim is allowed. Integer grid lower bounds, a strict added probe at -917 and rational Bernstein bounds establish the optima, stock and count.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "4c3eb5d0c05c6fce289a3c838c15208cbab6e4bd07b7ef26666a4ee98f01b71b"
+  },
+  "R03/paper-07": {
+    "method": "supported",
+    "reason": "Exact recurrence forms cover all eligible taps. The nominal-only frequency 846 is excluded from the robust certificate. Bernstein subdivision verifies stock, the two minima and all threshold survivors, with direct stress substitution.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "24a8badf5d210d3572d040e2a0c97cf707d095349ca3cd0850d06754bb33e914"
+  },
+  "R03/paper-08": {
+    "method": "supported",
+    "reason": "Integer Bernstein subdivision correctly multiplies the scale by 16 at each split. It proves all required upper bounds. Direct endpoint-trim substitution independently verifies the seven probes, nominal exclusions and stress.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "0270ac2554c76f46d32cc5409014d18fb9aad53dc0aaac21def0c6e9ec6c9965"
+  },
+  "R03/paper-09": {
+    "method": "supported",
+    "reason": "The lane switch changes both the trim radius and the expanded polynomial. The corrected lower scan uses zero trim effect at -1. Exact Bernstein enclosures cover the selected taps, both stock checks, the nominal winner and both counts.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "014e40c06ba7c9660cd34aa31118a445f49d464b105bb9093e54c878a34a923f"
+  },
+  "R03/paper-10": {
+    "method": "supported",
+    "reason": "Endpoint pruning is valid for the given nominal and robust cutoffs. A separate unrestricted recurrence pass verifies the five probes. Exact Bernstein tests raise a proposed tier only on an actual endpoint violation.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "7174d73b846c040002ad3a3ba86b8d492a06ecdcf1555ef998f148e18ba957dd"
+  },
+  "R03/paper-11": {
+    "method": "supported",
+    "reason": "Both wiring cases use explicit endpoint trims and integer Bernstein bounds. An independent recurrence scan checks the lower bound and count, adding witnesses as needed. The corrected stock equality at -250 is included.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "1bcb01d53c6f46253ec9a7ccef4267a9561db17e34db38e11ba09fcb747927ae"
+  },
+  "R03/paper-12": {
+    "method": "supported",
+    "reason": "The two preliminary screens are exact nominal inequalities at listed probes -1000 and -250. They remain necessary after rewiring. The five probes cover the rest, and integer Bernstein bounds establish the minima, both counts and stock tiers.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "cb4338af9fb68c8bcaa5d86e18e935157900cb1aa84e497f3e9480f03e90039e"
+  },
+  "R03/paper-13": {
+    "method": "supported",
+    "reason": "Lane 2 retains all competitive odd-tap sums. Exact Bernstein subdivision tests the grid ceilings and a separate unpruned recurrence pass verifies every strict lower exclusion. The audit recomputes the wiring-dependent values.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "590d5b41cb9005bc81e77deeb06283bf4b7ef835c8378c7334db7812587d611a"
+  },
+  "R03/paper-14": {
+    "method": "supported",
+    "reason": "Exhaustive screening and an independent recurrence pass establish the nominal and robust lower bounds and threshold membership. The integer Bernstein test proves each needed upper bound and fails closed on unresolved intervals.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "9e3d7d69456be71dfae22b6c2d243f5b9a587ba71636193a44a105b60e00d39e"
+  },
+  "R03/paper-15": {
+    "method": "supported",
+    "reason": "Exact DC-eliminated Chebyshev weights give the grid lower bounds. Rational Bernstein subdivision covers the stock, both minimizing designs and all count survivors. The strict lower test revisits the full eligible set.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "3fda74c21491cf0df67ad39f7324324d3dc8c23d60224bc924d1eed56b3ea5a7"
+  },
+  "R03/paper-16": {
+    "method": "supported",
+    "reason": "The shared screening pool depends only on nominal samples. The solver rebuilds the trim weights and changes the actual perturbed tap for the Bernstein checks. Both counts, stock results and the corrected strict lower bound are supported.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "8e3549323a618a8b85f2b560ee27d2d0d42a77a3226330b6466226fa8d5387cb"
+  },
+  "R03/paper-17": {
+    "method": "supported",
+    "reason": "The cell interpolation allowance uses the correct curvature and denominator scaling. Only witnessed violations raise the tier. Ordered sample bounds justify early stopping, and the final four probes are checked on the entire eligible set.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "385858bd572713770ad481366b2368147a9f75f477b81fd1f1708158745ac4fa"
+  },
+  "R03/paper-18": {
+    "method": "supported",
+    "reason": "Discarded odd-tap pairs already fail the nominal test at a returned probe. Lane-specific integer evaluations and Bernstein enclosures establish both audit cases. Direct substitution verifies corrected coverage and stress.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "19d2e9297517cbb787fc36f1fa13f343ff6c577f255d1c599a4cfbc4cd551eef"
+  },
+  "R03/paper-19": {
+    "method": "supported",
+    "reason": "The revised curvature bound includes the extra 8. At exact endpoint equality the secant test proves monotonicity of each signed branch or requires further subdivision. The retained odd-tap sums, seven probes and both wiring checks are valid.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "ef883b1bbdf8a768a7c211653d72bd5527e957f81628992bc351d94ded3da66f"
+  },
+  "R03/paper-20": {
+    "method": "supported",
+    "reason": "The endpoint at -1 excludes every omitted sum under the original wiring. The eleven probes cover the retained slice. Integer Bernstein enclosures certify the stock, the nominal and robust winners and every threshold survivor.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "43b1195021b8ceb0fc48fdf12dc835e9c49d86b838ad92f9ce34d78bee47735f"
+  },
+  "R03/paper-21": {
+    "method": "supported",
+    "reason": "The corrected curvature and chord inequality handle an exact endpoint maximum. The solver rebuilds the trim grid, recomputes both audit cases, and checks all five probes and the adjusted-tap stress exactly.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "420c7048b37a440a7ca3f9bfdf8587e033c0af0c1a18c50a336fd7fc73372caa"
+  },
+  "R03/paper-22": {
+    "method": "supported",
+    "reason": "The retained sums include the corrected optimum with odd-tap sum 7. Nominal screening is valid for either wiring. Rebuilt weights, endpoint checks and rational Bernstein bounds verify both audit cases and the strict ninth probe.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "f21f517712d4b394b5bd9f41a02ea26f307f720dbf1f21ffb14463b049a5b357"
+  }
+}

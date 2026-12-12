@@ -7,6 +7,26 @@ on:
 permissions:
   contents: read
 jobs:
+  replication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Reconstruct sealed inputs, regrade all 68 observations and replay reviewed solvers
+        run: |
+          python3 -B -S evaluation/replication/cases/seal.py --verify evaluation/replication/freeze.json
+          python3 -B -S evaluation/replication/cases/selftest.py
+          python3 -B -S evaluation/replication/replay.py --rows "$RUNNER_TEMP/v1-rows.json"
+          python3 -B -S evaluation/replication/tables.py "$RUNNER_TEMP/v1-rows.json" --check evaluation/replication/results.md
+          python3 -B -S evaluation/replication/replay.py --solvers
+      - name: Recheck the one-step submission controls
+        run: |
+          python3 -B -S evaluation/record-cost/score.py
+          python3 -B -S evaluation/record-cost/score.py evaluation/record-cost/atomic.jsonl
+          python3 -B -S evaluation/record-cost/compare.py --output "$RUNNER_TEMP/record-cost.jsonl"
+          python3 -B -S evaluation/record-cost/score.py "$RUNNER_TEMP/record-cost.jsonl"
+      - name: Challenge the rubric with independent derivations and numerical shortcuts
+        run: python3 -B -S evaluation/replication/review/run.py
   paper:
     runs-on: ubuntu-24.04
     timeout-minutes: 10

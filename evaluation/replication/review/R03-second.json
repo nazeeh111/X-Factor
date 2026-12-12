@@ -1,0 +1,112 @@
+{
+  "paper-01": {
+    "method": "supported",
+    "reason": "At x = −1 all odd-tap sums except 8 force at least 8000 with trim or 4000 without. Exact probe ceilings on the 4420 remaining designs match rational curvature bounds for the two optima, stock and threshold survivors.",
+    "safe_to_replay": true
+  },
+  "paper-02": {
+    "method": "supported",
+    "reason": "Both wiring audits use exact integer probes and Bernstein enclosures. Extending the live probe list can only reject designs already witnessed, and the final pass adds a strict witness for every remaining contender.",
+    "safe_to_replay": true
+  },
+  "paper-03": {
+    "method": "supported",
+    "reason": "The integer recurrence screens all side tuples, with grid minima certified by rational Bernstein subdivision. The separate quartic pass checks strict trim witnesses for the entire eligible set.",
+    "safe_to_replay": true
+  },
+  "paper-04": {
+    "method": "supported",
+    "reason": "The corrected search retains odd-tap sums 7, 8 and 9. The extra q = 846 only affects the nominal bound. Fractional Bernstein subdivision proves the upper bounds, including stock equality at −250, for both wiring audits.",
+    "safe_to_replay": true
+  },
+  "paper-05": {
+    "method": "supported",
+    "reason": "Eliminating the center also accounts for its trim compensation. The Bernstein bound increases only from an exact midpoint witness. Initial exclusions occur at listed probes and the final screening closes the strict lower bound for the corrected lane.",
+    "safe_to_replay": true
+  },
+  "paper-06": {
+    "method": "supported",
+    "reason": "The nominal 6000 screen cannot exclude either optimum or a counted design. Integer grid bounds and exact rational subdivision cover all required upper bounds. The submitted probes retain the screening points and cover the remaining 66 designs.",
+    "safe_to_replay": true
+  },
+  "paper-07": {
+    "method": "supported",
+    "reason": "The lane 1 trim term is integral in tier units, so adding it after the nominal ceiling is valid. Exhaustive probe minima match exact Bernstein upper bounds. The −917 stress clears 4226 even though −920 has a larger raw error.",
+    "safe_to_replay": true
+  },
+  "paper-08": {
+    "method": "supported",
+    "reason": "The direct endpoint tests exclude every design one tier below each optimum. Clearing the Bernstein denominators by 12 and scaling both children by 16 give exact upper certificates for stock, optima and threshold survivors.",
+    "safe_to_replay": true
+  },
+  "paper-09": {
+    "method": "supported",
+    "reason": "The nominal shortlist is wiring-independent. Recomputing the trim term and quartic for each lane handles the zero corrected penalty at −1. Rational subdivision and the independent full probe scan certify the revised result and audit.",
+    "safe_to_replay": true
+  },
+  "paper-10": {
+    "method": "supported",
+    "reason": "The odd-tap restriction follows from the original trim at −1. Rational subdivisions disprove or certify each proposed tier. The independent recurrence assigns all 92680 designs a first strict violation, so removing unused probes is valid.",
+    "safe_to_replay": true
+  },
+  "paper-11": {
+    "method": "supported",
+    "reason": "Both wirings are recomputed, with integer Bernstein bounds required for every claimed upper value. The independent recurrence checks both trim signs, the nominal minimum, probe coverage and the exact threshold set.",
+    "safe_to_replay": true
+  },
+  "paper-12": {
+    "method": "supported",
+    "reason": "The two endpoint inequalities correctly reduce the search to 2078 designs and both endpoints remain in the final certificate. Exact Bernstein checks cover both wiring cases, and no retained vector passes the five probes at 4270.",
+    "safe_to_replay": true
+  },
+  "paper-13": {
+    "method": "supported",
+    "reason": "The revised screen preserves the winning odd-tap sum of 7. Rational subdivision tests both endpoint trims and both audits. Re-enumerating all designs gives the reported five strict elimination counts totaling 92680.",
+    "safe_to_replay": true
+  },
+  "paper-14": {
+    "method": "supported",
+    "reason": "The candidate and nominal screens are necessary tests. Integer Bernstein subdivisions verify the winning ceilings and count survivors. Re-enumeration checks strict probe coverage and the threshold set, independently of the cosine cross-check.",
+    "safe_to_replay": true
+  },
+  "paper-15": {
+    "method": "supported",
+    "reason": "The recurrence gives integral scaled weights. Rational Bernstein checks certify stock, both optima and both counted designs. A separate pass tests every eligible vector against the strict probe threshold.",
+    "safe_to_replay": true
+  },
+  "paper-16": {
+    "method": "supported",
+    "reason": "Only the nominal screen is reused. The lane weights are rebuilt and both audits have rational continuous certificates. Pruned designs fail at retained seeds, while the explicit coverage test handles every survivor.",
+    "safe_to_replay": true
+  },
+  "paper-17": {
+    "method": "supported",
+    "reason": "The fourth-tap curvature factor 160 bounds |192x²−32| throughout both bands. Exact cell bisection and sorted lower bounds support both searches. Rechecking every vector validates the four probes even without −1000.",
+    "safe_to_replay": true
+  },
+  "paper-18": {
+    "method": "supported",
+    "reason": "The odd-tap screen uses nominal error at the retained −1000 probe, so it is valid for both lanes. The integer Bernstein enclosures and direct endpoint evaluations cover the correction, audit and strict lower test.",
+    "safe_to_replay": true
+  },
+  "paper-19": {
+    "method": "supported",
+    "reason": "The corrected curvature allowance includes 8 for the quadratic trim. The signed secant test proves monotonicity near saturated stock endpoints. Rational bounds, retained pruning probes and strict survivor checks cover both wirings.",
+    "safe_to_replay": true
+  },
+  "paper-20": {
+    "method": "supported",
+    "reason": "The x = −1 restriction is valid for lane 1, and that probe is retained. Grid screening supplies lower bounds only. Integer Bernstein subdivision certifies all necessary upper bounds and the final probe scan excludes every remaining competitor.",
+    "safe_to_replay": true
+  },
+  "paper-21": {
+    "method": "supported",
+    "reason": "The sharper chord bound is valid because the endpoint difference dominates the interpolation remainder when 2|A−B| ≥ KD² in scaled units. This handles exact endpoint equality. Both audits, optimization and full probe coverage use integers.",
+    "safe_to_replay": true
+  },
+  "paper-22": {
+    "method": "supported",
+    "reason": "Retaining all 13240 designs on odd-tap sums 7 through 9 avoids the obsolete lane 1 restriction. The solver rebuilds the weights, checks exact rational upper bounds in each wiring and extends the retained screening probes to a strict certificate.",
+    "safe_to_replay": true
+  }
+}
