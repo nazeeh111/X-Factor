@@ -8,6 +8,8 @@ The three investigations below began from the public X Factor research archive. 
 | [Relaxation in a three-state system](physics/README.md) | Published Fig. 2 and Fig. 4 parameters. The earlier project replication covered cooling. | A unique cooling KL crossing near 8.43172423. For the printed heating inputs, no strict reversal under the stated convex divergences. A uniform KL comparison extends across the physical rounding region. | The authors' unrounded inputs and a complete boundary for transient reversal under parameter uncertainty |
 | [Ta32 job-shop schedules](scheduling/README.md) | Posted length 1783, machine load 1774, a previous 12-row floor and partial exclusions | A shorter schedule must change at least **13 machine orders** and invert at least **25 pairs** relative to the posted one. Exactly **444,299,227,924,285,440** disjoint-swap order vectors tie. | Whether any shorter schedule exists, and whether an improvement could leave two posted orders unchanged |
 
+The [open continuations](continuations/README.md) start from these findings. Their [pre-trial reviews](continuations/review/README.md) examine which new claims would change the known bounds.
+
 ## Replay
 
 Use a POSIX environment with Python 3.10+ and a C++17 compiler named `c++` that supports unsigned 128-bit integers. No model, network, commercial solver or precompiled binary is needed. Run from the repository root.
