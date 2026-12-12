@@ -20,6 +20,30 @@ jobs:
           python3 -B -S -m unittest discover -s tests -p test_paper.py -v
       - name: Reproduce the scheduling paper and rebuild its complete archive
         run: python3 -B -S evaluation/release-field/paper/package.py --out "$RUNNER_TEMP/ta32-paper"
+  verification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+      - name: Compare a clean project and both earlier installations
+        run: |
+          mkdir "$RUNNER_TEMP/previous" "$RUNNER_TEMP/older"
+          git archive 45fef7e96c6bfeaa657dfe7e4381d8e22ce9542a | tar -xC "$RUNNER_TEMP/previous"
+          git archive 2d34193d9d70540f62b7eb9ede65931778337a31 | tar -xC "$RUNNER_TEMP/older"
+          python3 -B -S evaluation/upgrade.py --previous "$RUNNER_TEMP/previous" --older "$RUNNER_TEMP/older"
+      - name: Check implication, cost and correction controls
+        run: |
+          python3 -B -S evaluation/discovery-and-transfer/discovery/credit.py
+          python3 -B -S evaluation/decision-cost/trial.py
+          python3 -B -S evaluation/retest/score.py
+          python3 -B -S evaluation/retest/compare.py --repeats 1 --output "$RUNNER_TEMP/correction.jsonl"
+          python3 -B -S evaluation/retest/score.py "$RUNNER_TEMP/correction.jsonl"
+      - name: Rebuild both cube searches, the thermal proof and both scheduling checks
+        run: python3 -B -S evaluation/frontiers/replay.py --full
+      - name: Recheck every archived discovery proof and both transfer stages
+        run: python3 -B -S evaluation/discovery-and-transfer/replay.py --timeout 900
   replay:
     runs-on: ubuntu-24.04
     timeout-minutes: 12

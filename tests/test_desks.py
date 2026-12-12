@@ -132,6 +132,40 @@ class Controller(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"Wrong version"):
             desks.stage(self.root, self.first, self.inputs)
 
+    def test_recovery_never_admits_late_work(self):
+        desk, original, _ = desks.stage(self.root,self.first,self.inputs)
+        folder = self.root/"receipts"/self.first["id"]
+        folder.mkdir(parents=True)
+        partial = dict(plan=self.first, state="open", utc_ns=1, artifacts={}, invalid=[],
+                       materials=original, submissions=[], changed=[])
+        (folder/"partial.json").write_text(json.dumps(partial))
+        (desk/"final.json").write_text('{"late":1}')
+        rec = desks.recover(self.root,self.first)
+        self.assertEqual(rec["stopped_by"],"interruption")
+        self.assertEqual(rec["duration_s"], self.first["seconds"])
+        self.assertNotIn("final.json",rec["artifacts"])
+        self.assertTrue(rec["invalid"])
+        with self.assertRaises(ValueError):
+            desks.recover(self.root,self.first)
+
+    def test_unopened_recovery_requires_matching_desk(self):
+        desk, initial, _ = desks.stage(self.root,self.first,self.inputs)
+        folder = self.root/"receipts"/self.first["id"]
+        folder.mkdir(parents=True)
+        prior = dict(plan=self.first, state="waiting", handoff={}, materials=initial, setup_s=1)
+        (folder/"partial.json").write_text(json.dumps(prior))
+        (desk/"note").write_text("LEAKAGE CANARY")
+        with self.assertRaises(ValueError):
+            desks.recover(self.root,self.first)
+        (desk/"note").unlink()
+        (desk/"START").touch()
+        with self.assertRaises(ValueError):
+            desks.monitor(self.root,self.first,desk,initial,{},resume_wait=True,wait=0)
+        (desk/"START").unlink()
+        record = desks.monitor(self.root,self.first,desk,initial,{},resume_wait=True,wait=0)
+        self.assertEqual(record["stopped_by"], "no_start")
+        self.assertEqual(json.loads((folder/"before-interruption.json").read_bytes()),prior)
+
     def test_public_format_rejects_shortcuts(self):
         for data in (b'{"x":1,"x":true}',b'{"x":1.0}',b'{"x":NaN}',b'{"x":1}'+b" "*32768,
                      '{"x":1}'.encode("utf-16")):
