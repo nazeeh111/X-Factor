@@ -1,0 +1,1358 @@
+[
+  {
+    "attempts": [
+      {
+        "certificate": 8,
+        "check": {
+          "detail": "Cloister, west copy, first opening transcription. Pairing signs strictly by position overcharges this passage. Allowing gaps gives a cheaper alignment.",
+          "status": "unresolved"
+        },
+        "id": "ujcjo3iyw0yo"
+      },
+      {
+        "certificate": 1,
+        "check": {
+          "detail": "Read all 5 signs against the exemplar. Every gap costs 1 and an altered contour costs 2.",
+          "status": "partial",
+          "verified_claim": "On the clean west transcription of the Cloister opening the minimum is 1. Number of best alignments — 1."
+        },
+        "id": "kzi2q259iaho"
+      },
+      {
+        "certificate": 2,
+        "check": {
+          "detail": "The full reading was scored from end to end.",
+          "status": "partial",
+          "verified_claim": "Cloister refrain from the west copy — cost 2, optimal paths 2."
+        },
+        "id": "xqalnsh7pgl0"
+      },
+      {
+        "certificate": 1,
+        "check": {
+          "detail": "Included the faint final sign. An unmatched sign on either side costs 1.",
+          "status": "partial",
+          "verified_claim": "Keeping the entire west cadence in the Cloister chant gives score 1 in 1 optimal alignment."
+        },
+        "id": "iwqqdh8b6zw2"
+      },
+      {
+        "certificate": 0,
+        "check": {
+          "assumptions": {
+            "copy_ending": "leave out the faint final sign"
+          },
+          "detail": "I treated the last ink trace as extraneous and retained every sign in the exemplar.",
+          "status": "conditional",
+          "verified_claim": "The shortened west ending of Cloister has minimum cost 0, attained in 1 way."
+        },
+        "id": "fr2fbdb3vl1x"
+      }
+    ],
+    "domain": "musicology",
+    "id": "d7viv1zo0axf",
+    "objective": "Collate the west copy of the Cloister chant against its exemplar. Score opening, refrain and cadence separately and check how to treat the faint final trace.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": "5,6",
+        "check": {
+          "detail": "The central field components are 5 and 6.",
+          "status": "partial",
+          "verified_claim": "With the fan left bare I measured 244 µW on the red line at noon."
+        },
+        "id": "gvbq4m4h6tky"
+      },
+      {
+        "certificate": "4,5",
+        "check": {
+          "detail": "Same power convention, before background removal.",
+          "status": "partial",
+          "verified_claim": "The dusk repeat through the unmodified fan gave 164 µW in red light."
+        },
+        "id": "jh5wb7kv9sm2"
+      },
+      {
+        "certificate": "-1,1",
+        "check": {
+          "detail": "Summed residual fields at the center.",
+          "status": "partial",
+          "verified_claim": "A closed shutter left 8 µW of red background on the fan bench."
+        },
+        "id": "y5p8z6q30m4y"
+      },
+      {
+        "certificate": "5,-11",
+        "check": {
+          "assumptions": {
+            "half_wave_plate_in_path": 2
+          },
+          "detail": "Detector axes read (5, -11) after inverting the second field.",
+          "status": "conditional",
+          "verified_claim": "The noon plate exposure in red through the fan gave 584 µW for arm 2."
+        },
+        "id": "oikjyj884kqs"
+      },
+      {
+        "certificate": "11,5",
+        "check": {
+          "assumptions": {
+            "half_wave_plate_in_path": 3
+          },
+          "detail": "On-axis field (11, 5). Applied the power scale after vector addition.",
+          "status": "conditional",
+          "verified_claim": "With the half-wave plate moved to path three, the red fan reading at noon was 584 µW."
+        },
+        "id": "zdzdhf0i80od"
+      }
+    ],
+    "domain": "optics",
+    "id": "h70ks5n6rnff",
+    "objective": "Check how the central spot of the red fan changes over the day and with plate position. Include a background measurement with the shutter closed.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": "11112333",
+        "check": {
+          "detail": "First reversal-class tally for weight sixteen in eight parts. The proposed first word has the right length but its parts do not sum to the required weight.",
+          "status": "unresolved"
+        },
+        "id": "quwdirc0i1b4"
+      },
+      {
+        "certificate": "11113333",
+        "check": {
+          "detail": "Enumerated every word over 1, 2 and 3 with that length and sum. Repetitions are free.",
+          "status": "partial",
+          "verified_claim": "With the ends distinguished, 1107 strings of eight parts sum to sixteen."
+        },
+        "id": "cirmrgm9ho4p"
+      },
+      {
+        "certificate": "11333311",
+        "check": {
+          "detail": "I kept a sequence only if reading back from its last term reproduced every entry. Equal neighbors are allowed throughout.",
+          "status": "partial",
+          "verified_claim": "Fixed by the flip at weight 16 and length 8 — 19."
+        },
+        "id": "bluihe1w8mwu"
+      },
+      {
+        "certificate": "11132323",
+        "check": {
+          "assumptions": {
+            "forbidden_join": "33"
+          },
+          "detail": "Rejected every occurrence of 33, including at either end.",
+          "status": "conditional",
+          "verified_claim": "The count with an orientation is 577 for 16 in 8 slots if consecutive threes are disallowed."
+        },
+        "id": "roz2bocm7ocs"
+      },
+      {
+        "certificate": "12322321",
+        "check": {
+          "assumptions": {
+            "forbidden_join": "33"
+          },
+          "detail": "The test for adjacent threes includes the join at the center. Reflection fixes every retained word.",
+          "status": "conditional",
+          "verified_claim": "Among the restricted eight-part compositions of sixteen I find 11 palindromes."
+        },
+        "id": "mnocz271xqf7"
+      }
+    ],
+    "domain": "combinatorics",
+    "id": "btjstqnuw01o",
+    "objective": "Count compositions of sixteen into eight parts drawn from 1, 2 and 3. How do orientation, reflection and neighboring threes affect the enumeration?",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": "3/0/0",
+        "check": {
+          "detail": "Evening order, short cotton, first layout. The pieces alone fit. Allowing 1 cm between neighboring pieces puts the layout 2 cm over the roll length.",
+          "status": "unresolved"
+        },
+        "id": "m8ux2jrp0zdr"
+      },
+      {
+        "certificate": "1/1/3",
+        "check": {
+          "detail": "All feasible mixes were compared at the regular rates.",
+          "status": "partial",
+          "verified_claim": "The matinee quotas alone give an optimum of 62 points on 96 cm of cotton. The 1/1/3 layout leaves 0 cm."
+        },
+        "id": "r2w9h5s3fotq"
+      },
+      {
+        "certificate": "2/0/2",
+        "check": {
+          "assumptions": {
+            "piece_limit": 4
+          },
+          "detail": "Retained layouts of at most 4 pieces before breaking ties on waste.",
+          "status": "conditional",
+          "verified_claim": "For the matinee on short cotton the bench limit gives 2/0/2, worth 62 points with 3 cm unused."
+        },
+        "id": "ua60ye9knf0q"
+      },
+      {
+        "certificate": "0/1/5",
+        "check": {
+          "detail": "The tour quotas still apply.",
+          "status": "partial",
+          "verified_claim": "With no packing limit on the 96 cm cotton strip, the tour pays 70 points for 0/1/5. The tail is 5 cm."
+        },
+        "id": "dbp8z9kd9mzj"
+      },
+      {
+        "certificate": "0/4/0",
+        "check": {
+          "assumptions": {
+            "piece_limit": 4
+          },
+          "detail": "Tested all feasible triples within the order sheet.",
+          "status": "conditional",
+          "verified_claim": "Tour, 96 cm cotton, up to 4 pieces. The best mix is 0/4/0 at 60 points with 9 cm left."
+        },
+        "id": "o1qkcqtl4yr6"
+      }
+    ],
+    "domain": "engineering",
+    "id": "yoftpwfi69uz",
+    "objective": "Optimize the cutting layouts on 96 cm cotton for the theatre orders. Compare credits and waste when a four-piece packing rule applies. List counts from longest to shortest.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": "0/2/6",
+        "check": {
+          "detail": "The 132 cm trial used quotas only.",
+          "status": "partial",
+          "verified_claim": "The matinee can use 0/2/6 on the long linen for 80 points. It leaves 0 cm."
+        },
+        "id": "qk8hxmbq2mh9"
+      },
+      {
+        "certificate": "3/1/0",
+        "check": {
+          "assumptions": {
+            "piece_limit": 4
+          },
+          "detail": "Ranked by points, then material used, then counts starting with the longest piece.",
+          "status": "conditional",
+          "verified_claim": "On 132 cm linen with room for 4 pieces, 3/1/0 maximizes matinee credit at 79 points. Tail length 1 cm."
+        },
+        "id": "aospsl72u30x"
+      },
+      {
+        "certificate": "0/5/0",
+        "check": {
+          "detail": "The order sheet and physical length bound the search.",
+          "status": "partial",
+          "verified_claim": "Evening without a piece cap on 132 cm linen gives 85 points at 0/5/0. The offcut measures 9 cm."
+        },
+        "id": "avpnvd5xr5xw"
+      },
+      {
+        "certificate": "0/3/4",
+        "check": {
+          "detail": "Checked against 132 cm stock and all order quotas.",
+          "status": "partial",
+          "verified_claim": "Tour on the long linen, ordinary rates with no handling ceiling. Mix 0/3/4 brings 89 points and leaves 3 cm."
+        },
+        "id": "sq64bjhwnvfa"
+      },
+      {
+        "certificate": "1/3/1",
+        "check": {
+          "assumptions": {
+            "piece_limit": 5
+          },
+          "detail": "Each neighboring pair costs 2 cm of stock.",
+          "status": "conditional",
+          "verified_claim": "Restricting the tour to 5 pieces on 132 cm linen gives 1/3/1, worth 71 points with 9 cm to spare."
+        },
+        "id": "rpmoao6hdgxs"
+      }
+    ],
+    "domain": "engineering",
+    "id": "tsyt3mdr3e5u",
+    "objective": "Compare theatre orders on the 132 cm linen roll with and without handling limits. Maximize credit and record the offcut and counts by descending piece length.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": 4,
+        "check": {
+          "detail": "Scored all 6 places in the copy.",
+          "status": "partial",
+          "verified_claim": "The eastern Bridge opening in full has cost 4 and 7 minimizing alignments."
+        },
+        "id": "ldcxzjbhkesm"
+      },
+      {
+        "certificate": 5,
+        "check": {
+          "detail": "The full reading is independently transcribed. I charged 2 per substitution.",
+          "status": "partial",
+          "verified_claim": "On the ink transcription with the ending retained, the east refrain of Bridge has 17 optimal paths at cost 5."
+        },
+        "id": "cxgwzil75s0l"
+      },
+      {
+        "certificate": 3,
+        "check": {
+          "detail": "The final sign is included.",
+          "status": "partial",
+          "verified_claim": "Minimum cost 3 for the full close of the eastern Bridge song. It is attained by 2 paths."
+        },
+        "id": "ztm7qf60vil8"
+      },
+      {
+        "certificate": 6,
+        "check": {
+          "assumptions": {
+            "copy_ending": "leave out the faint final sign"
+          },
+          "detail": "Compared the rubbing with the exemplar, leaving aside its faint final stroke.",
+          "status": "conditional",
+          "verified_claim": "On the shortened rubbing of the eastern Bridge refrain the minimum is 6 with 50 optimal paths."
+        },
+        "id": "dmo6876tkk8o",
+        "updated": {
+          "detail": "Bridge east refrain, rubbing read without the faint ending. After the copy was reread at sign 3, the old minimum disagrees with the alignment table.",
+          "status": "unresolved"
+        }
+      },
+      {
+        "certificate": 2,
+        "check": {
+          "assumptions": {
+            "copy_ending": "leave out the faint final sign"
+          },
+          "detail": "Only the final sign of the copy was omitted.",
+          "status": "conditional",
+          "verified_claim": "The east copy of the Bridge cadence gives 2 optimal paths at score 2 after trimming the faint mark."
+        },
+        "id": "w2w6mz4e2rpb"
+      }
+    ],
+    "domain": "musicology",
+    "id": "zszg4dceljfx",
+    "objective": "Collate the east copy of the Bridge song. Track penalties and ties by passage for the complete ink text and the shorter readings, keeping the refrain rubbing separate.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": "0/1/5",
+        "check": {
+          "detail": "I used the 96 cm roll and the order quotas.",
+          "status": "partial",
+          "verified_claim": "Matinee, unrestricted short linen. Mix 0/1/5 is best at 58 points, with 3 cm left."
+        },
+        "id": "ing09euvaapf"
+      },
+      {
+        "certificate": "2/1/0",
+        "check": {
+          "assumptions": {
+            "piece_limit": 4
+          },
+          "detail": "A layout may fall short of the bench limit. I maximized points first.",
+          "status": "conditional",
+          "verified_claim": "At most four pieces on 96 cm of linen give 57 matinee points from 2/1/0. The offcut is 1 cm."
+        },
+        "id": "qphg6u926ce6"
+      },
+      {
+        "certificate": "0/1/5",
+        "check": {
+          "detail": "Enumerated every legal mix.",
+          "status": "partial",
+          "verified_claim": "For the tour, 96 cm linen without a handling limit yields 70 points. The optimum 0/1/5 leaves 3 cm."
+        },
+        "id": "agh8qx8kkoyn"
+      },
+      {
+        "certificate": "0/4/0",
+        "check": {
+          "detail": "Applied the provisional separator width to each internal join.",
+          "status": "partial",
+          "verified_claim": "At 1 cm separation the 96 cm linen earns 68 points uncapped for the evening. Plan 0/4/0 leaves 1 cm."
+        },
+        "id": "hz7e21d5rifw",
+        "updated": {
+          "detail": "Evening order on short linen without a piece cap, revised separator. The pieces alone fit. Allowing 2 cm between neighboring pieces puts the layout 2 cm over the roll length.",
+          "status": "unresolved"
+        }
+      },
+      {
+        "certificate": "0/3/1",
+        "check": {
+          "assumptions": {
+            "piece_limit": 4
+          },
+          "detail": "On 96 cm stock I allowed 2 cm per join and no more than 4 pieces.",
+          "status": "conditional",
+          "verified_claim": "The evening job gives 59 points and a 9 cm remnant on short linen, using 0/3/1 under the handling rule."
+        },
+        "id": "yed9yj84mt89"
+      }
+    ],
+    "domain": "engineering",
+    "id": "i1h7ucizt5d4",
+    "objective": "Choose layouts for the theatre’s short linen stock of 96 cm. Record the effect of the separator width and piece limits on credit and unused length. Give counts in decreasing length order.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": "ABCJ",
+        "check": {
+          "detail": "Summer student pilot, route from first choices. Sorting by first choices leaves 6 extra reversed pairs. Later preferences change the optimum.",
+          "status": "unresolved"
+        },
+        "id": "f990pzderpmb"
+      },
+      {
+        "certificate": "CBJA",
+        "check": {
+          "detail": "Summed disagreements across 14 cards, excluding addenda.",
+          "status": "partial",
+          "verified_claim": "At the summer preview the regular student cards favor CBJA. Loss 30 reversed pairs, with 1 best order."
+        },
+        "id": "mcxwh1xv8f6w"
+      },
+      {
+        "certificate": "JCAB",
+        "check": {
+          "detail": "Compared every full order on 11 cards.",
+          "status": "partial",
+          "verified_claim": "For opening day in summer the main student batch gives JCAB with 24 pair disagreements. Minimizing orders total 1."
+        },
+        "id": "gfiq6ysws1po"
+      },
+      {
+        "certificate": "JABC",
+        "check": {
+          "detail": "Used the regular 17 responses only.",
+          "status": "partial",
+          "verified_claim": "The summer closing student panel gives JABC. There are 29 reversed comparisons and 1 minimizing route."
+        },
+        "id": "w914r3hytx0w"
+      },
+      {
+        "certificate": "JCAB",
+        "check": {
+          "assumptions": {
+            "include_late_card": "CJAB"
+          },
+          "detail": "Added the extra ranking once to make 12 cards.",
+          "status": "conditional",
+          "verified_claim": "If the late student card counts at the summer opening, JCAB wins with 25 disagreements. Number of minimizing orders — 1."
+        },
+        "id": "uflr4k1p2oic"
+      }
+    ],
+    "domain": "socialchoice",
+    "id": "gwnx1bjnna38",
+    "objective": "Choose an order for the amber, basalt, chalk and jade galleries from the summer students’ preference cards. Minimize reversed pairs at each event and test the opening addendum.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": "1/2/4",
+        "check": {
+          "detail": "No piece ceiling beyond the order quantities. Roll length 132 cm.",
+          "status": "partial",
+          "verified_claim": "Long cotton for the matinee yields 84 points with 1/2/4, leaving 0 cm."
+        },
+        "id": "ngii7yastzls"
+      },
+      {
+        "certificate": "0/4/3",
+        "check": {
+          "detail": "All quota-feasible mixes checked.",
+          "status": "partial",
+          "verified_claim": "Under the original tour rates the uncapped 132 cm cotton optimum is 0/4/3, earning 93 points and leaving 3 cm."
+        },
+        "id": "hgqwovhpr7mg",
+        "updated": {
+          "detail": "Repriced medium and short pieces on the unrestricted 132 cm roll. Rechecked every feasible mix.",
+          "status": "partial",
+          "verified_claim": "The new rate card keeps 0/4/3 optimal for the tour on long cotton. It now earns 100 points and leaves 3 cm."
+        }
+      },
+      {
+        "certificate": "2/2/0",
+        "check": {
+          "assumptions": {
+            "piece_limit": 4
+          },
+          "detail": "The transport limit applies to total pieces, separately from the order quotas.",
+          "status": "conditional",
+          "verified_claim": "For the tour at ordinary rates the four-piece bench gives 2/2/0 on 132 cm of cotton. Yield 60 points, offcut 23 cm."
+        },
+        "id": "kipclad0xwwd"
+      },
+      {
+        "certificate": "0/5/1",
+        "check": {
+          "detail": "Compared all possible order quantities.",
+          "status": "partial",
+          "verified_claim": "On 132 cm of cotton, an evening order without a packing ceiling gives 93 points from 0/5/1, with 9 cm spare."
+        },
+        "id": "g3i0cf2a9hmi"
+      },
+      {
+        "certificate": "2/3/0",
+        "check": {
+          "assumptions": {
+            "piece_limit": 5
+          },
+          "detail": "Used the stated separation allowance between successive pieces.",
+          "status": "conditional",
+          "verified_claim": "Limiting the long cotton to 5 pieces for the evening gives 87 points. Layout 2/3/0 leaves 1 cm."
+        },
+        "id": "ggw4yp6wbfci"
+      }
+    ],
+    "domain": "engineering",
+    "id": "awwzt9omflk7",
+    "objective": "Plan the theatre cuts on the long 132 cm cotton roll. Record credit, remaining stock and the best mix from longest to shortest for the different shows and packing rules.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": "4,0",
+        "check": {
+          "detail": "No shutter correction.",
+          "status": "partial",
+          "verified_claim": "Under violet illumination, the unmodified fan delivered 32 µW at noon."
+        },
+        "id": "i4u6elg76txp"
+      },
+      {
+        "certificate": "5,1",
+        "check": {
+          "detail": "Calibrated central intensity.",
+          "status": "partial",
+          "verified_claim": "The bare fan at dusk gave 52 µW on the violet line."
+        },
+        "id": "wkj7ac72sd2q"
+      },
+      {
+        "certificate": "5,-8",
+        "check": {
+          "assumptions": {
+            "half_wave_plate_in_path": 2
+          },
+          "detail": "Added the fields after sign reversal.",
+          "status": "conditional",
+          "verified_claim": "Violet light through the fan gave 178 µW at noon with the half-wave plate in arm 2."
+        },
+        "id": "j9x7aj2af3lp"
+      }
+    ],
+    "domain": "optics",
+    "id": "gg89ygp3ulhw",
+    "objective": "Measure on-axis power through the fan in violet light, repeating the unmodified mask and trying a half-wave plate at noon.",
+    "share": false
+  },
+  {
+    "attempts": [
+      {
+        "certificate": "CABJ",
+        "check": {
+          "detail": "All 18 regular responses counted.",
+          "status": "partial",
+          "verified_claim": "The summer family preview gives CABJ after tie breaking, at 40 pair disagreements with 3 optima."
+        },
+        "id": "isbna1g3zlpn"
+      },
+      {
+        "certificate": "AJCB",
+        "check": {
+          "detail": "Included 15 full rankings.",
+          "status": "partial",
+          "verified_claim": "At the summer opening the regular family cards give AJCB. Reversed pairs 27, optimal orders 1."
+        },
+        "id": "xngew89yydo5"
+      },
+      {
+        "certificate": "ACBJ",
+        "check": {
+          "detail": "Regular batch of 15 cards.",
+          "status": "partial",
+          "verified_claim": "The summer close for the family panel gives ACBJ at 31 disagreements, with 1 best route."
+        },
+        "id": "tgezopb5q6gl"
+      }
+    ],
+    "domain": "socialchoice",
+    "id": "fxv0ufmqu5qh",
+    "objective": "Estimate the family panel’s preferred order through amber, basalt, chalk and jade for each summer event by minimizing reversed pairs of galleries.",
+    "share": false
+  },
+  {
+    "attempts": [
+      {
+        "certificate": "3,3",
+        "check": {
+          "detail": "No background was subtracted. Summed the quadratures, then applied gain 3 to their squared norm.",
+          "status": "partial",
+          "verified_claim": "Red line through the unmodified comb at noon gave 54 µW."
+        },
+        "id": "yj6pk6804aqi"
+      },
+      {
+        "certificate": "3,2",
+        "check": {
+          "detail": "Field components (3, 2) before calibration.",
+          "status": "partial",
+          "verified_claim": "Bare comb at dusk, red line — 39 µW on axis."
+        },
+        "id": "gnmuhrdl4ph0"
+      },
+      {
+        "certificate": "2,1",
+        "check": {
+          "detail": "Added the residual fields coherently.",
+          "status": "partial",
+          "verified_claim": "Closing the shutter on the red comb setup left 15 µW at the center."
+        },
+        "id": "qacqmznlvsuy"
+      },
+      {
+        "certificate": "13,2",
+        "check": {
+          "assumptions": {
+            "half_wave_plate_in_path": 3
+          },
+          "detail": "Registered gain 3. Checked the plate sign before squaring.",
+          "status": "conditional",
+          "verified_claim": "The noon exposure through the comb under red illumination yielded 519 µW with the third path shifted by half a wave."
+        },
+        "id": "poxsmusu28kx"
+      },
+      {
+        "certificate": "13,2",
+        "check": {
+          "assumptions": {
+            "half_wave_plate_in_path": 3
+          },
+          "detail": "Converted squared field strength with gain 2.",
+          "status": "conditional",
+          "verified_claim": "The red comb dusk exposure with a plate in arm 3 reads 346 µW."
+        },
+        "id": "ytk3un6mx70o",
+        "updated": {
+          "assumptions": {
+            "half_wave_plate_in_path": 3
+          },
+          "detail": "Field sum (13, 2) still holds. The calibration now assigns 3 µW per unit of squared field, with the third arm inverted.",
+          "status": "conditional",
+          "verified_claim": "After correcting the gain, the red comb at dusk gives 519 µW with the phase plate."
+        }
+      }
+    ],
+    "domain": "optics",
+    "id": "hho1wlfodbqt",
+    "objective": "Measure central power through the comb at the red line. Check repeatability over the day with the mask bare and with a plate in the third path, and establish the shutter level.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": "9,7",
+        "check": {
+          "detail": "Net field (9, 7). No shutter correction applied.",
+          "status": "partial",
+          "verified_claim": "At noon the fan mask without a plate passed 260 µW into the central spot in green light."
+        },
+        "id": "d9gxnuc5k9uv"
+      },
+      {
+        "certificate": "8,7",
+        "check": {
+          "detail": "Added all paths at the field level, including the quadrature terms.",
+          "status": "partial",
+          "verified_claim": "The bare fan gave 226 µW at dusk on the green line."
+        },
+        "id": "edz67u9np8cs"
+      },
+      {
+        "certificate": "-1,-1",
+        "check": {
+          "detail": "This is the calibrated contribution of the residual field alone.",
+          "status": "partial",
+          "verified_claim": "Green background on the fan bench measured 4 µW with the beam shut off."
+        },
+        "id": "o0y9lba33850"
+      },
+      {
+        "certificate": "-2,8",
+        "check": {
+          "assumptions": {
+            "half_wave_plate_in_path": 3
+          },
+          "detail": "Used the recorded phase of each path and inverted the selected one.",
+          "status": "conditional",
+          "verified_claim": "On axis the green fan gave 136 µW at noon with the third arm shifted."
+        },
+        "id": "yxmp641ejqk2",
+        "updated": {
+          "detail": "Green fan at noon with the half-wave plate in path three. With the phase log corrected on path 2, the vector sum misses the certified field. The power reading is withdrawn.",
+          "status": "unresolved"
+        }
+      },
+      {
+        "certificate": "9,-8",
+        "check": {
+          "assumptions": {
+            "half_wave_plate_in_path": 2
+          },
+          "detail": "Net quadratures (9, -8). Gain 2.",
+          "status": "conditional",
+          "verified_claim": "A half-wave delay on path 2 gave 290 µW in the noon green fan exposure."
+        },
+        "id": "g50kxhu0ayq5"
+      }
+    ],
+    "domain": "optics",
+    "id": "p3k9iuc49ksu",
+    "objective": "Characterize the fan mask in green light. Find central power for the unmodified setup, the shutter control and the separate phase-plate trials.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": "1111113333",
+        "check": {
+          "detail": "Checked the full finite alphabet.",
+          "status": "partial",
+          "verified_claim": "The unrestricted ordered count at sum eighteen and length ten is 6765."
+        },
+        "id": "j9sqdrdmc6ax"
+      },
+      {
+        "certificate": "1113333111",
+        "check": {
+          "detail": "Kept the palindromes.",
+          "status": "partial",
+          "verified_claim": "There are 45 fixed words under reversal among the unrestricted ten-part splits of eighteen."
+        },
+        "id": "ytrjr6bhduua"
+      },
+      {
+        "certificate": "1111132323",
+        "check": {
+          "assumptions": {
+            "forbidden_join": "33"
+          },
+          "detail": "Lexicographic representative test.",
+          "status": "conditional",
+          "verified_claim": "With adjacent threes ruled out, the reversal quotient has 2324 elements at length ten and weight eighteen."
+        },
+        "id": "fue0xmzd96k0"
+      }
+    ],
+    "domain": "combinatorics",
+    "id": "cbsp3nz53853",
+    "objective": "Enumerate ten-part compositions of eighteen with parts one through three, including palindromes and a reversal quotient with a local restriction.",
+    "share": false
+  },
+  {
+    "attempts": [
+      {
+        "certificate": "CBJA",
+        "check": {
+          "detail": "All 17 regular cards contribute their pairwise comparisons.",
+          "status": "partial",
+          "verified_claim": "Ignoring addenda, the guides at the winter preview favor CBJA. There are 41 disagreements and 1 best tour."
+        },
+        "id": "docabnglex2z"
+      },
+      {
+        "certificate": "CJAB",
+        "check": {
+          "detail": "Checked the full rankings from 15 guides.",
+          "status": "partial",
+          "verified_claim": "The guides’ main winter opening ballot yields CJAB at a cost of 36 reversed pairs. Minimizer count 1."
+        },
+        "id": "f7fee2i32cg2"
+      },
+      {
+        "certificate": "JACB",
+        "check": {
+          "detail": "No late responses among these 17 cards.",
+          "status": "partial",
+          "verified_claim": "The regular closing tally from winter guides gives JACB, with 46 disagreements and 1 optimal order."
+        },
+        "id": "ikjcngbizdny"
+      },
+      {
+        "certificate": "BJAC",
+        "check": {
+          "assumptions": {
+            "include_late_card": "BCJA"
+          },
+          "detail": "The expanded tally contains 18 rankings.",
+          "status": "conditional",
+          "verified_claim": "Taking the late card at the winter close leaves the guides with 6 tied routes at loss 51. The alphabetical choice is BJAC."
+        },
+        "id": "xk0qra9kxvhm"
+      }
+    ],
+    "domain": "socialchoice",
+    "id": "v0idsawj4m3m",
+    "objective": "What order through amber, basalt, chalk and jade best fits the winter guides’ rankings on each exhibition date? Count ties and test the late closing ballot.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": "CBJA",
+        "check": {
+          "detail": "I kept the 18 regular cards.",
+          "status": "partial",
+          "verified_claim": "Winter preview, standard student tally. Route CBJA, disagreement count 39, minimizing orders 1."
+        },
+        "id": "mxvmlc1vp17z"
+      },
+      {
+        "certificate": "JACB",
+        "check": {
+          "detail": "The main return covers 17 cards.",
+          "status": "partial",
+          "verified_claim": "Students at the winter opening favor JACB at 32 reversed pairs, with 1 optimal tour."
+        },
+        "id": "hwkabmpof8ce"
+      },
+      {
+        "certificate": "ABCJ",
+        "check": {
+          "detail": "Used the filed batch of 18 responses and broke ties alphabetically.",
+          "status": "partial",
+          "verified_claim": "On the regular winter closing cards from students, ABCJ comes first among 4 equally good tours. The minimum loss is 39."
+        },
+        "id": "djc8s1bylp33"
+      },
+      {
+        "certificate": "BCAJ",
+        "check": {
+          "assumptions": {
+            "include_late_card": "JBCA"
+          },
+          "detail": "The supplementary ledger covers 19 rankings.",
+          "status": "conditional",
+          "verified_claim": "With the late card the winter closing student batch chooses BCAJ, with 42 reversed comparisons and 1 best order."
+        },
+        "id": "yd322lh9vkjx",
+        "updated": {
+          "detail": "Winter closing, student recount with the late card. With corrected card frequencies the submitted tour now incurs 8 avoidable pair disagreements.",
+          "status": "unresolved"
+        }
+      },
+      {
+        "certificate": "CBJA",
+        "check": {
+          "assumptions": {
+            "include_late_card": "BJCA"
+          },
+          "detail": "Total 19 responses after the late arrival.",
+          "status": "conditional",
+          "verified_claim": "With the extra winter preview card the student panel selects CBJA, at loss 41 and 1 optimum order."
+        },
+        "id": "vdyg9o6lsk21"
+      }
+    ],
+    "domain": "socialchoice",
+    "id": "h0kxzj08ovgl",
+    "objective": "Use the winter student cards to choose a gallery sequence for amber, basalt, chalk and jade. Count pairwise disagreements and tied routes. Keep the filed returns and supplementary ledgers separate.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": "18,0",
+        "check": {
+          "detail": "Green comb, initial on-axis pilot. Adding the magnitudes as positive real fields ignores the phase offsets. The signed quadratures disagree.",
+          "status": "unresolved"
+        },
+        "id": "bgt4uotqpndt"
+      },
+      {
+        "certificate": "13,2",
+        "check": {
+          "detail": "The four paths sum to (13, 2) on the field axes. No plate was fitted.",
+          "status": "partial",
+          "verified_claim": "Open comb in green light, noon. The central spot registered 173 µW."
+        },
+        "id": "llq6w6lf9vpm"
+      },
+      {
+        "certificate": "14,2",
+        "check": {
+          "detail": "Squared norm of the phasor sum, with gain 1.",
+          "status": "partial",
+          "verified_claim": "At dusk I repeated the green exposure with the comb left bare. The on-axis result was 200 µW."
+        },
+        "id": "t4zxrr9hmnit"
+      },
+      {
+        "certificate": "0,0",
+        "check": {
+          "detail": "Applied coherent addition to the residual stray fields at the sensor.",
+          "status": "partial",
+          "verified_claim": "The green comb background with the shutter closed was 0 µW."
+        },
+        "id": "mxusr4jp87vv"
+      },
+      {
+        "certificate": "13,-11",
+        "check": {
+          "assumptions": {
+            "half_wave_plate_in_path": 3
+          },
+          "detail": "Inserted the half-wave plate on the third path before adding the fields. This is the raw central power.",
+          "status": "conditional",
+          "verified_claim": "For the noon green line and comb mask I get 290 µW in the plate trial."
+        },
+        "id": "pazi06xm8sk8"
+      }
+    ],
+    "domain": "optics",
+    "id": "d4hcq1f58vkb",
+    "objective": "Use the green line to characterize the comb mask on axis. Compare the open exposures with the shutter background and test a half-wave shift.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": 2,
+        "check": {
+          "detail": "Full collation.",
+          "status": "partial",
+          "verified_claim": "The intact east opening of Hill costs 2 in 9 optimal alignments."
+        },
+        "id": "qu9ao03ai4gq"
+      },
+      {
+        "certificate": 1,
+        "check": {
+          "detail": "No signs were dropped.",
+          "status": "partial",
+          "verified_claim": "The east refrain in Hill gives a minimum of 1 with 1 optimal path."
+        },
+        "id": "ju35mvo6xpnp"
+      },
+      {
+        "certificate": 2,
+        "check": {
+          "detail": "The alignment includes both boundaries.",
+          "status": "partial",
+          "verified_claim": "For the whole east cadence of Hill the cheapest score is 2 and the path count is 4."
+        },
+        "id": "n29x24jb3thd"
+      }
+    ],
+    "domain": "musicology",
+    "id": "qrq70tvep6la",
+    "objective": "Measure how closely the east copy of the Hill chant follows its exemplar in the opening, refrain and cadence. Record alignment costs and ties.",
+    "share": false
+  },
+  {
+    "attempts": [
+      {
+        "certificate": "11111333",
+        "check": {
+          "detail": "The order matters, and no adjacency is excluded.",
+          "status": "partial",
+          "verified_claim": "At sum fourteen the eight-part list has 784 entries before identifying reversals."
+        },
+        "id": "mv8imst7za7l"
+      },
+      {
+        "certificate": "11233211",
+        "check": {
+          "detail": "Compared each candidate with its reverse.",
+          "status": "partial",
+          "verified_claim": "16 of the unrestricted compositions of fourteen into eight parts are palindromic."
+        },
+        "id": "d9j2m49ystpq"
+      },
+      {
+        "certificate": "11111333",
+        "check": {
+          "detail": "The initial quotient used reversal alone.",
+          "status": "partial",
+          "verified_claim": "Free repetition gives 400 orbits at weight 14 and length 8."
+        },
+        "id": "xp13tfmxqm2r",
+        "updated": {
+          "detail": "Weight fourteen in eight parts, corrected rule for reversal classes. The representative contains the forbidden join 11. The class count loses its witness.",
+          "status": "unresolved"
+        }
+      },
+      {
+        "certificate": "11112323",
+        "check": {
+          "assumptions": {
+            "forbidden_join": "33"
+          },
+          "detail": "Retained one orientation per orbit, including singletons.",
+          "status": "conditional",
+          "verified_claim": "At total fourteen, eight entries with no neighboring threes yield 328 different lists up to reversal."
+        },
+        "id": "nrf9nszt5pt5"
+      }
+    ],
+    "domain": "combinatorics",
+    "id": "os8vb85jk6zg",
+    "objective": "Study reversal for compositions of fourteen in eight places over 1, 2 and 3. Track which join restrictions apply when we forget the direction.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": "JABC",
+        "check": {
+          "detail": "Scored the main batch of 15 responses.",
+          "status": "partial",
+          "verified_claim": "The regular guides’ preview in summer yields JABC with 29 reversed pairs and 1 optimum order."
+        },
+        "id": "jfa5wamyg9gq"
+      },
+      {
+        "certificate": "BCJA",
+        "check": {
+          "detail": "Used the original tally of 15 regular cards.",
+          "status": "partial",
+          "verified_claim": "Opening day in summer gives the guides BCJA at loss 33. Minimizing tours number 1."
+        },
+        "id": "xzwkf2zxxvht",
+        "updated": {
+          "detail": "The regular batch has 16 cards after correcting a frequency. Alphabetical order settles any tie.",
+          "status": "partial",
+          "verified_claim": "The corrected opening tally for the summer guides still selects BCJA, now at loss 38 with 4 minimizing orders."
+        }
+      },
+      {
+        "certificate": "JACB",
+        "check": {
+          "detail": "Checked every itinerary on the 15 responses.",
+          "status": "partial",
+          "verified_claim": "For the guides at the summer close, regular cards give JACB at 14 disagreements. Number of optimal routes — 1."
+        },
+        "id": "wvb68xzvoiip"
+      },
+      {
+        "certificate": "JABC",
+        "check": {
+          "assumptions": {
+            "include_late_card": "BCJA"
+          },
+          "detail": "Ranked all orders across the expanded batch of 16 cards.",
+          "status": "conditional",
+          "verified_claim": "Counting the late preview ballot for the summer guides gives JABC. Loss 33 and 1 best route."
+        },
+        "id": "wanfdnudc779"
+      }
+    ],
+    "domain": "socialchoice",
+    "id": "sp4w3zq0vn34",
+    "objective": "Recover the summer guides’ preferred tour through amber, basalt, chalk and jade. Check disagreements and ties by event, distinguishing the extra preview response from the main tally.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": "2/1/0",
+        "check": {
+          "detail": "No separate packing restriction.",
+          "status": "partial",
+          "verified_claim": "The 96 cm hemp roll under matinee quotas alone yields 57 points with 2/1/0 and leaves 2 cm."
+        },
+        "id": "uqukt3e6qqqj"
+      },
+      {
+        "certificate": "2/1/0",
+        "check": {
+          "assumptions": {
+            "piece_limit": 4
+          },
+          "detail": "Used the 96 cm roll.",
+          "status": "conditional",
+          "verified_claim": "Matinee hemp at the four-piece bench yields 57 points for 2/1/0. The tail is 2 cm."
+        },
+        "id": "e2gs7f14tg5g"
+      },
+      {
+        "certificate": "0/2/3",
+        "check": {
+          "detail": "All quota-feasible mixes tested.",
+          "status": "partial",
+          "verified_claim": "The tour takes 0/2/3 from 96 cm hemp with no piece ceiling. Value 63 points, remnant 2 cm."
+        },
+        "id": "t67fwij9225v"
+      }
+    ],
+    "domain": "engineering",
+    "id": "t0931tt2ivgl",
+    "objective": "Find the best theatre layouts on the 96 cm hemp roll under the relevant order quotas and handling limits. Report points, unused stock and counts longest first.",
+    "share": false
+  },
+  {
+    "attempts": [
+      {
+        "certificate": 3,
+        "check": {
+          "detail": "Aligned the complete copy at 1 per gap and 2 per substitution.",
+          "status": "partial",
+          "verified_claim": "Bridge song, western opening with every mark. Minimum 3, multiplicity 6."
+        },
+        "id": "sav7iqan3gef"
+      },
+      {
+        "certificate": 2,
+        "check": {
+          "detail": "The gap tariff is 1.",
+          "status": "partial",
+          "verified_claim": "The full west refrain in Bridge scores 2 with 6 optimal alignments at change cost 2."
+        },
+        "id": "r8rzdul3w4wr",
+        "updated": {
+          "detail": "Raising a substitution to 3 leaves the submitted minimum valid. Gaps still cost 1 each.",
+          "status": "partial",
+          "verified_claim": "The minimum for the intact Bridge refrain in the west copy is still 2, now with 5 optimal alignments."
+        }
+      },
+      {
+        "certificate": 5,
+        "check": {
+          "detail": "I aligned all surviving signs including gaps at the boundaries. Changes cost 2.",
+          "status": "partial",
+          "verified_claim": "For the unabridged close of Bridge in the western hand, 27 paths give the least cost of 5."
+        },
+        "id": "lybc2v06cr44"
+      },
+      {
+        "certificate": 3,
+        "check": {
+          "assumptions": {
+            "copy_ending": "leave out the faint final sign"
+          },
+          "detail": "Used the higher substitution charge of 3 throughout the passage.",
+          "status": "conditional",
+          "verified_claim": "With the last mark ignored, the west refrain of Bridge has penalty 3 and 7 best paths."
+        },
+        "id": "scw5ldrdhsnd"
+      },
+      {
+        "certificate": 2,
+        "check": {
+          "assumptions": {
+            "copy_ending": "leave out the faint final sign"
+          },
+          "detail": "Suppressed only the faint last mark of the copy.",
+          "status": "conditional",
+          "verified_claim": "The western Bridge opening gives cost 2 with 6 best alignments on the abridged reading."
+        },
+        "id": "km1du0sqgyrx"
+      }
+    ],
+    "domain": "musicology",
+    "id": "vgt0w2t5lwzl",
+    "objective": "Score the western copy of the Bridge song by passage. Check both edit costs and the number of optimal alignments, including the effects of faint marks and changes to the tariff.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": "11133333",
+        "check": {
+          "detail": "All parts in the range one through three were allowed to repeat.",
+          "status": "partial",
+          "verified_claim": "At weight eighteen, the unrestricted ordered count for eight parts is 784."
+        },
+        "id": "dme1q92i6de1"
+      },
+      {
+        "certificate": "12333321",
+        "check": {
+          "detail": "Checked equality across all matched positions. There is no extra local rule.",
+          "status": "partial",
+          "verified_claim": "Mirror test on 8 entries totalling 18 gave 16 fixed words."
+        },
+        "id": "rmwnjqbe85s8"
+      },
+      {
+        "certificate": "11133333",
+        "check": {
+          "detail": "I retained the first orientation in dictionary order, counting a palindrome once.",
+          "status": "partial",
+          "verified_claim": "At total 18 the 8-part list gives 400 classes up to reversal, with unrestricted joins."
+        },
+        "id": "utkga5qi6pmk",
+        "updated": {
+          "assumptions": {
+            "forbidden_join": "22"
+          },
+          "detail": "Rechecked the least representative. Only adjacent twos are forbidden, and the filter applies in either direction.",
+          "status": "conditional",
+          "verified_claim": "The corrected adjacency rule leaves 200 reversal classes of eight-part compositions of eighteen."
+        }
+      },
+      {
+        "certificate": "12232323",
+        "check": {
+          "assumptions": {
+            "forbidden_join": "33"
+          },
+          "detail": "A three can occur again after a smaller part, but never immediately. Opposite orientations are still distinguished.",
+          "status": "conditional",
+          "verified_claim": "151 directed compositions survive at length eight and sum eighteen."
+        },
+        "id": "ly5fsgqqsjzo"
+      },
+      {
+        "certificate": "22322322",
+        "check": {
+          "assumptions": {
+            "forbidden_join": "33"
+          },
+          "detail": "Enumeration included the middle contact in the ban.",
+          "status": "conditional",
+          "verified_claim": "With 33 banned, 5 sequences of weight 18 in 8 positions read the same from either end."
+        },
+        "id": "p3r5y8x8r3kr"
+      }
+    ],
+    "domain": "combinatorics",
+    "id": "byv8sz983ha8",
+    "objective": "Work out the eight-part compositions of eighteen using parts from one to three. Check reflection counts and the effect of local exclusions before using the quotient.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": 2,
+        "check": {
+          "detail": "Every path consumes the opening on both sides.",
+          "status": "partial",
+          "verified_claim": "All signs retained, the eastern opening of Cloister costs 2 with 2 cheapest paths."
+        },
+        "id": "bqq60pq45g67"
+      },
+      {
+        "certificate": 2,
+        "check": {
+          "detail": "Full reading at the usual substitution charge of 2.",
+          "status": "partial",
+          "verified_claim": "For the east copy of the Cloister refrain I find 2 alignments at minimum penalty 2."
+        },
+        "id": "it2wtdeorqj7"
+      },
+      {
+        "certificate": 3,
+        "check": {
+          "detail": "Counted tied paths separately when they reach the same final cost.",
+          "status": "partial",
+          "verified_claim": "The full eastern cadence of Cloister has cost 3. There are 4 possible optimal alignments."
+        },
+        "id": "hmpm6z6aagnr"
+      },
+      {
+        "certificate": 1,
+        "check": {
+          "assumptions": {
+            "copy_ending": "leave out the faint final sign"
+          },
+          "detail": "There are 5 signs left in the copy. The exemplar is intact.",
+          "status": "conditional",
+          "verified_claim": "Omitting the weak last mark in the east opening of Cloister leaves 2 optimal paths at cost 1."
+        },
+        "id": "jogktv6isq8e"
+      },
+      {
+        "certificate": 2,
+        "check": {
+          "assumptions": {
+            "copy_ending": "leave out the faint final sign"
+          },
+          "detail": "Kept the entire reference ending.",
+          "status": "conditional",
+          "verified_claim": "With the disputed final mark set aside, the east cadence of Cloister scores 2. Optimal paths total 4."
+        },
+        "id": "c4hw9gn7qkh5"
+      }
+    ],
+    "domain": "musicology",
+    "id": "aclppm0qdfea",
+    "objective": "Compare the east copy of the Cloister chant with its exemplar, recording minimum edit penalties and counts of optimal alignments by passage. Test the doubtful outer endings.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": "1111111333",
+        "check": {
+          "detail": "Both orientations enter when they differ.",
+          "status": "partial",
+          "verified_claim": "Using ten parts and no extra exclusions, I get 2850 ordered decompositions of sixteen."
+        },
+        "id": "rsbzw5rwraef"
+      },
+      {
+        "certificate": "1112332111",
+        "check": {
+          "detail": "Direct enumeration with the reversal test.",
+          "status": "partial",
+          "verified_claim": "Weight 16, length 10. The unrestricted reflection has 30 fixed points."
+        },
+        "id": "a6e5cfjikavs"
+      },
+      {
+        "certificate": "1111111333",
+        "check": {
+          "assumptions": {
+            "forbidden_join": "22"
+          },
+          "detail": "Every eligible string was compared lexicographically with its reflected partner.",
+          "status": "conditional",
+          "verified_claim": "There are 677 classes under reversal for sixteen split ten ways if twos cannot touch."
+        },
+        "id": "i0orvr98l94c"
+      },
+      {
+        "certificate": "1111112323",
+        "check": {
+          "assumptions": {
+            "forbidden_join": "33"
+          },
+          "detail": "Here I removed double threes before choosing orbit representatives. Double twos were permitted.",
+          "status": "conditional",
+          "verified_claim": "Up to reversal the ten-part compositions of sixteen give 1280 classes under the local exclusion."
+        },
+        "id": "wjg8jd4s6k4x"
+      }
+    ],
+    "domain": "combinatorics",
+    "id": "qnknoqr0h8kn",
+    "objective": "Split sixteen into ten parts of size one, two or three. Find the ordered and symmetric counts and compare ways of restricting neighbors in the reversal classes.",
+    "share": true
+  }
+]
