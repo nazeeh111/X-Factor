@@ -120,6 +120,43 @@ def same_inputs(saved, fresh):
         need(saved.get(field) == fresh.get(field), "Exchanged input differs")
 
 
+def prefix(early, longer):
+    same_inputs(early, longer)
+    for label in ("reference_pgm", "pgm"):
+        row, target = early["records"][label], longer["records"][label]
+        n = row["spec"]["iterations"]
+        need(n < target["spec"]["iterations"] and row["spec"] == dict(target["spec"], iterations=n),
+             "Different scale settings")
+        for k in ("trajectory", "norms"):
+            need(row[k] == target[k][:n], "Changed earlier " + k)
+
+
+def scale(data):
+    """Check both independent runs at every earlier checkpoint, not just the last scalar."""
+    result = {}
+    for size in ("single", "many", "wide"):
+        for layout in ("vector", "scalar"):
+            start = f"size-{size}-{layout}-"
+            counts = (500,) if size == "wide" else (3, 100, 250)
+            later = data[start+str(counts[-1])]
+            for n in counts[:-1]:
+                prefix(data[start+str(n)], later)
+            cells = {}
+            for n in counts:
+                row = data[start+str(n)]
+                ref, test = [row["records"][key]["summary"] for key in ("reference_pgm","pgm")]
+                need(all(ref[k] == test[k] for k in ("dictionary_sha256","coefficient_sha256")),
+                     "Different scale endpoint")
+                need(max(row["comparisons"]["pgm"].values()) == 0, "Changed scale comparison")
+                cells[n] = dict(initial=test["initial"], last=test["last"], ratio=test["ratio"],
+                                span=test["span"], reduced=test["ratio"] < .6,
+                                settled=n >= 50 and test["span"] <= .005,
+                                cpu_s=[ref["cpu_s"],test["cpu_s"]], wall_s=[ref["wall_s"],test["wall_s"]],
+                                rss=[ref["peak_process_rss"],test["peak_process_rss"]])
+            result[start[:-1]] = cells
+    return result
+
+
 def check_rejections(data):
     """Reject one-field changes in memory without altering the archive."""
     name = "envelopes/cyclic-6102"
@@ -151,7 +188,16 @@ def check_rejections(data):
     def changed_fit(**change):
         entry=dict(fits[0],probes=[dict(signed[0],**change)]+signed[1:])
         fit_report.inspect([entry]+fits[1:],data)
+    short = data["size-single-vector-100"]
+    long = data["size-single-vector-250"]
+    def changed_prefix(engine, field):
+        row = long["records"][engine]
+        change = dict(row, **{field: list(reversed(row[field]))})
+        prefix(short, dict(long, records=dict(long["records"], **{engine: change})))
     checks = [
+        lambda: changed_prefix("pgm", "trajectory"),
+        lambda: changed_prefix("reference_pgm", "norms"),
+        lambda: prefix(short, data["size-many-scalar-250"]),
         lambda: fit_report.inspect(fits[:-1],data),
         lambda: changed_fit(group=[0,1,2]),
         lambda: changed_fit(max_gap=.126),
@@ -322,7 +368,7 @@ def report(data):
               for k,d in r["comparisons"].items() if k != "stable"]
     need(max(cyclic) < 1e-10, "Whole-channel cycle")
     return dict(archive=count(data), controls=controls(), invalid_cases_rejected=check_rejections(data),
-                two_row=paired_report.checks(data),
+                scale=scale(data), two_row=paired_report.checks(data),
                 source_blocks=direct_report.sources(DEFAULT/"directed"),
                 directed=direct_report.summarize(DEFAULT/"directed",data),
                 directed_training=fit_report.report(DEFAULT,data,same_trace),

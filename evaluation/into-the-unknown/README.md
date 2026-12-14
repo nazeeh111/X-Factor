@@ -137,7 +137,22 @@ The color anchors used four 32×32 crops and 64 filters with projected gradient.
 
 The earlier two-crop example with vector filters stayed at its initial objective. The [initial byte comparison](proposal/logs/plateau.json) failed to identify zeros because signed zero changes hashes. The [follow-up](proposal/code/conditioning.py) reproduced all nine endpoints with zero nonzero coefficients. A literal spatial adjoint gave maximum absolute correlation 0.08799 below λ. Scaling the input made a one-coordinate change profitable.
 
-The 40-crop stress runs still used 32×32 patches. The 100-step vector loss reached 30.84% of initialization but its last-ten range was 1.61%. The original scalar reference logged an endpoint before interruption. The [complete rerun](proposal/logs/size-many-scalar-100/) recovered the reference objective and both array digests. The matched template also reached 37.06% of initialization with a last-ten range of 1.29%. Both missed the 0.5% settling target. [Longer-run design](proposal/scale.md) The full 40 × 256 × 256 experiment remains untested. The [four MIR photographs](https://github.com/BobPXX/Lensless_Imaging_Transformer/tree/30051fcae207fc006c29528c380ef1ef61cde136/results/on-screen/originals) are pinned archive copies that could not be checked against the original dataset ZIP. Repeated crops from those files are dependent.
+The 40-crop stress runs still used 32×32 patches. The 100-step vector loss reached 30.84% of initialization but its last-ten range was 1.61%. The original scalar reference logged an endpoint before interruption. The [complete rerun](proposal/logs/size-many-scalar-100/) recovered the reference objective and both array digests. The matched template also reached 37.06% of initialization with a last-ten range of 1.29%. Both missed the 0.5% settling target. At one 256×256 crop the two 100-step ranges were 0.648% and 0.555%. All four 100-step runs missed the settling target.
+
+### More crops or more pixels
+
+The [longer runs](proposal/scale.md) met both registered criteria in **both layouts at all three sizes**. The scalar layout uses one dictionary with a separate code per channel. The vector layout uses multichannel filters with one code per image. The values in each row come from its own [matched reference and template](proposal/logs/). Neither the absolute loss nor time is a common measure of accuracy between representations.
+
+| RGB crops | Layout | Steps | Last loss | Last / initial | Last-ten range / last | CPU seconds, reference / template |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 40 × 32² | Vector | 250 | 83.80334 | 27.181% | 0.444% | 92.21 / 76.77 |
+| 40 × 32² | Scalar | 250 | 103.70619 | 33.636% | 0.264% | 207.90 / 230.99 |
+| 4 × 64² | Vector | 500 | 30.03717 | 22.606% | 0.064% | 120.41 / 101.67 |
+| 4 × 64² | Scalar | 500 | 41.27756 | 31.065% | 0.074% | 152.03 / 129.86 |
+| 1 × 256² | Vector | 250 | 185.75497 | 27.678% | 0.096% | 523.39 / 387.46 |
+| 1 × 256² | Scalar | 250 | 275.65771 | 41.074% | 0.081% | 342.87 / 314.93 |
+
+All 14 paired size runs matched on the full objective sequences and final filter and code hashes. The complete 250-step runs also reproduced all earlier 3- and 100-step sequences of objectives and norms. These checks include the one-crop scalar case where loss rose twice. The sizes together used 3,482.55 process CPU seconds, including the short runs and references. The [verifier](proposal/code/verify.py) checks all 544 archived training runs, 379 held-out fits and 23 altered cases. The full 40 × 256 × 256 experiment remains untested. The [four MIR photographs](https://github.com/BobPXX/Lensless_Imaging_Transformer/tree/30051fcae207fc006c29528c380ef1ef61cde136/results/on-screen/originals) are pinned archive copies that could not be checked against the original dataset ZIP. Repeated crops from those files are dependent.
 
 ## Sensitivity grid
 

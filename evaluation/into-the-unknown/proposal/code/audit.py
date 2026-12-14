@@ -92,8 +92,10 @@ def required(*, repair=True):
         for n in (100,250):
             suffix,source = ("","examples") if n==100 else ("-mir-250","mir")
             yield "mix-"+layout+suffix, layout,345,2,32,8,n,source
-        for n in (3,100):
+        for n in (3,100,250):
             yield f"size-many-{layout}-{n}", layout,345,40,32,64,n,"mir"
+            yield f"size-single-{layout}-{n}", layout,345,1,256,64,n,"mir"
+        yield f"size-wide-{layout}-500", layout,345,4,64,64,500,"mir"
         for seed in (3209,8263):
             yield f"pairs/{layout}-{seed}", layout,seed,2,32,8,250,"mir"
         yield f"pairs/exchange-{layout}-3209", layout,3209,2,32,8,250,"mir"
