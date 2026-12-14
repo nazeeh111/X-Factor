@@ -29,6 +29,8 @@ jobs:
           python3 -B -S evaluation/confirmation/replay.py --solvers
       - name: Check the image archive, allocation controls and all 48 held-out panels
         run: python3 -B -S evaluation/into-the-unknown/proposal/code/verify.py
+      - name: Prove allocation bounds on all 16320 source products using exact arithmetic
+        run: python3 -IBS evaluation/into-the-unknown/allocation-review/replay.py
       - name: Test the publication-transfer desk on invented inputs
         run: |
           python3 -B -S evaluation/paper-transfer/controls.py

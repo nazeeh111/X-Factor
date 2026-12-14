@@ -1,0 +1,28 @@
+{
+  "seed": 20261214,
+  "cases": 58,
+  "active": 50,
+  "max_abs_gap": 1.3322676295501878e-15,
+  "max_inverse_violation": 1.1102230246251565e-15,
+  "rational_cases": 20,
+  "uniform_restriction_lower_bounds": {
+    "3": 1.6424872407156992,
+    "10": 5.1252420262683005,
+    "100": 72.41970456973083,
+    "1000": 954.4711705824369,
+    "100000": 99951.03725243958
+  },
+  "scope_counterexamples": {
+    "identity_before_after_mixing": [
+      1.857142857142857,
+      1.0
+    ],
+    "separate_group_means": [
+      1.0,
+      1.0
+    ],
+    "pooled_inverse": 1.8,
+    "nonunique_cost": 0.14583333333333304
+  },
+  "cpu_s": 1.714001
+}

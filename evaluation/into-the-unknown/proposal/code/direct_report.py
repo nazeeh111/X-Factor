@@ -26,6 +26,7 @@ def raw_array(file,name,shape,kind="<f8"):
         entry=z.getinfo(name+".npy")
         size=math.prod(shape)*(8 if kind=="<f8" else 16)
         need(size < entry.file_size <= size+4096, "Wrong array size")
+        need(z.namelist().count(name+".npy")==1, "Duplicate array")
         raw=z.read(entry)
     need(raw[:8]==b"\x93NUMPY\x01\x00","Array format")
     end=10+int.from_bytes(raw[8:10],"little")
@@ -60,6 +61,16 @@ def synthetic(value):
             need(abs(r["transport"]-r["column"])<=1e-10,"Orthogonal slack")
     return dict(random=len(trials),commuting=len(extra),exact=value["exact"],
                 cpu_s=value["cpu_s"],wall_s=value["wall_s"])
+
+
+def sources(folder):
+    """Check each recaptured block against its earlier, separately recorded digest."""
+    binary=raw_array(folder/"coefficients.npz","rows",(30,32,17,3,8),"<c16")
+    width=32*17*3*8*16
+    hashes=[sha256(binary[i:i+width]).hexdigest() for i in range(0,len(binary),width)]
+    need(hashes==[p["code"] for run in read(folder/"data.json") for p in run["probes"]],
+         "Different coefficient maps")
+    return len(hashes)
 
 
 def summarize(folder,data):

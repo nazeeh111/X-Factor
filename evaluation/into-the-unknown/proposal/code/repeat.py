@@ -91,7 +91,7 @@ def directed():
     from direct_verify import verify
     from experiment import log_json
     folder=LOGS/"directed"
-    subprocess.run([sys.executable,"-B",CODE/"direct_data.py",folder],check=True)
+    subprocess.run([sys.executable,"-B",CODE/"direct_data.py",folder,"--rows"],check=True)
     subprocess.run([sys.executable,"-B",CODE/"direct_runs.py",folder,folder/"results"],check=True)
     log_json(folder/"check_directed.json.gz",run())
     output=folder/"results/check.json"

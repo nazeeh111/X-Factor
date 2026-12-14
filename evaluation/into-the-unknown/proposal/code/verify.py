@@ -227,6 +227,9 @@ def compare_replay(folder, data):
             lines = (src/"results/design.jsonl").read_bytes().splitlines()
             return without_timing([json.loads(line) for line in lines])
         need(measurements(before) == measurements(after), "Different directed optimum")
+        if (after/"coefficients.npz").exists():
+            direct_report.sources(after)
+            controls_found.append("directed/coefficients.npz")
         controls_found.append("directed")
     need(cases or controls_found, "No solver runs or controls to compare")
     for name, fresh in validate(folder,cases).items():
@@ -320,6 +323,7 @@ def report(data):
     need(max(cyclic) < 1e-10, "Whole-channel cycle")
     return dict(archive=count(data), controls=controls(), invalid_cases_rejected=check_rejections(data),
                 two_row=paired_report.checks(data),
+                source_blocks=direct_report.sources(DEFAULT/"directed"),
                 directed=direct_report.summarize(DEFAULT/"directed",data),
                 directed_training=fit_report.report(DEFAULT,data,same_trace),
                 max_reference_error=max(reference),

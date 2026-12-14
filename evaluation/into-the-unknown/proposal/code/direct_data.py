@@ -1,4 +1,4 @@
-"""Repeat registered color trajectories, retaining only Gram matrices for local design."""
+"""Repeat registered color trajectories, saving Gram matrices and optional source coefficients."""
 import argparse
 import json
 from pathlib import Path
@@ -19,12 +19,14 @@ class Measured(Update):
             for group in self.group:
                 code=np.take(x,group,axis=3)[:,:,0]
                 # No pixel arrays or entire training trajectory in the released fixture.
+                if self.retained is not None:
+                    self.retained.append(code.copy())
                 gram=code@code.swapaxes(-1,-2).conj()
                 self.record.append((self.step, list(group), digest(code), gram))
         yield from super().partition(x)
 
 
-def observe(folder, seed):
+def observe(folder, seed, retained=None):
     begin=perf_counter(),process_time()
     label=f"envelopes/channels-{seed}"
     source=read(folder/label/"records.json.gz")
@@ -34,6 +36,7 @@ def observe(folder, seed):
     need(meta==source["data"],"Input mismatch")
     solver=Measured(d0,s,LOSS[method],2.2)
     solver.record=[]
+    solver.retained=retained
     sparse=coder(initial(d0,s.shape[:2]).reshape(d0.shape),s,3.,0.)
     for step in range(1,251):
         sparse.solve()
@@ -58,14 +61,22 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output",type=Path)
     parser.add_argument("--logs",type=Path,default=DEFAULT)
+    parser.add_argument("--rows",action="store_true",help="Also save the exact floating-point rows before rounding Gram products")
     args=parser.parse_args()
     args.output.mkdir()
     meta=[]
     arrays=[]
+    retained=[] if args.rows else None
     for seed in (345,2217,6102):
-        info,matrices=observe(args.logs,seed)
+        info,matrices=observe(args.logs,seed,retained)
         meta.append(info)
         arrays.extend(matrices)
         print(seed,len(matrices),info["cpu_s"],flush=True)
     np.savez_compressed(args.output/"grams.npz",grams=np.stack(arrays))
+    if retained is not None:
+        rows=np.stack(retained)
+        need(rows.shape==(30,32,17,3,8) and rows.dtype==np.complex128,"Unexpected rows")
+        need(all(rec["code"]==digest(row) for rec,row in
+                 zip((r for t in meta for r in t["probes"]),rows,strict=True)),"Source digest")
+        np.savez_compressed(args.output/"coefficients.npz",rows=rows)
     (args.output/"data.json").write_text(json.dumps(meta,indent=2,sort_keys=True)+"\n")
