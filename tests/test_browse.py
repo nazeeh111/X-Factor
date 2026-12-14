@@ -93,6 +93,21 @@ class Browse(unittest.TestCase):
         self.data.write_text("drift")
         self.assertEqual(self.browse(query="62", literal=True)["matches"], 0)
 
+    def test_exact_search_checks_only_potential_matches(self):
+        self.save()
+        calls = []
+        def count(peer, n):
+            calls.append(n)
+            return xfactor.attempt_receipt(peer, n)
+        def search():
+            peers = xfactor.peer_records(self.reader, self.state, local_only=True)
+            return findings.browse(peers, count, query="Cold 62", literal=True)
+        self.assertEqual(search()["matches"], 1)
+        self.assertEqual(calls, [1])
+        self.data.write_text("revised")
+        self.assertEqual(search()["matches"], 0)
+        self.assertEqual(calls, [1, 1])
+
     def test_find_is_paged_and_obeys_memory_settings(self):
         for i in range(9):
             self.add(f"Repeated result {i}.")

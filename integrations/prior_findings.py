@@ -591,7 +591,7 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
     return leads
 
 
-def current_records(peers, receipt):
+def current_records(peers, receipt, required=None):
     """Only active, locally registered certificates. Rebuild on every read."""
     for path, peer in peers:
         if peer.get("_external_knowledge"):
@@ -602,13 +602,6 @@ def current_records(peers, receipt):
                 if ("tool_call" in response or response.get("certificate") is None
                         or user_context.affects(peer, number)
                         or not registered(check, peer["config"], response)):
-                    continue
-                try:
-                    current = receipt(peer, number)
-                except (ValueError, OSError, RecursionError):
-                    continue
-                if (current["evidence_status"] != "current" or current["effective_check"] != scientific(check)
-                        or current.get("recheck") != recheck):
                     continue
                 kind = None
                 if check["status"] == "unresolved":
@@ -624,6 +617,16 @@ def current_records(peers, receipt):
                     lead["evidence"]["detail"] = NOTICES[kind]
                 if recheck is not None:
                     lead["recheck"] = recheck
+                # Matching can remove a row, but only a fresh receipt can admit it.
+                if required and not contains_words(lead, required):
+                    continue
+                try:
+                    current = receipt(peer, number)
+                except (ValueError, OSError, RecursionError):
+                    continue
+                if (current["evidence_status"] != "current" or current["effective_check"] != scientific(check)
+                        or current.get("recheck") != recheck):
+                    continue
                 if recheck is not None or kind:
                     lead["request_id"] = current["request_id"]
                 # A choice from an old listing cannot silently refer to a different
@@ -681,14 +684,12 @@ def browse(peers, receipt, *, query="", page=1, pick=None, literal=False):
     limit = observations.CATALOG_ENTRIES if query else 24
     first = (page - 1) * limit
     matches, selected = [], {}
-    for ref, lead, claim in current_records(peers, receipt):
+    for ref, lead, claim in current_records(peers, receipt, required if literal else None):
         if pick is not None:
             if ref in pick:
                 if ref in selected:
                     raise ValueError("Ambiguous reference, refresh the listing")
                 selected[ref] = lead
-            continue
-        if literal and not contains_words(lead, required):
             continue
         evidence = lead["evidence"]
         row = dict(ref=ref, attempt=lead["attempt"], kind=lead.get("kind", evidence["historical_status"]),
