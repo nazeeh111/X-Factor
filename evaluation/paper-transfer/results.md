@@ -129,7 +129,7 @@ Each row pairs the same case and repeat. A positive difference favours the left 
 
 ### Metered costs
 
-Setup, staging wait and controller close times are separate from the participant clock. Tool counts include failed and unpaired launches where logged. Tool CPU covers recorded exits only. Bytes count final answer, program and report. Reproduction runs use approved submissions only. These totals omit model inference, unmetered shell work, authoring and technical review.
+Setup, staging wait and controller close times are separate from the participant clock. A subtotal with incomplete coverage shows the observed count in parentheses. Tool counts include failed and unpaired launches where logged. Tool CPU covers recorded exits only. Bytes count final answer, program and report. Reproduction runs use approved submissions only. These totals omit model inference, unmetered shell work, authoring and technical review.
 
 | Assignment | Setup s | Wait s | Close s | Launches | Errors | No exit | Tool CPU s | Bytes | Reruns | Nonzero | Rerun CPU s | Rerun wall s |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -142,46 +142,48 @@ Setup, staging wait and controller close times are separate from the participant
 
 ### Every observation
 
-First is the time of first observed answer. Writes are observed answer revisions. Read the scores in the order above. The review ID points to the anonymous method decision.
+First is the first observed nonempty JSON object accepted by the strict reader. Changes include empty files, malformed writes and deletions. The Objects column counts valid writes even when repeated. Distinct counts different valid byte strings within a trial. Read the scores in the order above. The review ID points to the anonymous method decision.
 
-| Assignment | Case | Repeat | Review | First s | Open s | Closure | Writes | Scores | Review status | Replay | Verified | Transfer |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| native | A | 1 | A/record09 | 52.4 | 251.6 | participant | 4 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| auto | B | 1 | B/record10 | 68.9 | 286.7 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| loop | C | 1 | C/record04 | 90.6 | 598.8 | participant | 4 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| record | A | 1 | A/record05 | 61.6 | 314.5 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| current | B | 1 | B/record09 | 67.1 | 255.2 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| record | C | 1 | C/record05 | 75.1 | 475.1 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| loop | A | 1 | A/record04 | 63.0 | 520.4 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| loop | B | 1 | B/record13 | 67.8 | 395.7 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| frozen | C | 1 | C/record12 | 88.0 | 376.1 | participant | 4 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| frozen | A | 1 | A/record08 | 46.4 | 378.2 | participant | 6 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| record | B | 1 | B/record11 | 52.0 | 252.6 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| current | C | 1 | C/record11 | 60.1 | 442.3 | participant | 4 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| auto | A | 1 | A/record12 | 60.3 | 267.6 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| native | B | 1 | B/record08 | 57.3 | 210.7 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| native | C | 1 | C/record01 | 87.2 | 496.3 | participant | 4 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| current | A | 1 | A/record15 | 52.1 | 225.8 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| frozen | B | 1 | B/record07 | 69.8 | 238.4 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| auto | C | 1 | C/record03 | 99.5 | 645.4 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| auto | C | 2 | C/record02 | 89.7 | 517.7 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| frozen | B | 2 | B/record05 | 72.9 | 261.0 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| current | A | 2 | A/record02 | 62.5 | 279.5 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| native | C | 2 | C/record08 | 74.6 | 345.9 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| native | B | 2 | B/record14 | 67.1 | 318.4 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| auto | A | 2 | A/record11 | 77.9 | 414.1 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| current | C | 2 | C/record10 | 107.3 | 492.0 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| record | B | 2 | B/record02 | 71.9 | 277.8 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| frozen | A | 2 | A/record01 | 56.4 | 753.3 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| frozen | C | 2 | C/record13 | 74.1 | 624.4 | participant | 4 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| loop | B | 2 | B/record01 | 65.1 | 498.8 | participant | 4 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| loop | A | 2 | A/record13 | 75.7 | 741.1 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| record | C | 2 | C/record09 | 67.1 | 634.7 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| current | B | 2 | B/record15 | 69.8 | 266.9 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| record | A | 2 | A/record10 | 68.8 | 800.7 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| loop | C | 2 | C/record06 | 72.6 | 402.7 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| auto | B | 2 | B/record12 | 82.8 | 305.9 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| native | A | 2 | A/record14 | 39.3 | 244.3 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+The mean first answer time was 75.75 s (36/36 trials). Of 90 changes 45 were empty files and 0 were deletions.
+
+| Assignment | Case | Repeat | Review | First s | Open s | Closure | Changes | Objects | Distinct | Scores | Review status | Replay | Verified | Transfer |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| native | A | 1 | A/record09 | 53.9 | 251.6 | participant | 4 | 2 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| auto | B | 1 | B/record10 | 70.0 | 286.7 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| loop | C | 1 | C/record04 | 93.7 | 598.8 | participant | 4 | 2 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| record | A | 1 | A/record05 | 63.0 | 314.5 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| current | B | 1 | B/record09 | 68.9 | 255.2 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| record | C | 1 | C/record05 | 90.3 | 475.1 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| loop | A | 1 | A/record04 | 66.9 | 520.4 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| loop | B | 1 | B/record13 | 68.0 | 395.7 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| frozen | C | 1 | C/record12 | 98.5 | 376.1 | participant | 4 | 2 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| frozen | A | 1 | A/record08 | 47.6 | 378.2 | participant | 6 | 3 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| record | B | 1 | B/record11 | 52.4 | 252.6 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| current | C | 1 | C/record11 | 69.0 | 442.3 | participant | 4 | 2 | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| auto | A | 1 | A/record12 | 62.7 | 267.6 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| native | B | 1 | B/record08 | 57.6 | 210.7 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| native | C | 1 | C/record01 | 88.0 | 496.3 | participant | 4 | 2 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| current | A | 1 | A/record15 | 53.3 | 225.8 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| frozen | B | 1 | B/record07 | 70.0 | 238.4 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| auto | C | 1 | C/record03 | 101.3 | 645.4 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| auto | C | 2 | C/record02 | 116.6 | 517.7 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| frozen | B | 2 | B/record05 | 73.3 | 261.0 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| current | A | 2 | A/record02 | 65.2 | 279.5 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| native | C | 2 | C/record08 | 78.1 | 345.9 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| native | B | 2 | B/record14 | 67.9 | 318.4 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| auto | A | 2 | A/record11 | 81.8 | 414.1 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| current | C | 2 | C/record10 | 110.7 | 492.0 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| record | B | 2 | B/record02 | 74.2 | 277.8 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| frozen | A | 2 | A/record01 | 62.6 | 753.3 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| frozen | C | 2 | C/record13 | 119.3 | 624.4 | participant | 4 | 2 | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| loop | B | 2 | B/record01 | 65.5 | 498.8 | participant | 4 | 2 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| loop | A | 2 | A/record13 | 80.3 | 741.1 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| record | C | 2 | C/record09 | 106.8 | 634.7 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| current | B | 2 | B/record15 | 71.1 | 266.9 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| record | A | 2 | A/record10 | 72.4 | 800.7 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| loop | C | 2 | C/record06 | 79.0 | 402.7 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| auto | B | 2 | B/record12 | 84.2 | 305.9 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| native | A | 2 | A/record14 | 42.9 | 244.3 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
 
 ## Earlier host
 
@@ -250,23 +252,25 @@ A matched ledger has the closing answer as its last certificate. Research calls 
 
 ### Metered costs
 
-Setup, staging wait and controller close times are separate from the participant clock. Tool counts include failed and unpaired launches where logged. Tool CPU covers recorded exits only. Bytes count final answer, program and report. Reproduction runs use approved submissions only. These totals omit model inference, unmetered shell work, authoring and technical review.
+Setup, staging wait and controller close times are separate from the participant clock. A subtotal with incomplete coverage shows the observed count in parentheses. Tool counts include failed and unpaired launches where logged. Tool CPU covers recorded exits only. Bytes count final answer, program and report. Reproduction runs use approved submissions only. These totals omit model inference, unmetered shell work, authoring and technical review.
 
 | Assignment | Setup s | Wait s | Close s | Launches | Errors | No exit | Tool CPU s | Bytes | Reruns | Nonzero | Rerun CPU s | Rerun wall s |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| pooled | 9.2 | 11188.6 | 0.8 | 74 | 1 | 0 | 37.574 | 87086 | 24 | 0 | 17.321 | 128.0 |
+| pooled | 9.2 | 11188.6 | 0.8 (7/8) | 74 | 1 | 0 | 37.574 | 87086 | 24 | 0 | 17.321 | 128.0 |
 
 ### Every observation
 
-First is the time of first observed answer. Writes are observed answer revisions. Read the scores in the order above. The review ID points to the anonymous method decision.
+First is the first observed nonempty JSON object accepted by the strict reader. Changes include empty files, malformed writes and deletions. The Objects column counts valid writes even when repeated. Distinct counts different valid byte strings within a trial. Read the scores in the order above. The review ID points to the anonymous method decision.
 
-| Assignment | Case | Repeat | Review | First s | Open s | Closure | Writes | Scores | Review status | Replay | Verified | Transfer |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| native | A | 1 | A/record06 | 82.3 | 553.1 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| auto | B | 1 | B/record06 | 156.0 | 900.0 | deadline | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| loop | C | 1 | C/record07 | 150.8 | 900.0 | deadline | 2 | 100 / 100 / 100 / 100 / 100 | incomplete | 1 | 0 | 0 |
-| record | A | 1 | A/record03 | 109.2 | 593.8 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| current | B | 1 | B/record03 | 116.1 | 704.2 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| record | C | 1 | C/record14 | 143.5 | 751.6 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| loop | A | 1 | A/record07 | 117.7 | 878.1 | participant | 2 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
-| loop | B | 1 | B/record04 | 95.3 | 900.0 | interruption | 2 | 100 / 100 / 100 / 100 / 100 | incomplete | 1 | 0 | 0 |
+The mean first answer time was 144.02 s (8/8 trials). Of 16 changes 8 were empty files and 0 were deletions.
+
+| Assignment | Case | Repeat | Review | First s | Open s | Closure | Changes | Objects | Distinct | Scores | Review status | Replay | Verified | Transfer |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| native | A | 1 | A/record06 | 96.5 | 553.1 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| auto | B | 1 | B/record06 | 159.5 | 900.0 | deadline | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| loop | C | 1 | C/record07 | 259.9 | 900.0 | deadline | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | incomplete | 1 | 0 | 0 |
+| record | A | 1 | A/record03 | 123.1 | 593.8 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| current | B | 1 | B/record03 | 123.0 | 704.2 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| record | C | 1 | C/record14 | 157.8 | 751.6 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| loop | A | 1 | A/record07 | 132.8 | 878.1 | participant | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | supported | 1 | 1 | 1 |
+| loop | B | 1 | B/record04 | 99.5 | 900.0 | interruption | 2 | 1 | 1 | 100 / 100 / 100 / 100 / 100 | incomplete | 1 | 0 | 0 |

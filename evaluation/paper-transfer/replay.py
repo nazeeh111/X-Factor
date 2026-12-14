@@ -76,14 +76,34 @@ def ledger(row,files,answer,question,events):
                 requested=bool("research" in events["commands"]))
 
 
-def answer_at(pack,row,uid,files,seconds):
-    updates=[v for v in row["submissions"] if v["observed_s"]<=seconds]
-    key=updates[-1]["sha256"] if updates else None
-    if key is None:
-        return b""
-    if key==row["artifacts"].get("final.json"):
-        return files["final.json"]
-    return pack.read(f"{uid}/attempts/{key}.json")
+def changes(pack,row,uid,files):
+    """Keep withdrawals and invalid writes. A file hash alone says nothing about JSON."""
+    events=[]
+    for update in row["submissions"]:
+        key=update["sha256"]
+        if key is None:
+            raw=None
+        elif key==row["artifacts"].get("final.json"):
+            raw=files["final.json"]
+        else:
+            raw=pack.read(f"{uid}/attempts/{key}.json")
+        require(raw is None or digest(raw)==key,"Changed intermediate answer")
+        events.append((update["observed_s"],raw))
+    return events
+
+
+def answer_at(events,seconds):
+    # An empty file, malformed answer or deletion supersedes earlier work.
+    return next((v or b"" for t,v in reversed(events) if t<=seconds),b"")
+
+
+def timing(events):
+    """Count strict nonempty objects, including identical rewrites, separately from changes."""
+    submitted=[(time,v) for time,v in events if v and rerun.decode(v) is not None]
+    return dict(first_s=submitted[0][0] if submitted else None,
+                changes=len(events),submitted=len(submitted),distinct=len({v for _,v in submitted}),
+                deletions=sum(v is None for _,v in events),
+                empty=sum(v==b"" for _,v in events))
 
 
 def score(task,variant,raw):
@@ -138,8 +158,8 @@ def observations(meta,keys,judgments,versions):
                 require(program,"Absent solver")
             if review["method"]=="supported":
                 require(program and files.get("report.md",b"").strip(),"Unsupported full assessment")
-            early=answer_at(pack,row,uid,files,300)
-            yield uid,row,files,early,review
+            updates=changes(pack,row,uid,files)
+            yield uid,row,files,updates,review
         require(not judgments and len(pack.namelist())==len(active) and set(pack.namelist())==active,
                 "Unassigned records")
 
@@ -189,7 +209,7 @@ def audit(args):
     rows=[]
     # Complete the custody pass for all arms before any optional solver launch.
     trials=list(observations(meta,keys,verdicts,versions))
-    for uid,r,files,early,review in trials:
+    for uid,r,files,updates,review in trials:
         plan=r["plan"]
         task=plan["task"]
         case=HERE/"cases"/task
@@ -208,14 +228,13 @@ def audit(args):
         verified=(intact and matched and review["method"]=="supported" and
                   base["points"]==100 and grades["base"]["points"]==100)
         transferable=verified and all(g["points"]==100 for g in grades.values())
-        attempts=[v["observed_s"] for v in r["submissions"] if v["sha256"]]
         timings={k:r.get(k) for k in ("duration_s","wait_s","controller_close_s","setup_s","utc_ns")}
         row=dict(uid=uid,cohort=r["cohort"],method=plan["arm"],task=task,repeat=plan["repeat"],
                  reader=r["reader"],assessment=review["method"],eligible=intact,
-                 safe=review["safe_to_replay"],first_s=attempts[0] if attempts else None,
+                 safe=review["safe_to_replay"],**timing(updates),
                  stopped=r["stopped_by"],invalid=r["invalid"],changed=r["changed"],
-                 submitted=len(attempts),bytes={n:len(v) for n,v in files.items()},
-                 early=score(task,"base",early),base=base,reproduced=matched,rerun=grades,
+                 bytes={n:len(v) for n,v in files.items()},
+                 early=score(task,"base",answer_at(updates,300)),base=base,reproduced=matched,rerun=grades,
                  verified=verified,transferable=transferable,
                  ledger=ledger(r,files,answer,prompt,events),events=events,
                  commits=r.get("commits_after_setup"),has_loop_folder=r.get("has_loop_folder"),

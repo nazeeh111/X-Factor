@@ -44,11 +44,16 @@ jobs:
           S=evaluation/paper-transfer
           python3 -IBS "$S/methods.py" --compute
           python3 -IBS "$S/rerun.py"
+          python3 -IBS "$S/timing_controls.py"
           python3 -IBS "$S/replay.py" --rows "$RUNNER_TEMP/paper-rows.json"
           python3 -IBS "$S/tables.py" "$RUNNER_TEMP/paper-rows.json" --check "$S/results.md"
           python3 -IBS "$S/replay.py" --measure "$RUNNER_TEMP/linux-replay.jsonl"
           python3 -IBS "$S/tails.py"
           python3 -IBS "$S/compare_platform.py" "$RUNNER_TEMP/linux-replay.jsonl" --reference "$S/ubuntu-24.04.json"
+      - name: Capture the validated numerical replay for the permanent review archive
+        run: |
+          sha256sum "$RUNNER_TEMP/linux-replay.jsonl"
+          gzip -nc9 "$RUNNER_TEMP/linux-replay.jsonl" | base64 -w 400 | sed 's/^/MEASUREMENT /'
       - name: Recheck the one-step submission controls
         run: |
           python3 -B -S evaluation/record-cost/score.py

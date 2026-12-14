@@ -89,7 +89,8 @@ def resources(rows):
     checks=[v for r in rows for v in r["checks"].values()]
     def total(field):
         values=[r[field] for r in rows if r[field] is not None]
-        return seconds(sum(values) if values else None)
+        shown=seconds(sum(values) if values else None)
+        return shown if len(values)==len(rows) else f"{shown} ({len(values)}/{len(rows)})"
     return (total("setup_s"),total("wait_s"),total("controller_close_s"),
             sum(e["tool_invocations"] for e in events),sum(e["failed_calls"] for e in events),
             sum(e["unmatched_starts"] for e in events),f'{sum(e["tool_cpu_s"] or 0 for e in events):.3f}',
@@ -102,7 +103,7 @@ def details(r):
     label=r["method"]
     name=f"{r['task']}/{r['reader']}"
     return (label,r["task"],r["repeat"],name,seconds(r["first_s"]),seconds(r["duration_s"]),
-            r["stopped"],r["submitted"]," / ".join(str(t["points"]) for t in endpoints(r)),
+            r["stopped"],r["changes"],r["submitted"],r["distinct"]," / ".join(str(t["points"]) for t in endpoints(r)),
             r["assessment"],int(r["reproduced"]),int(r["verified"]),int(r["transferable"]))
 
 
@@ -141,6 +142,12 @@ def audit(rows):
         require((r["cohort"],r["method"],r["task"],r["repeat"],r["uid"])==
                 (group,p["arm"],p["task"],p["repeat"],group+"-"+p["id"]),"Schedule mismatch")
         require(p["seconds"]==900 and 0<=r["duration_s"]<=900,"Time mismatch")
+        require(all(type(r[k]) is int and r[k]>=0 for k in
+                    ("submitted","changes","deletions","empty","distinct")) and
+                r["changes"]>=r["submitted"]+r["deletions"]+r["empty"] and
+                r["distinct"]<=r["submitted"] and bool(r["distinct"])==bool(r["submitted"]) and
+                (0<=r["first_s"]<=r["duration_s"]+1e-6 if r["submitted"] else r["first_s"] is None),
+                "Observation summary")
         valid=(r["eligible"] and r["safe"] and r["reproduced"] and r["assessment"]=="supported"
                and r["base"]["points"]==100 and r["rerun"]["base"]["points"]==100)
         complete=valid and all(r["rerun"][k]["points"]==100 for k in ("correction","stress"))
@@ -208,15 +215,24 @@ def render(rows):
             table(out,["Left","Right","Metric","Difference","Wins","Ties","Losses","Omit A","Omit B","Omit C"],paired(arms))
         out.extend(["### Metered costs","",
                     "Setup, staging wait and controller close times are separate from the participant clock. "
+                    "A subtotal with incomplete coverage shows the observed count in parentheses. "
                     "Tool counts include failed and unpaired launches where logged. Tool CPU covers recorded exits only. "
                     "Bytes count final answer, program and report. Reproduction runs use approved submissions only. "
                     "These totals omit model inference, unmetered shell work, authoring and technical review.",""])
         table(out,["Assignment","Setup s","Wait s","Close s","Launches","Errors","No exit","Tool CPU s",
                    "Bytes","Reruns","Nonzero","Rerun CPU s","Rerun wall s"],compare(resources))
         out.extend(["### Every observation","",
-                    "First is the time of first observed answer. Writes are observed answer revisions. "
+                    "First is the first observed nonempty JSON object accepted by the strict reader. "
+                    "Changes include empty files, malformed writes and deletions. The Objects column counts valid writes "
+                    "even when repeated. Distinct counts different valid byte strings within a trial. "
                     "Read the scores in the order above. The review ID points to the anonymous method decision.",""])
-        table(out,["Assignment","Case","Repeat","Review","First s","Open s","Closure","Writes","Scores",
+        first=[r["first_s"] for r in group if r["first_s"] is not None]
+        if first:
+            out.extend([f"The mean first answer time was {sum(first)/len(first):.2f} s "
+                        f"({len(first)}/{len(group)} trials). Of {sum(r['changes'] for r in group)} changes "
+                        f"{sum(r['empty'] for r in group)} were empty files and "
+                        f"{sum(r['deletions'] for r in group)} were deletions.",""])
+        table(out,["Assignment","Case","Repeat","Review","First s","Open s","Closure","Changes","Objects","Distinct","Scores",
                    "Review status","Replay","Verified","Transfer"],map(details,group))
     return "\n".join(out)
 
