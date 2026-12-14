@@ -203,7 +203,8 @@ def render(rows):
               component_counts(group))
         out.extend(["### Recorded workflow use","",
                     "A matched ledger has the closing answer as its last certificate. Research calls count "
-                    "successful metered launches. Commits count local AutoResearch commits after setup. "
+                    "successful metered launches. Commits are supplemental counts of local AutoResearch commits "
+                    "after setup. The original receipts cover neither those counts nor the Git histories. "
                     "These signals cannot establish which instructions an investigator read.",""])
         table(out,["Assignment","Trials","Ledgers","Research calls","Matched","One-step records","Commits"],
               procedure(group))
@@ -214,12 +215,13 @@ def render(rows):
                         "There are three case clusters with two observations per arm per case.",""])
             table(out,["Left","Right","Metric","Difference","Wins","Ties","Losses","Omit A","Omit B","Omit C"],paired(arms))
         out.extend(["### Metered costs","",
-                    "Setup, staging wait and controller close times are separate from the participant clock. "
+                    "Setup, recorded controller wait and close times are separate from the participant clock. "
+                    "For the one desk staged before recovery the wait covers only the resumed controller. "
                     "A subtotal with incomplete coverage shows the observed count in parentheses. "
                     "Tool counts include failed and unpaired launches where logged. Tool CPU covers recorded exits only. "
                     "Bytes count final answer, program and report. Reproduction runs use approved submissions only. "
                     "These totals omit model inference, unmetered shell work, authoring and technical review.",""])
-        table(out,["Assignment","Setup s","Wait s","Close s","Launches","Errors","No exit","Tool CPU s",
+        table(out,["Assignment","Setup s","Logged wait s","Close s","Launches","Errors","No exit","Tool CPU s",
                    "Bytes","Reruns","Nonzero","Rerun CPU s","Rerun wall s"],compare(resources))
         out.extend(["### Every observation","",
                     "First is the first observed nonempty JSON object accepted by the strict reader. "

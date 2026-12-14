@@ -56,6 +56,13 @@ For a full re-execution, inspect the submissions first. Run `python3 -IBS "$S/re
 
 The [release digests](release.json) bind the anonymized archive, observations, decisions and reruns. Original receipt digests are reconstructed before scoring with the original hash of each state file. In saved state files, the local desk path alone was replaced by `<desk>`. Original raw controller hashes are retained as provenance. The review scripts assume the original folder layout, which [methods.py](methods.py) creates temporarily without writing submitted program files. The three packet hashes are reproducible without Stack+.
 
+A second integrity review reproduced all 44 receipt digests and the tables. It identified two limits on cost accounting.
+
+* The wait column records time in the controller that opened the desk. For schedule index 8 the [continuation](continuation.md) reused a staged desk. Its 785.4 seconds start when the controller resumes. The 7,146.7 seconds shown for the resumed frozen arm therefore omit an earlier wait of unknown length. Participant time starts at opening.
+* Post-setup Git counts are supplemental metadata. A local check selected each original desk by matching the raw controller digest, then compared the HEAD log with `git rev-list --all --reflog --parents`. Each of the seven AutoResearch repositories had a single setup commit. Counting the distinct later commits gave the same totals as the logs, 14 in the resumed series and two earlier. The public archive omits those histories, so the counts cannot be independently recovered from the released receipts.
+
+Neither measure enters scientific credit or the participant-time rankings.
+
 ### Timing correction
 
 An [independent audit](integrity.md) found that the original [first answer calculation](https://github.com/nazeeh111/X-Factor/blob/f385a5e90c2bb86e6c35269ec7924a8718f56b85/evaluation/paper-transfer/replay.py#L211) counted a file as soon as its hash appeared. All 44 first files were empty. The 106 observed file changes contain 53 empty files and 53 valid writes, of which 46 are distinct by bytes within a trial. The corrected mean times to the first nonempty, strictly decoded JSON object are 75.75 seconds in the resumed cohort and 144.02 in the earlier cohort. They were previously reported implicitly as 69.86 and 121.36 seconds from the individual times. One earlier engineering trial moved from 150.8 to 259.9 seconds.

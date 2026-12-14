@@ -74,7 +74,7 @@ Counts pool the trials within a case. Each row is one rubric component. Missing 
 
 ### Recorded workflow use
 
-A matched ledger has the closing answer as its last certificate. Research calls count successful metered launches. Commits count local AutoResearch commits after setup. These signals cannot establish which instructions an investigator read.
+A matched ledger has the closing answer as its last certificate. Research calls count successful metered launches. Commits are supplemental counts of local AutoResearch commits after setup. The original receipts cover neither those counts nor the Git histories. These signals cannot establish which instructions an investigator read.
 
 | Assignment | Trials | Ledgers | Research calls | Matched | One-step records | Commits |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -129,9 +129,9 @@ Each row pairs the same case and repeat. A positive difference favours the left 
 
 ### Metered costs
 
-Setup, staging wait and controller close times are separate from the participant clock. A subtotal with incomplete coverage shows the observed count in parentheses. Tool counts include failed and unpaired launches where logged. Tool CPU covers recorded exits only. Bytes count final answer, program and report. Reproduction runs use approved submissions only. These totals omit model inference, unmetered shell work, authoring and technical review.
+Setup, recorded controller wait and close times are separate from the participant clock. For the one desk staged before recovery the wait covers only the resumed controller. A subtotal with incomplete coverage shows the observed count in parentheses. Tool counts include failed and unpaired launches where logged. Tool CPU covers recorded exits only. Bytes count final answer, program and report. Reproduction runs use approved submissions only. These totals omit model inference, unmetered shell work, authoring and technical review.
 
-| Assignment | Setup s | Wait s | Close s | Launches | Errors | No exit | Tool CPU s | Bytes | Reruns | Nonzero | Rerun CPU s | Rerun wall s |
+| Assignment | Setup s | Logged wait s | Close s | Launches | Errors | No exit | Tool CPU s | Bytes | Reruns | Nonzero | Rerun CPU s | Rerun wall s |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | native | 0.7 | 6314.6 | 0.0 | 78 | 0 | 0 | 52.590 | 83347 | 18 | 0 | 13.350 | 96.6 |
 | frozen | 5.2 | 7146.7 | 0.2 | 78 | 0 | 0 | 110.652 | 81125 | 18 | 0 | 15.787 | 108.0 |
@@ -240,7 +240,7 @@ Counts pool the trials within a case. Each row is one rubric component. Missing 
 
 ### Recorded workflow use
 
-A matched ledger has the closing answer as its last certificate. Research calls count successful metered launches. Commits count local AutoResearch commits after setup. These signals cannot establish which instructions an investigator read.
+A matched ledger has the closing answer as its last certificate. Research calls count successful metered launches. Commits are supplemental counts of local AutoResearch commits after setup. The original receipts cover neither those counts nor the Git histories. These signals cannot establish which instructions an investigator read.
 
 | Assignment | Trials | Ledgers | Research calls | Matched | One-step records | Commits |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -252,9 +252,9 @@ A matched ledger has the closing answer as its last certificate. Research calls 
 
 ### Metered costs
 
-Setup, staging wait and controller close times are separate from the participant clock. A subtotal with incomplete coverage shows the observed count in parentheses. Tool counts include failed and unpaired launches where logged. Tool CPU covers recorded exits only. Bytes count final answer, program and report. Reproduction runs use approved submissions only. These totals omit model inference, unmetered shell work, authoring and technical review.
+Setup, recorded controller wait and close times are separate from the participant clock. For the one desk staged before recovery the wait covers only the resumed controller. A subtotal with incomplete coverage shows the observed count in parentheses. Tool counts include failed and unpaired launches where logged. Tool CPU covers recorded exits only. Bytes count final answer, program and report. Reproduction runs use approved submissions only. These totals omit model inference, unmetered shell work, authoring and technical review.
 
-| Assignment | Setup s | Wait s | Close s | Launches | Errors | No exit | Tool CPU s | Bytes | Reruns | Nonzero | Rerun CPU s | Rerun wall s |
+| Assignment | Setup s | Logged wait s | Close s | Launches | Errors | No exit | Tool CPU s | Bytes | Reruns | Nonzero | Rerun CPU s | Rerun wall s |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | pooled | 9.2 | 11188.6 | 0.8 (7/8) | 74 | 1 | 0 | 37.574 | 87086 | 24 | 0 | 17.321 | 128.0 |
 
