@@ -58,7 +58,7 @@ def publish(path, obj, *, refresh_budget=False):
     finally:
         Path(f.name).unlink(missing_ok=True)
 
-def request(directory, obj, timeout=None):
+def request(directory, obj, timeout=None, *, cancel_marker=None):
     """Publish once and wait for an atomic reply within the configured deadline."""
     deadline=None if timeout is None else time.monotonic()+timeout
     directory.mkdir(parents=True,exist_ok=True)
@@ -67,6 +67,9 @@ def request(directory, obj, timeout=None):
     path=directory/(stem+".answer.json")
     delay=.01
     while True:
+        if cancel_marker is not None and cancel_marker.is_file():
+            publish(directory/(stem+".cancelled.json"), {"request_id":obj["request_id"]})
+            return None
         if deadline is not None and time.monotonic()>=deadline:
             raise subprocess.TimeoutExpired(["mailbox","request",str(directory)],timeout)
         try:
@@ -85,7 +88,8 @@ def main():
     a.directory.mkdir(parents=True, exist_ok=True)
     if a.mode == "pending":
         for path in sorted(a.directory.glob("*.request.json")):
-            if not path.with_suffix("").with_suffix(".answer.json").exists():
+            if not any(path.with_suffix("").with_suffix(suffix).exists()
+                       for suffix in (".answer.json", ".cancelled.json")):
                 print(path.resolve())
         return
     raw = sys.stdin.buffer.read(LIMIT+1)
@@ -94,6 +98,8 @@ def main():
     obj = json.loads(raw)
     if a.mode == "answer":
         stem = key(obj["request_id"])
+        if (a.directory/(stem+".cancelled.json")).exists():
+            raise ValueError("request cancelled")
         stored, _ = packet_bytes(a.directory/(stem+".request.json"))
         if json.loads(stored)["request_id"] != obj["request_id"]:
             raise ValueError("request identity mismatch")

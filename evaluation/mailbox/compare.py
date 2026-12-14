@@ -14,6 +14,7 @@ import unittest
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 BASE="fa4d58f879067b2b6cc365119ba1319fb23b43f0"
+DIRECT="2b48fc733453f4b984532ec6df2ad133e82cbdb3"
 CASES=("test_resume_after_published_answer","test_resume_while_responder_is_still_working")
 READERS=("process","direct")
 FILES=("research","xfactor.py","integrations/mailbox.py","tests/test_mailbox_config.py")
@@ -63,16 +64,22 @@ def one(engine,case,timeout):
                           code={name:sha256((engine/name).read_bytes()).hexdigest() for name in FILES})))
 
 
-def measure(dest,rounds,timeout):
+def measure(dest,rounds,timeout,current):
     with TemporaryDirectory() as temp,dest.open("x") as out:
-        base=Path(temp).resolve()
-        archive=subprocess.check_output(["git","archive",BASE,"research","xfactor.py","research_policy.py",
-                                         "integrations","catalog","examples/plug-in","tests/test_mailbox_config.py"],cwd=ROOT)
-        subprocess.run(["tar","-xf","-"],input=archive,cwd=base,check=True)
+        def extract(revision):
+            folder=Path(temp).resolve()/revision
+            folder.mkdir()
+            archive=subprocess.check_output(["git","archive",revision,"research","xfactor.py","research_policy.py",
+                                             "integrations","catalog","examples/plug-in","tests/test_mailbox_config.py"],cwd=ROOT)
+            subprocess.run(["tar","-xf","-"],input=archive,cwd=folder,check=True)
+            return folder
+        base=extract(BASE)
+        candidate=ROOT if current else extract(DIRECT)
         # Use the identical test harness and responder settings against each reader.
-        (base/"tests/test_mailbox_config.py").write_bytes((ROOT/"tests/test_mailbox_config.py").read_bytes())
+        test="tests/test_mailbox_config.py"
+        (base/test).write_bytes((candidate/test).read_bytes())
         for i,case,reader in schedule(rounds):
-            engine=base if reader=="process" else ROOT
+            engine=base if reader=="process" else candidate
             payload=subprocess.check_output([sys.executable,"-IBS",__file__,"--worker",case,"--engine",engine,"--timeout",str(timeout)])
             row=dict(json.loads(payload),trial=i,case=case,method=reader)
             print(json.dumps(row,sort_keys=True),file=out,flush=True)
@@ -108,10 +115,13 @@ if __name__=="__main__":
     cli.add_argument("--measure",type=Path)
     cli.add_argument("--rounds",type=int,choices=(1,4),default=4)
     cli.add_argument("--timeout",type=float,choices=(1.5,5.),default=1.5)
+    cli.add_argument("--current",action="store_true",help="Test the working tree against the earlier revision")
     args=cli.parse_args()
+    if args.current and not args.measure:
+        cli.error("--current requires --measure")
     if args.worker:
         one(args.engine,args.worker,args.timeout)
     else:
         if args.measure:
-            measure(args.measure,args.rounds,args.timeout)
+            measure(args.measure,args.rounds,args.timeout,args.current)
         report(args.measure or HERE/("observations.jsonl" if args.timeout==1.5 else "longer.jsonl"),args.timeout)

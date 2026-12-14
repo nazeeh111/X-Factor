@@ -19,7 +19,7 @@ Each timing includes setup, an **intentional** first timeout before any reply, a
 
 ## Replay
 
-Use Python 3.10 or later and a full Git checkout for the version comparison. The first two commands check the archived schedules, settings, paired version hashes and measurements. The other two repeat the live exchange. Logs are exclusive-create files.
+Use Python 3.10 or later and a full Git checkout for the version comparison. The first two commands check the archived schedules, settings, paired version hashes and measurements. The other two repeat the live exchange. The timed direct version is pinned to [2b48fc7](https://github.com/nazeeh111/X-Factor/tree/2b48fc733453f4b984532ec6df2ad133e82cbdb3). Add `--current` to a measurement for a comparison with your working copy. Logs are exclusive-create files.
 
 ```sh
 python3 -IBS evaluation/mailbox/compare.py

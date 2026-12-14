@@ -143,6 +143,38 @@ class MailboxConfig(unittest.TestCase):
         self.assertEqual(before.st_ino,req.stat().st_ino)
         self.assertEqual(before.st_mtime_ns,req.stat().st_mtime_ns)
 
+    def test_cancel_while_waiting_returns_without_consuming_a_reply(self):
+        self.config.write_text(json.dumps(dict(self.settings, timeout=60)))
+        with subprocess.Popen(self.start,cwd=self.project,text=True,stdout=subprocess.PIPE,
+                              stderr=subprocess.PIPE) as process:
+            end=time.monotonic()+20
+            while time.monotonic()<end and process.poll() is None:
+                if list(self.mailbox.glob("*.request.json")):
+                    break
+                time.sleep(.03)
+            try:
+                request,=self.mailbox.glob("*.request.json")
+                old=request.read_bytes()
+                reply=subprocess.run([str(ENGINE/"research"),"--cancel",str(self.run)],
+                                     text=True,capture_output=True,check=True,timeout=15)
+                self.assertIn(json.loads(reply.stdout)["status"],("cancelled","cancellation_requested"))
+                stdout,stderr=process.communicate(timeout=5)
+                self.assertEqual(process.returncode,0,stderr)
+                self.assertEqual(json.loads(stdout)["status"],"cancelled")
+                self.assertEqual(json.loads((self.run/"state.json").read_bytes())["history"],[])
+                self.assertEqual(request.read_bytes(),old)
+                pending = subprocess.check_output([sys.executable,mailbox.__file__,"pending",self.mailbox])
+                self.assertEqual(pending, b"")
+                late = subprocess.run([sys.executable,mailbox.__file__,"answer",self.mailbox],
+                                      input=old,capture_output=True)
+                self.assertNotEqual(late.returncode,0)
+                self.assertIn(b"cancelled",late.stderr)
+                self.assertEqual(list(self.mailbox.glob("*.answer.json")),[])
+            finally:
+                if process.poll() is None:
+                    process.kill()
+                    process.communicate()
+
     def test_existing_model_transport_fails_before_publication(self):
         for name in ("model", "prompt_model"):
             with self.subTest(name=name):

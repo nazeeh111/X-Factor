@@ -132,7 +132,7 @@ class ResearchToolFailure(subprocess.CalledProcessError):
         self.research_failure = note
 
 
-def invoke(state, role, packet, argv=None, *, operation_id=None):
+def invoke(state, role, packet, argv=None, *, operation_id=None, cancel_marker=None):
     cfg = state["config"]
     direct = role == "model" and "prompt_model" in cfg
     argv = cfg["prompt_model" if direct else role] if argv is None else argv
@@ -156,8 +156,12 @@ def invoke(state, role, packet, argv=None, *, operation_id=None):
         from integrations import mailbox
         if len(payload) > LIMIT:
             raise ValueError("mailbox request exceeds 1 MiB")
-        data, size = mailbox.request(Path(argv[3]),packet,timeout=cfg.get("timeout",60))
-        proc = subprocess.CompletedProcess(argv,0)
+        received = mailbox.request(Path(argv[3]), packet, timeout=cfg.get("timeout", 60),
+                                   cancel_marker=cancel_marker)
+        if received is None:
+            return None  # drive checks the cancellation after re-acquiring the lock
+        data, size = received
+        proc = subprocess.CompletedProcess(argv, 0)
     else:
         proc, data, size = adapter_io.exchange(argv, payload, cwd=cwd, env=env,
                                                timeout=cfg.get("timeout", 60), limit=LIMIT + 1)
@@ -2021,7 +2025,7 @@ def drive(root, state, checkpoint, lock):
             failure = None
             try:
                 with accept_context_during_model(root, state, lock):
-                    response = invoke(state, "model", packet)
+                    response = invoke(state, "model", packet, cancel_marker=root / "cancel.request")
             except RejectedModelOutput as exc:
                 failure = exc
             if honour_cancellation(root, state):
