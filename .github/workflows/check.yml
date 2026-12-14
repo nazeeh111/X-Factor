@@ -63,6 +63,7 @@ jobs:
           python3 -B -S "$S/review/probes.py" --strict
           python3 -IBS "$S/confirmation-review/verify.py"
           python3 -B -S "$S/check_grades.py"
+          python3 -IBS "$S/transfer/grade.py"
       - name: Rebuild 12 research runs and compare all 105 questions
         run: |
           S=evaluation/recall
