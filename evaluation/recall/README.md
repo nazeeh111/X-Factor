@@ -10,6 +10,8 @@ A later [component test and corrections](development.md) show which changes help
 
 [A fourth bank](continuity/README.md) exposed severe over-retrieval. After development, the [settings and comparison changes](selection/README.md) returned exactly the requested records on 87 of 216 questions, up from 37. That includes correct abstentions. These figures describe exposed questions.
 
+On [120 fresh questions](continuation/README.md) with similar settings and different wording, the revision found only **4 exact sets**, up from 1. All three gains came from engineering. It returned unrelated records on 29 of 30 empty queries.
+
 ## Confirmation on saved runs
 
 [Protocol](confirmation-protocol.md) · [Frozen readers](confirm-pins.json) · [Case commitment](confirm-holdout.sha256) · [Independent review](confirmation-review/review.md) · [All rankings](native/outcomes.json) · [Time samples](native/cost.json)

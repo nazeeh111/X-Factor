@@ -45,4 +45,4 @@ python3 -IBS "$S/report.py" --repeat /tmp/xf-conditions --check
 
 The reader sequence reverses on the second block and query orders change. We rebuilt all three banks twice. The first shell wrapper exited with a status-variable error after Python wrote the complete 39 records. The second run exited successfully with the same packets, including a separate checkout pass per bank. The two sets of [timings](measurements/) retain both costs. The main table uses the first measurements. CPU per exact set sums the three per-bank CPU medians and divides by the number of exact sets. This includes empty answers and lookup work on errors. On the first [53-question regression](../corpus/README.md) with simulated histories the results were unchanged in three different orders.
 
-The [new registration](../continuation/protocol.md) specifies when an improvement on fresh data would support this choice. No result here measures the benefit to a model actually doing research.
+The [registered follow-up](../continuation/README.md) met its relative criterion, with just 4 exact sets on 120 questions. No result here measures the benefit to a model actually doing research.
