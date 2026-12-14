@@ -84,6 +84,11 @@ def assessment(value):
             if not all(bounded_text(match.get(key)) for key in ("locator", "published_result", "reasoning")):
                 raise ValueError("comparison requires a source locator, published result and reasoning about scope")
             result["comparison"] = {key: match[key] for key in ("source", "locator", "published_result", "relation", "reasoning")}
+            if "assumptions" in match:
+                from integrations.attribution import premise_key
+                if premise_key(match["assumptions"]) is None:
+                    raise ValueError("comparison.assumptions must identify the exact conditions")
+                result["comparison"]["assumptions"] = match["assumptions"]
     return result
 
 
@@ -214,7 +219,8 @@ def describe(state, packet):
             " check whether a relabeling or symmetry gives a known witness. When you find a comparable result,"
             " include comparison with source (1-based index in sources), locator (table, theorem or page),"
             " published_result, relation (implies_candidate, weaker, incomparable or uncertain) and reasoning"
-            " about the assumptions and direction. Credit known consequences."
+            " about the assumptions and direction. For qualified claims copy the checker's exact"
+            " assumptions into comparison.assumptions. Credit known consequences."
         )
     else:
         packet["instructions"] += " Request novelty_review with the exact claim before claiming novelty."

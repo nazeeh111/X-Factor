@@ -129,6 +129,34 @@ class Attribution(unittest.TestCase):
         state["history"][0]["research"]["assessment"]["stale_sources"] = [self.assessment["sources"][0]["url"]]
         self.assertEqual(attribution.for_finding(state,self.check,1)["relation"], "refresh_required")
 
+    def test_verbal_comparison_cannot_cross_experiments_with_identical_statements(self):
+        earlier = deepcopy(self.assessment)
+        conditions = {"path": 1, "unit": "nm"}
+        earlier["prior_bounds"][0].update(assumptions=conditions,
+                                           metric=dict(self.prior["metric"], value=255))
+        claim = dict(self.check, status="conditional", assumptions=conditions)
+        match = dict(source=1, locator="Appendix", published_result="A bound",
+                     relation="implies_candidate", reasoning="Apply the same experiment.")
+        def report(**kw):
+            doc = dict(self.assessment, phase="novelty", candidate="A bound", comparison=dict(match, **kw))
+            doc.pop("prior_bounds")
+            return {"research":{"assessment": research_policy.assessment(doc)}}
+        def relation(**kw):
+            state = {"history":[{"research":{"assessment":earlier}},report(**kw)]}
+            return attribution.for_finding(state, claim, 1)["relation"]
+
+        self.assertEqual(relation(assumptions=conditions), "reported_prior_implication")
+        self.assertEqual(relation(), "candidate_improvement")
+        self.assertEqual(relation(assumptions={"unit":"nm", "path": True}), "candidate_improvement")
+        self.assertEqual(relation(assumptions={"unit":"nm", "path": 2}), "candidate_improvement")
+        with self.assertRaises(ValueError):
+            relation(assumptions={"unit":""})
+
+        for status in ("partial", "verified"):
+            claim["status"] = status
+            self.assertEqual(relation(), "candidate_improvement")
+            self.assertEqual(relation(assumptions=conditions), "reported_prior_implication")
+
     def test_fresh_tie_beats_a_stale_numeric_report_but_no_weaker_bound_can(self):
         stale = dict(self.prior, stale_at_assessment=True)
         same = dict(self.prior, stale_at_assessment=False)

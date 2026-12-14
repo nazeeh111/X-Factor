@@ -354,6 +354,29 @@ class Lineage(unittest.TestCase):
         self.assertEqual(remaining[0]["prior_work"]["baseline"]["assessment_attempt"],2)
         self.assertEqual(remaining[2]["state"],"disputed")
 
+    def test_post_run_qualified_match_needs_the_same_experimental_settings(self):
+        for path in (1, 2):
+            self.submit("a",certificate=dict(status="conditional", assumptions={"path":path}))
+        original = self.call(CLI,"--trace",self.run)
+        statements = [r["statement"] for r in original["findings"]]
+        self.assertEqual(statements[0],statements[1])
+        source = dict(title="Source",url="https://example.org/data",version="1",observation="First path",
+                      accessed_on=date.today().isoformat())
+        check = dict(phase="novelty",candidate=statements[0],scope="First path",sources=[source],
+                     coverage={k:dict(status="checked",detail="read") for k in ("literature","status","overlap")})
+        review = self.d/"review.json"
+        before = self.path.read_bytes(),self.calls.read_bytes()
+        for conditions, hits in [({"path":1},[1]), ({"path":2},[2]), ({"path":True},[]), (None,[])]:
+            match = dict(source=1,locator="Table 1",published_result=statements[0],
+                         relation="implies_candidate",reasoning="Use the matching setting.")
+            if conditions is not None:
+                match["assumptions"] = conditions
+            review.write_text(json.dumps(dict(check,comparison=match)))
+            out = self.call(CLI,"--trace",self.run,"--against",review)
+            self.assertEqual([r["attempt"] for r in out["findings"] if "post_run" in r], hits)
+            self.assertEqual(out["post_run_assessment"]["comparison"], match)
+        self.assertEqual((self.path.read_bytes(),self.calls.read_bytes()),before)
+
     def test_post_run_comparison_leaves_ledger_and_scope_intact(self):
         self.branch()
         review = self.d / "review.json"

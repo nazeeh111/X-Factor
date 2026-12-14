@@ -75,7 +75,8 @@ def search_assessment(record, sources, exact_locators):
         selected = source_references([cited], sources, exact_locators)
         result["model_reported_comparison"] = {
             "source_id": selected[0][0] if selected else None,
-            **{key: comparison[key] for key in ("locator", "published_result", "relation", "reasoning")},
+            **{key: comparison[key] for key in ("locator", "published_result", "relation", "reasoning",
+                                                "assumptions") if key in comparison},
         }
     if source := record.get("objective_source"):
         requested = {key: source[key] for key in ("status", "detail") if key in source}

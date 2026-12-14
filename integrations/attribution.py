@@ -116,6 +116,15 @@ def compare(check, priors, *, post_run=False):
                 baseline=best, signed_gain=str(gain))
 
 
+def applies(check, comparison):
+    """A repeated sentence can describe two incompatible experiments."""
+    settings = check.get("assumptions", [])
+    if check.get("status") == "conditional" and not settings:
+        return False
+    expected = premise_key(settings)
+    return expected is not None and expected == premise_key(comparison.get("assumptions", []))
+
+
 def assessments(state):
     """Read the applicable source assessments once for a complete trace."""
     from integrations import user_context
@@ -146,6 +155,7 @@ def for_finding(state, check, attempt, *, reports=None):
     priors, indexed, pending = reports if reports is not None else assessments(state)
     claim = check.get("verified_claim")
     reviews = indexed.get(claim, []) if isinstance(claim, str) else []
+    reviews = [r for r in reviews if "comparison" not in r or applies(check, r["comparison"])]
     if not priors and not reviews:
         return None
     if user_context.affects(state, attempt):
@@ -219,7 +229,7 @@ def post_run(trace, value):
         # to displace stronger evidence in the original investigation.
         if outcome["relation"] == "candidate_improvement":
             outcome["relation"] = "weaker_reference"
-        if match and row["statement"] == report["candidate"]:
+        if match and row["statement"] == report["candidate"] and applies(row, match):
             outcome["reported_relation"] = match["relation"]
             if match["relation"] == "implies_candidate" and outcome["relation"] in (
                     "no_matching_baseline", "no_numeric_metric", "weaker_reference"):
