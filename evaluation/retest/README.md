@@ -18,9 +18,14 @@ Selective retesting used less CPU in all three pairings against each alternative
 
 This measures reuse by deterministic programs on one dependency pattern. It cannot estimate gains in model reasoning, discovery probability, inference tokens or billed cost. One early development run failed because the storage check expected a fixed attempt number for the corrected premise. The replay now tests the actual statement supplied by the ledger. That development failure is outside the nine measurements.
 
+## When one panel is unavailable
+
+The [outage replay](outage.py) starts with two independently verified histogram counts and a storage estimate conditional on the first count. It removes the first calibration file and changes the second measurement. Retest reports attempt 1 as unavailable and blocks storage. It still checks attempt 2 and rejects the old count. Once the first panel returns with a different file digest, retest checks just attempts 1 and 3. The storage result keeps its condition, the second count stays unresolved and all three remaining research rounds are intact. The original submissions remain unchanged. This additional regression is separate from the timing measurements above.
+
 ## Replay from the repository root
 
 ```sh
+python3 -B -S evaluation/retest/outage.py
 python3 -B -S evaluation/retest/score.py
 python3 -B -S evaluation/retest/compare.py --repeats 3 --output new-retests.jsonl
 python3 -B -S evaluation/retest/score.py new-retests.jsonl
