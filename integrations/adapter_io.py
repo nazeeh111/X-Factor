@@ -1,6 +1,6 @@
 """Exchange a prompt and bounded stdout with a configured POSIX command."""
 
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 import errno
 import os
 import select
@@ -13,7 +13,27 @@ import time
 
 
 def has_exited(child):
-    return os.waitid(os.P_PID, child.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT) is not None
+    """Observe exit without reaping the group leader before descendant cleanup."""
+    if hasattr(os, "waitid"):
+        return os.waitid(os.P_PID, child.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT) is not None
+    return kqueue_exit(child)
+
+
+def kqueue_exit(child):
+    # macOS Python prior to 3.13 has kqueue but no os.waitid. Registration
+    # on a child that has already exited reports ESRCH, even before wait().
+    event = select.kevent(child.pid, filter=select.KQ_FILTER_PROC, flags=select.KQ_EV_ADD,
+                          fflags=select.KQ_NOTE_EXIT)
+    with closing(select.kqueue()) as queue:
+        try:
+            ready = queue.control([event], 1, 0)
+        except ProcessLookupError:
+            return True
+    if not ready:
+        return False
+    if ready[0].flags & select.KQ_EV_ERROR and ready[0].data != errno.ESRCH:
+        raise OSError(ready[0].data, os.strerror(ready[0].data))
+    return True
 
 
 def stop_group(child):

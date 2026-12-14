@@ -34,6 +34,8 @@ The local scorer times start with parsed records. Upstream search times include 
 
 Use a full project checkout with Python 3.10 or later on POSIX. Run from this directory. Choose new output paths. The first command uses only the standard library. The second exercises the actual CLI. The last command remeasures local ordering with the records loaded.
 
+On macOS, start the fixture with Python 3.13 or newer because the frozen historical writer calls [os.waitid](https://docs.python.org/3/library/os.html#os.waitid). Use `--reader-python /path/to/python3.11` on the fixture command to test an older live reader. The current engine also works on earlier macOS interpreters through [kqueue](https://docs.python.org/3.11/library/select.html#kqueue-objects).
+
 ```sh
 python3 -IBS exposure.py --check
 python3 -IBS fixture.py /tmp/xf-histories
