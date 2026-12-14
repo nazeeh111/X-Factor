@@ -13,6 +13,8 @@
 
 A complete set may appear in any order among at most three leads. Earlier readers sometimes found the right evidence without giving the current request or recheck identifier. Count those as misses in the main comparison. Forgiving just those omissions narrows the improvement over Notes to 30 against 27. On the primary measure there were nine wins, 44 ties and three losses. BM25 beat the revision on 14 complete sets and lost two. It fills more places. These counts do not establish what a model will use correctly or whether saved evidence beats a fresh investigation.
 
+A [later development comparison](../ranking/README.md) tests how to recover more of the missed sets. It keeps the measurements in this table as originally scored.
+
 ## What was checked
 
 An independent author created 12 runs spanning four subjects with controlled changes, private work, conditional results and withdrawn claims. A second investigator selected the same 64 target sets without the answers, checked every original and revised verdict with new calculations, and tested altered inputs. Both used fresh AI contexts. The [review](review/review.md) records a real ambiguity in the beaded ring question. Omitting it reduces each complete-set count by one. All four readers retrieved the historical record. A different spacing or symmetry assumption changes the mathematical answer.

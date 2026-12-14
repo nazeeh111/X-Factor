@@ -6,6 +6,8 @@ A later [component test and corrections](development.md) show which changes help
 
 [A third catalogue](transfer/README.md) tested 64 new questions after these experiments. A simple BM25 control retrieved more complete sets on that round. It returned more text and missed more first choices.
 
+[A later revision](ranking/README.md) found 53 complete sets on the third catalogue and 38 on the second after inspecting failures. It still missed six abstentions on the third.
+
 ## Confirmation on saved runs
 
 [Protocol](confirmation-protocol.md) · [Frozen readers](confirm-pins.json) · [Case commitment](confirm-holdout.sha256) · [Independent review](confirmation-review/review.md) · [All rankings](native/outcomes.json) · [Time samples](native/cost.json)

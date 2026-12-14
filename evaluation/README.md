@@ -10,14 +10,14 @@ python3 -B -S evaluation/constructive-search/check_ceiling.py
 
 | Question | How to check it |
 | --- | --- |
-| What follows from earlier work? | [Replay the six 9-cube scores in a closed run](prior-credit/README.md) against both 255 and 247. [Read the later 244 deduction](frontiers/cube/review/literature-244.md) and [reproduce the 223 bound](frontiers/cube223/README.md). |
+| What follows from earlier work? | [Replay the six 9-cube scores in a closed run](prior-credit/README.md) against both 255 and 247. [Read the later 244 deduction](frontiers/cube/review/literature-244.md) and [reproduce the 223 bound](frontiers/cube223/README.md). A [further search](frontiers/cube220/README.md) supports 220 pending independent repetition. |
 | Which open problems advanced? | [X-DiscoveryBench investigations](frontiers/README.md) include separate programs for the 9-cube and Ta32, and an independent thermodynamics calculation. |
 | Does sharing less residual information improve image training? | [Five training comparisons and 48 sensitivity panels](into-the-unknown/README.md) separate a single-step guarantee from training loss, held-out reconstruction and CPU cost. |
 | Did longer investigations yield more progress? | [All 26 open investigations](frontiers/continuations/README.md) include a 10-minute cutoff and a 30-minute cutoff, blinded technical grading and executable checks. |
 | Did optimizing a training score help? | [30 trials with five methods](policies/README.md) compare three selection cutoffs against 48 unseen panels. [A separate audit](policies/review/POLICY_AUDIT.md) tests scoring errors, shared shortcuts and ranking instability. |
 | Does a long chain still check? | [The 1,200-claim failure and four paired replays](lineage-cost/README.md) test stack depth, blocked descendants and the cost of unchanged evidence. |
-| Can we find the right prior evidence? | [The first 105 questions](recall/README.md) exercise scope and privacy. [64 further questions](recall/transfer/README.md) reveal a loss on complete evidence sets against a simple lexical ranking. |
-| How much does a checkpoint cost? | [Four writers on 64 archived runs and a long chain](checkpoint-cost/README.md) test size, CPU, memory and interruption behavior. |
+| Can we find the right prior evidence? | [The first 105 questions](recall/README.md) exercise scope and privacy. [64 further questions](recall/transfer/README.md) reveal a loss against lexical ranking. A [development revision](recall/ranking/README.md) recovered more complete sets at a higher output cost. |
+| How much does a checkpoint cost? | [Four writers on 64 archived checkpoints and a long chain](checkpoint-cost/README.md) test size, CPU, memory and interruption behavior. |
 | Does a host need the whole history again? | [Rebuild all 79 prompts from the design comparison](update-cost/README.md) and measure bytes, tokens and CPU. |
 | Is selective reuse worth its cost? | [Paired correction replay](retest/README.md) compares selective checks, complete rechecks and a fresh reconstruction. |
 | What survives an interruption? | [X-HarnessBench version 1](replication/README.md) uses new investigators, changed scientific inputs and a separately registered fresh-start condition. |
