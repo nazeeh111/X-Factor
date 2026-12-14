@@ -37,6 +37,18 @@ While continuing the image investigation in X Factor, I first counted the stored
 
 The [trace extract](trace.json) starts at attempt 3, following two source assessments. It omits the original prompt and local paths. I corrected wording that might suggest statistical independence, which invalidated the first count until it was rechecked. The later layout change required rechecking only attempt 5. Its old conclusion lost support and dependent attempt 6 became blocked. Attempts 7 and 8 preserve the revised comparison and capacity verdict. Rereading with unchanged data made no verifier calls and preserved the same ten remaining rounds. [Rebuild the checks](trace.py) on the public subquestion and verify the digests, premises and qualifications. [Cost comparison](correction.md).
 
+### What did reusing the two proofs save?
+
+All nine [measurements](blocks.jsonl) on the [frozen revision](https://github.com/nazeeh111/X-Factor/tree/d71452a786e95dc5e8df513b3ae11619a969e27c) reached the same four current claims and assumptions. Measurements start from the same saved solver outputs. The first cost is the original investigation, including creating the evidence directory and checking all four claims. Correction counts include rejections. Each workflow's medians cover three order-rotated trials.
+
+| Method | Original CPU s | Correction checks | New submissions | Correction CPU s | Correction elapsed s | Total CPU s | Total elapsed s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Selective | 32.806 | 3 | 2 | 2.028 | 5.197 | 34.835 | 144.444 |
+| Full recheck | 32.784 | 5 | 2 | 32.520 | 118.004 | 65.698 | 265.466 |
+| Fresh ledger | 32.541 | 4 | 4 | 32.685 | 113.667 | 65.231 | 222.951 |
+
+Selective retesting used less CPU and elapsed time for both correction and total work in every paired comparison. Its advantage comes from skipping two expensive proofs. Replacing a coefficient array would remove that advantage. The nine trials consumed 495.277 process CPU seconds, including child processes. A separate development trial cost 35.02 CPU seconds and 168.96 elapsed. The cost of searching for the original proofs, AI inference and human time are outside these figures. This comparison does not justify a speed claim on arbitrary investigations.
+
 ## Replay
 
 From the repository root with Python 3.10 or newer, the following checks need only the standard library.
@@ -46,7 +58,10 @@ S=evaluation/into-the-unknown/contacts
 python3 -IBS "$S/check.py" --check
 python3 -IBS "$S/subsets.py"
 python3 -IBS "$S/trace.py"
+python3 -IBS "$S/timing.py"
 ```
+
+To run all nine timing trials, use `python3 -IBS "$S/trial.py" new-times.jsonl` with an unused name. Then run `python3 -IBS "$S/timing.py" new-times.jsonl`. This uses the current checkout. Use the linked revision for the original code.
 
 To generate fresh witnesses use NumPy and SciPy from [the solver environment](../proposal/code/requirements.txt) and an unused destination. The last command compares all mathematical results including separator counts, which may depend on the linear-program solver. For a different valid cover omit `--check` to see the new counts.
 
