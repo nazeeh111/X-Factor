@@ -21,7 +21,7 @@ def command(*args, expect=0, message=None):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("budget", nargs="?", type=int, default=34)
+    parser.add_argument("budget", nargs="?", type=int, default=35)
     parser.add_argument("--regenerate", action="store_true",
                         help="Also regenerate the tree and compare every byte")
     parser.add_argument("--cxx", default="c++")

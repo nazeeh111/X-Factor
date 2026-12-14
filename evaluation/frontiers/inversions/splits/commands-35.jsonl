@@ -1,0 +1,4 @@
+{"cmd": ["c++", "-std=c++17", "-O3", "-Wall", "-Wextra", "bound.cpp", "-o", "bound"], "cpu_s": 2.103141, "wall_s": 5.860835333005525, "exit": 0}
+{"cmd": ["./bound", "input.txt", "35", "35.tree"], "cpu_s": 855.9888189999999, "wall_s": 3014.5230026670033, "exit": 0}
+{"cmd": ["c++", "-std=c++17", "-O3", "-Wall", "-Wextra", "check.cpp", "-o", "check"], "cpu_s": 1.955491000000018, "wall_s": 6.539029334002407, "exit": 0}
+{"cmd": ["./check", "input.txt", "35", "35.tree"], "cpu_s": 716.500903, "wall_s": 2253.1096471250057, "exit": 0}

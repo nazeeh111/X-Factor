@@ -41,6 +41,6 @@ Try thresholds 1, 4, 3, 2 and then larger values in increasing order. For a mach
 | 32 | 471,909 | 235,955 | 16 | 454.205 |
 | 33 | 1,193,941 | 596,971 | 426 | 1,193.460 |
 
-These are individual search times before adding argument checks and combining the two stopping modes. They omit compilation, small prototypes, alternative branch orders and a stopped budget-28 search with 5,473 visited nodes. The packaged replay reproduced all node and cache counts through 29 and the budget-32 stop. The latter used 153.075 CPU seconds and took 577.428 seconds elapsed including the build and controls.
+These are individual search times before adding argument checks and combining the two stopping modes. They omit compilation, small prototypes, alternative branch orders and a stopped budget-28 search with 5,473 visited nodes. Fresh runs with the packaged source reproduced all node and cache counts through 33 and the budget-32 stop. The stopped search used 153.075 CPU seconds and took 577.428 seconds elapsed including the build and controls. The complete reruns at 30, 31, 32 and 33 used 53.987, 158.660, 445.430 and 1,201.650 search CPU seconds. At 33 there were 110,851,716 lookups and 20,239,671 cache hits.
 
 The prefix recurrence and width premises are shared with the later proof. Agreement is evidence against an implementation-specific error. These are post-trial searches and supply no credit toward a timed solution.

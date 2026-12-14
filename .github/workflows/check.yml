@@ -149,7 +149,7 @@ jobs:
           python3 -IBS "$S/report.py" --check --repeat "$RUNNER_TEMP/recall-four"
   scheduling:
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
       - name: Check all frozen, timed and supplemental Ta32 proofs at both horizons
@@ -164,7 +164,7 @@ jobs:
           (cd "$S/splits" && sha256sum -c SHA256SUMS)
           python3 -IBS "$S/profiles/replay.py" 26
           python3 -IBS "$S/splits/replay.py" 28 --regenerate
-          python3 -IBS "$S/splits/replay.py" 34
+          python3 -IBS "$S/splits/replay.py" 35
   cube-formal:
     runs-on: ubuntu-24.04
     timeout-minutes: 12

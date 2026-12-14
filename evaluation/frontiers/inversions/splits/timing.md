@@ -13,6 +13,7 @@ process CPU time. Numbers below are seconds on this host.
 | 31 | 1,879,268 | 43.037 | 385.790 | 1,753,272 | 36.615 |
 | 32 | 3,890,132 | 98.333 | 557.215 | 3,605,464 | 82.625 |
 | 34 | 16,120,578 | 422.045 | 2,390.517 | 14,785,037 | 351.390 |
+| 35 | 37,489,770 | 855.989 | 3,014.523 | 34,281,158 | 716.501 |
 
 Calls count one-machine calculations. The two implementations use
 different iteration orders. For each saved tree the checker discharged
@@ -25,7 +26,18 @@ used 357.037 CPU and 1,883.319 elapsed seconds. The shorter trees at 28,
 generator. There is no separate search at 33. That total is included in
 the budget-34 tree.
 
-## Whole investigation
+## Follow-up at 35
+
+After the original investigation the same sources and data were used for
+a new generation and verification. [Command records](commands-35.jsonl)
+give user plus system CPU, elapsed seconds, and exit status. Here both
+program times in the table use child CPU as measured by the wrapper.
+The checker took 2,253.110 elapsed seconds. The two builds took 4.059 CPU
+seconds in all. Including builds, the four commands took 1,576.548 CPU
+seconds and 5,280.033 seconds elapsed. This is a post-run calculation
+and is separate from the original work below.
+
+## Original investigation through 34
 
 The following accounting includes development and unsuccessful trials as
 well as the runs above. A wrapper measured child user plus system CPU with
