@@ -160,9 +160,9 @@ def minimize(x, sigma, epsilon=.125, tolerance=8e-6):
     return w.reshape(*front,g,g),mu.reshape(front),gap.reshape(front),steps.reshape(front)
 
 
-def allocate(x, sigma, even):
+def allocate(x, sigma, even, epsilon=.125):
     """Return the fitted matrices with conjugate frequencies kept in sync."""
-    w,mu,width,steps=minimize(x,sigma)
+    w,mu,width,steps=minimize(x,sigma,epsilon)
     for j in ([0,-1] if even else [0]):
         opposite=np.roll(w[::-1,j],1,axis=0)
         w[:,j]=(w[:,j]+opposite)/2

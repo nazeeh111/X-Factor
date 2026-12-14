@@ -151,8 +151,12 @@ def step(x, s, z, sigma, scheme, warm=None):
 
 class Update:
     """Dictionary state. The same loop handles every row layout and curvature choice."""
-    def __init__(self, d0, signals, scheme, parameter):
+    def __init__(self, d0, signals, scheme, parameter, *, inverse_tolerance=None):
         self.scheme = scheme
+        if inverse_tolerance is not None and (scheme.share not in {"directed","minimal"} or
+                not 0 < inverse_tolerance < np.inf):
+            raise ValueError("A positive inverse tolerance requires an adaptive allocation")
+        self.inverse_tolerance = .125 if inverse_tolerance is None else inverse_tolerance
         if parameter <= 0 or not np.isfinite(parameter):
             raise ValueError("Invalid quadratic coefficient")
         self.shape = d0.shape
@@ -200,8 +204,8 @@ class Update:
                 from channel import contrast, copies
                 if self.scheme.share == "directed":
                     from directed import allocate
-                    w,width,steps = allocate(a[:,:,0],self.sigma,self.size[1]%2==0)
-                    t = contrast(a,self.sigma,"matrix")
+                    w,width,steps = allocate(a[:,:,0],self.sigma,self.size[1]%2==0,self.inverse_tolerance)
+                    t = contrast(a,self.sigma,"matrix",self.inverse_tolerance)
                     g = len(block)
                     shared = 1-np.trace(w,axis1=-2,axis2=-1)/g
                     common = (1-t)*(1-1/g)
@@ -237,8 +241,8 @@ class Update:
             if mode == "minimal":
                 from channel import copies
                 from two_rows import greatest
-                t = greatest(a[:,:,0], self.sigma)
-                same, _ = capped_share(a, self.sigma, stable=True)
+                t = greatest(a[:,:,0], self.sigma, self.inverse_tolerance)
+                same, _ = capped_share(a, self.sigma, self.inverse_tolerance, stable=True)
                 if np.min(t - (1-2*same)[...,None]) < -1e-9:
                     raise ArithmeticError("A feasible symmetric contrast dominates a coordinate")
                 self.stats["share"] += float(np.mean(1-t))/2

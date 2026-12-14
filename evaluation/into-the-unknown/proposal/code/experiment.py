@@ -119,7 +119,7 @@ def elapsed(start):
     return dict(wall_s=perf_counter()-start[0], cpu_s=process_time()-start[1])
 
 
-def one(s, d0, method, rho, parameter, length, upstream, mu=0.0):
+def one(s, d0, method, rho, parameter, length, upstream, mu=0.0, *, inverse_tolerance=None):
     initial_loss = float(np.sum(s**2, dtype=np.float64)/2)
     rows = []
     norms = []
@@ -137,7 +137,7 @@ def one(s, d0, method, rho, parameter, length, upstream, mu=0.0):
         rows.append([float(obj), float(df), float(official) if official is not None else None])
 
     if upstream:
-        if method not in ("ism", "cg", "cns", "pgm") or mu != 0:
+        if method not in ("ism", "cg", "cns", "pgm") or mu != 0 or inverse_tolerance is not None:
             raise ValueError("No official dispatch for this specification")
 
         def callback(driver):
@@ -146,7 +146,7 @@ def one(s, d0, method, rho, parameter, length, upstream, mu=0.0):
 
         d, x = reference(d0, s, method, rho, parameter, length, callback)
     else:
-        update = Update(d0, s, scheme, parameter)
+        update = Update(d0, s, scheme, parameter, inverse_tolerance=inverse_tolerance)
         norm = initial(d0, s.shape[:2])
         if scheme.measure == "separate":
             update.g = update.project(update.g)
@@ -174,6 +174,8 @@ def one(s, d0, method, rho, parameter, length, upstream, mu=0.0):
     descriptor = dict(engine="SPORCO" if upstream else "template", method=method, layout=asdict(scheme),
                       rho=rho, parameter=parameter, lambda_l1=LAMBDA, mu=mu, iterations=length,
                       relaxation=1, zero_mean=False, adaptive_penalty=False, backtracking=False)
+    if inverse_tolerance is not None:
+        descriptor["inverse_tolerance"] = inverse_tolerance
     log = dict(spec=descriptor, summary=summary, trajectory=rows, norms=np.stack(norms).tolist(),
                group_stats=stats if any(stats) else [])
     return log, d

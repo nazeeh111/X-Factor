@@ -40,6 +40,17 @@ jobs:
           python3 -IBS "$S/subsets.py" > "$RUNNER_TEMP/subsets.json"
           cmp "$S/subsets.json" "$RUNNER_TEMP/subsets.json"
           python3 -IBS "$S/trace.py"
+          python3 -IBS "$S/timing.py"
+      - name: Check adaptive limits, the extra-axis equivalence and paper data
+        run: |
+          cd evaluation/into-the-unknown/proposal
+          sha256sum -c manuscript.sha256
+          python3 -IBS code/limits.py
+          python3 -IBS code/extra_axis.py
+          python3 -IBS code/illustrate.py "$RUNNER_TEMP/tables" --tables
+          for table in main scale training; do
+            cmp "figures/$table.tex" "$RUNNER_TEMP/tables/$table.tex"
+          done
       - name: Test the publication-transfer desk on invented inputs
         run: |
           python3 -B -S evaluation/paper-transfer/controls.py
