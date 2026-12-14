@@ -1,0 +1,7 @@
+ 1 29 434 1540 2293 2961
+b<=0 H=1782 propagation EXCLUDED
+b<=0 H=1783 propagation OPEN
+b<=1 H=1782 propagation EXCLUDED
+b<=1 H=1783 propagation OPEN
+b<=2 H=1782 propagation EXCLUDED
+b<=2 H=1783 propagation OPEN

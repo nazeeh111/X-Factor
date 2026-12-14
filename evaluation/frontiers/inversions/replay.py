@@ -24,6 +24,18 @@ def main():
         start = time.monotonic()
         subprocess.run(["c++", "-std=c++17", "-O3", *flags, HERE/"check.cpp", "-o", exe], check=True)
         subprocess.run([exe], input=raw, text=True, check=True)
+        review = HERE / "review"
+        subprocess.run(["c++", "-std=c++17", "-O3", *flags, review/"checker.cpp", "-o", exe], check=True)
+        for args, log in ((["1782", "27", "control"], "control.txt"), (["1782"], "run.txt")):
+            out = subprocess.run([exe, *args], input=raw, text=True, check=True, capture_output=True)
+            expected = (review/log).read_text()
+            if log == "control.txt":
+                expected = "7258 orders on each machine\n" + expected
+            if out.stderr + out.stdout != expected:
+                raise ValueError(f"Independent result differs from {log}: {out.stderr} {out.stdout}")
+            if log == "run.txt" and "H=1782 cap=27 EXCLUDED" not in out.stdout:
+                raise ValueError("An assignment survived")
+            print(out.stdout, end="")
         cpu = resource.getrusage(resource.RUSAGE_CHILDREN)
         print(f"Build and replay {time.monotonic()-start:.3f} wall s, {cpu.ru_utime+cpu.ru_stime:.3f} child CPU s")
 

@@ -1,5 +1,7 @@
 # Testing the two smallest inversion totals for Ta32
 
+**Every schedule shorter than the posted 1783 must reverse at least 28 pairs of operations on their respective machines.** This is a computer-assisted restriction on the form of an improvement. The [Taillard results register](https://optimizizer.com/TA.php) also lists the unrestricted interval of 1774–1783. A makespan bound alone does not imply this distance from the particular witness. We have not established publication priority.
+
 The [pair and width proofs](../ta32/README.md) imply a lower bound of 26 inversions for any schedule strictly improving on the posted 1783. This follow-up tests the possibility of 26 or 27. An inversion is a pair of operations on one machine whose relative order differs from the posted schedule.
 
 ## Why there are only 16 cases
@@ -21,6 +23,12 @@ The [first program](check.cpp) builds a directed acyclic graph for each excess c
 For fixed release times and completion deadlines, a forward pass finds earliest prefix finishes. A backward pass finds latest starts of completing suffixes for allowed slots. A transition may contribute only if its operation can fit between a reachable prefix, its own time limits and a viable suffix. Take the minimum start and maximum completion over all such transitions for each operation. Any feasible schedule survives these bounds. Job precedences propagate the bounds between machines. Use horizon 1782 since durations are integers and the earliest schedule for fixed feasible orders has integral starts.
 
 Each machine retains a set of possible slots. For every subset of slot values, count the machines confined to that subset. Excess demand is impossible. When demand fills capacity, all other machines must use slots outside it. Repeat this filtering and the time bounds to stability. Branch by including or excluding one possible slot. The program stops without an exclusion if it ever reaches a surviving full assignment.
+
+## Second implementation
+
+A separate reviewer [enumerated full permutations](review/checker.cpp) by inserting each new largest rank into all possible positions within the inversion allowance. Since k ≤ 5 and k − b ≤ 1, only 7,258 patterns per machine need consideration. Direct pair counts checked the costs and spans. The reviewer computed time bounds by scanning whole orders and took the minimum required release time and tail across surviving orders. The implementation used the same slot reduction and machine priority after an initial slow search. It used a different branching order and only singleton capacity checks. This gives a second implementation with a shared mathematical premise.
+
+All 16 cases closed in [685 calls and 5,894 propagation sweeps](review/run.txt). [Reviewer findings](review/findings.md) · [Horizon controls](review/control.txt)
 
 ## Evidence and limits
 

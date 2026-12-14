@@ -1,0 +1,18 @@
+7258 orders on each machine
+special=-1 nodes=38
+special=0 nodes=76
+special=1 nodes=145
+special=2 nodes=183
+special=3 nodes=226
+special=4 nodes=291
+special=5 nodes=329
+special=6 nodes=367
+special=7 nodes=405
+special=8 nodes=443
+special=9 nodes=495
+special=10 nodes=533
+special=11 nodes=571
+special=12 nodes=609
+special=13 nodes=647
+special=14 nodes=685
+H=1782 cap=27 EXCLUDED nodes=685 rounds=5894

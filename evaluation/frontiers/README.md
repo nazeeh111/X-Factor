@@ -12,7 +12,7 @@ The [open continuations](continuations/README.md) start from these findings. The
 
 ## Work outside the timed comparison
 
-The [supplemental Ta32 proofs](ta32/README.md) now exclude all 105 pairs of unchanged machine orders. A strict improvement must change at least 14 orders and reverse at least 26 pairs. The [inversion calculation](inversions/README.md) tests the two lowest remaining totals. The original table above gives the starting results for the timed investigations.
+The [supplemental Ta32 proofs](ta32/README.md) now exclude all 105 pairs of unchanged machine orders. A strict improvement must change at least 14 orders and reverse at least 26 pairs. Two [inversion calculations](inversions/README.md) exclude totals of 26 and 27, raising the lower bound to **28**. The original table above gives the starting results for the timed investigations.
 
 The [114-vertex exclusion](cube225/README.md) uses a face test from a direct investigator and a subsequent search covering all remaining cases. See the [second program](cube225/review/REVIEW.md). The [113-vertex exclusion](cube223/README.md) came later. Its [counterexample on 112 vertices](cube223/review/more/EXTENSION.md) limits that argument. The timed starting point stays at [227](cube/README.md).
 
