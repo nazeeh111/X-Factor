@@ -1,0 +1,16 @@
+{"args": ["python3", "-IBS", "stage220.py"], "status": 0, "cpu": 0.265114, "elapsed": 0.97165, "rss": 29097984, "started": 1797241238.76}
+{"args": ["python3", "-IBS", "release220/audit.py", "--base", "release"], "status": 0, "cpu": 0.142627, "elapsed": 0.51429, "rss": 26640384, "started": 1797241239.82}
+{"args": ["c++", "-std=c++17", "-O3", "-Irelease", "time219.cpp", "-o", "time219"], "status": 0, "cpu": 4.230269, "elapsed": 21.4032, "rss": 156794880, "started": 1797241253.69}
+{"args": ["./time219", "0", "0", "2", "351"], "status": 0, "cpu": 9.923298, "elapsed": 48.56545, "rss": 46432256, "started": 1797241275.18}
+{"args": ["./time219", "3", "0", "2", "351"], "status": 0, "cpu": 9.660443, "elapsed": 47.7001, "rss": 43040768, "started": 1797241323.84}
+{"args": ["c++", "-std=c++17", "-O3", "-Wall", "-Wextra", "-Werror", "-Irelease", "release219/catalogue.cpp", "-o", "catalogue219"], "status": 0, "cpu": 3.147649, "elapsed": 12.76958, "rss": 146882560, "started": 1797241379.6}
+{"args": ["./catalogue219", "catalogue219.txt"], "status": 0, "cpu": 114.325204, "elapsed": 532.53249, "rss": 250871808, "started": 1797241392.46}
+{"args": ["shasum", "-a", "256", "catalogue219.txt"], "status": 0, "cpu": 0.819583, "elapsed": 2.8962, "rss": 7487488, "started": 1797241925.56}
+{"args": ["c++", "-std=c++17", "-O3", "-Irelease", "-Irelease220", "fixture219.cpp", "-o", "fixture219"], "status": 0, "cpu": 3.925651, "elapsed": 18.65003, "rss": 130023424, "started": 1797241928.72}
+{"args": ["./fixture219", "catalogue219.txt"], "status": 0, "cpu": 0.61339, "elapsed": 2.8062, "rss": 4947968, "started": 1797241947.5}
+{"args": ["python3", "-IBS", "release219/replay.py", "controls", "--base", "release", "--prior", "release220"], "status": 0, "cpu": 26.84644, "elapsed": 170.98478, "rss": 164167680, "started": 1797241957.5}
+{"args": ["python3", "-IBS", "release219/replay.py", "interval", "226536", "226556", "--base", "release", "--prior", "release220", "--input", "catalogue219.txt"], "status": 0, "cpu": 22.716815, "elapsed": 157.09713, "rss": 119062528, "started": 1797242135.45}
+{"args": ["c++", "-std=c++17", "-O3", "-Wall", "-Wextra", "-Werror", "-Irelease", "-Irelease220", "release219/verify111.cpp", "-o", "verify219"], "status": 0, "cpu": 4.707795, "elapsed": 34.71345, "rss": 117620736, "started": 1797242292.69}
+{"args": ["./verify219", "catalogue219.txt"], "status": 0, "cpu": 1403.642451, "elapsed": 5446.74742, "rss": 68272128, "started": 1797242327.67}
+{"args": ["python3", "-IBS", "release219/widened.py", "--base", "../../../evaluation/frontiers/cube221", "--prior", "../../../evaluation/frontiers/cube220", "--input", "catalogue219.txt"], "status": 0, "cpu": 125.277199, "elapsed": 529.72971, "rss": 136249344, "started": 1797247778.99}
+{"args": ["python3", "-IBS", "release219/roots.py", "--base", "release", "--prior", "release220"], "status": 0, "cpu": 14.287735, "elapsed": 54.38685, "rss": 343670784, "started": 1797248309.26}

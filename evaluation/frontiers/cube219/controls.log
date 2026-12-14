@@ -1,0 +1,30 @@
+Tight (width, endpoints) [(24, 2)] patterns 450 end restrictions 115200 sharp 630
+Admissible integer triples by first size {56: 817, 55: 465} width-bound checks 9611
+Size 56 minimum first 28-face edge count 18 feasible triples 472
+Size 55 minimum first 28-face edge count 16 feasible triples 357
+Scalar orientations 56 first=817 55 first=465
+Q4 legal=14911 exact=5361 rejected quota=3704
+Q4 comparisons=480869 positive=83834 no disagreements.
+Independent Q4 masks=65536 legal=14911 three-axis entries=393216
+High four-face index, cardinality, drop and restore comparisons=32842
+Local edge charges tested=89466 beyond incident edges=6144 tight with extra losses=5232
+Q7 free masks=12 subsets=458752 positives=275 rejected=388
+Free supports tested=89662 asymmetric improvements=25527 tight nonzero=16476
+Size 55 with 46 edges requires leading 28-face with 21 edges before 27-face with 25.
+Product at 111 vertices recovered at 103 edges, rejected at 104 and rejected outside at 221.
+Local E=98 split t=0 small=1 passes tight case=0
+Local E=98 split t=0 small=0 passes tight case=1
+Scalar orientations 56 first=817 55 first=465
+Q4 legal=14911 exact=5361 rejected quota=3704
+Q4 comparisons=480869 positive=83834 no disagreements.
+Independent Q4 masks=65536 legal=14911 three-axis entries=393216
+High four-face index, cardinality, drop and restore comparisons=32842
+Local edge charges tested=89466 beyond incident edges=6144 tight with extra losses=5232
+Q7 free masks=12 subsets=458752 positives=275 rejected=388
+Free supports tested=89662 asymmetric improvements=25527 tight nonzero=16476
+Size 55 with 46 edges requires leading 28-face with 21 edges before 27-face with 25.
+Product at 111 vertices recovered at 103 edges, rejected at 104 and rejected outside at 221.
+Local E=98 split t=0 small=1 passes tight case=0
+Local E=98 split t=0 small=0 passes tight case=1
+Q5 all forests=64233113 weighted entries=1679616 cpu=10.8455
+Global projection positives=2042 extra edge rejected=2042 weighted=2042 high frame=2042 both endpoints=994 both in A=113 positive least width=2042

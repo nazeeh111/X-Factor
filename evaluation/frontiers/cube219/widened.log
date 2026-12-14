@@ -1,0 +1,48 @@
+Q5  v=13  labelled=3337120
+Q5  v=14  labelled=637440
+Q5  v=15  labelled=52832
+Q5  v=16  labelled=1772
+Q6  v=29  joins=164511  orbits=1939  max edges=24
+Q6  v=30  joins=20757  orbits=198  max edges=24
+Q6  v=31  joins=1632  orbits=18  max edges=24
+Q6  v=32  joins=102  orbits=6  max edges=24
+Q5 all forests=64233113 weighted entries=1679616 cpu=11.6446
+Progress a=56 e=51 masks=25 cpu=14.9818
+Progress a=56 e=51 masks=50 cpu=17.5852
+Progress a=56 e=51 masks=75 cpu=20.4901
+Progress a=56 e=51 masks=100 cpu=23.4071
+Progress a=56 e=51 masks=125 cpu=26.1427
+Progress a=56 e=51 masks=150 cpu=29.6196
+Progress a=56 e=51 masks=175 cpu=33.3253
+Progress a=56 e=51 masks=200 cpu=37.6248
+Progress a=56 e=51 masks=225 cpu=42.0897
+Progress a=56 e=51 masks=250 cpu=47.26
+Progress a=56 e=51 masks=275 cpu=50.5328
+Progress a=56 e=51 masks=300 cpu=54.4704
+Progress a=56 e=51 masks=325 cpu=57.7204
+Progress a=56 e=51 masks=350 cpu=61.3045
+Progress a=56 e=51 masks=375 cpu=64.7621
+Progress a=56 e=52 masks=25 cpu=73.7049
+Progress a=56 e=52 masks=50 cpu=91.5463
+Progress a=55 e=51 masks=25 cpu=101.027
+Progress a=55 e=51 masks=50 cpu=102.142
+Progress a=55 e=51 masks=75 cpu=102.77
+Progress a=55 e=51 masks=100 cpu=103.485
+Progress a=55 e=51 masks=125 cpu=104.184
+Progress a=55 e=51 masks=150 cpu=104.939
+Progress a=55 e=51 masks=175 cpu=105.789
+Progress a=55 e=51 masks=200 cpu=106.742
+Progress a=55 e=51 masks=225 cpu=107.786
+Progress a=55 e=51 masks=250 cpu=108.825
+Progress a=55 e=51 masks=275 cpu=109.885
+Progress a=55 e=51 masks=300 cpu=110.973
+Progress a=55 e=51 masks=325 cpu=112.061
+Progress a=55 e=51 masks=350 cpu=113.654
+Progress a=55 e=51 masks=375 cpu=115.005
+Progress a=55 e=51 masks=400 cpu=116.76
+Progress a=55 e=51 masks=425 cpu=117.833
+Progress a=55 e=51 masks=450 cpu=119.152
+Progress a=55 e=51 masks=475 cpu=120.06
+Wider a=56 e=51 cap=51 masks=397 tests=16449830 exterior=1284671 edge98=475 survivors220=0 cpu=120.914
+Wider a=56 e=52 cap=51 masks=63 tests=12108225 exterior=3911898 edge98=497 survivors220=0 cpu=120.914
+Wider a=55 e=51 cap=50 masks=498 tests=5927053 exterior=885430 edge98=13 survivors220=0 cpu=120.914
