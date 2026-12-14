@@ -201,6 +201,8 @@ jobs:
           python3 -IBS "$S/roots.py"
           python3 -IBS "$S/replay.py" all
   cube220:
+    needs: cube-review
+    if: needs.cube-review.outputs.cube220 != 'controls'
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     steps:
@@ -215,6 +217,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     outputs:
+      cube220: ${{ steps.scope.outputs.cube220 }}
       cube221: ${{ steps.scope.outputs.cube221 }}
       cube223: ${{ steps.scope.outputs.cube223 }}
       cube225: ${{ steps.scope.outputs.cube225 }}
@@ -237,6 +240,13 @@ jobs:
           python3 -IBS "$S/cube221/replay.py" controls
           python3 -IBS "$S/cube221/review/replay.py" --mode recorded
           python3 -IBS "$S/cube221/review/audit_tests.py"
+      - name: Check equal-layer coverage and controls on reused inputs
+        if: steps.scope.outputs.cube220 == 'controls'
+        run: |
+          S=evaluation/frontiers/cube220
+          (cd "$S" && sha256sum -c SHA256SUMS)
+          python3 -IBS "$S/audit.py"
+          python3 -IBS "$S/replay.py" controls
       - name: Check independent faces, screens and crossing labels
         if: steps.scope.outputs.cube221 == 'controls'
         run: python3 -IBS evaluation/frontiers/cube221/review/replay.py --mode controls

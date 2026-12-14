@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
-from scope import ROOT, CHECKED, snapshots, groups
+from scope import ROOT, CHECKED, ORIGINAL, snapshots, groups
 
 
 def need(ok,message):
@@ -17,24 +17,30 @@ def need(ok,message):
         raise ValueError(message)
 
 
-def workload(history):
-    runs=json.loads((HERE/"runs.json").read_bytes())
+def workload(history, path, trees):
+    runs=json.loads((HERE/path).read_bytes())
+    core={"discovery","paper","recall","replay","replication","scheduling","verification"}
+    repeated={"cube221 (balanced)","cube221 (large)"}
+    if path=="runs.json":
+        repeated.update({"cube221 (controls)","cube223 (first)","cube223 (second)","cube225"})
+    else:
+        repeated.update({"cube221-independent","cube220"})
+        core.add("cube-review")
     need(len(runs)==3,"Missing build")
     jobs=set()
-    names=None
     need(len({r["commit"] for r in runs})==len({r["jobs"][0]["run"] for r in runs})==3,
          "Duplicate build")
-    for run in runs:
+    for i,run in enumerate(runs):
         if history:
             source,_=snapshots(ROOT,run["commit"])
-            need(CHECKED==source,"Alleged repetition on different sources")
+            need(trees.items() <= source.items(),"Alleged repetition on different sources")
         elapsed=proofs=0
         records=run["jobs"]
-        need(len(records)==13 and len({r["run"] for r in records})==1,"Mixed or missing jobs")
-        labels={r["name"] for r in records}
-        need(len(labels)==13 and sum(name.startswith("cube") for name in labels)==6
-             and (names is None or labels==names),"Unexpected jobs")
-        names=labels
+        if path=="followup.json" and i==2:
+            core.add("cube219")
+        need(len(records)==len(core | repeated) and len({r["run"] for r in records})==1,
+             "Mixed or missing jobs")
+        need({r["name"] for r in records}==core | repeated, "Unexpected jobs")
         for row in records:
             def stamp(name):
                 # GitHub logs are UTC. Retain integer millisecond precision throughout.
@@ -46,14 +52,14 @@ def workload(history):
             jobs.add(row["job"])
             millis=round(1000*seconds)
             elapsed+=millis
-            if row["name"].startswith("cube"):
+            if row["name"] in repeated:
                 proofs+=millis
         print(run["commit"][:7],elapsed/1000,proofs/1000)
 
 
 def controls():
     event="pull_request/synchronize"
-    names=("cube225","cube223","cube221")
+    names=("cube225","cube223","cube221","cube220")
     def expect(trees,dirty,kind,full):
         answer=groups(trees,dirty,kind)
         need(set(answer)==set(names) and {k for k in names if answer[k]}==set(full),"Wrong scope")
@@ -66,7 +72,7 @@ def controls():
     for trigger in ("push/","workflow_dispatch/","pull_request/opened","pull_request/reopened",
                     "pull_request/ready_for_review",""):
         expect(CHECKED,set(),trigger,names)
-    print("Nineteen checks of changed trees, local edits and event boundaries passed.")
+    print("Twenty-two checks of changed trees, local edits and event boundaries passed.")
 
 
 def checkout():
@@ -104,7 +110,9 @@ def checkout():
 if __name__=="__main__":
     parser=ArgumentParser(description=__doc__)
     parser.add_argument("--history",action="store_true",
-                        help="also reconstruct all three earlier Git trees in a full clone")
+                        help="also reconstruct six earlier Git trees in a full clone")
     controls()
     checkout()
-    workload(parser.parse_args().history)
+    history=parser.parse_args().history
+    workload(history,"runs.json",ORIGINAL)
+    workload(history,"followup.json",CHECKED)

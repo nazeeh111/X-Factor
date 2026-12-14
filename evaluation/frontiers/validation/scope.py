@@ -4,21 +4,23 @@ import subprocess
 import sys
 
 ROOT=Path(__file__).resolve().parents[3]
-# Git trees reproduced in all three entire builds listed in runs.json.
+# Each tree has three hosted replays. See runs.json and followup.json.
 # New findings and unrecognized directories always need their own proof run.
-CHECKED={
+ORIGINAL={
     "cube":"c3c456ce43ed435017833130f84673ca44b8b9d1",
     "cube221":"9d9ac4abf6cd00d9259086743755f730fe249bb7",
     "cube223":"5866292e97c254e256f5e49e111ae75359310893",
     "cube225":"8336066bab22dee3fe1e4f21728499884d4977be",
 }
+CHECKED=dict(ORIGINAL, cube221="12d144b56a37d77875fc10be29dd8cf68eb592ca",
+             cube220="59b2d1cb89205a8f3a562bba5d19f7ac981040c2")
 
 
 def groups(trees,dirty,event):
     result={}
     repeat=event!="pull_request/synchronize"
     # Each stronger bound uses the preceding finite exclusions.
-    for name in ("cube","cube225","cube223","cube221"):
+    for name in ("cube","cube225","cube223","cube221","cube220"):
         repeat |= trees.get(name)!=CHECKED[name] or name in dirty
         if name!="cube":
             result[name]=repeat

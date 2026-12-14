@@ -8,10 +8,20 @@ Three consecutive builds spent 3,517.297 of 7,176.947 total job seconds (49.0%) 
 | [49251187343](https://github.com/nazeeh111/X-Factor/actions/runs/49251187343) | f385a5e | 2456.287 | 1256.896 |
 | [49252792873](https://github.com/nazeeh111/X-Factor/actions/runs/49252792873) | 44ef4e0 | 2376.486 | 1112.530 |
 
-The [job timestamps and IDs](runs.json) make the calculation repeatable after hosted logs expire. Run `python3 -IBS evaluation/frontiers/validation/recheck.py --history` with the three commits present to compare the Git trees, check the measurements and exercise the decision on changed and missing proofs, different events and an actual local checkout. Omit `--history` in a shallow checkout to skip only the historical object lookup.
+## After adding the second implementation
+
+Three subsequent builds had identical trees for the preceding reductions, the revised 221 search including its independent checker, and the 220 search. The two older, already reproduced exclusions at 225 and 223 now ran controls only. The new 219 job first appeared in the last build. Four jobs for 220 and 221 occupied **6,070.796 of 11,457.212 seconds** (53.0%). Each included checks that still run. This gives an upper bound on the cost of redundant work. It does not measure a time saving on the critical path.
+
+| Pull request run | Commit | Active jobs | All jobs, s | Four repeated jobs, s |
+| --- | --- | ---: | ---: | ---: |
+| [49266441850](https://github.com/nazeeh111/X-Factor/actions/runs/49266441850) | 6d0d500 | 12 | 3524.576 | 2243.570 |
+| [49272961398](https://github.com/nazeeh111/X-Factor/actions/runs/49272961398) | 1994e57 | 12 | 3431.394 | 1995.300 |
+| [49279741037](https://github.com/nazeeh111/X-Factor/actions/runs/49279741037) | def995f | 13 | 4501.242 | 1831.926 |
+
+The [original timestamps](runs.json) and [second series](followup.json) make the calculations repeatable after hosted logs expire. Run `python3 -IBS evaluation/frontiers/validation/recheck.py --history` with the six commits present to compare the Git trees, check the measurements and exercise the decision on changed and missing proofs, different events and an actual local checkout. Omit `--history` in a shallow checkout to skip only the historical object lookup.
 
 ## When a previous computation counts
 
-On each update of an existing pull request, [the workflow](../../../.github/workflows/check.yml) reruns the short controls, including boundary examples, negative cases, archived coverage and implementation comparisons. It skips a long search only when all the tracked proof folders on which that step depends have the same Git trees as the three observed builds, and the checkout shows no changes or extra files there. Each tree includes file names, modes and contents. The chain is [initial reduction](../cube/), [225](../cube225/), [223](../cube223/) and [221](../cube221/). Any change, even in the notes, forces that step and all downstream steps to run. A failed prerequisite fails the workflow. New results including [220](../cube220/) get their own full runs. The other evaluations continue to run.
+On each update of an existing pull request, [the workflow](../../../.github/workflows/check.yml) reruns the short controls, including boundary examples, negative cases, archived coverage and implementation comparisons. It skips a long search only when all the tracked proof folders on which that step depends have the same Git trees as the three observed builds, and the checkout shows no changes or extra files there. Each tree includes file names, modes and contents. The chain is [initial reduction](../cube/), [225](../cube225/), [223](../cube223/), [221](../cube221/) and [220](../cube220/). Any change, even in the notes, forces that step and all downstream steps to run. A failed prerequisite fails the workflow. New results including [219](../cube219/) get their own full runs. The other evaluations continue to run.
 
 A skipped search reuses an earlier calculation. It supplies no new evidence about a changed runner image, compiler or workflow. The original six-job time is therefore an upper bound on avoidable work under the same conditions. The ongoing controls still cost time. Every push to main, new or reopened pull request, transition to ready for review and manual workflow run performs the entire search regardless of the tree matches.
