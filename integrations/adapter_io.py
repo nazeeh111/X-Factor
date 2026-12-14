@@ -13,27 +13,26 @@ import time
 
 
 def has_exited(child):
-    """Observe exit without reaping the group leader before descendant cleanup."""
+    """Observe our child without collecting its status before group cleanup."""
     if hasattr(os, "waitid"):
         return os.waitid(os.P_PID, child.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT) is not None
-    return kqueue_exit(child)
+    return _kqueue_exited(child.pid)
 
 
-def kqueue_exit(child):
-    # macOS Python prior to 3.13 has kqueue but no os.waitid. Registration
-    # on a child that has already exited reports ESRCH, even before wait().
-    event = select.kevent(child.pid, filter=select.KQ_FILTER_PROC, flags=select.KQ_EV_ADD,
+def _kqueue_exited(pid):
+    # macOS Python before 3.13 lacks waitid. Popen.poll() would reap the
+    # leader, so the group identifier could be reused before stop_group.
+    event = select.kevent(pid, filter=select.KQ_FILTER_PROC, flags=select.KQ_EV_ADD,
                           fflags=select.KQ_NOTE_EXIT)
     with closing(select.kqueue()) as queue:
         try:
-            ready = queue.control([event], 1, 0)
+            # Separate registration from retrieval so registration errors
+            # are raised, never mistaken for a NOTE_EXIT event.
+            queue.control([event], 0, 0)
         except ProcessLookupError:
+            # The child can finish before registration. We still own wait().
             return True
-    if not ready:
-        return False
-    if ready[0].flags & select.KQ_EV_ERROR and ready[0].data != errno.ESRCH:
-        raise OSError(ready[0].data, os.strerror(ready[0].data))
-    return True
+        return bool(queue.control([], 1, 0))
 
 
 def stop_group(child):

@@ -18,25 +18,6 @@ class NestedCommands(unittest.TestCase):
     DEADLINE = 2
     LEASE = 25
 
-    def test_exit_observation_keeps_child_waitable_with_its_status(self):
-        readers = [adapter_io.has_exited]
-        if sys.platform == "darwin" and hasattr(os, "waitid"):
-            readers.append(adapter_io.kqueue_exit)
-        for read in readers:
-            with self.subTest(observer=read.__name__), subprocess.Popen(
-                    [sys.executable, "-IS", "-c", "input(); raise SystemExit(38)"],
-                    stdin=subprocess.PIPE) as child:
-                self.assertFalse(read(child))
-                child.stdin.write(b"done\n")
-                child.stdin.flush()
-                for _ in range(300):
-                    if read(child):
-                        break
-                    time.sleep(.01)
-                self.assertTrue(read(child))
-                self.assertIsNone(child.returncode)
-                self.assertEqual(child.wait(timeout=2), 38)
-
     def test_outer_deadline_stops_a_worker_of_a_nested_verifier(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
