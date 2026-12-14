@@ -74,6 +74,36 @@ class Browse(unittest.TestCase):
         self.assertNotIn("raw", json.dumps([listing, picked]))
         self.assertEqual(before, snapshot())
 
+    def test_find_requires_whole_words_in_one_current_finding(self):
+        self.add("Signal A_10 has Straße markings.", assumptions={"symbol": "π"})
+        self.save()
+        before = (self.reader / "state.json").read_bytes()
+        result = self.cli("--find", "LAMP cold nominal signal 62")
+        self.assertEqual(result["matches"], 1)
+        first, = result["runs"][0]["findings"]
+        self.assertEqual(first["attempt"], 1)
+        self.assertEqual(self.cli("--pick", first["ref"])[0]["attempt"], 1)
+        self.assertEqual(self.cli("π 10 strasse", "--find")["matches"], 1)
+        for query in ("cold 93", "6", "raw", "experiment", "π 62", "signals"):
+            self.assertEqual(self.browse(query=query, literal=True)["matches"], 0)
+        for query in ("", "   ", "?!"):
+            with self.assertRaises(ValueError):
+                self.browse(query=query, literal=True)
+        self.assertEqual(before, (self.reader / "state.json").read_bytes())
+        self.data.write_text("drift")
+        self.assertEqual(self.browse(query="62", literal=True)["matches"], 0)
+
+    def test_find_is_paged_and_obeys_memory_settings(self):
+        for i in range(9):
+            self.add(f"Repeated result {i}.")
+        self.save()
+        last = self.cli("--page", "2", "--find", "REPEATED")
+        self.assertEqual((last["matches"], last["pages"]), (9, 2))
+        self.assertEqual(last["runs"][0]["findings"][0]["attempt"], 11)
+        self.peer["config"]["knowledge"] = "isolated"
+        self.save()
+        self.assertEqual(self.cli("--find", "REPEATED")["matches"], 0)
+
     def test_isolated_python_launch_and_direct_read_agree(self):
         self.save()
         for command in [(ROOT / "research", "--recall"), (ROOT / "xfactor.py", "recall")]:

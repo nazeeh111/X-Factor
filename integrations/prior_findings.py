@@ -650,14 +650,34 @@ def priority(terms, objective, row):
             + len(pairs & (links | adjacent)))
 
 
-def browse(peers, receipt, *, query="", page=1, pick=None):
+def contains_words(lead, required):
+    """Search only scientific fields available through the selected public lead."""
+    evidence = lead["evidence"]
+    fields = [lead["objective"], lead["prior_claim"], evidence["historical_status"]]
+    if "recheck" in lead:
+        fields.append("reassessed")
+    if "recorded_detail" in evidence:
+        fields.append(evidence["recorded_detail"])
+    if "assumptions" in evidence:
+        fields.append(json.dumps(evidence["assumptions"], ensure_ascii=False))
+    if "assumptions_preview" in evidence:
+        fields.append(evidence["assumptions_preview"])
+    return required.issubset(WORD.findall(" ".join(fields).casefold()))
+
+
+def browse(peers, receipt, *, query="", page=1, pick=None, literal=False):
     """Page through findings or resolve a small set of explicit choices."""
     if (page < 1 or pick is not None and
             (query or page != 1 or not 1 <= len(pick) <= 3 or len(set(pick)) != len(pick))):
         raise ValueError("Use a positive page number or select one to three different references")
     if query and not query.strip():
         raise ValueError("Specify a search question or omit it to browse all findings")
-    terms = focus_terms(query)
+    if literal:
+        required = set(WORD.findall(query.casefold()))
+        if not required or pick is not None:
+            raise ValueError("Use --find with one or more words")
+    else:
+        terms = focus_terms(query)
     limit = observations.CATALOG_ENTRIES if query else 24
     first = (page - 1) * limit
     matches, selected = [], {}
@@ -668,6 +688,8 @@ def browse(peers, receipt, *, query="", page=1, pick=None):
                     raise ValueError("Ambiguous reference, refresh the listing")
                 selected[ref] = lead
             continue
+        if literal and not contains_words(lead, required):
+            continue
         evidence = lead["evidence"]
         row = dict(ref=ref, attempt=lead["attempt"], kind=lead.get("kind", evidence["historical_status"]),
                    text=claim[:observations.PREVIEW_CHARS])
@@ -676,7 +698,7 @@ def browse(peers, receipt, *, query="", page=1, pick=None):
         if "recheck" in lead:
             row["recheck"] = lead["recheck"]
         row.update((k, v) for k, v in evidence.items() if k.startswith(("assumptions", "recorded_detail")))
-        score = priority(terms, lead["objective"], row) if query else 1
+        score = priority(terms, lead["objective"], row) if query and not literal else 1
         if score:
             matches.append((score, lead["record"], lead["objective"], row))
     if pick is not None:
@@ -686,7 +708,7 @@ def browse(peers, receipt, *, query="", page=1, pick=None):
     pages = max(1, (len(matches) + limit - 1) // limit)
     if page > pages:
         raise ValueError("Page out of range")
-    if query:
+    if query and not literal:
         matches.sort(key=lambda m: m[0], reverse=True)
     groups = []
     previous = None

@@ -2295,6 +2295,7 @@ def main(argv=None, *, return_external_decision=False):
             p.add_argument("query", nargs="?", default="", help="Look for historical leads within this run's grants")
             mode = p.add_mutually_exclusive_group()
             mode.add_argument("--browse", action="store_true", help="List registered local findings")
+            mode.add_argument("--find", action="store_true", help="Require every word in the local finding and its context")
             mode.add_argument("--pick", nargs="+", metavar="REF", help="Resolve one to three listed findings")
             p.add_argument("--page", type=int, help="Page of local findings to browse")
         if name == "retest":
@@ -2363,15 +2364,16 @@ def main(argv=None, *, return_external_decision=False):
 def run_command(args, *, return_external_decision=False):
     root = args.run.resolve()
     if args.cmd == "recall":
-        if args.browse or args.pick:
+        if args.browse or args.find or args.pick:
             from integrations.prior_findings import browse
             state = restore_state(read_record(root / "state.json"))
             result = browse(peer_records(root, state, local_only=True), partial(attempt_receipt, snapshots={}),
-                            query=args.query, page=1 if args.page is None else args.page, pick=args.pick)
+                            query=args.query, page=1 if args.page is None else args.page, pick=args.pick,
+                            literal=args.find)
             print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
             return
         if args.page is not None:
-            raise ValueError("Use --page with --browse")
+            raise ValueError("Use --page with --browse or --find")
         if not args.query.strip():
             raise ValueError("Specify a search question")
         state = restore_state(read_record(root / "state.json"))

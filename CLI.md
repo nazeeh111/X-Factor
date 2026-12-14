@@ -188,11 +188,14 @@ If the automatic matches mix up experimental settings, inspect the registered lo
 
 ```sh
 ./research --recall RUN --browse "green light, comb mask, noon"
+./research --recall RUN --find "green comb noon"
 ./research --recall RUN --browse --page 2
 ./research --recall RUN --pick REF1 REF2
 ```
 
-With a question, each page shows up to eight matches. Overlap with the finding and its conditions counts more than a word found only in a project title. This is a ranking. Check each requested setting explicitly. Repeat the question with `--page 2` to continue that search. Omitting the question lists up to 24 records per page in project order. Long text may be shortened. Read the full record before relying on a preview.
+Use `--find` for a known label, measured value or combination of settings. It requires all words, in any order, within one finding and its subject, status and recorded qualifications. Case is ignored. Punctuation and underscores separate words, so check signs, units and decimal points yourself. A negative search can miss material beyond a shortened preview.
+
+Use `--browse` with a question to rank alternatives. Overlap with the finding and its conditions counts more than a word found only in a project title. Check each setting explicitly. Both searches show up to eight matches per page. Repeat the query with `--page 2` to continue. Omitting the query with `--browse` lists up to 24 records per page in project order.
 
 Select one to three different references. The command rebuilds the list and fails if a selection has changed or become unavailable. Selections open as historical leads with the source path and attempt number. A withdrawal is a warning. Reading a listing or selecting records spends no research rounds, writes no index and runs no verifier. Both operations cover other shared runs in the same project with current registered evidence. They exclude disputed attempts, unchecked proposals and external projects. An empty page leaves the research question open.
 
