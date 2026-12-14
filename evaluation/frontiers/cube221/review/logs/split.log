@@ -1,0 +1,14 @@
+Catalogue masks=503287 surviving profile=464460 queued=148663 regular=38467 other=110196
+e=44 regular=0 other=27821
+e=45 regular=0 other=16645
+e=46 regular=0 other=15609
+e=47 regular=0 other=18209
+e=48 regular=30909 other=23675
+e=49 regular=6353 other=6709
+e=50 regular=977 other=1296
+e=51 regular=190 other=207
+e=52 regular=38 other=25
+e=53 regular=0 other=0
+e=54 regular=0 other=0
+e=55 regular=0 other=0
+{"start": "2026-12-14T07:02:10.312231+00:00", "command": ["./split"], "exit": 0, "log": "split.log", "cpu": 6.98649, "rss": 11452416, "wall": 43.456}

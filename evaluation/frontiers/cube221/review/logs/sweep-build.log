@@ -1,0 +1,1 @@
+{"start": "2026-12-12T21:58:17.906856+00:00", "command": ["c++", "-O3", "-std=c++17", "-Wall", "-Wextra", "-Werror", "more/sweep.cpp", "-o", "more/sweep"], "exit": 0, "log": "sweep-build.log", "cpu": 2.78649, "rss": 89096192, "wall": 62.559}

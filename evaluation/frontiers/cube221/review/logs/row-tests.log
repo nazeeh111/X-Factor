@@ -1,0 +1,9 @@
+Index 0 unscreened nodes=0 leaves=0 passed=0 forests=0 evals=0 fixed=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=0.016465 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Index 192 unscreened nodes=827598 leaves=615970 passed=81156 forests=81155 evals=0 fixed=81156 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=0.506908 widths 81058 97 0 0 0 0 0 0 0 0 0 0 0 0
+Index 228 unscreened nodes=819502 leaves=607370 passed=77940 forests=77938 evals=0 fixed=77940 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=0.975594 widths 77796 142 0 0 0 0 0 0 0 0 0 0 0 0
+Index 229 unscreened nodes=823727 leaves=613148 passed=79086 forests=79086 evals=0 fixed=79086 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=1.44314 widths 79034 52 0 0 0 0 0 0 0 0 0 0 0 0
+Index 847 unscreened nodes=204578 leaves=8753 passed=536 forests=536 evals=0 fixed=536 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=1.45801 widths 0 536 0 0 0 0 0 0 0 0 0 0 0 0
+Mixed index 62 batches=111 unscreened nodes=159732 leaves=41439 passed=1787 forests=1765 evals=0 fixed=1787 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=1.49076 widths 1765 0 0 0 0 0 0 0 0 0 0 0 0 0
+Mixed index 5028 batches=19 unscreened nodes=42979 leaves=10309 passed=927 forests=923 evals=0 fixed=927 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=1.50121 widths 0 923 0 0 0 0 0 0 0 0 0 0 0 0
+Independent partner and endpoint checks=64 extra-edge negatives=64
+{"start": "2026-12-14T07:11:10.433604+00:00", "command": ["./row-tests"], "exit": 0, "log": "row-tests.log", "cpu": 1.6028, "rss": 4931584, "wall": 12.444}

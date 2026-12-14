@@ -1,0 +1,35 @@
+Other E=48..48 interval [18000,23675) of 23675 step=1
+e=48 at=18000 cost=0.002439 a=56 index=18001 layers=1 widths=7 visits=756 stored=517 pairs=2437 joins=2288 residual=2178 branches=35860 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.020369
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=0.02039
+e=48 at=18001 cost=0.001697 a=56 index=18002 layers=2 widths=14 visits=1099 stored=783 pairs=5166 joins=4642 residual=4387 branches=66344 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.022105
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=0.022118
+e=48 at=18002 cost=0.001414 a=56 index=18003 layers=3 widths=21 visits=1438 stored=1042 pairs=7743 joins=6882 residual=6454 branches=93472 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.023545
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=0.023556
+e=48 at=18003 cost=0.002189 a=56 index=18004 layers=4 widths=28 visits=1781 stored=1314 pairs=10694 joins=9428 residual=8839 branches=128953 degreeOK=2 fills=0 attempts=0 complete=0 graphs=0 cpu=0.025788
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=0.025899
+e=48 at=18499 cost=0.003057 a=56 index=18500 layers=500 widths=4028 visits=520844 stored=416298 pairs=2488102 joins=1916624 residual=1581993 branches=40996145 degreeOK=4513 fills=8 attempts=8 complete=0 graphs=0 cpu=2.5291
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=2.52917
+e=48 at=18999 cost=0.001763 a=56 index=19000 layers=1000 widths=8010 visits=1117780 stored=855487 pairs=4709738 joins=3553926 residual=2970379 branches=79985143 degreeOK=8394 fills=8 attempts=8 complete=0 graphs=0 cpu=4.77189
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=4.77195
+e=48 at=19499 cost=0.006135 a=56 index=19500 layers=1500 widths=12192 visits=1692376 stored=1314714 pairs=7176802 joins=5392783 residual=4494854 branches=122766107 degreeOK=11877 fills=27 attempts=27 complete=0 graphs=0 cpu=7.34942
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=7.34948
+e=48 at=19999 cost=0.003688 a=56 index=20000 layers=2000 widths=16557 visits=2312868 stored=1791639 pairs=9519044 joins=7129496 residual=5957199 branches=163061826 degreeOK=16530 fills=36 attempts=36 complete=0 graphs=0 cpu=9.80212
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=9.80218
+e=48 at=20499 cost=0.003571 a=56 index=20500 layers=2500 widths=21109 visits=2781009 stored=2167003 pairs=11587181 joins=8592661 residual=7276336 branches=194454119 degreeOK=17976 fills=101 attempts=101 complete=0 graphs=0 cpu=11.7461
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=11.7462
+e=48 at=20999 cost=0.004516 a=56 index=21000 layers=3000 widths=25685 visits=3326678 stored=2606793 pairs=13958021 joins=10440811 residual=8804086 branches=233216138 degreeOK=19300 fills=119 attempts=119 complete=0 graphs=0 cpu=14.1926
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=14.1928
+e=48 at=21499 cost=0.002298 a=56 index=21500 layers=3500 widths=30022 visits=4439196 stored=3498710 pairs=18009503 joins=13191040 residual=10799089 branches=324432951 degreeOK=20918 fills=199 attempts=202 complete=1 graphs=0 cpu=19.7185
+Complete degrees=1 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=19.7185
+e=48 at=21999 cost=0.00583 a=56 index=22000 layers=4000 widths=34531 visits=5019024 stored=3943523 pairs=20088273 joins=14852053 residual=12240312 branches=359417246 degreeOK=22006 fills=199 attempts=202 complete=1 graphs=0 cpu=21.8206
+Complete degrees=1 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=21.8207
+e=48 at=22499 cost=0.002004 a=56 index=22500 layers=4500 widths=38885 visits=5508946 stored=4326933 pairs=22427385 joins=16790210 residual=13870007 branches=394094778 degreeOK=23255 fills=199 attempts=202 complete=1 graphs=0 cpu=23.9075
+Complete degrees=1 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=23.9076
+e=48 at=22999 cost=0.004284 a=56 index=23000 layers=5000 widths=43325 visits=6246380 stored=4926687 pairs=25529756 joins=18966690 residual=15625842 branches=460206266 degreeOK=26533 fills=320 attempts=323 complete=17 graphs=0 cpu=27.9341
+Complete degrees=1 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=27.9342
+e=48 at=23499 cost=0.002694 a=56 index=23500 layers=5500 widths=47888 visits=7072139 stored=5595510 pairs=28243843 joins=20703975 residual=17069805 branches=513616210 degreeOK=33881 fills=337 attempts=340 complete=23 graphs=0 cpu=31.1637
+Complete degrees=1 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=31.1638
+a=56 index=23675 layers=5675 widths=49542 visits=7206668 stored=5707078 pairs=28832564 joins=21119780 residual=17450281 branches=523575988 degreeOK=34274 fills=359 attempts=362 complete=23 graphs=0 cpu=31.7616
+Other E=48..48 completed [18000,23675) of 23675 step=1 visited=5675 records=more/other-48-48-18000-23675-1.bin
+Complete degrees=1 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=31.7617
+{"start": "2026-12-14T08:14:28.821458+00:00", "command": ["./remaining", "48", "48", "18000", "23675"], "exit": 0, "log": "e48d.log", "cpu": 31.76199, "rss": 10371072, "wall": 252.27}

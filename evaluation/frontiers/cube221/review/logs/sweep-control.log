@@ -1,0 +1,2 @@
+Q6 exact positive observed once while continuing.
+{"start": "2026-12-12T21:59:21.427431+00:00", "command": ["./more/sweep"], "exit": 0, "log": "sweep-control.log", "cpu": 0.01336, "rss": 1916928, "wall": 0.33}

@@ -1,0 +1,316 @@
+Review sources and receipts verified (65 files).
+Pinned sources and prior evidence verified (17 files).
+Running python3 -B -S more/derive.py
+Subprocess CPU 0.060 seconds. Elapsed 0.380 seconds.
+Running python3 -B -S more/apply.py
+Subprocess CPU 0.080 seconds. Elapsed 0.580 seconds.
+Running python3 -B -S label_controls.py
+Subprocess CPU 0.360 seconds. Elapsed 4.140 seconds.
+A four-cube path on seven labels admits an opposite forest of order eight.
+Fixture 0 direction counts [0, 0, 0, 16, 28, 28, 24, 8] size bounds by endpoint count [83, 87, 91] choices 129
+Fixture 1 direction counts [0, 0, 0, 12, 19, 31, 29, 8] size bounds by endpoint count [91, 90, 90] choices 339
+Fixture 2 direction counts [0, 0, 9, 15, 19, 25, 31, 0] size bounds by endpoint count [106, 105, 106] choices 339
+Running c++ -O3 -std=c++17 -I. more/controls.cpp -o controls
+Subprocess CPU 3.400 seconds. Elapsed 28.090 seconds.
+Running ./controls
+Subprocess CPU 0.120 seconds. Elapsed 1.090 seconds.
+Q4 partner queries=1557 empty=777 masks=5361 actual path cuts=2264 tight=816 lost under false no-endpoint rule=992
+Q8 positive v=112 e=104 path components=8 of size 14. Independent crossing choices=129 opposite bounds by endpoints=83,87,91
+191-edge construction actual crossing cuts=18 in folded scope=10
+Running c++ -O3 -std=c++17 -I. extra_controls.cpp -o extra_controls
+Subprocess CPU 5.200 seconds. Elapsed 54.770 seconds.
+Running ./extra_controls
+Subprocess CPU 0.060 seconds. Elapsed 0.610 seconds.
+Q4 forests=14911 partial free graphs=89662 zero size slack=11033
+Order-112 exact partners=202 nonzero widths=30 fixed extra-edge negatives=202
+Three least-width orientations of the 112/104 example recovered, fixed 105 rejected.
+Running c++ -O3 -std=c++17 -I. screen_controls.cpp -o screen_controls
+Subprocess CPU 4.370 seconds. Elapsed 45.700 seconds.
+Running ./screen_controls
+Subprocess CPU 0.120 seconds. Elapsed 1.130 seconds.
+Direct order checks=168 omission sets=47432
+Running c++ -O3 -std=c++17 -I. face_controls.cpp -o face_controls
+Subprocess CPU 3.120 seconds. Elapsed 27.630 seconds.
+Running ./face_controls
+Subprocess CPU 0.310 seconds. Elapsed 2.330 seconds.
+Degree configurations in Q7=16384 in Q8=65536
+All local crossing encodings=1112001 first classes=102 compatible pairs tested=565028
+Running c++ -O3 -std=c++17 -I. more/generate_high.cpp -o generate_high
+Subprocess CPU 2.970 seconds. Elapsed 20.460 seconds.
+Running ./generate_high
+Subprocess CPU 46.370 seconds. Elapsed 336.910 seconds.
+Q7 size=59 representatives=43 cpu=20.4025
+Q7 size=58 cross=1775788 decide=1660453 tested=1625 passed=1625 forests=1581 cpu=20.4742
+Q7 size=58 representatives=581 cpu=20.4752
+Q7 size=57 cross=10904592 decide=31106085 tested=13155 passed=13155 forests=11638 cpu=21.5146
+Q7 size=57 representatives=3403 cpu=21.5177
+Q7 size=56 cross=47164982 decide=876353058 tested=2319757 passed=2319757 forests=664519 cpu=46.0155
+Q7 size=56 representatives=503287 cpu=46.3695
+Running c++ -O3 -std=c++17 -I. inspect_blocks.cpp -o inspect_blocks
+Subprocess CPU 5.370 seconds. Elapsed 38.520 seconds.
+Running ./inspect_blocks
+Subprocess CPU 1.510 seconds. Elapsed 10.130 seconds.
+Index 192 unscreened nodes=827598 leaves=615970 passed=81156 forests=81155 evals=0 fixed=81156 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=0.464603 widths 81058 97 0 0 0 0 0 0 0 0 0 0 0 0
+Index 228 unscreened nodes=819502 leaves=607370 passed=77940 forests=77938 evals=0 fixed=77940 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=0.906226 widths 77796 142 0 0 0 0 0 0 0 0 0 0 0 0
+Index 229 unscreened nodes=823727 leaves=613148 passed=79086 forests=79086 evals=0 fixed=79086 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=1.35468 widths 79034 52 0 0 0 0 0 0 0 0 0 0 0 0
+Index 847 unscreened nodes=204578 leaves=8753 passed=536 forests=536 evals=0 fixed=536 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=1.36791 widths 0 536 0 0 0 0 0 0 0 0 0 0 0 0
+Mixed index 62 batches=111 unscreened nodes=159732 leaves=41439 passed=1787 forests=1765 evals=0 fixed=1787 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=1.39922 widths 1765 0 0 0 0 0 0 0 0 0 0 0 0 0
+Mixed index 5028 batches=19 unscreened nodes=42979 leaves=10309 passed=927 forests=923 evals=0 fixed=927 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=1.40791 widths 0 923 0 0 0 0 0 0 0 0 0 0 0 0
+Independent partner and endpoint checks=64 extra-edge negatives=64
+Running c++ -O3 -std=c++17 -I. generate.cpp -o generate
+Subprocess CPU 3.170 seconds. Elapsed 19.420 seconds.
+Running c++ -O3 -std=c++17 -I. more/sweep.cpp -o sweep
+Subprocess CPU 2.390 seconds. Elapsed 16.320 seconds.
+Running c++ -O3 -std=c++17 -I. more/plan.cpp -o plan
+Subprocess CPU 2.550 seconds. Elapsed 15.480 seconds.
+Running c++ -O3 -std=c++17 -I. more/blocks.cpp -o blocks
+Subprocess CPU 4.390 seconds. Elapsed 28.060 seconds.
+Running c++ -O3 -std=c++17 -I. other.cpp -o other
+Subprocess CPU 4.450 seconds. Elapsed 26.390 seconds.
+Running ./generate
+Subprocess CPU 42.170 seconds. Elapsed 238.520 seconds.
+Q7 size=60 representatives=619 cpu=3.07557
+Q7 size=59 cross=205509 decide=1174867 tested=959057 passed=80622 forests=78253 cpu=3.29614
+Q7 size=59 representatives=16315 cpu=3.31334
+Q7 size=58 cross=8976964 decide=135049556 tested=7941608 passed=1122845 forests=1037268 cpu=9.15254
+Q7 size=58 representatives=281937 cpu=9.45547
+Q7 size=57 cross=11856338 decide=322874772 tested=45291302 passed=13196971 forests=12359845 cpu=37.876
+Q7 size=57 representatives=4208966 cpu=42.1484
+Running ./sweep 64 57
+Subprocess CPU 247.430 seconds. Elapsed 1546.040 seconds.
+Complete observations=0 largest possible opposite bound=-1 records=more/records112-64-57-0-18446744073709551615.bin
+Order-112 counts by edges e99=0 e100=0 e101=0 e102=0 e103=0 e104=0 e105=0 e106=0 e107=0 e108=0 e109=0 e110=0 e111=0
+M>=219 remain after upper bound=0
+M>=220 remain after upper bound=0
+M>=221 remain after upper bound=0
+M>=222 remain after upper bound=0
+M>=223 remain after upper bound=0
+Running ./plan
+Subprocess CPU 6.970 seconds. Elapsed 47.360 seconds.
+e=49 regular=6353 other=6709
+e=50 regular=977 other=1296
+e=51 regular=190 other=207
+e=52 regular=38 other=25
+e=53 regular=0 other=0
+e=54 regular=0 other=0
+e=55 regular=0 other=0
+Running ./blocks groups
+Subprocess CPU 0.170 seconds. Elapsed 0.680 seconds.
+e=49 mixed=5810 remaining=899
+e=50 mixed=1149 remaining=147
+e=51 mixed=204 remaining=3
+e=52 mixed=23 remaining=2
+e=53 mixed=0 remaining=0
+e=54 mixed=0 remaining=0
+e=55 mixed=0 remaining=0
+Running ./blocks regular 0
+Subprocess CPU 192.860 seconds. Elapsed 1166.050 seconds.
+Completed through index 37250 nodes=2740558003 leaves=406181098 passed=63820717 forests=13289 evals=13289 fixed=13297 further109=0 further110=0 further111=0 first=116 top=108 cpu=177.001 widths 13220 69 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 37500 nodes=2794710050 leaves=415380921 passed=66154868 forests=14590 evals=14590 fixed=14598 further109=0 further110=0 further111=0 first=116 top=108 cpu=180.881 widths 14520 70 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 37750 nodes=2840481168 leaves=418590271 passed=66489665 forests=14623 evals=14623 fixed=14631 further109=0 further110=0 further111=0 first=116 top=108 cpu=183.507 widths 14552 71 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 38000 nodes=2872218814 leaves=423653264 passed=67178524 forests=14692 evals=14692 fixed=14700 further109=0 further110=0 further111=0 first=116 top=108 cpu=185.507 widths 14620 72 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 38250 nodes=2904314975 leaves=424805380 passed=67345792 forests=14709 evals=14709 fixed=14717 further109=0 further110=0 further111=0 first=116 top=108 cpu=187.369 widths 14636 73 0 0 0 0 0 0 0 0 0 0 0 0
+regular completed [0,38467) of 38467 records=more/regular-0-38467.bin
+nodes=2976654088 leaves=462714280 passed=73107874 forests=16744 evals=16744 fixed=16752 further109=0 further110=0 further111=0 first=116 top=108 cpu=192.849 widths 16671 73 0 0 0 0 0 0 0 0 0 0 0 0
+Running ./blocks mixed 0 500
+Subprocess CPU 7.140 seconds. Elapsed 38.520 seconds.
+Completed through index 3 nodes=226563 leaves=62456 passed=3447 forests=0 evals=0 fixed=0 further109=0 further110=0 further111=0 first=108 top=108 cpu=0.062027 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 4 nodes=236236 leaves=62464 passed=3447 forests=0 evals=0 fixed=0 further109=0 further110=0 further111=0 first=108 top=108 cpu=0.065489 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 5 nodes=463647 leaves=141925 passed=5797 forests=0 evals=0 fixed=0 further109=0 further110=0 further111=0 first=108 top=108 cpu=0.080132 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 250 nodes=19904164 leaves=6750047 passed=1696679 forests=171 evals=171 fixed=171 further109=0 further110=0 further111=0 first=109 top=108 cpu=3.51814 widths 169 2 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 500 nodes=40595324 leaves=13694315 passed=3929219 forests=398 evals=398 fixed=414 further109=0 further110=0 further111=0 first=114 top=108 cpu=7.14219 widths 396 2 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [0,500) of 7186 records=more/mixed-0-500.bin
+nodes=40595324 leaves=13694315 passed=3929219 forests=398 evals=398 fixed=414 further109=0 further110=0 further111=0 first=114 top=108 cpu=7.14228 widths 396 2 0 0 0 0 0 0 0 0 0 0 0 0
+Running ./blocks mixed 500 1500
+Subprocess CPU 12.170 seconds. Elapsed 66.260 seconds.
+mixed interval [500,1500) of 7186
+Completed through index 750 nodes=18845708 leaves=5283034 passed=1338898 forests=133 evals=133 fixed=137 further109=0 further110=0 further111=0 first=109 top=108 cpu=3.08425 widths 131 2 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 1000 nodes=34419825 leaves=9269711 passed=2533308 forests=258 evals=258 fixed=263 further109=0 further110=0 further111=0 first=109 top=108 cpu=5.9878 widths 254 4 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 1250 nodes=53424112 leaves=16436053 passed=4551686 forests=459 evals=459 fixed=471 further109=0 further110=0 further111=0 first=109 top=108 cpu=9.22545 widths 455 4 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 1500 nodes=71366799 leaves=22332845 passed=5969693 forests=600 evals=600 fixed=616 further109=0 further110=0 further111=0 first=109 top=108 cpu=12.1709 widths 592 8 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [500,1500) of 7186 records=more/mixed-500-1500.bin
+nodes=71366799 leaves=22332845 passed=5969693 forests=600 evals=600 fixed=616 further109=0 further110=0 further111=0 first=109 top=108 cpu=12.171 widths 592 8 0 0 0 0 0 0 0 0 0 0 0 0
+Running ./blocks mixed 1500 2500
+Subprocess CPU 13.750 seconds. Elapsed 76.710 seconds.
+mixed interval [1500,2500) of 7186
+Completed through index 1750 nodes=17981363 leaves=4767851 passed=1057440 forests=107 evals=107 fixed=107 further109=0 further110=0 further111=0 first=109 top=108 cpu=3.44093 widths 103 4 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 2000 nodes=38444563 leaves=10538663 passed=2523950 forests=250 evals=250 fixed=254 further109=0 further110=0 further111=0 first=109 top=108 cpu=7.04425 widths 246 4 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 2250 nodes=55498634 leaves=15492374 passed=3755116 forests=368 evals=368 fixed=377 further109=0 further110=0 further111=0 first=109 top=108 cpu=10.3347 widths 362 6 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 2500 nodes=70770941 leaves=19851810 passed=4709034 forests=454 evals=454 fixed=472 further109=0 further110=0 further111=0 first=109 top=108 cpu=13.747 widths 442 12 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [1500,2500) of 7186 records=more/mixed-1500-2500.bin
+nodes=70770941 leaves=19851810 passed=4709034 forests=454 evals=454 fixed=472 further109=0 further110=0 further111=0 first=109 top=108 cpu=13.7471 widths 442 12 0 0 0 0 0 0 0 0 0 0 0 0
+Running ./blocks mixed 2500 3500
+Subprocess CPU 13.730 seconds. Elapsed 69.080 seconds.
+mixed interval [2500,3500) of 7186
+Completed through index 2750 nodes=15834627 leaves=3874142 passed=771077 forests=75 evals=75 fixed=83 further109=0 further110=0 further111=0 first=109 top=108 cpu=2.80094 widths 72 3 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 3000 nodes=35970859 leaves=9361188 passed=1765474 forests=187 evals=187 fixed=199 further109=0 further110=0 further111=0 first=110 top=108 cpu=6.0058 widths 175 12 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 3250 nodes=56562904 leaves=17385987 passed=4033265 forests=415 evals=415 fixed=442 further109=0 further110=0 further111=0 first=110 top=108 cpu=9.75886 widths 402 13 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 3500 nodes=79307090 leaves=27580247 passed=6581619 forests=725 evals=725 fixed=760 further109=0 further110=0 further111=0 first=115 top=108 cpu=13.7367 widths 708 17 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [2500,3500) of 7186 records=more/mixed-2500-3500.bin
+nodes=79307090 leaves=27580247 passed=6581619 forests=725 evals=725 fixed=760 further109=0 further110=0 further111=0 first=115 top=108 cpu=13.7368 widths 708 17 0 0 0 0 0 0 0 0 0 0 0 0
+Running ./blocks mixed 3500 4500
+Subprocess CPU 14.290 seconds. Elapsed 67.810 seconds.
+mixed interval [3500,4500) of 7186
+Completed through index 3750 nodes=23567241 leaves=12739247 passed=3046577 forests=307 evals=307 fixed=321 further109=0 further110=0 further111=0 first=109 top=108 cpu=4.66315 widths 306 1 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 4000 nodes=39698330 leaves=15679840 passed=3760578 forests=379 evals=379 fixed=396 further109=0 further110=0 further111=0 first=109 top=108 cpu=7.55885 widths 375 4 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 4250 nodes=51842575 leaves=19409482 passed=4740285 forests=471 evals=471 fixed=494 further109=0 further110=0 further111=0 first=109 top=108 cpu=11.1687 widths 467 4 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 4500 nodes=62893200 leaves=20935439 passed=5037529 forests=497 evals=497 fixed=523 further109=0 further110=0 further111=0 first=109 top=108 cpu=14.2845 widths 492 5 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [3500,4500) of 7186 records=more/mixed-3500-4500.bin
+nodes=62893200 leaves=20935439 passed=5037529 forests=497 evals=497 fixed=523 further109=0 further110=0 further111=0 first=109 top=108 cpu=14.2846 widths 492 5 0 0 0 0 0 0 0 0 0 0 0 0
+Running ./blocks mixed 4500 5500
+Subprocess CPU 13.390 seconds. Elapsed 62.190 seconds.
+mixed interval [4500,5500) of 7186
+Completed through index 4750 nodes=14455724 leaves=2275483 passed=413227 forests=41 evals=41 fixed=41 further109=0 further110=0 further111=0 first=108 top=108 cpu=3.3762 widths 40 1 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 5000 nodes=26792495 leaves=5532754 passed=1545987 forests=140 evals=140 fixed=154 further109=0 further110=0 further111=0 first=108 top=108 cpu=6.64255 widths 134 6 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 5250 nodes=45766357 leaves=10893591 passed=3089926 forests=314 evals=314 fixed=339 further109=0 further110=0 further111=0 first=110 top=108 cpu=9.87718 widths 306 8 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 5500 nodes=59032781 leaves=12575336 passed=3556523 forests=382 evals=382 fixed=411 further109=0 further110=0 further111=0 first=110 top=108 cpu=13.3853 widths 372 10 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [4500,5500) of 7186 records=more/mixed-4500-5500.bin
+nodes=59032781 leaves=12575336 passed=3556523 forests=382 evals=382 fixed=411 further109=0 further110=0 further111=0 first=110 top=108 cpu=13.3855 widths 372 10 0 0 0 0 0 0 0 0 0 0 0 0
+Running ./blocks mixed 5500 6500
+Subprocess CPU 12.770 seconds. Elapsed 66.150 seconds.
+mixed interval [5500,6500) of 7186
+Completed through index 5750 nodes=13803617 leaves=3270686 passed=790227 forests=105 evals=105 fixed=108 further109=0 further110=0 further111=0 first=110 top=108 cpu=2.79928 widths 102 3 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 6000 nodes=23520282 leaves=4786555 passed=1214241 forests=195 evals=195 fixed=199 further109=0 further110=0 further111=0 first=114 top=108 cpu=6.52812 widths 190 5 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 6250 nodes=34385149 leaves=6801927 passed=1834160 forests=261 evals=261 fixed=277 further109=0 further110=0 further111=0 first=114 top=108 cpu=9.33127 widths 255 6 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 6500 nodes=45295982 leaves=9170012 passed=2632588 forests=339 evals=339 fixed=361 further109=0 further110=0 further111=0 first=114 top=108 cpu=12.7709 widths 331 8 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [5500,6500) of 7186 records=more/mixed-5500-6500.bin
+nodes=45295982 leaves=9170012 passed=2632588 forests=339 evals=339 fixed=361 further109=0 further110=0 further111=0 first=114 top=108 cpu=12.7709 widths 331 8 0 0 0 0 0 0 0 0 0 0 0 0
+Running ./blocks mixed 6500 7186
+Subprocess CPU 5.700 seconds. Elapsed 29.600 seconds.
+mixed interval [6500,7186) of 7186
+Completed through index 6750 nodes=14656601 leaves=1145319 passed=92265 forests=8 evals=8 fixed=9 further109=0 further110=0 further111=0 first=108 top=108 cpu=1.91532 widths 5 3 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 7000 nodes=24646172 leaves=1795445 passed=112595 forests=9 evals=9 fixed=11 further109=0 further110=0 further111=0 first=108 top=108 cpu=3.25781 widths 5 4 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [6500,7186) of 7186 records=more/mixed-6500-7186.bin
+nodes=35444658 leaves=3963333 passed=484446 forests=44 evals=44 fixed=48 further109=0 further110=0 further111=0 first=108 top=108 cpu=5.70569 widths 36 8 0 0 0 0 0 0 0 0 0 0 0 0
+Running ./other 44 46 0
+Subprocess CPU 24.360 seconds. Elapsed 113.800 seconds.
+e=44 at=59499 cost=0.000143 a=56 index=59500 layers=59500 widths=178177 visits=303975507 stored=154639975 pairs=199403309 joins=124684478 residual=12057018 branches=51921833 degreeOK=38 fills=0 attempts=0 complete=0 graphs=0 cpu=24.1496
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=24.1496
+e=44 at=59999 cost=0.00013 a=56 index=60000 layers=60000 widths=179499 visits=306122454 stored=155889295 pairs=201046250 joins=125757320 residual=12177646 branches=52386788 degreeOK=38 fills=0 attempts=0 complete=0 graphs=0 cpu=24.3448
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=24.3448
+a=56 index=60075 layers=60075 widths=179782 visits=306321033 stored=156013349 pairs=201113144 joins=125774975 residual=12183485 branches=52396044 degreeOK=38 fills=0 attempts=0 complete=0 graphs=0 cpu=24.3593
+Other E=44..46 completed [0,60075) of 60075 step=1 visited=60075 records=more/other-44-46-0-60075-1.bin
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=24.3594
+Running ./other 47 47 0 6000
+Subprocess CPU 14.560 seconds. Elapsed 55.860 seconds.
+e=47 at=5499 cost=0.001602 a=56 index=5500 layers=5500 widths=37427 visits=21705902 stored=14311574 pairs=47046811 joins=39563567 residual=21236128 branches=169751113 degreeOK=73 fills=0 attempts=0 complete=0 graphs=0 cpu=13.7262
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=13.7263
+e=47 at=5999 cost=0.001182 a=56 index=6000 layers=6000 widths=40828 visits=22922588 stored=15226437 pairs=50398239 joins=42450816 residual=22873620 branches=178979423 degreeOK=73 fills=0 attempts=0 complete=0 graphs=0 cpu=14.5551
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=14.5552
+a=56 index=6000 layers=6000 widths=40828 visits=22922588 stored=15226437 pairs=50398239 joins=42450816 residual=22873620 branches=178979423 degreeOK=73 fills=0 attempts=0 complete=0 graphs=0 cpu=14.5552
+Other E=47..47 completed [0,6000) of 18209 step=1 visited=6000 records=more/other-47-47-0-6000-1.bin
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=14.5552
+Running ./other 47 47 6000 12000
+Subprocess CPU 21.360 seconds. Elapsed 94.280 seconds.
+e=47 at=11499 cost=0.010691 a=56 index=11500 layers=5500 widths=32811 visits=25425344 stored=16213123 pairs=58992110 joins=45361135 residual=20984383 branches=262069073 degreeOK=170 fills=0 attempts=0 complete=0 graphs=0 cpu=18.9315
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=18.9316
+e=47 at=11999 cost=0.019718 a=56 index=12000 layers=6000 widths=35848 visits=28580844 stored=18225078 pairs=65467974 joins=50165613 residual=23064213 branches=297474673 degreeOK=191 fills=0 attempts=0 complete=0 graphs=0 cpu=21.3578
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=21.3578
+a=56 index=12000 layers=6000 widths=35848 visits=28580844 stored=18225078 pairs=65467974 joins=50165613 residual=23064213 branches=297474673 degreeOK=191 fills=0 attempts=0 complete=0 graphs=0 cpu=21.3579
+Other E=47..47 completed [6000,12000) of 18209 step=1 visited=6000 records=more/other-47-47-6000-12000-1.bin
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=21.3579
+Running ./other 47 47 12000 18209
+Subprocess CPU 19.130 seconds. Elapsed 95.530 seconds.
+e=47 at=17499 cost=0.000933 a=56 index=17500 layers=5500 widths=34581 visits=21665047 stored=14780678 pairs=54100495 joins=33911831 residual=17499551 branches=241723146 degreeOK=41 fills=0 attempts=0 complete=0 graphs=0 cpu=17.6154
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=17.6154
+e=47 at=17999 cost=0.000605 a=56 index=18000 layers=6000 widths=38139 visits=23103779 stored=15887174 pairs=58702993 joins=36418896 residual=19132381 branches=256404347 degreeOK=43 fills=0 attempts=0 complete=0 graphs=0 cpu=18.767
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=18.7671
+a=56 index=18209 layers=6209 widths=39678 visits=23617152 stored=16293221 pairs=60526458 joins=37439024 residual=19798590 branches=260480717 degreeOK=43 fills=0 attempts=0 complete=0 graphs=0 cpu=19.1334
+Other E=47..47 completed [12000,18209) of 18209 step=1 visited=6209 records=more/other-47-47-12000-18209-1.bin
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=19.1335
+Running ./other 48 48 0 6000
+Subprocess CPU 40.200 seconds. Elapsed 261.560 seconds.
+e=48 at=5499 cost=0.00337 a=56 index=5500 layers=5500 widths=43091 visits=10053033 stored=7260341 pairs=37353958 joins=29966242 residual=22962688 branches=604420385 degreeOK=11214 fills=26 attempts=26 complete=0 graphs=0 cpu=37.009
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=37.0091
+e=48 at=5999 cost=0.00132 a=56 index=6000 layers=6000 widths=47316 visits=10968281 stored=7924940 pairs=40388474 joins=32249108 residual=24784424 branches=657048381 degreeOK=11826 fills=40 attempts=48 complete=4 graphs=0 cpu=40.1927
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=40.1928
+a=56 index=6000 layers=6000 widths=47316 visits=10968281 stored=7924940 pairs=40388474 joins=32249108 residual=24784424 branches=657048381 degreeOK=11826 fills=40 attempts=48 complete=4 graphs=0 cpu=40.1928
+Other E=48..48 completed [0,6000) of 23675 step=1 visited=6000 records=more/other-48-48-0-6000-1.bin
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=40.1928
+Running ./other 48 48 6000 12000
+Subprocess CPU 26.780 seconds. Elapsed 195.390 seconds.
+e=48 at=11499 cost=0.002833 a=56 index=11500 layers=5500 widths=46389 visits=7014445 stored=5370562 pairs=24640632 joins=21507231 residual=17716130 branches=403701683 degreeOK=19843 fills=146 attempts=146 complete=10 graphs=0 cpu=24.9041
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=24.9042
+e=48 at=11999 cost=0.001152 a=56 index=12000 layers=6000 widths=50396 visits=7537050 stored=5760113 pairs=26422853 joins=23096553 residual=19124759 branches=434036661 degreeOK=21397 fills=146 attempts=146 complete=10 graphs=0 cpu=26.7852
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=26.7854
+a=56 index=12000 layers=6000 widths=50396 visits=7537050 stored=5760113 pairs=26422853 joins=23096553 residual=19124759 branches=434036661 degreeOK=21397 fills=146 attempts=146 complete=10 graphs=0 cpu=26.7854
+Other E=48..48 completed [6000,12000) of 23675 step=1 visited=6000 records=more/other-48-48-6000-12000-1.bin
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=26.7855
+Running ./other 48 48 12000 18000
+Subprocess CPU 32.930 seconds. Elapsed 198.350 seconds.
+e=48 at=17499 cost=0.004484 a=56 index=17500 layers=5500 widths=45668 visits=7372085 stored=5609972 pairs=29701990 joins=26192505 residual=20964862 branches=481645745 degreeOK=19945 fills=159 attempts=207 complete=15 graphs=0 cpu=29.8268
+Complete degrees=9 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=29.8269
+e=48 at=17999 cost=0.003485 a=56 index=18000 layers=6000 widths=49852 visits=8209285 stored=6224680 pairs=32613033 joins=28685350 residual=22968106 branches=533557732 degreeOK=20386 fills=159 attempts=207 complete=15 graphs=0 cpu=32.9258
+Complete degrees=9 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=32.9259
+a=56 index=18000 layers=6000 widths=49852 visits=8209285 stored=6224680 pairs=32613033 joins=28685350 residual=22968106 branches=533557732 degreeOK=20386 fills=159 attempts=207 complete=15 graphs=0 cpu=32.926
+Other E=48..48 completed [12000,18000) of 23675 step=1 visited=6000 records=more/other-48-48-12000-18000-1.bin
+Complete degrees=9 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=32.926
+Running ./other 48 48 18000 23675
+Subprocess CPU 31.750 seconds. Elapsed 185.100 seconds.
+e=48 at=22999 cost=0.0046 a=56 index=23000 layers=5000 widths=43325 visits=6246380 stored=4926687 pairs=25529756 joins=18966690 residual=15625842 branches=460206266 degreeOK=26533 fills=320 attempts=323 complete=17 graphs=0 cpu=27.8758
+Complete degrees=1 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=27.8758
+e=48 at=23499 cost=0.002741 a=56 index=23500 layers=5500 widths=47888 visits=7072139 stored=5595510 pairs=28243843 joins=20703975 residual=17069805 branches=513616210 degreeOK=33881 fills=337 attempts=340 complete=23 graphs=0 cpu=31.1232
+Complete degrees=1 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=31.1233
+a=56 index=23675 layers=5675 widths=49542 visits=7206668 stored=5707078 pairs=28832564 joins=21119780 residual=17450281 branches=523575988 degreeOK=34274 fills=359 attempts=362 complete=23 graphs=0 cpu=31.7395
+Other E=48..48 completed [18000,23675) of 23675 step=1 visited=5675 records=more/other-48-48-18000-23675-1.bin
+Complete degrees=1 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=31.7396
+Running ./other 49 49 0
+Subprocess CPU 21.510 seconds. Elapsed 121.130 seconds.
+e=49 at=3 cost=0.020535 a=56 index=4 layers=4 widths=46 visits=1018 stored=1002 pairs=21596 joins=20817 residual=17823 branches=1253676 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.09315
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=0.093205
+e=49 at=499 cost=0.023181 a=56 index=500 layers=500 widths=6258 visits=142479 stored=136972 pairs=1152740 joins=1026723 residual=962354 branches=204808214 degreeOK=61063 fills=27022 attempts=75400 complete=56186 graphs=3 cpu=11.6743
+Complete degrees=30196 direct=3 forests=0 further109=0 further110=0 further111=0 first=101 top=101 cpu=11.6744
+a=56 index=899 layers=899 widths=11256 visits=248625 stored=239473 pairs=2045546 joins=1805905 residual=1698857 branches=377097949 degreeOK=152148 fills=82632 attempts=235182 complete=168371 graphs=10 cpu=21.5117
+Other E=49..49 completed [0,899) of 899 step=1 visited=899 records=more/other-49-49-0-899-1.bin
+Complete degrees=100644 direct=10 forests=0 further109=0 further110=0 further111=0 first=103 top=103 cpu=21.5119
+Running ./other 50 52 0
+Subprocess CPU 20.540 seconds. Elapsed 116.890 seconds.
+e=50 at=137 cost=0.332211 a=56 index=138 layers=138 widths=1684 visits=18670 stored=18399 pairs=131498 joins=121046 residual=117139 branches=220259362 degreeOK=14040870 fills=1938 attempts=5344 complete=13198186 graphs=1277 cpu=18.8788
+Complete degrees=11931155 direct=1277 forests=187 further109=0 further110=0 further111=0 first=111 top=108 cpu=18.8789
+e=50 at=150 cost=0.366561 a=56 index=151 layers=151 widths=1840 visits=20449 stored=20164 pairs=142018 joins=130629 residual=126389 branches=239736315 degreeOK=15123872 fills=2023 attempts=5573 complete=14228946 graphs=1366 cpu=20.4408
+Complete degrees=12826556 direct=1366 forests=208 further109=0 further110=0 further111=0 first=111 top=108 cpu=20.4409
+a=56 index=152 layers=152 widths=1853 visits=20577 stored=20292 pairs=143463 joins=131967 residual=127716 branches=241132588 degreeOK=15167555 fills=2023 attempts=5573 complete=14270061 graphs=1370 cpu=20.5341
+Other E=50..52 completed [0,152) of 152 step=1 visited=152 records=more/other-50-52-0-152-1.bin
+Complete degrees=12866202 direct=1370 forests=209 further109=0 further110=0 further111=0 first=111 top=108 cpu=20.5342
+Verified both disjoint partitions and membership in the generated catalogue.
+regular completed [0,38467) of 38467 records=more/regular-0-38467.bin
+nodes=2976654088 leaves=462714280 passed=73107874 forests=16744 evals=16744 fixed=16752 further109=0 further110=0 further111=0 first=116 top=108 cpu=192.849 widths 16671 73 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [0,500) of 7186 records=more/mixed-0-500.bin
+nodes=40595324 leaves=13694315 passed=3929219 forests=398 evals=398 fixed=414 further109=0 further110=0 further111=0 first=114 top=108 cpu=7.14228 widths 396 2 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [500,1500) of 7186 records=more/mixed-500-1500.bin
+nodes=71366799 leaves=22332845 passed=5969693 forests=600 evals=600 fixed=616 further109=0 further110=0 further111=0 first=109 top=108 cpu=12.171 widths 592 8 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [1500,2500) of 7186 records=more/mixed-1500-2500.bin
+nodes=70770941 leaves=19851810 passed=4709034 forests=454 evals=454 fixed=472 further109=0 further110=0 further111=0 first=109 top=108 cpu=13.7471 widths 442 12 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [2500,3500) of 7186 records=more/mixed-2500-3500.bin
+nodes=79307090 leaves=27580247 passed=6581619 forests=725 evals=725 fixed=760 further109=0 further110=0 further111=0 first=115 top=108 cpu=13.7368 widths 708 17 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [3500,4500) of 7186 records=more/mixed-3500-4500.bin
+nodes=62893200 leaves=20935439 passed=5037529 forests=497 evals=497 fixed=523 further109=0 further110=0 further111=0 first=109 top=108 cpu=14.2846 widths 492 5 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [4500,5500) of 7186 records=more/mixed-4500-5500.bin
+nodes=59032781 leaves=12575336 passed=3556523 forests=382 evals=382 fixed=411 further109=0 further110=0 further111=0 first=110 top=108 cpu=13.3855 widths 372 10 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [5500,6500) of 7186 records=more/mixed-5500-6500.bin
+nodes=45295982 leaves=9170012 passed=2632588 forests=339 evals=339 fixed=361 further109=0 further110=0 further111=0 first=114 top=108 cpu=12.7709 widths 331 8 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [6500,7186) of 7186 records=more/mixed-6500-7186.bin
+nodes=35444658 leaves=3963333 passed=484446 forests=44 evals=44 fixed=48 further109=0 further110=0 further111=0 first=108 top=108 cpu=5.70569 widths 36 8 0 0 0 0 0 0 0 0 0 0 0 0
+Other E=44..46 completed [0,60075) of 60075 step=1 visited=60075 records=more/other-44-46-0-60075-1.bin
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=24.3594
+Other E=47..47 completed [0,6000) of 18209 step=1 visited=6000 records=more/other-47-47-0-6000-1.bin
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=14.5552
+Other E=47..47 completed [6000,12000) of 18209 step=1 visited=6000 records=more/other-47-47-6000-12000-1.bin
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=21.3579
+Other E=47..47 completed [12000,18209) of 18209 step=1 visited=6209 records=more/other-47-47-12000-18209-1.bin
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=19.1335
+Other E=48..48 completed [0,6000) of 23675 step=1 visited=6000 records=more/other-48-48-0-6000-1.bin
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=40.1928
+Other E=48..48 completed [6000,12000) of 23675 step=1 visited=6000 records=more/other-48-48-6000-12000-1.bin
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=26.7855
+Other E=48..48 completed [12000,18000) of 23675 step=1 visited=6000 records=more/other-48-48-12000-18000-1.bin
+Complete degrees=9 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=32.926
+Other E=48..48 completed [18000,23675) of 23675 step=1 visited=5675 records=more/other-48-48-18000-23675-1.bin
+Complete degrees=1 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=31.7396
+Other E=49..49 completed [0,899) of 899 step=1 visited=899 records=more/other-49-49-0-899-1.bin
+Complete degrees=100644 direct=10 forests=0 further109=0 further110=0 further111=0 first=103 top=103 cpu=21.5119
+Other E=50..52 completed [0,152) of 152 step=1 visited=152 records=more/other-50-52-0-152-1.bin
+Complete degrees=12866202 direct=1370 forests=209 further109=0 further110=0 further111=0 first=111 top=108 cpu=20.5342
+Unbalanced masks 4507843. Balanced jobs 148663. Cases left at opposite orders 109, 110 and 111 are [0, 0, 0].
+Complete new exclusion. Conditional on the three pinned prior exclusions, a Q9 path has at most 221 edges.
+{"start": "2026-12-14T08:36:36.698552+00:00", "command": ["python3", "-B", "-S", "../release/replay.py", "--mode", "full", "--frontiers", "../../../../evaluation/frontiers", "--work", "../offline-full"], "exit": 0, "log": "replay-full.log", "cpu": 926.85707, "rss": 311689216, "wall": 5594.074}

@@ -1,0 +1,2 @@
+Direct order checks=168 omission sets=47432
+{"start": "2026-12-14T08:35:47.150606+00:00", "command": ["./screen-check"], "exit": 0, "log": "screen-tests.log", "cpu": 0.12799, "rss": 4784128, "wall": 0.995}

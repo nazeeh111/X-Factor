@@ -1,0 +1,1 @@
+{"start": "2026-12-14T07:01:49.560491+00:00", "command": ["c++", "-O3", "-std=c++17", "-I../candidate3", "../candidate3/more/plan.cpp", "-o", "split"], "exit": 0, "log": "split-build.log", "cpu": 3.10284, "rss": 111067136, "wall": 20.613}

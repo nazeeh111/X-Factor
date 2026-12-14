@@ -1,0 +1,44 @@
+Review sources and receipts verified (65 files).
+Pinned sources and prior evidence verified (17 files).
+Verified both disjoint partitions and membership in the generated catalogue.
+regular completed [0,38467) of 38467 records=more/regular-0-38467.bin
+nodes=2976654088 leaves=462714280 passed=73107874 forests=16744 evals=16744 fixed=16752 further109=0 further110=0 further111=0 first=116 top=108 cpu=202.498 widths 16671 73 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [0,500) of 7186 records=more/mixed-0-500.bin
+nodes=40595324 leaves=13694315 passed=3929219 forests=398 evals=398 fixed=414 further109=0 further110=0 further111=0 first=114 top=108 cpu=7.55493 widths 396 2 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [500,1500) of 7186 records=more/mixed-500-1500.bin
+nodes=71366799 leaves=22332845 passed=5969693 forests=600 evals=600 fixed=616 further109=0 further110=0 further111=0 first=109 top=108 cpu=12.2071 widths 592 8 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [1500,2500) of 7186 records=more/mixed-1500-2500.bin
+nodes=70770941 leaves=19851810 passed=4709034 forests=454 evals=454 fixed=472 further109=0 further110=0 further111=0 first=109 top=108 cpu=13.9604 widths 442 12 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [2500,3500) of 7186 records=more/mixed-2500-3500.bin
+nodes=79307090 leaves=27580247 passed=6581619 forests=725 evals=725 fixed=760 further109=0 further110=0 further111=0 first=115 top=108 cpu=13.9797 widths 708 17 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [3500,4500) of 7186 records=more/mixed-3500-4500.bin
+nodes=62893200 leaves=20935439 passed=5037529 forests=497 evals=497 fixed=523 further109=0 further110=0 further111=0 first=109 top=108 cpu=14.3125 widths 492 5 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [4500,5500) of 7186 records=more/mixed-4500-5500.bin
+nodes=59032781 leaves=12575336 passed=3556523 forests=382 evals=382 fixed=411 further109=0 further110=0 further111=0 first=110 top=108 cpu=13.5443 widths 372 10 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [5500,6500) of 7186 records=more/mixed-5500-6500.bin
+nodes=45295982 leaves=9170012 passed=2632588 forests=339 evals=339 fixed=361 further109=0 further110=0 further111=0 first=114 top=108 cpu=12.6428 widths 331 8 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [6500,7186) of 7186 records=more/mixed-6500-7186.bin
+nodes=35444658 leaves=3963333 passed=484446 forests=44 evals=44 fixed=48 further109=0 further110=0 further111=0 first=108 top=108 cpu=5.70842 widths 36 8 0 0 0 0 0 0 0 0 0 0 0 0
+Other E=44..46 completed [0,60075) of 60075 step=1 visited=60075 records=more/other-44-46-0-60075-1.bin
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=25.9485
+Other E=47..47 completed [0,6000) of 18209 step=1 visited=6000 records=more/other-47-47-0-6000-1.bin
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=14.6125
+Other E=47..47 completed [6000,12000) of 18209 step=1 visited=6000 records=more/other-47-47-6000-12000-1.bin
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=21.4354
+Other E=47..47 completed [12000,18209) of 18209 step=1 visited=6209 records=more/other-47-47-12000-18209-1.bin
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=19.3571
+Other E=48..48 completed [0,6000) of 23675 step=1 visited=6000 records=more/other-48-48-0-6000-1.bin
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=39.1699
+Other E=48..48 completed [6000,12000) of 23675 step=1 visited=6000 records=more/other-48-48-6000-12000-1.bin
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=26.2829
+Other E=48..48 completed [12000,18000) of 23675 step=1 visited=6000 records=more/other-48-48-12000-18000-1.bin
+Complete degrees=9 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=32.7665
+Other E=48..48 completed [18000,23675) of 23675 step=1 visited=5675 records=more/other-48-48-18000-23675-1.bin
+Complete degrees=1 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=31.7617
+Other E=49..49 completed [0,899) of 899 step=1 visited=899 records=more/other-49-49-0-899-1.bin
+Complete degrees=100644 direct=10 forests=0 further109=0 further110=0 further111=0 first=103 top=103 cpu=21.8103
+Other E=50..52 completed [0,152) of 152 step=1 visited=152 records=more/other-50-52-0-152-1.bin
+Complete degrees=12866202 direct=1370 forests=209 further109=0 further110=0 further111=0 first=111 top=108 cpu=20.9511
+Unbalanced masks 4507843. Balanced jobs 148663. Cases left at opposite orders 109, 110 and 111 are [0, 0, 0].
+Recorded cardinalities, intervals, termination and attachment audit agree.
+{"start": "2026-12-14T08:36:29.160008+00:00", "command": ["python3", "-B", "-S", "../release/replay.py", "--mode", "recorded", "--frontiers", "../../../../evaluation/frontiers", "--work", "."], "exit": 0, "log": "audit.log", "cpu": 0.67827, "rss": 136740864, "wall": 5.331}

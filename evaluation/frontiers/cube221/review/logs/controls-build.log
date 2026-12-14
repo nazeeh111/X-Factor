@@ -1,0 +1,1 @@
+{"start": "2026-12-14T06:17:46.344944+00:00", "command": ["c++", "-std=c++17", "-O3", "-I../staged", "../staged/more/controls.cpp", "-o", "controls"], "exit": 0, "log": "controls-build.log", "cpu": 2.9807, "rss": 123404288, "wall": 11.669}

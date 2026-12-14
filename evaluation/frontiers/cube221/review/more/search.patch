@@ -1,0 +1,296 @@
+--- more/observed.hpp
++++ more/search.hpp
+@@ -77,6 +77,7 @@
+ }
+ struct Degrees {
+-    Word once=0,twice=0,over=0;
++    Word once=0,twice=0,over=0,high=0,five=0,six=0,seven=0;
+     void add(Word n){
++        seven|=six&n; six|=five&n; five|=high&n; high|=over&n;
+         over|=twice&n;
+         twice|=once&n;
+@@ -89,5 +90,10 @@
+ Degrees degrees(Word opposite) {
+     Degrees d;
+-    for(int i=0;i<7;i++)d.add(along(opposite,i));
++    auto carry=[](Word x,Word y,Word z){return (x&y)|((x^y)&z);};
++    Word a=opposite,b=along(a,1),c=along(a,2),e=along(a,3),f=along(a,4),g=along(a,5),h=along(a,6);
++    Word u=a^b^c,v=e^f^g,p=carry(a,b,c),q=carry(e,f,g),r=carry(u,v,h);
++    Word lo=u^v^h,mid=p^q^r,hi=carry(p,q,r);
++    d.once=lo|mid|hi;d.twice=mid|hi;d.over=hi|(mid&lo);d.high=hi;
++    d.five=hi&(lo|mid);d.six=hi&mid;d.seven=d.six&lo;
+     return d;
+ }
+@@ -122,6 +128,8 @@
+ };
+ #include "../axes.hpp"
++#include "face_bounds.hpp"
+ struct Option {
+-    Word selected,free,forbidden;
++    Word packed;
++    Word selected,free,forbidden,touchable,twicePossible;
+     int capacity,contactCap,extra,covered,inside,maxWidth;
+ };
+@@ -142,5 +150,6 @@
+     Count count;
+     int n,quota,target,a,b,e,axisA[7],lower[16],rmin,lo,hi,requiredTiny;
+-    Pair A,H,iso,ends,dyad,weak,rich;
++    Pair A,H,iso,ends,dyad,weak,rich,alone,shortEnd;
++    int cMinimum[2];
+     Pair partialWeak,partialRich;
+     int weakSum,weakWidth;
+@@ -151,5 +160,94 @@
+     // The obligations of the exact joined pair.
+     int t,minG,minPer[2],requiredF,gEdgeFloor;
+-    Pair J,outer,fixedWitness;
++    Pair J,outer,fixedWitness,canTouch,singles;
++    local::Local face;
++    bool ordered=false;
++    bool (*dismiss)(Mask,Mask)=nullptr;
++    int contactQ[2];
++    // Every B edge outside G touches a selected contact. For the axes
++    // with a deficit, the J edges and the H-only edges admit separate
++    // distinct-source budgets. Use all candidate contacts here, even
++    // though many of these choices cannot occur simultaneously.
++    bool axesPossible(Pair g,Pair pool,int allowance){
++        if(!t)return true;
++        Pair crossing{},single{},live={pool[0]&singles[0],pool[1]&singles[1]};
++        Pair combined={g[0]|live[0],g[1]|live[1]};
++        int need=0;
++        for(int i=0;i<7;i++)if(axisA[i]<t){
++            int d=t-axisA[i]-pop(g[0]&along(g[1],i));
++            if(d<=0)continue;
++            need+=d;
++            Word c0=J[0]&along(pool[1],i),c1=J[1]&along(pool[0],i);
++            Word x0=live[0]&along(combined[1],i),x1=live[1]&along(combined[0],i);
++            if(pop(c0)+pop(c1)+pop(x0)+pop(x1)<d)return false;
++            crossing[0]|=c0;crossing[1]|=c1;
++            single[0]|=x0;single[1]|=x1;
++        }
++        if(need>allowance)return false;
++        if(need>crossing.count()+pop(neighbors(single[0])&J[1])+pop(neighbors(single[1])&J[0]))return false;
++        return true;
++    }
++    // Any contact retained after r more free deletions can have at most
++    // r + 2 minus its number of crossing neighbours in the current G.
++    // If a single would need exactly r deletions, its one remaining free
++    // neighbour cannot already have two free neighbours. Deleting such
++    // a neighbour instead leaves no free contact and costs r+1.
++    bool room(const Pair& g,const Degrees* row,int spare,int cap){
++        int limit=spare;
++        for(int iteration=0;iteration<3;iteration++){
++            if(limit>5)return true;
++            Pair selected;int used=0,live=0,productive=0;
++            for(int c=0;c<2;c++){
++                int z=1-c;
++                if(!outer[c]){selected[c]=0;continue;}
++                auto high=[&](int n){
++                    switch(n){
++                        case 1:return row[c].once;
++                        case 2:return row[c].twice;
++                        case 3:return row[c].over;
++                        case 4:return row[c].high;
++                        case 5:return row[c].five;
++                        case 6:return row[c].six;
++                        default:return row[c].seven;
++                    }
++                };
++                Word light=neighbors(g[z]&~row[z].twice);
++                Word possible=outer[c]&~high(limit+2)&(~high(limit+1)|(singles[c]&light));
++                Word single=possible&singles[c];
++                int individual=pop(J[z]&neighbors(single));
++                int valid=pop(J[z]&neighbors(possible));
++                int q=min(pop(possible),(valid+individual)/2);
++                used+=q;live+=valid;productive+=individual;
++                if(2*(q+pop(g[c]))+pop(J[c])<requiredF)return false;
++                selected[c]=possible;
++            }
++            if(used+g.count()<b-t || cap+min(2*used,live+productive)<requiredF)return false;
++            if(iteration==0 && !axesPossible(g,selected,min(2*used,live+productive)))return false;
++            int next=g.count()+used-(b-t);
++            if(next>=limit)break;
++            limit=next;
++        }
++        return true;
++    }
++    int leftSmall;
++    // A forest on n-r>0 retained labels needs fewer than n-r edges.
++    // Omitting a vertex of current degree d erases at most d edges.
++    // A label of excess d-2 can relieve its own obligation and at most
++    // one unit on each adjacent overloaded label. In particular it can
++    // relieve at most d-2+min(d,number of overloaded neighbours).
++    inline bool reject(const Pair& g,const Pair& fixed,const Degrees* row,
++                       Pair over,int r,int n) const {
++        if(minG<=0)return false;
++        auto both=[&](Word u,Word v){return pop(g[0]&u)+pop(g[1]&v);};
++        int excess=over.count();
++        int high[4]={both(row[0].high,row[1].high),both(row[0].five,row[1].five),
++                     both(row[0].six,row[1].six),both(row[0].seven,row[1].seven)};
++        int E=both(row[0].once,row[1].once)+both(row[0].twice,row[1].twice);
++        int improve=2*r;
++        for(int h:high){excess+=h;improve+=min(h,r);}
++        E=(E+excess)/2;
++        if(E-n>=improve)return true;
++        return false;
++    }
+     // Generate only compliant representations, permitting at most quota
+     // omitted A isolates on each side. At each selected crossing set j,
+@@ -179,5 +277,9 @@
+         if(maxWidth<lo || maxWidth<m)return;
+         if(m>=first[c]){
+-            bins[c][m].push_back(Option{j,u,forbidden,p+q,q,extra,covered,min(supplied,2*(p+q)-m),maxWidth});
++            // C edges can only reach untouched vertices or singles.
++            // Capturing this fact here lets the other colour use the same
++            // capacity masks at every join with this particular choice.
++            Degrees possible=degrees(u|single);
++            bins[c][m].push_back(Option{ordered?face.pack(c,j):Word(0),j,u,forbidden,possible.once,possible.twice,p+q,q,extra,covered,min(supplied,2*(p+q)-m),maxWidth});
+             count.stored++;
+         }
+@@ -218,7 +320,8 @@
+             f+=edges;
+         }
+-        if(f<requiredF)return false;
++        if(f<requiredF||(ordered&&f>e))return false;
+         Mask B=encode(s);
+         if(exact && B!=witness)return false;
++        if(dismiss&&dismiss(original,B))return false;
+         ++count.graphs;
+         Graph g;
+@@ -239,4 +342,17 @@
+         if(!need)return finalCheck(s);
+         if(f+2*need<requiredF)return false;
++        if(ordered){
++            if(f+need>e)return false;
++            Pair possible=combine(s,available);
++            int shortfall=0;
++            for(int i=0;i<n;i++)if(axisA[i]<t){
++                int needWidth=t-axisA[i];
++                int soFar=pop(s[0]&along(s[1],i));
++                if(soFar>=needWidth)continue;
++                if(pop(possible[0]&along(possible[1],i))<needWidth)return false;
++                shortfall+=needWidth-soFar;
++            }
++            if(shortfall>2*need)return false;
++        }
+         while(available.count()>=need){
+             int c=available[0]?0:1,z=1-c;
+@@ -295,4 +411,19 @@
+         int cap=min(row[0].capacity(g[0]),row[1].capacity(g[1]));
+         if(cap<gEdgeFloor)return false;
++        if(ordered&&t&&s0+s1-minG<=5 && !room(g,row,s0+s1-minG,cap))return false;
++        if(gEdgeFloor>0){
++            int half=(gEdgeFloor+1)/2;
++            int need0=max(half,gEdgeFloor-pop(row[0].twice&g[0]));
++            int need1=max(half,gEdgeFloor-pop(row[1].twice&g[1]));
++            // With fewer contacts than floor(L/2), each one fewer
++            // raises both colour minima by at least one, but increases
++            // the allowed total number of free vertices by just one.
++            if(need0+need1>b-t-(requiredF-gEdgeFloor)/2)return false;
++        }
++        // Any free label with neither a remaining neighbour nor any
++        // prospective single contact will stay isolated if retained.
++        Word alone0=g[0]&~(row[0].once|canTouch[0]),alone1=g[1]&~(row[1].once|canTouch[1]);
++        if(pop(alone0)+pop(alone1)>s0+s1-minG+leftSmall)return false;
++        if(pop(alone0&fixed[0])+pop(alone1&fixed[1])>leftSmall)return false;
+         Pair over={row[0].over&g[0],row[1].over&g[1]};
+         if(s0==minPer[0])fixed[0]=g[0];
+@@ -300,6 +431,14 @@
+         if(over[0]||over[1]){
+             if(s0+s1==minG)return false;
+-            int c=over[0]?0:1,z=c^1;
+-            int x=pull(over[c]);
++            if(reject(g,fixed,row,over,s0+s1-minG,s0+s1))return false;
++            // Prefer an overloaded fixed centre, then one with many neighbours.
++            Pair high={over[0]&fixed[0],over[1]&fixed[1]};
++            if(!(high[0]|high[1])){
++                high={g[0]&row[0].five,g[1]&row[1].five};
++                if(!(high[0]|high[1]))high={g[0]&row[0].high,g[1]&row[1].high};
++                if(!(high[0]|high[1]))high=over;
++            }
++            int c=high[0]?0:1,z=c^1;
++            int x=pull(high[c]);
+             if(!(bit(x)&fixed[c])){
+                 Pair smaller=g;smaller[c]^=bit(x);
+@@ -311,5 +450,5 @@
+             fixed[c]|=bit(x);
+             for(Word keep=optional;;keep=(keep-1)&optional){
+-                if(pop(keep)<=room){
++                if(pop(keep)<=room && pop(keep)>=minG-(s0+s1-pop(optional))){
+                     Pair smaller=g,forced=fixed;
+                     smaller[z]=(g[z]^optional)|keep;
+@@ -334,17 +473,45 @@
+         if((x.forbidden&y.selected)||x.covered+y.covered<requiredTiny)return false;
+         ++count.join;
++        if(ordered && !face.allows(x.packed|y.packed,t,e))return false;
+         Pair u={y.free,x.free};
++        // At most rich_i untouched vertices can contribute two edges
++        // inside C. Every other retained C vertex contributes at most one.
++        int r0=pop(u[0]&x.twicePossible),r1=pop(u[1]&y.twicePossible);
++        int R=requiredF-t;
++        if(max(cMinimum[0],R-r0)+max(cMinimum[1],R-r1)>b-t)return false;
++        if(r0+pop(u[0]&x.touchable)+y.extra<R||r1+pop(u[1]&y.touchable)+x.extra<R)return false;
++        // Untouched H isolates and whole H dyads use a common quota.
++        int spare=x.capacity+y.capacity-(b-t);
++        int quotaLeft=x.covered+y.covered-requiredTiny;
++        int singleton=pop(alone[0]&u[0])+pop(alone[1]&u[1]);
++        int shortPairs=pop(shortEnd[0]&u[0]&neighbors(shortEnd[1]&u[1]));
++        if(singleton+2*shortPairs>spare+quotaLeft+min(shortPairs,quotaLeft))return false;
+         int allowance=min(t+x.extra+y.extra,2*(x.contactCap+y.contactCap));
+         gEdgeFloor=requiredF-allowance;
++        J={x.selected,y.selected};
++        if(ordered)for(int c=0;c<2;c++){
++            auto hits=degrees(J[1-c]);
++            outer[c]=(H[c]^u[c])&~hits.over;
++            singles[c]=outer[c]&~hits.twice;
++        }
+         int pay=0,edges=0;
+         for(int i=0;i<n;i++){
+             int f=pop(u[0]&along(u[1],i));
+             edges+=f;
++            if(ordered && t>f+axisA[i]){
++                int over=pop((u[0]|singles[0])&along((u[1]|singles[1]),i))
++                         +pop(J[0]&along(outer[1],i))+pop(outer[0]&along(J[1],i));
++                if(t>axisA[i]+over)return false;
++            }
+             pay+=max(0,t-f-axisA[i]);
+         }
+         if(pay>allowance||edges<gEdgeFloor)return false;
++        if(ordered && !axesPossible(u,outer,allowance))return false;
+         J={x.selected,y.selected};
+         if(exact && ((original&witness)!=encode(J)))return false;
+-        outer={H[0]^u[0],H[1]^u[1]};
++        if(!ordered)outer={H[0]^u[0],H[1]^u[1]};
++        leftSmall=quotaLeft;
++        canTouch={neighbors(outer[1]&~degrees(J[0]).twice),
++                  neighbors(outer[0]&~degrees(J[1]).twice)};
+         minG=b-t-x.contactCap-y.contactCap;
+         minPer[0]=(requiredF-pop(J[0])+1)/2-y.contactCap;
+@@ -356,4 +523,5 @@
+     // proof passes all 15 widths, without using the generating filters.
+     bool run(Mask source,int total=113,int floor=100,int small=2,int widths=32767,int dim=7) {
++        if(ordered)ensure(total==112&&dim==7&&size128(source)==56&&small==2,"ordered scope");
+         original=source;if(exact)fixedWitness=decompose(witness);n=dim;quota=small;target=floor;
+         ensure(n>=1&&n<=7&&quota>=0&&quota<=2,"bad task");
+@@ -374,4 +542,8 @@
+         for(int c=0;c<2;c++)dyad[c]=ends[c]&neighbors(ends[1-c]);
+         requiredTiny=iso.count()+pop(dyad[0])-quota;
++        for(int c=0;c<2;c++){
++            alone[c]=H[c]&~weak[c];
++            shortEnd[c]=(weak[c]^rich[c])&neighbors(weak[1-c]^rich[1-c]);
++        }
+         e=0;
+         int hEdges[7];
+@@ -419,4 +591,5 @@
+             }
+         }
++        if(ordered)face.prepare(original,axisA);
+         ++count.layers;
+         count.widths+=pop(active);
+@@ -451,4 +624,7 @@
+                 const auto& left=bins[0][m];const auto& right=bins[1][t-m];
+                 if(left.empty()||right.empty())continue;
++                cMinimum[0]=max(0,(requiredF-m+1)/2);
++                cMinimum[1]=max(0,(requiredF-(t-m)+1)/2);
++                if(cMinimum[0]+cMinimum[1]>b-t)continue;
+                 for(const auto& l:left){
+                     if(l.capacity+right.front().capacity<b-t)break;

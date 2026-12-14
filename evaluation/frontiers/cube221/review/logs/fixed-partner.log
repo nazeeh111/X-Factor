@@ -1,0 +1,4 @@
+Q4 forests=14911 partial free graphs=89662 zero size slack=11033
+Order-112 exact partners=202 nonzero widths=30 fixed extra-edge negatives=202
+Three least-width orientations of the 112/104 example recovered, fixed 105 rejected.
+{"start": "2026-12-14T07:05:18.251792+00:00", "command": ["./extra_controls"], "exit": 0, "log": "fixed-partner.log", "cpu": 0.05633, "rss": 4227072, "wall": 0.406}

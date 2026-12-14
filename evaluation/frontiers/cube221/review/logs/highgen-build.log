@@ -1,0 +1,1 @@
+{"start": "2026-12-12T22:05:45.685099+00:00", "command": ["c++", "-O3", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-I", "../../evaluation/frontiers/cube/review", "more/generate_high.cpp", "-o", "more/generate_high"], "exit": 0, "log": "highgen-build.log", "cpu": 3.94163, "rss": 91996160, "wall": 75.877}
