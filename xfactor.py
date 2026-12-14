@@ -100,17 +100,43 @@ def same_json(left, right):
     return canonical_json(left) == canonical_json(right)
 
 
-def save(path, obj, *, compact=False):
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False, mode="w", encoding="utf-8") as out:
-        try:
-            json.dump(obj, out, ensure_ascii=False, indent=None if compact else 2,
-                      separators=(",", ":") if compact else None, allow_nan=False)
+def write_record(out, obj):
+    """Emit compact JSON. Avoid a second whole-history copy on long investigations."""
+    encode = json.JSONEncoder(ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode
+    batch = 32
+    if (not isinstance(obj, dict) or not any(isinstance(v, list) and len(v) > batch for v in obj.values())
+            or not all(isinstance(k, str) for k in obj)):
+        out.write(encode(obj))
+        return
+    out.write("{")
+    for i, (key, value) in enumerate(obj.items()):
+        if i:
+            out.write(",")
+        out.write(encode(key) + ":")
+        if isinstance(value, list) and len(value) > batch:
+            out.write("[")
+            for j in range(0, len(value), batch):
+                if j:
+                    out.write(",")
+                # Drop only the surrounding brackets of this serialized batch.
+                out.write(encode(value[j:j+batch])[1:-1])
+            out.write("]")
+        else:
+            out.write(encode(value))
+    out.write("}")
+
+
+def save(path, obj):
+    out = tempfile.NamedTemporaryFile(dir=path.parent, delete=False, mode="w", encoding="utf-8")
+    try:
+        with out:
+            write_record(out, obj)
             out.flush()
             os.fsync(out.fileno())
-        except BaseException:
-            Path(out.name).unlink(missing_ok=True)
-            raise
-    os.replace(out.name, path)
+        os.replace(out.name, path)
+    except BaseException:
+        Path(out.name).unlink(missing_ok=True)
+        raise
     fd = os.open(path.parent, os.O_RDONLY)
     try:
         os.fsync(fd)
@@ -794,7 +820,7 @@ def run_capability(root, state, request, name, spec, query):
             saved = read_record(receipt)
         except FileNotFoundError:
             # The run lock serializes callers. Persist intent before the child can cause an effect.
-            save(receipt, {"operation_id": operation, "status": "indeterminate"}, compact=True)
+            save(receipt, {"operation_id": operation, "status": "indeterminate"})
         except (ValueError, RecursionError):
             return uncertain
         else:
@@ -814,7 +840,7 @@ def run_capability(root, state, request, name, spec, query):
             check["detail"] += " Tool-reported failure (unverified): " + exc.research_failure
         return check
     if guarded:
-        save(receipt, {"operation_id": operation, "status": "returned", "observation": observation}, compact=True)
+        save(receipt, {"operation_id": operation, "status": "returned", "observation": observation})
     return returned(observation)
 
 
@@ -1631,7 +1657,7 @@ def check_claim(root, state, args):
         raise ValueError("supplementary verifier did not establish a claim: " + check["detail"][:800])
     record.update(check=check, checked_at=time.time())
     path.parent.mkdir(exist_ok=True)
-    save(path, record, compact=True)
+    save(path, record)
     return dict(record, source=str(path))
 
 
@@ -1765,7 +1791,7 @@ def submit(root, state, reply, origin="host submission"):
         brief, research, checkpoint_only = None, None, None
         interrupted = str(exc)[:800]
     if not recovering:
-        save(path, reply, compact=True)
+        save(path, reply)
     check = dict(status="unresolved", detail="No independent verifier configured")
     if interrupted:
         check.update(detail="Interrupted submission needs review. " + interrupted, needs_recheck=True)

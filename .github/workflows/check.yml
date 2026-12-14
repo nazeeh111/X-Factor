@@ -207,6 +207,8 @@ jobs:
           python3 -IBS evaluation/prior-credit/replay.py
           python3 -B -S evaluation/decision-cost/trial.py
           python3 -B -S evaluation/update-cost/compare.py --check
+          python3 -IBS evaluation/checkpoint-cost/compare.py
+          python3 -IBS evaluation/checkpoint-cost/compare.py --measure "$RUNNER_TEMP/checkpoint.jsonl"
           python3 -B -S evaluation/lineage-cost/compare.py
           python3 -IBS evaluation/lineage-cost/revised.py
           python3 -IBS evaluation/lineage-cost/revised.py --measure "$RUNNER_TEMP/revised-times.jsonl" --rounds 1

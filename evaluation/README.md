@@ -17,6 +17,7 @@ python3 -B -S evaluation/constructive-search/check_ceiling.py
 | Did optimizing a training score help? | [30 trials with five methods](policies/README.md) compare three selection cutoffs against 48 unseen panels. [A separate audit](policies/review/POLICY_AUDIT.md) tests scoring errors, shared shortcuts and ranking instability. |
 | Does a long chain still check? | [The 1,200-claim failure and four paired replays](lineage-cost/README.md) test stack depth, blocked descendants and the cost of unchanged evidence. |
 | Can we find the right prior evidence? | [The first 105 questions](recall/README.md) exercise scope and privacy. [64 further questions](recall/transfer/README.md) reveal a loss on complete evidence sets against a simple lexical ranking. |
+| How much does a checkpoint cost? | [Four writers on 64 archived runs and a long chain](checkpoint-cost/README.md) test size, CPU, memory and interruption behavior. |
 | Does a host need the whole history again? | [Rebuild all 79 prompts from the design comparison](update-cost/README.md) and measure bytes, tokens and CPU. |
 | Is selective reuse worth its cost? | [Paired correction replay](retest/README.md) compares selective checks, complete rechecks and a fresh reconstruction. |
 | What survives an interruption? | [X-HarnessBench version 1](replication/README.md) uses new investigators, changed scientific inputs and a separately registered fresh-start condition. |
