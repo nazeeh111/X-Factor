@@ -7,6 +7,10 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
+
+import xfactor
+from integrations import mailbox
 
 ENGINE = Path(__file__).resolve().parents[1]
 EXAMPLE = ENGINE / "examples/plug-in"
@@ -85,7 +89,6 @@ class MailboxConfig(unittest.TestCase):
         self.assertEqual(json.loads(self.config.read_bytes()), self.settings)
 
     def test_same_id_rejects_changed_evidence_and_conflicting_answers(self):
-        from integrations import mailbox
         path = self.project / "packet.json"
         original = {"request_id": "a", "remaining": 3, "evidence": [1]}
         mailbox.publish(path, original, refresh_budget=True)
@@ -94,6 +97,51 @@ class MailboxConfig(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "conflicting packet"):
                 mailbox.publish(path, packet, refresh_budget=is_request)
         self.assertEqual(json.loads(path.read_bytes()), original)
+
+    def test_builtin_requires_exact_command_and_preserves_rejected_output(self):
+        self.mailbox.mkdir()
+        request = dict(request_id="r7", remaining=2, objective="A measured value")
+        base = self.mailbox/mailbox.key("r7")
+        request_file = base.with_suffix(".request.json")
+        answer = base.with_suffix(".answer.json")
+        model = [sys.executable,str(ENGINE/"integrations/mailbox.py"),"request",str(self.mailbox)]
+        state = dict(config=dict(model=model,timeout=1),cwd=str(self.project))
+        with patch.object(xfactor.adapter_io,"exchange",side_effect=AssertionError("child process")):
+            reply = dict(request_id="r7",strategy="measure",claim="6")
+            answer.write_text(json.dumps(reply))
+            self.assertEqual(xfactor.invoke(state,"model",request),reply)
+            self.assertEqual(json.loads(request_file.read_bytes()),request)
+            self.assertEqual(xfactor.invoke(state,"model",dict(request,remaining=4)),reply)
+            self.assertEqual(json.loads(request_file.read_bytes())["remaining"],4)
+            with self.assertRaisesRegex(ValueError,"conflicting"):
+                xfactor.invoke(state,"model",dict(request,objective="Another question"))
+            for bad in (b"{",json.dumps(dict(reply,request_id="r8")).encode(),b"x"*(xfactor.LIMIT+102)):
+                answer.write_bytes(bad)
+                with self.assertRaises(xfactor.RejectedModelOutput) as raised:
+                    xfactor.invoke(state,"model",request)
+                self.assertEqual(raised.exception.data,bad[:xfactor.LIMIT])
+                self.assertEqual(raised.exception.size,len(bad))
+            with self.assertRaisesRegex(AssertionError,"child process"):
+                xfactor.invoke(state,"model",request,model+["a nonstandard argument"])
+            with self.assertRaisesRegex(AssertionError,"child process"):
+                xfactor.invoke(state,"model",request,[*model[:3],"relative"])
+            with self.assertRaisesRegex(AssertionError,"child process"):
+                xfactor.invoke(state,"verifier",request,model)
+
+    def test_timeout_leaves_one_request_open_and_a_retry_can_use_the_answer(self):
+        msg=dict(request_id="r1",remaining=7)
+        with self.assertRaises(subprocess.TimeoutExpired):
+            mailbox.request(self.mailbox,msg,timeout=.02)
+        req, = self.mailbox.glob("*.request.json")
+        before=req.stat()
+        self.assertEqual(json.loads(req.read_bytes()),msg)
+        reply=dict(request_id="r1",claim="Test",strategy="Verify")
+        mailbox.publish(self.mailbox/(mailbox.key("r1")+".answer.json"),reply)
+        data,size=mailbox.request(self.mailbox,msg,timeout=2)
+        self.assertEqual(size,len(data))
+        self.assertEqual(json.loads(data),reply)
+        self.assertEqual(before.st_ino,req.stat().st_ino)
+        self.assertEqual(before.st_mtime_ns,req.stat().st_mtime_ns)
 
     def test_existing_model_transport_fails_before_publication(self):
         for name in ("model", "prompt_model"):

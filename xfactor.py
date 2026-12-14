@@ -148,8 +148,19 @@ def invoke(state, role, packet, argv=None, *, operation_id=None):
         payload = json.dumps(packet).encode()
     cwd = cfg.get("prompt_workdir", state["cwd"]) if direct else state["cwd"]
     env = dict(os.environ, X_FACTOR_OPERATION_ID=operation_id) if operation_id else None
-    proc, data, size = adapter_io.exchange(argv, payload, cwd=cwd, env=env,
-                                           timeout=cfg.get("timeout", 60), limit=LIMIT + 1)
+    if (role == "model" and not direct and len(argv) == 4 and argv[2] == "request"
+            and argv[0] == sys.executable and Path(argv[3]).is_absolute()
+            and argv[1] == str(Path(__file__).resolve().parent / "integrations/mailbox.py")):
+        # Recognize precisely the built-in file transport, including saved
+        # configurations. Keep arbitrary model commands in the process adapter.
+        from integrations import mailbox
+        if len(payload) > LIMIT:
+            raise ValueError("mailbox request exceeds 1 MiB")
+        data, size = mailbox.request(Path(argv[3]),packet,timeout=cfg.get("timeout",60))
+        proc = subprocess.CompletedProcess(argv,0)
+    else:
+        proc, data, size = adapter_io.exchange(argv, payload, cwd=cwd, env=env,
+                                               timeout=cfg.get("timeout", 60), limit=LIMIT + 1)
     if role != "model":
         if role == "capability" and proc.returncode:
             try:

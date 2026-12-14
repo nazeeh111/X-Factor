@@ -149,6 +149,8 @@ jobs:
           fetch-depth: 0
       - name: Test three fresh checkouts and restore the archive under a live request
         run: |
+          python3 -IBS evaluation/mailbox/compare.py
+          python3 -IBS evaluation/mailbox/compare.py --timeout 5
           python3 -IBS evaluation/installation/report.py
           git branch install-check HEAD
           python3 -IBS evaluation/installation/compare.py "$RUNNER_TEMP/installs.jsonl" --branch install-check --expand
