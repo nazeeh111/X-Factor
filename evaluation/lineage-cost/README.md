@@ -22,6 +22,26 @@ A depth-first walk uses an explicit stack. Each link must point strictly backwar
 
 Tests include a forward link, a corrupted claim, two ledgers sharing request IDs, a verifier changing a second input and a healthy sibling of a failed claim. The [real corrected measurements](../retest/README.md) test the case where verifier work is necessary. The [read-only search](../retest/recall.py) checks that a new researcher sees the replacement and still finds the warning.
 
+## Finding a corrected claim again
+
+Returning the right statement is only part of recovery. A positive recheck could change, withdraw or later reinstate a statement. The previous reader pointed to its original attempt with no way to distinguish which recheck supplied the current result in the answer. The [corrected spectroscopy experiment](../retest/recall.py) now checks that the returned lead, trace and single-certificate receipt all name the same attempt, submitted request and exact index in the run's recheck list. A lead remains historical.
+
+A separate [timed regression](revised.py) creates the recurrence above on disk and gives every claim two successful rechecks, in opposite orders. The last claim's second recheck is at position N+1. We searched the complete local ledger from a separate research question. Each reader also faced a changed first input. In [nine fresh processes](revised.jsonl) the older reader named the right statement on all nine intact queries and the recheck on none. Both updated variants returned both identifiers on every intact query. All variants withheld all downstream claims on all three stale queries each. The new identifiers cost 41–45 bytes per returned lead on these inputs with the path normalized to `project`. No extra data is stored on disk.
+
+| Claims | Condition | Previous | Rebuild per hit | Reuse within a read |
+| ---: | --- | ---: | ---: | ---: |
+| 16 | Current | 0.0123 | 0.0045 | 0.0051 |
+| 256 | Current | 0.0560 | 0.0500 | 0.0250 |
+| 1,200 | Current | 0.9561 | 0.7008 | 0.1225 |
+| 1,200 | Changed first input | 0.8683 | 0.5535 | 0.0452 |
+
+These are median process CPU seconds across three rotating orders. Median elapsed time at 1,200 current claims went from 4.16 to 0.53 seconds on a busy host. Setup, imports before the call, the scientific calculations and downstream work are excluded. The first small query can include deferred imports. More indexing can hurt there. “Rebuild” uses the same changes as the selected code except that each attempt rebuilds its table of applicable checks. The selected reader constructs it once on demand, retaining it for one immutable ledger in one query. A later command starts fresh. The predecessor is [324d413](https://github.com/nazeeh111/X-Factor/tree/324d413b7392468c4bbef80068f4ec6d14ceb2fc). This artificial all-match stress case tests scaling and source identification. It says nothing about ranking accuracy on new questions.
+
+```sh
+python3 -IBS evaluation/lineage-cost/revised.py
+python3 -IBS evaluation/lineage-cost/revised.py --measure times.jsonl
+```
+
 ## Replay
 
 Run the archived arithmetic, then measure against [the previous reader](https://github.com/nazeeh111/X-Factor/tree/cac95fbb55eb386bb0bf2b385c41cb7c3d5e7efe) in a full Git checkout. Use ordinary Python with its default recursion limit. A future runtime with a higher limit may invalidate the historical failure control.

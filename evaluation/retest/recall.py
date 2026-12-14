@@ -59,6 +59,16 @@ def trial(home):
     change = execute(root, cli, "--retest", writer)
     expect(change["rechecked"] == [1,2,9], "Wrong correction set")
     after, records = inspect("withdrawal")
+    history = json.loads((writer/"state.json").read_bytes())
+    traced = {r["attempt"]:r for r in change["findings"]}
+    for position,number in enumerate(change["rechecked"],1):
+        first = next(r for r in (v[0] for v in records.values() if v) if r["attempt"] == number)
+        receipt = execute(root, ENGINE/"xfactor.py", "status", writer, "--attempt", str(number))
+        request = history["history"][number-1]["response"]["request_id"]
+        for item in (first, receipt, traced[number]):
+            expect((item.get("recheck"),item["request_id"]) == (position,request),
+                   "Incorrect verdict or submission locator")
+    expect(history == json.loads((writer/"state.json").read_bytes()), "Receipt changed research")
     count = solve(data)["count"]
     (root/"storage.json").write_text(json.dumps(dict(n=count)))
     packet = execute(root, cli, "--resume", writer)

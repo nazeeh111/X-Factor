@@ -96,6 +96,8 @@ class WitnessReceipt(unittest.TestCase):
             self.assertEqual(prior["effective_check"]["status"], "unresolved")
         self.cli("recheck", self.run)
         self.assertEqual(self.receipt(3)["evidence_status"], "current")
+        self.assertEqual(self.receipt(3).get("recheck"), 1)
+        self.assertNotIn("recheck", self.receipt(2))
         self.assertEqual(self.receipt(2)["evidence_status"], "superseded")
 
     def test_unregistered_checker_identifies_the_recorded_verdict(self):

@@ -61,6 +61,27 @@ class History(unittest.TestCase):
         other["rechecks"]=[dict(attempt=1,revision=0,check=dict(status="unresolved",detail="Rejected."))]
         self.assertEqual(xfactor.attempt_receipt(other,3,snapshots)["evidence_status"],"stale")
 
+    def test_each_lookup_keeps_one_index_and_forgets_it_across_edits(self):
+        self.add("red")
+        self.add("blue", 1)
+        snapshots = {}
+        old = xfactor.attempt_checks(self.state, snapshots)
+        self.assertIs(old, xfactor.attempt_checks(self.state, snapshots))
+        support = deepcopy(self.state["history"][0]["check"])
+        self.state["rechecks"] = [dict(attempt=1, revision=0, check=support)]
+        new = xfactor.attempt_checks(self.state, snapshots)
+        self.assertIsNot(old, new)
+        self.assertEqual(xfactor.attempt_receipt(self.state, 1, snapshots)["recheck"], 1)
+        other = deepcopy(self.state)
+        other["rechecks"][0]["check"]["verified_claim"] = "changed statement"
+        self.assertIsNot(new, xfactor.attempt_checks(other, snapshots))
+        self.assertEqual(xfactor.attempt_receipt(other, 2, snapshots)["evidence_status"], "stale")
+        self.assertEqual(xfactor.attempt_receipt(self.state, 2, snapshots)["evidence_status"], "current")
+        self.state["configuration_history"] = [dict(config=self.config, attempts=2, cwd=str(self.root))]
+        check = xfactor.attempt_receipt(self.state, 2, snapshots)
+        self.assertEqual(check["evidence_status"], "superseded")
+        self.assertNotIn("recheck", check)
+
     def test_unavailable_parent_does_not_block_a_different_branch(self):
         self.add("red")
         self.add("blue")

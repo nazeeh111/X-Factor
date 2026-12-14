@@ -60,6 +60,28 @@ class EvidenceRecall(unittest.TestCase):
         (self.root/"scope.py").write_text("new checker")
         self.assertFalse(self.recall())
 
+    def test_restored_claim_names_the_latest_check_after_a_withdrawal(self):
+        original = dict(self.check, status="partial", verified_claim="Old pulse phase range 53.")
+        self.peer["history"][0]["check"] = original
+        new = dict(original, verified_claim="Corrected pulse phase range 61.")
+        self.peer["rechecks"] = [dict(attempt=1, revision=0, check=r)
+                                for r in (self.check, new, deepcopy(new))]
+        receipt = xfactor.attempt_receipt(self.peer, 1)
+        trace, = lineage.rows(self.peer)
+        for reading in (receipt, trace, *self.recall(), *self.recall(external=True)):
+            with self.subTest(keys=tuple(reading)):
+                self.assertEqual(reading.get("recheck"), 3)
+                self.assertEqual(reading.get("request_id"), "r-1")
+        lead, = self.recall()
+        self.assertEqual(lead["evidence"]["status"], "unresolved")
+        self.assertEqual(lead["prior_claim"], new["verified_claim"])
+        self.assertNotIn("range 53", str(lead))
+        self.assertNotIn("certificate", lead)
+        (self.root/"pulse").write_text("new waveform")
+        self.assertFalse(self.recall())
+        self.assertEqual(xfactor.attempt_receipt(self.peer, 1)["evidence_status"], "stale")
+        self.assertEqual(xfactor.attempt_receipt(self.peer, 1).get("recheck"), 3)
+
     def test_registered_controls_bind_all_groups(self):
         self.cfg["verifier_controls"] = [{"test":"dummy"}]
         self.assertFalse(self.recall())

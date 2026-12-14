@@ -79,7 +79,7 @@ def dependencies(state, response, *, before=None, snapshots=None):
     revision = (len(history), len(state.get("rechecks", [])), len(state.get("user_context", [])),
                 len(state.get("configuration_history", [])))
     if cache is None or cache[0] is not state or cache[1] != revision:
-        cache = snapshots["support"] = (state, revision, xfactor.attempt_checks(state), {}, {})
+        cache = snapshots["support"] = (state, revision, xfactor.attempt_checks(state, snapshots), {}, {})
     _, _, lookup, checked, failed = cache
     for parent in refs:
         stack = [parent]
@@ -170,12 +170,12 @@ def rows(state, *, project=True, snapshots=None):
             # result since this iterator yielded. Discard both views.
             snapshots.clear()
             revision = len(state.get("rechecks", []))
-            lookup = xfactor.attempt_checks(state)
+            lookup = xfactor.attempt_checks(state, snapshots)
         reply = entry["response"]
         if ("tool_call" in reply or entry["check"].get("research_checkpoint")
                 or reply.get("certificate") is None):
             continue
-        check, owner = lookup(number)
+        check, owner, locator = lookup(number, locate=True)
         parents = reply.get("depends_on", [])
         error = dependency_error(state, check, snapshots, reply, before=number)
         diagnostic = None
@@ -204,6 +204,8 @@ def rows(state, *, project=True, snapshots=None):
                    statement=check.get("verified_claim"), assumptions=check.get("assumptions", []),
                    sources=reply.get("sources", []), evidence_sha256=check.get("evidence_sha256", {}),
                    certificate_sha256=digest(reply["certificate"]))
+        if locator and "recheck" in locator:
+            row["recheck"] = locator["recheck"]
         if "request_id" in reply and check.get("verified_claim"):
             row["claim_sha256"] = claim_digest(reply, check)
         if "verifier_scope" in check:

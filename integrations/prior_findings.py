@@ -97,7 +97,7 @@ def checked_attempts(peer):
     for number, attempt in enumerate(history, 1):
         position, check, revision = latest.get(number, (None, attempt["check"], None))
         if check["status"] in SUPPORTED:
-            yield number, attempt, check, None, None
+            yield number, attempt, check, position, None
             continue
         if check["status"] != "unresolved":
             continue
@@ -313,7 +313,9 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
                         group_match[locator(lead)] = group
                     if legacy:
                         lead["claim_source"] = "model_reported_label"
-                    if historical_only and isinstance(attempt["response"].get("request_id"), str):
+                    if recheck is not None:
+                        lead["recheck"] = recheck
+                    if (historical_only or recheck is not None) and isinstance(attempt["response"].get("request_id"), str):
                         lead["request_id"] = attempt["response"]["request_id"][:200]
                     if "assumptions" in lead["evidence"]:
                         shared |= query & terms(json.dumps(lead["evidence"]["assumptions"], ensure_ascii=False))
@@ -323,14 +325,19 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
                     and not user_context.affects(peer, len(peer["history"]))):
                 last = peer["history"][-1]
                 number = len(peer["history"])
-                latest = next((r["check"] for r in reversed(peer.get("rechecks", []))
-                               if r["attempt"] == number), last["check"])
+                rechecks = peer.get("rechecks", [])
+                position = next((i for i in range(len(rechecks), 0, -1) if rechecks[i-1]["attempt"] == number), None)
+                latest = rechecks[position-1]["check"] if position else last["check"]
                 response = last["response"]
                 if usable(number, latest, response) and (latest["status"] != "unresolved" or
                         (response.get("certificate") is None and "tool_call" not in response
                          and not peer.get("config", {}).get("verifier") and "evidence_sha256" not in latest)):
                     lead = historical_lead(path, goal, number, latest["detail"][:800],
                                            latest, response.get("sources", []))
+                    if position is not None:
+                        lead["recheck"] = position
+                        if isinstance(response.get("request_id"), str):
+                            lead["request_id"] = response["request_id"][:200]
                     matches.append((shared_objective, lead))
             if supplementary is not None and not historical_only:
                 for shared, source, record in supplementary(path, peer, query):

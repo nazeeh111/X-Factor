@@ -335,11 +335,11 @@ def verifier_identity_sha256(state):
     return hashlib.sha256(canonical_json(identity).encode("ascii")).hexdigest()
 
 
-def current_evidence(check, state, snapshots=None, *, response=None):
+def current_evidence(check, state, snapshots=None, *, response=None, before=None):
     if check and ("dependency_sha256" in check or response and "depends_on" in response):
         if snapshots is None:
             snapshots = {}
-        if error := lineage.dependency_error(state, check, snapshots, response):
+        if error := lineage.dependency_error(state, check, snapshots, response, before=before):
             return dict(status="unresolved", needs_recheck=True, detail=error + " Retest the supporting claims.")
     if (check and response and state.get("config", {}).get("evidence_groups")
             and check.get("evidence_sha256") and "tool_call" not in response):
@@ -843,23 +843,34 @@ def changed_check_fields(before, after):
     return changed
 
 
-def attempt_checks(state):
-    """Locate the last applicable saved verdict and the revision owning its evidence."""
+def attempt_checks(state, snapshots=None):
+    """Index applicable verdicts and exact recheck positions for a single read."""
+    version = (len(state["history"]), len(state.get("rechecks", [])), len(state.get("configuration_history", [])))
+    if snapshots is not None:
+        cached = snapshots.get("assessments")
+        if cached and cached[0] is state and cached[1] == version:
+            return cached[2]
     revisions = state.get("configuration_history", []) + [state]
     boundaries = [revision["attempts"] for revision in revisions[:-1]]
-    rechecks = {record["attempt"]: record for record in state.get("rechecks", [])}
+    rechecks = {record["attempt"]: (number, record)
+                for number, record in enumerate(state.get("rechecks", []), 1)}
 
-    def saved(attempt):
+    def saved(attempt, *, locate=False):
         original_revision = bisect_left(boundaries, attempt)
         final_revision = bisect_right(boundaries, attempt)
-        record = rechecks.get(attempt)
+        index, record = rechecks.get(attempt, (None, None))
         if record and record["revision"] >= final_revision:
-            return record["check"], revisions[record["revision"]]
+            pair = record["check"], revisions[record["revision"]]
+            return (*pair, {"attempt": attempt, "recheck": index}) if locate else pair
         if original_revision != final_revision:
             check = {"status": "unresolved", "detail": "The recorded candidate awaits a check under the selected configuration."}
-            return check, revisions[final_revision]
-        return state["history"][attempt - 1]["check"], revisions[original_revision]
+            pair = check, revisions[final_revision]
+            return (*pair, None) if locate else pair
+        pair = state["history"][attempt - 1]["check"], revisions[original_revision]
+        return (*pair, {"attempt": attempt}) if locate else pair
 
+    if snapshots is not None:
+        snapshots["assessments"] = state, version, saved
     return saved
 
 
@@ -867,7 +878,7 @@ def effective_attempt_check(state, attempt, saved, owner, snapshots=None):
     """Keep an older verifier's assessment historical after the active configuration changes."""
     response = state["history"][attempt - 1]["response"]
     result = current_evidence(saved, state if "bound_verifier_sha256" in saved else owner, snapshots,
-                              response=response if owner is state else None)
+                              response=response if owner is state else None, before=attempt)
     if owner is state or response.get("certificate") is None or "tool_call" in response:
         return result
     detail = "This certificate awaits a check with the selected verifier."
@@ -877,21 +888,21 @@ def effective_attempt_check(state, attempt, saved, owner, snapshots=None):
 
 
 def attempt_receipt(state, attempt, snapshots=None):
-    if not 1 <= attempt <= len(state["history"]):
+    if type(attempt) is not int or not 1 <= attempt <= len(state["history"]):
         raise ValueError("Choose an existing research attempt.")
     response = state["history"][attempt - 1]["response"]
     if response.get("certificate") is None:
         raise ValueError("No submitted certificate at that attempt.")
-    check, owner = attempt_checks(state)(attempt)
+    check, owner, locator = attempt_checks(state, snapshots)(attempt, locate=True)
     # A boundary attempt may have a synthetic unresolved verdict until the selected checker rechecks it.
     if owner is not state:
         status = "superseded"
         effective = effective_attempt_check(state, attempt, check, owner, snapshots)
-    elif not any(saved is check for _, saved in check_timeline(state, attempt)):
+    elif locator is None:
         status = "superseded"
         effective = check
     else:
-        effective = current_evidence(check, owner, snapshots, response=response)
+        effective = current_evidence(check, owner, snapshots, response=response, before=attempt)
         if effective.get("needs_recheck"):
             status = "stale"
         elif (check.get("evidence_sha256")
@@ -902,6 +913,8 @@ def attempt_receipt(state, attempt, snapshots=None):
             effective = {"status": "unresolved", "detail": "The recorded digests do not cover the selected verifier’s registered inputs."}
     result = dict(objective=state["objective"], attempt=attempt, request_id=response["request_id"],
                   certificate=response["certificate"], evidence_status=status, effective_check=research_check(effective))
+    if locator and "recheck" in locator:
+        result["recheck"] = locator["recheck"]
     if user_context.affects(state, attempt):
         result["later_researcher_context"] = True
     if status == "unregistered":
