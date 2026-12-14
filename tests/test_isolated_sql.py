@@ -81,11 +81,9 @@ class NumericSQLCalculations(unittest.TestCase):
     def test_scale_series_through_registered_capability_and_independent_checker(self):
         source = json.loads((CASE / "scale.json").read_bytes())
         sql = (CASE / "scale.sql").read_text()
-        directory = ROOT / "tests" / ".runs"
-        directory.mkdir(exist_ok=True)
-        temp = tempfile.TemporaryDirectory(dir=directory, ignore_cleanup_errors=True)
+        temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        run = Path(temp.name)
+        run = Path(temp.name).resolve()
 
         def cli(*args, payload=None):
             status, reply = execute([sys.executable, str(ROOT / "xfactor.py"), *map(str, args)], payload)

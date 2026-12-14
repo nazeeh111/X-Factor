@@ -17,11 +17,9 @@ REVISED = "Certify the minimum S-to-T route cost on this graph with edge B→T c
 
 class ScopeAmendment(unittest.TestCase):
     def setUp(self):
-        fixture = ROOT / "tests/.runs"
-        fixture.mkdir(exist_ok=True)
-        self.temp = tempfile.TemporaryDirectory(dir=fixture)
+        self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.base = Path(self.temp.name)
+        self.base = Path(self.temp.name).resolve()
         self.parent = self.base / "original"
         self.goal = self.base / "revised.txt"
         self.goal.write_bytes(REVISED.encode())

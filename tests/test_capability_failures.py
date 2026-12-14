@@ -15,11 +15,9 @@ NOTE = "Residual case is outside the fixture domain; use a bounded counterexampl
 
 class CapabilityFailures(unittest.TestCase):
     def setUp(self):
-        directory = ROOT / "tests" / ".runs"
-        directory.mkdir(exist_ok=True)
-        temp = tempfile.TemporaryDirectory(dir=directory)
+        temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.base = Path(temp.name)
+        self.base = Path(temp.name).resolve()
         self.run = self.base / "run"
 
     def command(self, *args, payload=None, succeeds=True):

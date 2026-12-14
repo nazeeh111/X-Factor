@@ -62,11 +62,9 @@ class CubeSearch(unittest.TestCase):
 class NativeCubeSearch(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        root = ROOT / "tests" / ".runs"
-        root.mkdir(exist_ok=True)
-        folder = tempfile.TemporaryDirectory(dir=root)
+        folder = tempfile.TemporaryDirectory()
         cls.addClassCleanup(folder.cleanup)
-        cls.work = Path(folder.name)
+        cls.work = Path(folder.name).resolve()
         cls.binary = str(cls.work / "cube-search")
         subprocess.run(["rustc", "--edition=2021", "-O", "-D", "warnings",
                         ROOT / "integrations/cube_search.rs", "-o", cls.binary], check=True)

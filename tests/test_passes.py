@@ -79,8 +79,8 @@ class OptionalPasses(unittest.TestCase):
 
     def test_reconfiguration_during_verification_invalidates_companion(self):
         root = Path(__file__).resolve().parents[1]
-        with tempfile.TemporaryDirectory(prefix=".passes-test-", dir=root) as directory:
-            directory = Path(directory)
+        with tempfile.TemporaryDirectory(prefix="passes-test-") as directory:
+            directory = Path(directory).resolve()
             state_path = directory / "state.json"
             checker = directory / "checker.py"
             checker.write_text("# test verifier\n", encoding="utf-8")
@@ -112,8 +112,8 @@ class OptionalPasses(unittest.TestCase):
 
     def test_review_cli_exports_candidate_and_current_fingerprints_only(self):
         root = Path(__file__).resolve().parents[1]
-        with tempfile.TemporaryDirectory(prefix=".passes-test-", dir=root) as directory:
-            run = Path(directory)
+        with tempfile.TemporaryDirectory(prefix="passes-test-") as directory:
+            run = Path(directory).resolve()
             evidence = run / "public"
             evidence.mkdir()
             specimen = evidence / "input.json"

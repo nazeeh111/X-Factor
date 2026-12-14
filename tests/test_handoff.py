@@ -12,11 +12,9 @@ GOAL = "Find the minimum of the supplied integers."
 
 class Handoff(unittest.TestCase):
     def setUp(self):
-        scratch = ENGINE.parent / "tests" / ".runs"
-        scratch.mkdir(exist_ok=True)
-        temp = tempfile.TemporaryDirectory(dir=scratch)
+        temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.base = Path(temp.name)
+        self.base = Path(temp.name).resolve()
         self.run = self.base / "source (α)"
         self.data = self.base / "values.json"
         self.data.write_text("[3, 5]")

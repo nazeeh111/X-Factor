@@ -11,11 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class SubmitNext(unittest.TestCase):
     def setUp(self):
-        fixtures = ROOT / "tests" / ".runs"
-        fixtures.mkdir(exist_ok=True)
-        temporary = tempfile.TemporaryDirectory(dir=fixtures)
+        temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        self.base = Path(temporary.name)
+        self.base = Path(temporary.name).resolve()
         self.run = self.base / "run"
         self.evidence = self.base / "verdict.json"
         self.verdict("partial")

@@ -13,11 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class Cancellation(unittest.TestCase):
     def setUp(self):
-        parent = ROOT / "tests" / ".runs"
-        parent.mkdir(exist_ok=True)
-        directory = tempfile.TemporaryDirectory(dir=parent, ignore_cleanup_errors=True)
+        directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
-        self.base = Path(directory.name)
+        self.base = Path(directory.name).resolve()
         self.run = self.base / "run"
 
     def command(self, *args):

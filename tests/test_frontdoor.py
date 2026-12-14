@@ -10,11 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class ResearchInterface(unittest.TestCase):
     def setUp(self):
-        folder = ROOT / "tests" / ".runs"
-        folder.mkdir(exist_ok=True)
-        temp = tempfile.TemporaryDirectory(dir=folder, ignore_cleanup_errors=True)
+        temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.root = Path(temp.name)
+        self.root = Path(temp.name).resolve()
         self.run = self.root / "run"
 
     def cmd(self, name, *args, ok=True):

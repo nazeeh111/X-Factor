@@ -24,11 +24,9 @@ SECOND = {"question": "Which comparison should we use?", "choices": [
 
 class TerminalConsultation(unittest.TestCase):
     def setUp(self):
-        folder = ROOT / "tests" / ".runs"
-        folder.mkdir(exist_ok=True)
-        temporary = tempfile.TemporaryDirectory(dir=folder)
+        temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        self.project = Path(temporary.name)
+        self.project = Path(temporary.name).resolve()
         (self.project / ".git").mkdir()
         self.run = self.project / "run with spaces"
         self.resume = ["--resume", self.run]

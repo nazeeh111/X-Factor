@@ -17,11 +17,9 @@ GOAL = "Determine the exact minimum under the stated assumptions."
 
 class ResearcherContext(unittest.TestCase):
     def setUp(self):
-        fixture = ROOT / "tests" / ".runs"
-        fixture.mkdir(exist_ok=True)
-        folder = tempfile.TemporaryDirectory(dir=fixture)
+        folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
-        self.base = Path(folder.name)
+        self.base = Path(folder.name).resolve()
         self.run = self.base / "run"
         self.config = self.base / "config.json"
         self.note = self.base / "note.txt"

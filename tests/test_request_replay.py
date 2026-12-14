@@ -19,11 +19,9 @@ xfactor.main()
 
 class RequestReplay(unittest.TestCase):
     def setUp(self):
-        fixture_dir = ROOT / "tests" / ".runs"
-        fixture_dir.mkdir(exist_ok=True)
-        fixture = tempfile.TemporaryDirectory(dir=fixture_dir)
+        fixture = tempfile.TemporaryDirectory()
         self.addCleanup(fixture.cleanup)
-        self.base = Path(fixture.name)
+        self.base = Path(fixture.name).resolve()
         self.run = self.base / "run"
         self.config = self.base / "config.json"
         self.state = self.run / "state.json"
