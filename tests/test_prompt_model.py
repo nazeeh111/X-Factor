@@ -207,13 +207,18 @@ class PromptModel(unittest.TestCase):
     def test_timeout_keeps_original_request_pending(self):
         marker = self.cwd / "pause"
         marker.touch()
-        stderr = self.cli(self.start + self.config(timeout=0.5) + self.model, status=1)
-        self.assertIn("timed out", stderr)
+        # Both Python interpreters must start and the worker must take its lock
+        # before this deadline. The model then sleeps for 30s and the outer
+        # command has a 10s limit. The short pre-start timeout is tested below.
+        stderr = self.cli(self.start + self.config(timeout=3) + self.model, status=1)
+        self.assertIn("timed out after 3", stderr)
+        self.assertTrue((self.cwd / "started").exists())
         self.assert_worker_stopped("model")
         pending = self.state()["pending"]["request_id"]
         self.assertEqual(self.state()["history"], [])
         marker.unlink()
         self.resume()
+        self.assertEqual(self.state()["config"]["timeout"], 3)
         self.assertEqual(self.state()["history"][0]["response"]["request_id"], pending)
 
     def test_timeout_override_resumes_the_exact_model_request(self):
