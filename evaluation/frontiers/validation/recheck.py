@@ -1,0 +1,110 @@
+"""Recompute the measured intervals and challenge selection without launching a search."""
+from argparse import ArgumentParser
+from datetime import datetime
+import json
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(HERE))
+from scope import ROOT, CHECKED, snapshots, groups
+
+
+def need(ok,message):
+    if not ok:
+        raise ValueError(message)
+
+
+def workload(history):
+    runs=json.loads((HERE/"runs.json").read_bytes())
+    need(len(runs)==3,"Missing build")
+    jobs=set()
+    names=None
+    need(len({r["commit"] for r in runs})==len({r["jobs"][0]["run"] for r in runs})==3,
+         "Duplicate build")
+    for run in runs:
+        if history:
+            source,_=snapshots(ROOT,run["commit"])
+            need(CHECKED==source,"Alleged repetition on different sources")
+        elapsed=proofs=0
+        records=run["jobs"]
+        need(len(records)==13 and len({r["run"] for r in records})==1,"Mixed or missing jobs")
+        labels={r["name"] for r in records}
+        need(len(labels)==13 and sum(name.startswith("cube") for name in labels)==6
+             and (names is None or labels==names),"Unexpected jobs")
+        names=labels
+        for row in records:
+            def stamp(name):
+                # GitHub logs are UTC. Retain integer millisecond precision throughout.
+                need(row[name].endswith("Z"),"Expected UTC timestamps")
+                return datetime.strptime(row[name][:23],"%Y-%m-%dT%H:%M:%S.%f")
+            seconds=(stamp("last")-stamp("first")).total_seconds()
+            need(row["job"] not in jobs and seconds==row["elapsed"] and seconds>0 and not row.get("incomplete"),
+                 "Different time span")
+            jobs.add(row["job"])
+            millis=round(1000*seconds)
+            elapsed+=millis
+            if row["name"].startswith("cube"):
+                proofs+=millis
+        print(run["commit"][:7],elapsed/1000,proofs/1000)
+
+
+def controls():
+    event="pull_request/synchronize"
+    names=("cube225","cube223","cube221")
+    def expect(trees,dirty,kind,full):
+        answer=groups(trees,dirty,kind)
+        need(set(answer)==set(names) and {k for k in names if answer[k]}==set(full),"Wrong scope")
+    expect(CHECKED,set(),event,())
+    for i,name in enumerate(("cube",)+names):
+        repeat=names[max(0,i-1):]
+        expect({**CHECKED,name:"0"*40},set(),event,repeat)
+        expect({k:v for k,v in CHECKED.items() if k!=name},set(),event,repeat)
+        expect(CHECKED,{name},event,repeat)
+    for trigger in ("push/","workflow_dispatch/","pull_request/opened","pull_request/reopened",
+                    "pull_request/ready_for_review",""):
+        expect(CHECKED,set(),trigger,names)
+    print("Nineteen checks of changed trees, local edits and event boundaries passed.")
+
+
+def checkout():
+    """Check Git observations, including files hidden by ignore rules."""
+    with TemporaryDirectory() as dest:
+        root=Path(dest)
+        def git(*args):
+            return subprocess.check_output(["git","-C",root,*args])
+        git("init","-q")
+        folders={}
+        for name in CHECKED:
+            folder=folders[name]=root/"evaluation/frontiers"/name
+            folder.mkdir(parents=True)
+            (folder/"proof").write_text(name)
+        (root/".gitignore").write_text("*.hpp\n")
+        git("add","--force",".")
+        tree=git("write-tree").decode().strip()
+        found,dirty=snapshots(root,tree)
+        need(found=={k:git("rev-parse",tree+":evaluation/frontiers/"+k).decode().strip()
+                     for k in CHECKED},"Wrong tree selection")
+        # An unborn branch reports staged files. Point it at a local temporary commit.
+        commit=git("-c","user.name=Fixture","-c","user.email=test@example.invalid",
+                   "commit-tree",tree,"-m","proof fixtures").decode().strip()
+        git("update-ref","HEAD",commit)
+        need(snapshots(root)==(found,set()),"Clean checkout reported dirty")
+        (folders["cube221"]/"proof").write_text("edited")
+        (folders["cube223"]/"new").write_text("new")
+        (folders["cube225"]/"old.hpp").write_text("ignored")
+        need(snapshots(root)==(found,{"cube221","cube223","cube225"}),"Missed local changes")
+        git("add","evaluation/frontiers/cube221/proof")
+        need("cube221" in snapshots(root)[1],"Missed staged modification")
+        print("Git trees, tracked, untracked, ignored and staged controls passed.")
+
+
+if __name__=="__main__":
+    parser=ArgumentParser(description=__doc__)
+    parser.add_argument("--history",action="store_true",
+                        help="also reconstruct all three earlier Git trees in a full clone")
+    controls()
+    checkout()
+    workload(parser.parse_args().history)

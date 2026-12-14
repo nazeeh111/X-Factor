@@ -4,6 +4,8 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -128,22 +130,49 @@ jobs:
           (cd "$S" && sha256sum -c SHA256SUMS)
           python3 -IBS "$S/audit.py"
           python3 -IBS "$S/replay.py" all
+  cube-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    outputs:
+      cube221: ${{ steps.scope.outputs.cube221 }}
+      cube223: ${{ steps.scope.outputs.cube223 }}
+      cube225: ${{ steps.scope.outputs.cube225 }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - id: scope
+        name: Check proof inputs against the three recorded builds
+        env:
+          EVENT: ${{ github.event_name }}/${{ github.event.action }}
+        run: |
+          S=evaluation/frontiers/validation
+          python3 -IBS "$S/recheck.py"
+          python3 -IBS "$S/scope.py" "$EVENT" | tee -a "$GITHUB_OUTPUT"
+      - name: Test boundaries, archived coverage and independent controls
+        run: |
+          S=evaluation/frontiers
+          python3 -B -S "$S/cube225/controls.py"
+          (cd "$S/cube221" && sha256sum -c SHA256SUMS)
+          python3 -IBS "$S/cube221/audit.py"
+          python3 -IBS "$S/cube221/replay.py" controls
+      - name: Check both 113-vertex implementations on short controls
+        if: steps.scope.outputs.cube223 == 'controls'
+        run: python3 -IBS evaluation/frontiers/cube223/replay.py controls
   cube221:
+    needs: cube-review
+    if: needs.cube-review.outputs.cube221 != 'controls'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        section: [controls, balanced, large]
+        section: [balanced, large]
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-      - name: Audit the 112-vertex attachment exclusion and rebuild the selected part
-        run: |
-          S=evaluation/frontiers/cube221
-          (cd "$S" && sha256sum -c SHA256SUMS)
-          python3 -IBS "$S/audit.py"
-          python3 -IBS "$S/replay.py" ${{ matrix.section }}
+      - name: Rebuild the 112-vertex attachment exclusion
+        run: python3 -IBS evaluation/frontiers/cube221/replay.py ${{ matrix.section }}
   cube223:
+    needs: cube-review
+    if: needs.cube-review.outputs.cube223 != 'controls'
     runs-on: ubuntu-24.04
     timeout-minutes: 32
     strategy:
@@ -155,6 +184,8 @@ jobs:
       - name: Check the 113-vertex exclusion and the 112-vertex counterexample
         run: python3 -IBS evaluation/frontiers/cube223/replay.py ${{ matrix.method }}
   cube225:
+    needs: cube-review
+    if: needs.cube-review.outputs.cube225 != 'controls'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -163,7 +194,6 @@ jobs:
         run: |
           S=evaluation/frontiers/cube225
           I=evaluation/frontiers/cube/review
-          python3 -B -S "$S/controls.py"
           c++ -std=c++17 -O3 "$S/verify.cpp" -o "$RUNNER_TEMP/verify"
           "$RUNNER_TEMP/verify"
           c++ -std=c++17 -O2 -fsanitize=undefined -fno-sanitize-recover=undefined -I "$I" "$S/review/differential.cpp" -o "$RUNNER_TEMP/differential"
