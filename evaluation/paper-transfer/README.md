@@ -58,7 +58,7 @@ The [release digests](release.json) bind the anonymized archive, observations, d
 
 ### Timing correction
 
-An independent audit found that the original [first answer calculation](https://github.com/nazeeh111/X-Factor/blob/f385a5e90c2bb86e6c35269ec7924a8718f56b85/evaluation/paper-transfer/replay.py#L211) counted a file as soon as its hash appeared. All 44 first files were empty. The 106 observed file changes contain 53 empty files and 53 valid writes, of which 46 are distinct by bytes within a trial. The corrected mean times to the first nonempty, strictly decoded JSON object are 75.75 seconds in the resumed cohort and 144.02 in the earlier cohort. They were previously reported implicitly as 69.86 and 121.36 seconds from the individual times. One earlier engineering trial moved from 150.8 to 259.9 seconds.
+An [independent audit](integrity.md) found that the original [first answer calculation](https://github.com/nazeeh111/X-Factor/blob/f385a5e90c2bb86e6c35269ec7924a8718f56b85/evaluation/paper-transfer/replay.py#L211) counted a file as soon as its hash appeared. All 44 first files were empty. The 106 observed file changes contain 53 empty files and 53 valid writes, of which 46 are distinct by bytes within a trial. The corrected mean times to the first nonempty, strictly decoded JSON object are 75.75 seconds in the resumed cohort and 144.02 in the earlier cohort. They were previously reported implicitly as 69.86 and 121.36 seconds from the individual times. One earlier engineering trial moved from 150.8 to 259.9 seconds.
 
 Every valid first answer arrived before 300 seconds. Regrading the full sequence kept all early and final scores, transfer decisions, closure times and paired comparisons unchanged. The [timing checks](timing_controls.py) include invalid or repeated answers and a deletion before a cutoff. The [tables](results.md) now show coverage where a missing close time permits only a subtotal. Original receipts and assessment records are unchanged.
 
@@ -74,9 +74,22 @@ The [first failure](https://github.com/nazeeh111/X-Factor/actions/runs/492460282
 
 The [independent tail calculation](tails.py) starts from the three supplied covariance matrices, eliminates with rational arithmetic and verifies the expansion grid. For $x=Q/2$ it bounds the lower regularized gamma function at shape $15/2$ by positive series with geometric remainders, using Machin's identity for π and integer square roots. It brackets the probability over adjacent rational inputs by monotonicity. Every affected value on both platforms is within 6.41 × 10⁻¹⁶ of the corresponding tail. No decision at 0.05 changes. The first complete Linux comparison reported 31.88 CPU seconds and 34.60 summed elapsed seconds in the [CI log](https://github.com/nazeeh111/X-Factor/actions/runs/49246823457/job/151506730488). Only that log and the list of changes were retained for this measurement.
 
+### Retained platform repeats
+
+After the timing audit we ran every program and variant once more on each host. Each full measurement has 132 records with times, status, input and program fingerprints and the actual output bytes. The [offline check](verify_platforms.py) validates the log digests before comparing every typed result and rubric component with the original. It also reconstructs transfer counts from the reviewed grades. Both new measurements reproduce the original platform contrast.
+
+| Platform | Unchanged /132 | Resumed transfers per workflow /6 | Earlier transfers /8 | CPU s | Summed wall s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Darwin 27.2.0, arm64, CPython 3.14.7](platforms/arm64.jsonl.gz) | 132 | 6 | 6 | 85.06 | 585.91 |
+| [Ubuntu 24.04.5, x86-64, Python 3.12.3, glibc 2.39](platforms/ubuntu.jsonl.gz) | 87 | 4 | 4 | 34.19 | 37.16 |
+
+The Darwin repeat used [f385a5e](https://github.com/nazeeh111/X-Factor/tree/f385a5e90c2bb86e6c35269ec7924a8718f56b85) from 09:15:01 to 09:24:49 UTC on 14 December 2026. The [Linux job](https://github.com/nazeeh111/X-Factor/actions/runs/49252792873/job/151526824288) built the PR merge at `2fdb62dad43459c7e3efdaa6194b76a3047b82c9` from [44ef4e0](https://github.com/nazeeh111/X-Factor/tree/44ef4e030afa69cbe59b7da80a6d68053964b6a8). Its decoded JSONL digest matched the runner's. The solver bytes and inputs agree across all three retained measurements. Machine load and interpreter differences preclude a speed comparison.
+
 The primary score still requires exact agreement with the original answer. CI separately checks that the Ubuntu output matches its recorded differences exactly and that all rubric components are identical. Use a fresh path in the second command.
 
 ```sh
+python3 -IBS "$S/timing_controls.py"
+python3 -IBS "$S/verify_platforms.py"
 python3 -IBS "$S/tails.py"
 python3 -IBS "$S/replay.py" --measure linux-replay.jsonl
 python3 -IBS "$S/compare_platform.py" linux-replay.jsonl --reference "$S/ubuntu-24.04.json"
