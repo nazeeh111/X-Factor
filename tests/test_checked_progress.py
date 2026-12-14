@@ -40,6 +40,21 @@ class CheckedProgress(unittest.TestCase):
         response = dict(request_id=self.packet()["request_id"], strategy="measure", claim="feasible")
         return xfactor.submit(self.root, self.state, dict(response, **fields))
 
+    def test_derived_integer_bound_ties_and_does_not_compete_with_continuous_scores(self):
+        raw = {"numerator": 401, "denominator": 2}
+        for value in (raw, 200):
+            verdict = dict(status="partial", detail="Upper bound",
+                           progress_metric=dict(self.metric, value=value, integer_bound="upper"))
+            with mock.patch.object(xfactor, "invoke", return_value=verdict):
+                self.submit(certificate={"weights": [200]})
+        measured = self.packet()["checked_progress"]
+        self.assertEqual(measured["relationship"], "tied_best")
+        self.assertEqual(measured["best"], dict(attempt=1, value=raw, effective_value=200))
+        self.submit(certificate={"weights": [201]})
+        current = self.packet()["checked_progress"]
+        self.assertNotIn("integer_bound", current)
+        self.assertEqual(current["best"], dict(attempt=3, value=201))
+
     def test_malformed_measure_explains_why_the_witness_cannot_be_ranked(self):
         verdict = dict(status="partial", detail="Feasible", progress_metric=dict(self.metric, value="5"))
         with mock.patch.object(xfactor, "invoke", return_value=verdict):

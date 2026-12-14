@@ -173,6 +173,18 @@ class ProbeTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "infeasible"):
             probe.summarize(items[:1], [check(feasible=False)])
 
+    def test_qualifications_and_integer_domain_survive_candidate_probe(self):
+        def row(value, detail="grid", **fields):
+            return dict(status="conditional", assumptions={"grid": 1}, detail=detail,
+                        progress_metric=dict(name="count", direction="min", scope="all", value=value, **fields))
+        fraction = {"numerator": 401, "denominator": 2}
+        checks = [row(fraction, integer_bound="upper"), row(200, integer_bound="upper"),
+                  row(200), row(199, "subgrid")]
+        result = probe.summarize([dict(id=str(i)) for i in range(len(checks))], checks)
+        self.assertEqual([g["best_id"] for g in result["groups"]], ["0", "2", "3"])
+        self.assertEqual(result["groups"][0]["best_value"], fraction)
+        self.assertEqual(result["groups"][0]["effective_value"], 200)
+
     def test_only_registered_inputs_and_opted_in_tools_get_a_freshness_check(self):
         state = dict(id="binding", cwd=str(self.work), objective=GOAL, config=self.cfg)
         binding = xfactor.verifier_identity_sha256(state)

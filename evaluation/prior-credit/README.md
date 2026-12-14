@@ -21,3 +21,15 @@ python3 -IBS evaluation/prior-credit/replay.py
 This starts from the preserved submissions and [review receipts](../discovery-and-transfer/discovery/credit.py). It recreates a six-entry ledger with a checker matching the archived reviewed numbers, exhausts its budget and runs `research --trace` with and without [the later assessment](review.json). It verifies every comparison, the remaining budget and byte preservation of the saved files. The new ledger is a regression fixture. It does not represent an additional investigator or an independent proof of the historical results. No model or checker runs during the two traces.
 
 For a separate project, replace the reference and scope with the actual dated source, hypotheses, units, derivation and matching metric. Then run `./research --trace RUN --against review.json`. A supplied implication is a report. Check its premises and the original evidence before drawing a scientific conclusion. [How comparisons work](../../CLI.md#trace-a-claim-and-test-a-correction)
+
+## When a fraction already implies the integer result
+
+A [constructed case in the fifth evidence bank](../recall/continuation/cases/catalogue.json) changes from unrestricted adjacency to forbidding consecutive twos. Count compositions of 18 into eight parts from 1 through 3, identifying a word with its reversal. The archive contains the result **200**. Here the question is whether a deliberately weaker calculation already implies its upper bound.
+
+There are 391 oriented words by a recurrence on remaining positions, remaining total and whether the previous part was 2. A fixed point of reversal has a four-letter half totaling 9. The half cannot end in 2, since the middle pair would then be 22. Ignoring all other adjacency restrictions leaves at most ten halves. A pair of distinct reversed words contributes one class and a fixed point contributes one. Thus the class count is at most (391 + 10)/2 = 200½, hence at most 200. A separate exhaustive enumeration finds 200. The gain in the implied ceiling is **zero**. The loose upper bound alone does not establish attainability.
+
+```sh
+python3 -IBS evaluation/prior-credit/conditions.py
+```
+
+The [replay](conditions.py) registers the enumeration, submits the count and compares the separate derivation with the checked statement. It rejects matches for an omitted restriction, a different forbidden pair and the number 22 in place of the text `"22"`. All 70 public conditional checks in the four previous recall banks use named settings. The earlier comparison accepted lists alone. The new schema check exercises all 70 shapes separately from the arithmetic proof. This is a controlled comparison with a constructed reference. It adds no publication priority claim.

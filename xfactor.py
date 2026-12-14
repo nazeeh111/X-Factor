@@ -1021,6 +1021,7 @@ def checked_progress(state, saved_check=None, snapshots=None, *, historical=Fals
             if historical != stale:
                 continue
             anchor = metric
+            kind = anchor.get("integer_bound")
             conditional = check["status"] == "conditional"
             conditional_detail = check.get("detail") if conditional else None
             premise = observations.qualification_preview(check)
@@ -1031,15 +1032,19 @@ def checked_progress(state, saved_check=None, snapshots=None, *, historical=Fals
         elif (hashes != inputs or check.get("dependency_sha256") != dependencies or (check["status"] == "conditional") != conditional
                 or (conditional and check.get("detail") != conditional_detail)
                 or json.dumps(check.get("assumptions"), sort_keys=True) != assumptions
+                or metric.get("integer_bound") != kind
                 or any(metric[k] != anchor[k] for k in ("name", "scope", "direction"))):
             continue
-        value = exact_measure(metric["value"])
+        value = attribution.strength(metric["value"], kind)
         if (best is None or (value < best_value if anchor["direction"] == "min" else value > best_value)
                 or (value == best_value and attempt < best["attempt"])):
             best_value = value
             best = {"attempt": attempt, "value": metric["value"]}
     if anchor is None:
         return None
+    if kind:
+        premise = dict(premise, integer_bound=kind)
+        best["effective_value"] = best_value
     if historical:
         attempt = best["attempt"]
         hint = dict(historical_best=best, name=anchor["name"], scope=anchor["scope"], direction=anchor["direction"],
@@ -1053,7 +1058,7 @@ def checked_progress(state, saved_check=None, snapshots=None, *, historical=Fals
         relationship = "unmeasured"
     elif best["attempt"] == len(history):
         relationship = "new_best"
-    elif best_value == exact_measure(latest_value):
+    elif best_value == attribution.strength(latest_value, kind):
         relationship = "tied_best"
     else:
         relationship = "worse_than_best"
@@ -1092,6 +1097,8 @@ def best_finding(root, state, snapshots):
     number = ranking["best"]["attempt"]
     check, _ = saved(number)
     result = {key: ranking[key] for key in ("name", "direction", "scope", "conditional")}
+    if "integer_bound" in ranking:
+        result["integer_bound"] = ranking["integer_bound"]
     result.update(ranking["best"], certificate=(root / "state.json").resolve().as_uri()
                   + f"#/history/{number - 1}/response/certificate")
     if "assumptions" in check:
@@ -2171,6 +2178,8 @@ def handoff_note(root, state):
                       literal(f"{best['name']} = {exact_measure(best['value'])} "
                               f"({qualification}, {best['direction']})"),
                       "Comparison scope", literal(best["scope"])])
+        if "integer_bound" in best:
+            parts.append(f"This gives an integer {best['integer_bound']} bound of {best['effective_value']}.")
         if best["conditional"] and best["attempt"] != attempt:
             parts.extend(["Checker qualification for this comparison", literal(best["recorded_detail"])])
         if "assumptions" in best:
@@ -2522,6 +2531,8 @@ def run_command(args, *, return_external_decision=False):
                 value = exact_measure(best["value"])
                 condition = " under the recorded assumptions" if progress["conditional"] else ""
                 print(f"\nBest checked {progress['name']}{condition}: {value} at attempt {best['attempt']}.")
+                if "integer_bound" in progress:
+                    print(f"Integer {progress['integer_bound']} bound of {best['effective_value']}.")
                 print(f"Scope: {progress['scope']}")
             print("\nResearch assessments record bounded, model-reported checks. They do not certify truth or priority.")
             pathway, intake, pending_novelty, _ = research_policy.current(state)

@@ -10,6 +10,7 @@ import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import xfactor
+from integrations import attribution
 
 
 MAX_CANDIDATES = 16
@@ -68,17 +69,25 @@ def summarize(items, checks):
             continue
         basis = {key: metric[key] for key in ("name", "scope", "direction")}
         basis.update(conditional=check["status"] == "conditional", assumptions=check.get("assumptions"))
+        if basis["conditional"]:
+            basis["recorded_detail"] = check["detail"]
+        kind = metric.get("integer_bound")
+        if kind:
+            basis["integer_bound"] = kind
         key = xfactor.canonical_json([basis, check.get("evidence_sha256")])
         if key not in group_indexes:
             group_indexes[key] = len(groups)
             groups.append(dict(basis, best_id=item["id"], best_value=metric["value"]))
         index = group_indexes[key]
         group = groups[index]
-        value = xfactor.exact_measure(metric["value"])
-        best = xfactor.exact_measure(group["best_value"])
+        value = attribution.strength(metric["value"], kind)
+        best = attribution.strength(group["best_value"], kind)
         if (value < best if metric["direction"] == "min" else value > best):
             group.update(best_id=item["id"], best_value=metric["value"])
         row.update(measurement="measured", group=index, value=metric["value"])
+        if kind:
+            group["effective_value"] = attribution.strength(group["best_value"], kind)
+            row["effective_value"] = value
     return {"groups": groups, "results": results}
 
 

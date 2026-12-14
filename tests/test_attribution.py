@@ -53,6 +53,43 @@ class Attribution(unittest.TestCase):
                              ("post_run", expected, "unestablished"))
             self.assertEqual(result["baseline"], self.prior)
 
+    def test_integer_bounds_require_explicit_verifier_authority(self):
+        for direction, kind, num, expected in (("min", "upper", 401, 200), ("max", "lower", 399, 200),
+                                               ("min", "upper", -399, -200), ("max", "lower", -401, -200)):
+            metric = dict(self.check["progress_metric"], value=expected, direction=direction)
+            quoted = dict(metric, value=dict(numerator=num, denominator=2))
+            prior = dict(self.prior, metric=quoted)
+            continuous = dict(self.check, progress_metric=metric)
+            original = attribution.compare(continuous, [prior])
+            self.assertEqual(original["signed_gain"], "1/2")
+            check = dict(self.check, progress_metric=dict(metric, integer_bound=kind))
+            result = attribution.compare(check, [prior])
+            self.assertEqual(result["relation"], "prior_implies_candidate")
+            self.assertEqual(result["signed_gain"], "0")
+            self.assertEqual(result["integer_bound"], dict(kind=kind, candidate=expected,
+                                                           baseline=expected, raw_signed_gain="1/2"))
+            self.assertEqual(result["baseline"]["metric"], quoted)
+            with self.assertRaises(ValueError):
+                attribution.bounds([dict(prior, metric=dict(quoted, integer_bound=kind))], [{}])
+            for invalid in (None, True, "upper" if kind == "lower" else "lower"):
+                self.assertFalse(attribution.metric(dict(metric, integer_bound=invalid)))
+        # No float conversions, even beyond the exact integer range of binary64.
+        n = 2**100
+        self.assertEqual(attribution.strength(dict(numerator=3*n-1, denominator=3), "upper"), n-1)
+        self.assertEqual(attribution.strength(dict(numerator=3*n+1, denominator=3), "lower"), n+1)
+
+    def test_registered_named_settings_match_exactly_including_nested_types(self):
+        earlier = dict(self.prior, assumptions={"phase": {"path": 1}, "order": ["L", "R"]})
+        self.assertEqual(attribution.bounds([earlier], [{}]), [earlier])
+        check = dict(self.check, status="conditional", assumptions={"order": ["L", "R"], "phase": {"path": 1}})
+        self.assertEqual(attribution.compare(check, [earlier])["relation"], "prior_implies_candidate")
+        for value in (True, "1", 1.0, 2):
+            check["assumptions"]["phase"]["path"] = value
+            self.assertEqual(attribution.compare(check, [earlier])["relation"], "no_matching_baseline")
+        for invalid in ({}, {"": 1}, {"path": None}, {"path": []}, {"path": float("inf")}, [1]):
+            with self.assertRaises(ValueError):
+                attribution.bounds([dict(self.prior, assumptions=invalid)], [{}])
+
     def test_dissimilar_scope_and_obsolete_finding(self):
         for key, value in (("scope", "fixed prefix"), ("direction", "max"), ("name", "other")):
             altered = dict(self.prior, metric=dict(self.prior["metric"], **{key: value}))

@@ -40,7 +40,7 @@ The engine supplies the original objective to the tool. It must match the goal f
 
 ## Interpret the observation
 
-Each row in `results` includes the candidate ID, checker status, detail and measurement. A `measured` row gives its exact value and a zero-based index into `groups`. The group records the metric name, scope, direction, conditional status, stated assumptions and best candidate ID. Fractions are compared exactly. Equal values retain the earliest candidate in the input. Each group has its own best value.
+Each row in `results` includes the candidate ID, checker status, detail and measurement. A `measured` row gives its exact value and a zero-based index into `groups`. The group records the metric name, scope, direction, conditional status, stated assumptions and best candidate ID. Fractions are compared exactly. Equal values retain the earliest candidate in the input. Each group has its own best value. Different conditional details stay separate. For a declared [integer bound](../CLI.md), the group preserves the original value and records the implied integer as `effective_value`. An inclusive bound of 200½ and one of 200 tie on an integer upper bound.
 
 An `unmeasured` row has no eligible exact metric. Its checker detail can still explain what failed or what narrower fact was established. A checker that establishes infeasibility can explicitly return the boolean `"feasible": false`, which yields an `infeasible` row. An unresolved verdict alone leaves feasibility unknown. Full verifier statuses and any `verified_claim` remain visible as exploratory feedback. Additional checker-defined diagnostics appear under `feedback`. A large observation can be read through the normal record reader. [Tool observation retrieval](connect.md)
 

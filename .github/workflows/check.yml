@@ -379,6 +379,7 @@ jobs:
         run: |
           python3 -B -S evaluation/discovery-and-transfer/discovery/credit.py
           python3 -IBS evaluation/prior-credit/replay.py
+          python3 -IBS evaluation/prior-credit/conditions.py
           python3 -B -S evaluation/decision-cost/trial.py
           python3 -B -S evaluation/update-cost/compare.py --check
           python3 -IBS evaluation/checkpoint-cost/compare.py

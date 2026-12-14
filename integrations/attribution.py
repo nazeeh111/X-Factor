@@ -1,6 +1,7 @@
 """Separate verified arithmetic, source implications and the time of discovery."""
 from fractions import Fraction
 import json
+from math import ceil, floor
 
 
 def exact(value):
@@ -14,10 +15,45 @@ def exact(value):
 
 
 def metric(value):
-    return (isinstance(value, dict) and value.keys() == {"name", "scope", "direction", "value"}
+    if not isinstance(value, dict):
+        return False
+    fields = {"name", "scope", "direction", "value"}
+    if "integer_bound" in value:
+        if (value.get("direction"), value["integer_bound"]) not in (("min", "upper"), ("max", "lower")):
+            return False
+        fields.add("integer_bound")
+    return (value.keys() == fields
             and all(isinstance(value[k], str) and value[k].strip() and len(value[k]) <= size
                     for k, size in (("name", 120), ("scope", 500)))
             and value["direction"] in ("min", "max") and exact(value["value"]) is not None)
+
+
+def strength(value, integer_bound=None):
+    """Project an inclusive rational bound onto a verifier-declared integer target."""
+    number = exact(value)
+    if integer_bound == "upper":
+        return floor(number)
+    if integer_bound == "lower":
+        return ceil(number)
+    return number
+
+
+def premise_key(value):
+    """Keep types, list order and names, including nested settings in conditional checks."""
+    from integrations.observations import usable_premises
+    if not isinstance(value, (list, dict)) or len(value) > 32:
+        return None
+    if value != [] and not usable_premises(value):
+        return None
+    if isinstance(value, list) and any(isinstance(v, str) and len(v) > 2000 for v in value):
+        return None
+    try:
+        key = json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    except (TypeError, ValueError, RecursionError):
+        return None
+    if isinstance(value, list) and all(isinstance(v, str) for v in value):
+        return key
+    return key if len(key) <= 65536 else None
 
 
 def bounds(items, sources):
@@ -27,11 +63,11 @@ def bounds(items, sources):
     for item in items:
         if (not isinstance(item, dict) or set(item) != {"source", "locator", "derivation", "metric", "assumptions"}
                 or type(item["source"]) is not int or not 1 <= item["source"] <= len(sources)
-                or not metric(item["metric"]) or not isinstance(item["assumptions"], list)
-                or len(item["assumptions"]) > 32
+                or not metric(item["metric"]) or "integer_bound" in item["metric"]
+                or premise_key(item["assumptions"]) is None
                 or not all(isinstance(t, str) and t.strip() and len(t) <= 2000
-                           for t in (item["locator"], item["derivation"], *item["assumptions"]))):
-            raise ValueError("Each prior bound needs a source index, locator, derivation, exact metric and assumptions list.")
+                           for t in (item["locator"], item["derivation"]))):
+            raise ValueError("Each prior bound needs a source index, locator, derivation, exact metric and assumptions.")
     return items
 
 
@@ -45,7 +81,8 @@ def compare(check, priors, *, post_run=False):
             or not check.get("evidence_sha256")):
         return dict(result, relation="unchecked")
     conditions = check.get("assumptions", [])
-    if not isinstance(conditions, list) or (check["status"] == "conditional" and not conditions):
+    scope = premise_key(conditions)
+    if scope is None or (check["status"] == "conditional" and not conditions):
         return dict(result, relation="uncertain_premises")
     if not metric(candidate):
         return dict(result, relation="no_numeric_metric")
@@ -53,17 +90,28 @@ def compare(check, priors, *, post_run=False):
     for prior in priors:
         baseline = prior["metric"]
         if (all(candidate[k] == baseline[k] for k in ("name", "scope", "direction"))
-                and json.dumps(conditions, sort_keys=True) == json.dumps(prior["assumptions"], sort_keys=True)):
+                and scope == premise_key(prior["assumptions"])):
             comparable.append(prior)
     if not comparable:
         return dict(result, relation="no_matching_baseline")
     # A refreshed copy of an equally strong source can clear a stale reading.
     # Never select a numerically weaker reference just because it is newer.
     sign = 1 if candidate["direction"] == "min" else -1
-    best = min(comparable, key=lambda item: (sign * exact(item["metric"]["value"]),
-                                             item.get("stale_at_assessment", False)))
+    kind = candidate.get("integer_bound")
+
+    def rank(item):
+        raw = item["metric"]["value"]
+        return sign * strength(raw, kind), item.get("stale_at_assessment", False), sign * exact(raw)
+
+    best = min(comparable, key=rank)
     a, b = exact(candidate["value"]), exact(best["metric"]["value"])
     gain = sign * (b - a)
+    if kind:
+        # Only the registered checker can declare discreteness. Preserve both raw values.
+        current = strength(candidate["value"], kind)
+        prior = strength(best["metric"]["value"], kind)
+        result["integer_bound"] = dict(kind=kind, candidate=current, baseline=prior, raw_signed_gain=str(gain))
+        gain = sign * (prior - current)
     return dict(result, relation="candidate_improvement" if gain > 0 else "prior_implies_candidate",
                 baseline=best, signed_gain=str(gain))
 
@@ -131,15 +179,20 @@ def for_finding(state, check, attempt, *, reports=None):
         # Keep a numerical comparison with then-available, still-undisputed sources
         # only if the original scientific result has not changed on recheck.
         original = state["history"][attempt-1].get("check", {})
-        if all(original.get(k) == check.get(k) for k in (
-                "status", "progress_metric", "assumptions", "verified_claim", "evidence_sha256",
-                "dependency_sha256", "verifier_scope")):
+        fields = ("status", "progress_metric", "assumptions", "verified_claim", "evidence_sha256",
+                  "dependency_sha256", "verifier_scope")
+        if check.get("status") == "conditional":
+            fields += ("detail",)
+        if all(json.dumps(original.get(k), sort_keys=True) == json.dumps(check.get(k), sort_keys=True)
+               for k in fields):
             earlier = compare(original, (item for item in priors if item["assessment_attempt"] <= attempt))
             if "baseline" in earlier:
                 source = earlier["baseline"]
                 result["earlier_numeric_comparison"] = {
                     k: source[k] for k in ("assessment_attempt", "source_index", "metric", "stale_at_assessment")}
                 result["earlier_numeric_comparison"]["signed_gain"] = earlier["signed_gain"]
+                if "integer_bound" in earlier:
+                    result["earlier_numeric_comparison"]["integer_bound"] = earlier["integer_bound"]
     return result
 
 
