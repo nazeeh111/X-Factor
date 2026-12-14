@@ -12,6 +12,8 @@ A later [component test and corrections](development.md) show which changes help
 
 On [120 fresh questions](continuation/README.md) with similar settings and different wording, the revision found only **4 exact sets**, up from 1. All three gains came from engineering. It returned unrelated records on 29 of 30 empty queries.
 
+For an explicit choice use `./research --recall RUN --browse "question"`. The [optional listing](browse/README.md) gave access to all 240 eligible records from four collections of synthetic investigations saved as real runs, with stale-reference checks. On the 120 newest questions, 75 of 90 positive searches included all the right evidence on the first page. The researcher must still choose among the alternatives and recognize absent evidence.
+
 ## Confirmation on saved runs
 
 [Protocol](confirmation-protocol.md) · [Frozen readers](confirm-pins.json) · [Case commitment](confirm-holdout.sha256) · [Independent review](confirmation-review/review.md) · [All rankings](native/outcomes.json) · [Time samples](native/cost.json)

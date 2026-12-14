@@ -156,6 +156,11 @@ jobs:
           python3 -IBS "$S/selection/trial.py" "$RUNNER_TEMP/recall-five" --fresh --check-live
           python3 -IBS "$S/selection/report.py" --fresh --check --repeat "$RUNNER_TEMP/recall-five"
           python3 -IBS "$S/continuation/separation.py"
+      - name: Resolve each local source and rebuild the 336 ranked views
+        run: |
+          S=evaluation/recall/browse
+          python3 -IBS "$S/fixture.py" "$RUNNER_TEMP/browse"
+          python3 -IBS "$S/exposure.py" --check --repeat "$RUNNER_TEMP/browse"
   scheduling:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
