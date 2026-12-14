@@ -410,6 +410,10 @@ class Lineage(unittest.TestCase):
         comparison = dict(source=1,locator="Theorem 3",published_result="All readings equal 250.",
                           relation="implies_candidate",reasoning="Apply the result to channel d.")
         narrower = dict(value,phase="novelty",comparison=comparison,candidate=original["findings"][3]["statement"])
+        self.assertEqual(against(narrower)["findings"], original["findings"])
+        comparison["assumptions"] = ["feet"]
+        self.assertEqual(against(narrower)["findings"], original["findings"])
+        comparison["assumptions"] = ["metres"]
         marked = against(narrower)["findings"]
         self.assertEqual([row["attempt"] for row in marked if "post_run" in row], [4])
         self.assertEqual(marked[3]["post_run"]["relation"],"reported_prior_implication")
