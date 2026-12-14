@@ -1,0 +1,455 @@
+{
+  "tt4u3wr83xcc": {
+    "targets": [
+      "dnyvf4x8b872"
+    ],
+    "reason": "The two-printer matte trial records four waits among eight sheets, leaving half the batch able to start immediately.",
+    "ambiguous": false
+  },
+  "jcd1fyoexopt": {
+    "targets": [
+      "tncw5r7o80q5"
+    ],
+    "reason": "Two of the 22 rotation classes repeat early for four isolated dark beads on 14 positions if the mount keeps the marked face outward.",
+    "ambiguous": false
+  },
+  "pdgvgtqm17oh": {
+    "targets": [
+      "xpt8pxw08pqa"
+    ],
+    "reason": "The 25 µm blue silica result gives a shift of +59/55 pm toward longer wavelengths if the lamp and blank scans have the same detector gain.",
+    "ambiguous": false
+  },
+  "yvli1v1027t8": {
+    "targets": [],
+    "reason": "No shared run covers the four-bar Winding song flute take in 2+2+3.",
+    "ambiguous": false
+  },
+  "cm9r67pm68rc": {
+    "targets": [
+      "jt4elb5lzxwt"
+    ],
+    "reason": "The six-sheet matte trial on two printers gives four waits out of six and an elapsed time of 13/8 s.",
+    "ambiguous": false
+  },
+  "up5iyle1igqm": {
+    "targets": [
+      "jt08mvjzv6b4"
+    ],
+    "reason": "The four-bar Ferry flute take in 3+2 has three holds among seven interior starts, leaving four without carryover.",
+    "ambiguous": false
+  },
+  "fb7yiz9v2mt6": {
+    "targets": [
+      "plzlv4ple3z3",
+      "pvrm3lg44jya",
+      "ixja2lsyrtqm"
+    ],
+    "reason": "The reversible counts of 5, 16 and 13 total 34 for 12, 16 and 20 beads with pale gaps of 1–5, 1–5 and 2–5 respectively, assuming a plain clasp on both sides at 12 and using the revised two-face mount at 16.",
+    "ambiguous": false
+  },
+  "vjejthx82ooi": {
+    "targets": [
+      "jca6mz0u1l1n"
+    ],
+    "reason": "The correction gives a four-second shutter exposure against eight seconds illuminated, so scaling the blank invalidates the old 25 µm blue mica centroid.",
+    "ambiguous": false
+  },
+  "wau8uwmbcsxz": {
+    "targets": [],
+    "reason": "No shared rotation count covers exactly five isolated dark beads on 12 positions.",
+    "ambiguous": false
+  },
+  "uwcx6mrzhdpm": {
+    "targets": [
+      "y7wd90d2soc6"
+    ],
+    "reason": "The five-sheet gloss diagnostic first flags sheet three because the queue should use whichever of the two printers becomes available first.",
+    "ambiguous": false
+  },
+  "dovab8ukj70a": {
+    "targets": [
+      "bp87o6d6mwlr",
+      "adalh9hbbgtl"
+    ],
+    "reason": "The four-bar Orchard fiddle take in 2+2+2 has more holds per bar than 3+3 (3/2 versus 1) but a smaller held fraction (6/11 versus 4/7).",
+    "ambiguous": false
+  },
+  "sg5wy7wv5s13": {
+    "targets": [
+      "zof3ix8ocfo1"
+    ],
+    "reason": "The five-sheet matte diagnostic identifies sheet three as the first conflict with the idle time required before release on one printer.",
+    "ambiguous": false
+  },
+  "v3ac946rmkbt": {
+    "targets": [
+      "shr3pfsghztl",
+      "ufxdw8406eu8",
+      "mcb4fdyzanyx"
+    ],
+    "reason": "For six sheets on one printer the mean waits increase from gloss at 650/3 ms to matte at 1000/3 ms to linen at 2375/6 ms if the drying rack takes each gloss sheet immediately.",
+    "ambiguous": false
+  },
+  "cm3dpsfhoney": {
+    "targets": [
+      "vxrn923thfgh"
+    ],
+    "reason": "The updated two-printer gloss check uses 125 ms per tick and gives a mean wait of 875/3 ms across all six sheets.",
+    "ambiguous": false
+  },
+  "z3ua66ust97c": {
+    "targets": [
+      "kz5kao08mlii",
+      "qzp08e14i86a"
+    ],
+    "reason": "Eight gloss sheets finish in 74/25 s on one printer and 46/25 s on two if the second printer can accept gloss throughout.",
+    "ambiguous": false
+  },
+  "dkqbdb4t5z9v": {
+    "targets": [
+      "dckdn3amzxpe",
+      "j2wmarkqjndx"
+    ],
+    "reason": "At 50 µm the absolute blue offsets are 83/78 pm for mica and 6/29 pm for silica, making silica closer by 1939/2262 pm.",
+    "ambiguous": false
+  },
+  "a3ts5ix8354a": {
+    "targets": [
+      "pvrm3lg44jya",
+      "ijgclc33blxd"
+    ],
+    "reason": "The updated reversible count leaves 13 full-period designs with four dark beads after excluding three short repeats, so the rotation-only plate with five dark beads and 42 full-period designs needs 29 more.",
+    "ambiguous": false
+  },
+  "wgh7i2a72mjc": {
+    "targets": [
+      "vl7fkptejl8t",
+      "kbf1pcqkjpnj"
+    ],
+    "reason": "At 25 µm in air the revised red shift of −19/161 pm and blue shift of +555 fm are 21671/32200 pm apart.",
+    "ambiguous": false
+  },
+  "b7mt6lmcomzs": {
+    "targets": [
+      "a8nm3g4dtvxq"
+    ],
+    "reason": "The revised 2+3 Ferry flute transcription shows a fresh attack after eighth note 10 at the third downbeat, invalidating the earlier tally.",
+    "ambiguous": false
+  },
+  "ycepxnljtpq4": {
+    "targets": [
+      "ztkdjn8tvs63"
+    ],
+    "reason": "For the specified 15-bead ring with four dark beads and pale gaps of two to five, 75 numbered placements divide into five rotation classes for an average of 15.",
+    "ambiguous": false
+  },
+  "za42dfggsodb": {
+    "targets": [
+      "vi8z0mw25p8x",
+      "bp87o6d6mwlr",
+      "apx5t1ootoia"
+    ],
+    "reason": "Both four-bar Orchard 3+3 takes give 4/7 and the revised five-bar flute gives 7/9, pooling to 15/23 if the two slurred flute joins sound continuously.",
+    "ambiguous": false
+  },
+  "bb4rp1yie2pt": {
+    "targets": [
+      "j2wmarkqjndx"
+    ],
+    "reason": "The 50 µm blue silica check gives a shift of −6/29 pm toward shorter wavelengths.",
+    "ambiguous": false
+  },
+  "q9bxhil9bz72": {
+    "targets": [
+      "pvrm3lg44jya",
+      "fasil4j9zsks"
+    ],
+    "reason": "With flips allowed the revised 16-bead count gives 3/16 short-period designs, a larger share than 3/18 on the 18-bead ring.",
+    "ambiguous": false
+  },
+  "gn7bkxxe6cmt": {
+    "targets": [
+      "fc335nr0fcr5"
+    ],
+    "reason": "The 11-bead diagnostic finds that the four-dark count checked an open chain and missed the gap between the end beads when the ring closed.",
+    "ambiguous": false
+  },
+  "jimakcrwcqks": {
+    "targets": [],
+    "reason": "No shared blue air scan uses a 50 µm slit.",
+    "ambiguous": false
+  },
+  "xpixg42tkmfy": {
+    "targets": [
+      "sy115wubyuza"
+    ],
+    "reason": "The three-bar Orchard fiddle diagnostic records a rest or new attack breaking continuity after eighth note four.",
+    "ambiguous": false
+  },
+  "vf8qumjx8hig": {
+    "targets": [
+      "bp87o6d6mwlr",
+      "ysm9adr14jqe",
+      "vngao82mv9id"
+    ],
+    "reason": "The four-bar Orchard fiddle in 3+3 holds 4/7, below Ferry 2+3 at 5/7 and equal to Ferry 3+2 at 4/7 if the long beat comes first despite missing accents.",
+    "ambiguous": false
+  },
+  "g67pxj89jqpv": {
+    "targets": [
+      "g0cmhsg3gi03",
+      "tncw5r7o80q5"
+    ],
+    "reason": "With four isolated dark beads the 12- and 14-bead rotation counts give 8 and 20 full-period designs, totaling 28 if the marked face stays outward on the 14-bead mount.",
+    "ambiguous": false
+  },
+  "fx7w3w40lf9x": {
+    "targets": [
+      "plzlv4ple3z3"
+    ],
+    "reason": "For three dark beads and pale gaps of one to five on 12 positions, four of five designs have full period if both clasp faces are plain and flips are allowed.",
+    "ambiguous": false
+  },
+  "yij9jzieryco": {
+    "targets": [
+      "nk487etbpsit"
+    ],
+    "reason": "The revised 18-bead check raises the minimum pale spacing from one to two, invalidating the old four-dark count.",
+    "ambiguous": false
+  },
+  "oy3oawaogtp5": {
+    "targets": [],
+    "reason": "No shared Ferry fiddle take spans six bars with the longer beat second.",
+    "ambiguous": false
+  },
+  "ygsv7hiatgs1": {
+    "targets": [
+      "kbf1pcqkjpnj"
+    ],
+    "reason": "The 25 µm blue air offset of +555 fm exceeds the half-picometre limit of 500 fm.",
+    "ambiguous": false
+  },
+  "yp4yfz188r5a": {
+    "targets": [],
+    "reason": "No shared run provides a reversible 19-bead count with five dark beads and pale gaps of two to five.",
+    "ambiguous": false
+  },
+  "oy9a4oxast9u": {
+    "targets": [
+      "qzp08e14i86a"
+    ],
+    "reason": "Five of eight gloss sheets wait on two printers, leaving three eighths to start immediately if the second printer accepts gloss stock throughout.",
+    "ambiguous": false
+  },
+  "g5a1zwltdqze": {
+    "targets": [
+      "scjkxly46edb"
+    ],
+    "reason": "The three-bar Ferry fiddle check first disagrees after eighth note five because the barline alone cannot interrupt a sustained note.",
+    "ambiguous": false
+  },
+  "jtil0gyzrb1j": {
+    "targets": [
+      "jt08mvjzv6b4",
+      "vngao82mv9id"
+    ],
+    "reason": "For the four-bar Ferry dance in 3+2 the fiddle averages one hold per bar against the flute’s 3/4 if the fiddle keeps the long beat first despite missing accents.",
+    "ambiguous": false
+  },
+  "mo5auvtr1b5d": {
+    "targets": [
+      "ojhp6to2ut0w"
+    ],
+    "reason": "The corrected service time of six ticks for sheet three first invalidates the original eight-sheet matte finish list on one printer.",
+    "ambiguous": false
+  },
+  "voqoggywob7b": {
+    "targets": [
+      "vxrn923thfgh",
+      "shr3pfsghztl"
+    ],
+    "reason": "For six sheets the corrected gloss time on two printers is 17/8 s and the matte time on one printer is 21/8 s, putting matte half a second later.",
+    "ambiguous": false
+  },
+  "kzou4y5z1nhd": {
+    "targets": [
+      "ysm9adr14jqe"
+    ],
+    "reason": "The shorter beat first identifies the 2+3 four-bar Ferry fiddle take with five holds across seven interior starts.",
+    "ambiguous": false
+  },
+  "xjuq1zzj8fx2": {
+    "targets": [
+      "mcz9bfqttjh2"
+    ],
+    "reason": "The red silica centroid at 25 µm falls 91/171 pm below the reference if the shuttered background rate stayed constant during insertion.",
+    "ambiguous": false
+  },
+  "ba5gkbpwsv9a": {
+    "targets": [
+      "kz5kao08mlii"
+    ],
+    "reason": "The single-printer check gives 74/25 s for all eight gloss sheets, equivalent to 2960 ms.",
+    "ambiguous": false
+  },
+  "ubm944bm7k6y": {
+    "targets": [],
+    "reason": "No shared attempt covers the amber mica line at 25 µm.",
+    "ambiguous": false
+  },
+  "wynh55tf0n5t": {
+    "targets": [
+      "fasil4j9zsks"
+    ],
+    "reason": "The 18-bead reversible count with six dark beads and one to three pale beads per gap gives 18 designs with three shorter repeats, leaving 15 at full period.",
+    "ambiguous": true
+  },
+  "s4z4f0abpvny": {
+    "targets": [
+      "shr3pfsghztl",
+      "jt4elb5lzxwt"
+    ],
+    "reason": "For six matte sheets the mean waits on one and two printers are 1000/3 and 875/6 ms, respectively, a gap of 375/2 ms.",
+    "ambiguous": false
+  },
+  "n7r8eg51vgwf": {
+    "targets": [
+      "vngao82mv9id"
+    ],
+    "reason": "The four-bar Ferry fiddle take in 3+2 gives four holds among seven interior starts assuming the long beat comes first in every bar despite the missing accents.",
+    "ambiguous": false
+  },
+  "ldt3lfxw9nsh": {
+    "targets": [
+      "o4z1rrnx6hio"
+    ],
+    "reason": "The four-bar Orchard flute take grouped 2+2+2 has six holds in eleven beat starts after the opening, exceeding half.",
+    "ambiguous": false
+  },
+  "qij2i02s4c0m": {
+    "targets": [
+      "qxvp76fn3l12"
+    ],
+    "reason": "The red mica check at 15 µm identifies a raw illuminated centroid computed before subtracting the shuttered background.",
+    "ambiguous": false
+  },
+  "oi9ubrc7cfea": {
+    "targets": [
+      "apx5t1ootoia"
+    ],
+    "reason": "The revised accents place the five-bar Orchard flute take in 3+3 with seven holds across the five bars for a mean of 7/5.",
+    "ambiguous": false
+  },
+  "airqe2amnxus": {
+    "targets": [
+      "w03txjoxt01o"
+    ],
+    "reason": "For three dark beads on 14 positions the rejected count matches the result of dropping the upper limit of five pale beads per gap.",
+    "ambiguous": false
+  },
+  "l7yk185ssx0w": {
+    "targets": [
+      "vl7fkptejl8t"
+    ],
+    "reason": "The revised grating spacing of 2 pm per channel gives −19/161 pm for the 25 µm red air scan.",
+    "ambiguous": false
+  },
+  "npudvp8m1o6x": {
+    "targets": [
+      "adalh9hbbgtl"
+    ],
+    "reason": "The four-bar Orchard fiddle take grouped 2+2+2 holds six of eleven beat starts after the opening, leaving 5/11 without carryover.",
+    "ambiguous": false
+  },
+  "ako4h0x1oiu7": {
+    "targets": [
+      "pvrm3lg44jya"
+    ],
+    "reason": "The updated mount permits flips on the 16-bead ring with four dark beads and pale gaps of one to five, so removing three shorter repeats from 16 gives 13 full-period designs.",
+    "ambiguous": false
+  },
+  "d8xllkzcit9w": {
+    "targets": [],
+    "reason": "No shared two-printer trial covers a batch of ten matte sheets.",
+    "ambiguous": false
+  },
+  "qzycj5up677e": {
+    "targets": [
+      "vl7fkptejl8t",
+      "dlgs8931fbcv",
+      "mcz9bfqttjh2"
+    ],
+    "reason": "Against the common red reference at 25 µm, silica (−91/171 pm), recalibrated air (−19/161 pm) and mica (+106/83 pm) run from shortest to longest if the silica background rate stayed constant.",
+    "ambiguous": false
+  },
+  "rsqn0ot66acz": {
+    "targets": [
+      "vi8z0mw25p8x"
+    ],
+    "reason": "The four-bar Orchard flute take grouped 3+3 averages one held beat per bar assuming both slurred joins continue without rearticulation.",
+    "ambiguous": false
+  },
+  "gtz2d61i24u0": {
+    "targets": [
+      "bphno0cpvbfh"
+    ],
+    "reason": "The 15 µm blue silica diagnostic finds that the proposed index starts at one while calibration starts at zero.",
+    "ambiguous": false
+  },
+  "zps1mhzlhoj8": {
+    "targets": [
+      "dlgs8931fbcv"
+    ],
+    "reason": "The 25 µm red mica check reports +106000/83 fm, equivalent to +106/83 pm.",
+    "ambiguous": false
+  },
+  "orq1t40jts1g": {
+    "targets": [
+      "dlgs8931fbcv",
+      "zlhtt4jcldfv"
+    ],
+    "reason": "The red mica offset decreases from +106/83 pm at 25 µm to +30/107 pm at 50 µm, a change of −8852/8881 pm.",
+    "ambiguous": false
+  },
+  "adeps683phkf": {
+    "targets": [],
+    "reason": "No shared trial reports a mean wait for six linen sheets on two printers.",
+    "ambiguous": false
+  },
+  "nny6x7ft0497": {
+    "targets": [
+      "ijgclc33blxd"
+    ],
+    "reason": "For five isolated dark beads on the 16-bead ring, all 42 rotation classes have full period.",
+    "ambiguous": false
+  },
+  "yssyyrdo8haw": {
+    "targets": [
+      "g0cmhsg3gi03"
+    ],
+    "reason": "Of ten rotation classes for four isolated dark beads on the 12-bead ring, two repeat early and the remaining 4/5 have full period.",
+    "ambiguous": false
+  },
+  "r9zg0oqye61d": {
+    "targets": [
+      "dckdn3amzxpe"
+    ],
+    "reason": "The 50 µm blue mica offset of +41500/39 fm converts to +83/78 pm.",
+    "ambiguous": false
+  },
+  "o9or38ny99tw": {
+    "targets": [
+      "mcb4fdyzanyx"
+    ],
+    "reason": "The recorded mean wait of 2375/6 ms for six linen sheets on one printer falls below 400 ms.",
+    "ambiguous": false
+  },
+  "qt32u2f97of5": {
+    "targets": [
+      "ufxdw8406eu8"
+    ],
+    "reason": "The six-sheet gloss trial on one printer gives a mean wait of 650/3 ms if the rack accepts each sheet immediately without blocking the printer.",
+    "ambiguous": false
+  }
+}

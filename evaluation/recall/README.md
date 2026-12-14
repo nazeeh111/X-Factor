@@ -4,6 +4,8 @@
 
 A later [component test and corrections](development.md) show which changes helped on these now-public tasks. The read-only `./research --recall RUN "question"` searches within a saved grant without spending a round.
 
+[A third catalogue](transfer/README.md) tested 64 new questions after these experiments. A simple BM25 control retrieved more complete sets on that round. It returned more text and missed more first choices.
+
 ## Confirmation on saved runs
 
 [Protocol](confirmation-protocol.md) · [Frozen readers](confirm-pins.json) · [Case commitment](confirm-holdout.sha256) · [Independent review](confirmation-review/review.md) · [All rankings](native/outcomes.json) · [Time samples](native/cost.json)
