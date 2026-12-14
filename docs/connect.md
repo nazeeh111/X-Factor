@@ -4,13 +4,17 @@
 
 Give the repository URL to your coding host and ask it to install X Factor in the current project. For a new project, place the checkout at `.x-factor/engine`. [X Factor repository](https://github.com/nazeeh111/X-Factor)
 
-From the root of the project where you want to use X Factor, run the following commands.
+For an ordinary installation, download the engine, integrations, documentation and examples. This leaves the evaluation archive and test suite on GitHub. From the project root, run the following commands with a recent Git. While testing the [proposed release](https://github.com/nazeeh111/X-Factor/pull/31), include `--branch codex/project-x-research` after `git clone` to select that version.
 
 ```sh
 mkdir -p .x-factor
-git clone https://github.com/nazeeh111/X-Factor .x-factor/engine
+git clone --depth=1 --single-branch --filter=blob:none --sparse \
+  https://github.com/nazeeh111/X-Factor .x-factor/engine
+git -C .x-factor/engine sparse-checkout set .agents catalog integrations docs examples
 ./.x-factor/engine/research --setup --project .
 ```
+
+For the entire repository or a Git client without sparse checkout, use `git clone https://github.com/nazeeh111/X-Factor .x-factor/engine` in place of the two Git commands. To restore the test suite and research history in a sparse installation later, run `git -C .x-factor/engine sparse-checkout disable` and `git -C .x-factor/engine fetch --unshallow`. The project and saved runs stay in place. [Git clone options](https://git-scm.com/docs/git-clone) · [Measured installation sizes and replay](../evaluation/installation/README.md)
 
 Choose the registration your host reads. From the same project, pass `--host codex` or `--host opencode` for `.agents/skills/x-factor` (the default), or `--host claude-code` for `.claude/skills/x-factor`. For another skill directory, use `--skills-dir DIR` with a project-relative path. Multiple hosts can register the same checkout and share the project’s choices. [OpenCode skill discovery](https://opencode.ai/docs/skills/#discovery) · [Claude Code skill locations](https://code.claude.com/docs/en/skills)
 

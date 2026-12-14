@@ -146,6 +146,11 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           fetch-depth: 0
+      - name: Test three fresh checkouts and restore the archive under a live request
+        run: |
+          python3 -IBS evaluation/installation/report.py
+          git branch install-check HEAD
+          python3 -IBS evaluation/installation/compare.py "$RUNNER_TEMP/installs.jsonl" --branch install-check --expand
       - name: Compare a clean project and both earlier installations
         run: |
           mkdir "$RUNNER_TEMP/previous" "$RUNNER_TEMP/older"
