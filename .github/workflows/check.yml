@@ -37,6 +37,13 @@ jobs:
         run: |
           python3 -IBS -W error evaluation/paper-transfer/cases/selftest.py
           python3 -IBS evaluation/paper-transfer/vetting.py
+      - name: Verify 44 blind reviews, replay 132 solver runs and rebuild transfer tables
+        run: |
+          S=evaluation/paper-transfer
+          python3 -IBS "$S/methods.py" --compute
+          python3 -IBS "$S/rerun.py"
+          python3 -IBS "$S/replay.py" --solvers --rows "$RUNNER_TEMP/paper-rows.json"
+          python3 -IBS "$S/tables.py" "$RUNNER_TEMP/paper-rows.json" --check "$S/results.md"
       - name: Recheck the one-step submission controls
         run: |
           python3 -B -S evaluation/record-cost/score.py

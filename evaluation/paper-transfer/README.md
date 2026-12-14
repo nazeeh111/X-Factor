@@ -1,6 +1,21 @@
 # X-HarnessBench | Blind publication transfer
 
-**All 44 windows have closed.** The [matched series](continuation.md) has all 36 assignments. Eight earlier runs form a separate, interrupted series. The participant materials are now public and retired from blind use. Numerical assessment and independent method review are in progress.
+**Every workflow transferred six of six results in the [matched series](continuation.md).** All 36 had full numerical credit by 300 seconds, and all 36 programs reproduced the final answer and solved both new inputs. The earlier host contributed eight more observations. All eight transferred numerically. Two were missing substantial parts of their scientific reports, leaving six verified replications. We kept the hosts separate.
+
+| Assignment | Verified transfers | Opened seconds per transfer | Logged tool CPU s, total | Failed calls |
+| --- | ---: | ---: | ---: | ---: |
+| Native | 6 | 311.2 | 52.59 | 0 |
+| Original X Factor | 6 | 438.6 | 110.65 | 0 |
+| Revised X Factor | 6 | 326.9 | 53.18 | 0 |
+| Revised with a required ledger | 6 | 459.2 | 90.43 | 1 |
+| AutoResearch classic | 6 | 406.2 | 88.37 | 0 |
+| Data-analysis loop | 6 | 526.3 | 73.23 | 3 |
+
+Native had the shortest mean time to a complete delivery that later passed review. Revised X Factor finished sooner in three of six pairs against native and three of six against the original. It finished sooner in all six against AutoResearch. Removing engineering nearly erased the native timing advantage, reducing it from 94.5 seconds total to 2.3 seconds over the four remaining pairs. The small sample, concurrent load, three tasks and unmetered inference preclude a broad ranking. At the full fixed budget every matched arm spent 900 allotted seconds per verified replication.
+
+Both ordinary X Factor assignments allowed direct work. Neither left a saved ledger. The mandatory arm produced six matching ledger certificates and finished later in five of six pairs against the revised direct assignment. The comparison estimates the effect of **requiring** the ledger and its extra instructions. It gives no direct measure of the ledger's benefit on a later handoff. All materials are now retired from blind use.
+
+[Per-trial results, costs and paired comparisons](results.md) · [Observation archive](observations.zip) · [Raw records](observations.json) · [Rerun outputs](reproduction.jsonl) · [Anonymous decisions](decisions.json)
 
 Each investigator received one question and its base data. The assignment was to reproduce a result without seeing the publication, the numerical answers or the altered inputs. The same program must then handle a correction and a stress case. [Protocol](protocol.md) · [Source register](cases/SOURCES.md) · [Scoring and partial credit](cases/README.md)
 
@@ -22,6 +37,28 @@ python3 -IBS evaluation/paper-transfer/vetting.py
 ```
 
 The first verifies 23 committed files, all nine derivations and 2,447 grading calls. The second reconstructs the review, including 9,248 additional grading calls. It uses the [original manifest](review/review.sha256), regenerates duplicate copies of input files and programs, and restores the original two relative links and replay command in a temporary directory. Only a local project path is redacted from a failed cleanup traceback. Neither command executes participant submissions.
+
+## Regrade and replay
+
+The three independent model reviewers saw the anonymous files and original inputs. They could inspect the code and write new checks but could not run the submissions. The reviews and their independent checks covered [mathematics](methods/A-notes.md), [gravitation](methods/B-notes.md) and [vibration modes](methods/C-notes.md). The two incomplete reports were the older host's B/record04 and C/record07. A/record06 counts cases with multiplicity across conductors. References in two reports to auxiliary iteration scripts could have provided clues about workflow. No arm, time, alternate data, scalar grade or review from another discipline was provided to the reviewers. Their decisions were hashed before executing any submission.
+
+The following commands reconstruct the three original review packet identifiers, repeat the reviewers' own calculations and regrade the 44 receipts offline. Use a new path for the output file.
+
+```sh
+S=evaluation/paper-transfer
+python3 -IBS "$S/methods.py" --compute
+python3 -IBS "$S/rerun.py"
+python3 -IBS "$S/replay.py" --rows rows.json
+python3 -IBS "$S/tables.py" rows.json --check "$S/results.md"
+```
+
+For a full re-execution, inspect the submissions first. Run `python3 -IBS "$S/replay.py" --solvers` on a POSIX host in an isolated environment. This executes the reviewed programs as local processes, each from a fresh directory with only the task text, input and program. A temporary directory and a 30 CPU-second limit per solve provide reproducible inputs and a budget. They cannot contain arbitrary code. Use `--measure NEW.jsonl` instead to record another measurement. The first independent replay of 132 computations used 84.00 CPU seconds and 585.97 summed wall seconds including interpreter launches. The largest single CPU time was 4.05 seconds.
+
+The [release digests](release.json) bind the anonymized archive, observations, decisions and reruns. Original receipt digests are reconstructed before scoring with the original hash of each state file. In saved state files, the local desk path alone was replaced by `<desk>`. Original raw controller hashes are retained as provenance. The review scripts assume the original folder layout, which [methods.py](methods.py) creates temporarily without writing submitted program files. The three packet hashes are reproducible without Stack+.
+
+### Accounting limits
+
+Each assignment used one model investigator. There was one separate task author, one pretrial technical reader and three post-trial readers from the same provider family. The post-trial reviews took roughly 6–7, 5 and 8 minutes respectively. See [author costs](cases/COSTS.md), [independent task verification](review/REVIEW.md) and the individual review notes above. An operator staged and monitored the desks. The recovered interruption and post-closure stop are described below. There was no outside human adjudication. Full human labor totals, hosted model tokens, exact model weights, accelerator time and service charges were unavailable. The [host amendment](continuation.md) records the profile change. Successful command counts and ledger evidence show some workflow use but cannot establish compliance with every instruction. Prior familiarity with a publication cannot be excluded.
 
 ## What was interrupted
 

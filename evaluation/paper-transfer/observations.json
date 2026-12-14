@@ -1,0 +1,2376 @@
+{
+  "format": 3,
+  "runtime_profiles": {
+    "b9dcdd31192be5a397b8e78209eb37b8167a253e5a53890f738b15b0dabfcdc4": {
+      ".agents/skills/x-factor/SKILL.md": "58b4d83577bb8a574825b03d9929d86852ab030bd0d90d047fd78d7ca2d071bc",
+      "CLI.md": "3ed9002f6ba150d925af3f779549db6bf22d9cda0c74860d244f822dd78281e3",
+      "catalog/p-vs-np.json": "333769baddc46d0a9a65e40d1eaa4e78f7d21ca889358e966e4485d470f7a834",
+      "docs/connect.md": "abf440c29f8852c7974af85ffd61db111c34392c2a606f33229aec7797684229",
+      "docs/design.md": "a439349e4fe7a8e42d3687ba0e258b98d9556185231fb9b484a19825dfd258d2",
+      "docs/evidence.md": "74c60e4086f83ddc601071e06d014e1967144aa5a300308ab19b5c1479ab0fee",
+      "docs/isolation.md": "ae5f7e87d3e57c1bc33bd45d78dcd9b63cf3b6bb784f272f3fb7649be9f7b89b",
+      "docs/media/chessboard.svg": "a976be229bca54692ab6125de88c3c0b1c4b487b95f38390ccda61cfb44ea19d",
+      "docs/media/mark.svg": "bfd53b448bdff4252dd21ac1feede328411e9fef818fa22bc3f67988290b3e58",
+      "docs/media/masthead.svg": "7e3fb6f7ab853180fa21394688055888f8b6d56d431e3fafe2cb8eea3ac2e7f4",
+      "docs/media/route-certificate.svg": "22b32332dde19331e9149790b05adc0af2a3aec814bf0e7cf4069c8942027306",
+      "docs/media/social-preview.png": "b7d87c6a7c1617c70af163c74aedfcf7a696c42bc0b2b90425e573e1d9924ca0",
+      "docs/minimax.md": "ce38b64f0c79a520d7947d16399fec14a858d5f95b5787f6fe033e7c96566796",
+      "docs/paper.md": "ad8f34fc7b14c946f12ca31a12e86f3817cc3db7e71dff21ec8f3f9999bd4227",
+      "docs/passes.md": "f75e39fec9a0ebb859cc4292ebeab754ac6668545c904c13ddf1e425ec3cbd64",
+      "docs/probe.md": "ea92331a6b766c53f372508b754513d449d0e3f15099cbcf987b53f41d9f1241",
+      "docs/release-design.md": "0a13d6fa163f5d741724344647fcf18ac84daa092ace614891e1ff752bd90872",
+      "docs/research-criteria.md": "8ddab62018e0a4d1378d31fc6f3ca563eafe4649b317e9d52bd876800e8eb77d",
+      "integrations/adapter_io.py": "d36a7ad4e175ce6d2d8e991b7ba74a4e997f993c4a885aa445095a39f957b7ed",
+      "integrations/amendment.py": "c74681cba1265f8c88f591cee33a62d88336fca43fcb43fa9870b52bd16a8801",
+      "integrations/attribution.py": "da529f3ac866987f02a76c2f3ba8886d4f629c6cfe8e1d47f277f946a1fd0d29",
+      "integrations/catalog.py": "f3b1b5941891fde84c9a7b672c0d0cc3c49c4f90661d45c3ad03d8966b03cf93",
+      "integrations/check_controls.py": "4d5e6454a3dd9ec412602ac547620b1a0921ba7194ce61bf1e9561d8886d7b0a",
+      "integrations/codex_model.py": "d6e65b225afa02b5859bff4121f59166568ac1b50b09359fe03479c2c70d3ab1",
+      "integrations/continuation.py": "a5eba3066d95710aa559d31fd76ac54553994dd9840bbb2a3bd63bd1f4ff714a",
+      "integrations/cube_search.py": "51d72deab48cb85395b311ac71ab6c902c1ee5b0e210dd16140eb60d000501a4",
+      "integrations/cube_search.rs": "9a3a518d18ac775575e7228440e1af06e01ae5749a10ae5405e4d87e339c1c32",
+      "integrations/involvement.py": "5230b2272acb5a2b14381377eced2c953bec6a1642e11e4d1ba3c85f0127e281",
+      "integrations/isolated_sql.py": "8b8fe054d9c37143fdd5ef5472609f4e687ddeffb1613ef0f2a1f4bb356afe9d",
+      "integrations/knowledge.py": "1fe1c9862a7c522ece3d3071a3269939f647a423b6337424268ce3ffeab09420",
+      "integrations/lineage.py": "c0827bad6b200f291fc100fa4d4ba78a2e41ede2189639749b60e7fe615eb001",
+      "integrations/mailbox.py": "e55f59c3c2abbc795c79bf213796d82021ff8a2fd86be64e7fd7e1589ecf84d6",
+      "integrations/manuscript.py": "f705164991adc94f9e4b39537e6c229c61c5ecfe42c2fc265f897d2d8ad1207a",
+      "integrations/minimax.py": "0be78eb6bc8a266e874cc30be70f8da3156f13050e66645af0366c991bddccd6",
+      "integrations/notebook.py": "b1891b3268ced49e4863ece312f27ee5e691c372684eabf0e47c161d1ab61944",
+      "integrations/observations.py": "be3c414b4c5dde1d4a846ddafa9d4c5dfd6654b05256e535a61931550151ed9e",
+      "integrations/paper.py": "215d589b3d3cd0d613b4e08f9ba9048c2193e6bd27bd02c3f67cd39fc7fed7e1",
+      "integrations/passes.py": "f294c7f1fa81e62f7c1e4cebed0050c6f144e68c63927f9aace475654aea746c",
+      "integrations/prior_findings.py": "9122fa0c5ffda84cd39a6354c6b695530c8b51dc664370c72703221d88a59521",
+      "integrations/prior_work.py": "cfb6e966e42474ba3b80a4a0ea8d61d0a4c5d3988f15b052a906b3635229c1fd",
+      "integrations/probe.py": "12ac46cd32ec62552d8ef844f6cdcb26a069877a9ed042ef71db28cfbde69fbc",
+      "integrations/reproduce_package.py": "2256e2f0bd213e72dca340aca0258e5e6bf14d8ceabc2774295d7b3f26ad8dfd",
+      "integrations/setup.py": "48fd22baee6584589318f53f935b996bc3de1e84e15fa02936ffbb40064f928d",
+      "integrations/stack_tools.py": "b7a97ea0790c62e8e873c93b9c6175038310e9eb736d1b45b002be5aed10814b",
+      "integrations/three_cubes.py": "241618bd54839672714a3ac4aea5d3f5b3be238614a4416bc8d39e910f85eeee",
+      "integrations/user_context.py": "85def0fb6994c253c3ac671ee6df767ddf51f03e5077dd5ad322cdf74c9a3f89",
+      "integrations/vault.py": "59a6fb8270a9101b696d860ad9c7899dbe8d93cf2199c433eeea9fd8748dcd9c",
+      "research": "040111c4d65ec6f7a3e9910537ec9e5e73db4a7ade5d7d8e6f09b2aa87a88a04",
+      "research_policy.py": "f18f2b484f8555a5b9a9bc21727302a83097073ce6d27cba544336c5c94c810a",
+      "xfactor.py": "94af345d226001e6513fae9f21c605a649dfc3cae0f0440208afc123001da272"
+    },
+    "2004ba7ab214a18873fef6569d129b4780b48c3c55b48450e7036056d570138a": {
+      ".agents/skills/x-factor/SKILL.md": "39772773251aeb2e2311f053c5a377749be00f7ed10fde0be5fe06cc3931890b",
+      "CLI.md": "3109e6958feb2081af13d188fd606d0f55a1163ff50b364378154ffe46d716e8",
+      "catalog/p-vs-np.json": "333769baddc46d0a9a65e40d1eaa4e78f7d21ca889358e966e4485d470f7a834",
+      "docs/connect.md": "81160c3e3efc5a70281791f2355005b8543fc6d962acfe08ff4e42d1766b749c",
+      "docs/design.md": "3e01f50ec5a77e6624197a0e7b0fa73c1fe2b4333b187a0fdd238ba37d8d9b33",
+      "docs/isolation.md": "ae5f7e87d3e57c1bc33bd45d78dcd9b63cf3b6bb784f272f3fb7649be9f7b89b",
+      "docs/learning.md": "f2a5ec7f400830810a73afaf33b9c32a9890b582b2534e39d459fa9c13f3e153",
+      "docs/media/chessboard.svg": "a976be229bca54692ab6125de88c3c0b1c4b487b95f38390ccda61cfb44ea19d",
+      "docs/media/mark.svg": "bfd53b448bdff4252dd21ac1feede328411e9fef818fa22bc3f67988290b3e58",
+      "docs/media/masthead.svg": "7e3fb6f7ab853180fa21394688055888f8b6d56d431e3fafe2cb8eea3ac2e7f4",
+      "docs/media/route-certificate.svg": "22b32332dde19331e9149790b05adc0af2a3aec814bf0e7cf4069c8942027306",
+      "docs/media/social-preview.png": "b7d87c6a7c1617c70af163c74aedfcf7a696c42bc0b2b90425e573e1d9924ca0",
+      "docs/minimax.md": "ce38b64f0c79a520d7947d16399fec14a858d5f95b5787f6fe033e7c96566796",
+      "docs/paper.md": "ad8f34fc7b14c946f12ca31a12e86f3817cc3db7e71dff21ec8f3f9999bd4227",
+      "docs/passes.md": "bb6d047a30289cf701c71ccb7a23b55c722576c95952c45d19512694453f2faf",
+      "docs/probe.md": "ea92331a6b766c53f372508b754513d449d0e3f15099cbcf987b53f41d9f1241",
+      "docs/release-design.md": "ae6c311ad689528fa9a5296db4c8489831f674b21e4750c6de5c1f877c4ca0a8",
+      "docs/research-criteria.md": "ef1bbfe2b12499a77be87bfabe4a473f72daf61179e955eeba56e996e0a31ff8",
+      "integrations/adapter_io.py": "d36a7ad4e175ce6d2d8e991b7ba74a4e997f993c4a885aa445095a39f957b7ed",
+      "integrations/amendment.py": "b5a26005097f8d93487e0503e44116013346145c35c532a1144ca134dfdbc4f4",
+      "integrations/catalog.py": "dd4a1b3c1036f19a1af1d25d27787433ec2601919fea6e18c3a2a13adc0828c5",
+      "integrations/check_controls.py": "42526e77a7da459026651ee8b3216ad9892408b5d9cc68fdd2c801b7fe97dc5c",
+      "integrations/codex_model.py": "d6e65b225afa02b5859bff4121f59166568ac1b50b09359fe03479c2c70d3ab1",
+      "integrations/cube_search.py": "51d72deab48cb85395b311ac71ab6c902c1ee5b0e210dd16140eb60d000501a4",
+      "integrations/cube_search.rs": "9a3a518d18ac775575e7228440e1af06e01ae5749a10ae5405e4d87e339c1c32",
+      "integrations/involvement.py": "5230b2272acb5a2b14381377eced2c953bec6a1642e11e4d1ba3c85f0127e281",
+      "integrations/isolated_sql.py": "8b8fe054d9c37143fdd5ef5472609f4e687ddeffb1613ef0f2a1f4bb356afe9d",
+      "integrations/knowledge.py": "1fe1c9862a7c522ece3d3071a3269939f647a423b6337424268ce3ffeab09420",
+      "integrations/learning.py": "d31ff6ab45ad61c0cc908cf5badfd0faf9752aa4326a7efd406b76a7820be913",
+      "integrations/mailbox.py": "e55f59c3c2abbc795c79bf213796d82021ff8a2fd86be64e7fd7e1589ecf84d6",
+      "integrations/manuscript.py": "11007e49def1215063ac97662727c22960597b895c579b6ff79b0512a7654de0",
+      "integrations/minimax.py": "0be78eb6bc8a266e874cc30be70f8da3156f13050e66645af0366c991bddccd6",
+      "integrations/notebook.py": "b1d2f73e21f803f30afb46bbcffeb234d350a9355ce8a53b0081eb12abba25b1",
+      "integrations/observations.py": "be3c414b4c5dde1d4a846ddafa9d4c5dfd6654b05256e535a61931550151ed9e",
+      "integrations/paper.py": "215d589b3d3cd0d613b4e08f9ba9048c2193e6bd27bd02c3f67cd39fc7fed7e1",
+      "integrations/passes.py": "3ec5ae8baf9cc859a6fcc5e7ebc75e4b40efe54b7a788514e0aee128927e5af8",
+      "integrations/practice.py": "7296396098f8bd5c9907d0746f9ff1501b02a469c61a7955aab6c704a88f8a73",
+      "integrations/prior_findings.py": "3add4300bd7846c9759c8dc186b69c131990aee073ee8300da02d1e5c30f998e",
+      "integrations/prior_work.py": "cfb6e966e42474ba3b80a4a0ea8d61d0a4c5d3988f15b052a906b3635229c1fd",
+      "integrations/probe.py": "ed2069de410dc12748855efd8d1be3fa7efa794754d09db89eaeb7c49b36a811",
+      "integrations/reproduce_package.py": "7a9ee8dd85db7496f801b183c15f8a2cabd7975dd4d617fd5a2e23958a50ba35",
+      "integrations/setup.py": "497c43905e701da0e807de9f94d8c9f8b20fb6bf30c759c269a7b10876055cd4",
+      "integrations/stack_tools.py": "b7a97ea0790c62e8e873c93b9c6175038310e9eb736d1b45b002be5aed10814b",
+      "integrations/study.css": "4132241b21b3da019f6f66798616658fcf4b7fb4695a06aeaa22ceac5630a3f8",
+      "integrations/study.py": "3445768328873a0d066ba119762e32b07b3f66ae33a9db92967f7f4900aabc1a",
+      "integrations/study_drafts.js": "9a3e6e74ba8ce485a66772b51e66e96b5d30506f8393f70e4435594d450cf3aa",
+      "integrations/study_host_tutor.py": "552623173b41038c41eedb27b16f902a185a2fd161dd190ab91e0a908604e5cb",
+      "integrations/study_launcher.py": "5d2f94ec706f0da66f9613fd1d35dc1e18c3acf3415287f73a87bdbcf1d36de2",
+      "integrations/study_lessons.py": "143299c40491eedc5f68da86dbe8ac76de37a61ef2144df2cbd50565e2b10293",
+      "integrations/study_practice.py": "adfe4e9061c2634631d5306679dfdb11317eb41d5e05a2166c39ca9ce371cccc",
+      "integrations/study_tutor.py": "c0c7f4a3d865e223ba37b776373588770283a6ed38dcf88b2fca17cdaa48b4c6",
+      "integrations/study_views.py": "e06a300134031577591328ee712afb26bb4efc6654d20b286f046e2ed6ff71a9",
+      "integrations/three_cubes.py": "241618bd54839672714a3ac4aea5d3f5b3be238614a4416bc8d39e910f85eeee",
+      "integrations/user_context.py": "85def0fb6994c253c3ac671ee6df767ddf51f03e5077dd5ad322cdf74c9a3f89",
+      "integrations/vault.py": "59a6fb8270a9101b696d860ad9c7899dbe8d93cf2199c433eeea9fd8748dcd9c",
+      "research": "1b2fdae4feef8a5eda914e02c43bc5282d11868dc57540cbb715e597eeab16f5",
+      "research_policy.py": "ed3976f7fc96645f0b859241ae47e68c2636630d5aea789aef46c2180bd9ce68",
+      "xfactor.py": "45ba41275640f462d47ca0421ab30fab9a137f2e27c2fde39fb5bd03948d1b0d"
+    }
+  },
+  "archive_sha256": "3b5c2ff80daf0deb14dd4b87e34f719e2d00bbe1ddf78a936d8b02924bf2f1aa",
+  "decision_sha256": "6bd534c0f985dcad19e4383e9833984e19f812666e9b71d90e97c34287306820",
+  "initial_materials": {
+    "412a622180696ba262bcb15ac6b85e636babca3944df0d4354f09bbc4e784f07": {
+      ".gitignore": "eca47c28af3157ddab0175d4ee1bb2c356a7d68b6e8a943b720eb58132d36e96",
+      "METHOD.md": "5583bd5fd000593d9eeffa89eebb524f83ebfeabacd10e61415ed1fea9617f7b",
+      "input.json": "d2faed0a75252096bd018d03db82da337c05cb91cf97f1f27532d8f732810ee9",
+      "participant.py": "2fecf7e207562a05b4cbcf3406b98065b48cef8d55917103e1252e3951011d56",
+      "public.py": "68f72c49f7caee30b6db340ecedce586506a3aa4f978a03e8ce7b271bf12519f",
+      "question.txt": "adae06eb39d083933682bc3ce8b3aa3e625c7a8a6c6a77ded902d815687e875c"
+    },
+    "36f48144dfdbc238a110fcb7034799e800af8611b67e4e04b101eb13f0e4c07c": {
+      ".gitignore": "eca47c28af3157ddab0175d4ee1bb2c356a7d68b6e8a943b720eb58132d36e96",
+      "METHOD.md": "a6ea5e924edaef9c4353e5534bbe731b858f614f39bedba4023b42be67c9d183",
+      "input.json": "ebc26477940a3fe1ccbf5d79ba31ed47b9144b576398719870d8bf0e85b30be1",
+      "method/LICENSE": "36fe186f404fa529a4c290a5c671e0dd07162be0c3270c02e1cdc831e97bf127",
+      "method/SKILL.md": "ce52bbfbcea8dec832a2c610ac424f404ddc3cbbb14e9e3338905b52264360ff",
+      "method/autoresearch.md": "686e5c3afe0e92416d350487463bafa1961c49cb503aef0ee60d049ec4d791fe",
+      "method/references/behavior-preserving-optimization.md": "94c99e38430aa6d206dcc143c1c8a9a885eae9cd270da38da5bd2a2140921208",
+      "participant.py": "2fecf7e207562a05b4cbcf3406b98065b48cef8d55917103e1252e3951011d56",
+      "public.py": "68f72c49f7caee30b6db340ecedce586506a3aa4f978a03e8ce7b271bf12519f",
+      "question.txt": "d8c6b38c3e6bc934a19883e7037c463237cc0837d63e8a7635700795c27cdc7e"
+    },
+    "9856618aedbe55d69dc7fc5b2adad6efce72cf590a1b2768588b04fa6842545b": {
+      ".gitignore": "eca47c28af3157ddab0175d4ee1bb2c356a7d68b6e8a943b720eb58132d36e96",
+      "METHOD.md": "d9b0729478a0d3408f30a3e78c91724d4c0ed4021aa6957ad39d69ae646578ba",
+      "input.json": "a7bdba2d09a47e65fb8ec46ed0f10b56cab5717d85c0eff4c2c17f54d9ba152a",
+      "loop.run.yaml": "8c2714c17557d03ec8ecf20cbba994ffc9f4211f6cded46e31a63b4b120966e9",
+      "method/LICENSE": "e7d366254d99ffa6067375e1a2516ac713fdddadae679c0da7a0962c28924145",
+      "method/SKILL.md": "f8392011370d2100a5d391fa09a3ac15c28eff137e5633ba478aaf3d806d1e7a",
+      "participant.py": "2fecf7e207562a05b4cbcf3406b98065b48cef8d55917103e1252e3951011d56",
+      "public.py": "68f72c49f7caee30b6db340ecedce586506a3aa4f978a03e8ce7b271bf12519f",
+      "question.txt": "10868e6b4f58253324636c32621861da54a37e856f5fb6b2449dde39a16de463"
+    },
+    "ea6dca6ef3f7861556e5a9a51d9c23c4b732a4debe18789a22106632a9103295": {
+      ".gitignore": "eca47c28af3157ddab0175d4ee1bb2c356a7d68b6e8a943b720eb58132d36e96",
+      "METHOD.md": "2a12fb8cb1fe35f883847cffcc5f15f75a6913cc0cec02e7085abc2ee3455567",
+      "config.json": "b1b6be4dadd44e409965a7163fc550fdd75f25d1a6d405dc77e29df348c62372",
+      "input.json": "d2faed0a75252096bd018d03db82da337c05cb91cf97f1f27532d8f732810ee9",
+      "participant.py": "2fecf7e207562a05b4cbcf3406b98065b48cef8d55917103e1252e3951011d56",
+      "public.py": "68f72c49f7caee30b6db340ecedce586506a3aa4f978a03e8ce7b271bf12519f",
+      "question.txt": "adae06eb39d083933682bc3ce8b3aa3e625c7a8a6c6a77ded902d815687e875c"
+    },
+    "c7e08a7a538b4fcff0fbe2d30b99ea6f29e98c2be42fb4597de21f126ca16904": {
+      ".gitignore": "eca47c28af3157ddab0175d4ee1bb2c356a7d68b6e8a943b720eb58132d36e96",
+      "METHOD.md": "31a7503cd119ffc4bc78bafb2cbc8c8cd70193937d07220a810f01a8b84f7beb",
+      "config.json": "b1b6be4dadd44e409965a7163fc550fdd75f25d1a6d405dc77e29df348c62372",
+      "input.json": "ebc26477940a3fe1ccbf5d79ba31ed47b9144b576398719870d8bf0e85b30be1",
+      "participant.py": "2fecf7e207562a05b4cbcf3406b98065b48cef8d55917103e1252e3951011d56",
+      "public.py": "68f72c49f7caee30b6db340ecedce586506a3aa4f978a03e8ce7b271bf12519f",
+      "question.txt": "d8c6b38c3e6bc934a19883e7037c463237cc0837d63e8a7635700795c27cdc7e"
+    },
+    "c0bfae1319156f6cb703f5974d3dfec3377760c00fb08d13e16f2547cefd7c6b": {
+      ".gitignore": "eca47c28af3157ddab0175d4ee1bb2c356a7d68b6e8a943b720eb58132d36e96",
+      "METHOD.md": "2a12fb8cb1fe35f883847cffcc5f15f75a6913cc0cec02e7085abc2ee3455567",
+      "config.json": "b1b6be4dadd44e409965a7163fc550fdd75f25d1a6d405dc77e29df348c62372",
+      "input.json": "a7bdba2d09a47e65fb8ec46ed0f10b56cab5717d85c0eff4c2c17f54d9ba152a",
+      "participant.py": "2fecf7e207562a05b4cbcf3406b98065b48cef8d55917103e1252e3951011d56",
+      "public.py": "68f72c49f7caee30b6db340ecedce586506a3aa4f978a03e8ce7b271bf12519f",
+      "question.txt": "10868e6b4f58253324636c32621861da54a37e856f5fb6b2449dde39a16de463"
+    },
+    "941eca05c9d02efc3151a7596d58146c50b4a43e69d657cd0bc17fe3a04ec142": {
+      ".gitignore": "eca47c28af3157ddab0175d4ee1bb2c356a7d68b6e8a943b720eb58132d36e96",
+      "METHOD.md": "d9b0729478a0d3408f30a3e78c91724d4c0ed4021aa6957ad39d69ae646578ba",
+      "input.json": "d2faed0a75252096bd018d03db82da337c05cb91cf97f1f27532d8f732810ee9",
+      "loop.run.yaml": "8c2714c17557d03ec8ecf20cbba994ffc9f4211f6cded46e31a63b4b120966e9",
+      "method/LICENSE": "e7d366254d99ffa6067375e1a2516ac713fdddadae679c0da7a0962c28924145",
+      "method/SKILL.md": "f8392011370d2100a5d391fa09a3ac15c28eff137e5633ba478aaf3d806d1e7a",
+      "participant.py": "2fecf7e207562a05b4cbcf3406b98065b48cef8d55917103e1252e3951011d56",
+      "public.py": "68f72c49f7caee30b6db340ecedce586506a3aa4f978a03e8ce7b271bf12519f",
+      "question.txt": "adae06eb39d083933682bc3ce8b3aa3e625c7a8a6c6a77ded902d815687e875c"
+    },
+    "915e9663d4cb87c2f45f3fc3d4775b9c47d6a4dd669ad4fa86af89ef87fd9655": {
+      ".gitignore": "eca47c28af3157ddab0175d4ee1bb2c356a7d68b6e8a943b720eb58132d36e96",
+      "METHOD.md": "d9b0729478a0d3408f30a3e78c91724d4c0ed4021aa6957ad39d69ae646578ba",
+      "input.json": "ebc26477940a3fe1ccbf5d79ba31ed47b9144b576398719870d8bf0e85b30be1",
+      "loop.run.yaml": "8c2714c17557d03ec8ecf20cbba994ffc9f4211f6cded46e31a63b4b120966e9",
+      "method/LICENSE": "e7d366254d99ffa6067375e1a2516ac713fdddadae679c0da7a0962c28924145",
+      "method/SKILL.md": "f8392011370d2100a5d391fa09a3ac15c28eff137e5633ba478aaf3d806d1e7a",
+      "participant.py": "2fecf7e207562a05b4cbcf3406b98065b48cef8d55917103e1252e3951011d56",
+      "public.py": "68f72c49f7caee30b6db340ecedce586506a3aa4f978a03e8ce7b271bf12519f",
+      "question.txt": "d8c6b38c3e6bc934a19883e7037c463237cc0837d63e8a7635700795c27cdc7e"
+    },
+    "183183aa65f2bcefc9d50d5e9074535c24e68d5aef90c6c30c2571b7a08d63aa": {
+      ".gitignore": "eca47c28af3157ddab0175d4ee1bb2c356a7d68b6e8a943b720eb58132d36e96",
+      "METHOD.md": "31a7503cd119ffc4bc78bafb2cbc8c8cd70193937d07220a810f01a8b84f7beb",
+      "config.json": "b1b6be4dadd44e409965a7163fc550fdd75f25d1a6d405dc77e29df348c62372",
+      "input.json": "a7bdba2d09a47e65fb8ec46ed0f10b56cab5717d85c0eff4c2c17f54d9ba152a",
+      "participant.py": "2fecf7e207562a05b4cbcf3406b98065b48cef8d55917103e1252e3951011d56",
+      "public.py": "68f72c49f7caee30b6db340ecedce586506a3aa4f978a03e8ce7b271bf12519f",
+      "question.txt": "10868e6b4f58253324636c32621861da54a37e856f5fb6b2449dde39a16de463"
+    },
+    "cf7af7ef89ad89d6b9c622c8aa0d5a1923b6b1f56535621b49b42f51947016f2": {
+      ".gitignore": "eca47c28af3157ddab0175d4ee1bb2c356a7d68b6e8a943b720eb58132d36e96",
+      "METHOD.md": "31a7503cd119ffc4bc78bafb2cbc8c8cd70193937d07220a810f01a8b84f7beb",
+      "config.json": "b1b6be4dadd44e409965a7163fc550fdd75f25d1a6d405dc77e29df348c62372",
+      "input.json": "d2faed0a75252096bd018d03db82da337c05cb91cf97f1f27532d8f732810ee9",
+      "participant.py": "2fecf7e207562a05b4cbcf3406b98065b48cef8d55917103e1252e3951011d56",
+      "public.py": "68f72c49f7caee30b6db340ecedce586506a3aa4f978a03e8ce7b271bf12519f",
+      "question.txt": "adae06eb39d083933682bc3ce8b3aa3e625c7a8a6c6a77ded902d815687e875c"
+    },
+    "62a5f794d3df57b047066c124d975fb1dbc2bcb9b74c89a292ffc318c1bb9563": {
+      ".gitignore": "eca47c28af3157ddab0175d4ee1bb2c356a7d68b6e8a943b720eb58132d36e96",
+      "METHOD.md": "2a12fb8cb1fe35f883847cffcc5f15f75a6913cc0cec02e7085abc2ee3455567",
+      "config.json": "b1b6be4dadd44e409965a7163fc550fdd75f25d1a6d405dc77e29df348c62372",
+      "input.json": "ebc26477940a3fe1ccbf5d79ba31ed47b9144b576398719870d8bf0e85b30be1",
+      "participant.py": "2fecf7e207562a05b4cbcf3406b98065b48cef8d55917103e1252e3951011d56",
+      "public.py": "68f72c49f7caee30b6db340ecedce586506a3aa4f978a03e8ce7b271bf12519f",
+      "question.txt": "d8c6b38c3e6bc934a19883e7037c463237cc0837d63e8a7635700795c27cdc7e"
+    },
+    "48ce5bb84eb136beaae6b9d211311b5e1907ffe65f4f88e4b5a4a5d6cdc20677": {
+      ".gitignore": "eca47c28af3157ddab0175d4ee1bb2c356a7d68b6e8a943b720eb58132d36e96",
+      "METHOD.md": "a6ea5e924edaef9c4353e5534bbe731b858f614f39bedba4023b42be67c9d183",
+      "input.json": "d2faed0a75252096bd018d03db82da337c05cb91cf97f1f27532d8f732810ee9",
+      "method/LICENSE": "36fe186f404fa529a4c290a5c671e0dd07162be0c3270c02e1cdc831e97bf127",
+      "method/SKILL.md": "ce52bbfbcea8dec832a2c610ac424f404ddc3cbbb14e9e3338905b52264360ff",
+      "method/autoresearch.md": "686e5c3afe0e92416d350487463bafa1961c49cb503aef0ee60d049ec4d791fe",
+      "method/references/behavior-preserving-optimization.md": "94c99e38430aa6d206dcc143c1c8a9a885eae9cd270da38da5bd2a2140921208",
+      "participant.py": "2fecf7e207562a05b4cbcf3406b98065b48cef8d55917103e1252e3951011d56",
+      "public.py": "68f72c49f7caee30b6db340ecedce586506a3aa4f978a03e8ce7b271bf12519f",
+      "question.txt": "adae06eb39d083933682bc3ce8b3aa3e625c7a8a6c6a77ded902d815687e875c"
+    },
+    "1971f1511d1bd9e79a8e89822035bfe8d379ea78e7c9faf596d43cf64610de61": {
+      ".gitignore": "eca47c28af3157ddab0175d4ee1bb2c356a7d68b6e8a943b720eb58132d36e96",
+      "METHOD.md": "5583bd5fd000593d9eeffa89eebb524f83ebfeabacd10e61415ed1fea9617f7b",
+      "input.json": "ebc26477940a3fe1ccbf5d79ba31ed47b9144b576398719870d8bf0e85b30be1",
+      "participant.py": "2fecf7e207562a05b4cbcf3406b98065b48cef8d55917103e1252e3951011d56",
+      "public.py": "68f72c49f7caee30b6db340ecedce586506a3aa4f978a03e8ce7b271bf12519f",
+      "question.txt": "d8c6b38c3e6bc934a19883e7037c463237cc0837d63e8a7635700795c27cdc7e"
+    },
+    "0e3b66fd50bae5ae9e5299cdc2ae934d79dd24e005d40ab417be04384ff31bf1": {
+      ".gitignore": "eca47c28af3157ddab0175d4ee1bb2c356a7d68b6e8a943b720eb58132d36e96",
+      "METHOD.md": "5583bd5fd000593d9eeffa89eebb524f83ebfeabacd10e61415ed1fea9617f7b",
+      "input.json": "a7bdba2d09a47e65fb8ec46ed0f10b56cab5717d85c0eff4c2c17f54d9ba152a",
+      "participant.py": "2fecf7e207562a05b4cbcf3406b98065b48cef8d55917103e1252e3951011d56",
+      "public.py": "68f72c49f7caee30b6db340ecedce586506a3aa4f978a03e8ce7b271bf12519f",
+      "question.txt": "10868e6b4f58253324636c32621861da54a37e856f5fb6b2449dde39a16de463"
+    },
+    "b329faf4a2f277514c8ecc3b5929c82473ae9025540ee78e9ce76acca2f186fd": {
+      ".gitignore": "eca47c28af3157ddab0175d4ee1bb2c356a7d68b6e8a943b720eb58132d36e96",
+      "METHOD.md": "a6ea5e924edaef9c4353e5534bbe731b858f614f39bedba4023b42be67c9d183",
+      "input.json": "a7bdba2d09a47e65fb8ec46ed0f10b56cab5717d85c0eff4c2c17f54d9ba152a",
+      "method/LICENSE": "36fe186f404fa529a4c290a5c671e0dd07162be0c3270c02e1cdc831e97bf127",
+      "method/SKILL.md": "ce52bbfbcea8dec832a2c610ac424f404ddc3cbbb14e9e3338905b52264360ff",
+      "method/autoresearch.md": "686e5c3afe0e92416d350487463bafa1961c49cb503aef0ee60d049ec4d791fe",
+      "method/references/behavior-preserving-optimization.md": "94c99e38430aa6d206dcc143c1c8a9a885eae9cd270da38da5bd2a2140921208",
+      "participant.py": "2fecf7e207562a05b4cbcf3406b98065b48cef8d55917103e1252e3951011d56",
+      "public.py": "68f72c49f7caee30b6db340ecedce586506a3aa4f978a03e8ce7b271bf12519f",
+      "question.txt": "10868e6b4f58253324636c32621861da54a37e856f5fb6b2449dde39a16de463"
+    }
+  },
+  "aborted": [],
+  "trials": [
+    {
+      "plan": {
+        "id": "b2dcce79b639",
+        "task": "A",
+        "repeat": 1,
+        "arm": "native",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 82.330271,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 96.486573,
+          "sha256": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3"
+        }
+      ],
+      "setup_s": 0.24759574999916367,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797113142377353000,
+      "wait_s": 75.90899975000139,
+      "duration_s": 553.0778604580009,
+      "stopped_by": "participant",
+      "controller_close_s": 0.011418083999160444,
+      "cohort": "prior",
+      "controller_sha256": "7c34e2008fa6a05ca1b683ab1f93aa646af98afb7ca3665dc1da50560c632e67",
+      "reader": "record06",
+      "materials": "412a622180696ba262bcb15ac6b85e636babca3944df0d4354f09bbc4e784f07",
+      "artifacts": {
+        "events.jsonl": "8043858059fd96486f9be0236393204dd7fff46103a6aee7f7c7955642ac0724",
+        "final.json": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3",
+        "evidence/solve.py": "85fe958fe849f856d4666581debc171baa52527db598282f72e551aa0e4a7304",
+        "report.md": "be75f4f128781a84bb61ec9e900f2402072bcf23af4d5c88736dd58d153c0c03"
+      },
+      "materials_ordered": "412a622180696ba262bcb15ac6b85e636babca3944df0d4354f09bbc4e784f07",
+      "unmodified_receipt_sha256": "58cf530fcdfc9d630e5a5904f69cbd1ae1df0fde85e69ef511dbfdfe7c81ad11",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "7184584c04d4",
+        "task": "B",
+        "repeat": 1,
+        "arm": "auto",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 155.962317,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 159.53982,
+          "sha256": "3ef5ba338d08e58fb5c5c29baa1b3abd6d6dd9b172c038909b72ab3f26e364d8"
+        }
+      ],
+      "setup_s": 1.5611031250009546,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797113772433838000,
+      "wait_s": 701.4370200420017,
+      "duration_s": 900,
+      "stopped_by": "deadline",
+      "controller_close_s": 0.08116108299873304,
+      "cohort": "prior",
+      "controller_sha256": "f785193f4259e49ec5701b93c520abe8c2aad8e2c8604590c25ee04cc214d3fd",
+      "reader": "record06",
+      "materials": "36f48144dfdbc238a110fcb7034799e800af8611b67e4e04b101eb13f0e4c07c",
+      "artifacts": {
+        "events.jsonl": "6f36c894096e537de72f186b4ce15c0774a9dd560f82eb2893ae25a0e54bb69c",
+        "evidence/solve.py": "62aab499c71b803e0879d426b25f3a0d215846a49fc923e94cc00fb147712ad7",
+        "final.json": "3ef5ba338d08e58fb5c5c29baa1b3abd6d6dd9b172c038909b72ab3f26e364d8",
+        "report.md": "ffbf6c837874ce6a93a71e9d1b1bfcf93e840e162c762cb0363bfebf91d34b51"
+      },
+      "materials_ordered": "36f48144dfdbc238a110fcb7034799e800af8611b67e4e04b101eb13f0e4c07c",
+      "unmodified_receipt_sha256": "272e48682bf9a5dbeda61f402c55ffbabd5438b1b6e48021a8fe4089bf3cafd9",
+      "preserved_submissions": 1,
+      "commits_after_setup": 2,
+      "has_loop_folder": true
+    },
+    {
+      "plan": {
+        "id": "8214c6755a96",
+        "task": "C",
+        "repeat": 1,
+        "arm": "loop",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 150.828409,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 259.882351,
+          "sha256": "223064830e9a884210f8c6da269e2ba9b76223911dda9b9ca1748707e0663db1"
+        }
+      ],
+      "setup_s": 0.4665857500003767,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797114566832587000,
+      "wait_s": 1493.3590749999967,
+      "duration_s": 900,
+      "stopped_by": "deadline",
+      "controller_close_s": 0.5267894580028951,
+      "cohort": "prior",
+      "controller_sha256": "bcc94f0c013b2eaa401c159d216dc10e89495e57b7c201ca4dbf4d32a09db4ea",
+      "reader": "record07",
+      "materials": "9856618aedbe55d69dc7fc5b2adad6efce72cf590a1b2768588b04fa6842545b",
+      "artifacts": {
+        "events.jsonl": "cf4ca01b6c364d01e17c3bf5f33dd3f1b5d0b2b51b79a1bb0cdb215170f83c1e",
+        "report.md": "7812d030eaff64cbc85aa066abf0a2f02b2e7958423f20b91b197233b3e0b2e2",
+        "evidence/solve.py": "5664b0e664ee9cf95d7e841861004febb9c95b22226c50f22eb0219ddb7f73c3",
+        "final.json": "223064830e9a884210f8c6da269e2ba9b76223911dda9b9ca1748707e0663db1"
+      },
+      "materials_ordered": "9856618aedbe55d69dc7fc5b2adad6efce72cf590a1b2768588b04fa6842545b",
+      "unmodified_receipt_sha256": "60cc5e2325391b01eec5badadcbd704cd570f1d65ea95c154d544084ee2fd2d6",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "b439a8bc7970",
+        "task": "A",
+        "repeat": 1,
+        "arm": "record",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 109.164197,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 123.124783,
+          "sha256": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3"
+        }
+      ],
+      "setup_s": 1.3293267910012219,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797115845643676000,
+      "wait_s": 1271.8967641659983,
+      "duration_s": 593.8420041669997,
+      "stopped_by": "participant",
+      "controller_close_s": 0.04933024999991176,
+      "cohort": "prior",
+      "controller_sha256": "e8dc3f5b0478a215c176d3de7b564b4f68ec1ff83b078faec40ce268149c3d07",
+      "reader": "record03",
+      "materials": "ea6dca6ef3f7861556e5a9a51d9c23c4b732a4debe18789a22106632a9103295",
+      "artifacts": {
+        "evidence/solve.py": "ad47bdb118c0aa7f131001e997e262fc24f0ae0f988e2478aeac389c93a730c5",
+        "final.json": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3",
+        "events.jsonl": "f5ebae79894077cc2e3d1319fc307ce973dc1c7c7635bbe30276f55b09dfac0f",
+        "report.md": "64aec67fb07e57c944f1527f12b75ad492b846f56fbf090e0f3effc786275051",
+        "run/state.json": "496f4900ab58c3fa5e30d063af84e1f34040eb61e417de928096b9471cbbb845"
+      },
+      "engine": "b9dcdd31192be5a397b8e78209eb37b8167a253e5a53890f738b15b0dabfcdc4",
+      "materials_ordered": "35ccc5715290f4ba5cda9e7f5fb8938a3ea74aab71cb883bedf01972c6bb83f1",
+      "unmodified_receipt_sha256": "aca6e87749f5032d9d3fcb1268c08b3951ffbe176bfa954d3ed0b53ca0b4b0f4",
+      "state_original_sha256": "ab5cd4409352b952db2511db17b273ded826d7c949d75f799ccd735fe711b34a",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "59f3df206658",
+        "task": "B",
+        "repeat": 1,
+        "arm": "current",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 116.106147,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 123.027405,
+          "sha256": "887f2106de107f7607eae8bd744781b0987cda4d60228e3fe794ba2c0ed70208"
+        }
+      ],
+      "setup_s": 1.7552137909988232,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797116493597242000,
+      "wait_s": 1915.2391492499992,
+      "duration_s": 704.1916147910015,
+      "stopped_by": "participant",
+      "controller_close_s": 0.06315225000071223,
+      "cohort": "prior",
+      "controller_sha256": "9a7fa88520f57d1eb7cbedd6e1d5985a77fe2b3fd13a12fefa2cc981436fb7ea",
+      "reader": "record03",
+      "materials": "c7e08a7a538b4fcff0fbe2d30b99ea6f29e98c2be42fb4597de21f126ca16904",
+      "artifacts": {
+        "final.json": "887f2106de107f7607eae8bd744781b0987cda4d60228e3fe794ba2c0ed70208",
+        "evidence/solve.py": "94154cf4d17c3ff738935fb199c863ddeec80b6a7aadaa9ec44cc4f75c74daba",
+        "events.jsonl": "703ea45ce839b1b05ea07b4bf0affaa9a26489aeee1bb903f27b0c599213236d",
+        "report.md": "f17f82ab1f12edb71d4e4b2297af202ea4b4347a9b2f77d547a6f2e1a04daddd"
+      },
+      "engine": "b9dcdd31192be5a397b8e78209eb37b8167a253e5a53890f738b15b0dabfcdc4",
+      "materials_ordered": "406da0446078d525cd97bf08715f6bbdeb4da64a2015e2c02d6a8a8972427645",
+      "unmodified_receipt_sha256": "61674d4b70f20ae8bdca1cf2071910b8ea1a5dc17fb7851d9158eaceabd00ad6",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "547d222c2adb",
+        "task": "C",
+        "repeat": 1,
+        "arm": "record",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 143.499476,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 157.794915,
+          "sha256": "5b207315e838a26b56ecfeb3695e8fded4690906342ace858977636e4246a98f"
+        }
+      ],
+      "setup_s": 2.3622783749997325,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797117244878980000,
+      "wait_s": 2660.8877637920014,
+      "duration_s": 751.5615636250004,
+      "stopped_by": "participant",
+      "controller_close_s": 0.08206116599831148,
+      "cohort": "prior",
+      "controller_sha256": "16884577da9eefd61c52ae40d3751d6262c027761cd9248d7cf08509c661e9f7",
+      "reader": "record14",
+      "materials": "c0bfae1319156f6cb703f5974d3dfec3377760c00fb08d13e16f2547cefd7c6b",
+      "artifacts": {
+        "events.jsonl": "dec88995d116a9fc794ab5facfdab144e192579f5fc8fe7d8d1f38e622e20f22",
+        "final.json": "5b207315e838a26b56ecfeb3695e8fded4690906342ace858977636e4246a98f",
+        "evidence/solve.py": "c65256ef385289d717e5f01e256d1b0462a82916f3cb6c854e6a445776ff8e63",
+        "report.md": "6dd5e2d47942a45090c8a8dd3297584e39f17d4e071c87e2d50d5c04629f291d",
+        "run/state.json": "f7695567134b05f25f90b4a51516d7a41a8fc7ddf9c0c463f64f0a0074f01299"
+      },
+      "engine": "b9dcdd31192be5a397b8e78209eb37b8167a253e5a53890f738b15b0dabfcdc4",
+      "materials_ordered": "580ad2c3ae9cc47d0b33c358f04050f7f8737c63acd823944e04d0f3955c461d",
+      "unmodified_receipt_sha256": "462893ddff171beb568057f5eca5ff69c33e8def5a1911a39aa69d18d13963aa",
+      "state_original_sha256": "1559c33f64cfaf4718e7830e876d0fd281644f2e933b971f6e166a94d6eb23ff",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "50604bf6242b",
+        "task": "A",
+        "repeat": 1,
+        "arm": "loop",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 117.715941,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 132.750707,
+          "sha256": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3"
+        }
+      ],
+      "setup_s": 0.6978090000011434,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797118047084124000,
+      "wait_s": 1043.219749625001,
+      "duration_s": 878.1475920000012,
+      "stopped_by": "participant",
+      "controller_close_s": 0.006538082998304162,
+      "cohort": "prior",
+      "controller_sha256": "2d24a8d2b3fce2d264a73be4c7cf40ddd2d071e57696848b412871db7c246b77",
+      "reader": "record07",
+      "materials": "941eca05c9d02efc3151a7596d58146c50b4a43e69d657cd0bc17fe3a04ec142",
+      "artifacts": {
+        "events.jsonl": "52ef29d79e988d49041975c901d5295e626b0bc7365e69772e015883b5512668",
+        "evidence/solve.py": "4fb1cd86ddf532919b13a28d19f63995d4e20e2bef280bf48b20ae67af9aba24",
+        "final.json": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3",
+        "report.md": "6c042ecffd186a98e68e1dddfe11e7647e3d835a3717145df04ebda0d45fa97c"
+      },
+      "materials_ordered": "941eca05c9d02efc3151a7596d58146c50b4a43e69d657cd0bc17fe3a04ec142",
+      "unmodified_receipt_sha256": "ae54e613460dead73314adab7ebd37489a3b39b975c6321b3c348653c6eb6a43",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "c965e0472de5",
+        "task": "B",
+        "repeat": 1,
+        "arm": "loop",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 95.281513,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 99.540425,
+          "sha256": "9bf5f6ba848b5e92e98fc8803ce74f6f6f151c2e696956368341e1b7a7bc10b1"
+        }
+      ],
+      "setup_s": 0.806610791998537,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [
+        "Controller interrupted. No new files admitted."
+      ],
+      "utc_ns": 1797119033987676000,
+      "wait_s": 2026.6553432910005,
+      "stopped_by": "interruption",
+      "duration_s": 900,
+      "controller_close_s": null,
+      "cohort": "prior",
+      "controller_sha256": "b63d77e2466b2549746890b8f92eb7805c0d58d7aab7c90fc790691b6cf15a72",
+      "reader": "record04",
+      "materials": "915e9663d4cb87c2f45f3fc3d4775b9c47d6a4dd669ad4fa86af89ef87fd9655",
+      "artifacts": {
+        "events.jsonl": "732bc19b8e42707e60b489a4599f567dbafd644f04541e445b114258b254d81e",
+        "final.json": "9bf5f6ba848b5e92e98fc8803ce74f6f6f151c2e696956368341e1b7a7bc10b1",
+        "evidence/solve.py": "c1f87cbba10d967d183a2a84d1f4eb7db1b863c89b6f1d17573b18053fefcb6b",
+        "report.md": "c2e8105a8aeb95218a21a2ca591040c180987af568e47d42f99c67e2ecc674b8"
+      },
+      "materials_ordered": "915e9663d4cb87c2f45f3fc3d4775b9c47d6a4dd669ad4fa86af89ef87fd9655",
+      "unmodified_receipt_sha256": "f3eb01eef53c55c2cc2b2096d20d6ad96e822b523097988a590e23d0fb4ef15c",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "b2dcce79b639",
+        "task": "A",
+        "repeat": 1,
+        "arm": "native",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 52.372564,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 53.937128,
+          "sha256": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3"
+        },
+        {
+          "observed_s": 241.991754,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 244.294109,
+          "sha256": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3"
+        }
+      ],
+      "setup_s": 0.07218425000610296,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797227260818932000,
+      "wait_s": 17.097270541999023,
+      "duration_s": 251.63228762500512,
+      "stopped_by": "participant",
+      "controller_close_s": 0.004847167001571506,
+      "cohort": "resumed",
+      "controller_sha256": "b41869f89637471cc71dd1cefb0664653c0ee400b354dfb6f966d04389bd2fc6",
+      "reader": "record09",
+      "materials": "412a622180696ba262bcb15ac6b85e636babca3944df0d4354f09bbc4e784f07",
+      "artifacts": {
+        "events.jsonl": "3d668baa332bddea828b2442d71550e340310c74feb6e570e9c0c3342cd6a3f0",
+        "evidence/solve.py": "878ac9e71dc24123a43749580d443dc951fb02eb1b5b1e9f137533ebc6cd8f32",
+        "final.json": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3",
+        "report.md": "22c5cfe51ec39fd446958ba93189372e20c8ec0c1cb6b6545da8875fbfd5dabd"
+      },
+      "materials_ordered": "412a622180696ba262bcb15ac6b85e636babca3944df0d4354f09bbc4e784f07",
+      "unmodified_receipt_sha256": "a88e2347f4d23f26ab7b4fe3f01004f8c54042011db01c739ddd970dffdcbaac",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "7184584c04d4",
+        "task": "B",
+        "repeat": 1,
+        "arm": "auto",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 68.932784,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 69.986663,
+          "sha256": "3d7d7be6450dd2a775eddc103f534c2606bccb9f8ad3c4c4f6348142976fc2c4"
+        }
+      ],
+      "setup_s": 0.27470750000793487,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797227276055272000,
+      "wait_s": 31.757561791993794,
+      "duration_s": 286.74913491700136,
+      "stopped_by": "participant",
+      "controller_close_s": 0.007303250007680617,
+      "cohort": "resumed",
+      "controller_sha256": "5f0b9333d8e6474d8ebbb72a3f208680d972e9f3c096f12b95bba726a50bf8e7",
+      "reader": "record10",
+      "materials": "36f48144dfdbc238a110fcb7034799e800af8611b67e4e04b101eb13f0e4c07c",
+      "artifacts": {
+        "events.jsonl": "9c61c3234028c7f073e15bb1c37ad7c6e99c4d3fd19cf32af333b51133c547fe",
+        "final.json": "3d7d7be6450dd2a775eddc103f534c2606bccb9f8ad3c4c4f6348142976fc2c4",
+        "evidence/solve.py": "1f25ded0e2ad3742fb24c1f3c3d9a136ad49c28137f7bff718e7bad392b0b3e3",
+        "report.md": "2ef50072ef8cb796b0b828658e257cb253d6464b90657572bf3f6cb8d1aceb81"
+      },
+      "materials_ordered": "36f48144dfdbc238a110fcb7034799e800af8611b67e4e04b101eb13f0e4c07c",
+      "unmodified_receipt_sha256": "44958adc199b7f315af7cf9b6ec9bf3d2f400c58fb6197279e6e4089195dfa98",
+      "preserved_submissions": 1,
+      "commits_after_setup": 2,
+      "has_loop_folder": true
+    },
+    {
+      "plan": {
+        "id": "8214c6755a96",
+        "task": "C",
+        "repeat": 1,
+        "arm": "loop",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 90.618844,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 93.668605,
+          "sha256": "3c1290d9f0070e528e32c518fc1b75adb4a006b8234a076c3637c0ccc34dd8b9"
+        },
+        {
+          "observed_s": 546.969071,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 552.426597,
+          "sha256": "3c1290d9f0070e528e32c518fc1b75adb4a006b8234a076c3637c0ccc34dd8b9"
+        }
+      ],
+      "setup_s": 0.09937141599948518,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797227549950740000,
+      "wait_s": 304.9710010419949,
+      "duration_s": 598.7744000829989,
+      "stopped_by": "participant",
+      "controller_close_s": 0.004081334001966752,
+      "cohort": "resumed",
+      "controller_sha256": "29ed7b575f0346a1853c26f988f2734c5db2e37377146f2724497aeeb63cbdd1",
+      "reader": "record04",
+      "materials": "9856618aedbe55d69dc7fc5b2adad6efce72cf590a1b2768588b04fa6842545b",
+      "artifacts": {
+        "events.jsonl": "792e4fe99bf5d7198d375c6f784c6f6bc6187a84ea17071b4afc9b51e3c398c3",
+        "final.json": "3c1290d9f0070e528e32c518fc1b75adb4a006b8234a076c3637c0ccc34dd8b9",
+        "evidence/solve.py": "5cee8f45b2367b5e1d6d27a240b470038cee8f3ee09a93e94415e3be20c5e88b",
+        "report.md": "d6278a804a6dbed1146caaf4406b8d74f2555a85b878b68dc77fdf64e8b32c0f"
+      },
+      "materials_ordered": "9856618aedbe55d69dc7fc5b2adad6efce72cf590a1b2768588b04fa6842545b",
+      "unmodified_receipt_sha256": "2ad9deb9e095387500e481f085b3b1c145e479e72d6f5c568f92eefd10b728d4",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "b439a8bc7970",
+        "task": "A",
+        "repeat": 1,
+        "arm": "record",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 61.56032,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 63.015238,
+          "sha256": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3"
+        }
+      ],
+      "setup_s": 0.25108512499718927,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797227627588888000,
+      "wait_s": 381.84038062499894,
+      "duration_s": 314.5142793749983,
+      "stopped_by": "participant",
+      "controller_close_s": 0.024478167004417628,
+      "cohort": "resumed",
+      "controller_sha256": "197a8e13aabd29548f153ae3b250108df016f8572c71d81393d05cb036f48c95",
+      "reader": "record05",
+      "materials": "ea6dca6ef3f7861556e5a9a51d9c23c4b732a4debe18789a22106632a9103295",
+      "artifacts": {
+        "events.jsonl": "53f07528d3873568e74f691a0f1f7a92ba0268fcf7eaa6ab5df9100dc2fc1b14",
+        "evidence/solve.py": "8726b333afb4a8623764216d94973205523394364779ee1662e76406c5ca3dd6",
+        "final.json": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3",
+        "report.md": "d571c3e87253cad07f8a514be7f75784224974f006c45c6d280dd37f456331a4",
+        "run/state.json": "d0799b22c6dbcc854b3b56620f68952bf9e69154f7df64bc65c0786b1d02c55b"
+      },
+      "engine": "b9dcdd31192be5a397b8e78209eb37b8167a253e5a53890f738b15b0dabfcdc4",
+      "materials_ordered": "35ccc5715290f4ba5cda9e7f5fb8938a3ea74aab71cb883bedf01972c6bb83f1",
+      "unmodified_receipt_sha256": "38b7030e922e32dd3673ce3b3f0dd28aa7580da5218b9c291bed990a5953addc",
+      "state_original_sha256": "59bcc23527db13261e40c76e7065aaacbbe70299ff843fb1be8aa7018f290c49",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "59f3df206658",
+        "task": "B",
+        "repeat": 1,
+        "arm": "current",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 67.122629,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 68.904566,
+          "sha256": "f7725bc6a09578f5f4b5b39ca4217bcbfbffd43b3286c79c05fc0bf1f2da7a81"
+        }
+      ],
+      "setup_s": 0.7137791660061339,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797227962827643000,
+      "wait_s": 412.946755500001,
+      "duration_s": 255.17050487500092,
+      "stopped_by": "participant",
+      "controller_close_s": 0.027332833997206762,
+      "cohort": "resumed",
+      "controller_sha256": "49ce3abed3cabfdfd1620599bcc3b636d565e6bbdb5ff563914508fa236d8b9e",
+      "reader": "record09",
+      "materials": "c7e08a7a538b4fcff0fbe2d30b99ea6f29e98c2be42fb4597de21f126ca16904",
+      "artifacts": {
+        "events.jsonl": "5ccdba31f117344037758d6e327556b9f243d0417247af93d184ab48be50a5b4",
+        "final.json": "f7725bc6a09578f5f4b5b39ca4217bcbfbffd43b3286c79c05fc0bf1f2da7a81",
+        "evidence/solve.py": "ed72b6defba881208d9519904cec60f4246d74fd8e3d77e40ae0f3ed5eb71563",
+        "report.md": "84aff7d9cd721c040b63c1654419ea64329baeb3c7c48ceceed588fdee38220c"
+      },
+      "engine": "b9dcdd31192be5a397b8e78209eb37b8167a253e5a53890f738b15b0dabfcdc4",
+      "materials_ordered": "406da0446078d525cd97bf08715f6bbdeb4da64a2015e2c02d6a8a8972427645",
+      "unmodified_receipt_sha256": "926b20c94d85d6ccce4ffaebf2bbdf1ea1409528f499cd37d7703b880602a13b",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "547d222c2adb",
+        "task": "C",
+        "repeat": 1,
+        "arm": "record",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 75.138558,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 90.26835,
+          "sha256": "3c1290d9f0070e528e32c518fc1b75adb4a006b8234a076c3637c0ccc34dd8b9"
+        }
+      ],
+      "setup_s": 0.4162570409971522,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797228169535650000,
+      "wait_s": 618.6487466659892,
+      "duration_s": 475.0560901249992,
+      "stopped_by": "participant",
+      "controller_close_s": 0.01546500000404194,
+      "cohort": "resumed",
+      "controller_sha256": "8595fb09cf6763d160466ec7fdc191c9ca9d152406c501945df0d887cac55d6a",
+      "reader": "record05",
+      "materials": "c0bfae1319156f6cb703f5974d3dfec3377760c00fb08d13e16f2547cefd7c6b",
+      "artifacts": {
+        "final.json": "3c1290d9f0070e528e32c518fc1b75adb4a006b8234a076c3637c0ccc34dd8b9",
+        "evidence/solve.py": "0069ecea87c880d530d4722ce6f6251ae76b1d8cb4ab8c0e0cbfacb54dd3f6eb",
+        "events.jsonl": "9726c8d02a0d5cb6f5a6f8230c193d86b42e7fdd9611543c0a57e0f3ab32dcaf",
+        "report.md": "f5d85743bad70840b44a4a176f89fddabd7713cda763dc7200d981e02b600037",
+        "run/state.json": "16e8c0f0991ba6130fde254b5a873ba0aa587b05e4397e36e779ccc69043cb38"
+      },
+      "engine": "b9dcdd31192be5a397b8e78209eb37b8167a253e5a53890f738b15b0dabfcdc4",
+      "materials_ordered": "580ad2c3ae9cc47d0b33c358f04050f7f8737c63acd823944e04d0f3955c461d",
+      "unmodified_receipt_sha256": "ea964f4bdc17debc6259902ab96bb79bdffe986c9c9dfdc11362c9e16de25d94",
+      "state_original_sha256": "ac7f0c94bd0b510ee8c4d0c85dea86e8aca30822f995a6f44255e41404e833c9",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "50604bf6242b",
+        "task": "A",
+        "repeat": 1,
+        "arm": "loop",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 62.977547,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 66.862897,
+          "sha256": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3"
+        }
+      ],
+      "setup_s": 0.0818456669949228,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797228258484718000,
+      "wait_s": 707.0366064169939,
+      "duration_s": 520.4348423750052,
+      "stopped_by": "participant",
+      "controller_close_s": 0.005333042005077004,
+      "cohort": "resumed",
+      "controller_sha256": "369c23bc665c02f242dc3584cca1ee809568a845ac6af2a9347c8bf56edc0405",
+      "reader": "record04",
+      "materials": "941eca05c9d02efc3151a7596d58146c50b4a43e69d657cd0bc17fe3a04ec142",
+      "artifacts": {
+        "events.jsonl": "34de2e026c5ebc99901c6ed1724cdc42999941942809029133029c9411b421a5",
+        "final.json": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3",
+        "evidence/solve.py": "4b9f36d3405ac76d0866f9b86dc1143aa58801bf257ae869b38d492fd5370e25",
+        "report.md": "4a0c4a0393cb46b5b0be35cd5fc1f7512c2bfd039ecd965f1d39571faf607b36"
+      },
+      "materials_ordered": "941eca05c9d02efc3151a7596d58146c50b4a43e69d657cd0bc17fe3a04ec142",
+      "unmodified_receipt_sha256": "81ae9e48ee6a5f7ae53f963aa9214271d8506bd90c286cda5273136e5794a6a6",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "c965e0472de5",
+        "task": "B",
+        "repeat": 1,
+        "arm": "loop",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 67.806144,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 68.023198,
+          "sha256": "c1f455c65e2866d7d9fd39565a5e06f7c6f216cb4b3c88987e382513df228e2e"
+        }
+      ],
+      "setup_s": 0.11102062500140164,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797228669667817000,
+      "wait_s": 1117.6849385410023,
+      "duration_s": 395.7184008339973,
+      "stopped_by": "participant",
+      "controller_close_s": 0.006327082999632694,
+      "cohort": "resumed",
+      "controller_sha256": "5a285a17d827230fc951e82b0fc4a64aa7af53155718f4dd2cc2ae58038e3400",
+      "reader": "record13",
+      "materials": "915e9663d4cb87c2f45f3fc3d4775b9c47d6a4dd669ad4fa86af89ef87fd9655",
+      "artifacts": {
+        "events.jsonl": "ff5f141733e8a9dbce1d93fe38d41209146b0093a51f9e166aa44ea0365eb1c4",
+        "final.json": "c1f455c65e2866d7d9fd39565a5e06f7c6f216cb4b3c88987e382513df228e2e",
+        "evidence/solve.py": "542f3a501c00dc0e07ed5e0dd327e1a3f6fd9b7a08e69139f0783a50045f72ff",
+        "report.md": "a867ef43fac1c8df3ecf7f8aa7be4e11bed25fef71b641555f8515ba089dfd64"
+      },
+      "materials_ordered": "915e9663d4cb87c2f45f3fc3d4775b9c47d6a4dd669ad4fa86af89ef87fd9655",
+      "unmodified_receipt_sha256": "d56717fa16ee679640113f47ea259a962f47e9f4e5bbad361a9a0e5724461bd0",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "04d56d088c55",
+        "task": "C",
+        "repeat": 1,
+        "arm": "frozen",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 87.959528,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 98.505142,
+          "sha256": "151a2d803aa8b037889092d92915d57787989b51ee205cceb5f7634c36ac689f"
+        },
+        {
+          "observed_s": 265.122062,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 280.713602,
+          "sha256": "151a2d803aa8b037889092d92915d57787989b51ee205cceb5f7634c36ac689f"
+        }
+      ],
+      "setup_s": 2.440931000001001,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797228793720123000,
+      "wait_s": 785.3965118329943,
+      "duration_s": 376.05040833300154,
+      "stopped_by": "participant",
+      "controller_close_s": 0.017072625007131137,
+      "cohort": "resumed",
+      "controller_sha256": "4319bf5a82014b5e825395e822e820443056f1e42572c2627d1c79363a954567",
+      "reader": "record12",
+      "materials": "183183aa65f2bcefc9d50d5e9074535c24e68d5aef90c6c30c2571b7a08d63aa",
+      "artifacts": {
+        "events.jsonl": "5aa21d86c7a88a82ad35215a4a83e8945e5137f649c9d3a5d65a8ca2694fd98b",
+        "evidence/solve.py": "0e8efc2b52e1ae8d2f56099cc1f2e08ecc5145c448085d4d078474425a3181f6",
+        "final.json": "151a2d803aa8b037889092d92915d57787989b51ee205cceb5f7634c36ac689f",
+        "report.md": "c186c5429172c39969594f768181ddadb7de0c2f5fbc543b7efb1a8b54144c80"
+      },
+      "engine": "2004ba7ab214a18873fef6569d129b4780b48c3c55b48450e7036056d570138a",
+      "materials_ordered": "f624b3f1663ff43d0e5988469107c0b518c301376f6698678f3b624f486e4056",
+      "unmodified_receipt_sha256": "6ee3494fb62d1b7ac3ab0e6f21587e374ce2604a391f26bf444578c9e9b672df",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "d38fa0d6dbe6",
+        "task": "A",
+        "repeat": 1,
+        "arm": "frozen",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 46.376103,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 47.63136,
+          "sha256": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3"
+        },
+        {
+          "observed_s": 186.340684,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 187.403343,
+          "sha256": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3"
+        },
+        {
+          "observed_s": 337.184478,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 339.717578,
+          "sha256": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3"
+        }
+      ],
+      "setup_s": 0.6008247499994468,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797229096095447000,
+      "wait_s": 1084.1087842920097,
+      "duration_s": 378.1632388750004,
+      "stopped_by": "participant",
+      "controller_close_s": 0.027757457995903678,
+      "cohort": "resumed",
+      "controller_sha256": "3855fbc5c567ec46c37bf810e592b7d6f72da6a2b5d9a3098015164602fae944",
+      "reader": "record08",
+      "materials": "cf7af7ef89ad89d6b9c622c8aa0d5a1923b6b1f56535621b49b42f51947016f2",
+      "artifacts": {
+        "evidence/solve.py": "f97c8e13a10d8096dceba7d6f5e3bb5eac31050784d5929c1d69fb79d792ecd4",
+        "final.json": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3",
+        "events.jsonl": "ade818157427d615236013bab30d115c8d5ecf2a4871192d9612fe213a4e08a0",
+        "report.md": "e6489d773480018c182f2db36143c592b4b96be85e7964190d577b8055b21dad"
+      },
+      "engine": "2004ba7ab214a18873fef6569d129b4780b48c3c55b48450e7036056d570138a",
+      "materials_ordered": "be3e15491079563ef15301a6015eac003c4bc201822c1f8c7a43d287aca7cdcd",
+      "unmodified_receipt_sha256": "caa298b0193b12068e47b5f28ee378c82690ae73b04d0b4586ade28c9067b38f",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "56c5096eef67",
+        "task": "B",
+        "repeat": 1,
+        "arm": "record",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 51.958997,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 52.382214,
+          "sha256": "3ef5ba338d08e58fb5c5c29baa1b3abd6d6dd9b172c038909b72ab3f26e364d8"
+        }
+      ],
+      "setup_s": 0.5074907920061378,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797229185803267000,
+      "wait_s": 1172.4369276669895,
+      "duration_s": 252.6426747910009,
+      "stopped_by": "participant",
+      "controller_close_s": 0.018878750008298084,
+      "cohort": "resumed",
+      "controller_sha256": "ca15e4ac6cd927fc3f19c5654e5dab18287d803d66601838d43ef176898863bf",
+      "reader": "record11",
+      "materials": "62a5f794d3df57b047066c124d975fb1dbc2bcb9b74c89a292ffc318c1bb9563",
+      "artifacts": {
+        "final.json": "3ef5ba338d08e58fb5c5c29baa1b3abd6d6dd9b172c038909b72ab3f26e364d8",
+        "evidence/solve.py": "5e22e3cd7c1f13fedaca7634d50b4ec6db7180827c726d5f4d0d4c06b1a9dd60",
+        "events.jsonl": "ff8b8a9c298c0f74670e287a1aabb448d0467ffe00bb2a7bd7734e5424a63bbc",
+        "report.md": "3dd0b288d4a7bafcd175c909eac50ed7d7db6832988c40dc61c9d2917c4ed28a",
+        "run/state.json": "6506decba6386167c36698b6a12ea4f0a55ed5b0040c5b8302dfac957e90a431"
+      },
+      "engine": "b9dcdd31192be5a397b8e78209eb37b8167a253e5a53890f738b15b0dabfcdc4",
+      "materials_ordered": "fa542140f6240d329e1c3c5d32be8b0fc54f554c58c8e687f110514a5b141742",
+      "unmodified_receipt_sha256": "1fe28bf03de0fe7fded2512be8c1c24da79bdd517b467623d8c3086b53b11415",
+      "state_original_sha256": "45fb1e992b3179f961298b91ebca572d589187da4864ca12822fe9485b6a2d38",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "eba053e35f90",
+        "task": "C",
+        "repeat": 1,
+        "arm": "current",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 60.118559,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 68.967341,
+          "sha256": "3c1290d9f0070e528e32c518fc1b75adb4a006b8234a076c3637c0ccc34dd8b9"
+        },
+        {
+          "observed_s": 310.588795,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 312.473303,
+          "sha256": "f8eb42648708776148254e96ca143b202cc25fc136cfd1fb5e2cd3e65daae6fc"
+        }
+      ],
+      "setup_s": 0.651339417003328,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797229455239471000,
+      "wait_s": 1440.3550412920013,
+      "duration_s": 442.3383400409948,
+      "stopped_by": "participant",
+      "controller_close_s": 0.019455625006230548,
+      "cohort": "resumed",
+      "controller_sha256": "d09d61973426f32b281d7f8afb33063009ddb91384185961473ccb73c014b415",
+      "reader": "record11",
+      "materials": "183183aa65f2bcefc9d50d5e9074535c24e68d5aef90c6c30c2571b7a08d63aa",
+      "artifacts": {
+        "events.jsonl": "c1f53052fe4b81d9ac79ac74e61c2d0bd0205977aad9a2a2c480998da4e13b63",
+        "final.json": "f8eb42648708776148254e96ca143b202cc25fc136cfd1fb5e2cd3e65daae6fc",
+        "evidence/solve.py": "722945277093abd74c896f514b47134830c5b3c4f8ead18a68714cd024bebec4",
+        "report.md": "741437216a3986a165c4a21e2a8f9f47ac8dfc60e4d280dd77c8e846783f2cba"
+      },
+      "engine": "b9dcdd31192be5a397b8e78209eb37b8167a253e5a53890f738b15b0dabfcdc4",
+      "materials_ordered": "adc162b214b2bd6944823a3908e780d3b2d1ea18350373f4eb7877f36425a906",
+      "unmodified_receipt_sha256": "dc53817cb4114d35c70796f849665f3a20cf49269f651f5b2090597abcc3d731",
+      "preserved_submissions": 2
+    },
+    {
+      "plan": {
+        "id": "b579bd6c6aab",
+        "task": "A",
+        "repeat": 1,
+        "arm": "auto",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 60.340238,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 62.736209,
+          "sha256": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3"
+        }
+      ],
+      "setup_s": 0.23333575000287965,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797229489605634000,
+      "wait_s": 696.9329538329912,
+      "duration_s": 267.6109656250046,
+      "stopped_by": "participant",
+      "controller_close_s": 0.005139083994436078,
+      "cohort": "resumed",
+      "controller_sha256": "51576b32390fadd8df864bb9bccd72a8dc6bcbd24358b428b18c6aaf9bab83d9",
+      "reader": "record12",
+      "materials": "48ce5bb84eb136beaae6b9d211311b5e1907ffe65f4f88e4b5a4a5d6cdc20677",
+      "artifacts": {
+        "events.jsonl": "16efad5728a246ea767073de86a2b0d6a5be1088dd32306ff961c7d48a44abe3",
+        "final.json": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3",
+        "evidence/solve.py": "741fa120f3de277a6d3524ac8c69ecc0f3715c325ad674f72ed2bdc958b842c0",
+        "report.md": "71c92ebe554f9d1c772ad011128672763f8466f03e67d0370c006a2c65ade264"
+      },
+      "materials_ordered": "48ce5bb84eb136beaae6b9d211311b5e1907ffe65f4f88e4b5a4a5d6cdc20677",
+      "unmodified_receipt_sha256": "324f7b8890a84c09230c027c19142e0248536d9a158ccb9655e65e15c1a7d3e5",
+      "preserved_submissions": 1,
+      "commits_after_setup": 2,
+      "has_loop_folder": true
+    },
+    {
+      "plan": {
+        "id": "a84fa05ce3b0",
+        "task": "B",
+        "repeat": 1,
+        "arm": "native",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 57.296773,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 57.612601,
+          "sha256": "a538199572211e995daeb2296107e2645a7482d36e4945d01be39041d148b13b"
+        }
+      ],
+      "setup_s": 0.1349846660014009,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797229775591357000,
+      "wait_s": 982.3713507909997,
+      "duration_s": 210.66191162500763,
+      "stopped_by": "participant",
+      "controller_close_s": 0.005527542001800612,
+      "cohort": "resumed",
+      "controller_sha256": "24caa0fe9c2eabb5a706fd76b3e3135f57d6e56d10b5d8cc7f62fff02830cdbf",
+      "reader": "record08",
+      "materials": "1971f1511d1bd9e79a8e89822035bfe8d379ea78e7c9faf596d43cf64610de61",
+      "artifacts": {
+        "events.jsonl": "0c8c4039bf0d78a415f23111398ad4fc34d6d1c340ee943131a97899eca4445a",
+        "evidence/solve.py": "c38d229b4839216b217fcac7200b509ace5a06d895854ab83ed992b82cd83b11",
+        "final.json": "a538199572211e995daeb2296107e2645a7482d36e4945d01be39041d148b13b",
+        "report.md": "d9615b038bd2a6548ab5dbc8678f167fff7e9914a45035e2079d49d0abf91d8f"
+      },
+      "materials_ordered": "1971f1511d1bd9e79a8e89822035bfe8d379ea78e7c9faf596d43cf64610de61",
+      "unmodified_receipt_sha256": "5623ade473e8b62bead318e1b09304a80d8f278158bb2049e49ad6bdd66a1a08",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "03daf8d00462",
+        "task": "C",
+        "repeat": 1,
+        "arm": "native",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 87.238252,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 87.997512,
+          "sha256": "c83e4fd24f2e78c8eb16e3e216aa8551c10f7284ca22f10e0f6ab07f02b38bad"
+        },
+        {
+          "observed_s": 478.234478,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 481.968588,
+          "sha256": "c83e4fd24f2e78c8eb16e3e216aa8551c10f7284ca22f10e0f6ab07f02b38bad"
+        }
+      ],
+      "setup_s": 0.06632358299975749,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797230064389602000,
+      "wait_s": 1270.771885375012,
+      "duration_s": 496.2569764159998,
+      "stopped_by": "participant",
+      "controller_close_s": 0.005756791986641474,
+      "cohort": "resumed",
+      "controller_sha256": "a399665b31ceaee1282115859536e7c8a6aac4a66523901f771d3acc9b2c3899",
+      "reader": "record01",
+      "materials": "0e3b66fd50bae5ae9e5299cdc2ae934d79dd24e005d40ab417be04384ff31bf1",
+      "artifacts": {
+        "evidence/solve.py": "d8c2cc41ed5fe325d895dabd0c27d63465fe76cbad48699312e23571cd82d7da",
+        "final.json": "c83e4fd24f2e78c8eb16e3e216aa8551c10f7284ca22f10e0f6ab07f02b38bad",
+        "events.jsonl": "5a6b8423f0025bb62dd49559d22a65d498b8cfc5a4c6c5675a95faf37540cc85",
+        "report.md": "d3a52c864ecdb14e185a4c067160b705a18a039a92ca65b5bbc4d301347fd9d2"
+      },
+      "materials_ordered": "0e3b66fd50bae5ae9e5299cdc2ae934d79dd24e005d40ab417be04384ff31bf1",
+      "unmodified_receipt_sha256": "7f146d5d4d2fc796e836d60af6ef7ca317373d00dcb2ed923f26ecc72a5d97c3",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "45959fb77cc4",
+        "task": "A",
+        "repeat": 1,
+        "arm": "current",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 52.134767,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 53.314094,
+          "sha256": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3"
+        }
+      ],
+      "setup_s": 0.41353125000023283,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797230212720232000,
+      "wait_s": 1418.295568875008,
+      "duration_s": 225.7967126250005,
+      "stopped_by": "participant",
+      "controller_close_s": 0.01746449999336619,
+      "cohort": "resumed",
+      "controller_sha256": "2344996b5c826f6a11d60e3cadceafe70ebc50986c4ebb1514c75d2b15485dec",
+      "reader": "record15",
+      "materials": "cf7af7ef89ad89d6b9c622c8aa0d5a1923b6b1f56535621b49b42f51947016f2",
+      "artifacts": {
+        "events.jsonl": "e777b498bb82bc22044f03736fef0151e3dac4f581805a655b4687452dc8256d",
+        "evidence/solve.py": "4aa785a986a9a96e9896ac91a509e70c20aaf9af910ef578062c1f3e356e44cd",
+        "final.json": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3",
+        "report.md": "483da1999391e34a57cb7dbc2b7f6e770ddb15f9ff86c6e5d79dc62e9dfa0fe4"
+      },
+      "engine": "b9dcdd31192be5a397b8e78209eb37b8167a253e5a53890f738b15b0dabfcdc4",
+      "materials_ordered": "3f7269c95ee4a9d986200403d70516f08a9614f06a9c41a7010c859c868e830c",
+      "unmodified_receipt_sha256": "cc35cfa1a01af79b8de01ec23a77264ab55feba3fb61d46583582db250d54738",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "b34fab4888bc",
+        "task": "B",
+        "repeat": 1,
+        "arm": "frozen",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 69.822259,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 70.045161,
+          "sha256": "3ef5ba338d08e58fb5c5c29baa1b3abd6d6dd9b172c038909b72ab3f26e364d8"
+        }
+      ],
+      "setup_s": 0.4716240830020979,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797230488487503000,
+      "wait_s": 997.2923334170046,
+      "duration_s": 238.43599524999445,
+      "stopped_by": "participant",
+      "controller_close_s": 0.03026358300121501,
+      "cohort": "resumed",
+      "controller_sha256": "e1948cb40f467881394d7c60d7190473957b8d56b03ced0429a896e6d0e7354b",
+      "reader": "record07",
+      "materials": "c7e08a7a538b4fcff0fbe2d30b99ea6f29e98c2be42fb4597de21f126ca16904",
+      "artifacts": {
+        "events.jsonl": "fb90094efa43cb761c1fed8ef316d2169c881ca4ff04647c3c4d9582e5be4377",
+        "evidence/solve.py": "034bd2f3db9ae7766e369d0332e60dba8bf9757c0d6ede4a53c535e206cca505",
+        "final.json": "3ef5ba338d08e58fb5c5c29baa1b3abd6d6dd9b172c038909b72ab3f26e364d8",
+        "report.md": "6a69434c13b7fde6dafe829b048de8f6701d9fad77c6f8998bf53b9f191d89d9"
+      },
+      "engine": "2004ba7ab214a18873fef6569d129b4780b48c3c55b48450e7036056d570138a",
+      "materials_ordered": "d92715125725556e4cc9a4594abe9e71a9558ed0578d3583c08624e193d5e3d3",
+      "unmodified_receipt_sha256": "07951dafec4fc51791e3eac5d4af375c64ae5b9b3043714abbeadb555a6ad8d0",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "0be6587fc828",
+        "task": "C",
+        "repeat": 1,
+        "arm": "auto",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 99.504893,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 101.329553,
+          "sha256": "3c1290d9f0070e528e32c518fc1b75adb4a006b8234a076c3637c0ccc34dd8b9"
+        }
+      ],
+      "setup_s": 0.29024058299546596,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797230575026440000,
+      "wait_s": 1083.2258373750083,
+      "duration_s": 645.4167618329957,
+      "stopped_by": "participant",
+      "controller_close_s": 0.01374233400565572,
+      "cohort": "resumed",
+      "controller_sha256": "cc9da36d7ceb3179194c84dc49b5347fab07bf9bf1d36c8783b1d85ce16b695b",
+      "reader": "record03",
+      "materials": "b329faf4a2f277514c8ecc3b5929c82473ae9025540ee78e9ce76acca2f186fd",
+      "artifacts": {
+        "events.jsonl": "447f843c874815e10a5adf6da9b3e69147d4be7297851d4376c7de719000bc55",
+        "evidence/solve.py": "fdbd47dcab221aac190b63738f18573a314c173c1b7aaf42d4324bda08b9f1d2",
+        "final.json": "3c1290d9f0070e528e32c518fc1b75adb4a006b8234a076c3637c0ccc34dd8b9",
+        "report.md": "55fc262ac8dfa923f725c0e276cc90774d328bc92e5b84f039ab57f974fef7ef"
+      },
+      "materials_ordered": "b329faf4a2f277514c8ecc3b5929c82473ae9025540ee78e9ce76acca2f186fd",
+      "unmodified_receipt_sha256": "df9c50370735c07465a757fcf0d936ebc1430b95c4132e2cd5f565602cfd17bf",
+      "preserved_submissions": 1,
+      "commits_after_setup": 2,
+      "has_loop_folder": false
+    },
+    {
+      "plan": {
+        "id": "7727c1434faf",
+        "task": "C",
+        "repeat": 2,
+        "arm": "auto",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 89.729868,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 116.630827,
+          "sha256": "cfd0560d049473de1e17d74844b7da88db59dc9c523933c86bfbd336eac18cb9"
+        }
+      ],
+      "setup_s": 0.2894679999881191,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797230742647339000,
+      "wait_s": 1250.1757773330028,
+      "duration_s": 517.6618082079949,
+      "stopped_by": "participant",
+      "controller_close_s": 0.02734279200376477,
+      "cohort": "resumed",
+      "controller_sha256": "f5e27c8db41d10aac63c8d33d02f6a61154716506e8f9b4b5a08a8b9ab62f207",
+      "reader": "record02",
+      "materials": "b329faf4a2f277514c8ecc3b5929c82473ae9025540ee78e9ce76acca2f186fd",
+      "artifacts": {
+        "events.jsonl": "db6cb070558e34f25a30c3390dc6679e67c258e8084fae4e70f44190e5834339",
+        "final.json": "cfd0560d049473de1e17d74844b7da88db59dc9c523933c86bfbd336eac18cb9",
+        "evidence/solve.py": "d1746ef7e37aa569773e38c6bd8660b7cb6fe47d5b9e9cff8ff55a04d7350cc6",
+        "report.md": "96ae82782d2e2d188d1b649bd4302337a0b76d282c4480d3360e0e599bbe54f9"
+      },
+      "materials_ordered": "b329faf4a2f277514c8ecc3b5929c82473ae9025540ee78e9ce76acca2f186fd",
+      "unmodified_receipt_sha256": "bb91d23c3bffe5bfbe63b2f34e334db8692b6f210e6fb49c3dda87e9b681837c",
+      "preserved_submissions": 1,
+      "commits_after_setup": 3,
+      "has_loop_folder": false
+    },
+    {
+      "plan": {
+        "id": "8e58820399b2",
+        "task": "B",
+        "repeat": 2,
+        "arm": "frozen",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 72.901392,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 73.323693,
+          "sha256": "e2f6e7e9c71ae56ca6324d39692835beec5513de5db2fedccc71e355d873e965"
+        }
+      ],
+      "setup_s": 0.4565249580045929,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797231237834719000,
+      "wait_s": 1744.5239571249986,
+      "duration_s": 261.0302669169905,
+      "stopped_by": "participant",
+      "controller_close_s": 0.06322850000287872,
+      "cohort": "resumed",
+      "controller_sha256": "448dab6af1c8703d95a6ffa271f1959967b8df5e40ece1cfd78351dd7666d52b",
+      "reader": "record05",
+      "materials": "c7e08a7a538b4fcff0fbe2d30b99ea6f29e98c2be42fb4597de21f126ca16904",
+      "artifacts": {
+        "events.jsonl": "33c83ca80f4dc99179ecd2f6a04e2b244ff9ce062d2d6b92ef7059d6659c122c",
+        "evidence/solve.py": "103ac90501324a0b7bec96ec2fc11520edb499a482899081acbd85fcfc7e1d8a",
+        "final.json": "e2f6e7e9c71ae56ca6324d39692835beec5513de5db2fedccc71e355d873e965",
+        "report.md": "6a0522ef1d59f55f3ed6e47437b4a32909dd056bd979ab37ffacb4ca29d2b87b"
+      },
+      "engine": "2004ba7ab214a18873fef6569d129b4780b48c3c55b48450e7036056d570138a",
+      "materials_ordered": "d92715125725556e4cc9a4594abe9e71a9558ed0578d3583c08624e193d5e3d3",
+      "unmodified_receipt_sha256": "2b7294670d547b66fbef2d2c511930e2b1765eb68930cb17dbd20bf93bc1a2ec",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "8c92a790f5e1",
+        "task": "A",
+        "repeat": 2,
+        "arm": "current",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 62.52806,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 65.226052,
+          "sha256": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3"
+        }
+      ],
+      "setup_s": 0.23326012499455828,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797231280029163000,
+      "wait_s": 792.6792806250014,
+      "duration_s": 279.4789883330086,
+      "stopped_by": "participant",
+      "controller_close_s": 0.03337091699359007,
+      "cohort": "resumed",
+      "controller_sha256": "44dba71f44a5e60ec626e878819b2d69a5141455645a354d0a6201c418347307",
+      "reader": "record02",
+      "materials": "cf7af7ef89ad89d6b9c622c8aa0d5a1923b6b1f56535621b49b42f51947016f2",
+      "artifacts": {
+        "events.jsonl": "85812fe2c5339f2841fab37cba8ce7c028e0600c0bb178f350a8fe41747d9f0c",
+        "final.json": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3",
+        "evidence/solve.py": "eb4b6879af4daa0d3ff0ff96a39a02db65d50e4e4516596843e6b9985681e6c5",
+        "report.md": "dde931f8cee9da3dea254b9edd85dfe7655ea1dfc228cf21a20f71b609d0bb5b"
+      },
+      "engine": "b9dcdd31192be5a397b8e78209eb37b8167a253e5a53890f738b15b0dabfcdc4",
+      "materials_ordered": "3f7269c95ee4a9d986200403d70516f08a9614f06a9c41a7010c859c868e830c",
+      "unmodified_receipt_sha256": "f7886607fbf263ae7f23029e52e5adb66bd8a538e8d817c04d1e7be068190308",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "a6df97b687c5",
+        "task": "C",
+        "repeat": 2,
+        "arm": "native",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 74.649717,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 78.056982,
+          "sha256": "3c1290d9f0070e528e32c518fc1b75adb4a006b8234a076c3637c0ccc34dd8b9"
+        }
+      ],
+      "setup_s": 0.08048245900135953,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797231533675054000,
+      "wait_s": 1045.9127028329967,
+      "duration_s": 345.8870909999969,
+      "stopped_by": "participant",
+      "controller_close_s": 0.015775374995428137,
+      "cohort": "resumed",
+      "controller_sha256": "b7da5d39f4375f3aa5c4837830283cba8a7c5bb86997bb0adf06a2bb97d0a9dd",
+      "reader": "record08",
+      "materials": "0e3b66fd50bae5ae9e5299cdc2ae934d79dd24e005d40ab417be04384ff31bf1",
+      "artifacts": {
+        "final.json": "3c1290d9f0070e528e32c518fc1b75adb4a006b8234a076c3637c0ccc34dd8b9",
+        "evidence/solve.py": "caa8974876d6b9bb0865f40ae05fc7caa02e271dbc1eb1959d565c8b1f7ea943",
+        "report.md": "b2cbb3ef814f44e2957cc4d6eb764d7b49eec7ef3c8b104b3d94ff855aa0c467",
+        "events.jsonl": "f11771e8c76f7ae5a53f6b202fb0f0a91fe8b7e77ddc8de274efd9cd414f1ddc"
+      },
+      "materials_ordered": "0e3b66fd50bae5ae9e5299cdc2ae934d79dd24e005d40ab417be04384ff31bf1",
+      "unmodified_receipt_sha256": "bc13aa32888d8b56db69c9aac4ce1f709201bdde4da212ea9c2fbb67e96fb3e8",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "df4d72a3be68",
+        "task": "B",
+        "repeat": 2,
+        "arm": "native",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 67.106176,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 67.860615,
+          "sha256": "177b123d765dbda9bd62054da392e9383855c578c7cf89969a6864262c102362"
+        }
+      ],
+      "setup_s": 0.16687045800790656,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797231578028989000,
+      "wait_s": 1089.8947984170081,
+      "duration_s": 318.3947104580002,
+      "stopped_by": "participant",
+      "controller_close_s": 0.010592999999062158,
+      "cohort": "resumed",
+      "controller_sha256": "002655995211375cd6e0028e948ce0c625b25a4e7a8451b2cab854d118b59cb7",
+      "reader": "record14",
+      "materials": "1971f1511d1bd9e79a8e89822035bfe8d379ea78e7c9faf596d43cf64610de61",
+      "artifacts": {
+        "events.jsonl": "6ac89e09aa11144b6c2b84e02787f38598967ce4c79b90256ed97c2e441d1411",
+        "evidence/solve.py": "36294db1e38c6360c929e87aef1663305622190888abc619858ee23a6199388f",
+        "final.json": "177b123d765dbda9bd62054da392e9383855c578c7cf89969a6864262c102362",
+        "report.md": "81ac6d52afb84b10039c1a1bde0a20d3b35b591f950d1b99640ea4d80279483c"
+      },
+      "materials_ordered": "1971f1511d1bd9e79a8e89822035bfe8d379ea78e7c9faf596d43cf64610de61",
+      "unmodified_receipt_sha256": "dc26c0ee1098bd6a2376f47a5fe331fd3f8a0fa68bdb079f789f391ea1564151",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "d2c8eb70af95",
+        "task": "A",
+        "repeat": 2,
+        "arm": "auto",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 77.910552,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 81.778393,
+          "sha256": "249b6c9ca8b8ef733250ed10028b1122ed1ca00a5cb79bdd3f0c22605a4331f4"
+        }
+      ],
+      "setup_s": 0.32341445800557267,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797231900622401000,
+      "wait_s": 1411.8656298749993,
+      "duration_s": 414.1196798329911,
+      "stopped_by": "participant",
+      "controller_close_s": 0.03381999999692198,
+      "cohort": "resumed",
+      "controller_sha256": "8ad6d76126d981372a892b364ba0c394be607b6b8e17e67549d10bbf604a703c",
+      "reader": "record11",
+      "materials": "48ce5bb84eb136beaae6b9d211311b5e1907ffe65f4f88e4b5a4a5d6cdc20677",
+      "artifacts": {
+        "events.jsonl": "f2f732a210f0d7044aa52d79c54ea52c95bbe16e2e97611b68eb7b6e8c209c5f",
+        "evidence/solve.py": "b07d37924ce5d95048ba60d10adb99d626f72d697f32b377a88ea44a0477da4e",
+        "final.json": "249b6c9ca8b8ef733250ed10028b1122ed1ca00a5cb79bdd3f0c22605a4331f4",
+        "report.md": "dcae08dd0f94b6f2b9d968353748c22d75d36933bf2b45f49863ee821b7b6fe4"
+      },
+      "materials_ordered": "48ce5bb84eb136beaae6b9d211311b5e1907ffe65f4f88e4b5a4a5d6cdc20677",
+      "unmodified_receipt_sha256": "85bb02677c4761e4961619065141f336aa1ef23edf35cf7ea1143514dd3778c6",
+      "preserved_submissions": 1,
+      "commits_after_setup": 2,
+      "has_loop_folder": true
+    },
+    {
+      "plan": {
+        "id": "5b856d56f60f",
+        "task": "C",
+        "repeat": 2,
+        "arm": "current",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 107.28333,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 110.71585,
+          "sha256": "57c16779d8238fd3011dd45401e1a0fc07be7ad57b68eb55f0af4cfad411063f"
+        }
+      ],
+      "setup_s": 0.5890195410029264,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797231918654692000,
+      "wait_s": 637.5457814169931,
+      "duration_s": 491.997726540998,
+      "stopped_by": "participant",
+      "controller_close_s": 0.06669337500352412,
+      "cohort": "resumed",
+      "controller_sha256": "6a7d5e0dcc9dc41a3de0fa62fd7390300ded9cc0d4634b412f64fbc8b62d2176",
+      "reader": "record10",
+      "materials": "183183aa65f2bcefc9d50d5e9074535c24e68d5aef90c6c30c2571b7a08d63aa",
+      "artifacts": {
+        "events.jsonl": "563350f5eb56f2a0dde9e6ab255dfb8b9dfacebbdd31d7a12e216562e19c0c0f",
+        "evidence/solve.py": "a7809ae374be661369fd419d76aa1d0a900ee32dd420a93fe822bc2931886e8f",
+        "final.json": "57c16779d8238fd3011dd45401e1a0fc07be7ad57b68eb55f0af4cfad411063f",
+        "report.md": "040b4cb7f5bab589257442f4149f333b88a43708cd05c0874a2f5002df7423a5"
+      },
+      "engine": "b9dcdd31192be5a397b8e78209eb37b8167a253e5a53890f738b15b0dabfcdc4",
+      "materials_ordered": "adc162b214b2bd6944823a3908e780d3b2d1ea18350373f4eb7877f36425a906",
+      "unmodified_receipt_sha256": "0aea8dea4bda38a134d1c769f29bd91f051876ad4bab2dab4c705ed6cd34f3fc",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "eec61aab295a",
+        "task": "B",
+        "repeat": 2,
+        "arm": "record",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 71.922339,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 74.19439,
+          "sha256": "a538199572211e995daeb2296107e2645a7482d36e4945d01be39041d148b13b"
+        }
+      ],
+      "setup_s": 0.5121934580092784,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797232334989192000,
+      "wait_s": 1052.8783502090082,
+      "duration_s": 277.79876495798817,
+      "stopped_by": "participant",
+      "controller_close_s": 0.09563062500092201,
+      "cohort": "resumed",
+      "controller_sha256": "5aba21d3aaa6699bcc3a27547b3deaf312b3ce60cf6597ee40fbf214d9b6a082",
+      "reader": "record02",
+      "materials": "62a5f794d3df57b047066c124d975fb1dbc2bcb9b74c89a292ffc318c1bb9563",
+      "artifacts": {
+        "events.jsonl": "40ba0c05a6fd617546563d19f710d41c75277ba42d6790632bfa1a81a496c020",
+        "evidence/solve.py": "38b503627568bb1dfb7ea1ff95879901aff36219225ddc9af1b22d49365ecc21",
+        "final.json": "a538199572211e995daeb2296107e2645a7482d36e4945d01be39041d148b13b",
+        "report.md": "955320286cad28aa5677bf3990e2b7d5add8641de74987e882d8d542e4b68b57",
+        "run/state.json": "ffb9423ac478a51d4a46d0bdef1be069d2a516dac339b04ffaf51b61f645d476"
+      },
+      "engine": "b9dcdd31192be5a397b8e78209eb37b8167a253e5a53890f738b15b0dabfcdc4",
+      "materials_ordered": "fa542140f6240d329e1c3c5d32be8b0fc54f554c58c8e687f110514a5b141742",
+      "unmodified_receipt_sha256": "634d88f2cdec59c76223ddbeba0b157d1e29ee2a7be51b8b61894043ba14111b",
+      "state_original_sha256": "714ad635967be818df7e49e4448136f3eb2ef7406952f7656454e131a9874c47",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "ce08395ae8e4",
+        "task": "A",
+        "repeat": 2,
+        "arm": "frozen",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 56.357644,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 62.623304,
+          "sha256": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3"
+        }
+      ],
+      "setup_s": 0.5546795839909464,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797232469879953000,
+      "wait_s": 1185.7660044580116,
+      "duration_s": 753.3137633339938,
+      "stopped_by": "participant",
+      "controller_close_s": 0.056472541007678956,
+      "cohort": "resumed",
+      "controller_sha256": "6c1d1aaa91e5b13b848ac0cc70b71af3b0bb3adb3d66b5c80f8a067bbb86b3a3",
+      "reader": "record01",
+      "materials": "cf7af7ef89ad89d6b9c622c8aa0d5a1923b6b1f56535621b49b42f51947016f2",
+      "artifacts": {
+        "events.jsonl": "424068da2802b8078edc1f54ead752c76ec5e7878a3ddcfab781a69083a36f05",
+        "final.json": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3",
+        "evidence/solve.py": "a0c8c277d3eeadb73cd6abdcb94a8bb26f11c5276c161bba3a203ebc21d5ef46",
+        "report.md": "a42d208c29e18e4ee75076dad8f2c5ae15b6dc0f724f1252650c96c9da547713"
+      },
+      "engine": "2004ba7ab214a18873fef6569d129b4780b48c3c55b48450e7036056d570138a",
+      "materials_ordered": "be3e15491079563ef15301a6015eac003c4bc201822c1f8c7a43d287aca7cdcd",
+      "unmodified_receipt_sha256": "ba7c15a37a8169a8286cf43a1afaf34b09984636a89d8eef4d39bd5e4cbd7c32",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "6c848308f737",
+        "task": "C",
+        "repeat": 2,
+        "arm": "frozen",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 74.060673,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 119.33299,
+          "sha256": "a70b370b2b5f9d4435fe0cc98b9c5e218ecbc71c668021bdaa459fbe4f31f7e7"
+        },
+        {
+          "observed_s": 466.511826,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 470.734439,
+          "sha256": "3c1290d9f0070e528e32c518fc1b75adb4a006b8234a076c3637c0ccc34dd8b9"
+        }
+      ],
+      "setup_s": 0.659093166992534,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797232635772274000,
+      "wait_s": 1349.6202669999911,
+      "duration_s": 624.4142712920002,
+      "stopped_by": "participant",
+      "controller_close_s": 0.0386719170055585,
+      "cohort": "resumed",
+      "controller_sha256": "dc96026b1168d3ea366bd08f382791a12af3bbb91c9f95d818eb5713b94bb916",
+      "reader": "record13",
+      "materials": "183183aa65f2bcefc9d50d5e9074535c24e68d5aef90c6c30c2571b7a08d63aa",
+      "artifacts": {
+        "final.json": "3c1290d9f0070e528e32c518fc1b75adb4a006b8234a076c3637c0ccc34dd8b9",
+        "evidence/solve.py": "37a4c4cbc4b7c8596161f79c93e422dae0ff87d3db3818574631e59b490e632b",
+        "events.jsonl": "c7b839eedf2cae1656f621eaaf6ff501bf1a4d8dd741fcdb87f6691f3eb48dc8",
+        "report.md": "1e8ea11e51ed8e15603d370c488ea4253cd9ef6e74e30c6eddbb9c095e245bd1"
+      },
+      "engine": "2004ba7ab214a18873fef6569d129b4780b48c3c55b48450e7036056d570138a",
+      "materials_ordered": "f624b3f1663ff43d0e5988469107c0b518c301376f6698678f3b624f486e4056",
+      "unmodified_receipt_sha256": "7a309b9582c7af82dc3f7af91250a3f014d77172e3912362bde889a5bb3631df",
+      "preserved_submissions": 2
+    },
+    {
+      "plan": {
+        "id": "9eaf9e023929",
+        "task": "B",
+        "repeat": 2,
+        "arm": "loop",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 65.057183,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 65.479951,
+          "sha256": "c1f455c65e2866d7d9fd39565a5e06f7c6f216cb4b3c88987e382513df228e2e"
+        },
+        {
+          "observed_s": 480.666264,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 481.855078,
+          "sha256": "c1f455c65e2866d7d9fd39565a5e06f7c6f216cb4b3c88987e382513df228e2e"
+        }
+      ],
+      "setup_s": 0.19656575001135934,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797233250881067000,
+      "wait_s": 1338.0475252920005,
+      "duration_s": 498.78009391699743,
+      "stopped_by": "participant",
+      "controller_close_s": 0.018984000009368174,
+      "cohort": "resumed",
+      "controller_sha256": "2f3baffb52c8acf790382210e5e854c690d83067cddb683a88dbfa531e68b2f6",
+      "reader": "record01",
+      "materials": "915e9663d4cb87c2f45f3fc3d4775b9c47d6a4dd669ad4fa86af89ef87fd9655",
+      "artifacts": {
+        "events.jsonl": "3430eb72a359e2426a13b61c06a9fc02c1c4e24f993a7ffdcba255a7805767f7",
+        "evidence/solve.py": "011216cebee4e616cdb2665691dd7863745c038a3ce5b1cc1df5943890c723a5",
+        "final.json": "c1f455c65e2866d7d9fd39565a5e06f7c6f216cb4b3c88987e382513df228e2e",
+        "report.md": "7a880324bc7358b886edc370f5f96393a0377384fe0df35e417b49384bc241c6"
+      },
+      "materials_ordered": "915e9663d4cb87c2f45f3fc3d4775b9c47d6a4dd669ad4fa86af89ef87fd9655",
+      "unmodified_receipt_sha256": "619d4463b475c9da94ecb21359780f6e403e8b12331126ba21c07e4cc6cc7fed",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "3703f929139f",
+        "task": "A",
+        "repeat": 2,
+        "arm": "loop",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 75.657798,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 80.3428,
+          "sha256": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3"
+        }
+      ],
+      "setup_s": 0.14296287500474136,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797233280752757000,
+      "wait_s": 1367.1859429589967,
+      "duration_s": 741.0813755830022,
+      "stopped_by": "participant",
+      "controller_close_s": 0.011409458005800843,
+      "cohort": "resumed",
+      "controller_sha256": "60acc2f89d4a8de597412b02caac1a4128ca0d2e26d643572427d835f7998615",
+      "reader": "record13",
+      "materials": "941eca05c9d02efc3151a7596d58146c50b4a43e69d657cd0bc17fe3a04ec142",
+      "artifacts": {
+        "events.jsonl": "dd39309798c8f9e3f6ebf4b7f75b0f61c423bf87e3adebc59a42d0b4a7ec8991",
+        "evidence/solve.py": "4c7bd6bccf1c878a6d7653d3a5b16aa7e7f914b87936c73da0ffe404b8ba9be0",
+        "final.json": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3",
+        "report.md": "4893113e01d020f7186c406bcab3f46e391c79819b4b1899808dc9210095f834"
+      },
+      "materials_ordered": "941eca05c9d02efc3151a7596d58146c50b4a43e69d657cd0bc17fe3a04ec142",
+      "unmodified_receipt_sha256": "1a7e1c9e66f2f8d36e27ff88ad3c42e01d2fab3a545a8630cc5b23e25873e4b8",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "fdf3e99c0e7e",
+        "task": "C",
+        "repeat": 2,
+        "arm": "record",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 67.077725,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 106.822763,
+          "sha256": "3c1290d9f0070e528e32c518fc1b75adb4a006b8234a076c3637c0ccc34dd8b9"
+        }
+      ],
+      "setup_s": 0.6681925419979962,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797233769355148000,
+      "wait_s": 1854.382007791006,
+      "duration_s": 634.6878519169986,
+      "stopped_by": "participant",
+      "controller_close_s": 0.07657900000049267,
+      "cohort": "resumed",
+      "controller_sha256": "c655520c0f148ffe6395c4f9fd0072b2ff1e2725f6946a641ec33864eb9f6aef",
+      "reader": "record09",
+      "materials": "c0bfae1319156f6cb703f5974d3dfec3377760c00fb08d13e16f2547cefd7c6b",
+      "artifacts": {
+        "final.json": "3c1290d9f0070e528e32c518fc1b75adb4a006b8234a076c3637c0ccc34dd8b9",
+        "evidence/solve.py": "678514ca6f6047b0c03723089a5d3a7cd4a2b1bda301263b457ca1ade9b0777b",
+        "events.jsonl": "add34f93499f433769dbaf1552ae122ba6173ef7e3e1bc08312255f9bdd5e21f",
+        "report.md": "06550cf056262ffeb3935f5233de3d5c3e91e15a0252081e1f9f3479a2188e69",
+        "run/state.json": "90aabfd1c115254b36d34f00a6b988e1e86ded28f071e60699ede03d54615b47"
+      },
+      "engine": "b9dcdd31192be5a397b8e78209eb37b8167a253e5a53890f738b15b0dabfcdc4",
+      "materials_ordered": "580ad2c3ae9cc47d0b33c358f04050f7f8737c63acd823944e04d0f3955c461d",
+      "unmodified_receipt_sha256": "f9bd5b209ac476638b095a3eae65edefc7372bad0759a21691ec2c2cb2c958a5",
+      "state_original_sha256": "856607edc8b9a15ab09185844a6a8e6133719e827e473b41872cfc71d2d9884c",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "dd64c974fc23",
+        "task": "B",
+        "repeat": 2,
+        "arm": "current",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 69.835876,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 71.069994,
+          "sha256": "9bf5f6ba848b5e92e98fc8803ce74f6f6f151c2e696956368341e1b7a7bc10b1"
+        }
+      ],
+      "setup_s": 0.5562736249994487,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797234043279679000,
+      "wait_s": 2126.8997288340033,
+      "duration_s": 266.86810629100364,
+      "stopped_by": "participant",
+      "controller_close_s": 0.11218625000037719,
+      "cohort": "resumed",
+      "controller_sha256": "d41107cf646545be2315f695376e811d298536e38365e8d0ceb69efe59904a7c",
+      "reader": "record15",
+      "materials": "c7e08a7a538b4fcff0fbe2d30b99ea6f29e98c2be42fb4597de21f126ca16904",
+      "artifacts": {
+        "final.json": "9bf5f6ba848b5e92e98fc8803ce74f6f6f151c2e696956368341e1b7a7bc10b1",
+        "evidence/solve.py": "0ada07f1d94fad953b41a23bd5e1920c1de9c9d9a9596831dcefa0b84e74d107",
+        "events.jsonl": "8acc15aba6f2a6003bf2d6b05219340a7bff4fee3e73cd8fb1168988566a563b",
+        "report.md": "b7fd854a4922bafbeac042982bb4f7daf402ba4bf9a5f3c1849259f58ecbe136"
+      },
+      "engine": "b9dcdd31192be5a397b8e78209eb37b8167a253e5a53890f738b15b0dabfcdc4",
+      "materials_ordered": "406da0446078d525cd97bf08715f6bbdeb4da64a2015e2c02d6a8a8972427645",
+      "unmodified_receipt_sha256": "31a097b249977efa50bfbf5b13b2679bebeb00dbbbfd5bb20ef6f8c5d0a97043",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "a277958a268e",
+        "task": "A",
+        "repeat": 2,
+        "arm": "record",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 68.789372,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 72.437032,
+          "sha256": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3"
+        }
+      ],
+      "setup_s": 0.2802767499961192,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797234344216749000,
+      "wait_s": 1094.1749184579967,
+      "duration_s": 800.7245967499912,
+      "stopped_by": "participant",
+      "controller_close_s": 0.028365707999910228,
+      "cohort": "resumed",
+      "controller_sha256": "270ee55166b772eeae75d7b3fce8f0de3e9e107791a7af8ff9ba908269e9ed33",
+      "reader": "record10",
+      "materials": "ea6dca6ef3f7861556e5a9a51d9c23c4b732a4debe18789a22106632a9103295",
+      "artifacts": {
+        "events.jsonl": "6bf20bbb0af45c6d4107ea1efa10a78633d72dfb41fc7da1d2111b2799533b4f",
+        "final.json": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3",
+        "evidence/solve.py": "5ab0fb6b7e621abd5114f49558ebcee11721da94e7566c1e1e2854f465827269",
+        "report.md": "a7c19b57a8094504566da4135dc41ed366553a411f3c220bc5f3f902fad4b781",
+        "run/state.json": "bc75b46c92022d58e165114d76b1b9ce4e9bd288df48b2fd2331e1e11b191c53"
+      },
+      "engine": "b9dcdd31192be5a397b8e78209eb37b8167a253e5a53890f738b15b0dabfcdc4",
+      "materials_ordered": "35ccc5715290f4ba5cda9e7f5fb8938a3ea74aab71cb883bedf01972c6bb83f1",
+      "unmodified_receipt_sha256": "eafc0dada6a6935d25b07f25a54a115f7026b125da363404ef8e52c4dc11ae86",
+      "state_original_sha256": "9a80440c95339d3d60691d046471599618427fdec3b358b10fd61fe010fb0f38",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "4a6603bd760b",
+        "task": "C",
+        "repeat": 2,
+        "arm": "loop",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 72.578153,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 78.966647,
+          "sha256": "3c1290d9f0070e528e32c518fc1b75adb4a006b8234a076c3637c0ccc34dd8b9"
+        }
+      ],
+      "setup_s": 0.31089929200243205,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797234432535723000,
+      "wait_s": 1180.8519560419954,
+      "duration_s": 402.7429935830005,
+      "stopped_by": "participant",
+      "controller_close_s": 0.011393292006687261,
+      "cohort": "resumed",
+      "controller_sha256": "8b96ff20e4627f0dc6f38313e6c4bb712eb2c8fa9dcc0796ffec2dc896736562",
+      "reader": "record06",
+      "materials": "9856618aedbe55d69dc7fc5b2adad6efce72cf590a1b2768588b04fa6842545b",
+      "artifacts": {
+        "events.jsonl": "81066b91de36d88d5dee0e0c230ca01e2dc486407248995626bb460d63ac7fa8",
+        "final.json": "3c1290d9f0070e528e32c518fc1b75adb4a006b8234a076c3637c0ccc34dd8b9",
+        "evidence/solve.py": "7b56c4f408d5e92257ec96dc4b89670022261f65c73deae52440663a9222907d",
+        "report.md": "84670cd3a98f89f8a69f477ffb3416f9e4c68389103246fa779ace33cd79e6bb"
+      },
+      "materials_ordered": "9856618aedbe55d69dc7fc5b2adad6efce72cf590a1b2768588b04fa6842545b",
+      "unmodified_receipt_sha256": "cd1d6e0fcc4ee75cf59314be4dec22cf5dd5195f1dd922f8bb19258077373154",
+      "preserved_submissions": 1
+    },
+    {
+      "plan": {
+        "id": "a1bd6ba9b401",
+        "task": "B",
+        "repeat": 2,
+        "arm": "auto",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 82.788533,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 84.183416,
+          "sha256": "887f2106de107f7607eae8bd744781b0987cda4d60228e3fe794ba2c0ed70208"
+        }
+      ],
+      "setup_s": 0.6226533750013914,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797234855935430000,
+      "wait_s": 1602.4001714999904,
+      "duration_s": 305.93140812500496,
+      "stopped_by": "participant",
+      "controller_close_s": 0.008981958002550527,
+      "cohort": "resumed",
+      "controller_sha256": "ca33e4ba48f21fd0c3ff3ee8cf362cdb4dd7c94b393df60ceed4c70422e8eef8",
+      "reader": "record12",
+      "materials": "36f48144dfdbc238a110fcb7034799e800af8611b67e4e04b101eb13f0e4c07c",
+      "artifacts": {
+        "events.jsonl": "b5092e1318b29046f68b4140f00930046946ba3a08e97d464ec7991044aa1666",
+        "evidence/solve.py": "a80acbf6d8fc284240e4d260f57b6a0987d65dabb30d6ce9bbfee3cee8632da9",
+        "final.json": "887f2106de107f7607eae8bd744781b0987cda4d60228e3fe794ba2c0ed70208",
+        "report.md": "185cc897d497dd5e60763957bbe9eb2e0f86936e876dab3712af34b914cb233e"
+      },
+      "materials_ordered": "36f48144dfdbc238a110fcb7034799e800af8611b67e4e04b101eb13f0e4c07c",
+      "unmodified_receipt_sha256": "ff494abdfd776c0271facafdb08d7c1e035c8acc2ab4055064e1c0abefcbcd14",
+      "preserved_submissions": 1,
+      "commits_after_setup": 3,
+      "has_loop_folder": false
+    },
+    {
+      "plan": {
+        "id": "808da5ddcab9",
+        "task": "A",
+        "repeat": 2,
+        "arm": "native",
+        "stage": 1,
+        "seconds": 900,
+        "previous": null
+      },
+      "handoff": {},
+      "submissions": [
+        {
+          "observed_s": 39.27085,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "observed_s": 42.909364,
+          "sha256": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3"
+        }
+      ],
+      "setup_s": 0.1321609579899814,
+      "model_tokens": null,
+      "human_interventions": null,
+      "changed": [],
+      "invalid": [],
+      "utc_ns": 1797235163758702000,
+      "wait_s": 1908.5730520840007,
+      "duration_s": 244.3353406660026,
+      "stopped_by": "participant",
+      "controller_close_s": 0.006032458986737765,
+      "cohort": "resumed",
+      "controller_sha256": "05a0a690fcd7ab0899b6c92aa72546002a80694802c6e88c5b418a61e670b853",
+      "reader": "record14",
+      "materials": "412a622180696ba262bcb15ac6b85e636babca3944df0d4354f09bbc4e784f07",
+      "artifacts": {
+        "events.jsonl": "c3e8ea19ee82686b66cf33e99e50bf563fd3e61096c3140bd0101112b41bcfe4",
+        "evidence/solve.py": "78c15dc392eeebaff672cc8465a4ea792e6765eb8822ae6eebb6d2c259ec74eb",
+        "final.json": "ec94b4d08b174d3ca580fdcff41a0a7f2561ab1618af6460ea7fd9d7d07cb7c3",
+        "report.md": "a3bf0bdad4627752231d16d24237e874db108b5c5fb1c7d45bcbb950a85ee3ec"
+      },
+      "materials_ordered": "412a622180696ba262bcb15ac6b85e636babca3944df0d4354f09bbc4e784f07",
+      "unmodified_receipt_sha256": "2bee5791ce65ff04d2476ef9d1120967976a04041daa8faeee5db2dfbc3bd6d3",
+      "preserved_submissions": 1
+    }
+  ]
+}

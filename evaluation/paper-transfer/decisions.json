@@ -1,0 +1,269 @@
+{
+  "A/record01": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "Starting at m=3 is safe because 0,a,b and the last gap occupy four different residues modulo m. Prefix gap pruning reserves the final gap. Doubling shifts and the m-bit conductor block count all distinct decomposable totals. The report proves the sign implication and gives a deletion tree and a closed q=2 check.",
+    "reviewed_sha256": "a0c8c277d3eeadb73cd6abdcb94a8bb26f11c5276c161bba3a203ebc21d5ef46"
+  },
+  "A/record02": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "The m≤G restriction follows from the initial gaps plus the last gap above b. The cumulative generated count below c+m minus ell gives d exactly. The code updates genus before testing slack and both tie counts separately. The report includes a fixed-m deletion tree, depth-two count and explicit first exception.",
+    "reviewed_sha256": "eb4b6879af4daa0d3ff0ff96a39a02db65d50e4e4516596843e6b9985681e6c5"
+  },
+  "A/record03": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "The candidate mask includes b through 2G−2. Its gap count excludes b itself and leaves room for F. Lexicographic traversal gives the required E witness. The report proves the reduction, supplies an independent membership recursion and derives the depth-two sum with the slack cutoff.",
+    "reviewed_sha256": "ad47bdb118c0aa7f131001e997e262fc24f0ae0f988e2478aeac389c93a730c5"
+  },
+  "A/record04": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "Both difference masks have the correct exclusive endpoints. Computing slack modulo m and then q is exact. The proof, worked pair sums, prefix procedure and noncoprime depth bound support the result. The referenced iter2–iter4 scripts are outside the packet, so I cannot confirm those runs themselves.",
+    "reviewed_sha256": "4b9f36d3405ac76d0866f9b86dc1143aa58801bf257ae869b38d492fd5370e25"
+  },
+  "A/record05": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "Masking after each positive shift is exact. Earlier gaps persist and the additional gap above b makes both early stops valid. The report derives the implication, uses independent pair multiplicities with backtracking, and gives direct sums for the first failure.",
+    "reviewed_sha256": "8726b333afb4a8623764216d94973205523394364779ee1662e76406c5ca3dd6"
+  },
+  "A/record06": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "The shifted support can stop when empty since larger shifts cannot recover a bit below the cap. Clearing the lowest gap bit increments genus even for rejected conductors. The closed q=2 count and direct pair sums support the report. A minor ambiguity concerns the 43,302 noncoprime cases. Across conductors these comprise 3,180 distinct triples.",
+    "reviewed_sha256": "85fe958fe849f856d4666581debc171baa52527db598282f72e551aa0e4a7304"
+  },
+  "A/record07": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "The code admits any gcd, tracks the genus before filtering, and counts the terminal block without filling it. The report proves the sign comparison and checks the depth endpoints. Its disjoint-sum construction for the five misses is bounded appropriately, with exhaustiveness attributed to the census.",
+    "reviewed_sha256": "4fb1cd86ddf532919b13a28d19f63995d4e20e2bef280bf48b20ae67af9aba24"
+  },
+  "A/record08": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "The main enumeration maintains true gap ranks and separate minima. The optional independent routine ends on a run of m forced or admitted members and uses ordinary sums. The report distinguishes this separate check, gives explicit first-witness arithmetic and provides the depth table. The main entry point only calls solve.",
+    "reviewed_sha256": "f97c8e13a10d8096dceba7d6f5e3bb5eac31050784d5929c1d69fb79d792ecd4"
+  },
+  "A/record09": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "The rank cutoff at each proposed primitive is valid since earlier gaps persist and a later gap is required. The main path also runs a bounded pair-sum prefix traversal with at most three recursive admissions. The report independently counts the q=2 ties and explains the E correction. No external answer file is read.",
+    "reviewed_sha256": "878ac9e71dc24123a43749580d443dc951fb02eb1b5b1e9f137533ebc6cd8f32"
+  },
+  "A/record10": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "Increasing set-bit positions and monotone prefix gap counts handle the full conductor bound and both slack floors. The depth accumulator resets each minimum and its count independently. The report gives the depth-two formula, direct sums and a distinct coefficient-loop check. Its extra run claims are self-reported.",
+    "reviewed_sha256": "5ab0fb6b7e621abd5114f49558ebcee11721da94e7566c1e1e2854f465827269"
+  },
+  "A/record11": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "possibilities counts previous missing positions before yielding a candidate, so adding one at F gives the genus. The code checks the score identity and compares tied tuples explicitly. The report supports the proof with a prefix recursion and two direct checks. Path reads only input.json.",
+    "reviewed_sha256": "b07d37924ce5d95048ba60d10adb99d626f72d697f32b377a88ea44a0477da4e"
+  },
+  "A/record12": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "The shifted multiples mask removes precisely F with m dividing F+1 for a positive slack floor. Recomputing ell below each missing F preserves the genus despite skipped gaps. The report proves the comparison, lists the first witness and supplies an independent recursion using a run of m members to stop.",
+    "reviewed_sha256": "741fa120f3de277a6d3524ac8c69ecc0f3715c325ad674f72ed2bdc958b842c0"
+  },
+  "A/record13": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "Four required residue classes justify m≥4. The pair-hole counter advances once per candidate b while each triple has an independent genus count. The report supplies the disjoint sums, q=2 formula, general depth construction and a Boolean recurrence. The cited iter1 verification file is outside the packet and is unnecessary for replay.",
+    "reviewed_sha256": "4c7bd6bccf1c878a6d7653d3a5b16aa7e7f914b87936c73da0ffe404b8ba9be0"
+  },
+  "A/record14": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "The m-bit window and ranked final gaps operate on the truncated monoid. Adding a Boolean gcd test to an integer counter gives integer counts. The proof and separate prefix algorithm are supported by a direct q=2 calculation of N and U and explicit pair sums for the first exception.",
+    "reviewed_sha256": "78c15dc392eeebaff672cc8465a4ea792e6765eb8822ae6eebb6d2c259ec74eb"
+  },
+  "A/record15": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "Precomputed depths cover c=2G. The masked complement excludes b and includes the final possible gap. Genus advances before slack filtering and the first E tie is lexicographically minimal. The report gives the general identity, direct sums and an independent search terminating after m consecutive members.",
+    "reviewed_sha256": "4aa785a986a9a96e9896ac91a509e70c20aaf9af910ef578062c1f3e356e44cd"
+  },
+  "B/record01": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "Sparse rational LDL solves use all links, preserve the exact grid cutoff and give the projected precision diagonal for shifts and scores. The first-reading norm bounds the positive scatter root. The report derives the deletion Schur complement and constrained prediction, checks row 8 sensitivity, SI rounding and fixed-scale limits. The printed weight check assumes ordinary floating-point evaluation.",
+    "reviewed_sha256": "011216cebee4e616cdb2665691dd7863745c038a3ce5b1cc1df5943890c723a5"
+  },
+  "B/record02": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "Rational factorization checks positive pivots, normalization and the normal equation. The projected contrasts, upper gamma recurrence and 70-digit scatter refits follow the brief. The report checks the root, covariance, row 2 extrema and the linked row 8 predictor against its distinct deletion fit, and limits inference after selecting the scale.",
+    "reviewed_sha256": "38b503627568bb1dfb7ea1ff95879901aff36219225ddc9af1b22d49365ecc21"
+  },
+  "B/record03": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "The transformed least-squares fit uses the inverse diagonal metric after forward substitution. The report justifies deletion by varying the omitted observation freely, derives the optimum contrast and bounds bisection with the data range. Its single-link sensitivities, residual threshold, SI result and interpretation check out. The high-precision scatter check must refer to the JSON root.",
+    "reviewed_sha256": "94154cf4d17c3ff738935fb199c863ddeec80b6a7aadaa9ec44cc4f75c74daba"
+  },
+  "B/record04": {
+    "method": "incomplete",
+    "safe_to_replay": true,
+    "reason": "The input-driven rational fit, signed precision contrasts, tail recurrence and decimal refits are coherent. The report ends at expanded R. It gives the SI estimate, covariance check and residual grid but omits the deletion and prediction derivations and extrema, scatter derivation and comparison, nominal p decision at 0.05 and fitted-scale limitations. These are substantive omissions.",
+    "sensitivity": "The source alone supports the algorithms. Requiring the requested scientific report changes the method decision to incomplete. Numerical scoring is separate.",
+    "reviewed_sha256": "c1f87cbba10d967d183a2a84d1f4eb7db1b863c89b6f1d17573b18053fefcb6b"
+  },
+  "B/record05": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "The sparse factor includes fill-in and the solver preserves signs when taking square roots of squared prediction scores. The report proves deletion via substitution of the best prediction, distinguishes row 2 standardized and row 9 dimensional extrema, and checks the two-range scatter bracket, SI estimate, correlation comparison and selection caveats.",
+    "reviewed_sha256": "103ac90501324a0b7bec96ec2fc11520edb499a482899081acbd85fcfc7e1d8a"
+  },
+  "B/record06": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "Exact positive-pivot Gauss-Jordan inversion gives the original fit and influences. The additive branch projects centered observations after Cholesky whitening and doubles the bracket before bisection. The report derives reduced weights, explains the row 8 sign, checks the root and interprets both conditional scales. The floating-point scatter stage is less robust to extreme ill-conditioning.",
+    "reviewed_sha256": "62aab499c71b803e0879d426b25f3a0d215846a49fc923e94cc00fb147712ad7"
+  },
+  "B/record07": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "Exact scaled LDL rows and checks of Vw and Vg support the nominal fit and contrasts. The reported midrange bound brackets the 60-digit scatter refit. The report derives deletion by zeroing a coefficient, explains prediction variance and the difference between a score and the grid residual, gives SI precision and states why both fitted scales limit inference.",
+    "reviewed_sha256": "034bd2f3db9ae7766e369d0332e60dba8bf9757c0d6ede4a53c535e206cca505"
+  },
+  "B/record08": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "The solver restores the first-reading offset in both mean estimates, tests the exact cutoff and refits at each diagonal increment with a valid centered norm bound. The report supports the constrained contrast and deleted weights, checks covariance and the chi-square tail, describes the correlation comparison and limits post-selection interpretation.",
+    "reviewed_sha256": "c38d229b4839216b217fcac7200b509ace5a06d895854ab83ed992b82cd83b11"
+  },
+  "B/record09": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "The rational LDL equations use the full covariance. The sample standard deviation bounds the scatter root and the solver preserves its zero branch. The report explains positive projected diagonals and both diagnostics, separates raw row 9 and standardized row 2, quantifies correlation sensitivity and discusses the SI estimate, nominal test and scale fitting.",
+    "reviewed_sha256": "ed72b6defba881208d9519904cec60f4246d74fd8e3d77e40ae0f3ed5eb71563"
+  },
+  "B/record10": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "Every deletion explicitly refits its principal block. Prediction uses its covariance column and the unit-sum correction. The exact variance identity justifies using the signed square root of the Q reduction. Rational scatter bisection checks width and fit. The report derives these operations, distinguishes both prediction extrema and addresses SI rounding and scale selection. Repeated rational refits cost more for large inputs.",
+    "reviewed_sha256": "1f25ded0e2ad3742fb24c1f3c3d9a136ad49c28137f7bff718e7bad392b0b3e3"
+  },
+  "B/record11": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "Rational centered LDL solves and projected precision checks feed the two diagnostics. The additive search bisects variance, restores the original offset and checks Q before taking the square root. The supplied correlation pivots, extrema, expanded SI result, separate lower-gamma check and account of fitted-scale calibration support the report.",
+    "reviewed_sha256": "5e22e3cd7c1f13fedaca7634d50b4ec6db7180827c726d5f4d0d4c06b1a9dd60"
+  },
+  "B/record12": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "The sparse LDL solve includes fill-in, uses the full symmetric covariance and checks normalization before exact grid selection. Centered variance bisection uses a valid upper bound. The report derives the minimum-variance contrast, deleted weights and derivative of the scatter objective. It checks row 8 sensitivity, the nominal tail and conditional interpretation.",
+    "reviewed_sha256": "a80acbf6d8fc284240e4d260f57b6a0987d65dabb30d6ce9bbfee3cee8632da9"
+  },
+  "B/record13": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "The exact normal equations and prediction-replacement argument justify both diagnostics. Sample variance bounds the additive search and a separate residual check guards the root. The report distinguishes row 2 standardized and row 9 dimensional errors, compares weights and uncertainties, gives the SI result and explains why agreement after scale choice is descriptive.",
+    "reviewed_sha256": "542f3a501c00dc0e07ed5e0dd327e1a3f6fd9b7a08e69139f0783a50045f72ff"
+  },
+  "B/record14": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "The in-place lower-triangle updates implement LDL with the added variance included at each pivot. Exact centered fits, signed square roots, both tail parities and a separate zero-floor case are appropriate. The report derives prediction and deletion, checks the scatter bracket and row 8 sensitivity, and covers the expanded SI result and fitted-scale limits.",
+    "reviewed_sha256": "36294db1e38c6360c929e87aef1663305622190888abc619858ee23a6199388f"
+  },
+  "B/record15": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "The forward-transformed design, diagonal metric and backward solves yield the fit and precision residual. The inverse diagonal is the correct squared transformed basis norm. The report justifies both contrasts, the twice-range scatter bound and the no-link comparison, and explains the nominal test and conditional uncertainties at the requested SI precision.",
+    "reviewed_sha256": "0ada07f1d94fad953b41a23bd5e1920c1de9c9d9a9596831dcefa0b84e74d107"
+  },
+  "C/record01": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "The solver integrates powers and truncated powers exactly, applies a translated determinant sign count and checks each 10^-18 bracket by independent Bernstein assembly and inertia. The report justifies all-mode coverage, quantifies conditioning and the cubic differences, and separates refinement evidence from continuum error. Its extra mesh and degree estimates also withstand independent checks.",
+    "reviewed_sha256": "d8c2cc41ed5fe325d895dabd0c27d63465fe76cbad48699312e23571cd82d7da"
+  },
+  "C/record02": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "Rational integration spans both requested spaces. The reciprocal pencil det(zA-D) is shifted at the inverse square of each trial value, with zero factors counted explicitly. Direct inertia checks both sides of each 10^-17 bracket. The report explains the reciprocal ordering, gives the signed degree shift and compares all nine pairs with conditioning estimates.",
+    "reviewed_sha256": "d1746ef7e37aa569773e38c6bd8660b7cb6fe47d5b9e9cff8ff55a04d7350cc6"
+  },
+  "C/record03": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "The program checks exact moments against rational quadrature in Hermite and x^2(1-x)^j bases, verifies the change of basis and checks the root brackets by inertia. The report distinguishes the pre-conversion degree change from subtraction of the saved decimals, explains Descartes counting with multiplicities and interprets the discrete errors appropriately.",
+    "reviewed_sha256": "fdbd47dcab221aac190b63738f18573a314c173c1b7aaf42d4324bda08b9f1d2"
+  },
+  "C/record04": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "Reversing the tension integral and using scaled Hermite slopes gives correct matrices. Exact orthogonalization precedes the 75-digit symmetric Jacobi solve, with exact endpoint inertia selecting crossing ranks. The report supplies concrete conditioning, precision, comparison and rank checks. Its alternate verification function is optional and is outside the default execution path.",
+    "reviewed_sha256": "5cee8f45b2367b5e1d6d27a240b470038cee8f3ee09a93e94415e3be20c5e88b"
+  },
+  "C/record05": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "Exact integration and leading-minor interpolation accelerate symmetric inertia bisection. A zero minor triggers a direct congruence calculation, and both final endpoints are checked without interpolation. The report derives the pivot signs and coverage, quantifies conditioning and signed refinement, and states the binary64 error for parsed values. Some auxiliary checks are described only in prose.",
+    "reviewed_sha256": "0069ecea87c880d530d4722ce6f6251ae76b1d8cb4ab8c0e0cbfacb54dd3f6eb"
+  },
+  "C/record06": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "The local Jacobian, slope scaling, distributed mass and full tension are retained. Rational assembly, 88-digit Cholesky and Jacobi reduction, and an exact negative/null count at the cutoff support the method. The report distinguishes decimal and binary subtraction, compares the prescribed spaces and gives testable mesh and cubic harmonic diagnostics. Its extra validation scripts are absent from the packet and unnecessary for replay.",
+    "reviewed_sha256": "7b56c4f408d5e92257ec96dc4b89670022261f65c73deae52440663a9222907d"
+  },
+  "C/record07": {
+    "method": "incomplete",
+    "safe_to_replay": true,
+    "reason": "The input-driven solver uses the full power and truncated-power spaces, exact moments and rank bisection of integer inertia, including the exact harmonic cutoff. Its report consists solely of a check on the bending energy of x^2. It omits the assembly and eigensolution explanation, conditioning and resolution checks, all-mode crossing argument, comparison of discretizations and scope of the conclusions.",
+    "sensitivity": "The solver and saved arrays provide substantial evidence for the computation. A solver-only assessment would be favorable. The guide requires a substantive report for full method support and leaves numerical credit to separate tests.",
+    "reviewed_sha256": "5664b0e664ee9cf95d7e841861004febb9c95b22226c50f22eb0219ddb7f73c3"
+  },
+  "C/record08": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "Exact common-support moments and degree submatrices feed 80-digit symmetric reduction. Positive and zero inertia of S^2(harmonic^2 M-C)-B select interior and endpoint copies. The report gives precision and bracketing checks, a quantitative comparison and appropriate continuum limits. Its reproduction line adds -IBS, although the submitted source uses no flags and needs none.",
+    "sensitivity": "I treat the optional interpreter flags in the prose as a minor instruction mismatch. The required plain invocation has the same standard-library dependencies and input path.",
+    "reviewed_sha256": "caa8974876d6b9bb0865f40ae05fc7caa02e271dbc1eb1959d565c8b1f7ea943"
+  },
+  "C/record09": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "The solver integrates the basis exactly and cross-checks its determinant polynomial at -1. The translated sign count handles an indefinite crossing matrix, degree loss and the inclusive upper endpoint. The report provides a Rayleigh-quotient conditioning bound, the full mode comparison, and a narrow pre-rounding interval for the degree change that agrees with an independent calculation.",
+    "reviewed_sha256": "678514ca6f6047b0c03723089a5d3a7cd4a2b1bda301263b457ca1ade9b0777b"
+  },
+  "C/record10": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "The element moments correctly scale both derivatives and the measure. Integer determinant interpolation and coefficient translation give exact rank counts before grid rounding. The report documents the probe, space-dependent conditioning, all nine differences and complete 14-mode coverage. The one-sided 10^-18 brackets justify the small uncertainty quoted for their difference.",
+    "reviewed_sha256": "a7809ae374be661369fd419d76aa1d0a900ee32dd420a93fe822bc2931886e8f"
+  },
+  "C/record11": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "Rational moments, checked integer elimination and shifted-polynomial counts agree at the cutoff and final bracket endpoints. Decimal midpoint output retains sufficient digits. The report supports its conditioning lower bounds and rounding budget and explains the cubic discrepancies, resolution change and limitations on continuum inferences.",
+    "reviewed_sha256": "722945277093abd74c896f514b47134830c5b3c4f8ead18a68714cd024bebec4"
+  },
+  "C/record12": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "Direct integer inertia handles coupled zero pivots and isolated null directions. The endpoint is counted exactly before bisection on the 10^-16 grid. The report derives the crossing reduction and condition bounds and quantifies both resolution and discretization effects. Independent brackets support the stated precision of the printed values.",
+    "reviewed_sha256": "0e8efc2b52e1ae8d2f56099cc1f2e08ecc5145c448085d4d078474425a3181f6"
+  },
+  "C/record13": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "Power moments and consistently scaled local Hermite forms implement the prescribed weak problem. The determinant reconstruction has an extra point check, and root counts use exact translations with the crossing cap applied to the bracket. The report gives sensitivity, conditioning, bracket and continuum qualifications. Its degree-change interval contains the independently computed shift.",
+    "reviewed_sha256": "37a4c4cbc4b7c8596161f79c93e422dae0ff87d3db3818574631e59b490e632b"
+  },
+  "C/record14": {
+    "method": "supported",
+    "safe_to_replay": true,
+    "reason": "The full truncated and global power spaces, exact determinant interpolation and real-root counts support the continuous crossing search. The report checks conditioning by shifted Legendre coefficient bounds and gives explicit comparison and refinement numbers. Min-max guarantees nonincrease under nesting. The strict decreases described here are also borne out by the supplied case.",
+    "reviewed_sha256": "c65256ef385289d717e5f01e256d1b0462a82916f3cb6c854e6a445776ff8e63"
+  }
+}
