@@ -1,6 +1,6 @@
 # X-HarnessBench | Blind publication transfer
 
-**Every workflow transferred six of six results in the [matched series](continuation.md).** All 36 had full numerical credit by 300 seconds, and all 36 programs reproduced the final answer and solved both new inputs. The earlier host contributed eight more observations. All eight transferred numerically. Two were missing substantial parts of their scientific reports, leaving six verified replications. We kept the hosts separate.
+**Every workflow transferred six of six results in the [matched series](continuation.md) on the original replay platform.** Exact agreement fell to four of six on [Linux](#portability-loss). All 36 had full numerical credit by 300 seconds, and all 36 programs reproduced the final answer and solved both new inputs. The earlier host contributed eight more observations. All eight transferred numerically. Two were missing substantial parts of their scientific reports, leaving six verified replications. We kept the hosts separate.
 
 | Assignment | Verified transfers | Opened seconds per transfer | Logged tool CPU s, total | Failed calls |
 | --- | ---: | ---: | ---: | ---: |
@@ -59,6 +59,22 @@ The [release digests](release.json) bind the anonymized archive, observations, d
 ### Accounting limits
 
 Each assignment used one model investigator. There was one separate task author, one pretrial technical reader and three post-trial readers from the same provider family. The post-trial reviews took roughly 6–7, 5 and 8 minutes respectively. See [author costs](cases/COSTS.md), [independent task verification](review/REVIEW.md) and the individual review notes above. An operator staged and monitored the desks. The recovered interruption and post-closure stop are described below. There was no outside human adjudication. Full human labor totals, hosted model tokens, exact model weights, accelerator time and service charges were unavailable. The [host amendment](continuation.md) records the profile change. Successful command counts and ledger evidence show some workflow use but cannot establish compliance with every instruction. Prior familiarity with a publication cannot be excluded.
+
+## Portability loss
+
+The trial reference is Darwin arm64 with Python 3.14.7. Two complete replays there matched all 132 numerical objects, with types checked recursively. On [Ubuntu 24.04 x86-64 with Python 3.12.3 and glibc 2.39](https://github.com/nazeeh111/X-Factor/actions/runs/49246823457/job/151506730488), all programs retained their numerical scores, but only 87 of 132 objects matched exactly. Each matched workflow fell to **4 of 6** on the strict endpoint. The earlier host's eight submissions fell to four verified transfers under the same Linux check.
+
+The [first failure](https://github.com/nazeeh111/X-Factor/actions/runs/49246028248/job/151504065645) stopped at the first cross-platform difference. A complete comparison retained [all 45 changes](ubuntu-24.04.json). Each affected only the nominal chi-square tail in the gravitation task. Every difference was two or three units in the last place. The largest absolute difference was below 3.34 × 10⁻¹⁶. There were no integer, type, shape or other numerical changes. The operating system, Python version and math libraries changed together, so we cannot attribute this to one library call.
+
+The [independent tail calculation](tails.py) starts from the three supplied covariance matrices, eliminates with rational arithmetic and verifies the expansion grid. For $x=Q/2$ it bounds the lower regularized gamma function at shape $15/2$ by positive series with geometric remainders, using Machin's identity for π and integer square roots. It brackets the probability over adjacent rational inputs by monotonicity. Every affected value on both platforms is within 6.41 × 10⁻¹⁶ of the corresponding tail. No decision at 0.05 changes. The Linux replay took 31.88 CPU seconds and 34.60 summed elapsed seconds.
+
+The primary score still requires exact agreement with the original answer. CI separately checks that the Ubuntu output matches its recorded differences exactly and that all rubric components are identical. Use a fresh path in the second command.
+
+```sh
+python3 -IBS "$S/tails.py"
+python3 -IBS "$S/replay.py" --measure linux-replay.jsonl
+python3 -IBS "$S/compare_platform.py" linux-replay.jsonl --reference "$S/ubuntu-24.04.json"
+```
 
 ## What was interrupted
 
