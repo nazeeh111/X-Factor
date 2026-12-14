@@ -195,6 +195,8 @@ jobs:
           tar --zstd -xf "$RUNNER_TEMP/$release" -C "$RUNNER_TEMP"
           python3 -IBS evaluation/frontiers/face-limits/replay.py --lean "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean"
   cube219:
+    needs: cube-review
+    if: needs.cube-review.outputs.cube219 != 'controls'
     runs-on: ubuntu-24.04
     timeout-minutes: 110
     steps:
@@ -223,6 +225,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     outputs:
+      cube219: ${{ steps.scope.outputs.cube219 }}
       cube220: ${{ steps.scope.outputs.cube220 }}
       cube221: ${{ steps.scope.outputs.cube221 }}
       cube223: ${{ steps.scope.outputs.cube223 }}
@@ -252,6 +255,14 @@ jobs:
           S=evaluation/frontiers/cube220
           (cd "$S" && sha256sum -c SHA256SUMS)
           python3 -IBS "$S/audit.py"
+          python3 -IBS "$S/replay.py" controls
+      - name: Check unequal-layer coverage, six-face orbits and boundary examples
+        if: steps.scope.outputs.cube219 == 'controls'
+        run: |
+          S=evaluation/frontiers/cube219
+          (cd "$S" && sha256sum -c SHA256SUMS)
+          python3 -IBS "$S/audit.py"
+          python3 -IBS "$S/roots.py"
           python3 -IBS "$S/replay.py" controls
       - name: Check independent faces, screens and crossing labels
         if: steps.scope.outputs.cube221 == 'controls'

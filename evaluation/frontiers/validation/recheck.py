@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
-from scope import ROOT, CHECKED, ORIGINAL, snapshots, groups
+from scope import ROOT, CHECKED, EQUAL, ORIGINAL, snapshots, groups
 
 
 def need(ok,message):
@@ -57,9 +57,31 @@ def workload(history, path, trees):
         print(run["commit"][:7],elapsed/1000,proofs/1000)
 
 
+def unequal(history):
+    rows=json.loads((HERE/"unequal.json").read_bytes())
+    for key in ("id","head_sha","run_id"):
+        need(len(rows)==len({r[key] for r in rows})==3,"Missing or repeated build")
+    total=0
+    for row in rows:
+        if history:
+            trees,_=snapshots(ROOT,row["head_sha"])
+            need(trees==CHECKED,"Different unequal-layer inputs")
+        step,=row["steps"]
+        need(row["name"]=="cube219" and step["name"]==
+             "Check the six-face orbits and rebuild the full unequal-layer search"
+             and step["conclusion"]==row["conclusion"]=="success","Unsuccessful replay")
+        def stamp(source, key):
+            return datetime.strptime(source[key],"%Y-%m-%dT%H:%M:%SZ")
+        start,end=stamp(step,"started_at"),stamp(step,"completed_at")
+        need(stamp(row,"started_at")<=start<end<=stamp(row,"completed_at")
+             and step["seconds"]==(end-start).total_seconds(),"Wrong interval")
+        total+=step["seconds"]
+    print("Three unequal-layer steps took",total,"seconds.")
+
+
 def controls():
     event="pull_request/synchronize"
-    names=("cube225","cube223","cube221","cube220")
+    names=("cube225","cube223","cube221","cube220","cube219")
     def expect(trees,dirty,kind,full):
         answer=groups(trees,dirty,kind)
         need(set(answer)==set(names) and {k for k in names if answer[k]}==set(full),"Wrong scope")
@@ -72,7 +94,7 @@ def controls():
     for trigger in ("push/","workflow_dispatch/","pull_request/opened","pull_request/reopened",
                     "pull_request/ready_for_review",""):
         expect(CHECKED,set(),trigger,names)
-    print("Twenty-two checks of changed trees, local edits and event boundaries passed.")
+    print("Twenty-five checks of changed trees, local edits and event boundaries passed.")
 
 
 def checkout():
@@ -110,9 +132,10 @@ def checkout():
 if __name__=="__main__":
     parser=ArgumentParser(description=__doc__)
     parser.add_argument("--history",action="store_true",
-                        help="also reconstruct six earlier Git trees in a full clone")
+                        help="also reconstruct the historical Git trees in a full clone")
     controls()
     checkout()
     history=parser.parse_args().history
     workload(history,"runs.json",ORIGINAL)
-    workload(history,"followup.json",CHECKED)
+    workload(history,"followup.json",EQUAL)
+    unequal(history)
