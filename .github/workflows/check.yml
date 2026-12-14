@@ -33,6 +33,13 @@ jobs:
         run: python3 -B -S evaluation/into-the-unknown/proposal/code/verify.py
       - name: Prove allocation bounds on all 16320 source products using exact arithmetic
         run: python3 -IBS evaluation/into-the-unknown/allocation-review/replay.py
+      - name: Verify minimum residual links, subset bounds and the live correction
+        run: |
+          S=evaluation/into-the-unknown/contacts
+          python3 -IBS "$S/check.py" --check
+          python3 -IBS "$S/subsets.py" > "$RUNNER_TEMP/subsets.json"
+          cmp "$S/subsets.json" "$RUNNER_TEMP/subsets.json"
+          python3 -IBS "$S/trace.py"
       - name: Test the publication-transfer desk on invented inputs
         run: |
           python3 -B -S evaluation/paper-transfer/controls.py

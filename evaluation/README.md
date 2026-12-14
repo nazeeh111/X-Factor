@@ -19,6 +19,7 @@ python3 -B -S evaluation/constructive-search/check_ceiling.py
 | Can we find the right prior evidence? | [The first 105 questions](recall/README.md) exercise scope and privacy. [64 further questions](recall/transfer/README.md) reveal a loss against lexical ranking. A [development revision](recall/ranking/README.md) recovered more complete sets at a higher output cost. |
 | How much does a checkpoint cost? | [Four writers on 64 archived checkpoints and a long chain](checkpoint-cost/README.md) test size, CPU, memory and interruption behavior. |
 | Does a host need the whole history again? | [Rebuild all 79 prompts from the design comparison](update-cost/README.md) and measure bytes, tokens and CPU. |
+| Can a small change reverse an engineering decision? | [Image residual assignments](into-the-unknown/contacts/README.md) test actual weights, minimum support and the effect of counting reflected frequencies on a capacity decision. |
 | Is selective reuse worth its cost? | [Paired correction replay](retest/README.md) compares selective checks, complete rechecks and a fresh reconstruction. |
 | What survives an interruption? | [X-HarnessBench version 1](replication/README.md) uses new investigators, changed scientific inputs and a separately registered fresh-start condition. |
 | Does the faster registration improve research? | [X-HarnessBench confirmation](confirmation/README.md) reruns all 36 submitted solvers. The second study reached saturation. |

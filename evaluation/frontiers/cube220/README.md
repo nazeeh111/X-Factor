@@ -18,6 +18,8 @@ The [catalogue](catalogue.log) generated 362,195 first masks at size 56 and 2,30
 
 These are measurements on a shared macOS host. The first two rows exclude compilation. Peak usage is recorded separately per command.
 
+A [Linux rerun](https://github.com/nazeeh111/X-Factor/actions/runs/49258172482/job/151545078285) regenerated the catalogue and reproduced the counts. The full join used 472.615 process CPU seconds. This was the same implementation on another platform. A separate [112-vertex calculation](../cube221/review/REVIEW.md) checks an earlier premise. The 111-vertex exclusion still needs a second implementation.
+
 ## Replay
 
 Use Python 3.10 or newer, GCC or Clang with C++17 and unsigned 128-bit support, and the undefined-behaviour sanitizer for the small controls. Run from this directory with permission to create temporary executables and a 123,155,400-byte catalogue. The wrapper verifies the source headers in the adjacent cube221 directory. Use the --base option if it is elsewhere.

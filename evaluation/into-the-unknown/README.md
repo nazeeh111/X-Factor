@@ -34,6 +34,10 @@ The [source calculation](allocation-review/exact-source.json) uses penalty 11/5,
 
 A [new dual bound derived in review](allocation-review/certificate.md) removes a block-diagonal term and optimizes a scalar. It cuts the maximum certified width for the same stored weights from 6.3980 × 10⁻⁶ to at most 3.36845 × 10⁻⁶. We also reproduced the reviewer's integer endpoints with a [standard-library driver](allocation-review/replay.py) using integer bisection in place of a floating-point first guess. This proof concerns one fixed allocation problem per frequency. The 16,320 bins include repeated trajectories and conjugate pairs.
 
+### Can the solver omit whole rows?
+
+A subsequent [support calculation](contacts/README.md) minimizes the number of extra assignments, keeping at least a third of each row at its owner. All earlier directed weights also satisfy this constraint. Of the 2,514 extra links in the earlier witnesses, 670 suffice for the same response bound, and no smaller count does. These sparse witnesses assign more total mass to other copies. The cost counts rank contributions at individual frequencies. No training or communication speedup follows.
+
 ### Does directing mass improve training?
 
 **The two unused draws split.** Seed 4703 gave a higher training loss and a lower fixed-work test loss than ordinary consensus. Seed 9281 gave the reverse. Neither test difference establishes a difference in the optimized coding loss. The primal and dual intervals overlapped on all five comparisons. Ordinary consensus used less CPU on every draw.
