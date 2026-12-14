@@ -16,6 +16,13 @@ def results(name, claims, question, note=None):
 
 
 class ReturnToMeasurement(TestCase):
+    def test_one_topic_does_not_fill_the_budget_with_intermediate_steps(self):
+        title = "Compute the residues."
+        claims = [f"Residue {n} equals {100+n}." for n in range(1, 17)]
+        self.assertEqual(results(title, claims, title), [16])
+        self.assertEqual(results(title, claims, "Compute residue 4.")[0], 4)
+        self.assertEqual(set(results(title, claims, "Compare residue 4 and residue 16.")[:2]), {4, 16})
+
     def test_written_count_selects_the_matching_reading(self):
         title = "Estimate mean calibration bias at station Lima."
         claims = [f"At station Lima with {n} sensors the bias was {n+1} K." for n in (8, 4, 6)]

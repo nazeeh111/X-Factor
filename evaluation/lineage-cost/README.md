@@ -42,6 +42,12 @@ python3 -IBS evaluation/lineage-cost/revised.py
 python3 -IBS evaluation/lineage-cost/revised.py --measure times.jsonl
 ```
 
+## A regression after the ranking change
+
+[Linux verification](https://github.com/nazeeh111/X-Factor/actions/runs/49258172482/job/151545078311) exposed a different failure after the [ranking experiments](../recall/ranking/README.md). A query with only one distinguishing word returned three consecutive steps from the same run. At length 16 these were 16, 15 and 14. This broke the single-result contract and wasted space on intervening steps. The [new test](../../tests/test_history_rank.py) exercises the generic query, a request for a precise index and a comparison. The reader reserves extra slots for explicit comparisons, distinct assumptions, corrections or a question with additional terms.
+
+After the repair the original test passed at 16, 256 and 1,200 and returned nothing after changing the seed. It still checks for exactly one lead when evidence is intact. The three earlier memory catalogues gave the same recommendations on all 169 queries as before this correction. The new [100-query test](../recall/continuity/protocol.md) uses its registered reader, pinned before the correction, so these older results cannot establish the effect on unseen queries.
+
 ## Replay
 
 Run the archived arithmetic, then measure against [the previous reader](https://github.com/nazeeh111/X-Factor/tree/cac95fbb55eb386bb0bf2b385c41cb7c3d5e7efe) in a full Git checkout. Use ordinary Python with its default recursion limit. A future runtime with a higher limit may invalidate the historical failure control.

@@ -186,6 +186,9 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
     note -= focus
     ask = (objective + " " + note_text).casefold()
     compare = re.search(r"\b(compare|both|versus|vs|all (?:two|three)|together)\b", ask)
+    # One subject word alone cannot distinguish intermediate steps in the
+    # same run. Keep the best one, plus distinct premises and corrections.
+    alternatives = compare or len(focus) + len(note) >= 2
     tags = dimensions(objective)
     failures = re.search(r"\b(fail\w*|reject\w*|withdr\w*|lost|why|wrong|violat\w*|recheck|"
                          r"discrepanc\w*|inconsistent|breakdown|break down)\b", ask)
@@ -448,7 +451,7 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
             if other is warning:
                 ranked.append(((key[0]*0.85, *score[1:]), str(path), other, []))
             elif other is not best and (different or (
-                    other["attempt"] != best["attempt"] and score[0] > 0
+                    alternatives and other["attempt"] != best["attempt"] and score[0] > 0
                     and score[0] >= key[0] * (1/3 if compare else .8))):
                 ranked.append(((score[0]*0.85, *score[1:]), str(path), other, []))
 
