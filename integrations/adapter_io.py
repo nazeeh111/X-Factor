@@ -136,17 +136,26 @@ def managed_command(argv, *, cwd, env, stderr, deadline, timeout):
             reap(child)
 
 
-def exchange(argv, payload, *, cwd, env, timeout, limit, stderr=None):
+def exchange(argv, payload, *, cwd, env, timeout, limit, stderr=None, cancel_marker=None):
+    """Return None on cancellation, after closing the owner's pipe to stop the group."""
     deadline = time.monotonic() + timeout
     head = bytearray()
     received = sent = 0
     drain_deadline = None
+    check_at = 0.
+    if cancel_marker is not None and cancel_marker.is_file():
+        return None
     with managed_command(argv, cwd=cwd, env=env, stderr=stderr, deadline=deadline, timeout=timeout) as child:
         with selectors.DefaultSelector() as streams:
             streams.register(child.stdout, selectors.EVENT_READ)
             streams.register(child.stdin, selectors.EVENT_WRITE)
             while True:
                 now = time.monotonic()
+                if cancel_marker is not None and now >= check_at:
+                    if cancel_marker.is_file():
+                        return None
+                    # Bound filesystem work even when a model streams large output.
+                    check_at = now + .05
                 if drain_deadline is None:
                     if now >= deadline:
                         raise subprocess.TimeoutExpired(argv, timeout)

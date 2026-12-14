@@ -163,8 +163,12 @@ def invoke(state, role, packet, argv=None, *, operation_id=None, cancel_marker=N
         data, size = received
         proc = subprocess.CompletedProcess(argv, 0)
     else:
-        proc, data, size = adapter_io.exchange(argv, payload, cwd=cwd, env=env,
-                                               timeout=cfg.get("timeout", 60), limit=LIMIT + 1)
+        received = adapter_io.exchange(argv, payload, cwd=cwd, env=env,
+                                       timeout=cfg.get("timeout", 60), limit=LIMIT + 1,
+                                       cancel_marker=cancel_marker if role == "model" else None)
+        if received is None:
+            return None
+        proc, data, size = received
     if role != "model":
         if role == "capability" and proc.returncode:
             try:

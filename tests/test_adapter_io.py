@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 
 from integrations.adapter_io import exchange
@@ -29,6 +30,21 @@ class AdapterIO(unittest.TestCase):
         result, output, size = exchange([sys.executable, "-c", program], b"z" * 2**20, cwd=Path.cwd(),
                                         env=None, timeout=5, limit=20)
         self.assertEqual((result.returncode, json.loads(output), size), (0, {}, 3))
+
+    def test_cancellation_before_launch_and_during_stdout_drain(self):
+        with tempfile.TemporaryDirectory() as folder:
+            marker = Path(folder) / "cancel"
+            marker.touch()
+            options = dict(cwd=folder, env=None, timeout=5, limit=8, cancel_marker=marker)
+            # No process should start when a cancellation is already pending.
+            self.assertIsNone(exchange(["./absent"], b"", **options))
+            marker.unlink()
+            program = ("import sys,time\n"
+                       "open('cancel','w').close()\n"
+                       "for _ in range(500):\n"
+                       "    print('x'*1024,flush=True); time.sleep(.01)\n")
+            self.assertIsNone(exchange([sys.executable, "-c", program], b"", **options))
+            self.assertTrue(marker.exists())
 
     def test_timeout_remains_bounded_when_stdout_is_closed(self):
         with self.assertRaises(subprocess.TimeoutExpired):

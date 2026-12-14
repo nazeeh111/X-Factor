@@ -226,6 +226,30 @@ class PromptModel(unittest.TestCase):
         self.resume()
         self.assertEqual(self.state()["history"][0]["response"]["request_id"], pending)
 
+    def test_cancel_stops_the_model_group_without_waiting_for_a_reply(self):
+        (self.cwd / "pause").touch()
+        with subprocess.Popen(self.start + self.model, cwd=self.cwd, start_new_session=True,
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE) as proc:
+            try:
+                deadline = time.monotonic() + 8
+                while not (self.cwd / "started").exists() and time.monotonic() < deadline:
+                    time.sleep(.02)
+                self.assertTrue((self.cwd / "started").exists())
+                request = self.state()["pending"]["request_id"]
+                receipt = self.cli([sys.executable, str(ROOT / "research"), "--cancel", str(self.run)])
+                self.assertIn(receipt["status"], ("cancellation_requested", "cancelled"))
+                stdout, stderr = proc.communicate(timeout=4)
+                self.assertEqual(proc.returncode, 0, stderr)
+                self.assertEqual(json.loads(stdout)["status"], "cancelled")
+            finally:
+                if proc.poll() is None:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                    proc.communicate(timeout=5)
+        self.assert_worker_stopped("model")
+        self.assertEqual(self.state()["pending"]["request_id"], request)
+        self.assertEqual(self.state()["history"], [])
+        self.assertEqual(self.resume()["status"], "cancelled")
+
     def test_interrupt_keeps_original_request_pending(self):
         marker = self.cwd / "pause"
         marker.touch()
