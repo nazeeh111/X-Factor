@@ -2,7 +2,7 @@
 import json
 import re
 from bisect import bisect_left
-from collections import Counter
+from collections import Counter, defaultdict
 from math import log1p
 
 from integrations import lineage, observations, user_context
@@ -173,6 +173,76 @@ def locator(lead):
     return lead["record"], lead["attempt"]
 
 
+def distinguish(ranked, details, words, phrases, compare):
+    """Match repeated settings such as site and season in a series of measurements."""
+    if len(ranked) < 2 or any(row[2].get("affected_attempts") for row in ranked):
+        return ranked
+
+    # Infer alternatives from repeated phrases near the first finding. Two values
+    # can describe the same record, in which case they need not be alternatives.
+    first = details[locator(ranked[0][2])][1]
+    contexts, records = defaultdict(Counter), defaultdict(set)
+    for key, (_, terms, pairs, *_) in details.items():
+        if 3 * len(first & terms) < max(len(first), len(terms)):
+            continue
+        for word in terms:
+            records[word].add(key)
+        for left, right in pairs:
+            contexts["before", right][left] += 1
+            contexts["after", left][right] += 1
+
+    required, alternatives = set(), set()
+    for (position, neighbor), counts in contexts.items():
+        if neighbor.isdecimal() or len(counts) < 2:
+            continue
+        numbers = set()
+        for word in words & counts.keys():
+            if counts[word] < 2:
+                continue
+            if word.isdecimal():
+                # Keep the unit. An isolated number can be part of an answer.
+                if (position == "before" and (word, neighbor) in phrases
+                        and any(w != word and w.isdecimal() for w in counts)):
+                    numbers.add(word)
+                continue
+            for other, count in counts.items():
+                if count >= 2 and not other.isdecimal() and records[word].isdisjoint(records[other]):
+                    required.add(word)
+                    if other in words:
+                        alternatives.add(word)
+        if len(numbers) > 1:
+            alternatives.add(neighbor)
+        else:
+            required.update((n, neighbor) for n in numbers)
+    required -= alternatives
+    if not required and not alternatives:
+        return ranked
+
+    def match(row):
+        _, direct, adjacent, _, _, retired, _ = details[locator(row[2])]
+        return (direct & words) | (adjacent & phrases) | retired
+
+    def hits(row):
+        return len(match(row) & required)
+
+    best = max(map(hits, ranked))
+    multiple = bool(compare or alternatives)
+    if best < len(required) and not multiple:
+        return []
+    if best:
+        ranked = [r for r in ranked if hits(r) >= best - int(multiple)]
+    # Comparisons can name several settings from a single run. Use the three
+    # available places to cover different parts of the question.
+    if compare and len(required | alternatives) >= 2:
+        seen = set()
+        for i in range(min(len(ranked), 3)):
+            j = max(range(i, len(ranked)),
+                    key=lambda k: ranked[k][0][0] + hits(ranked[k]) + len(match(ranked[k]) - seen))
+            ranked.insert(i, ranked.pop(j))
+            seen.update(match(ranked[i]))
+    return ranked
+
+
 def related_findings(peers, objective, supplementary=None, attempt_receipt=None, *, context_note=None, legacy_labels=False):
     query = terms(re.sub(r"['’]s\b", "", objective.casefold()))
     if not query:
@@ -185,13 +255,14 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
     note, note_pairs = focus_terms(note_text)
     note -= focus
     ask = (objective + " " + note_text).casefold()
-    compare = re.search(r"\b(compare|both|versus|vs|all (?:two|three)|together)\b", ask)
+    compare = re.search(r"\b(compare|both|versus|vs|all (?:two|three)|together|rank|combine[ds]?|"
+                        r"total|pool|apart|add|by how much|differ(?:s|ences?)?|altogether|more|fewer)\b", ask)
     # One subject word alone cannot distinguish intermediate steps in the
     # same run. Keep the best one, plus distinct premises and corrections.
     alternatives = compare or len(focus) + len(note) >= 2
     tags = dimensions(objective)
     failures = re.search(r"\b(fail\w*|reject\w*|withdr\w*|lost|why|wrong|violat\w*|recheck|"
-                         r"discrepanc\w*|inconsistent|breakdown|break down)\b", ask)
+                         r"problem with|mistake\w*|discrepanc\w*|inconsistent|breakdown|break down)\b", ask)
     # Retain only query terms shared with a withdrawn statement, never the answer.
     retired_relevance = {}
     group_match = {}
@@ -272,11 +343,12 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
                     note_match = note_terms & finding_terms
                     ordinary = len(shared - DIAGNOSTIC_GENERIC) >= 2
                     anchored = len(shared_objective - DIAGNOSTIC_GENERIC) >= 2
-                    # A named count can disambiguate a failed calculation whose
-                    # description repeats its entire subject. Keep the receipt check.
-                    labelled = (failures and anchored and ordinary
-                                and any(w.isdecimal() for w, _ in pairs & focus_terms(finding)[1]))
-                    if ((not labelled and not query & anchors and not (anchored and len(note_match) >= 2))
+                    # Distinguish close variants by a named count or a separate
+                    # detail from the failure, even if the subject is repeated.
+                    specific = (failures and ordinary and
+                                ((anchored and shared - subject - DIAGNOSTIC_GENERIC)
+                                 or any(w.isdecimal() for w, _ in pairs & focus_terms(finding)[1])))
+                    if ((not specific and not query & anchors and not (anchored and len(note_match) >= 2))
                             or (not ordinary and len(note_match) < 2)):
                         continue
                     try:
@@ -453,7 +525,7 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
             elif other is not best and (different or (
                     alternatives and other["attempt"] != best["attempt"] and score[0] > 0
                     and score[0] >= key[0] * (1/3 if compare else .8))):
-                ranked.append(((score[0]*0.85, *score[1:]), str(path), other, []))
+                ranked.append(((score[0] * (1 if compare else .85), *score[1:]), str(path), other, []))
 
     def evidence_order(row):
         # Filenames and creation order are arbitrary after a project move.
@@ -461,6 +533,15 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
         return rank, lead["prior_claim"], lead["objective"], path
 
     ranked.sort(key=evidence_order, reverse=True)
+    if not failures:
+        if context_note and not any(row[2].get("context_note") for row in ranked):
+            note, note_pairs = set(), set()
+        # A threshold tests an answer. It need not be the measured value.
+        settings = pairs | note_pairs
+        for limit in re.findall(r"(?:[<>≤≥]=?|\b(?:above|below|exceed\w*|than|at most|at least)\b)"
+                                r"\s*[+-]?\s*(\w+(?:\.\d+)?(?:-|\s+)\w+)", ask):
+            settings -= focus_terms(limit)[1]
+        ranked = distinguish(ranked, details, focus | note, settings, compare)
     leads = []
     distinct = set()
     for _, _, lead, _ in ranked:
