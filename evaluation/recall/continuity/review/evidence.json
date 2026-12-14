@@ -1,0 +1,986 @@
+[
+  {
+    "attempts": [
+      {
+        "certificate": 3,
+        "check": {
+          "assumptions": {
+            "phrasing": "The singer runs across all written line breaks."
+          },
+          "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+          "status": "conditional",
+          "verified_claim": "Neri verse, 5 lines, linked lines, particle ri. A vowel follows in 3 of 8 contexts with a successor, an exact proportion of 3/8."
+        },
+        "id": "qc1j1sdn7j11"
+      },
+      {
+        "certificate": 6,
+        "check": {
+          "assumptions": {
+            "phrasing": "The singer runs across all written line breaks."
+          },
+          "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+          "status": "conditional",
+          "verified_claim": "Luma refrain, 4 lines, linked lines, particle ra. A vowel follows in 6 of 8 contexts with a successor, an exact proportion of 3/4."
+        },
+        "id": "j49r63qmbv3c"
+      },
+      {
+        "certificate": 5,
+        "check": {
+          "assumptions": {
+            "phrasing": "The singer runs across all written line breaks."
+          },
+          "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+          "status": "conditional",
+          "verified_claim": "Neri refrain, 4 lines, linked lines, particle ra. A vowel follows in 5 of 8 contexts with a successor, an exact proportion of 5/8."
+        },
+        "id": "en2x2ld7gb88",
+        "updated": {
+          "detail": "The opening word on line four regained its initial consonant in the transcription. Neri refrain, 4 lines, linked lines, particle ra. The submitted vowel count fails a scan of the immediate successors in each phrase. All five vowels count, including u.",
+          "status": "unresolved"
+        }
+      },
+      {
+        "certificate": 7,
+        "check": {
+          "assumptions": {
+            "phrasing": "The singer runs across all written line breaks."
+          },
+          "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+          "status": "conditional",
+          "verified_claim": "Luma verse, 5 lines, linked lines, particle ri. A vowel follows in 7 of 9 contexts with a successor, an exact proportion of 7/9."
+        },
+        "id": "vph4gc8w5h1x"
+      }
+    ],
+    "domain": "linguistics",
+    "id": "bq2957soeocz",
+    "objective": "Measure the following onset after the Luma and Neri particles when a singer links consecutive lines.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": 112,
+        "check": {
+          "detail": "Grouped 112 labelled placements by their least images, testing the gap across the join too.",
+          "status": "partial",
+          "verified_claim": "Reed stencil, 3 punches in 12 slots, at least one blank per circular gap, all rotations with flips gives 7 distinct patterns."
+        },
+        "id": "mhufwnkblcgq"
+      },
+      {
+        "certificate": 294,
+        "check": {
+          "assumptions": {
+            "mount": "The drawing permits even-slot rotations with flips."
+          },
+          "detail": "Grouped 294 labelled placements by their least images, testing the gap across the join too.",
+          "status": "conditional",
+          "verified_claim": "Willow stencil, 4 punches in 14 slots, at least one blank per circular gap, even-slot rotations with flips gives 28 distinct patterns."
+        },
+        "id": "wjdeu5ziaecj"
+      },
+      {
+        "certificate": 105,
+        "check": {
+          "detail": "Grouped 105 labelled placements by their least images, testing the gap across the join too.",
+          "status": "partial",
+          "verified_claim": "Reed stencil, 4 punches in 12 slots, at least one blank per circular gap, even-slot rotations with flips gives 14 distinct patterns."
+        },
+        "id": "j21syhbrj4px"
+      },
+      {
+        "certificate": 450,
+        "check": {
+          "detail": "Grouped 450 labelled placements by their least images, testing the gap across the join too.",
+          "status": "partial",
+          "verified_claim": "Willow stencil, 4 punches in 15 slots, at least one blank per circular gap, all rotations with flips gives 20 distinct patterns."
+        },
+        "id": "hq0webnltbha",
+        "updated": {
+          "detail": "The spacer drawing now requires two blank slots across every gap, including the join. Willow stencil, 4 punches in 15 slots, at least two blanks per circular gap, all rotations with flips. The proposed labelled count fails the cyclic spacing test, including the gap across the join.",
+          "status": "unresolved"
+        }
+      }
+    ],
+    "domain": "mathematics",
+    "id": "syr35l92yud9",
+    "objective": "Enumerate reversible Reed and Willow stencils for the two mounting systems, checking the spacer requirements.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": 4,
+        "check": {
+          "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+          "status": "partial",
+          "verified_claim": "Luma refrain, 4 lines, separate lines, particle ra. A vowel follows in 4 of 7 contexts with a successor, an exact proportion of 4/7."
+        },
+        "id": "dangu7ser74w"
+      },
+      {
+        "certificate": 3,
+        "check": {
+          "detail": "Luma refrain, 4 lines, separate lines, particle ri. The submitted vowel count fails a scan of the immediate successors in each phrase. All five vowels count, including u.",
+          "status": "unresolved"
+        },
+        "id": "hcdd986yprdf"
+      },
+      {
+        "certificate": 4,
+        "check": {
+          "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+          "status": "partial",
+          "verified_claim": "Neri verse, 5 lines, separate lines, particle ra. A vowel follows in 4 of 8 contexts with a successor, an exact proportion of 1/2."
+        },
+        "id": "phjll5ui785u"
+      },
+      {
+        "certificate": 3,
+        "check": {
+          "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+          "status": "partial",
+          "verified_claim": "Neri refrain, 4 lines, separate lines, particle ra. A vowel follows in 3 of 7 contexts with a successor, an exact proportion of 3/7."
+        },
+        "id": "dfyl5laewn5f"
+      }
+    ],
+    "domain": "linguistics",
+    "id": "gnk2oknna7yi",
+    "objective": "Estimate how often ra and ri precede a vowel in the Luma and Neri song transcriptions. Treat written lines as separate phrases.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": 5,
+        "check": {
+          "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+          "status": "partial",
+          "verified_claim": "Luma verse, 5 lines, separate lines, particle ra. A vowel follows in 5 of 9 contexts with a successor, an exact proportion of 5/9."
+        },
+        "id": "ke9fe6gtitkp",
+        "updated": {
+          "detail": "The first two short fragments belong to one line after collation. Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+          "status": "partial",
+          "verified_claim": "Luma verse, 4 lines, separate lines, particle ra. A vowel follows in 5 of 10 contexts with a successor, an exact proportion of 1/2."
+        }
+      },
+      {
+        "certificate": 5,
+        "check": {
+          "assumptions": {
+            "phrasing": "The singer runs across all written line breaks."
+          },
+          "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+          "status": "conditional",
+          "verified_claim": "Neri verse, 5 lines, linked lines, particle ra. A vowel follows in 5 of 9 contexts with a successor, an exact proportion of 5/9."
+        },
+        "id": "xiaa5n32bwn3"
+      },
+      {
+        "certificate": 6,
+        "check": {
+          "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+          "status": "partial",
+          "verified_claim": "Neri refrain, 4 lines, separate lines, particle ri. A vowel follows in 6 of 7 contexts with a successor, an exact proportion of 6/7."
+        },
+        "id": "dzixvdx0hg0k"
+      },
+      {
+        "certificate": 4,
+        "check": {
+          "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+          "status": "partial",
+          "verified_claim": "Luma verse, 5 lines, separate lines, particle ri. A vowel follows in 4 of 8 contexts with a successor, an exact proportion of 1/2."
+        },
+        "id": "l05ctfdxdmvz"
+      }
+    ],
+    "domain": "linguistics",
+    "id": "l6jsbvlqcg6g",
+    "objective": "Revisit phrase boundaries in Luma and Neri verses. Keep the song sections and particles separate.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": 222,
+        "check": {
+          "detail": "Closed the 5-corner outline at 111 grid squares and subtracted 6 squares of pond before scaling.",
+          "status": "partial",
+          "verified_claim": "Fen west flat, neap tide at low water, measured grid of 20 m. Excluding the pond leaves 21/5 hectares exposed."
+        },
+        "id": "qxdyz9q19zwj"
+      },
+      {
+        "certificate": 202,
+        "check": {
+          "detail": "Mere west flat, neap tide at low water, measured grid of 25 m. The proposed doubled area disagrees with the signed edge sum for all 6 corners, before pond subtraction.",
+          "status": "unresolved"
+        },
+        "id": "xjrirq4txiae"
+      },
+      {
+        "certificate": 177,
+        "check": {
+          "assumptions": {
+            "scale": "The survey interval is 20 m on both axes."
+          },
+          "detail": "Closed the 5-corner outline at 177/2 grid squares and subtracted 6 squares of pond before scaling.",
+          "status": "conditional",
+          "verified_claim": "Mere east flat, neap tide at high water, inferred grid of 20 m. Excluding the pond leaves 33/10 hectares exposed."
+        },
+        "id": "mlajhb8kapl1"
+      },
+      {
+        "certificate": 193,
+        "check": {
+          "assumptions": {
+            "scale": "The survey interval is 20 m on both axes."
+          },
+          "detail": "Closed the 5-corner outline at 193/2 grid squares and subtracted 6 squares of pond before scaling.",
+          "status": "conditional",
+          "verified_claim": "Fen west flat, neap tide at high water, inferred grid of 20 m. Excluding the pond leaves 181/50 hectares exposed."
+        },
+        "id": "i75mnay2uozm",
+        "updated": {
+          "detail": "The north corner was plotted one grid interval too far inland. Fen west flat, neap tide at high water, inferred grid of 20 m. The proposed doubled area disagrees with the signed edge sum for all 5 corners, before pond subtraction.",
+          "status": "unresolved"
+        }
+      }
+    ],
+    "domain": "geography",
+    "id": "e9h9g5ny9xps",
+    "objective": "Measure Fen and Mere at neap tides. Keep high water and low water separate on the gridded plans.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": 30,
+        "check": {
+          "assumptions": {
+            "timing": "Each cart leaves before the next delivery is unloaded in its cycle."
+          },
+          "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+          "status": "conditional",
+          "verified_claim": "Sable night, 8 cycles, collection first, 4 tiles per bay. Starting empty, a peak of 30 tiles requires a minimum of 8 rack bays."
+        },
+        "id": "bob1ptaoyoj0"
+      },
+      {
+        "certificate": 21,
+        "check": {
+          "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+          "status": "partial",
+          "verified_claim": "Finch evening, 8 cycles, delivery first, 4 tiles per bay. Starting empty, a peak of 21 tiles requires a minimum of 6 rack bays."
+        },
+        "id": "ftxf6qgswymm"
+      },
+      {
+        "certificate": 15,
+        "check": {
+          "assumptions": {
+            "timing": "Each cart leaves before the next delivery is unloaded in its cycle."
+          },
+          "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+          "status": "conditional",
+          "verified_claim": "Sable morning, 8 cycles, collection first, 5 tiles per bay. Starting empty, a peak of 15 tiles requires a minimum of 3 rack bays."
+        },
+        "id": "g259y75esqqh"
+      }
+    ],
+    "domain": "engineering",
+    "id": "mqmigr6i0ocz",
+    "objective": "Check the tile rack count for the alternate cart schedule at Finch and Sable, starting each shift empty.",
+    "share": false
+  },
+  {
+    "attempts": [
+      {
+        "certificate": 18,
+        "check": {
+          "detail": "Finch night, 8 cycles, delivery first, 6 tiles per bay. The peak inventory disagrees with the unloading counts. Check stock just after every delivery, before any later collection.",
+          "status": "unresolved"
+        },
+        "id": "xn35mbgzeons"
+      },
+      {
+        "certificate": 30,
+        "check": {
+          "assumptions": {
+            "timing": "Each cart leaves before the next delivery is unloaded in its cycle."
+          },
+          "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+          "status": "conditional",
+          "verified_claim": "Finch night, 8 cycles, collection first, 6 tiles per bay. Starting empty, a peak of 30 tiles requires a minimum of 5 rack bays."
+        },
+        "id": "o8et4xmhzz2h"
+      },
+      {
+        "certificate": 30,
+        "check": {
+          "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+          "status": "partial",
+          "verified_claim": "Sable night, 8 cycles, delivery first, 6 tiles per bay. Starting empty, a peak of 30 tiles requires a minimum of 5 rack bays."
+        },
+        "id": "dxz9jgngoyxb",
+        "updated": {
+          "detail": "The spacer insert reduces usable capacity per bay. Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+          "status": "partial",
+          "verified_claim": "Sable night, 8 cycles, delivery first, 4 tiles per bay. Starting empty, a peak of 30 tiles requires a minimum of 8 rack bays."
+        }
+      },
+      {
+        "certificate": 24,
+        "check": {
+          "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+          "status": "partial",
+          "verified_claim": "Sable evening, 6 cycles, delivery first, 5 tiles per bay. Starting empty, a peak of 24 tiles requires a minimum of 5 rack bays."
+        },
+        "id": "wy70q5acrd5v"
+      }
+    ],
+    "domain": "engineering",
+    "id": "sd71t3i17aoh",
+    "objective": "Check peak tile storage on the late shifts at Finch and Sable, with the rack inserts fitted for each test.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": 140,
+        "check": {
+          "detail": "Grouped 140 labelled placements by their least images, testing the gap across the join too.",
+          "status": "partial",
+          "verified_claim": "Willow stencil, 4 punches in 16 slots, at least two blanks per circular gap, all rotations with flips gives 8 distinct patterns."
+        },
+        "id": "rvmn8rlbi9yq"
+      },
+      {
+        "certificate": 196,
+        "check": {
+          "assumptions": {
+            "mount": "The drawing permits even-slot rotations with flips."
+          },
+          "detail": "Grouped 196 labelled placements by their least images, testing the gap across the join too.",
+          "status": "conditional",
+          "verified_claim": "Reed stencil, 5 punches in 14 slots, at least one blank per circular gap, even-slot rotations with flips gives 20 distinct patterns."
+        },
+        "id": "wa5wuqll0cbs"
+      },
+      {
+        "certificate": 50,
+        "check": {
+          "detail": "Grouped 50 labelled placements by their least images, testing the gap across the join too.",
+          "status": "partial",
+          "verified_claim": "Willow stencil, 3 punches in 10 slots, at least one blank per circular gap, even-slot rotations with flips gives 8 distinct patterns."
+        },
+        "id": "eeow3ajxpmr2"
+      }
+    ],
+    "domain": "mathematics",
+    "id": "amb7ba2oanzu",
+    "objective": "Count the reversible tracings in the second Reed and Willow order, keeping each mounting specification separate.",
+    "share": false
+  },
+  {
+    "attempts": [
+      {
+        "certificate": 20,
+        "check": {
+          "assumptions": {
+            "timing": "Each cart leaves before the next delivery is unloaded in its cycle."
+          },
+          "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+          "status": "conditional",
+          "verified_claim": "Sable morning, 6 cycles, collection first, 5 tiles per bay. Starting empty, a peak of 20 tiles requires a minimum of 4 rack bays."
+        },
+        "id": "eqetsbc9m9z3"
+      },
+      {
+        "certificate": 20,
+        "check": {
+          "assumptions": {
+            "timing": "Each cart leaves before the next delivery is unloaded in its cycle."
+          },
+          "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+          "status": "conditional",
+          "verified_claim": "Finch morning, 6 cycles, collection first, 4 tiles per bay. Starting empty, a peak of 20 tiles requires a minimum of 5 rack bays."
+        },
+        "id": "f9b7u2s3c7uy",
+        "updated": {
+          "detail": "The fourth delivery was undercounted in the cart log. Finch morning, 6 cycles, collection first, 4 tiles per bay. The peak inventory disagrees with the unloading counts. Check stock just after every delivery, before any later collection.",
+          "status": "unresolved"
+        }
+      },
+      {
+        "certificate": 15,
+        "check": {
+          "assumptions": {
+            "timing": "Each cart leaves before the next delivery is unloaded in its cycle."
+          },
+          "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+          "status": "conditional",
+          "verified_claim": "Finch evening, 6 cycles, collection first, 4 tiles per bay. Starting empty, a peak of 15 tiles requires a minimum of 4 rack bays."
+        },
+        "id": "sfvp8dt1nk87"
+      },
+      {
+        "certificate": 20,
+        "check": {
+          "assumptions": {
+            "timing": "Each cart leaves before the next delivery is unloaded in its cycle."
+          },
+          "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+          "status": "conditional",
+          "verified_claim": "Sable evening, 6 cycles, collection first, 5 tiles per bay. Starting empty, a peak of 20 tiles requires a minimum of 4 rack bays."
+        },
+        "id": "uzmaqaoqf8f3"
+      }
+    ],
+    "domain": "engineering",
+    "id": "ih7nwv5fq0ft",
+    "objective": "Work out how many rack bays Finch and Sable need on shifts with a collection before unloading. Allow for missed cart capacity.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": 264,
+        "check": {
+          "detail": "Closed the 6-corner outline at 132 grid squares and subtracted 6 squares of pond before scaling.",
+          "status": "partial",
+          "verified_claim": "Fen west flat, spring tide at low water, measured grid of 20 m. Excluding the pond leaves 126/25 hectares exposed."
+        },
+        "id": "d01frrhwc2ce"
+      },
+      {
+        "certificate": 170,
+        "check": {
+          "detail": "Closed the 5-corner outline at 85 grid squares and subtracted 6 squares of pond before scaling.",
+          "status": "partial",
+          "verified_claim": "Fen west flat, spring tide at high water, measured grid of 20 m. Excluding the pond leaves 79/25 hectares exposed."
+        },
+        "id": "fxesrc2368pp"
+      },
+      {
+        "certificate": 277,
+        "check": {
+          "assumptions": {
+            "scale": "The survey interval is 25 m on both axes."
+          },
+          "detail": "Closed the 6-corner outline at 277/2 grid squares and subtracted 9 squares of pond before scaling.",
+          "status": "conditional",
+          "verified_claim": "Mere west flat, spring tide at low water, inferred grid of 25 m. Excluding the pond leaves 259/32 hectares exposed."
+        },
+        "id": "gmgtxcnddz6m"
+      },
+      {
+        "certificate": 167,
+        "check": {
+          "detail": "Closed the 5-corner outline at 167/2 grid squares and subtracted 4 squares of pond before scaling.",
+          "status": "partial",
+          "verified_claim": "Mere west flat, spring tide at high water, measured grid of 25 m. Excluding the pond leaves 159/32 hectares exposed."
+        },
+        "id": "pryqyn99rhwo"
+      }
+    ],
+    "domain": "geography",
+    "id": "bzhv6p40ch2q",
+    "objective": "Reconstruct exposed flat areas on the Fen and Mere charts from spring surveys. Distinguish the coast outline from the pond.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": 105,
+        "check": {
+          "detail": "Grouped 105 labelled placements by their least images, testing the gap across the join too.",
+          "status": "partial",
+          "verified_claim": "Willow stencil, 4 punches in 12 slots, at least one blank per circular gap, all rotations with flips gives 8 distinct patterns."
+        },
+        "id": "wt0wztgpj377"
+      },
+      {
+        "certificate": 294,
+        "check": {
+          "detail": "Grouped 294 labelled placements by their least images, testing the gap across the join too.",
+          "status": "partial",
+          "verified_claim": "Willow stencil, 4 punches in 14 slots, at least one blank per circular gap, even-slot rotations without flips gives 42 distinct patterns."
+        },
+        "id": "uaoj7bjkqn6y"
+      },
+      {
+        "certificate": 98,
+        "check": {
+          "assumptions": {
+            "mount": "The drawing permits even-slot rotations without flips."
+          },
+          "detail": "Grouped 98 labelled placements by their least images, testing the gap across the join too.",
+          "status": "conditional",
+          "verified_claim": "Reed stencil, 3 punches in 14 slots, at least two blanks per circular gap, even-slot rotations without flips gives 14 distinct patterns."
+        },
+        "id": "oh8xy3ky5j5w"
+      },
+      {
+        "certificate": 140,
+        "check": {
+          "detail": "Grouped 140 labelled placements by their least images, testing the gap across the join too.",
+          "status": "partial",
+          "verified_claim": "Reed stencil, 4 punches in 16 slots, at least two blanks per circular gap, all rotations without flips gives 10 distinct patterns."
+        },
+        "id": "i1o2w857nzt3"
+      }
+    ],
+    "domain": "mathematics",
+    "id": "zsa8dxt6t7la",
+    "objective": "Count punch designs in the Willow and Reed collection. Separate the even-step index from a freely turning holder.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": 449,
+        "check": {
+          "detail": "Total path 200 cm over 449 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+          "status": "partial",
+          "verified_claim": "Cove flume, 30 mm depth, 40 cm reach, 5 direct envelope transits at 120 frames/s. The pooled travel speed is 24000/449 cm/s."
+        },
+        "id": "mfguyucihemm"
+      },
+      {
+        "certificate": 512,
+        "check": {
+          "assumptions": {
+            "reflection": "One return path covers twice the reach with no end delay."
+          },
+          "detail": "Total path 240 cm over 512 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+          "status": "conditional",
+          "verified_claim": "Spit flume, 25 mm depth, 40 cm reach, 3 echo envelope transits at 100 frames/s. The pooled travel speed is 375/8 cm/s."
+        },
+        "id": "jdjun1zj9csp"
+      },
+      {
+        "certificate": 503,
+        "check": {
+          "assumptions": {
+            "phase": "The marked crest keeps its identity between timing marks.",
+            "reflection": "One return path covers twice the reach with no end delay."
+          },
+          "detail": "Total path 240 cm over 503 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+          "status": "conditional",
+          "verified_claim": "Spit flume, 30 mm depth, 40 cm reach, 3 echo crest transits at 120 frames/s. The pooled travel speed is 28800/503 cm/s."
+        },
+        "id": "x6bwh0a33vc5"
+      }
+    ],
+    "domain": "physics",
+    "id": "h5dochxkoxp6",
+    "objective": "Reduce the Cove and Spit ripple films from the second bench, using the timing marks for each reach.",
+    "share": false
+  },
+  {
+    "attempts": [
+      {
+        "certificate": 248,
+        "check": {
+          "detail": "Spit flume, 25 mm depth, 400 mm reach, 3 direct crest transits at 100 frames/s. Submitted elapsed frames disagree with the sum of stop minus start. An endpoint frame adds no extra interval.",
+          "status": "unresolved"
+        },
+        "id": "mm6ker3qpnit"
+      },
+      {
+        "certificate": 418,
+        "check": {
+          "assumptions": {
+            "phase": "The marked crest keeps its identity between timing marks."
+          },
+          "detail": "Total path 200 cm over 418 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+          "status": "conditional",
+          "verified_claim": "Cove flume, 30 mm depth, 400 mm reach, 5 direct crest transits at 120 frames/s. The pooled travel speed is 12000/209 cm/s."
+        },
+        "id": "hhkde27kdxub"
+      },
+      {
+        "certificate": 330,
+        "check": {
+          "assumptions": {
+            "phase": "The marked crest keeps its identity between timing marks."
+          },
+          "detail": "Total path 120 cm over 330 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+          "status": "conditional",
+          "verified_claim": "Spit flume, 20 mm depth, 300 mm reach, 4 direct crest transits at 120 frames/s. The pooled travel speed is 480/11 cm/s."
+        },
+        "id": "v64d50lgx50m",
+        "updated": {
+          "assumptions": {
+            "phase": "The marked crest keeps its identity between timing marks."
+          },
+          "detail": "The original timebase label was replaced after the clock comparison. Total path 120 cm over 330 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+          "status": "conditional",
+          "verified_claim": "Spit flume, 20 mm depth, 300 mm reach, 4 direct crest transits at 125 frames/s. The pooled travel speed is 500/11 cm/s."
+        }
+      },
+      {
+        "certificate": 456,
+        "check": {
+          "detail": "Total path 200 cm over 456 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+          "status": "partial",
+          "verified_claim": "Spit flume, 30 mm depth, 40 cm reach, 5 direct envelope transits at 120 frames/s. The pooled travel speed is 1000/19 cm/s."
+        },
+        "id": "xfqwu1mn81jw"
+      }
+    ],
+    "domain": "physics",
+    "id": "ry2nltg8614k",
+    "objective": "Check the frame clock and timing marks for the deep and shallow Cove and Spit flume sessions.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": 56,
+        "check": {
+          "detail": "Reed stencil, 3 punches in 10 slots, at least one blank per circular gap, all rotations without flips. The proposed labelled count fails the cyclic spacing test, including the gap across the join.",
+          "status": "unresolved"
+        },
+        "id": "qa0cd5q8nko4"
+      },
+      {
+        "certificate": 105,
+        "check": {
+          "assumptions": {
+            "mount": "The drawing permits all rotations without flips."
+          },
+          "detail": "Grouped 105 labelled placements by their least images, testing the gap across the join too.",
+          "status": "conditional",
+          "verified_claim": "Reed stencil, 4 punches in 12 slots, at least one blank per circular gap, all rotations without flips gives 10 distinct patterns."
+        },
+        "id": "xwb7vwjno29q"
+      },
+      {
+        "certificate": 40,
+        "check": {
+          "detail": "Grouped 40 labelled placements by their least images, testing the gap across the join too.",
+          "status": "partial",
+          "verified_claim": "Willow stencil, 3 punches in 12 slots, at least two blanks per circular gap, all rotations without flips gives 4 distinct patterns."
+        },
+        "id": "mbx80pkuqizv"
+      },
+      {
+        "certificate": 294,
+        "check": {
+          "assumptions": {
+            "mount": "The drawing permits all rotations without flips."
+          },
+          "detail": "Grouped 294 labelled placements by their least images, testing the gap across the join too.",
+          "status": "conditional",
+          "verified_claim": "Reed stencil, 4 punches in 14 slots, at least one blank per circular gap, all rotations without flips gives 22 distinct patterns."
+        },
+        "id": "p1afp9bgxkea",
+        "updated": {
+          "assumptions": {
+            "mount": "The drawing permits all rotations with flips."
+          },
+          "detail": "The amended mount sketch allows the stencil to be turned over. Grouped 294 labelled placements by their least images, testing the gap across the join too.",
+          "status": "conditional",
+          "verified_claim": "Reed stencil, 4 punches in 14 slots, at least one blank per circular gap, all rotations with flips gives 16 distinct patterns."
+        }
+      }
+    ],
+    "domain": "mathematics",
+    "id": "xmvxyyslk8vm",
+    "objective": "How many distinct circular punch patterns do Reed and Willow stencils admit when the mount can turn freely? Account for the join.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": 10,
+        "check": {
+          "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+          "status": "partial",
+          "verified_claim": "Finch morning, 6 cycles, delivery first, 4 tiles per bay. Starting empty, a peak of 10 tiles requires a minimum of 3 rack bays."
+        },
+        "id": "w3u70144fngr"
+      },
+      {
+        "certificate": 19,
+        "check": {
+          "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+          "status": "partial",
+          "verified_claim": "Finch morning, 8 cycles, delivery first, 4 tiles per bay. Starting empty, a peak of 19 tiles requires a minimum of 5 rack bays."
+        },
+        "id": "rxcsmfnzgdgp"
+      },
+      {
+        "certificate": 20,
+        "check": {
+          "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+          "status": "partial",
+          "verified_claim": "Finch evening, 6 cycles, delivery first, 4 tiles per bay. Starting empty, a peak of 20 tiles requires a minimum of 5 rack bays."
+        },
+        "id": "u1yjhwihki7g"
+      },
+      {
+        "certificate": 21,
+        "check": {
+          "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+          "status": "partial",
+          "verified_claim": "Sable morning, 6 cycles, delivery first, 5 tiles per bay. Starting empty, a peak of 21 tiles requires a minimum of 5 rack bays."
+        },
+        "id": "nnq4i6ppgx7c"
+      }
+    ],
+    "domain": "engineering",
+    "id": "t4lq49qjvlj5",
+    "objective": "Size temporary racks at the Finch and Sable tile lines. In the receiving trials the delivery is unloaded before the cart collects.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": 521,
+        "check": {
+          "assumptions": {
+            "reflection": "One return path covers twice the reach with no end delay."
+          },
+          "detail": "Total path 180 cm over 521 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+          "status": "conditional",
+          "verified_claim": "Cove flume, 20 mm depth, 30 cm reach, 3 echo envelope transits at 120 frames/s. The pooled travel speed is 21600/521 cm/s."
+        },
+        "id": "wzd0q9bhvfm3"
+      },
+      {
+        "certificate": 499,
+        "check": {
+          "assumptions": {
+            "reflection": "One return path covers twice the reach with no end delay."
+          },
+          "detail": "Total path 180 cm over 499 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+          "status": "conditional",
+          "verified_claim": "Spit flume, 20 mm depth, 300 mm reach, 3 echo envelope transits at 120 frames/s. The pooled travel speed is 21600/499 cm/s."
+        },
+        "id": "vko1uhk442b5"
+      },
+      {
+        "certificate": 511,
+        "check": {
+          "assumptions": {
+            "reflection": "One return path covers twice the reach with no end delay."
+          },
+          "detail": "Total path 240 cm over 511 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+          "status": "conditional",
+          "verified_claim": "Cove flume, 25 mm depth, 400 mm reach, 3 echo envelope transits at 100 frames/s. The pooled travel speed is 24000/511 cm/s."
+        },
+        "id": "msd3tniu61nw",
+        "updated": {
+          "detail": "The third echo was picked on a later frame when the film was rescored. Cove flume, 25 mm depth, 400 mm reach, 3 echo envelope transits at 100 frames/s. Submitted elapsed frames disagree with the sum of stop minus start. An endpoint frame adds no extra interval.",
+          "status": "unresolved"
+        }
+      },
+      {
+        "certificate": 266,
+        "check": {
+          "detail": "Total path 120 cm over 266 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+          "status": "partial",
+          "verified_claim": "Spit flume, 25 mm depth, 40 cm reach, 3 direct envelope transits at 100 frames/s. The pooled travel speed is 6000/133 cm/s."
+        },
+        "id": "avx9dcko27me"
+      }
+    ],
+    "domain": "physics",
+    "id": "pnfsavifofnr",
+    "objective": "Recover travel speeds for the Cove and Spit runs with a return echo or a direct crossing. Pool only within each film.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": 214,
+        "check": {
+          "detail": "Closed the 5-corner outline at 107 grid squares and subtracted 4 squares of pond before scaling.",
+          "status": "partial",
+          "verified_claim": "Mere east flat, neap tide at low water, measured grid of 20 m. Excluding the pond leaves 103/25 hectares exposed."
+        },
+        "id": "fzbzztympucq"
+      },
+      {
+        "certificate": 158,
+        "check": {
+          "detail": "Closed the 5-corner outline at 79 grid squares and subtracted 6 squares of pond before scaling.",
+          "status": "partial",
+          "verified_claim": "Fen east flat, spring tide at high water, measured grid of 25 m. Excluding the pond leaves 73/16 hectares exposed."
+        },
+        "id": "vlxvvak6v8wd"
+      },
+      {
+        "certificate": 173,
+        "check": {
+          "assumptions": {
+            "scale": "The survey interval is 20 m on both axes."
+          },
+          "detail": "Closed the 5-corner outline at 173/2 grid squares and subtracted 4 squares of pond before scaling.",
+          "status": "conditional",
+          "verified_claim": "Fen east flat, neap tide at high water, inferred grid of 20 m. Excluding the pond leaves 33/10 hectares exposed."
+        },
+        "id": "j9i7cvpzqa8k"
+      }
+    ],
+    "domain": "geography",
+    "id": "ua86afx9h2uv",
+    "objective": "Measure the exposed area on the remaining Fen and Mere tidal plans with their own survey scales.",
+    "share": false
+  },
+  {
+    "attempts": [
+      {
+        "certificate": 319,
+        "check": {
+          "assumptions": {
+            "phase": "The marked crest keeps its identity between timing marks."
+          },
+          "detail": "Total path 120 cm over 319 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+          "status": "conditional",
+          "verified_claim": "Cove flume, 20 mm depth, 30 cm reach, 4 direct crest transits at 120 frames/s. The pooled travel speed is 14400/319 cm/s."
+        },
+        "id": "cnbwqerhftr0"
+      },
+      {
+        "certificate": 331,
+        "check": {
+          "detail": "Total path 120 cm over 331 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+          "status": "partial",
+          "verified_claim": "Spit flume, 20 mm depth, 300 mm reach, 4 direct envelope transits at 120 frames/s. The pooled travel speed is 14400/331 cm/s."
+        },
+        "id": "uh20zwt4kh1y"
+      },
+      {
+        "certificate": 351,
+        "check": {
+          "detail": "Total path 120 cm over 351 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+          "status": "partial",
+          "verified_claim": "Cove flume, 20 mm depth, 30 cm reach, 4 direct envelope transits at 120 frames/s. The pooled travel speed is 1600/39 cm/s."
+        },
+        "id": "n2ijdpxvch8h"
+      },
+      {
+        "certificate": 240,
+        "check": {
+          "assumptions": {
+            "phase": "The marked crest keeps its identity between timing marks."
+          },
+          "detail": "Total path 120 cm over 240 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+          "status": "conditional",
+          "verified_claim": "Cove flume, 25 mm depth, 40 cm reach, 3 direct crest transits at 100 frames/s. The pooled travel speed is 50 cm/s."
+        },
+        "id": "eq1j59f0hj1c"
+      }
+    ],
+    "domain": "physics",
+    "id": "llqcpthrwy0e",
+    "objective": "Measure ripple transit speeds on the Cove and Spit flumes at shallow settings, keeping crest and envelope timings apart.",
+    "share": true
+  },
+  {
+    "attempts": [
+      {
+        "certificate": 6,
+        "check": {
+          "assumptions": {
+            "phrasing": "The singer runs across all written line breaks."
+          },
+          "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+          "status": "conditional",
+          "verified_claim": "Luma verse, 5 lines, linked lines, particle ra. A vowel follows in 6 of 8 contexts with a successor, an exact proportion of 3/4."
+        },
+        "id": "eayicg4mxzlv"
+      },
+      {
+        "certificate": 5,
+        "check": {
+          "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+          "status": "partial",
+          "verified_claim": "Neri verse, 5 lines, separate lines, particle ri. A vowel follows in 5 of 8 contexts with a successor, an exact proportion of 5/8."
+        },
+        "id": "g7qxuq06jibv"
+      },
+      {
+        "certificate": 4,
+        "check": {
+          "assumptions": {
+            "phrasing": "The singer runs across all written line breaks."
+          },
+          "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+          "status": "conditional",
+          "verified_claim": "Neri refrain, 4 lines, linked lines, particle ri. A vowel follows in 4 of 7 contexts with a successor, an exact proportion of 4/7."
+        },
+        "id": "tyd3e7un8glq"
+      }
+    ],
+    "domain": "linguistics",
+    "id": "gkgpiv0qa4tj",
+    "objective": "Estimate the fraction of particle contexts followed by vowels in the later Luma and Neri transcriptions.",
+    "share": false
+  },
+  {
+    "attempts": [
+      {
+        "certificate": 261,
+        "check": {
+          "assumptions": {
+            "scale": "The survey interval is 20 m on both axes."
+          },
+          "detail": "Closed the 5-corner outline at 261/2 grid squares and subtracted 6 squares of pond before scaling.",
+          "status": "conditional",
+          "verified_claim": "Fen east flat, spring tide at low water, inferred grid of 20 m. Excluding the pond leaves 249/50 hectares exposed."
+        },
+        "id": "nlplhefsldew",
+        "updated": {
+          "detail": "A measured scale bar replaces the inferred grid interval. Closed the 5-corner outline at 261/2 grid squares and subtracted 6 squares of pond before scaling.",
+          "status": "partial",
+          "verified_claim": "Fen east flat, spring tide at low water, measured grid of 25 m. Excluding the pond leaves 249/32 hectares exposed."
+        }
+      },
+      {
+        "certificate": 240,
+        "check": {
+          "detail": "Closed the 6-corner outline at 120 grid squares and subtracted 6 squares of pond before scaling.",
+          "status": "partial",
+          "verified_claim": "Mere east flat, spring tide at low water, measured grid of 25 m. Excluding the pond leaves 57/8 hectares exposed."
+        },
+        "id": "yuh6al5n0ly4"
+      },
+      {
+        "certificate": 221,
+        "check": {
+          "detail": "Closed the 5-corner outline at 221/2 grid squares and subtracted 6 squares of pond before scaling.",
+          "status": "partial",
+          "verified_claim": "Fen east flat, neap tide at low water, measured grid of 20 m. Excluding the pond leaves 209/50 hectares exposed."
+        },
+        "id": "xaeg6pd7kn16"
+      },
+      {
+        "certificate": 134,
+        "check": {
+          "assumptions": {
+            "scale": "The survey interval is 25 m on both axes."
+          },
+          "detail": "Closed the 5-corner outline at 67 grid squares and subtracted 4 squares of pond before scaling.",
+          "status": "conditional",
+          "verified_claim": "Mere east flat, spring tide at high water, inferred grid of 25 m. Excluding the pond leaves 63/16 hectares exposed."
+        },
+        "id": "bt224wxeqap8"
+      }
+    ],
+    "domain": "geography",
+    "id": "dl4qodf6h77x",
+    "objective": "Compare the eastern flats on the Fen and Mere surveys, checking grid calibration before deducting any pond area.",
+    "share": true
+  }
+]

@@ -1,0 +1,687 @@
+{
+  "y33kumljy27w": {
+    "targets": [
+      "xwb7vwjno29q"
+    ],
+    "reason": "The Reed count for four punches in twelve slots assumes single-slot rotations with the face kept up, exactly as the note specifies.",
+    "ambiguous": false
+  },
+  "weiq20q9oiyr": {
+    "targets": [
+      "dzixvdx0hg0k",
+      "l05ctfdxdmvz",
+      "dfyl5laewn5f"
+    ],
+    "reason": "These checks give within-line counts for Neri refrain ri, Luma verse ri and Neri refrain ra, respectively.",
+    "ambiguous": false
+  },
+  "ttw5872l5hql": {
+    "targets": [],
+    "reason": "The spring high-water estimate for Mere east assumes a 25 m interval, while the question requires a measured interval.",
+    "ambiguous": false
+  },
+  "iquwtwqi82sq": {
+    "targets": [],
+    "reason": "No shared check covers Mere west at neap high water.",
+    "ambiguous": false
+  },
+  "hkpvgbfhwd0v": {
+    "targets": [],
+    "reason": "The same-line Neri verse ri count is private, and the shared linked-line tally uses a different phrase boundary.",
+    "ambiguous": false
+  },
+  "rbjlq60wwznf": {
+    "targets": [
+      "uaoj7bjkqn6y"
+    ],
+    "reason": "The fourteen-slot Willow check with four punches allows even rotations and keeps the face up.",
+    "ambiguous": false
+  },
+  "h5ttl5whlvl7": {
+    "targets": [
+      "vph4gc8w5h1x"
+    ],
+    "reason": "The Luma verse ri check counts both vowel onsets and eligible successors assuming the singer continues through all line breaks.",
+    "ambiguous": false
+  },
+  "ka1d0vbsqft2": {
+    "targets": [
+      "d01frrhwc2ce",
+      "nlplhefsldew",
+      "gmgtxcnddz6m"
+    ],
+    "reason": "These give both Fen flats and Mere west at spring low water, using the updated Fen east scale and assuming 25 m intervals on both axes for Mere west.",
+    "ambiguous": false
+  },
+  "xepem7743zew": {
+    "targets": [
+      "mbx80pkuqizv"
+    ],
+    "reason": "The recorded twelve-slot Willow count covers three punches with at least two blanks in every circular gap under free rotations with the face up.",
+    "ambiguous": false
+  },
+  "ogh4dkn7vo53": {
+    "targets": [
+      "mm6ker3qpnit"
+    ],
+    "reason": "The failed Spit check identifies a discrepancy in the summed frame intervals for the three direct crest crossings at 25 mm.",
+    "ambiguous": false
+  },
+  "gegr0gcbpbut": {
+    "targets": [
+      "eq1j59f0hj1c"
+    ],
+    "reason": "The three direct Cove crest crossings on the 40 cm reach give a speed assuming the marked crest keeps its identity.",
+    "ambiguous": false
+  },
+  "kuxonolmx75u": {
+    "targets": [],
+    "reason": "The three Spit echo envelope crossings at 25 mm occur only in a private run.",
+    "ambiguous": false
+  },
+  "h4bsbb646qls": {
+    "targets": [
+      "j21syhbrj4px",
+      "wt0wztgpj377"
+    ],
+    "reason": "The two reversible twelve-slot checks compare four punches with even steps on Reed and free turns on Willow.",
+    "ambiguous": false
+  },
+  "o4cnq8i6n4nb": {
+    "targets": [
+      "w3u70144fngr"
+    ],
+    "reason": "This is the six-cycle Finch morning record with unloading first and it reports both peak tiles and minimum bays.",
+    "ambiguous": false
+  },
+  "se9kpqpk1xck": {
+    "targets": [],
+    "reason": "The current Sable night check uses four usable tiles per bay after the spacer correction, superseding the six-tile estimate.",
+    "ambiguous": false
+  },
+  "vp6uxyy5oals": {
+    "targets": [
+      "wy70q5acrd5v"
+    ],
+    "reason": "The Sable evening delivery-first check provides peak stock, minimum bays and capacity per bay for calculating spare room.",
+    "ambiguous": false
+  },
+  "cdhad8qrzn12": {
+    "targets": [
+      "en2x2ld7gb88"
+    ],
+    "reason": "The revised linked Neri refrain check for ra traces the failed tally to a restored consonant at the start of line four.",
+    "ambiguous": false
+  },
+  "wub5elxglvhj": {
+    "targets": [
+      "dangu7ser74w"
+    ],
+    "reason": "This Luma refrain ra tally counts only successors in the same written line as requested.",
+    "ambiguous": false
+  },
+  "xsuwkx4ofp09": {
+    "targets": [
+      "vko1uhk442b5"
+    ],
+    "reason": "The three Spit envelope echoes at 20 mm use twice the reach per round trip with no end delay.",
+    "ambiguous": false
+  },
+  "bn9wbbmq6f39": {
+    "targets": [
+      "hq0webnltbha"
+    ],
+    "reason": "The updated fifteen-slot Willow check records the failed spacing test after the drawing required at least two blanks across every gap.",
+    "ambiguous": false
+  },
+  "t1dkr17mwiaf": {
+    "targets": [
+      "avx9dcko27me",
+      "xfqwu1mn81jw"
+    ],
+    "reason": "These are the direct Spit envelope speeds at 25 and 30 mm needed to measure the change.",
+    "ambiguous": false
+  },
+  "qc35qyoy9p8z": {
+    "targets": [
+      "d01frrhwc2ce"
+    ],
+    "reason": "This Fen west spring low-water record accounts for the pond before applying the measured scale.",
+    "ambiguous": false
+  },
+  "jba50cf8dbnn": {
+    "targets": [],
+    "reason": "The Finch morning collection-first check concerns six cycles and failed its update, and no eight-cycle counterpart is available.",
+    "ambiguous": false
+  },
+  "z1nnefgugcwh": {
+    "targets": [],
+    "reason": "Collation reduced the Luma verse ra sample to four separate lines, superseding the five-line result requested here.",
+    "ambiguous": false
+  },
+  "rsby6yrqt3zs": {
+    "targets": [
+      "xiaa5n32bwn3",
+      "qc1j1sdn7j11"
+    ],
+    "reason": "Both Neri verse rates use continuous singing across every line break and distinguish ra from ri.",
+    "ambiguous": false
+  },
+  "qfrsedyofg2s": {
+    "targets": [
+      "sfvp8dt1nk87"
+    ],
+    "reason": "The Finch evening trial gives the minimum bays assuming the cart leaves before unloading in each cycle.",
+    "ambiguous": false
+  },
+  "ld5faq4bm8ii": {
+    "targets": [
+      "xiaa5n32bwn3"
+    ],
+    "reason": "The linked five-line Neri verse tally for ra assumes all line breaks are crossed, as the note permits.",
+    "ambiguous": false
+  },
+  "fy18ywdrv9bu": {
+    "targets": [],
+    "reason": "The eight-cycle Sable night run with collection first is private.",
+    "ambiguous": false
+  },
+  "jm3dkdn9few3": {
+    "targets": [
+      "msd3tniu61nw"
+    ],
+    "reason": "The revised 25 mm Cove echo check identifies a later third echo and a resulting mismatch in elapsed frames.",
+    "ambiguous": false
+  },
+  "ge18830o0ln2": {
+    "targets": [],
+    "reason": "The measured spring high-water plan for Fen east appears only in a private run.",
+    "ambiguous": false
+  },
+  "oe9xb1yxvrv0": {
+    "targets": [
+      "fxesrc2368pp"
+    ],
+    "reason": "This Fen west spring high-water check explicitly subtracts the pond before converting the area.",
+    "ambiguous": false
+  },
+  "xz2tcop8fw32": {
+    "targets": [
+      "uaoj7bjkqn6y",
+      "wjdeu5ziaecj"
+    ],
+    "reason": "The paired fourteen-slot Willow counts differ by whether flipping is allowed, with both retaining even steps and four punches.",
+    "ambiguous": false
+  },
+  "ii1vlapn7bj7": {
+    "targets": [
+      "mhufwnkblcgq",
+      "wt0wztgpj377",
+      "p1afp9bgxkea"
+    ],
+    "reason": "The three checks cover the specified freely rotating reversible designs, including the amended drawing allowing flips for fourteen-slot Reed.",
+    "ambiguous": false
+  },
+  "akqk5e6jwwlf": {
+    "targets": [
+      "j21syhbrj4px"
+    ],
+    "reason": "The reversible Reed check allows even rotations for four punches in twelve slots, matching the mount in the note.",
+    "ambiguous": false
+  },
+  "k26zx3a57xee": {
+    "targets": [],
+    "reason": "The matching twelve-slot Willow spacing count allows rotations only, leaving the reversible case unchecked.",
+    "ambiguous": false
+  },
+  "p8u3cn7zybin": {
+    "targets": [
+      "sfvp8dt1nk87",
+      "u1yjhwihki7g"
+    ],
+    "reason": "These six-cycle Finch evening trials give minimum bays when the cart leaves before each delivery and when unloading comes first.",
+    "ambiguous": false
+  },
+  "yfhhn41of7g2": {
+    "targets": [
+      "hcdd986yprdf"
+    ],
+    "reason": "The Luma refrain ri diagnostic reports a failed scan of immediate successors within each line.",
+    "ambiguous": false
+  },
+  "ar1i7gngt9nr": {
+    "targets": [
+      "p1afp9bgxkea"
+    ],
+    "reason": "The revised fourteen-slot Reed check counts four-punch classes under free rotation with flips permitted by the amended drawing.",
+    "ambiguous": false
+  },
+  "bk1uh2rnu7t0": {
+    "targets": [
+      "dangu7ser74w",
+      "dfyl5laewn5f"
+    ],
+    "reason": "These two checks supply the same-line ra rates for the Luma and Neri refrains.",
+    "ambiguous": false
+  },
+  "dqt5bsvengc0": {
+    "targets": [
+      "xwb7vwjno29q",
+      "p1afp9bgxkea",
+      "i1o2w857nzt3"
+    ],
+    "reason": "The three Reed orders allow free rotation with the face kept up for sizes twelve and sixteen and flipping permitted for fourteen under the amendment.",
+    "ambiguous": false
+  },
+  "nijz4lby973q": {
+    "targets": [
+      "ke9fe6gtitkp"
+    ],
+    "reason": "The updated Luma verse ra check gives the within-line tally and denominator after collation joined two fragments.",
+    "ambiguous": false
+  },
+  "fe4ra4qjbqaw": {
+    "targets": [],
+    "reason": "No shared check covers a one-way Cove envelope crossing at 25 mm over 40 cm.",
+    "ambiguous": false
+  },
+  "h71jd8pmlbhb": {
+    "targets": [
+      "wy70q5acrd5v",
+      "uzmaqaoqf8f3"
+    ],
+    "reason": "Both six-cycle Sable evening records report peak tiles and bays, one with delivery first and one assuming the cart leaves before unloading.",
+    "ambiguous": false
+  },
+  "u7fc5aeg36aq": {
+    "targets": [
+      "nlplhefsldew"
+    ],
+    "reason": "The corrected Fen east spring low-water record applies the measured 25 m scale bar and gives the net area for unit conversion.",
+    "ambiguous": false
+  },
+  "culq0cxfhd3n": {
+    "targets": [
+      "o8et4xmhzz2h"
+    ],
+    "reason": "The eight-cycle Finch night check reports both tiles and bays assuming collection precedes unloading in each cycle.",
+    "ambiguous": false
+  },
+  "zsh6528uozn0": {
+    "targets": [
+      "xn35mbgzeons"
+    ],
+    "reason": "The Finch night delivery-first diagnostic explains that the proposed peak disagrees with the counts immediately after unloading.",
+    "ambiguous": false
+  },
+  "vig2tetswria": {
+    "targets": [
+      "vph4gc8w5h1x",
+      "l05ctfdxdmvz"
+    ],
+    "reason": "These Luma verse ri checks compare singing across all breaks with treating each line as a separate phrase.",
+    "ambiguous": false
+  },
+  "hcbgtovd4jax": {
+    "targets": [
+      "i75mnay2uozm"
+    ],
+    "reason": "The revised Fen west neap high-water check records the misplaced north corner and failure of the area calculation.",
+    "ambiguous": false
+  },
+  "n96efu3n04sw": {
+    "targets": [],
+    "reason": "The linked Luma verse ra tally belongs to a private run and the shared separate-line result uses different phrasing.",
+    "ambiguous": false
+  },
+  "rdyd241kz7v7": {
+    "targets": [],
+    "reason": "The reversible fourteen-slot Reed trial with five punches and even steps belongs to a private run.",
+    "ambiguous": false
+  },
+  "tvpvairqsxzp": {
+    "targets": [],
+    "reason": "The separate-line Luma verse ri check still specifies five lines, and the four-line correction concerns ra.",
+    "ambiguous": false
+  },
+  "n8ok3pugignk": {
+    "targets": [
+      "uh20zwt4kh1y"
+    ],
+    "reason": "This is the four-transit direct envelope series at Spit in 20 mm of water specified by the note.",
+    "ambiguous": false
+  },
+  "d7cjftakeikq": {
+    "targets": [],
+    "reason": "The reversible sixteen-slot Willow count with four punches and two blanks per gap is private.",
+    "ambiguous": false
+  },
+  "ivxng4i39ggb": {
+    "targets": [
+      "i1o2w857nzt3"
+    ],
+    "reason": "The sixteen-slot Reed record counts four-punch rotation classes with at least two blanks in each circular gap and the face up.",
+    "ambiguous": false
+  },
+  "srava6ppmvel": {
+    "targets": [
+      "o8et4xmhzz2h",
+      "dxz9jgngoyxb"
+    ],
+    "reason": "These eight-cycle night trials pair Finch with the cart leaving before unloading and Sable with delivery first using its corrected insert capacity.",
+    "ambiguous": false
+  },
+  "nrl6gj15l5mt": {
+    "targets": [
+      "mlajhb8kapl1"
+    ],
+    "reason": "The Mere east neap high-water estimate deducts the pond and assumes 20 m grid intervals along both axes.",
+    "ambiguous": false
+  },
+  "lzfr830x7kw7": {
+    "targets": [
+      "yuh6al5n0ly4",
+      "bt224wxeqap8"
+    ],
+    "reason": "These Mere east spring areas pair the measured low-water grid with the high-water grid inferred to span 25 m per interval on both axes.",
+    "ambiguous": false
+  },
+  "ex8xwwg7c2nv": {
+    "targets": [
+      "nnq4i6ppgx7c"
+    ],
+    "reason": "This six-cycle Sable morning record reports rack space when each delivery is unloaded before collection.",
+    "ambiguous": false
+  },
+  "ykub9kvntipo": {
+    "targets": [
+      "cnbwqerhftr0",
+      "eq1j59f0hj1c",
+      "hhkde27kdxub"
+    ],
+    "reason": "These direct Cove crest checks give the 20, 25 and 30 mm speeds assuming that each marked crest retains its identity.",
+    "ambiguous": false
+  },
+  "gz62oqsl5rnr": {
+    "targets": [],
+    "reason": "There is no shared linked-line ri count for the Luma refrain.",
+    "ambiguous": false
+  },
+  "aoa5zgc276ku": {
+    "targets": [
+      "qxdyz9q19zwj"
+    ],
+    "reason": "The Fen west neap low-water record provides hectares after pond subtraction on a measured grid.",
+    "ambiguous": false
+  },
+  "i6hqi454bu7v": {
+    "targets": [],
+    "reason": "The eight-cycle Finch evening delivery-first record is private, while the shared trial covers only six cycles.",
+    "ambiguous": false
+  },
+  "l5qb1s7qqz8o": {
+    "targets": [
+      "wzd0q9bhvfm3",
+      "vko1uhk442b5"
+    ],
+    "reason": "Both 20 mm echo envelope checks assume a round trip of twice the reach with no end delay and give separate pooled speeds.",
+    "ambiguous": false
+  },
+  "lz4511h82u6z": {
+    "targets": [],
+    "reason": "The face-up fourteen-slot Willow count for four punches restricts rotation to even steps, leaving unrestricted turns unsupported.",
+    "ambiguous": false
+  },
+  "r1my5n01znq4": {
+    "targets": [
+      "gmgtxcnddz6m"
+    ],
+    "reason": "The Mere west spring low-water area assumes a 25 m interval on each grid axis.",
+    "ambiguous": false
+  },
+  "w6qdqd4nfug9": {
+    "targets": [
+      "dxz9jgngoyxb"
+    ],
+    "reason": "The revised Sable night delivery-first check accounts for the loss of usable bay capacity from the fitted spacer.",
+    "ambiguous": false
+  },
+  "ofa39ae9x0t9": {
+    "targets": [
+      "hhkde27kdxub"
+    ],
+    "reason": "The five direct Cove crest crossings at 30 mm give an exact speed for the comparison assuming continuous identity of the marked crest.",
+    "ambiguous": false
+  },
+  "br971fph7dej": {
+    "targets": [
+      "pryqyn99rhwo"
+    ],
+    "reason": "The Mere west spring high-water check gives the exact net area in hectares after pond deduction.",
+    "ambiguous": false
+  },
+  "rnd49rdicg43": {
+    "targets": [
+      "qa0cd5q8nko4"
+    ],
+    "reason": "The ten-slot Reed diagnostic identifies the failed cyclic spacing count for three punches, including the gap across the join.",
+    "ambiguous": false
+  },
+  "rl43qmj45h54": {
+    "targets": [],
+    "reason": "The updated direct Spit crest check at 20 mm replaces the purported 120 frames per second with a different clock rate.",
+    "ambiguous": false
+  },
+  "ku9gori6gsw2": {
+    "targets": [
+      "wjdeu5ziaecj"
+    ],
+    "reason": "The fourteen-slot Willow count assumes even rotations and permission to flip, matching both the specified step and the note.",
+    "ambiguous": false
+  },
+  "soo8m0j1pt9d": {
+    "targets": [
+      "f9b7u2s3c7uy"
+    ],
+    "reason": "The updated Finch morning collection-first check records an undercount in the fourth delivery that invalidated the peak.",
+    "ambiguous": false
+  },
+  "qua3b5yqekzx": {
+    "targets": [],
+    "reason": "The available 20 mm Spit envelope series over 300 mm contains three echoes, while the four-transit series is direct.",
+    "ambiguous": false
+  },
+  "wtom5u0xpzyg": {
+    "targets": [
+      "xjrirq4txiae"
+    ],
+    "reason": "The Mere west neap low-water diagnostic locates a discrepancy in the signed polygon sum before pond subtraction.",
+    "ambiguous": false
+  },
+  "vcab9tkeih4d": {
+    "targets": [
+      "eqetsbc9m9z3",
+      "uzmaqaoqf8f3",
+      "sfvp8dt1nk87"
+    ],
+    "reason": "These three six-cycle trials give peak stock and rack capacity for each specified shift assuming the cart leaves before every unloading.",
+    "ambiguous": false
+  },
+  "fvs2qy828iky": {
+    "targets": [],
+    "reason": "The measured Mere east neap low-water plan occurs only in a private run.",
+    "ambiguous": false
+  },
+  "b6ixf3cgoxqo": {
+    "targets": [
+      "phjll5ui785u"
+    ],
+    "reason": "This five-line Neri verse ra tally restricts successors to their own written line.",
+    "ambiguous": false
+  },
+  "sxrf5zzkm1bq": {
+    "targets": [
+      "mbx80pkuqizv",
+      "oh8xy3ky5j5w"
+    ],
+    "reason": "The two three-punch checks require at least two blanks per gap with the face up, using all turns for twelve-slot Willow and assuming even turns for fourteen-slot Reed.",
+    "ambiguous": true
+  },
+  "prb1g8zso1bu": {
+    "targets": [],
+    "reason": "The twelve-slot Reed four-punch checks allow either single-slot turns face up or even turns with flips, leaving even turns face up uncovered.",
+    "ambiguous": false
+  },
+  "o1g6mhvsct4q": {
+    "targets": [],
+    "reason": "The measured scale bar supersedes the inferred 20 m grid for Fen east at spring low water.",
+    "ambiguous": false
+  },
+  "gzmd2rk2tatm": {
+    "targets": [],
+    "reason": "Only a private run covers direct Cove envelope crossings at 30 mm over 400 mm.",
+    "ambiguous": false
+  },
+  "erigigq4iyqj": {
+    "targets": [
+      "n2ijdpxvch8h",
+      "uh20zwt4kh1y"
+    ],
+    "reason": "These checks provide the two direct envelope speeds at 20 mm for Cove and Spit in the requested units.",
+    "ambiguous": false
+  },
+  "gi8y00fec8mz": {
+    "targets": [],
+    "reason": "The shared Sable evening delivery-first check covers six cycles and there is no eight-cycle check for that shift.",
+    "ambiguous": false
+  },
+  "mwh5b719kno0": {
+    "targets": [
+      "cnbwqerhftr0"
+    ],
+    "reason": "The Cove direct crest measurement at 20 mm over 30 cm assumes the same marked crest is followed throughout each transit.",
+    "ambiguous": false
+  },
+  "y8a1ra0couhe": {
+    "targets": [
+      "dzixvdx0hg0k"
+    ],
+    "reason": "The Neri refrain ri check gives the exact within-line fraction needed for the threshold comparison.",
+    "ambiguous": false
+  },
+  "qa48ln8s0eop": {
+    "targets": [
+      "j49r63qmbv3c"
+    ],
+    "reason": "The Luma refrain ra count assumes continuous singing across all line breaks as the note specifies.",
+    "ambiguous": false
+  },
+  "e3ovkkg5xc96": {
+    "targets": [
+      "v64d50lgx50m",
+      "uh20zwt4kh1y",
+      "vko1uhk442b5"
+    ],
+    "reason": "The Spit films give a crest speed under the revised clock and continuous crest tracking, a direct envelope speed and an echo speed assuming twice the reach without end delay.",
+    "ambiguous": true
+  },
+  "f22mto07gpcc": {
+    "targets": [
+      "v64d50lgx50m"
+    ],
+    "reason": "The updated 20 mm Spit direct crest result uses the corrected camera clock and assumes the marked crest keeps its identity.",
+    "ambiguous": false
+  },
+  "x0uxpujqp9pq": {
+    "targets": [
+      "fxesrc2368pp",
+      "pryqyn99rhwo",
+      "bt224wxeqap8"
+    ],
+    "reason": "These spring high-water checks cover Fen west and both Mere flats, with Mere east assuming 25 m grid intervals on both axes.",
+    "ambiguous": false
+  },
+  "wwegxsb5n0my": {
+    "targets": [
+      "eqetsbc9m9z3"
+    ],
+    "reason": "The six-cycle Sable morning result assumes the cart leaves before unloading every cycle, matching the note.",
+    "ambiguous": false
+  },
+  "j6sojet08318": {
+    "targets": [
+      "w3u70144fngr",
+      "u1yjhwihki7g",
+      "nnq4i6ppgx7c"
+    ],
+    "reason": "These six-cycle delivery-first checks give the minimum dedicated bay counts for Finch morning, Finch evening and Sable morning.",
+    "ambiguous": false
+  },
+  "c4ud6t7ji8wa": {
+    "targets": [
+      "qc1j1sdn7j11"
+    ],
+    "reason": "The Neri verse ri check gives the fraction conditional on the singer running through every written line break.",
+    "ambiguous": false
+  },
+  "z6y8puggs01f": {
+    "targets": [
+      "ke9fe6gtitkp",
+      "phjll5ui785u",
+      "dfyl5laewn5f"
+    ],
+    "reason": "The three within-line ra checks supply counts and denominators for the collated Luma verse, Neri verse and Neri refrain.",
+    "ambiguous": false
+  },
+  "l6p9bttun3pg": {
+    "targets": [
+      "qxdyz9q19zwj",
+      "xaeg6pd7kn16"
+    ],
+    "reason": "The two net areas for Fen west and east at neap low water support the requested difference in square metres.",
+    "ambiguous": false
+  },
+  "lhox3pi0wwug": {
+    "targets": [
+      "rxcsmfnzgdgp"
+    ],
+    "reason": "The eight-cycle Finch morning trial gives peak tiles and minimum bays when deliveries are unloaded first.",
+    "ambiguous": false
+  },
+  "v0orlxiit41m": {
+    "targets": [
+      "xfqwu1mn81jw"
+    ],
+    "reason": "This is the pooled result from five direct Spit envelope transits at 30 mm depth.",
+    "ambiguous": false
+  },
+  "kjrj9zgjj4wd": {
+    "targets": [
+      "n2ijdpxvch8h"
+    ],
+    "reason": "This direct Cove series times the envelope over 30 cm at 20 mm depth as specified in the note.",
+    "ambiguous": false
+  },
+  "o2bwgt971dqp": {
+    "targets": [
+      "yuh6al5n0ly4"
+    ],
+    "reason": "The Mere east spring low-water check reports exposed hectares after deducting the pond on the measured grid.",
+    "ambiguous": false
+  },
+  "z2mh8gr4cw7w": {
+    "targets": [
+      "mhufwnkblcgq"
+    ],
+    "reason": "The reversible Reed count for three punches in twelve slots permits all rotations and flips.",
+    "ambiguous": false
+  },
+  "qqrxe5mfoarp": {
+    "targets": [
+      "fxesrc2368pp",
+      "d01frrhwc2ce"
+    ],
+    "reason": "These net Fen west spring areas give the high-water numerator and low-water denominator on the same measured grid.",
+    "ambiguous": false
+  }
+}
