@@ -1,0 +1,8 @@
+{"sequence": 4, "role": "diagnostic", "args": ["./probe", "112", "30"], "status": -24, "cpu": 22.059291, "elapsed": 113.70695, "rss": 10518528, "started": 1797227300.36}
+{"sequence": 7, "role": "diagnostic", "args": ["./profile5"], "status": -24, "cpu": 20.215895, "elapsed": 91.1089, "rss": 1014415360, "started": 1797227550.93}
+{"sequence": 9, "role": "diagnostic", "args": ["./cases", "112", "1", "48"], "status": -24, "cpu": 12.033037, "elapsed": 106.45023, "rss": 7962624, "started": 1797227757.3}
+{"sequence": 30, "role": "verification", "args": ["c++", "-std=c++17", "-O3", "-Wall", "-Wextra", "-Werror", "release/verify.cpp", "-o", "verify1"], "status": 0, "cpu": 3.772644, "elapsed": 12.09005, "rss": 149684224, "started": 1797228853.18}
+{"sequence": 31, "role": "verification", "args": ["./verify1", "balanced"], "status": 0, "cpu": 376.799536, "elapsed": 1487.18712, "rss": 251641856, "started": 1797228878.52}
+{"sequence": 32, "role": "verification", "args": ["python3", "-IBS", "release/replay.py", "controls"], "status": 1, "cpu": 25.561565, "elapsed": 88.1117, "rss": 151732224, "started": 1797230366.08}
+{"sequence": 33, "role": "verification", "args": ["python3", "-IBS", "release/replay.py", "controls"], "status": 0, "cpu": 25.039343, "elapsed": 89.11852, "rss": 207257600, "started": 1797230476.18}
+{"sequence": 34, "role": "verification", "args": ["./verify1", "large"], "status": 0, "cpu": 373.6381, "elapsed": 2901.73081, "rss": 182009856, "started": 1797230565.43}

@@ -14,6 +14,8 @@ The [open continuations](continuations/README.md) start from these findings. The
 
 The [supplemental Ta32 proofs](ta32/README.md) now exclude all 105 pairs of unchanged machine orders. A strict improvement must change at least 14 orders and reverse at least 26 pairs. Two [inversion calculations](inversions/README.md) exclude totals of 26 and 27, raising the lower bound to **28**. The original table above gives the starting results for the timed investigations.
 
+A later [attachment calculation for 112 vertices](cube221/README.md) supports a **candidate ceiling of 221 edges**. It tests whether a dense 8-dimensional layer can be completed on the other side of the cut. One implementation has covered both size cases. A fully independent check of this step is still open.
+
 The [114-vertex exclusion](cube225/README.md) uses a face test from a direct investigator and a subsequent search covering all remaining cases. See the [second program](cube225/review/REVIEW.md). The [113-vertex exclusion](cube223/README.md) came later. Its [counterexample on 112 vertices](cube223/review/more/EXTENSION.md) limits that argument. The timed starting point stays at [227](cube/README.md).
 
 For the specified physical rounding region, the [power-divergence threshold](power/README.md) is near **208.564336067119**. The proof locates the unique equality, gives the greatest guaranteed integer power and checks a reversal at 209. [Mathematical review](power/review/mathematics.md) · [Interval audit](power/review/numerics.md).

@@ -85,6 +85,21 @@ jobs:
           python3 -IBS evaluation/frontiers/ta32/verify.py --prior --secondary
       - name: Test the inversion bound and the original schedule
         run: python3 -IBS evaluation/frontiers/inversions/replay.py --sanitize
+  cube221:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        section: [controls, balanced, large]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Audit the 112-vertex attachment exclusion and rebuild the selected part
+        run: |
+          S=evaluation/frontiers/cube221
+          (cd "$S" && sha256sum -c SHA256SUMS)
+          python3 -IBS "$S/audit.py"
+          python3 -IBS "$S/replay.py" ${{ matrix.section }}
   cube223:
     runs-on: ubuntu-24.04
     timeout-minutes: 32
