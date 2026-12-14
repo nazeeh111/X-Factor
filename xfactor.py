@@ -2330,13 +2330,13 @@ def main(argv=None, *, return_external_decision=False):
         if name == "extend":
             p.add_argument("steps", type=int)
     values = sys.argv[1:] if argv is None else argv
-    if values and values[0] == "context":
-        # Python 3.10–3.12 need intermixed parsing for context RUN --attempt N TEXT.
-        context_parser = sub.choices["context"]
-        args = context_parser.parse_intermixed_args(values[1:])
-        args.cmd = "context"
-        if (args.text is None) == (args.file is None):
-            context_parser.error("Supply exactly one working note as text or with --file.")
+    if values and values[0] in {"context", "recall"}:
+        # Older argparse versions otherwise drop an optional positional after a flag.
+        command = sub.choices[values[0]]
+        args = command.parse_intermixed_args(values[1:])
+        args.cmd = values[0]
+        if args.cmd == "context" and (args.text is None) == (args.file is None):
+            command.error("Supply exactly one working note as text or with --file.")
     else:
         args = parser.parse_args(values)
     if (args.cmd == "drive" and args.reconsider is None

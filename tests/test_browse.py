@@ -82,6 +82,14 @@ class Browse(unittest.TestCase):
                 cwd=self.project, timeout=60)
             self.assertEqual(json.loads(output), self.browse(query="Blue lamp"))
 
+    def test_page_before_or_after_query_and_literal_double_dash(self):
+        self.save()
+        expected = self.browse(query="Blue lamp")
+        self.assertEqual(self.cli("--page", "1", "--browse", "Blue lamp"), expected)
+        self.assertEqual(self.cli("--browse", "Blue lamp", "--page", "1"), expected)
+        self.assertEqual(self.cli("Blue lamp", "--browse", "--page", "1"), expected)
+        self.assertEqual(self.cli("--browse", "--", "--lamp"), self.browse(query="--lamp"))
+
     def test_withdrawn_refuses_old_reference_and_old_statement(self):
         self.save()
         a, b = self.browse()["runs"][0]["findings"]

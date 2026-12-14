@@ -13,9 +13,9 @@ from trial import build, compare, confirm, run, load, DEVELOPMENT, FRESH, elapse
 from grade import catalogue, dump, ensure
 
 
-def cli(project, env, *flags):
+def cli(interpreter, project, env, *flags):
     start = run.clock()
-    data = subprocess.check_output([sys.executable, "-BS", build.ROOT / "research", "--recall",
+    data = subprocess.check_output([interpreter, "-BS", build.ROOT / "research", "--recall",
                                     project / "research-runs/reader", *flags],
                                    cwd=project, env=env, timeout=180)
     cost = elapsed(start)
@@ -23,7 +23,7 @@ def cli(project, env, *flags):
     return json.loads(data), cost
 
 
-def fixture(home, label):
+def fixture(home, label, interpreter=sys.executable):
     start = run.clock()
     writer = home / "record"
     compare.extract(writer, "record")
@@ -44,7 +44,7 @@ def fixture(home, label):
     costs = dict(setup=elapsed(start), pages=[], selections=[])
     listings = []
     while True:
-        page, cost = cli(project, env, "--browse", "--page", str(len(listings) + 1))
+        page, cost = cli(interpreter, project, env, "--browse", "--page", str(len(listings) + 1))
         listings.append(page)
         costs["pages"].append(cost)
         ensure(page["page"] == len(listings) and page["status"] == "unresolved", "Unexpected page")
@@ -60,7 +60,7 @@ def fixture(home, label):
     known = {}
     for i in range(0, len(rows), 3):
         chunk = rows[i:i+3]
-        picks, cost = cli(project, env, "--pick", *(row["ref"] for _, row in chunk))
+        picks, cost = cli(interpreter, project, env, "--pick", *(row["ref"] for _, row in chunk))
         costs["selections"].append(cost)
         for item, (title, row) in zip(run.normalise(picks, ids, files), chunk, strict=True):
             actual = expected[item["record"], item["attempt"]]
@@ -86,7 +86,7 @@ def fixture(home, label):
     costs["queries"] = []
     for q in data["questions"]:
         query = " ".join([q["objective"], q.get("note", "")]).strip()
-        page, cost = cli(project, env, "--browse", query)
+        page, cost = cli(interpreter, project, env, "--browse", query)
         ensure(page["status"] == "unresolved" and page["page"] == 1, "Unexpected query page")
         refs = []
         for group in page["runs"]:
@@ -106,12 +106,14 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("destination", type=Path)
     parser.add_argument("labels", nargs="*")
+    parser.add_argument("--reader-python", default=sys.executable, type=Path,
+                        help="Run the live reader on another Python while keeping the pinned writer unchanged")
     args = parser.parse_args()
     args.destination.mkdir()
     for label in args.labels or (*DEVELOPMENT, FRESH):
         ensure(label in (*DEVELOPMENT, FRESH), "Unknown bank")
         with TemporaryDirectory() as tmp:
-            report = fixture(Path(tmp).resolve(), label)
+            report = fixture(Path(tmp).resolve(), label, str(args.reader_python.absolute()))
             raw = dump(report["pages"]).encode()
             print(label, len(report["pages"]), sha256(raw).hexdigest(), flush=True)
             (args.destination / (label + ".json")).write_text(dump(report) + "\n")
