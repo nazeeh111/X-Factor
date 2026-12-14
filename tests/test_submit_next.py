@@ -25,8 +25,10 @@ class SubmitNext(unittest.TestCase):
             "print(Path('verdict.json').read_text())\n"
         )
         config = self.base / "config.json"
-        config.write_text(json.dumps(dict(verifier=[sys.executable, "check.py"],
-                                          evidence_files=[self.evidence.name], timeout=0.5)))
+        # Interpreter startup alone can exceed 0.5 s under concurrent load.
+        # The busy fixture sleeps for 10 s and still has to hit a real deadline.
+        config.write_text(json.dumps(dict(verifier=[sys.executable, "-IBS", "check.py"],
+                                          evidence_files=[self.evidence.name], timeout=3)))
         self.cli("start", "Count the sample", "--run", self.run, "--steps", "3",
                  "--involvement", "consult", "--config", config)
         packet, _ = self.cli("next", self.run)
@@ -38,7 +40,7 @@ class SubmitNext(unittest.TestCase):
     def cli(self, *args, reply=None, success=True):
         process = subprocess.run([sys.executable, ROOT / "xfactor.py", *map(str, args)],
                                  input=json.dumps(reply) if reply else None, capture_output=True,
-                                 text=True, timeout=10)
+                                 text=True, timeout=120)
         if success:
             self.assertEqual(process.returncode, 0, process.stderr)
             return json.loads(process.stdout), process.stderr
@@ -72,7 +74,7 @@ class SubmitNext(unittest.TestCase):
         self.reply["request_id"] = packet["request_id"]
         busy = self.base / "busy"
         busy.touch()
-        self.advance(success=False)
+        self.assertIn("timed out", self.advance(success=False))
         config.write_text(json.dumps(dict(settings, verifier_scope="claim", knowledge="isolated")))
         recovered, _ = self.cli("equip", self.run, "--config", config, "--next")
         self.assertEqual(recovered["request_id"], self.reply["request_id"])
@@ -88,7 +90,7 @@ class SubmitNext(unittest.TestCase):
     def test_retry_after_timeout_returns_one_stable_packet(self):
         busy = self.base / "busy"
         busy.touch()
-        self.advance(success=False)
+        self.assertIn("timed out", self.advance(success=False))
         self.assertTrue((self.run / "response.json").exists())
         busy.unlink()
         packet, _ = self.advance()
