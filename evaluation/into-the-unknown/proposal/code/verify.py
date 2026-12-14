@@ -3,12 +3,16 @@
 Only the standard library is needed. Use repeat.py for a solver replay.
 """
 import argparse
+from ast import literal_eval
+import sys
 from hashlib import sha256
 import json
 from pathlib import Path
 from statistics import fmean, median
 from zipfile import ZipFile
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import paired_report
 from audit import (BASE, DEFAULT, PANEL, close, count, decode, input_check, line_check,
                    need, read, required, validate)
 
@@ -21,7 +25,7 @@ def contents():
     root = BASE.parent
     return {str(p.relative_to(root)): sha256(p.read_bytes()).hexdigest()
             for folder in (BASE, DEFAULT) for p in sorted(folder.rglob("*"))
-            if p.is_file() and "__pycache__" not in p.parts and p.name not in {".DS_Store", "independent.py"}}
+            if p.is_file() and "__pycache__" not in p.parts and p.name != ".DS_Store"}
 
 
 def controls():
@@ -84,6 +88,13 @@ def same_trace(before, after):
 
 
 def interrupted(data):
+    lines = (DEFAULT/"interrupted/many100.txt").read_text().splitlines()
+    prefix = "size-many-scalar-100 reference_pgm "
+    need(lines[-1] == "size-many-scalar-100 pgm started" and lines[-2].startswith(prefix),
+         "Interrupted reference")
+    result = literal_eval(lines[-2][len(prefix):])
+    renewed = data["size-many-scalar-100"]["records"]["reference_pgm"]["summary"]
+    need(without_timing(result) == without_timing(renewed), "Recovered size trial differs")
     for name, keys in [("envelopes/channels-6102",{"cns","reference_cns"}),
                        ("panels/p-1739-3-3-decorrelate-scalar",{"pgm","cns"})]:
         folder = DEFAULT/"interrupted"/name.split("/")[1]
@@ -103,6 +114,8 @@ def same_inputs(saved, fresh):
          "Replay solver sources differ")
     need(saved.get("reordered_sha256") == fresh.get("reordered_sha256"),
          "Reordered input digest differs")
+    for field in ("exchange_axis","exchanged_sha256"):
+        need(saved.get(field) == fresh.get(field), "Exchanged input differs")
 
 
 def check_rejections(data):
@@ -124,7 +137,21 @@ def check_rejections(data):
     bad_group = dict(row, spec=dict(row["spec"], layout=layout))
     stats = row["group_stats"]
     bad_active = dict(row, group_stats=[dict(stats[0], active=0, share=.1)]+stats[1:])
+    swap = data["pairs/exchange-vector-3209"]
+    bins = paired_report.load_bins(DEFAULT/"bins.jsonl")
+    sample = bins[-1]
+    probes = sample["probes"]
+    def corrupted(**change):
+        entry = dict(sample,probes=[dict(probes[0],**change)]+probes[1:])
+        paired_report.inspect_bins(bins[:-1]+[entry],data)
     checks = [
+        lambda: same_inputs(swap, dict(swap, exchanged_sha256="0"*64)),
+        lambda: paired_report.inspect_bins(bins[:-1],data),
+        lambda: corrupted(bins=543),
+        lambda: corrupted(group=[1,0]),
+        lambda: corrupted(weight_error=.03),
+        lambda: corrupted(max_gap=.13),
+        lambda: corrupted(symmetric=.3),
         lambda: same_inputs(saved, dict(saved, reordered_sha256="0"*64)),
         lambda: same_inputs(saved, dict(saved, software=dict(saved["software"], sources={}))),
         lambda: input_check(dict(saved, data=dict(saved["data"], channel_test="copy")), args),
@@ -155,12 +182,18 @@ def compare_replay(folder, data):
     cases = [case for case in required(repair=False)
              if (folder/case[0]/"records.json.gz").is_file()]
     controls_found = []
-    for name in ("controls-initial.json","check_channel.json","check_envelope.json","conditioning.json"):
+    for name in ("controls-initial.json","check_channel.json","check_envelope.json","conditioning.json","check_pair.json"):
         if (folder/name).is_file():
             baseline = DEFAULT/"repair" if name == "check_envelope.json" else DEFAULT
             need(without_timing(read(baseline/name)) == without_timing(read(folder/name)),
                  "Replay control differs "+name)
             controls_found.append(name)
+    if (folder/"bins.jsonl").is_file():
+        rows = paired_report.load_bins(folder/"bins.jsonl")
+        paired_report.inspect_bins(rows,data)
+        need(without_timing(rows) == without_timing(paired_report.load_bins(DEFAULT/"bins.jsonl")),
+             "Replay bin probes differ")
+        controls_found.append("bins.jsonl")
     need(cases or controls_found, "No solver runs or controls to compare")
     for name, fresh in validate(folder,cases).items():
         saved = data[name]
@@ -252,6 +285,7 @@ def report(data):
               for k,d in r["comparisons"].items() if k != "stable"]
     need(max(cyclic) < 1e-10, "Whole-channel cycle")
     return dict(archive=count(data), controls=controls(), invalid_cases_rejected=check_rejections(data),
+                two_row=paired_report.checks(data),
                 max_reference_error=max(reference),
                 max_cycle_error=max(cyclic), allocation=allocation(data), panels=panels(data))
 

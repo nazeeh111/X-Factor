@@ -31,7 +31,7 @@ LOSS = {
     "per-channel": Scheme("all", False, "gradient", measure="separate"),
     "pooled": Scheme("pairs", True),
     **{"channel-"+s: Scheme("channel",True,share=s) for s in ("matrix","chord","pooled","singleton","envelope")},
-    **{s: Scheme("doubled", True, share=s) for s in ("spectrum", "constant", "zero", "half", "capped", "stable", "permuted")},
+    **{s: Scheme("doubled", True, share=s) for s in ("spectrum", "constant", "zero", "half", "capped", "stable", "permuted", "minimal")},
 }
 BASE = Path(__file__).resolve().parent
 DEFAULT = BASE.parent / "logs"
@@ -204,7 +204,7 @@ def log_json(path, value):
 
 
 def perform(name, layout, methods, k=4, n=32, m=8, seed=345, length=100, *, channels=3,
-            correlation="natural", destination=DEFAULT, dtype=np.float64, source=None):
+            correlation="natural", destination=DEFAULT, dtype=np.float64, source=None, exchange=False):
     """Each method is (label, settings override, optional upstream comparator)."""
     out = destination/name
     out.mkdir(parents=True, exist_ok=False)
@@ -212,6 +212,12 @@ def perform(name, layout, methods, k=4, n=32, m=8, seed=345, length=100, *, chan
                             dtype=dtype, correlation=correlation)
     archive = dict(run=name, data=inputs, software=environment(), records={}, comparisons={},
                    definitions=["J", "data_fidelity", "official_if_available"])
+    if exchange:
+        axis=2 if layout=="scalar" else 3
+        checked(s.shape[axis]==2 and layout in ("scalar","vector"), "Expected one exchangeable pair")
+        s=np.take(s,[1,0],axis=axis)
+        archive["exchange_axis"]=axis
+        archive["exchanged_sha256"]=digest(s)
     arrays = {"initial": initial(d0, s.shape[:2])}
     for label, overrides, comparator in methods:
         rho, parameter = settings(label, k, inputs["channels"])

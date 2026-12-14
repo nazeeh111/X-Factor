@@ -80,7 +80,7 @@ def decode(archive, name, shape, digest=None):
     return d
 
 
-def required(*, stress=False, repair=True):
+def required(*, repair=True):
     """Registered and post-pilot attempts. Order has no role in selection."""
     for seed in (345,346):
         for n in (100,500):
@@ -93,10 +93,10 @@ def required(*, stress=False, repair=True):
             suffix,source = ("","examples") if n==100 else ("-mir-250","mir")
             yield "mix-"+layout+suffix, layout,345,2,32,8,n,source
         for n in (3,100):
-            # The 100-step scalar stress test has a console fragment only.
-            if layout=="scalar" and n==100 and not stress:
-                continue
             yield f"size-many-{layout}-{n}", layout,345,40,32,64,n,"mir"
+        for seed in (3209,8263):
+            yield f"pairs/{layout}-{seed}", layout,seed,2,32,8,250,"mir"
+        yield f"pairs/exchange-{layout}-3209", layout,3209,2,32,8,250,"mir"
     yield "collapse", "vector",345,2,32,8,100,"examples"
     yield "collapse-mir-250", "vector",345,2,32,8,250,"mir"
     yield "joint-250", "joint",345,4,32,8,250,"mir"
@@ -113,6 +113,10 @@ def required(*, stress=False, repair=True):
 
 
 def arms(run):
+    if run.startswith("pairs/exchange-"):
+        return {"minimal"},set()
+    if run.startswith("pairs/"):
+        return {"cns","stable","minimal"},{"cns"}
     if run.startswith(("envelopes/","repair/")):
         if run.startswith("repair/") or not run.endswith("-6102"):
             return {"channel-envelope"},set()
@@ -156,6 +160,14 @@ def input_check(record, args):
         need(corr==d["channel_test"], "Different intervention")
     else:
         need(d["channel_test"]=="natural", "Unregistered channel intervention")
+    if run.startswith("pairs/") and layout=="scalar":
+        channels=2
+    if run.startswith("pairs/exchange-"):
+        need(record["exchange_axis"]==(2 if layout=="scalar" else 3), "Wrong exchange")
+        require_digest(record["exchanged_sha256"])
+        need(record["exchanged_sha256"]!=d["signal_sha256"], "Unchanged input")
+    else:
+        need("exchange_axis" not in record and "exchanged_sha256" not in record, "Unexpected exchange")
     expected=(layout,seed,k,n,m,source,channels,8,5,16)
     need(tuple(d[s] for s in ("layout","seed","k","size","filters","source","channels","support",
                                "tikhonov","pad"))==expected,"Incorrect input settings")
@@ -216,7 +228,7 @@ def line_check(run,label,row,d,shape,it,k,channels,joint):
     need(err<1e-10 and close(metrics["max_norm_error"],err), "Infeasible filter")
     need(all(close(a,b) for a,b in zip(norms(d,count),row["norms"][-1])), "Terminal filter")
     stats=row["group_stats"]
-    if label in {"stable","capped","spectrum","zero","half","constant","permuted"} or label.startswith("channel-"):
+    if label in {"stable","capped","spectrum","zero","half","constant","permuted","minimal"} or label.startswith("channel-"):
         need(len(stats)==it and all(0<=v["active"]<=1 and 0<=v["share"]<1 for v in stats), "Missing shares")
         if label.startswith("channel-"):
             need(spec["layout"]["groups"]=="channel" and
@@ -226,6 +238,11 @@ def line_check(run,label,row,d,shape,it,k,channels,joint):
         if label=="channel-envelope":
             need(all(v["share"]<=v["same_codes_chord"]+1e-12<=2/3+2e-12 for v in stats),
                  "Matched-code comparison")
+        if label=="minimal":
+            need(spec["layout"]["groups"]=="doubled" and spec["layout"]["share"]=="minimal"
+                 and all(v["pairs"]==(2 if channels==2 else 1)
+                         and v["share"] <= v["same_codes_symmetric"]+1e-12 <= .5+2e-12
+                         and v["share"] <= .5*v["active"]+1e-12 for v in stats), "Two-row statistics")
         if label in ("stable","capped"):
             need(max(v["peak_gap"] for v in stats)<=.125+1e-10,"Inverse discrepancy exceeded")
     return vals
@@ -281,9 +298,9 @@ def probe(folder,args):
         saved=record["comparisons"][key]
         need(saved.keys()==actual.keys() and all(close(saved[k],v) for k,v in actual.items()),
              "Recomputed deviation mismatch")
-    if run.startswith("panels/"):
+    if run.startswith(("panels/","pairs/")):
         holdout=read(target/"holdout.json.gz")
-        need(holdout["dataset"]=="barbara.png" and holdout["runs"].keys()==methods and
+        need(holdout["dataset"]=="barbara.png" and holdout["runs"].keys()==labels and
              holdout["iterations"]==60 and holdout["lambda_l1"]==.1 and holdout["rho"]==2.2
              and holdout["crops"]==[[37,39],[170,200],[253,358],[420,180]], "Unexpected test set")
         need(holdout["sha256"]==photos()[holdout["dataset"]],"Wrong holdout source")

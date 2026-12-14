@@ -36,7 +36,7 @@ class Scheme:
     groups: str                 # all, singleton, pairs, doubled, channel
     implicit: bool
     kernel: str = "exact"       # exact, cg, gradient
-    share: str = "none"         # zero, half, spectrum, constant, permuted, capped, stable
+    share: str = "none"         # zero, half, spectrum, constant, permuted, capped, stable, minimal
     measure: str = "joint"      # joint, separate
     tolerance: float = 1e-3
     max_cg: int = 1000
@@ -214,6 +214,20 @@ class Update:
                 yield a, b
                 continue
             mode = self.scheme.share
+            if mode == "minimal":
+                from channel import copies
+                from two_rows import greatest
+                t = greatest(a[:,:,0], self.sigma)
+                same, _ = capped_share(a, self.sigma, stable=True)
+                if np.min(t - (1-2*same)[...,None]) < -1e-9:
+                    raise ArithmeticError("A feasible symmetric contrast dominates a coordinate")
+                self.stats["share"] += float(np.mean(1-t))/2
+                self.stats["active"] += float(np.mean(t < 1))
+                key = "same_codes_symmetric"
+                self.stats[key] = self.stats.get(key,0.) + float(np.mean(same))
+                self.stats["pairs"] += 1
+                yield from copies(a,b,t)
+                continue
             if mode in {"capped", "stable"}:
                 share, j = capped_share(a, self.sigma, stable=mode == "stable")
                 u = ((1-2*share)*j)**2
@@ -267,6 +281,9 @@ class Update:
         if self.stats["pairs"]:
             self.stats["share"] /= self.stats["pairs"]
             self.stats["active"] /= self.stats["pairs"]
+            if "same_codes_symmetric" in self.stats:
+                self.stats["same_codes_symmetric"] /= self.stats["pairs"]
+                del self.stats["peak_gap"]
             if self.scheme.groups == "channel":
                 self.stats["images"] = self.stats.pop("pairs")
                 if "same_codes_chord" in self.stats:

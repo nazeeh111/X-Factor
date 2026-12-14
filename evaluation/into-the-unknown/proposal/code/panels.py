@@ -59,7 +59,7 @@ def dual_value(d, x, target):
     return bound,maximum
 
 
-def check_holdout(directory):
+def check_holdout(directory, methods=METHODS):
     original = json.loads(gzip.decompress((directory/"records.json.gz").read_bytes()))
     meta = original["data"]
     checked(not any(x["photo"]==SOURCE for x in meta["images"]), "Training/test collision")
@@ -67,7 +67,7 @@ def check_holdout(directory):
     result = dict(dataset=SOURCE, sha256=PINS[SOURCE], input=digest(s), crops=CROPS,
                   lambda_l1=LAMBDA, rho=2.2, iterations=60, initial=float(np.sum(s**2)/2), runs={})
     with np.load(directory/"dictionaries.npz",allow_pickle=False) as arrays:
-        for method in METHODS:
+        for method in methods:
             start = perf_counter(),process_time()
             d = arrays[method]
             checked(digest(d)==original["records"][method]["summary"]["dictionary_sha256"],

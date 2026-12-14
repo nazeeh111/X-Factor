@@ -22,6 +22,7 @@ def recompute(selected, complete):
     from continue_runs import extensions
     from experiment import series, perform
     import panels
+    import pair_runs
 
     cases={}
     for group in ("gray","color","split"):
@@ -31,7 +32,8 @@ def recompute(selected, complete):
                     ("color-mir",500),("extensions",250)):
         for item in extensions(group,n):
             cases[item["name"]]=item
-    available={item[0]:item for item in audit.required(stress=True,repair=False) if item[0]!="channels-345"}
+    paired={"pairs/"+item[0]:item for item in pair_runs.plans()}
+    available={item[0]:item for item in audit.required(repair=False) if item[0]!="channels-345"}
     for name,_,seed,k,n,m,steps,_ in available.values():
         if name.startswith("size-"):
             cases[name]=dict(name=name,layout=name.split("-")[2],k=k,n=n,m=m,length=steps,
@@ -57,6 +59,8 @@ def recompute(selected, complete):
         name=item[0]
         if name in cases:
             perform(**cases[name],destination=LOGS)
+        elif name in paired:
+            pair_runs.run(LOGS/"pairs",*paired[name])
         elif name in order:
             i=order[name]
             panels.run(LOGS/"panels",i,i+1,"both")
@@ -83,6 +87,7 @@ def main():
     cli=ArgumentParser(description=__doc__)
     group=cli.add_mutually_exclusive_group()
     group.add_argument("--all",action="store_true")
+    group.add_argument("--pairs",action="store_true",help="Two-row experiments and row exchanges")
     group.add_argument("--envelopes",action="store_true",help="Three paired whole-channel runs and cyclic 6102")
     group.add_argument("--list",action="store_true")
     group.add_argument("--only",action="append")
@@ -91,9 +96,12 @@ def main():
     if args.envelopes:
         args.only=["groups/channels-345","groups/channels-2217",
                    "envelopes/channels-345","envelopes/channels-2217","envelopes/cyclic-6102"]
+    if args.pairs:
+        from audit import required
+        args.only=[r[0] for r in required() if r[0].startswith("pairs/")]
     if args.list:
         from audit import required
-        print(*(x[0] for x in required(stress=True,repair=False) if x[0]!="channels-345"),sep="\n")
+        print(*(x[0] for x in required(repair=False) if x[0]!="channels-345"),sep="\n")
         return
     modules=[ROOT/"code"/folder for folder in ("sporco","filetype","compat")]
     if not all(p.is_dir() for p in modules):
@@ -104,11 +112,13 @@ def main():
                       MPLBACKEND="Agg",MPLCONFIGDIR=str(ROOT/".cache"/"mpl"))
     sys.path[1:1]=paths
     helpers=[("controls","controls-initial"),("check_channel","check_channel"),
-             ("check_envelope","check_envelope")]
+             ("check_envelope","check_envelope"), ("check_pair","check_pair")]
     if not args.controls:
         recompute(args.only,args.all)
         if not args.only:
             helpers.append(("conditioning","conditioning"))
+            if args.all:
+                subprocess.run([sys.executable,"-B",CODE/"real_bins.py",LOGS/"bins.jsonl"],check=True)
         else:
             helpers=[]
     LOGS.mkdir(exist_ok=True)
