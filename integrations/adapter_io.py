@@ -1,6 +1,6 @@
 """Exchange a prompt and bounded stdout with a configured POSIX command."""
 
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 import errno
 import os
 import select
@@ -13,7 +13,26 @@ import time
 
 
 def has_exited(child):
-    return os.waitid(os.P_PID, child.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT) is not None
+    """Observe our child without collecting its status before group cleanup."""
+    if hasattr(os, "waitid"):
+        return os.waitid(os.P_PID, child.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT) is not None
+    return _kqueue_exited(child.pid)
+
+
+def _kqueue_exited(pid):
+    # macOS Python before 3.13 lacks waitid. Popen.poll() would reap the
+    # leader, so the group identifier could be reused before stop_group.
+    event = select.kevent(pid, filter=select.KQ_FILTER_PROC, flags=select.KQ_EV_ADD,
+                          fflags=select.KQ_NOTE_EXIT)
+    with closing(select.kqueue()) as queue:
+        try:
+            # Separate registration from retrieval so registration errors
+            # are raised, never mistaken for a NOTE_EXIT event.
+            queue.control([event], 0, 0)
+        except ProcessLookupError:
+            # The child can finish before registration. We still own wait().
+            return True
+        return bool(queue.control([], 1, 0))
 
 
 def stop_group(child):

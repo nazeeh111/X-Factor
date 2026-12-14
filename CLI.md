@@ -2,6 +2,13 @@
 
 The core uses the Python standard library and POSIX file locking. Use Python 3.10+ for the full test and example suite. A host with model and source tools supplies research capability. The bundled smoke test works offline.
 
+On macOS the command runner uses [`os.waitid`](https://docs.python.org/3.13/library/os.html#os.waitid)
+when available and [`kqueue`](https://docs.python.org/3.12/library/select.html#kqueue-objects)
+on Python 3.10–3.12. Both leave the exit status available for the owner to
+collect. If an older checkout reports a missing `os.waitid` on macOS, use
+this checkout or run that revision with Python 3.13+ on `PATH`. Then try
+`python3 -S examples/plug-in/test.py` with the same interpreter.
+
 ## Native agent
 
 Open this repository or a staged Stack+ X Factor package as a project. Explicitly ask the host to run [the skill](.agents/skills/x-factor/SKILL.md) on the problem. The agent runs the following commands on your behalf. The positional argument accepts an exact name, URL or a complete objective. A UTF-8 file preserves original line endings and wording.
