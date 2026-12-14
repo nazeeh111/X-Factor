@@ -165,6 +165,20 @@ jobs:
           python3 -IBS "$S/profiles/replay.py" 26
           python3 -IBS "$S/splits/replay.py" 28 --regenerate
           python3 -IBS "$S/splits/replay.py" 34
+  cube-formal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Check the three bound statements and the altered table with Lean 4.19
+        run: |
+          release=lean-4.19.0-linux.tar.zst
+          digest=6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe
+          curl --fail --location --silent --show-error --retry 2 \
+            "https://github.com/leanprover/lean4/releases/download/v4.19.0/$release" -o "$RUNNER_TEMP/$release"
+          echo "$digest  $RUNNER_TEMP/$release" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/$release" -C "$RUNNER_TEMP"
+          python3 -IBS evaluation/frontiers/face-limits/replay.py --lean "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean"
   cube219:
     runs-on: ubuntu-24.04
     timeout-minutes: 110

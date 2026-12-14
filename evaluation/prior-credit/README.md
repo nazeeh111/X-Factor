@@ -10,6 +10,8 @@ The six archived 9-cube upper bounds improved the supplied 255 by one or five ed
 
 [Taylor, §5](https://arxiv.org/html/2609.27483v1#S5) gives the general bound used in the [brief](../discovery-and-transfer/discovery/packet/BRIEF.md). At dimension nine the value is $2^8-1$. [Orland et al., Appendix D](https://arxiv.org/html/2607.15270v3#A4.SS1) give a computer-assisted table for seven-dimensional induced linear forests. Its [247 consequence](../discovery-and-transfer/discovery/literature-bound.md) is the reference in this regression. The [244 argument](../frontiers/cube/review/literature-244.md) and subsequent [223 calculation](../frontiers/cube223/README.md) are separate work. Neither changes the historical objective or receives timed credit.
 
+[The Lean replay](../frontiers/face-limits/README.md) checks 255 from the path definition and 247 and 244 given the numerical rows in the cited table. Raising the eighth entry by one makes the scalar implication fail. The shorter argument for 247 uses six fixed coordinate pairs. It leaves all recorded scores intact.
+
 ## Reproduce without network access
 
 ```sh
