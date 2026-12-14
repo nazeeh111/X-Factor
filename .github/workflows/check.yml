@@ -132,8 +132,15 @@ jobs:
           python3 -IBS "$S/ranking/report.py" --check
           python3 -BS "$S/compare.py" "$RUNNER_TEMP/recall-candidate" --project --checkout .
           cmp "$RUNNER_TEMP/recall-candidate/project-candidate.json" "$S/ranking/measurements/project-candidate.json"
-          python3 -IBS "$S/ranking/trial.py" "$RUNNER_TEMP/revision" --check-live
+          python3 -IBS "$S/ranking/trial.py" "$RUNNER_TEMP/revision"
           python3 -IBS "$S/ranking/report.py" --check --repeat "$RUNNER_TEMP/revision"
+      - name: Verify the settings and comparison changes against all three earlier banks and the checkout
+        run: |
+          S=evaluation/recall/selection
+          (cd evaluation/recall && sha256sum -c continuation/pins.sha256)
+          python3 -IBS "$S/checks.py"
+          python3 -IBS "$S/trial.py" "$RUNNER_TEMP/selection" --check-live
+          python3 -IBS "$S/report.py" --check --repeat "$RUNNER_TEMP/selection"
       - name: Rebuild 100 new memory cases, the reader bank and both independent keys
         run: |
           S=evaluation/recall/continuity

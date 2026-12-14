@@ -8,6 +8,8 @@ A later [component test and corrections](development.md) show which changes help
 
 [A later revision](ranking/README.md) found 53 complete sets on the third catalogue and 38 on the second after inspecting failures. It still missed six abstentions on the third.
 
+[A fourth bank](continuity/README.md) exposed severe over-retrieval. After development, the [settings and comparison changes](selection/README.md) returned exactly the requested records on 87 of 216 questions, up from 37. That includes correct abstentions. These figures describe exposed questions.
+
 ## Confirmation on saved runs
 
 [Protocol](confirmation-protocol.md) · [Frozen readers](confirm-pins.json) · [Case commitment](confirm-holdout.sha256) · [Independent review](confirmation-review/review.md) · [All rankings](native/outcomes.json) · [Time samples](native/cost.json)

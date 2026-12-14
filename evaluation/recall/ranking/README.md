@@ -33,13 +33,13 @@ These effects overlap. They cannot be added. During development we also tried ex
 
 ## Replay
 
-Use Python 3.10 or later with full Git history. The program builds the two histories independently, uses the same pinned writer and invokes each reader in a fresh Python process. Every arm receives the same saved bytes and questions without targets. Except for the lexical control, only the selector file changes in the previous runtime. The order of readers reverses for the second block and the questions are shuffled again. The optional last check compares the current full checkout against the isolated revision. Use it only when expecting the same behavior.
+Use Python 3.10 or later with full Git history. The program builds the two histories independently, uses the same pinned writer and invokes each reader in a fresh Python process. Every arm receives the same saved bytes and questions without targets. Except for the lexical control, only the selector file changes in the previous runtime. The order of readers reverses for the second block and the questions are shuffled again. The optional `--check-live` flag expects the checkout to reproduce that historical reader. Use the [new comparison](../selection/README.md) to check current behavior against its own pin.
 
 ```sh
 S=evaluation/recall
 python3 -IBS "$S/ranking/report.py" --check
 python3 -BS "$S/compare.py" /tmp/xf-recall-first --project --checkout .
-python3 -IBS "$S/ranking/trial.py" /tmp/xf-recall-compare --check-live
+python3 -IBS "$S/ranking/trial.py" /tmp/xf-recall-compare
 python3 -IBS "$S/ranking/report.py" --check --repeat /tmp/xf-recall-compare
 ```
 
