@@ -27,6 +27,8 @@ jobs:
           python3 -B -S evaluation/confirmation/replay.py --rows "$RUNNER_TEMP/v2-rows.json"
           python3 -B -S evaluation/replication/tables.py "$RUNNER_TEMP/v2-rows.json" --target record --check evaluation/confirmation/results.md
           python3 -B -S evaluation/confirmation/replay.py --solvers
+      - name: Check the image archive, allocation controls and all 48 held-out panels
+        run: python3 -B -S evaluation/into-the-unknown/proposal/code/verify.py
       - name: Test the publication-transfer desk on invented inputs
         run: |
           python3 -B -S evaluation/paper-transfer/controls.py

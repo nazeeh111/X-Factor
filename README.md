@@ -23,6 +23,8 @@ If work stalls, ask the agent to **try a moonshot**. It can test a different exp
 
 **How far must a shorter schedule move?** A strict improvement on the posted Ta32 schedule must change at least **14 of 15 machine orders** and reverse at least **28 pairs**. A second implementation reproduced the count of 444,299,227,924,285,440 ties in one specified swap neighborhood. The unrestricted optimum remains between 1774 and 1783. [Two inversion checks](evaluation/frontiers/inversions/README.md) · [All 105 pairs](evaluation/frontiers/ta32/README.md) · [Earlier evidence](evaluation/frontiers/scheduling/README.md) · [Independent audit](evaluation/frontiers/scheduling/review/review.md)
 
+**Can a dictionary update share less information across color channels?** A new allocation rule reduced the fraction shared on all three tested sets of coefficients. It reduced training loss on one seed and took more CPU time than ordinary consensus on all three. [Image experiments](evaluation/into-the-unknown/README.md) · [Independent check and tie repair](evaluation/into-the-unknown/proposal/review.md)
+
 These are separate research investigations. They provide no estimate of how often a workflow will make a discovery. [Open questions and replays](evaluation/frontiers/README.md) · [Matched corrections](evaluation/replication/protocol.md) · [What it costs to reuse evidence](evaluation/retest/README.md)
 
 ## Continue after a correction
