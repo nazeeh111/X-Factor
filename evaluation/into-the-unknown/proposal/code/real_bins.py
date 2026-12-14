@@ -134,7 +134,7 @@ class Inspected(Update):
         yield from blocks
 
 
-def trial(folder,name,method):
+def trial(folder,name,method,inspector=Inspected):
     time0=perf_counter(),process_time()
     archived=read(folder/name/"records.json.gz")
     entry=archived["records"][method]
@@ -142,7 +142,7 @@ def trial(folder,name,method):
     s,d0,inputs=problem(meta["layout"],2,32,8,meta["seed"],channels=meta["channels"],source="mir")
     need(inputs==meta,"Training input changed")
     sparse=coder(initial(d0,s.shape[:2]).reshape(d0.shape),s,3.,0.)
-    solver=Inspected(d0,s,LOSS[method],2.2)
+    solver=inspector(d0,s,LOSS[method],2.2)
     solver.probes=[]
     deviation=0.
     mass_error=0.

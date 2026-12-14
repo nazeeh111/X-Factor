@@ -14,6 +14,7 @@ from zipfile import ZipFile
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import paired_report
 import direct_report
+import fit_report
 from audit import (BASE, DEFAULT, PANEL, close, count, decode, input_check, line_check,
                    need, read, required, validate)
 
@@ -145,7 +146,19 @@ def check_rejections(data):
     def corrupted(**change):
         entry = dict(sample,probes=[dict(probes[0],**change)]+probes[1:])
         paired_report.inspect_bins(bins[:-1]+[entry],data)
+    fits=fit_report.probes(DEFAULT,data)
+    signed=fits[0]["probes"]
+    def changed_fit(**change):
+        entry=dict(fits[0],probes=[dict(signed[0],**change)]+signed[1:])
+        fit_report.inspect([entry]+fits[1:],data)
     checks = [
+        lambda: fit_report.inspect(fits[:-1],data),
+        lambda: changed_fit(group=[0,1,2]),
+        lambda: changed_fit(max_gap=.126),
+        lambda: changed_fit(max_width=.000011),
+        lambda: changed_fit(conjugacy_error=.1),
+        lambda: changed_fit(element_error=.3),
+        lambda: changed_fit(identity=0),
         lambda: same_inputs(swap, dict(swap, exchanged_sha256="0"*64)),
         lambda: paired_report.inspect_bins(bins[:-1],data),
         lambda: corrupted(bins=543),
@@ -196,6 +209,11 @@ def compare_replay(folder, data):
         need(without_timing(rows) == without_timing(paired_report.load_bins(DEFAULT/"bins.jsonl")),
              "Replay bin probes differ")
         controls_found.append("bins.jsonl")
+    if (folder/"fit/probes.jsonl").exists():
+        measured=fit_report.probes(folder,data)
+        need(without_timing(measured)==without_timing(fit_report.probes(DEFAULT,data)),
+             "Directed training probes changed")
+        controls_found.append("fit/probes.jsonl")
     if (folder/"directed").exists():
         before,after = DEFAULT/"directed",folder/"directed"
         direct_report.summarize(after,data)
@@ -303,6 +321,7 @@ def report(data):
     return dict(archive=count(data), controls=controls(), invalid_cases_rejected=check_rejections(data),
                 two_row=paired_report.checks(data),
                 directed=direct_report.summarize(DEFAULT/"directed",data),
+                directed_training=fit_report.report(DEFAULT,data,same_trace),
                 max_reference_error=max(reference),
                 max_cycle_error=max(cyclic), allocation=allocation(data), panels=panels(data))
 

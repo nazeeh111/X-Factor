@@ -30,7 +30,7 @@ LOSS = {
     "pgm": Scheme("all", False, "gradient"),
     "per-channel": Scheme("all", False, "gradient", measure="separate"),
     "pooled": Scheme("pairs", True),
-    **{"channel-"+s: Scheme("channel",True,share=s) for s in ("matrix","chord","pooled","singleton","envelope")},
+    **{"channel-"+s: Scheme("channel",True,share=s) for s in ("matrix","chord","pooled","singleton","envelope","directed")},
     **{s: Scheme("doubled", True, share=s) for s in ("spectrum", "constant", "zero", "half", "capped", "stable", "permuted", "minimal")},
 }
 BASE = Path(__file__).resolve().parent

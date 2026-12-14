@@ -198,6 +198,26 @@ class Update:
                 b = np.take(self.s, block, axis=ROW)
             if self.scheme.groups == "channel":
                 from channel import contrast, copies
+                if self.scheme.share == "directed":
+                    from directed import allocate
+                    w,width,steps = allocate(a[:,:,0],self.sigma,self.size[1]%2==0)
+                    t = contrast(a,self.sigma,"matrix")
+                    g = len(block)
+                    shared = 1-np.trace(w,axis1=-2,axis2=-1)/g
+                    common = (1-t)*(1-1/g)
+                    if np.max(shared-common)>1e-5:
+                        raise ArithmeticError("Feasible common contrast below lower bound")
+                    self.stats["share"] += float(np.mean(shared))
+                    self.stats["active"] += float(np.mean(shared>0))
+                    self.stats["pairs"] += 1
+                    key = "same_codes_common"
+                    self.stats[key] = self.stats.get(key,0.) + float(np.mean(common))
+                    self.stats["max_width"] = max(self.stats.get("max_width",0.),float(width.max()))
+                    self.stats["iterations"] = self.stats.get("iterations",0)+int(steps.sum())
+                    for i in range(g):
+                        factor = np.sqrt(w[:,:,i])[:,:,None,:,None]
+                        yield factor*a,factor*b
+                    continue
                 if self.scheme.share == "envelope":
                     from envelope import bounded
                     t, chord = bounded(a, self.sigma)
@@ -286,6 +306,8 @@ class Update:
                 del self.stats["peak_gap"]
             if self.scheme.groups == "channel":
                 self.stats["images"] = self.stats.pop("pairs")
+                if "same_codes_common" in self.stats:
+                    self.stats["same_codes_common"] /= self.stats["images"]
                 if "same_codes_chord" in self.stats:
                     self.stats["same_codes_chord"] /= self.stats["images"]
                 del self.stats["peak_gap"]

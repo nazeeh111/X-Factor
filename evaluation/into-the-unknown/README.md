@@ -26,6 +26,34 @@ The [witnesses](proposal/logs/directed/results/) contain the actual masses and m
 
 The first solver pilot lost precision by subtracting nearly equal log determinants and failed during the two-row, five-filter block. The repaired line search works with relative eigenvalues. [Controls](proposal/code/check_directed.py) cover 1,200 synthetic matrices, their exchanges and 96 scalar, orthogonal and commuting examples. These controls overlap development data. The [later training design](proposal/fit.md) separates application of the method inside the iteration from these fixed-coefficient results.
 
+### Does directing mass improve training?
+
+**The two unused draws split.** Seed 4703 gave a higher training loss and a lower fixed-work test loss than ordinary consensus. Seed 9281 gave the reverse. Neither test difference establishes a difference in the optimized coding loss. The primal and dual intervals overlapped on all five comparisons. Ordinary consensus used less CPU on every draw.
+
+The [paired experiment](proposal/fit.md) uses two 32×32 RGB crops, eight scalar filters, channel-specific codes and 250 steps with unchanged penalties. The [order and summaries](proposal/logs/fit/sequence.txt) contain all 25 training endpoints including five upstream references. For the three repeated draws, all nine comparison trajectories, norms, sharing statistics and final array hashes matched the earlier runs. The two additional draws reuse the same four source photographs. All test scores use 60 coding iterations on the same four Barbara crops at each fitted dictionary.
+
+| Draw | Consensus | Common | Envelope | Directed | Test, consensus | Test, directed | Training CPU s, consensus / directed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 345 | 9.518249 | 9.494703 | 9.551238 | 9.421694 | 3.832887 | 3.810141 | 2.59 / 54.73 |
+| 2217 | 2.856308 | 2.826681 | 2.824168 | 2.837466 | 3.156495 | 3.131428 | 2.67 / 53.84 |
+| 6102 | 5.898301 | 5.945615 | 5.946079 | 5.936166 | 4.073929 | 4.102711 | 2.53 / 63.41 |
+| 4703, new | 2.627567 | 2.628048 | 2.628191 | 2.627987 | 4.074252 | 4.068948 | 2.54 / 29.74 |
+| 9281, new | 2.596537 | 2.596417 | 2.596853 | 2.596480 | 4.390093 | 4.390264 | 2.71 / 23.06 |
+
+Sharing is measured on the **same coefficients** from the directed run, separately from the training comparison. Each row averages over 272,000 group-frequency evaluations. The directed CPU cost includes computing the common comparator. The implementation computes weighted blocks even when the identity suffices. Active is the fraction of nonidentity allocations.
+
+| Draw | Directed share | Common share | Active | Directed final / initial | Last-ten range / last | Test gap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 345 | 0.002143 | 0.007392 | 3.571% | 32.65% | 0.5015% | 0.98% |
+| 2217 | 0.003393 | 0.007892 | 3.315% | 40.15% | 0.2387% | 3.32% |
+| 6102 | 0.004039 | 0.007794 | 4.446% | 30.84% | 0.1075% | 2.25% |
+| 4703 | 0.000138 | 0.000534 | 0.442% | 46.81% | 0.1809% | 2.07% |
+| 9281 | 0.000063 | 0.000248 | 0.200% | 66.88% | 0.2819% | 1.30% |
+
+Seed 345 missed the 0.5% settling criterion. Seed 9281 missed the loss ratio target of 0.6. All five directed runs reached the end within the registered numerical gap target for sharing. This gap concerns the local allocation problem only.
+
+The first attempt at auditing the applied rows compared an average against an accumulator before normalization. That check stopped before completing a trajectory. The [corrected replay](proposal/code/fit_probe.py) compared sums at that stage and checked every normalized training statistic and both endpoint digests on all five draws. At five steps it compared all weighted coefficients and targets, conjugacy, direct inverses and primal–dual intervals on [27,200 bins](proposal/logs/fit/probes.jsonl). Identity sufficed on 26,735. The maximum response discrepancy was 0.12499979 and the widest recomputed interval was below 6.4×10⁻⁶. This additional audit used 207.21 CPU seconds. The probes repeat the optimizer to reconstruct weights and use a different calculation for the inverse and dual checks.
+
 ## Two rows with unequal weights
 
 When each copy may retain a different fraction of its own row, the [two-row derivation](proposal/code/two_rows.md) gives the largest feasible pair coordinate by coordinate. This optimizes a local constraint on the mean inverse with fixed coefficients. The [proof and prediction](https://github.com/nazeeh111/X-Factor/blob/a795f64/evaluation/into-the-unknown/proposal/code/two_rows.md) preceded this implementation. The choice of question followed earlier experiments. It is a candidate contribution with open priority.
@@ -143,6 +171,7 @@ replay="$work/proposal/code/repeat.py"
 "$py" -B "$replay" --controls
 "$py" -B "$src/independent.py"
 "$py" -B "$replay" --directed
+"$py" -B "$replay" --fit
 "$py" -B "$replay" --pairs
 "$py" -B "$replay" --only panels/p-915-2-3-natural-scalar
 python3 -B "$src/verify.py" --replay "$work/proposal/logs"
@@ -150,6 +179,6 @@ python3 -B "$src/verify.py" --replay "$work/proposal/logs"
 
 For the exact scalar example alone use `python3 -IBS "$src/exact_directed.py"`. For the saved numerical certificates, `"$py" -B "$src/direct_verify.py" "$src/../logs/directed"` needs NumPy only. The `--directed` option reruns the earlier envelope experiments before generating new Grams, solutions and certificates. Use `--envelopes` instead to skip the matrix optimization.
 
-The last comparison requires exact numerical agreement with the archived runs and controls found in the replay directory. It checks solver fingerprints and the reordered input digest. Timing and process memory may differ. Floating-point libraries can change hashes. Use `--list` to see other available cases. In a fresh destination `--all` runs every grid panel and the stress test, including the 100-step scalar rerun. It also repeats the seven trajectories for frequency-level checks. The [original aborted log](proposal/logs/channels-345/) retains four missing-key errors in channel statistics. Its corrected comparisons are under [groups](proposal/logs/groups/). The [interruption records](proposal/logs/interrupted/) preserve the incomplete seed 6102, the incomplete grid case and the larger stress test. Completed prefixes of the first two matched on rerun. Only the summary, including the array hashes, survived for the interrupted scalar reference.
+The last comparison requires exact numerical agreement with the archived runs and controls found in the replay directory. It checks solver fingerprints and the reordered input digest. Timing and process memory may differ. Floating-point libraries can change hashes. Use `--list` to see other available cases. In a fresh destination `--all` runs every grid panel and the stress test, including the 100-step scalar rerun. The frequency checks repeat seven earlier trajectories and five directed training runs. The [original aborted log](proposal/logs/channels-345/) retains four missing-key errors in channel statistics. Its corrected comparisons are under [groups](proposal/logs/groups/). The [interruption records](proposal/logs/interrupted/) preserve the incomplete seed 6102, the incomplete grid case and the larger stress test. Completed prefixes of the first two matched on rerun. Only the summary, including the array hashes, survived for the interrupted scalar reference.
 
 The [prior review](review/review.md) and [follow-up plan](proposal/code/envelopes.md) credit grouped consensus, operator Jensen inequalities, inverse bias and diagonal preconditioning. The measurements address a particular allocation criterion. Publication priority remains unresolved.

@@ -59,6 +59,9 @@ def recompute(selected, complete):
         name=item[0]
         if name in cases:
             perform(**cases[name],destination=LOGS)
+        elif name.startswith("fit/"):
+            from fit_runs import run
+            run(LOGS/"fit",item[2])
         elif name in paired:
             pair_runs.run(LOGS/"pairs",*paired[name])
         elif name in order:
@@ -99,6 +102,7 @@ def main():
     cli=ArgumentParser(description=__doc__)
     group=cli.add_mutually_exclusive_group()
     group.add_argument("--all",action="store_true")
+    group.add_argument("--fit",action="store_true",help="Five training comparisons and inverse probes")
     group.add_argument("--pairs",action="store_true",help="Two-row experiments and row exchanges")
     group.add_argument("--directed",action="store_true",help="Envelope runs and full matrix witnesses")
     group.add_argument("--envelopes",action="store_true",help="Three paired whole-channel runs and cyclic 6102")
@@ -109,9 +113,9 @@ def main():
     if args.envelopes or args.directed:
         args.only=["groups/channels-345","groups/channels-2217",
                    "envelopes/channels-345","envelopes/channels-2217","envelopes/cyclic-6102"]
-    if args.pairs:
+    if args.pairs or args.fit:
         from audit import required
-        args.only=[r[0] for r in required() if r[0].startswith("pairs/")]
+        args.only=[r[0] for r in required() if r[0].startswith("fit/" if args.fit else "pairs/")]
     if args.list:
         from audit import required
         print(*(x[0] for x in required(repair=False) if x[0]!="channels-345"),sep="\n")
@@ -130,6 +134,9 @@ def main():
         recompute(args.only,args.all)
         if args.directed or args.all:
             directed()
+        if args.fit or args.all:
+            from fit_probe import repeat
+            repeat(LOGS,LOGS/"fit/probes.jsonl")
         if not args.only:
             helpers.append(("conditioning","conditioning"))
             if args.all:

@@ -108,11 +108,15 @@ def required(*, repair=True):
     for stage in (("envelopes","repair") if repair else ("envelopes",)):
         for name in ("channels-345","channels-2217","channels-6102","cyclic-6102"):
             yield stage+"/"+name,"scalar",int(name.split("-")[1]),2,32,8,250,"mir"
+    for seed in (345,2217,6102,4703,9281):
+        yield f"fit/color-{seed}", "scalar",seed,2,32,8,250,"mir"
     for seed,c,k,r,layout in product((915,1739),(2,3),(3,6),("natural","decorrelate","copy"),REPS):
         yield f"panels/p-{seed}-{c}-{k}-{r}-{layout}",layout,seed,k,16,8,100,"mir"
 
 
 def arms(run):
+    if run.startswith("fit/"):
+        return {"cns","channel-matrix","channel-envelope","channel-directed"},{"cns"}
     if run.startswith("pairs/exchange-"):
         return {"minimal"},set()
     if run.startswith("pairs/"):
@@ -235,6 +239,11 @@ def line_check(run,label,row,d,shape,it,k,channels,joint):
                  spec["layout"]["share"]==label.removeprefix("channel-") and
                  all(v["images"]==k and v["share"] <= (1-1/channels)*v["active"]+1e-12
                      for v in stats),"Channel allocation")
+        if label=="channel-directed":
+            need(all(0<=v["same_codes_common"]<=2/3+1e-12 and
+                     v["share"]<=v["same_codes_common"]+1e-5 and
+                     -1e-9<=v["max_width"]<=1e-5 and type(v["iterations"]) is int
+                     and v["iterations"]>=0 for v in stats), "Directed allocation log")
         if label=="channel-envelope":
             need(all(v["share"]<=v["same_codes_chord"]+1e-12<=2/3+2e-12 for v in stats),
                  "Matched-code comparison")
@@ -298,7 +307,7 @@ def probe(folder,args):
         saved=record["comparisons"][key]
         need(saved.keys()==actual.keys() and all(close(saved[k],v) for k,v in actual.items()),
              "Recomputed deviation mismatch")
-    if run.startswith(("panels/","pairs/")):
+    if run.startswith(("panels/","pairs/","fit/")):
         holdout=read(target/"holdout.json.gz")
         need(holdout["dataset"]=="barbara.png" and holdout["runs"].keys()==labels and
              holdout["iterations"]==60 and holdout["lambda_l1"]==.1 and holdout["rho"]==2.2
