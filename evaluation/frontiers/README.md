@@ -12,7 +12,7 @@ The [open continuations](continuations/README.md) start from these findings. The
 
 ## Work outside the timed comparison
 
-The [supplemental Ta32 proofs](ta32/README.md) now exclude all 105 pairs of unchanged machine orders. A strict improvement must change at least 14 orders and reverse at least 26 pairs. Two [inversion calculations](inversions/README.md) exclude totals of 26 and 27, raising the lower bound to **28**. The original table above gives the starting results for the timed investigations.
+The [supplemental Ta32 proofs](ta32/README.md) now exclude all 105 pairs of unchanged machine orders. A strict improvement must change at least 14 orders and reverse at least 26 pairs. Two [inversion calculations](inversions/README.md) exclude totals of 26 and 27, raising the lower bound to 28. A subsequent [split certificate](inversions/splits/README.md) and reverse-time checker exclude all totals through 34 under the same width conditions. An improvement would require **35 or more** pair reversals. The original table above gives the starting results for the timed investigations.
 
 Two programs now support a **ceiling of 221 edges**. The first [attachment calculation](cube221/README.md) rules out completing a dense 112-vertex layer to a prefix of length 222. A [separate implementation](cube221/review/REVIEW.md) bounds the opposite layer by 108 vertices where the prefix needs 111. The checks share the original reduction and some lower-dimensional code.
 

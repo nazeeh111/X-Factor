@@ -18,6 +18,8 @@ def main():
     args = cli.parse_args()
     rows = source.data()
     raw = source.validate(rows)
+    if raw.encode("ascii") != (HERE / "splits" / "input.txt").read_bytes():
+        raise ValueError("Split certificate and movement premises concern different inputs")
     flags = ["-fsanitize=undefined", "-fno-sanitize-recover=undefined"] if args.sanitize else []
     with tempfile.TemporaryDirectory() as tmp:
         exe = Path(tmp) / "ta32"

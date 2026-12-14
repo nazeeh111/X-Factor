@@ -1,5 +1,7 @@
 # Testing the two smallest inversion totals for Ta32
 
+The first tests below establish a floor of 28. A [later certificate](splits/README.md) strengthens it to **35**. The later proof uses the same four width counts, independently of the 26 and 27 calculation below. A [direct search](profiles/README.md) reproduces an earlier failure at 32 and shows how the extra order splits closed it.
+
 **Every schedule shorter than the posted 1783 must reverse at least 28 pairs of operations on their respective machines.** This is a computer-assisted restriction on the form of an improvement. The [Taillard results register](https://optimizizer.com/TA.php) also lists the unrestricted interval of 1774–1783. A makespan bound alone does not imply this distance from the particular witness. We have not established publication priority.
 
 The [pair and width proofs](../ta32/README.md) imply a lower bound of 26 inversions for any schedule strictly improving on the posted 1783. This follow-up tests the possibility of 26 or 27. An inversion is a pair of operations on one machine whose relative order differs from the posted schedule.

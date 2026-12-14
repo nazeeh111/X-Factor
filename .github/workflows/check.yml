@@ -142,7 +142,7 @@ jobs:
           python3 -IBS "$S/report.py" --check --repeat "$RUNNER_TEMP/recall-four"
   scheduling:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
       - name: Check all frozen, timed and supplemental Ta32 proofs at both horizons
@@ -151,6 +151,13 @@ jobs:
           python3 -IBS evaluation/frontiers/ta32/verify.py --prior --secondary
       - name: Test the inversion bound and the original schedule
         run: python3 -IBS evaluation/frontiers/inversions/replay.py --sanitize
+      - name: Reconstruct the independent cost search and check every split against the four premises
+        run: |
+          S=evaluation/frontiers/inversions
+          (cd "$S/splits" && sha256sum -c SHA256SUMS)
+          python3 -IBS "$S/profiles/replay.py" 26
+          python3 -IBS "$S/splits/replay.py" 28 --regenerate
+          python3 -IBS "$S/splits/replay.py" 34
   cube220:
     runs-on: ubuntu-24.04
     timeout-minutes: 55
