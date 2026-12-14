@@ -401,9 +401,7 @@ class ProjectSetup(unittest.TestCase):
     def stage_checkout(self, engine):
         integration = engine / "integrations"
         integration.mkdir(parents=True)
-        for source in (SETUP, ROOT / "integrations" / "involvement.py",
-                       ROOT / "integrations" / "three_cubes.py", ROOT / "integrations" / "knowledge.py",
-                       ROOT / "integrations" / "stack_tools.py", ROOT / "integrations" / "adapter_io.py", ROOT / "integrations" / "vault.py"):
+        for source in SETUP.parent.glob("*.py"):
             shutil.copyfile(source, integration / source.name)
         skill = engine / setup.SKILL
         skill.mkdir(parents=True)

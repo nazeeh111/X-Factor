@@ -49,8 +49,11 @@ def git(where, *args):
 def check_release(engine):
     obsolete = [path.relative_to(engine) for path in (engine / "integrations").glob("*")
                 if path.stem in {"learning", "practice", "study"} or path.stem.startswith("study_")]
-    obsolete += [path for path in ("docs/learning.md", "examples/learning-journey")
-                 if (engine / path).exists()]
+    # A filesystem copy can include empty directories which Git never ships.
+    obsolete += [path.relative_to(engine) for path in (engine / "examples/learning-journey").rglob("*")
+                 if path.is_file() or path.is_symlink()]
+    if (engine / "docs/learning.md").exists():
+        obsolete.append("docs/learning.md")
     require(not obsolete, f"Obsolete engine paths in installation {obsolete}")
 
 
