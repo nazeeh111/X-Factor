@@ -12,7 +12,6 @@ from tempfile import TemporaryDirectory
 import time
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
 MODULES = ("Representatives", "Counts", "Carries", "Reflection", "Semigroup", "Families", "Check")
 STATEMENTS = ("Apery.eliahou", "Apery.Window.spaced", "four_left")
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
@@ -92,8 +91,11 @@ def check(packet):
 
 
 def replay(home):
+    # Only the driver lives in a checkout. The verifier also runs under /tmp/<run>.
+    launcher = HERE.parents[2] / "research"
+
     def execute(*args):
-        result = subprocess.run([sys.executable, "-BS", ROOT / "research", *args], cwd=home,
+        result = subprocess.run([sys.executable, "-BS", launcher, *args], cwd=home,
                                 text=True, capture_output=True, stdin=subprocess.DEVNULL, timeout=4000)
         require(not result.returncode, result.stderr[-900:])
         return json.loads(result.stdout)
