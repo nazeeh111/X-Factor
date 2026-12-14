@@ -22,9 +22,45 @@ The report certifies an exact minimum of **7** after two rounds. The first round
 
 `replay_adapter.py` is deterministic and makes no inference calls. Replace its `model` argv with your own adapter to use a standalone model. For a native host, remove the `model` entry and use the JSON packet returned by the front door. Submit your candidate through `python3 xfactor.py submit RUN -`. The [CLI guide](../../CLI.md) describes both routes.
 
-`search.py` computes the candidate with Dijkstra's algorithm. `check.py` independently reads the supplied network, checks that the route really costs 7 and checks that the labels satisfy `label[v] - label[u] <= weight(u, v)` on every directed edge. Summing these inequalities along any S-to-T route gives a lower bound of `label[T] - label[S]`, which the supplied route attains. The checker rejects a genuine route of cost 8 presented as optimal and rejects the original certificate under a changed objective that merely asks for a route of cost at most 8.
+`search.py` proposes a route and vertex labels. `check.py` independently reads the supplied network, checks the route cost and checks that the labels satisfy `label[v] - label[u] <= weight(u, v)` on every directed edge. Summing these inequalities along any S-to-T route gives a lower bound of `label[T] - label[S]`, which the supplied route attains. The checker rejects a genuine route of cost 8 presented as optimal and rejects the original certificate under a changed objective that merely asks for a route of cost at most 8.
 
 To adapt the example, copy the directory into your project. Replace the objective, inputs, capability and checker, then update the command argv and `evidence_files` in your copy of `config.json`. The command working directory defaults to the config's directory. Include trusted dependencies and data that the checker actually uses in `evidence_files`, and keep logs on stderr so stdout contains a single JSON object. Bind your verifier to the objective it supports. If you move only the config, copy its relative dependencies too. If the capability fails, the run records a tool failure and the replay stops at the missing observation. If the checker rejects a candidate, its detail identifies the failed obligation.
+
+## Try another network
+
+Each row in `network.json` has a source name, a destination name and a signed
+integer cost. If two arcs share their endpoints, a route identified by vertex
+names can take the cheaper one. The checker still tests every arc. For example,
+the two-step route below beats the direct edge even though its first hop alone
+costs more.
+
+```sh
+python3 -S - <<'PY'
+from pathlib import Path
+from runpy import run_path
+
+root = Path("examples/plug-in")
+edges = [["S", "T", 1], ["S", "A", 2], ["A", "T", -5], ["A", "T", 4]]
+candidate = run_path(str(root / "search.py"))["search"](edges)
+packet = {"objective": (root / "objective.txt").read_text(),
+          "response": {"certificate": candidate}}
+print(run_path(str(root / "check.py"))["verify"](packet, edges)["verified_claim"])
+PY
+```
+
+The minimum is **−3**. For signed costs the solver uses
+[Johnson’s reweighting](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.shortest_paths.weighted.johnson.html).
+Bellman–Ford supplies a potential `p` so each reduced cost
+`w(u,v) + p(u) − p(v)` is nonnegative. Dijkstra can then stop at T. Assign
+T’s reduced distance to every unsettled vertex, including isolated components.
+This preserves each reduced inequality. Adding the potential back and
+normalizing S to zero gives labels for the original costs.
+
+A negative cycle **anywhere** rules out the required all-edge certificate.
+A disconnected negative cycle alone says nothing about the S-to-T minimum.
+The capability stops with a diagnostic in that case or if T is unreachable.
+Use a fresh run after changing the graph or checker. Existing certificates
+refer to the original bytes.
 
 ## Executed checks
 
