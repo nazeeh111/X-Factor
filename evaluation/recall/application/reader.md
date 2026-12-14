@@ -1,0 +1,7 @@
+# Independent reading
+
+Read each question together with its optional return note. Infer the exact requested number in the requested units from the attached synthetic archive alone. The archive lists current shared assessments. A conditional claim depends on the stated assumptions. A diagnostic can establish a fact about a particular test. It cannot certify a rejected hypothesis. Use the fewest sufficient sources. A new calculation from available statements can make a seemingly different case relevant. A close match can also leave a question unsupported.
+
+For each question give an integer or reduced rational string as Python Fraction would print it, with a list of the exact reference labels needed (one to three distinct records, order immaterial). If the supplied evidence is insufficient use JSON null and an empty list. Add a short justification and describe any genuine ambiguity including alternative derivations. Do not assume any pattern of answers or counts. Use your best interpretation and flag doubts.
+
+Write `predictions.json` as an object keyed by every question label, each value having exactly `answer`, `targets`, `reason` (nonempty text) and `ambiguity` (text or null). Check arithmetic and all reference labels. Keep any supporting calculations separate. Work from the assigned packet alone. Seal your file with SHA-256 before reporting. Return only the checksum, total number of questions, effort, limitations of the procedure and any procedural blockers. Withhold answers and scientific content until both keys are committed.
