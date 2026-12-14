@@ -142,7 +142,11 @@ class Lineage(unittest.TestCase):
         full=self.call(CLI,"--retest",self.run,"--all")
         self.assertEqual(full["rechecked"],[1,2,3,4])
         self.assertEqual(self.calls.read_text().split(),list("abcdabcabcd"))
-        self.assertEqual(summary["findings"],full["findings"])
+        # Full re-verification supplies four new locators for the same scientific findings.
+        self.assertEqual([r.get("recheck") for r in summary["findings"]], [1,2,3,None])
+        expected = [dict(row, recheck=i) for i,row in enumerate(summary["findings"],4)]
+        self.assertEqual(expected, full["findings"])
+        self.assertEqual(self.call(CLI,"--trace",self.run)["findings"], expected)
 
     def test_contradiction_does_not_promote_descendants(self):
         self.branch()
