@@ -102,6 +102,25 @@ class SubmitNext(unittest.TestCase):
         self.reply["claim"] = "different candidate"
         self.assertIn("differs from the committed", self.advance(success=False))
 
+    def test_timeout_override_preserves_response_and_checker_identity(self):
+        busy = self.base / "busy"
+        busy.touch()
+        self.assertIn("timed out", self.advance(success=False))
+        state = json.loads((self.run / "state.json").read_bytes())
+        self.assertEqual(json.loads((self.run / "response.json").read_bytes()), self.reply)
+        busy.unlink()
+        packet,_ = self.cli("drive", self.run, "--command-timeout", "6")
+        self.assertEqual(packet["previous"][-1]["check"]["status"], "partial")
+        updated = json.loads((self.run / "state.json").read_bytes())
+        self.assertEqual(updated["history"][0]["response"], self.reply)
+        self.assertEqual(updated["config"], dict(state["config"], timeout=6))
+        self.assertEqual(state.get("configuration_history"), updated.get("configuration_history"))
+        self.assertEqual(updated["steps"], state["steps"])
+        self.assertEqual(updated["timeout_changes"][0]["request_id"], self.reply["request_id"])
+        self.assertEqual(self.cli("drive", self.run, "--command-timeout", "6")[0], packet)
+        self.assertEqual(json.loads((self.run / "state.json").read_bytes()), updated)
+        self.assertEqual((self.base / "checks").read_text().splitlines(), ["checked"])
+
     def test_decision_and_expiry_on_replay(self):
         self.reply["decision"] = dict(question="Which sample should we count?", choices=[
             dict(id="first", label="First sample"), dict(id="last", label="Last sample")])

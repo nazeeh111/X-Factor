@@ -216,6 +216,35 @@ class PromptModel(unittest.TestCase):
         self.resume()
         self.assertEqual(self.state()["history"][0]["response"]["request_id"], pending)
 
+    def test_timeout_override_resumes_the_exact_model_request(self):
+        marker = self.cwd / "pause"
+        marker.touch()
+        result = self.cli(self.start + self.config(timeout=.03) + self.model, status=1)
+        self.assertIn("timed out", result)
+        self.assertIn("--resume", result)
+        self.assertIn(str(self.run.resolve()), result)
+        self.assertIn("--command-timeout SECONDS", result)
+        self.assertNotIn("spaces ; $()", result)
+        pending = self.state()["pending"]
+        before = (self.run / "state.json").read_bytes()
+        resume = [sys.executable, str(ROOT / "research"), "--resume", self.run, "--command-timeout"]
+        for invalid in ("0", "-1", "inf", "nan", "86401"):
+            self.cli(resume + [invalid, "--context", "new information"], status=2)
+            self.assertEqual((self.run / "state.json").read_bytes(), before)
+        marker.unlink()
+        self.assertEqual(self.cli(resume + ["10"])["status"], "exhausted")
+        state = self.state()
+        self.assertEqual(state["steps"], 2)
+        self.assertEqual(state["config"]["timeout"], 10)
+        self.assertEqual(state["history"][0]["response"]["request_id"], pending["request_id"])
+        self.assertEqual(len(state["timeout_changes"]), 1)
+        change, = state["timeout_changes"]
+        self.assertEqual((change["from_seconds"], change["to_seconds"], change["after_attempt"],
+                          change["request_id"]), (.03, 10, 0, pending["request_id"]))
+        self.assertEqual(json.loads((self.cwd / "check.json").read_bytes()), {"timeout":.03})
+        self.assertEqual(self.cli(resume + ["15"])["status"], "exhausted")
+        self.assertEqual(self.state(), state)
+
     def test_exit_75_keeps_original_request_pending(self):
         marker = self.cwd / "retry"
         marker.touch()

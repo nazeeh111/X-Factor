@@ -52,6 +52,12 @@ Use exact integers, fraction objects or strings when a decimal would change valu
 
 Use [the evidence guide](docs/evidence.md) to check assumptions, source attribution and changes in dependent results. See the [paired timing experiment](evaluation/record-cost/README.md) for the cost of keeping a ledger.
 
+## Retry a timed-out command
+
+Ordinary `./research --resume RUN` uses the same deadline. If a command repeatedly runs out of time, use `./research --resume RUN --command-timeout 120` to allow 120 seconds per subsequent command in that active run. Choose a positive number up to 86400. This explicit change is saved in the run with the previous limit, current attempt count and pending request ID. It leaves the original project configuration, checker identity and number of rounds intact. Check the effective limit with `./research --progress RUN`. Use `timeout` in the config to set the initial limit.
+
+A model timeout leaves the unanswered request pending. A checker timeout keeps the submitted reply for retry. A changed input or new context can still require a fresh request. Report any changed limits separately in fixed-budget comparisons.
+
 ## Standalone models and project tools
 
 For a model that accepts a prompt on stdin, start with `./research "Your question" --model YOUR_COMMAND`. The driver supplies the prompt and the request ID. Add `--config project.json` **before** `--model` to use a project checker or tool. [Model connection guide](docs/connect.md)

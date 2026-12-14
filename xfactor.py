@@ -195,6 +195,13 @@ def invoke(state, role, packet, argv=None, *, operation_id=None, cancel_marker=N
     return response
 
 
+def command_timeout(text):
+    value = float(text)
+    if not 0 < value <= 86400:
+        raise argparse.ArgumentTypeError("Use a positive command timeout of at most 86400 seconds.")
+    return value
+
+
 def configuration(path):
     cfg = read(path) if path else {}
     lineage.validate_groups(cfg)
@@ -2258,6 +2265,8 @@ def main(argv=None, *, return_external_decision=False):
             p.add_argument("text", nargs="?", help="A lead, failed approach, constraint or current question")
             p.add_argument("--file", type=Path, help="Snapshot a UTF-8 text file as researcher context")
         if name == "drive":
+            p.add_argument("--command-timeout", type=command_timeout, metavar="SECONDS",
+                           help="Change the timeout for subsequent commands on this active run")
             p.add_argument("--moonshot", "--hail-mary", action="store_true", help="Request a moonshot within the remaining budget")
             direction = p.add_mutually_exclusive_group()
             direction.add_argument("--involvement", choices=involvement.MODES)
@@ -2407,6 +2416,15 @@ def run_command(args, *, return_external_decision=False):
         if stale_verified:
             # Derived from live bytes. An explicit recheck records a new verdict.
             state["status"] = "needs_recheck"
+        if args.cmd == "drive" and args.command_timeout is not None and state["status"] == "active":
+            previous = state["config"].get("timeout", 60)
+            if previous != args.command_timeout:
+                # Time limits do not change the question, checker or issued request.
+                state.setdefault("timeout_changes", []).append(dict(
+                    after_attempt=len(state["history"]), request_id=(state["pending"] or {}).get("request_id"),
+                    from_seconds=previous, to_seconds=args.command_timeout, changed=time.time()))
+                state["config"]["timeout"] = args.command_timeout
+                save(path, state)
         if args.cmd == "drive" and args.moonshot and state["status"] == "active":
             after = len(state["history"])
             # Finish a saved verifier reply or already-issued model exchange under its original request.
