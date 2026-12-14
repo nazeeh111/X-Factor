@@ -33,4 +33,5 @@ python3 -IBS evaluation/installation/compare.py network.jsonl --rounds 3 \
   --sha eecbd0433686a5f947dfbe5b5412ae006ec6dd91
 ```
 
-Run the separate [upgrade exercise](../upgrade.py) to check profiles and in-progress research from earlier versions.
+Run `python3 -IBS evaluation/upgrade.py --git-upgrade` from a checkout with full history.
+The [upgrade exercise](../upgrade.py) checks a clean project and fast-forwards a disposable clone from [636c0d3](https://github.com/nazeeh111/X-Factor/tree/636c0d3d2488a4503b1fb4fd22ef1e138489ad9f) to your committed HEAD under a pending request. It compares the first response, settings, private files and research checkpoint, then registers each host. CI also tests replacing two earlier installations.
