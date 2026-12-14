@@ -11,6 +11,7 @@ python3 -B -S evaluation/constructive-search/check_ceiling.py
 | Question | How to check it |
 | --- | --- |
 | What follows from earlier work? | [Replay the six 9-cube scores in a closed run](prior-credit/README.md) against both 255 and 247. [Read the later 244 deduction](frontiers/cube/review/literature-244.md) and [reproduce two searches for the 221 bound](frontiers/cube221/README.md). Further calculations support [220](frontiers/cube220/README.md) and [219](frontiers/cube219/README.md) pending independent repetition. |
+| Can X Factor detect a changed theorem? | [Eliahou criterion](frontiers/eliahou/README.md) proves an unbounded family in Lean, tries a stronger statement, changes the source and checks the effect on an existing run. |
 | Which open problems advanced? | [X-DiscoveryBench investigations](frontiers/README.md) include separate programs for the 9-cube and Ta32, and an independent thermodynamics calculation. |
 | Does sharing less residual information improve image training? | [Five training comparisons and 48 sensitivity panels](into-the-unknown/README.md) separate a single-step guarantee from training loss, held-out reconstruction and CPU cost. |
 | Did longer investigations yield more progress? | [All 26 open investigations](frontiers/continuations/README.md) include a 10-minute cutoff and a 30-minute cutoff, blinded technical grading and executable checks. |

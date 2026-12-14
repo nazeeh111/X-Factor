@@ -185,6 +185,8 @@ A model such as Leanstral can propose a Lean term or tactic proof. Lean checks t
 
 For iterative proving, expose the project compiler as a local capability. Return the relevant compiler diagnostic so the model can revise its next proposal. Keep a separate final check of the exact target. The [included proof example](../examples/passes/README.md) exercises this boundary with a small term vocabulary. Its accepted terms establish the chessboard theorem. A project accepting general tactic scripts needs a checker and execution environment appropriate to those scripts. The example does not benchmark a particular model's ability to generate proofs.
 
+For a proof across several files, [the small-residue replay](../evaluation/frontiers/eliahou/README.md#verification) checks a mathlib argument in a fresh directory and registers its inputs. The original proof remains in history if a new hypothesis invalidates the evidence.
+
 ## Resume a run
 
 ```sh
