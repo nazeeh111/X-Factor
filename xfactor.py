@@ -1438,11 +1438,18 @@ def prompt(root, state, *, recording=False):
     return dict(packet, **scoped)
 
 
+class UnavailableInput(ValueError):
+    """No verifier was started because its initial evidence snapshot failed."""
+
+
 def verify(state, response, *, apply_controls=True):
     deadline = time.monotonic() + state["config"].get("timeout", 60)
     files = lineage.files(state["config"], response)
     dependencies = lineage.dependencies(state, response)
-    before = evidence_snapshot(verification_root(state), files)
+    try:
+        before = evidence_snapshot(verification_root(state), files)
+    except (OSError, ValueError) as exc:
+        raise UnavailableInput(str(exc)) from exc
     request = dict(objective=state["objective"], response=response)
     if dependencies:
         request["premises"] = lineage.premises(state, dependencies)
@@ -2300,9 +2307,6 @@ def run_command(args, *, return_external_decision=False):
                     raise ValueError("Research was cancelled. Use report --handoff to continue in a new run.")
                 if args.cmd == "drive":
                     args.cmd = "next"
-        if args.cmd == "retest":
-            print(json.dumps(lineage.retest(root, state, fresh=args.all), indent=2, ensure_ascii=False))
-            return
         if args.cmd == "report" and args.save_note is not None:
             print(vault.save(args.save_note.resolve(strict=True), state["objective"], handoff_note(root, state)))
             return
@@ -2334,6 +2338,9 @@ def run_command(args, *, return_external_decision=False):
             attempt = committed_attempt(state, saved)
             if attempt is not None and same_json(saved, research_response(state["history"][attempt - 1]["response"])):
                 checkpoint.unlink()
+        if args.cmd == "retest":
+            print(json.dumps(lineage.retest(root, state, fresh=args.all), indent=2, ensure_ascii=False))
+            return
         result = None
         drive_due = True
         current = latest_check(state) if state["status"] == "verified" or args.cmd in {"report", "recheck"} else None

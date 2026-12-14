@@ -248,6 +248,7 @@ def retest(root, state, *, fresh):
     if not state["config"].get("verifier"):
         raise ValueError("Retesting requires the original trusted verifier.")
     checked = []
+    unavailable = []
     snapshots = {}
     for row in rows(state, project=False, snapshots=snapshots):
         number = row["attempt"]
@@ -272,9 +273,18 @@ def retest(root, state, *, fresh):
                 continue
         if xfactor.honour_cancellation(root, state):
             break
-        xfactor.recheck_attempt(root, state, number, candidate)
+        try:
+            xfactor.recheck_attempt(root, state, number, candidate)
+        except xfactor.UnavailableInput:
+            # No verifier ran. Keep the original receipt, block its dependents,
+            # and let unrelated evidence groups complete in this same pass.
+            unavailable.append(number)
+            continue
         checked.append(number)
-    return trace(state, checked, root=root)
+    result = trace(state, checked, root=root)
+    if unavailable:
+        result["unavailable"] = unavailable
+    return result
 
 
 def require_conditions(check, inputs):

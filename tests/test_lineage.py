@@ -71,6 +71,50 @@ class Lineage(unittest.TestCase):
         self.assertEqual(self.calls.read_text().split(), list("abcd"))
         self.original = json.loads(self.path.read_text())["history"]
 
+    def test_missing_input_does_not_starve_an_independent_branch(self):
+        self.branch()
+        (self.d/"a.txt").unlink()
+        (self.d/"d.txt").write_text("250 ")
+        result = self.call(CLI, "--retest", self.run)
+        self.assertEqual(result["rechecked"], [4])
+        self.assertEqual([r["state"] for r in result["findings"]], ["stale", "blocked", "blocked", "current"])
+        self.assertEqual(result["unavailable"], [1])
+        self.assertIn("a.txt", result["findings"][0]["reason"])
+        self.assertEqual(self.call(CLI, "--retest", self.run, "--all")["rechecked"], [4])
+        (self.d/"a.txt").write_text("250 ")
+        restored = self.call(CLI, "--retest", self.run)
+        self.assertNotIn("unavailable", restored)
+        self.assertEqual(restored["rechecked"], [1, 2, 3])
+        self.assertEqual(self.calls.read_text().split(), list("abcdddabc"))
+        self.assertEqual(json.loads(self.path.read_bytes())["history"], self.original)
+
+    def test_missing_common_input_leaves_all_receipts_intact(self):
+        self.branch()
+        (self.d/"verify.py").unlink()
+        before = self.path.read_bytes()
+        result = self.call(CLI, "--retest", self.run, "--all")
+        self.assertEqual(result["unavailable"], [1, 4])
+        self.assertEqual(result["rechecked"], [])
+        self.assertEqual(self.calls.read_text().split(), list("abcd"))
+        self.assertEqual(before, self.path.read_bytes())
+
+    def test_retest_after_commit_before_checkpoint_cleanup(self):
+        self.submit("a")
+        checkpoint = self.run/"response.json"
+        original = json.loads(self.path.read_bytes())["history"][0]["response"]
+        checkpoint.write_text(json.dumps(original))
+        (self.d/"a.txt").write_text("250 ")
+        result = self.call(CLI, "--retest", self.run)
+        self.assertEqual(result["rechecked"], [1])
+        self.assertFalse(checkpoint.exists())
+        self.assertEqual(result["remaining"], 7)
+        self.assertEqual(self.calls.read_text().split(), ["a", "a"])
+        for changed in [dict(original, claim="different"), dict(original, request_id=self.request["request_id"])]:
+            checkpoint.write_text(json.dumps(changed))
+            self.assertIn("saved response", self.call(CLI, "--retest", self.run, "--all", ok=False))
+            self.assertEqual(json.loads(checkpoint.read_bytes()), changed)
+        self.assertEqual(self.calls.read_text().split(), ["a", "a"])
+
     def test_transitive_drift_noop_and_fresh(self):
         self.branch()
         before = self.path.read_bytes()
