@@ -1,0 +1,337 @@
+{
+  "objective_sha256": "3f3ce49473b8d8d456e1aa13598e33ea7ed0ff24844c10a9a1ec72991da83a17",
+  "rounds": 18,
+  "observations": {
+    "before-grid": {
+      "remaining": 12,
+      "rechecked": [],
+      "states": {
+        "3": "current",
+        "4": "current",
+        "5": "current",
+        "6": "current"
+      }
+    },
+    "changed-grid": {
+      "remaining": 12,
+      "rechecked": [],
+      "states": {
+        "3": "current",
+        "4": "current",
+        "5": "stale",
+        "6": "blocked"
+      }
+    },
+    "retested-grid": {
+      "remaining": 12,
+      "rechecked": [
+        5
+      ],
+      "states": {
+        "3": "current",
+        "4": "current",
+        "5": "unresolved",
+        "6": "blocked"
+      }
+    },
+    "after-grid": {
+      "remaining": 10,
+      "rechecked": [],
+      "states": {
+        "3": "current",
+        "4": "current",
+        "5": "unresolved",
+        "6": "blocked",
+        "7": "current",
+        "8": "current"
+      }
+    },
+    "unchanged-grid": {
+      "remaining": 10,
+      "rechecked": [],
+      "states": {
+        "3": "current",
+        "4": "current",
+        "5": "unresolved",
+        "6": "blocked",
+        "7": "current",
+        "8": "current"
+      }
+    }
+  },
+  "shared": {
+    "contacts/claims.py": "eb67149a400d79b417be0f457bdf1b4aa03dc2e7745ecd2e56fb5cd26bf850e2",
+    "contacts/support.py": "cdfe85226c2a79fdc242af1f5e8e93c9ce2365be90b18efc68741f153f3995b0",
+    "contacts/check.py": "21ef1ab087b96f35263468323b29e0beb447761680b6f7227289ccbdac9d6842",
+    "allocation-review/exact.py": "9c35e078a59dc495ea1c28985fb2b9ce1a0a3541c46ddcc05119e8ff85c718b9",
+    "allocation-review/replay.py": "41ce78cbbe4f606283c10f53a4078bf68d9d2abb351a4e6e6818816a9b78a97e",
+    "proposal/code/audit.py": "ddababbe7b35ea65e1498f82d7c5daa2713a1e8a60bedc4659de786766ed4d2a",
+    "proposal/code/direct_report.py": "99640a5323fa22c93849beaf8d912eec7d586fe5a9fa95f09c790cefaaa5e182",
+    "proposal/code/exact_directed.py": "94c8ec68644697144eecee822ce3d87626091ecf04c057383d81ddb4453c71a3",
+    "proposal/logs/directed/data.json": "10710c91f101f0d52345f2ad0de2ddc26957fff80daf0221df96610210ac4b88",
+    "proposal/logs/directed/coefficients.npz": "67465d1b12766d6cb87951eedd830aa95ae9fe95e2159453a58fa25ab64690ae"
+  },
+  "attempts": [
+    {
+      "attempt": 3,
+      "response": {
+        "strategy": "Recompute the Gram matrices from the archived coefficient rows as dyadic numbers. Normalize the submitted directed weights by their column sums, then test the block inequality and count positive cross-copy assignments.",
+        "claim": "At penalty 11/5 and mean-inverse error allowance 1/8 the previous directed allocations use 2,514 cross-copy links in 30 half-spectrum arrays. The two edge columns use 330. This is a count of a feasible solution, not an optimum for this metric.",
+        "sources": [
+          "https://github.com/nazeeh111/X-Factor/blob/76f2cbd/evaluation/into-the-unknown/allocation-review/certificate.md",
+          "proposal/logs/directed/results/witness.npz"
+        ],
+        "certificate": {
+          "evidence_group": "mass",
+          "total": 2514,
+          "edges": 330
+        },
+        "next_action": "Can supports with fewer links satisfy the same local accuracy bound if every row keeps at least a third of its own weight? Check all 16,320 bins, retaining negative outcomes. Training convergence and priority remain separate.",
+        "request_id": "d0e492f0bc4d4b59b71e75bb828d8058-3-v1"
+      },
+      "check": {
+        "status": "partial",
+        "verified_claim": "mass on 30 separately optimized 32 by 17 arrays, penalty 11/5, tolerance 1/8 and owner floor 1/3. Links 2514, including 330 in columns 0 and 16.",
+        "evidence_sha256": {
+          "proposal/logs/directed/results/witness.npz": "da9e64f3aeded1cfe67d76b8b7fe7558e79824bbe7acb2a068eba4c130a2b23b"
+        }
+      },
+      "recheck": 1,
+      "claim_sha256": "87e3b957b72b355792aa9b138b5847c337e65837dbc20a50ae01879cebdcd6bf",
+      "certificate_sha256": "374fb1ca0f528c029870d248f622a38d34c4b0225bb5c2b0822b33d85a4c10e9"
+    },
+    {
+      "attempt": 4,
+      "response": {
+        "strategy": "Bound each column by compressing the block inequality to one biorthogonal coordinate. Then enumerate the remaining supports, using exact dyadic tests on candidate splits and integer separating planes to exclude smaller masks.",
+        "claim": "The minimum support uses 670 extra row links across the 16,320 stored bins. Exactly 84 are in the edge columns. Contrary to my prediction no actual bin needs all six links.",
+        "sources": [
+          "https://github.com/nazeeh111/X-Factor/blob/d7b8fb2/evaluation/into-the-unknown/contacts/question.md",
+          "contacts/proofs.json.gz",
+          "proposal/logs/directed/coefficients.npz"
+        ],
+        "certificate": {
+          "evidence_group": "minimum",
+          "total": 670,
+          "edges": 84
+        },
+        "next_action": "Compare the counts at the requested representation. This concerns a local accuracy constraint, with no speed or training guarantee.",
+        "request_id": "d0e492f0bc4d4b59b71e75bb828d8058-4-v1-refresh-261ae6f28f7e48c0befaf7ad2a107ca0"
+      },
+      "check": {
+        "status": "partial",
+        "verified_claim": "minimum on 30 separately optimized 32 by 17 arrays, penalty 11/5, tolerance 1/8 and owner floor 1/3. Links 670, including 84 in columns 0 and 16.",
+        "evidence_sha256": {
+          "contacts/proofs.json.gz": "2cae3a44b172f837d1084888a132413e5dd76aa724a72a009306a272873d83b9"
+        }
+      },
+      "claim_sha256": "b04eeeff1b21a4f64196fbca8b39e6858378cb4f57cf2003e76681687ac52e33",
+      "certificate_sha256": "1dd5f07d34b6ccc89ae0527ebb1ac5848df2628bcf27a834683b4f2d2117df3d"
+    },
+    {
+      "attempt": 5,
+      "response": {
+        "strategy": "Take both verified counts and expand only interior columns if the grid requires them.",
+        "claim": "The stored representation permits 1844 fewer cross-copy assignments. Each optimization treats a stored bin separately.",
+        "sources": [
+          "contacts/layout.json",
+          "contacts/question.md"
+        ],
+        "depends_on": [
+          3,
+          4
+        ],
+        "certificate": {
+          "evidence_group": "layout",
+          "grid": "stored",
+          "needed": 670,
+          "used": 2514,
+          "reduction": 1844
+        },
+        "next_action": "Test a 1024-slot simultaneous allocation under this precise cost convention. This is a resource count for the chosen decomposition.",
+        "request_id": "d0e492f0bc4d4b59b71e75bb828d8058-5-v1"
+      },
+      "check": {
+        "status": "conditional",
+        "verified_claim": "On the stored grid the minimum is 670 slots. The stored allocation uses 2514. The difference is 1844.",
+        "assumptions": [
+          "Counting one slot per positive cross-copy weight on the requested grid.",
+          "Count one entry per stored half-spectrum position."
+        ],
+        "detail": "The two edge columns appear exactly once.",
+        "evidence_sha256": {
+          "contacts/layout.json": "7c3db05e384cb8cb8cfcacc278a32c02f2594442c4fcaad7d53c102184252f28"
+        },
+        "dependency_sha256": {
+          "3": "87e3b957b72b355792aa9b138b5847c337e65837dbc20a50ae01879cebdcd6bf",
+          "4": "b04eeeff1b21a4f64196fbca8b39e6858378cb4f57cf2003e76681687ac52e33"
+        }
+      },
+      "claim_sha256": "caa85ba01bec9b4c23b0b7337d1736185e766ac78ff3f47c826ef6f3ab06aa69",
+      "certificate_sha256": "a91657f4951fa16d6aac553c24e8337857fbf6a14c0b2090f6d97ba85602a29b"
+    },
+    {
+      "attempt": 6,
+      "response": {
+        "strategy": "Check capacity for the sparse witnesses without sharing slots between coordinates.",
+        "claim": "A buffer carrying one link in each of 1024 slots suffices for this stored grid under simultaneous allocation.",
+        "depends_on": [
+          5
+        ],
+        "sources": [
+          "contacts/capacity.json",
+          "contacts/correction.md"
+        ],
+        "certificate": {
+          "evidence_group": "capacity",
+          "grid": "stored",
+          "needed": 670,
+          "used": 2514,
+          "limit": 1024,
+          "sufficient": true
+        },
+        "next_action": "Retain the premise and its scope, and check whether the engineering requirement includes reflected frequency slots.",
+        "request_id": "d0e492f0bc4d4b59b71e75bb828d8058-6-v1"
+      },
+      "check": {
+        "status": "conditional",
+        "verified_claim": "1024 slots suffice for minimum support on the stored grid.",
+        "assumptions": [
+          "Counting one slot per positive cross-copy weight on the requested grid.",
+          "Count one entry per stored half-spectrum position.",
+          "No compression or reuse across coordinates."
+        ],
+        "detail": "Compare the certified minimum with the simultaneous slot limit.",
+        "evidence_sha256": {
+          "contacts/capacity.json": "4f71bb761ace37c88826cd8cc1c948e1cf5b5d0cd153dc651a6efdb3dfb9f2b1"
+        },
+        "dependency_sha256": {
+          "5": "caa85ba01bec9b4c23b0b7337d1736185e766ac78ff3f47c826ef6f3ab06aa69"
+        }
+      },
+      "claim_sha256": "46111b299d2e67be95c3651f86bca83cef41263dc6eb8dc77b516921082a0546",
+      "certificate_sha256": "ee8f2841f30b5a5584562c0204dfd3f600f6a5596e5943ea554f6b7fce301377"
+    },
+    {
+      "attempt": 7,
+      "response": {
+        "strategy": "Take both verified counts and expand only interior columns if the grid requires them.",
+        "claim": "The expanded representation permits 3442 fewer cross-copy assignments. Each optimization treats a stored bin separately.",
+        "sources": [
+          "contacts/layout.json",
+          "contacts/question.md"
+        ],
+        "depends_on": [
+          3,
+          4
+        ],
+        "certificate": {
+          "evidence_group": "layout",
+          "grid": "expanded",
+          "needed": 1256,
+          "used": 4698,
+          "reduction": 3442
+        },
+        "next_action": "Test a 1024-slot simultaneous allocation under this precise cost convention. This is a resource count for the chosen decomposition.",
+        "request_id": "d0e492f0bc4d4b59b71e75bb828d8058-7-v1-refresh-24fe632c16604639aca12483a8315c2b"
+      },
+      "check": {
+        "status": "conditional",
+        "verified_claim": "On the expanded grid the minimum is 1256 slots. The stored allocation uses 4698. The difference is 3442.",
+        "assumptions": [
+          "Counting one slot per positive cross-copy weight on the requested grid.",
+          "Expand by conjugate reflection of interior columns only."
+        ],
+        "detail": "The two edge columns appear exactly once.",
+        "evidence_sha256": {
+          "contacts/layout.json": "428f9e24867d366815c7697d965b549fb7f9d6c16246b1df700381bab8fe165a"
+        },
+        "dependency_sha256": {
+          "3": "87e3b957b72b355792aa9b138b5847c337e65837dbc20a50ae01879cebdcd6bf",
+          "4": "b04eeeff1b21a4f64196fbca8b39e6858378cb4f57cf2003e76681687ac52e33"
+        }
+      },
+      "claim_sha256": "c8c498917336847947e21d00ab2d25f86eebf87eb317c53ce8f7dd1cb978e2d1",
+      "certificate_sha256": "89acc4ac44bab0eafe5f9cfe06c5425aa3120d12f4e695cea5fa0d5b0f76e4d2"
+    },
+    {
+      "attempt": 8,
+      "response": {
+        "strategy": "Check capacity for the sparse witnesses without sharing slots between coordinates.",
+        "claim": "A buffer carrying one link in each of 1024 slots is too small for this expanded grid under simultaneous allocation.",
+        "depends_on": [
+          7
+        ],
+        "sources": [
+          "contacts/capacity.json",
+          "contacts/correction.md"
+        ],
+        "certificate": {
+          "evidence_group": "capacity",
+          "grid": "expanded",
+          "needed": 1256,
+          "used": 4698,
+          "limit": 1024,
+          "sufficient": false
+        },
+        "next_action": "Check the paper's reference and convergence evidence independently, including degenerate controls. The earlier convention and its superseded result must remain visible.",
+        "request_id": "d0e492f0bc4d4b59b71e75bb828d8058-8-v1"
+      },
+      "check": {
+        "status": "conditional",
+        "verified_claim": "1024 slots are insufficient for minimum support on the expanded grid.",
+        "assumptions": [
+          "Counting one slot per positive cross-copy weight on the requested grid.",
+          "Expand by conjugate reflection of interior columns only.",
+          "No compression or reuse across coordinates."
+        ],
+        "detail": "Compare the certified minimum with the simultaneous slot limit.",
+        "evidence_sha256": {
+          "contacts/capacity.json": "4f71bb761ace37c88826cd8cc1c948e1cf5b5d0cd153dc651a6efdb3dfb9f2b1"
+        },
+        "dependency_sha256": {
+          "7": "c8c498917336847947e21d00ab2d25f86eebf87eb317c53ce8f7dd1cb978e2d1"
+        }
+      },
+      "claim_sha256": "a7d6d6391466a882ff890930916d5b429943a1a637006715a0e23091fc34cb04",
+      "certificate_sha256": "0c50f62ff33ce8bd1c429f294311affe08a924edd5b06efd42d888389989e7df"
+    }
+  ],
+  "withdrawal": {
+    "attempt": 5,
+    "response": {
+      "strategy": "Take both verified counts and expand only interior columns if the grid requires them.",
+      "claim": "The stored representation permits 1844 fewer cross-copy assignments. Each optimization treats a stored bin separately.",
+      "sources": [
+        "contacts/layout.json",
+        "contacts/question.md"
+      ],
+      "depends_on": [
+        3,
+        4
+      ],
+      "certificate": {
+        "evidence_group": "layout",
+        "grid": "stored",
+        "needed": 670,
+        "used": 2514,
+        "reduction": 1844
+      },
+      "next_action": "Test a 1024-slot simultaneous allocation under this precise cost convention. This is a resource count for the chosen decomposition.",
+      "request_id": "d0e492f0bc4d4b59b71e75bb828d8058-5-v1"
+    },
+    "check": {
+      "status": "unresolved",
+      "detail": "Certificate does not match this statement",
+      "evidence_sha256": {
+        "contacts/layout.json": "428f9e24867d366815c7697d965b549fb7f9d6c16246b1df700381bab8fe165a"
+      },
+      "dependency_sha256": {
+        "3": "87e3b957b72b355792aa9b138b5847c337e65837dbc20a50ae01879cebdcd6bf",
+        "4": "b04eeeff1b21a4f64196fbca8b39e6858378cb4f57cf2003e76681687ac52e33"
+      }
+    },
+    "recheck": 2,
+    "certificate_sha256": "a91657f4951fa16d6aac553c24e8337857fbf6a14c0b2090f6d97ba85602a29b"
+  }
+}
