@@ -11,13 +11,23 @@ OBJECTIVE = (
 
 
 def verify(packet, edges):
-    if packet["objective"] != OBJECTIVE:
+    if not isinstance(packet, dict) or packet.get("objective") != OBJECTIVE:
         raise ValueError("This checker supports only the exact objective in objective.txt.")
-    certificate = packet["response"].get("certificate")
+    response = packet.get("response")
+    certificate = response.get("certificate") if isinstance(response, dict) else None
     if not isinstance(certificate, dict):
         raise TypeError("Supply an object with cost, route and labels.")
     cost, route, labels = (certificate.get(key) for key in ("cost", "route", "labels"))
-    weights = {(source, target): weight for source, target, weight in edges}
+    if not isinstance(edges, (list, tuple)):
+        raise ValueError("Supply a list of directed edges.")
+    weights = {}
+    for source, target, weight in edges:
+        if type(weight) is not int or any(type(v) is not str or not v for v in (source, target)):
+            raise ValueError("Each edge needs two nonempty vertex names and an integer cost.")
+        # A vertex-only route can always take the least costly parallel arc.
+        # Check the lower bound against every original arc below.
+        arc = (source, target)
+        weights[arc] = min(weight, weights.get(arc, weight))
     vertices = {vertex for edge in weights for vertex in edge}
     if type(cost) is not int or not isinstance(labels, dict) or set(labels) != vertices:
         raise ValueError("Supply an integer cost and a label for each vertex.")
@@ -50,9 +60,9 @@ def verify(packet, edges):
 
 
 if __name__ == "__main__":
-    edges = json.loads(Path("network.json").read_text())
     try:
+        edges = json.loads(Path("network.json").read_text())
         finding = verify(json.load(sys.stdin), edges)
-    except (TypeError, ValueError) as error:
+    except (TypeError, ValueError, OSError) as error:
         finding = {"status": "unresolved", "detail": str(error)}
     print(json.dumps(finding))
