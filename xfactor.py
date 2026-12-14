@@ -2210,6 +2210,9 @@ def main(argv=None, *, return_external_decision=False):
     for name in ["next", "submit", "drive", "cancel", "progress", "trace", "recall", "retest", "context", "status", "extend", "report", "equip", "recheck", "check-claim"]:
         p = sub.add_parser(name)
         p.add_argument("run", type=existing_run)
+        if name == "trace":
+            p.add_argument("--against", type=Path, metavar="FILE",
+                           help="Compare current evidence with a separate post-run source assessment")
         if name == "recall":
             p.add_argument("query", help="Look for historical leads under this run's knowledge settings")
         if name == "retest":
@@ -2284,7 +2287,10 @@ def run_command(args, *, return_external_decision=False):
         print(json.dumps(context(root, look), indent=2, ensure_ascii=False))
         return
     if args.cmd == "trace":
-        print(json.dumps(lineage.trace(restore_state(read_record(root / "state.json")), root=root), indent=2, ensure_ascii=False))
+        trace = lineage.trace(restore_state(read_record(root / "state.json")), root=root)
+        if args.against:
+            attribution.post_run(trace, read_record(args.against))
+        print(json.dumps(trace, indent=2, ensure_ascii=False))
         return
     if args.cmd == "progress":
         print(json.dumps(progress_snapshot(root), indent=2, ensure_ascii=False))

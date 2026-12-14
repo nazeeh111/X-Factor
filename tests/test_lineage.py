@@ -333,12 +333,62 @@ class Lineage(unittest.TestCase):
         review = self.call(CLI,"--trace",self.run)["findings"]
         self.assertEqual([r["prior_work"]["signed_gain"] for r in review],["-3"]*3)
         self.assertEqual(review[0]["prior_work"]["phase"],"later_review")
+        initial = review[0]["prior_work"]["earlier_numeric_comparison"]
+        self.assertEqual((initial["metric"]["value"], initial["signed_gain"]), (255, "5"))
+        self.assertEqual(review[0]["prior_work"]["relation"], "prior_implies_candidate")
+        self.assertNotIn("earlier_numeric_comparison", review[1]["prior_work"])
         self.assertEqual(review[1]["prior_work"]["relation"],"prior_implies_candidate")
         paper = self.call(ROOT/"integrations/manuscript.py",self.run)
         self.assertEqual(paper["primary"]["prior_work"]["baseline"]["metric"]["value"],247)
         self.assertNotIn("private=omit",json.dumps(paper))
         self.call(ENGINE,"context",self.run,"--attempt","3","Withdraw the latest source.")
         self.assertEqual(self.call(ENGINE,"status",self.run)["prior_work"]["relation"],"unchecked")
-        remaining = self.call(CLI,"--trace",self.run)["findings"]
+        full = self.call(CLI,"--trace",self.run)
+        self.assertEqual([a["attempt"] for a in full["source_assessments"]
+                          if a.get("later_researcher_context")], [3])
+        remaining = full["findings"]
         self.assertEqual(remaining[0]["prior_work"]["baseline"]["assessment_attempt"],2)
         self.assertEqual(remaining[2]["state"],"disputed")
+
+    def test_post_run_comparison_leaves_ledger_and_scope_intact(self):
+        self.branch()
+        review = self.d / "review.json"
+        sources = [dict(title="Reference", url="https://example.org/results", observation="Table entry.",
+                        version="1", accessed_on=date.today().isoformat())]
+        bound = dict(source=1, locator="Table 1", derivation="Add the channel minima.", assumptions=["metres"],
+                     metric=dict(name="cost", scope="all cases", direction="min", value=247))
+        value = dict(phase="intake", scope="Look for a stronger reference.", sources=sources,
+                     coverage={k:dict(status="checked",detail="read") for k in ("literature","status","overlap")},
+                     prior_bounds=[bound])
+        def against(payload):
+            review.write_text(json.dumps(payload))
+            return self.call(CLI, "--trace", self.run, "--against", review)
+
+        saved = self.path.read_bytes(), self.calls.read_bytes()
+        original = self.call(CLI, "--trace", self.run)
+        result = against(value)
+        self.assertEqual(len(result.pop("post_run_assessment")["input_sha256"]),64)
+        for row in result["findings"]:
+            assessment = row.pop("post_run")
+            self.assertEqual((assessment["phase"],assessment["relation"],assessment["signed_gain"]),
+                             ("post_run","prior_implies_candidate","-3"))
+        self.assertEqual(result,original)
+        bound["metric"]["value"] = 255
+        self.assertEqual(against(value)["findings"][0]["post_run"]["relation"],"weaker_reference")
+        bound["assumptions"] = ["feet"]
+        self.assertEqual(against(value)["findings"],original["findings"])
+        bound["assumptions"] = ["metres"]
+        bound["metric"]["scope"] = "subset"
+        self.assertEqual(against(value)["findings"],original["findings"])
+        comparison = dict(source=1,locator="Theorem 3",published_result="All readings equal 250.",
+                          relation="implies_candidate",reasoning="Apply the result to channel d.")
+        narrower = dict(value,phase="novelty",comparison=comparison,candidate=original["findings"][3]["statement"])
+        marked = against(narrower)["findings"]
+        self.assertEqual([row["attempt"] for row in marked if "post_run" in row], [4])
+        self.assertEqual(marked[3]["post_run"]["relation"],"reported_prior_implication")
+        bound["metric"]["scope"] = "all cases"
+        (self.d/"a.txt").write_text("401")
+        self.assertEqual([row["attempt"] for row in against(value)["findings"] if "post_run" in row], [4])
+        review.write_text(json.dumps(dict(value, prior_bounds=[dict(bound, source=2)])))
+        self.call(CLI,"--trace",self.run,"--against",review,ok=False)
+        self.assertEqual(saved,(self.path.read_bytes(), self.calls.read_bytes()))

@@ -231,6 +231,9 @@ def trace(state, rechecked=(), *, root=None):
                    for i, entry in enumerate(state["history"], 1)
                    if (assessment := entry.get("research", {}).get("assessment")) and assessment.get("sources")]
     if assessments:
+        for report in assessments:
+            if user_context.affects(state, report["attempt"]):
+                report["later_researcher_context"] = True
         result["source_assessments"] = assessments
     if state["config"].get("sources"):
         result["objective_sources"] = state["config"]["sources"]

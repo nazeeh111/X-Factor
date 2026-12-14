@@ -82,6 +82,56 @@ else:
                     coverage={area: {"status": "checked", "detail": "Tested within the named index."}
                               for area in ("literature", "status", "overlap")}, **fields)
 
+
+    def test_prior_bound_identifies_exact_observation_even_when_url_and_version_repeat(self):
+        # Two passages of the same edition describe different inequalities.
+        checker = self.directory / "bound.py"
+        checker.write_text(
+            "import json\n"
+            "print(json.dumps(dict(status='partial', detail='Test bound', "
+            "verified_claim='At most 250 edges.', "
+            "progress_metric=dict(name='edges', scope='binary 9-cube', direction='min', value=250))))\n")
+        self.start(objective="Bound the length.", live_research=True,
+                   verifier=[sys.executable, checker.name], evidence_files=[checker.name])
+        paper = dict(url="https://example.org/record?id=12#data", title="Source study", version="v1",
+                     accessed_on=datetime.now(timezone.utc).date().isoformat())
+        sources = [dict(paper, observation="Introduces the problem."),
+                   dict(paper, observation="Table D states the local cap.")]
+        bound = dict(source=2, locator="Appendix D", derivation="Count face incidences.", assumptions=[],
+                     metric=dict(name="edges", scope="binary 9-cube", direction="min", value=247))
+        self.submit(certificate=250, research_check=self.assessment("intake", sources, prior_bounds=[bound]))
+        saved = self.state.read_bytes()
+        packet = json.loads(self.export())
+        prior = packet["primary"]["prior_work"]
+        source = {s["id"]: s for s in packet["sources"]}[prior["baseline"]["source_id"]]
+        self.assertEqual(source["observation"], sources[1]["observation"])
+        self.assertEqual(prior["baseline"]["source_id"],
+                         packet["literature"]["intake"]["reported_bounds"][0]["source_id"])
+        self.assertNotIn("?id=12", json.dumps(packet))
+        self.assertEqual(saved, self.state.read_bytes())
+
+    def test_later_search_cannot_erase_the_reason_for_a_prior_implication(self):
+        self.start(live_research=True, verifier_scope="claim")
+        source = dict(url="https://example.org/same-network?q=private", title="Earlier route",
+                      accessed_on=datetime.now(timezone.utc).date().isoformat(),
+                      version="v1", observation="Exact path and distance labels.")
+        self.submit(certificate=CERTIFICATE, research_check=self.assessment("intake", [source]))
+        earlier = dict(source=1, locator="Lemma 1", published_result="Minimum is seven.",
+                       relation="implies_candidate", reasoning="The same graph, labels and path are given.")
+        later = dict(earlier, published_result="A different graph.", relation="incomparable",
+                     locator="Page 2", reasoning="The endpoints differ.")
+        for citation, claim in ((source, earlier), (dict(source, version="v2"), later)):
+            self.submit(novelty_review=STATEMENT, research_check=self.assessment(
+                "novelty", [citation], candidate=STATEMENT, comparison=claim))
+        packet = json.loads(self.export())
+        prior = packet["primary"]["prior_work"]
+        self.assertEqual(prior["relation"], "reported_prior_implication")
+        reviewed = {r["attempt"]:r for r in packet["literature"]["exact_claim_reviews"]}
+        self.assertEqual(set(reviewed), {2,3})
+        key = reviewed[prior["review_attempt"]]["model_reported_comparison"]
+        self.assertEqual((key["locator"], key["reasoning"]), ("Lemma 1", earlier["reasoning"]))
+        self.assertNotIn("?q=private", json.dumps(packet))
+
     def test_background_review_tracks_refresh_without_rebinding_primary(self):
         self.start(live_research=True)
         today = datetime.now(timezone.utc).date().isoformat()

@@ -332,6 +332,8 @@ def submission(state, packet, response, origin="model"):
                 and not contract.get("novelty_candidate")):
             return research, None
         return research, "Intake assessment recorded. Submit a candidate in a subsequent round."
+    if check.get("phase") == "novelty" and response.get("certificate") is None:
+        return research, "Source assessment recorded separately from the scientific submission."
     if check.get("phase") != "novelty" and ("novelty_review" in research or contract.get("required") == "novelty"):
         return research, "Novelty review awaits a scoped assessment of the exact candidate."
     return research, None

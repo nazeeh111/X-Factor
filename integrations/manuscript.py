@@ -183,11 +183,15 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
         if "baseline" in prior:
             item = prior["baseline"]
             report = history[item["assessment_attempt"] - 1]["research"]["assessment"]
-            cited = next(source for source in report["sources"] if source["url"] == item["source"]
-                         and source["version"] == item["version"] and source["accessed_on"] == item["accessed_on"])
+            # One edition can have several observations at the same URL.
+            cited = report["sources"][item["source_index"] - 1]
             ids = refs([cited])
             item.pop("source")
             item["source_id"] = ids[0] if ids else None
+        if earlier := prior.get("earlier_numeric_comparison"):
+            report = history[earlier["assessment_attempt"] - 1]["research"]["assessment"]
+            ids = refs([report["sources"][earlier["source_index"] - 1]])
+            earlier["source_id"] = ids[0] if ids else None
         finding["prior_work"] = prior
 
     if primary_attempt:
@@ -235,8 +239,15 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
         findings.append(best)
     statements = {entry["statement"] for entry in findings if entry["statement"] is not None}
     intake = search_assessment(intake, sources, exact_locators)
-    literature = [search_assessment(review, sources, exact_locators) for claim, review in sorted(reviews.items())
-                  if claim in statements]
+    # A later search can concern different sources. Keep the decisive implication
+    # as well as the latest review, with stable attempt numbers and full locators.
+    exact = {r["attempt"]: r for claim, r in reviews.items() if claim in statements}
+    for entry in findings:
+        number = entry.get("prior_work", {}).get("review_attempt")
+        if number and number not in exact and entry["statement"] is not None:
+            report = history[number - 1]["research"]["assessment"]
+            exact[number] = dict(report, attempt=number)
+    literature = [search_assessment(exact[n], sources, exact_locators) for n in sorted(exact)]
     assessments = {"intake": intake, "exact_claim_reviews": literature,
                    "pending_for_checked_claim": pending if pending in statements else None}
     other = {r["attempt"]: r for claim, r in reviews.items() if claim not in statements}

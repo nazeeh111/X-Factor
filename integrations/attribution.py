@@ -41,11 +41,14 @@ def compare(check, priors, *, post_run=False):
     candidate = check.get("progress_metric")
     if (check.get("status") not in {"verified", "partial", "conditional"}
             or check.get("needs_recheck") or check.get("later_researcher_context")
-            or not check.get("verified_claim") or not check.get("evidence_sha256") or not metric(candidate)):
+            or not isinstance(check.get("verified_claim"), str) or not check["verified_claim"].strip()
+            or not check.get("evidence_sha256")):
         return dict(result, relation="unchecked")
     conditions = check.get("assumptions", [])
     if not isinstance(conditions, list) or (check["status"] == "conditional" and not conditions):
         return dict(result, relation="uncertain_premises")
+    if not metric(candidate):
+        return dict(result, relation="no_numeric_metric")
     comparable = []
     for prior in priors:
         baseline = prior["metric"]
@@ -54,10 +57,13 @@ def compare(check, priors, *, post_run=False):
             comparable.append(prior)
     if not comparable:
         return dict(result, relation="no_matching_baseline")
-    better = min if candidate["direction"] == "min" else max
-    best = better(comparable, key=lambda item: exact(item["metric"]["value"]))
+    # A refreshed copy of an equally strong source can clear a stale reading.
+    # Never select a numerically weaker reference just because it is newer.
+    sign = 1 if candidate["direction"] == "min" else -1
+    best = min(comparable, key=lambda item: (sign * exact(item["metric"]["value"]),
+                                             item.get("stale_at_assessment", False)))
     a, b = exact(candidate["value"]), exact(best["metric"]["value"])
-    gain = b - a if better is min else a - b
+    gain = sign * (b - a)
     return dict(result, relation="candidate_improvement" if gain > 0 else "prior_implies_candidate",
                 baseline=best, signed_gain=str(gain))
 
@@ -74,18 +80,22 @@ def assessments(state):
             reviews.setdefault(record["candidate"], []).append(dict(record, attempt=index))
         for item in record.get("prior_bounds", []):
             source = record["sources"][item["source"] - 1]
-            priors.append(dict(item, source=source["url"], version=source["version"],
+            priors.append(dict(item, source_index=item["source"], source=source["url"], version=source["version"],
                                accessed_on=source["accessed_on"], assessment_attempt=index,
                                stale_at_assessment=source["url"] in record.get("stale_sources", [])))
-    return priors, reviews
+    if reviews:
+        import research_policy
+        pending = research_policy.current(state)[2]
+    else:
+        pending = None
+    return priors, reviews, pending
 
 
 def for_finding(state, check, attempt, *, reports=None):
     """Keep every applicable report. Reassessment can retract a source or a finding."""
-    import research_policy
     from integrations import user_context
 
-    priors, indexed = reports if reports is not None else assessments(state)
+    priors, indexed, pending = reports if reports is not None else assessments(state)
     claim = check.get("verified_claim")
     reviews = indexed.get(claim, []) if isinstance(claim, str) else []
     if not priors and not reviews:
@@ -107,13 +117,60 @@ def for_finding(state, check, attempt, *, reports=None):
         review = next((r for r in reversed(reviews)
                        if r.get("comparison", {}).get("relation") == "implies_candidate"), reviews[-1])
         result["review_attempt"] = review["attempt"]
-        result["review_pending"] = research_policy.current(state)[2] == review["candidate"]
+        result["review_pending"] = pending == review["candidate"]
         if "comparison" in review:
             comparison = review["comparison"]
             result["reported_relation"] = comparison["relation"]
+            result["review_source_index"] = comparison["source"]
             if comparison["relation"] == "implies_candidate" and result["relation"] not in (
-                    "prior_implies_candidate", "unchecked"):
+                    "prior_implies_candidate", "uncertain_premises", "unchecked"):
                 result["relation"] = "reported_prior_implication"
                 if review["attempt"] > attempt:
                     result.update(phase="later_review", review_after_attempt=True)
+    if result.get("review_after_attempt") and "baseline" in result:
+        # Keep a numerical comparison with then-available, still-undisputed sources
+        # only if the original scientific result has not changed on recheck.
+        original = state["history"][attempt-1].get("check", {})
+        if all(original.get(k) == check.get(k) for k in (
+                "status", "progress_metric", "assumptions", "verified_claim", "evidence_sha256",
+                "dependency_sha256", "verifier_scope")):
+            earlier = compare(original, (item for item in priors if item["assessment_attempt"] <= attempt))
+            if "baseline" in earlier:
+                source = earlier["baseline"]
+                result["earlier_numeric_comparison"] = {
+                    k: source[k] for k in ("assessment_attempt", "source_index", "metric", "stale_at_assessment")}
+                result["earlier_numeric_comparison"]["signed_gain"] = earlier["signed_gain"]
     return result
+
+
+def post_run(trace, value):
+    """Apply supplied source evidence without turning a review into a new attempt."""
+    import research_policy
+    from integrations.lineage import digest
+
+    reply = {"research_check": value}
+    if value.get("phase") == "novelty":
+        reply["novelty_review"] = value.get("candidate")
+    report = research_policy.record({"history": []}, reply)["assessment"]
+    priors = report.get("prior_bounds", [])
+    match = report.get("comparison")
+    if not priors and not match:
+        raise ValueError("Supply prior_bounds or an exact-candidate comparison in the assessment.")
+    trace["post_run_assessment"] = dict(report, input_sha256=digest(value),
+                                        basis="Reported sources only. Check their hypotheses and derivations.")
+    for row in trace["findings"]:
+        if row["state"] != "current":
+            continue
+        outcome = compare(dict(row, verified_claim=row["statement"]), priors, post_run=True)
+        # A favorable comparison with a user-selected reference is never enough
+        # to displace stronger evidence in the original investigation.
+        if outcome["relation"] == "candidate_improvement":
+            outcome["relation"] = "weaker_reference"
+        if match and row["statement"] == report["candidate"]:
+            outcome["reported_relation"] = match["relation"]
+            if match["relation"] == "implies_candidate" and outcome["relation"] in (
+                    "no_matching_baseline", "no_numeric_metric", "weaker_reference"):
+                outcome["relation"] = "reported_prior_implication"
+        if "baseline" in outcome or "reported_relation" in outcome:
+            row["post_run"] = outcome
+    return trace

@@ -91,3 +91,24 @@ class Attribution(unittest.TestCase):
         self.assertEqual(attribution.for_finding(state,self.check,1)["relation"], "candidate_improvement")
         state["history"][0]["research"]["assessment"]["stale_sources"] = [self.assessment["sources"][0]["url"]]
         self.assertEqual(attribution.for_finding(state,self.check,1)["relation"], "refresh_required")
+
+    def test_fresh_tie_beats_a_stale_numeric_report_but_no_weaker_bound_can(self):
+        stale = dict(self.prior, stale_at_assessment=True)
+        same = dict(self.prior, stale_at_assessment=False)
+        weak = dict(same, metric=dict(same["metric"],value=255))
+        self.assertEqual(attribution.compare(self.check,[stale,weak])["baseline"],stale)
+        self.assertEqual(attribution.compare(self.check,[stale,weak,same])["baseline"],same)
+
+    def test_same_numeric_value_after_a_changed_check_carries_no_old_gain(self):
+        early = deepcopy(self.assessment)
+        early["prior_bounds"][0]["metric"]["value"] = 255
+        first = dict(check=deepcopy(self.check),research=dict(assessment=early))
+        late = dict(research=dict(assessment=self.assessment))
+        state = dict(history=[first,late])
+        before = attribution.for_finding(state,self.check,1)
+        self.assertEqual(before["earlier_numeric_comparison"]["signed_gain"],"5")
+        for change in (dict(evidence_sha256={"check":"1"*64}), dict(verified_claim="Different."),
+                       dict(dependency_sha256={"1":"a"*64})):
+            after = attribution.for_finding(state,dict(self.check,**change),1)
+            self.assertNotIn("earlier_numeric_comparison",after)
+            self.assertEqual(after["relation"],"prior_implies_candidate")

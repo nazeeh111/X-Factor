@@ -1,0 +1,41 @@
+{
+  "phase": "intake",
+  "scope": "Post-trial reading of an earlier classification. This assessment isolates the 247 consequence known to the archived reviewer, conditional on the reported table.",
+  "sources": [
+    {
+      "url": "https://arxiv.org/html/2607.15270v3#A4.SS1",
+      "title": "New Snake-in-the-Box Records via Snakepit Surgery and Learned Construction",
+      "version": "v3, 2026-09-30",
+      "accessed_on": "2026-12-14",
+      "observation": "The exact seven-dimensional edge caps by component count give at most 48 edges on 57 or more vertices. The 9-dimensional implication is a deduction, not stated in this table."
+    }
+  ],
+  "coverage": {
+    "literature": {
+      "status": "checked",
+      "detail": "Appendix D.1 and D.2. The full enumeration is a cited premise."
+    },
+    "status": {
+      "status": "limited",
+      "detail": "Historical comparison against a fixed earlier source. Later progress has separate evidence."
+    },
+    "overlap": {
+      "status": "checked",
+      "detail": "Apply the 7-face cap to every choice of two fixed coordinates."
+    }
+  },
+  "prior_bounds": [
+    {
+      "source": 1,
+      "locator": "Appendix D.1, equation (7) and L(7,k) table. Appendix D.2 describes the computation.",
+      "derivation": "Assume the published table. A path with 248 edges forces at least 249 - 3×64 = 57 vertices in each of the 144 parallel and transverse 7-faces. Counting its edges gives 28×248 > 144×48. See literature-bound.md.",
+      "metric": {
+        "name": "upper bound",
+        "direction": "min",
+        "scope": "Unrestricted induced path in the binary 9-cube, length in edges",
+        "value": 247
+      },
+      "assumptions": []
+    }
+  ]
+}
