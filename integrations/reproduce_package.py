@@ -20,7 +20,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import xfactor
-from integrations import adapter_io, knowledge, manuscript, observations, user_context
+from integrations import adapter_io, knowledge, legacy, manuscript, observations, user_context
 
 
 def json_bytes(obj):
@@ -166,8 +166,8 @@ def export(run, output, *, attempt=None, claim=None, test_replay=False):
     config = owner["config"]
     cwd = Path(owner["cwd"]).resolve(strict=True)
     root = xfactor.verification_root(owner).resolve(strict=True)
-    if ".learner-practice" in {part.casefold() for part in root.parts}:
-        raise ValueError("Private learner data cannot be exported as scientific evidence.")
+    if legacy.private_path(root):
+        raise ValueError("Private project data cannot be exported as scientific evidence.")
     # Preserve relative checker working-directory layout when the evidence lives beneath it.
     relative = root.relative_to(cwd) if root.is_relative_to(cwd) else None
     if relative and relative.parts:

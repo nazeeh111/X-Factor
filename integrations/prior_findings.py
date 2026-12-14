@@ -7,6 +7,7 @@ from collections import Counter, defaultdict
 from math import log1p
 
 from integrations import lineage, observations, user_context
+from integrations.legacy import scientific
 
 WORD = re.compile(r"[^\W_]+")
 STOPWORDS = {
@@ -363,7 +364,7 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
                         receipt = attempt_receipt(peer, number)
                     except (ValueError, OSError, RecursionError):
                         continue
-                    if receipt["evidence_status"] != "current" or receipt["effective_check"] != check:
+                    if receipt["evidence_status"] != "current" or receipt["effective_check"] != scientific(check):
                         continue
                     lead = historical_lead(path, goal, number, finding, check, [],
                                            kind="candidate_diagnostic", request_id=receipt["request_id"])
@@ -606,7 +607,7 @@ def current_records(peers, receipt):
                     current = receipt(peer, number)
                 except (ValueError, OSError, RecursionError):
                     continue
-                if (current["evidence_status"] != "current" or current["effective_check"] != check
+                if (current["evidence_status"] != "current" or current["effective_check"] != scientific(check)
                         or current.get("recheck") != recheck):
                     continue
                 kind = None

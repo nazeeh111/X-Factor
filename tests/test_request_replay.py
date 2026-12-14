@@ -73,6 +73,10 @@ print(json.dumps({"status":"verified","detail":f"checked integer {value}"}))
         busy = self.base / "busy"
         busy.touch()
         self.submit(first, success=False)
+        self.assertNotIn("learning_note", json.loads(self.checkpoint.read_bytes()))
+        # A pre-upgrade checkpoint can contain the original private annotation.
+        # Matching it still requires identical types until the first commit.
+        self.checkpoint.write_text(json.dumps(first))
         state_before = self.state.read_bytes()
         checkpoint_before = self.checkpoint.read_bytes()
         busy.unlink()
@@ -98,6 +102,22 @@ print(json.dumps({"status":"verified","detail":f"checked integer {value}"}))
         self.invoke("status", self.run)
         self.assertFalse(self.checkpoint.exists())
         self.assertEqual((self.base / "checks").read_text().splitlines(), ["1"])
+
+    def test_fresh_retries_preserve_science_without_archiving_retired_extras(self):
+        self.start()
+        first = self.next_reply(certificate={"data": [2]}, learning_note={"answer": "obsolete reply"})
+        busy = self.base / "busy"
+        busy.touch()
+        self.submit(first, success=False)
+        self.assertNotIn("obsolete reply", self.checkpoint.read_text())
+        self.assertIn("differs from checkpoint", self.submit(
+            dict(first, certificate={"data": [2.0]}), success=False).stderr)
+        busy.unlink()
+        result = self.submit(first)
+        self.assertEqual(result["status"], "verified")
+        self.assertNotIn("obsolete reply", self.state.read_text())
+        self.assertEqual(self.submit(dict(first, learning_note={"answer": "ignored"})), result)
+        self.assertEqual((self.base / "checks").read_text().splitlines(), ["2"])
 
     def test_historical_receipt_uses_its_own_recheck_and_preserves_pending(self):
         self.start()

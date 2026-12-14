@@ -16,7 +16,7 @@ from urllib.parse import urlsplit
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import xfactor
-from integrations import user_context
+from integrations import legacy, user_context
 
 
 def review_sources(state, response):
@@ -53,12 +53,11 @@ def review_sources(state, response):
 
 
 def read_draft(path):
-    """Read an authorized text artifact without entering private learner directories."""
+    """Read an authorized text artifact without entering private directories."""
     path = Path(path).absolute()
     resolved = path.resolve(strict=True)
-    if any(".learner-practice" in {part.casefold() for part in name.parts}
-           for name in (path, resolved)):
-        raise ValueError("private learner files cannot be attached to a review")
+    if any(legacy.private_path(name) for name in (path, resolved)):
+        raise ValueError("private project files cannot be attached to a review")
     if path.suffix.lower() not in {".md", ".txt", ".tex"}:
         raise ValueError("review drafts must be UTF-8 .md, .txt or .tex files")
     # Walk the resolved path with no-follow descriptors so a concurrent symlink

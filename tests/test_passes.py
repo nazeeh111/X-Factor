@@ -336,7 +336,7 @@ class ScientificDraftReview(unittest.TestCase):
         parent_link = self.run / "alias"
         parent_link.symlink_to(private, target_is_directory=True)
         for path in (secret, linked, parent_link / "answers.md"):
-            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "private learner"):
+            with self.subTest(path=path), self.assertRaisesRegex(ValueError, "private project"):
                 self.review(path)
 
     def test_nonregular_oversized_non_utf8_and_wrong_extension_are_rejected(self):

@@ -17,7 +17,7 @@ ENGINE = Path(__file__).resolve().parents[1]
 if not __package__:
     sys.path.insert(0, str(ENGINE))
 
-from integrations import involvement, knowledge, stack_tools, vault
+from integrations import involvement, knowledge, legacy, stack_tools, vault
 
 SKILL = Path(".agents", "skills", "x-factor")
 HOST_SKILLS = {"codex": SKILL, "opencode": SKILL, "claude-code": Path(".claude", "skills", "x-factor")}
@@ -109,18 +109,9 @@ def project_preferences(project: Path | str) -> dict:
     if (not isinstance(saved, dict) or not required <= saved.keys() or type(saved["version"]) is not int
             or any(saved[name] not in values for name, values in MODES.items())):
         raise ValueError(f"Unsupported preferences in {path}. Inspect the existing file.")
-    # v1/v2 may contain retired preferences. Never expose them to a new run.
     version = saved.pop("version")
-    # v2 requires at least one extra setting, including the former launch preference.
-    if version == 2 and len(saved) <= 2:
-        raise ValueError(f"Unsupported preferences in {path}. Inspect the existing file.")
-    if version in (1, 2):
-        if saved.pop("learning", None) not in ("off", "throughout", "end", "both"):
-            raise ValueError(f"Unsupported preferences in {path}. Inspect the existing file.")
-        if version == 2 and saved.pop("study_open", "manual") not in ("manual", "auto"):
-            raise ValueError(f"Unsupported preferences in {path}. Inspect the existing file.")
-    elif version != 3:
-        raise ValueError(f"Unsupported preferences in {path}. Inspect the existing file.")
+    if version != 3:
+        saved = legacy.profile(saved, version, path)
     extra = saved.keys() - MODES.keys()
     if (version == 1 and extra) or extra - {*ADVANCED_MODES, "max_rounds", "knowledge_projects"}:
         raise ValueError(f"Unsupported preferences in {path}. Inspect the existing file.")

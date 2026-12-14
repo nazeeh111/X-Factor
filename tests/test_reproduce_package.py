@@ -246,7 +246,7 @@ class ReproductionPackage(unittest.TestCase):
         private.mkdir()
         (private / "session.json").write_text('{"response":"private exercise"}')
         self.case.submit(certificate=fixtures.CERTIFICATE)
-        self.assertIn("Private learner data", self.cli("--attempt", "1", ok=False))
+        self.assertIn("Private project data", self.cli("--attempt", "1", ok=False))
         self.assertFalse(self.out.exists())
 
     def test_simultaneous_publishers_leave_one_complete_archive(self):

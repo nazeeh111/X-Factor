@@ -24,6 +24,7 @@ if __name__ == "__main__" and (sys.flags.isolated or getattr(sys.flags, "safe_pa
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import research_policy
+from integrations.legacy import scientific as research_check
 from integrations import adapter_io, attribution, catalog, involvement, knowledge, lineage, observations, user_context, vault
 
 LIMIT = 1024 * 1024
@@ -335,7 +336,7 @@ def start(args, root):
         validate_submission(state, pending, research_response(reply), "recorded result")
         # The first durable state must already contain the response. A crash here
         # cannot turn a supplied result into a blank request or a configured example.
-        state["recording"] = reply
+        state["recording"] = research_check(reply)
     save(root / "state.json", state)
     if record:
         submit(root, state, reply, origin="recorded result")
@@ -583,7 +584,7 @@ def equip(root, state, config, cwd):
 def restore_state(state):
     """Recover old runs without changing committed history or pending request IDs."""
     if state.get("pending"):
-        state["pending"].pop("learning", None)  # An obsolete field on pre-v3 requests.
+        state["pending"] = research_check(state["pending"])
     revisions = state.get("configuration_history", [])
     for index, revision in enumerate([*revisions, state]):
         config = revision["config"]
@@ -845,13 +846,6 @@ def run_capability(root, state, request, name, spec, query):
     if guarded:
         save(receipt, {"operation_id": operation, "status": "returned", "observation": observation})
     return returned(observation)
-
-
-def research_check(check):
-    """Exclude obsolete annotations from scientific comparisons and model context."""
-    if "worked_example" in check or "study_exercise" in check:
-        return {key: value for key, value in check.items() if key not in ("worked_example", "study_exercise")}
-    return check
 
 
 def unchanged_finding(previous, current):
@@ -1511,6 +1505,7 @@ class UnavailableInput(ValueError):
 
 
 def verify(state, response, *, apply_controls=True):
+    response = research_check(response)
     deadline = time.monotonic() + state["config"].get("timeout", 60)
     files = lineage.files(state["config"], response)
     dependencies = lineage.dependencies(state, response)
@@ -1521,7 +1516,7 @@ def verify(state, response, *, apply_controls=True):
     request = dict(objective=state["objective"], response=response)
     if dependencies:
         request["premises"] = lineage.premises(state, dependencies)
-    check = invoke(state, "verifier", request)
+    check = research_check(invoke(state, "verifier", request))
     if check.get("status") not in STATUSES or not isinstance(check.get("detail"), str):
         raise ValueError("invalid verifier result")
     check.pop("verifier_scope", None)
@@ -1727,7 +1722,8 @@ def malformed_round(root, state, packet, failure):
 
 
 def research_response(response):
-    annotations = {"learning_note", "decision", "operator_decision", "previous_operator_decision", "reconsidered_decision"}
+    response = research_check(response)
+    annotations = {"decision", "operator_decision", "previous_operator_decision", "reconsidered_decision"}
     if not response.keys() & annotations:
         return response
     return {key: value for key, value in response.items() if key not in annotations}
@@ -1776,11 +1772,16 @@ def submit(root, state, reply, origin="host submission"):
         raise ValueError("the request evidence or intake changed; retrieve the refreshed request")
     path = root / "response.json"
     recovering = has_checkpoint(root, state)
+    # Older raw checkpoints keep their exact retry contract. New checkpoints
+    # contain only current fields, even when a previous host retries a request.
+    def matches(saved):
+        return same_json(saved, reply) or same_json(saved, research_check(reply))
+
     if "recording" in state:
-        if not same_json(state["recording"], reply) or "tool_call" in reply or path.exists():
+        if not matches(state["recording"]) or "tool_call" in reply or path.exists():
             raise ValueError("pending response differs from recorded result")
         origin = "recorded result"
-    elif recovering and not same_json(read_record(path), reply):
+    elif recovering and not matches(read_record(path)):
         raise ValueError("pending response differs from checkpoint")
     interrupted = None
     try:
@@ -1794,7 +1795,7 @@ def submit(root, state, reply, origin="host submission"):
         brief, research, checkpoint_only = None, None, None
         interrupted = str(exc)[:800]
     if not recovering:
-        save(path, reply)
+        save(path, research_check(reply))
     check = dict(status="unresolved", detail="No independent verifier configured")
     if interrupted:
         check.update(detail="Interrupted submission needs review. " + interrupted, needs_recheck=True)

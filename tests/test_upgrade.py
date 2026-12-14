@@ -98,6 +98,39 @@ class Upgrade(unittest.TestCase):
         self.assertNotEqual(changed["request_id"],packet["request_id"])
         self.assertEqual(changed["remaining"],1)
 
+    def test_fresh_record_and_recheck_only_store_scientific_fields(self):
+        (self.project / "checker.py").write_text("""import json,sys
+packet=json.load(sys.stdin)
+assert "learning_note" not in packet["response"]
+assert packet["response"]["certificate"]["learning"]=="measured learning curve"
+print(json.dumps(dict(status="partial",detail="Measured slope",verified_claim="The slope is 7.",
+                      worked_example="PRIVATE worked",study_exercise="PRIVATE task",
+                      teaching="PRIVATE prompt",learning_note="PRIVATE note")))
+""")
+        (self.project / "settings.json").write_text(json.dumps(dict(
+            verifier=[sys.executable, "-BS", "checker.py"], evidence_files=["checker.py"])))
+        reply = dict(strategy="fit", claim="slope", certificate={"learning": "measured learning curve"},
+                     learning_note="PRIVATE response")
+        (self.project / "reply.json").write_text(json.dumps(reply))
+        recorded = self.invoke("research", "--record", "reply.json", "--config", "settings.json",
+                               "--run", self.run, "Estimate the slope.")
+        self.assertNotIn("PRIVATE", recorded.stdout)
+        self.assertNotIn("PRIVATE", self.path.read_text())
+        state = json.loads(self.path.read_bytes())
+        original = state["history"][0]
+        self.assertEqual(original["check"]["verified_claim"], "The slope is 7.")
+        self.assertEqual(original["response"]["certificate"], reply["certificate"])
+        # Keep archived annotations intact when an older certificate is tested again.
+        original["check"]["worked_example"] = "PRIVATE historical"
+        original["response"]["learning_note"] = "PRIVATE historical"
+        self.path.write_text(json.dumps(state))
+        checked = self.invoke("xfactor.py", "recheck", self.run)
+        self.assertNotIn("PRIVATE", checked.stdout)
+        reloaded = json.loads(self.path.read_bytes())
+        self.assertEqual(reloaded["history"], state["history"])
+        self.assertNotIn("PRIVATE", json.dumps(reloaded["rechecks"]))
+        self.assertIn("The slope is 7.", self.invoke("research", "--trace", self.run).stdout)
+
     def test_clean_registered_first_responses(self):
         for host in setup.HOST_SKILLS:
             profile=json.loads(self.invoke("research","--setup","--host",host).stdout)
