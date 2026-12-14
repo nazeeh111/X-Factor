@@ -1,0 +1,1920 @@
+{
+  "runs": [
+    {
+      "id": "ojxa8dmp44movf",
+      "domain": "Print engineering",
+      "objective": "Simulate Myrtle on continuous roll stock. One press runs jobs in release order without pauses while jobs await service. Observe whole ticks from first release to last completion.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "k3060l6er4jzde",
+          "certificate": "Myrtle roll, W | service at job 1 is 4",
+          "check": {
+            "status": "partial",
+            "verified_claim": "Myrtle roll accumulated 21 job-ticks of waiting, measured from release to start of service.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary."
+          }
+        },
+        {
+          "id": "nv4sdn4kvtti4o",
+          "certificate": "Myrtle roll, I | service at job 1 is 4",
+          "check": {
+            "status": "partial",
+            "verified_claim": "On Myrtle roll, 4 jobs started service exactly at release.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary."
+          }
+        },
+        {
+          "id": "r7g6ctmgmgfq3r",
+          "certificate": "Myrtle roll, P | service at job 2 is 2",
+          "check": {
+            "status": "partial",
+            "verified_claim": "The single press was busy for 32 ticks altogether during Myrtle roll.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary."
+          }
+        },
+        {
+          "id": "e0clrnm4wp4cnl",
+          "certificate": "Myrtle roll, N | service at job 5 is 4",
+          "check": {
+            "status": "partial",
+            "verified_claim": "The Myrtle roll log contains 11 completed jobs.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary."
+          }
+        },
+        {
+          "id": "qos65ru5hic2dp",
+          "certificate": "Myrtle roll, T | service at job 3 is 1",
+          "check": {
+            "status": "partial",
+            "verified_claim": "From the first release to the last completion, Myrtle roll spans 36 ticks.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary."
+          }
+        }
+      ]
+    },
+    {
+      "id": "veyo0qcpftntgj",
+      "domain": "Permutation dynamics",
+      "objective": "Count home marks on Flint's warp binding. A turn applies the same permutation of sockets each time. A mark is home on exactly the multiples of its cycle length.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "tlgl2wh085z9kq",
+          "certificate": "Flint warp, turn 9 | return count at 10 is 70",
+          "check": {
+            "status": "unresolved",
+            "detail": "Flint warp failed the check for its turn-9 census. On the adjoining turn 10, 78 marks were home. The forecast was 70. The turn-9 count is open."
+          }
+        },
+        {
+          "id": "qmx9qcb0a85u4i",
+          "certificate": "Flint warp, turn 1 | return count at 2 is 23",
+          "check": {
+            "status": "partial",
+            "verified_claim": "A single turn of Flint warp fixes 7 marks.",
+            "detail": "Each socket was followed through the full sequence of turns."
+          }
+        },
+        {
+          "id": "tfrchr14p691hf",
+          "certificate": "Flint warp, turn 3 | return count at 4 is 39",
+          "check": {
+            "status": "partial",
+            "verified_claim": "The Flint warp permutation to power 3 has 22 fixed marks.",
+            "detail": "Each socket was followed through the full sequence of turns."
+          }
+        },
+        {
+          "id": "abnykmdl17mqor",
+          "certificate": "Flint warp, turn 2 | return count at 3 is 22",
+          "check": {
+            "status": "partial",
+            "verified_claim": "After 2 turns of Flint warp, 23 marks are home, including earlier returners.",
+            "detail": "Each socket was followed through the full sequence of turns."
+          }
+        },
+        {
+          "id": "pg9n3ws006xa65",
+          "certificate": "Flint warp, turn 6 | return count at 7 is 21",
+          "check": {
+            "status": "partial",
+            "verified_claim": "Flint warp puts 68 marks over their original sockets on turn 6.",
+            "detail": "Each socket was followed through the full sequence of turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "iqm0fka5xzv9d9",
+      "domain": "Statistical physics",
+      "objective": "Collect raw occupancy sums for the bare Fawn model at unit activity. Each configuration gets weight one. The number of guests is j, possibly zero.",
+      "share": false,
+      "attempts": [
+        {
+          "id": "dcmnfp2xzvr4af",
+          "certificate": "Bare Fawn, M | degeneracy at 7 is 2",
+          "check": {
+            "status": "partial",
+            "verified_claim": "For Bare Fawn, summing j times each configuration's weight gives M = 202.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 1^j before summation. No division by total weight was made."
+          }
+        },
+        {
+          "id": "rtaed04wi3eaxp",
+          "certificate": "Bare Fawn, Z | degeneracy at 6 is 3",
+          "check": {
+            "status": "partial",
+            "verified_claim": "Bare Fawn has total statistical weight Z = 87.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 1^j before summation. No division by total weight was made."
+          }
+        },
+        {
+          "id": "ei6mm9ne80clzt",
+          "certificate": "Bare Fawn, K | degeneracy at 7 is 2",
+          "check": {
+            "status": "partial",
+            "verified_claim": "In Bare Fawn the sum of j times weight over only even guest counts is K = 98.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 1^j before summation. No division by total weight was made."
+          }
+        },
+        {
+          "id": "d0f6w5b8kkthiz",
+          "certificate": "Bare Fawn, Q | degeneracy at 8 is 2",
+          "check": {
+            "status": "partial",
+            "verified_claim": "The sum of j squared times configuration weight for Bare Fawn is Q = 816.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 1^j before summation. No division by total weight was made."
+          }
+        },
+        {
+          "id": "pskzx9hj0w8c68",
+          "certificate": "Bare Fawn, E | degeneracy at 8 is 2",
+          "check": {
+            "status": "partial",
+            "verified_claim": "Even guest counts, including zero, contribute weight E = 43 on Bare Fawn.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 1^j before summation. No division by total weight was made."
+          }
+        }
+      ]
+    },
+    {
+      "id": "g7eh08i4f19y4a",
+      "domain": "Computational musicology",
+      "objective": "Catalogue realizations of the invented Larkspur score's square text by length in pulses. Different chains of notated choices count separately even if they sound alike.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "qaxbmrqv3slogc",
+          "certificate": "Square Larkspur, 8 pulses | lead cell 1 admits 5",
+          "check": {
+            "status": "partial",
+            "verified_claim": "At a duration of 8 pulses, Square Larkspur permits 23 realizations.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct."
+          }
+        },
+        {
+          "id": "kcwfyjovfq790n",
+          "certificate": "Square Larkspur, 7 pulses | lead cell 1 admits 5",
+          "check": {
+            "status": "partial",
+            "verified_claim": "The 7-pulse entries in Square Larkspur comprise 18 different readings.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct."
+          }
+        },
+        {
+          "id": "vxhr40vcejte7k",
+          "certificate": "Square Larkspur, 9 pulses | lead cell 1 admits 5",
+          "check": {
+            "status": "partial",
+            "verified_claim": "There are 20 distinct realizations of Square Larkspur lasting exactly 9 pulses.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct."
+          }
+        },
+        {
+          "id": "gnbmgcm93gd3p7",
+          "certificate": "Square Larkspur, 6 pulses | lead cell 1 admits 5",
+          "check": {
+            "status": "partial",
+            "verified_claim": "There are 8 distinct realizations of Square Larkspur lasting exactly 6 pulses.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct."
+          }
+        },
+        {
+          "id": "t9hr7lxeyicj1d",
+          "certificate": "Square Larkspur, 10 pulses | lead cell 1 admits 5",
+          "check": {
+            "status": "partial",
+            "verified_claim": "The 10-pulse entries in Square Larkspur comprise 12 different readings.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ghu9wn58ko7w31",
+      "domain": "Print engineering",
+      "objective": "Reconstruct the synthetic Linen print log. A single press takes the next released job as soon as free, in release order. Measure the run from first release through final completion in ticks.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "lggwkw9nfbzra2",
+          "certificate": "Linen, I | service at job 1 is 4",
+          "check": {
+            "status": "unresolved",
+            "detail": "Linen's immediate-start census failed a spot check. Job 1 took 5 service ticks against a forecast of 4. The proposed aggregate remains open."
+          }
+        },
+        {
+          "id": "gbx9l7a3z0kivv",
+          "certificate": "Linen, W | service at job 1 is 5",
+          "check": {
+            "status": "partial",
+            "verified_claim": "Linen accumulated 16 job-ticks of waiting, measured from release to start of service.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary."
+          },
+          "updated": {
+            "status": "partial",
+            "verified_claim": "Linen accumulated 17 job-ticks of waiting, measured from release to start of service.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary."
+          }
+        },
+        {
+          "id": "grcm6sy44hqrre",
+          "certificate": "Linen, T | service at job 3 is 2",
+          "check": {
+            "status": "partial",
+            "verified_claim": "From the first release to the last completion, Linen spans 40 ticks.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary."
+          }
+        },
+        {
+          "id": "uo2y374qp6k0m4",
+          "certificate": "Linen, P | service at job 2 is 1",
+          "check": {
+            "status": "partial",
+            "verified_claim": "The single press was busy for 34 ticks altogether during Linen.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary."
+          }
+        },
+        {
+          "id": "sfj6njtjsakbp1",
+          "certificate": "Linen, N | service at job 5 is 3",
+          "check": {
+            "status": "partial",
+            "verified_claim": "The Linen log contains 13 completed jobs.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary."
+          }
+        }
+      ]
+    },
+    {
+      "id": "qvdxdglvrf3w07",
+      "domain": "Statistical physics",
+      "objective": "Count guest configurations in the bare Chalk model with activity one. Use j for the number of guests, including zero. Every configuration has unit weight and sums are unnormalized.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "ki4dvtq7deyred",
+          "certificate": "Bare Chalk, K | degeneracy at 7 is 5",
+          "check": {
+            "status": "unresolved",
+            "detail": "The check on the first occupancy sum restricted to even guest counts for Bare Chalk failed. At exactly 7 guests the unweighted count was 3, against a prediction of 5. The sum under test is unconfirmed."
+          }
+        },
+        {
+          "id": "e0fcv0g6r7rrb9",
+          "certificate": "Bare Chalk, M | degeneracy at 7 is 3",
+          "check": {
+            "status": "partial",
+            "verified_claim": "For Bare Chalk, summing j times each configuration's weight gives M = 229.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 1^j before summation. No division by total weight was made."
+          }
+        },
+        {
+          "id": "ngh7vb8slwl9jc",
+          "certificate": "Bare Chalk, Z | degeneracy at 6 is 5",
+          "check": {
+            "status": "partial",
+            "verified_claim": "Bare Chalk has total statistical weight Z = 85.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 1^j before summation. No division by total weight was made."
+          }
+        },
+        {
+          "id": "rf6lzwp21t29o0",
+          "certificate": "Bare Chalk, E | degeneracy at 8 is 2",
+          "check": {
+            "status": "partial",
+            "verified_claim": "Even guest counts, including zero, contribute weight E = 40 on Bare Chalk.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 1^j before summation. No division by total weight was made."
+          }
+        },
+        {
+          "id": "ro0kkp3jntw0hz",
+          "certificate": "Bare Chalk, Q | degeneracy at 8 is 2",
+          "check": {
+            "status": "partial",
+            "verified_claim": "The sum of j squared times configuration weight for Bare Chalk is Q = 981.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 1^j before summation. No division by total weight was made."
+          }
+        }
+      ]
+    },
+    {
+      "id": "n34c55j6dk8z27",
+      "domain": "Permutation dynamics",
+      "objective": "Examine the weft threading of Flint, a different permutation from the warp. Count marks back at their sockets at the indicated turn. Once a mark first returns, it returns at every multiple of that period and only then.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "esyti2rp9jf16x",
+          "certificate": "Flint weft, turn 2 | return count at 3 is 35",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "After 2 turns of Flint weft, 29 marks are home, including earlier returners.",
+            "detail": "Each socket was followed through the full sequence of turns.",
+            "assumptions": {
+              "threading": "weft",
+              "side loops": "both retained"
+            }
+          }
+        },
+        {
+          "id": "tnv4log4nsdprs",
+          "certificate": "Flint weft, turn 6 | return count at 7 is 39",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "Flint weft puts 71 marks over their original sockets on turn 6.",
+            "detail": "Each socket was followed through the full sequence of turns.",
+            "assumptions": {
+              "threading": "weft",
+              "side loops": "both retained"
+            }
+          }
+        },
+        {
+          "id": "bkwsajcxpvahno",
+          "certificate": "Flint weft, turn 3 | return count at 4 is 41",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "The Flint weft permutation to power 3 has 35 fixed marks.",
+            "detail": "Each socket was followed through the full sequence of turns.",
+            "assumptions": {
+              "threading": "weft",
+              "side loops": "both retained"
+            }
+          }
+        },
+        {
+          "id": "ydo9nbwabx61j9",
+          "certificate": "Flint weft, turn 1 | return count at 2 is 29",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "A single turn of Flint weft fixes 11 marks.",
+            "detail": "Each socket was followed through the full sequence of turns.",
+            "assumptions": {
+              "threading": "weft",
+              "side loops": "both retained"
+            }
+          }
+        },
+        {
+          "id": "nb8kpnssmjtfm6",
+          "certificate": "Flint weft, turn 9 | return count at 10 is 59",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "The Flint weft permutation to power 9 has 89 fixed marks.",
+            "detail": "Each socket was followed through the full sequence of turns.",
+            "assumptions": {
+              "threading": "weft",
+              "side loops": "both retained"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bw2nyle6alm70o",
+      "domain": "Computational musicology",
+      "objective": "Read the notebook copy of the fictional Breakwater tune. Count complete chains of choices at each pulse length, keeping notational variants separate.",
+      "share": false,
+      "attempts": [
+        {
+          "id": "k9mq82orxywr39",
+          "certificate": "Breakwater notebook, 7 pulses | lead cell 1 admits 3",
+          "check": {
+            "status": "partial",
+            "verified_claim": "The 7-pulse entries in Breakwater notebook comprise 7 different readings.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct."
+          }
+        },
+        {
+          "id": "ubhn7tbcks36vp",
+          "certificate": "Breakwater notebook, 10 pulses | lead cell 1 admits 3",
+          "check": {
+            "status": "partial",
+            "verified_claim": "The 10-pulse entries in Breakwater notebook comprise 20 different readings.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct."
+          }
+        },
+        {
+          "id": "kcmpgpjxa6v7p8",
+          "certificate": "Breakwater notebook, 11 pulses | lead cell 1 admits 3",
+          "check": {
+            "status": "partial",
+            "verified_claim": "At a duration of 11 pulses, Breakwater notebook permits 5 realizations.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct."
+          }
+        },
+        {
+          "id": "ca27xhf5axxqkx",
+          "certificate": "Breakwater notebook, 9 pulses | lead cell 1 admits 3",
+          "check": {
+            "status": "partial",
+            "verified_claim": "There are 34 distinct realizations of Breakwater notebook lasting exactly 9 pulses.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct."
+          }
+        },
+        {
+          "id": "tkjufzup9ijsh4",
+          "certificate": "Breakwater notebook, 8 pulses | lead cell 1 admits 3",
+          "check": {
+            "status": "partial",
+            "verified_claim": "At a duration of 8 pulses, Breakwater notebook permits 25 realizations.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tsonl02n23m1uj",
+      "domain": "Statistical physics",
+      "objective": "Tabulate unnormalized occupancy sums in the glazed Chalk model. A configuration with j guests has weight q^j at activity q. The glaze changes the allowed states, including the empty ones.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "pa0ipwu7ydmk84",
+          "certificate": "Glazed Chalk, E | degeneracy at 8 is 1",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "Even guest counts, including zero, contribute weight E = 891 on Glazed Chalk.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 2^j before summation. No division by total weight was made.",
+            "assumptions": {
+              "activity": 2,
+              "surface": "intact glaze"
+            }
+          }
+        },
+        {
+          "id": "xmda1isyyf2qw2",
+          "certificate": "Glazed Chalk, M | degeneracy at 7 is 4",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "For Glazed Chalk, summing j times each configuration's weight gives M = 9818.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 2^j before summation. No division by total weight was made.",
+            "assumptions": {
+              "activity": 2,
+              "surface": "intact glaze"
+            }
+          }
+        },
+        {
+          "id": "l3qrt13g48lhea",
+          "certificate": "Glazed Chalk, K | degeneracy at 7 is 4",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "In Glazed Chalk the sum of j times weight over only even guest counts is K = 4256.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 2^j before summation. No division by total weight was made.",
+            "assumptions": {
+              "activity": 2,
+              "surface": "intact glaze"
+            }
+          }
+        },
+        {
+          "id": "vgq6sxp0irpowd",
+          "certificate": "Glazed Chalk, Q | degeneracy at 8 is 1",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "The sum of j squared times configuration weight for Glazed Chalk is Q = 59834.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 2^j before summation. No division by total weight was made.",
+            "assumptions": {
+              "activity": 2,
+              "surface": "intact glaze"
+            }
+          }
+        },
+        {
+          "id": "evn27fq0x16a6o",
+          "certificate": "Glazed Chalk, Z | degeneracy at 6 is 3",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "Glazed Chalk has total statistical weight Z = 2037.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 2^j before summation. No division by total weight was made.",
+            "assumptions": {
+              "activity": 2,
+              "surface": "intact glaze"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hjv5n3njp0cabm",
+      "domain": "Computational musicology",
+      "objective": "Group readings of the fictional Larkspur score's lilting text by pulse length. A realization is a complete sequence of notated choices. The square text has its own apparatus.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "tc1tax7mpqvzh7",
+          "certificate": "Lilting Larkspur, 6 pulses | lead cell 1 admits 5",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "There are 10 distinct realizations of Lilting Larkspur lasting exactly 6 pulses.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct.",
+            "assumptions": {
+              "red hooks": "sounded",
+              "pickup": "kept"
+            }
+          }
+        },
+        {
+          "id": "k86aquhvsvhrnw",
+          "certificate": "Lilting Larkspur, 10 pulses | lead cell 1 admits 5",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "The 10-pulse entries in Lilting Larkspur comprise 21 different readings.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct.",
+            "assumptions": {
+              "red hooks": "sounded",
+              "pickup": "kept"
+            }
+          }
+        },
+        {
+          "id": "gtuv9hxd9w9pfm",
+          "certificate": "Lilting Larkspur, 7 pulses | lead cell 1 admits 5",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "The 7-pulse entries in Lilting Larkspur comprise 25 different readings.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct.",
+            "assumptions": {
+              "red hooks": "sounded",
+              "pickup": "kept"
+            }
+          }
+        },
+        {
+          "id": "kbfmgqfxl81gva",
+          "certificate": "Lilting Larkspur, 8 pulses | lead cell 1 admits 5",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "At a duration of 8 pulses, Lilting Larkspur permits 35 realizations.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct.",
+            "assumptions": {
+              "red hooks": "sounded",
+              "pickup": "kept"
+            }
+          }
+        },
+        {
+          "id": "ozim7peuee6tjx",
+          "certificate": "Lilting Larkspur, 9 pulses | lead cell 1 admits 5",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "There are 37 distinct realizations of Lilting Larkspur lasting exactly 9 pulses.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct.",
+            "assumptions": {
+              "red hooks": "sounded",
+              "pickup": "kept"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ju0iwamc94wbu8",
+      "domain": "Permutation dynamics",
+      "objective": "Survey home positions in the loose-centre Verdet shuffle. Use one fixed permutation throughout and include shorter orbits in any return total.",
+      "share": false,
+      "attempts": [
+        {
+          "id": "lemm16z7kn5bkr",
+          "certificate": "Verdet loose, turn 4 | return count at 5 is 13",
+          "check": {
+            "status": "partial",
+            "verified_claim": "After 4 turns of Verdet loose, 33 marks are home, including earlier returners.",
+            "detail": "Each socket was followed through the full sequence of turns."
+          }
+        },
+        {
+          "id": "sohpn4ifdhdkkx",
+          "certificate": "Verdet loose, turn 1 | return count at 2 is 25",
+          "check": {
+            "status": "partial",
+            "verified_claim": "A single turn of Verdet loose fixes 3 marks.",
+            "detail": "Each socket was followed through the full sequence of turns."
+          }
+        },
+        {
+          "id": "ukouqt5ycipd95",
+          "certificate": "Verdet loose, turn 2 | return count at 3 is 15",
+          "check": {
+            "status": "partial",
+            "verified_claim": "After 2 turns of Verdet loose, 25 marks are home, including earlier returners.",
+            "detail": "Each socket was followed through the full sequence of turns."
+          }
+        },
+        {
+          "id": "cmz71ahkcp3lb9",
+          "certificate": "Verdet loose, turn 3 | return count at 4 is 33",
+          "check": {
+            "status": "partial",
+            "verified_claim": "The Verdet loose permutation to power 3 has 15 fixed marks.",
+            "detail": "Each socket was followed through the full sequence of turns."
+          }
+        },
+        {
+          "id": "ajxmfxqrfuclu1",
+          "certificate": "Verdet loose, turn 6 | return count at 7 is 10",
+          "check": {
+            "status": "partial",
+            "verified_claim": "Verdet loose puts 67 marks over their original sockets on turn 6.",
+            "detail": "Each socket was followed through the full sequence of turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "fnqojb2ywdytwg",
+      "domain": "Print engineering",
+      "objective": "Measure the synthetic Myrtle cut-ticket trace. Serve jobs on one press in release order, with no idle time during a backlog. The clock covers first release to last completion in whole ticks.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "gaktab47jaeyhr",
+          "certificate": "Myrtle ticket, N | service at job 5 is 2",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "The Myrtle ticket log contains 12 completed jobs.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary.",
+            "assumptions": {
+              "feed": "cut tickets",
+              "priority override": "off"
+            }
+          }
+        },
+        {
+          "id": "hrih3g0p3hf80j",
+          "certificate": "Myrtle ticket, T | service at job 3 is 2",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "From the first release to the last completion, Myrtle ticket spans 38 ticks.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary.",
+            "assumptions": {
+              "feed": "cut tickets",
+              "priority override": "off"
+            }
+          }
+        },
+        {
+          "id": "ss5wupade3fxof",
+          "certificate": "Myrtle ticket, P | service at job 2 is 4",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "The single press was busy for 33 ticks altogether during Myrtle ticket.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary.",
+            "assumptions": {
+              "feed": "cut tickets",
+              "priority override": "off"
+            }
+          }
+        },
+        {
+          "id": "c8x5jglozsnlea",
+          "certificate": "Myrtle ticket, I | service at job 1 is 2",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "On Myrtle ticket, 6 jobs started service exactly at release.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary.",
+            "assumptions": {
+              "feed": "cut tickets",
+              "priority override": "off"
+            }
+          }
+        },
+        {
+          "id": "nl1auja5ckxp3w",
+          "certificate": "Myrtle ticket, W | service at job 1 is 2",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "Myrtle ticket accumulated 14 job-ticks of waiting, measured from release to start of service.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary.",
+            "assumptions": {
+              "feed": "cut tickets",
+              "priority override": "off"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "vkmj5zd57zbe86",
+      "domain": "Print engineering",
+      "objective": "On Copper card stock, simulate one press in release order and work whenever a job is available. Use ticks between first release and final completion for the observation interval.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "cu0gswto83y6fd",
+          "certificate": "Copper card, W | service at job 1 is 4",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "Copper card accumulated 12 job-ticks of waiting, measured from release to start of service.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary.",
+            "assumptions": {
+              "feeder": "latched"
+            }
+          },
+          "updated": {
+            "status": "unresolved",
+            "detail": "Copper card's pre-service wait total failed a spot check. Job 1 took 3 service ticks against a forecast of 4. The proposed aggregate remains open."
+          }
+        },
+        {
+          "id": "ciqffqixfgvq0m",
+          "certificate": "Copper card, N | service at job 5 is 1",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "The Copper card log contains 10 completed jobs.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary.",
+            "assumptions": {
+              "feeder": "latched"
+            }
+          }
+        },
+        {
+          "id": "o32tbbbtu2oiz4",
+          "certificate": "Copper card, I | service at job 1 is 3",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "On Copper card, 5 jobs started service exactly at release.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary.",
+            "assumptions": {
+              "feeder": "latched"
+            }
+          }
+        },
+        {
+          "id": "cocz8tm79grkch",
+          "certificate": "Copper card, T | service at job 3 is 4",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "From the first release to the last completion, Copper card spans 31 ticks.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary.",
+            "assumptions": {
+              "feeder": "latched"
+            }
+          }
+        },
+        {
+          "id": "bnei614yw92wbo",
+          "certificate": "Copper card, P | service at job 2 is 2",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "The single press was busy for 28 ticks altogether during Copper card.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary.",
+            "assumptions": {
+              "feeder": "latched"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "jhsp57rl35pjbv",
+      "domain": "Statistical physics",
+      "objective": "Model a bare Garnet tray at unit activity. Each admitted configuration contributes weight one. Denote its guest count by j and allow empty configurations.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "jf2gvrligc9uzr",
+          "certificate": "Bare Garnet, Z | degeneracy at 6 is 2",
+          "check": {
+            "status": "partial",
+            "verified_claim": "Bare Garnet has total statistical weight Z = 84.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 1^j before summation. No division by total weight was made."
+          },
+          "updated": {
+            "status": "partial",
+            "verified_claim": "Bare Garnet has total statistical weight Z = 88.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 1^j before summation. No division by total weight was made."
+          }
+        },
+        {
+          "id": "y4bsyexr3ju8s8",
+          "certificate": "Bare Garnet, Q | degeneracy at 8 is 1",
+          "check": {
+            "status": "partial",
+            "verified_claim": "The sum of j squared times configuration weight for Bare Garnet is Q = 740.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 1^j before summation. No division by total weight was made."
+          }
+        },
+        {
+          "id": "fjouyhh2mbzmcz",
+          "certificate": "Bare Garnet, K | degeneracy at 7 is 3",
+          "check": {
+            "status": "partial",
+            "verified_claim": "In Bare Garnet the sum of j times weight over only even guest counts is K = 78.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 1^j before summation. No division by total weight was made."
+          }
+        },
+        {
+          "id": "xcaez5oi77bmtx",
+          "certificate": "Bare Garnet, E | degeneracy at 8 is 1",
+          "check": {
+            "status": "partial",
+            "verified_claim": "Even guest counts, including zero, contribute weight E = 48 on Bare Garnet.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 1^j before summation. No division by total weight was made."
+          }
+        },
+        {
+          "id": "hsfgo9rd0xb8yu",
+          "certificate": "Bare Garnet, M | degeneracy at 7 is 3",
+          "check": {
+            "status": "partial",
+            "verified_claim": "For Bare Garnet, summing j times each configuration's weight gives M = 186.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 1^j before summation. No division by total weight was made."
+          }
+        }
+      ]
+    },
+    {
+      "id": "zdx9th781gxmi9",
+      "domain": "Computational musicology",
+      "objective": "Index the folio copy of the invented Breakwater tune by pulse duration. Count every distinct path through the notation as a realization, allowing several of the same duration.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "stiq8y20rwjv6x",
+          "certificate": "Breakwater folio, 11 pulses | lead cell 1 admits 4",
+          "check": {
+            "status": "unresolved",
+            "detail": "Breakwater folio's 11-pulse count did not pass. Cell 1 of the leading route admits 5 spellings. The candidate allowed 4. The duration count is unverified."
+          }
+        },
+        {
+          "id": "d2ju5487ppkrzb",
+          "certificate": "Breakwater folio, 9 pulses | lead cell 1 admits 5",
+          "check": {
+            "status": "partial",
+            "verified_claim": "There are 56 distinct realizations of Breakwater folio lasting exactly 9 pulses.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct."
+          },
+          "updated": {
+            "status": "partial",
+            "verified_claim": "There are 59 distinct realizations of Breakwater folio lasting exactly 9 pulses.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct."
+          }
+        },
+        {
+          "id": "aap7li6mwrbtp9",
+          "certificate": "Breakwater folio, 8 pulses | lead cell 1 admits 5",
+          "check": {
+            "status": "partial",
+            "verified_claim": "At a duration of 8 pulses, Breakwater folio permits 33 realizations.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct."
+          }
+        },
+        {
+          "id": "l0mhfxtpyii7xu",
+          "certificate": "Breakwater folio, 7 pulses | lead cell 1 admits 5",
+          "check": {
+            "status": "partial",
+            "verified_claim": "The 7-pulse entries in Breakwater folio comprise 9 different readings.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct."
+          }
+        },
+        {
+          "id": "ygt6axyy0bthkm",
+          "certificate": "Breakwater folio, 10 pulses | lead cell 1 admits 5",
+          "check": {
+            "status": "partial",
+            "verified_claim": "The 10-pulse entries in Breakwater folio comprise 46 different readings.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct."
+          }
+        }
+      ]
+    },
+    {
+      "id": "r87rox176m2rwz",
+      "domain": "Permutation dynamics",
+      "objective": "Trace the pinned-centre Verdet permutation, distinct from the loose version. Each cycle contributes all its marks on multiples of its length and none otherwise.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "cvsd9wmsjpeg4h",
+          "certificate": "Verdet pinned, turn 12 | return count at 13 is 44",
+          "check": {
+            "status": "partial",
+            "verified_claim": "Verdet pinned puts 97 marks over their original sockets on turn 12.",
+            "detail": "Each socket was followed through the full sequence of turns."
+          },
+          "updated": {
+            "status": "unresolved",
+            "detail": "Verdet pinned failed the check for its turn-12 census. On the adjoining turn 13, 31 marks were home. The forecast was 44. The turn-12 count is open."
+          }
+        },
+        {
+          "id": "h66dthe6st4zbk",
+          "certificate": "Verdet pinned, turn 2 | return count at 3 is 11",
+          "check": {
+            "status": "partial",
+            "verified_claim": "After 2 turns of Verdet pinned, 17 marks are home, including earlier returners.",
+            "detail": "Each socket was followed through the full sequence of turns."
+          }
+        },
+        {
+          "id": "ez9agp6vw97i0r",
+          "certificate": "Verdet pinned, turn 4 | return count at 5 is 5",
+          "check": {
+            "status": "partial",
+            "verified_claim": "After 4 turns of Verdet pinned, 37 marks are home, including earlier returners.",
+            "detail": "Each socket was followed through the full sequence of turns."
+          }
+        },
+        {
+          "id": "ze0o9fr755m4nc",
+          "certificate": "Verdet pinned, turn 16 | return count at 17 is 39",
+          "check": {
+            "status": "partial",
+            "verified_claim": "After 16 turns of Verdet pinned, 93 marks are home, including earlier returners.",
+            "detail": "Each socket was followed through the full sequence of turns."
+          }
+        },
+        {
+          "id": "ibyddjegzvf0e8",
+          "certificate": "Verdet pinned, turn 8 | return count at 9 is 38",
+          "check": {
+            "status": "partial",
+            "verified_claim": "After 8 turns of Verdet pinned, 61 marks are home, including earlier returners.",
+            "detail": "Each socket was followed through the full sequence of turns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "b6lypi6vsk5cck",
+      "domain": "Print engineering",
+      "objective": "Measure Copper's simulated proof-sheet replay on one press. Process in release order whenever work is present. Count ticks from first release to final completion.",
+      "share": false,
+      "attempts": [
+        {
+          "id": "q6e6dn9u7yc01m",
+          "certificate": "Copper proof, P | service at job 2 is 1",
+          "check": {
+            "status": "partial",
+            "verified_claim": "The single press was busy for 27 ticks altogether during Copper proof.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary."
+          }
+        },
+        {
+          "id": "znb0oonzmip3t2",
+          "certificate": "Copper proof, N | service at job 5 is 2",
+          "check": {
+            "status": "partial",
+            "verified_claim": "The Copper proof log contains 10 completed jobs.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary."
+          }
+        },
+        {
+          "id": "sjhadn4id1laei",
+          "certificate": "Copper proof, T | service at job 3 is 3",
+          "check": {
+            "status": "partial",
+            "verified_claim": "From the first release to the last completion, Copper proof spans 32 ticks.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary."
+          }
+        },
+        {
+          "id": "z0uy4h33tetbb6",
+          "certificate": "Copper proof, I | service at job 1 is 4",
+          "check": {
+            "status": "partial",
+            "verified_claim": "On Copper proof, 4 jobs started service exactly at release.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary."
+          }
+        },
+        {
+          "id": "udzb1qp9j44aex",
+          "certificate": "Copper proof, W | service at job 1 is 4",
+          "check": {
+            "status": "partial",
+            "verified_claim": "Copper proof accumulated 19 job-ticks of waiting, measured from release to start of service.",
+            "detail": "A job finishing at a tick boundary frees the press for the next start at that boundary."
+          }
+        }
+      ]
+    },
+    {
+      "id": "b8olq8i7xb3wfs",
+      "domain": "Permutation dynamics",
+      "objective": "Test the Orris socket permutation by repeating the same turn. Count every mark over its own starting socket. This happens exactly when its least period divides the turn number.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "z55vrmqp1a5bhu",
+          "certificate": "Orris, turn 10 | return count at 11 is 35",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "Orris puts 74 marks over their original sockets on turn 10.",
+            "detail": "Each socket was followed through the full sequence of turns.",
+            "assumptions": {
+              "heel": "folded inward"
+            }
+          },
+          "updated": {
+            "status": "conditional",
+            "verified_claim": "Orris puts 94 marks over their original sockets on turn 10.",
+            "detail": "Each socket was followed through the full sequence of turns.",
+            "assumptions": {
+              "heel": "folded inward"
+            }
+          }
+        },
+        {
+          "id": "e0klezezewerxo",
+          "certificate": "Orris, turn 5 | return count at 6 is 49",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "Orris puts 48 marks over their original sockets on turn 5.",
+            "detail": "Each socket was followed through the full sequence of turns.",
+            "assumptions": {
+              "heel": "folded inward"
+            }
+          }
+        },
+        {
+          "id": "ry50weitu7xo83",
+          "certificate": "Orris, turn 4 | return count at 5 is 48",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "After 4 turns of Orris, 39 marks are home, including earlier returners.",
+            "detail": "Each socket was followed through the full sequence of turns.",
+            "assumptions": {
+              "heel": "folded inward"
+            }
+          }
+        },
+        {
+          "id": "wgaxn3kx6ffzad",
+          "certificate": "Orris, turn 8 | return count at 9 is 52",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "After 8 turns of Orris, 71 marks are home, including earlier returners.",
+            "detail": "Each socket was followed through the full sequence of turns.",
+            "assumptions": {
+              "heel": "folded inward"
+            }
+          }
+        },
+        {
+          "id": "jvs1xef8tzbic1",
+          "certificate": "Orris, turn 6 | return count at 7 is 34",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "Orris puts 49 marks over their original sockets on turn 6.",
+            "detail": "Each socket was followed through the full sequence of turns.",
+            "assumptions": {
+              "heel": "folded inward"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "m1gtqzdzsltkps",
+      "domain": "Statistical physics",
+      "objective": "For the glazed Fawn model, tabulate sums before normalization. A state with j guests carries weight q^j at activity q. The allowed states depend on the surface.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "imeqk3p06b46wg",
+          "certificate": "Glazed Fawn, E | degeneracy at 8 is 3",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "Even guest counts, including zero, contribute weight E = 1260 on Glazed Fawn.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 2^j before summation. No division by total weight was made.",
+            "assumptions": {
+              "activity": 2,
+              "surface": "intact glaze"
+            }
+          },
+          "updated": {
+            "status": "unresolved",
+            "detail": "The check on the even-occupancy weight for Glazed Fawn failed. At exactly 8 guests the unweighted count was 1, against a prediction of 3. The sum under test is unconfirmed."
+          }
+        },
+        {
+          "id": "xjbhmd3cv59ztq",
+          "certificate": "Glazed Fawn, M | degeneracy at 7 is 2",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "For Glazed Fawn, summing j times each configuration's weight gives M = 6422.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 2^j before summation. No division by total weight was made.",
+            "assumptions": {
+              "activity": 2,
+              "surface": "intact glaze"
+            }
+          }
+        },
+        {
+          "id": "wj526fz3cjdcsw",
+          "certificate": "Glazed Fawn, Z | degeneracy at 6 is 1",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "Glazed Fawn has total statistical weight Z = 1522.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 2^j before summation. No division by total weight was made.",
+            "assumptions": {
+              "activity": 2,
+              "surface": "intact glaze"
+            }
+          }
+        },
+        {
+          "id": "v5q6hv14amctq7",
+          "certificate": "Glazed Fawn, Q | degeneracy at 8 is 1",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "The sum of j squared times configuration weight for Glazed Fawn is Q = 38662.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 2^j before summation. No division by total weight was made.",
+            "assumptions": {
+              "activity": 2,
+              "surface": "intact glaze"
+            }
+          }
+        },
+        {
+          "id": "p2dffsj0gcweg7",
+          "certificate": "Glazed Fawn, K | degeneracy at 7 is 2",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "In Glazed Fawn the sum of j times weight over only even guest counts is K = 3232.",
+            "detail": "Here j counts guests. Each admitted configuration was weighted by 2^j before summation. No division by total weight was made.",
+            "assumptions": {
+              "activity": 2,
+              "surface": "intact glaze"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "lluh9exbbmaylc",
+      "domain": "Computational musicology",
+      "objective": "Count realizations of the imaginary Dapple tune for each total duration in pulses. Distinguish choice paths even where they coincide in sound.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "afwmtpsomph2gj",
+          "certificate": "Dapple, 10 pulses | lead cell 1 admits 5",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "The 10-pulse entries in Dapple comprise 30 different readings.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct.",
+            "assumptions": {
+              "marginal ties": "retained"
+            }
+          },
+          "updated": {
+            "status": "unresolved",
+            "detail": "Dapple's 10-pulse count did not pass. Cell 1 of the leading route admits 4 spellings. The candidate allowed 5. The duration count is unverified."
+          }
+        },
+        {
+          "id": "zudrhlmbaevnhs",
+          "certificate": "Dapple, 8 pulses | lead cell 1 admits 4",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "At a duration of 8 pulses, Dapple permits 7 realizations.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct.",
+            "assumptions": {
+              "marginal ties": "retained"
+            }
+          }
+        },
+        {
+          "id": "llf542vimbv3m6",
+          "certificate": "Dapple, 12 pulses | lead cell 1 admits 4",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "There are 11 distinct realizations of Dapple lasting exactly 12 pulses.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct.",
+            "assumptions": {
+              "marginal ties": "retained"
+            }
+          }
+        },
+        {
+          "id": "n7yc36iqzkndy7",
+          "certificate": "Dapple, 9 pulses | lead cell 1 admits 4",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "There are 16 distinct realizations of Dapple lasting exactly 9 pulses.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct.",
+            "assumptions": {
+              "marginal ties": "retained"
+            }
+          }
+        },
+        {
+          "id": "w8svd9uazrqzv1",
+          "certificate": "Dapple, 11 pulses | lead cell 1 admits 4",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "At a duration of 11 pulses, Dapple permits 22 realizations.",
+            "detail": "The lengths were summed along each route. Different notated choices remained distinct.",
+            "assumptions": {
+              "marginal ties": "retained"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "x86nsb64spjlx6",
+      "domain": "Print engineering",
+      "objective": "A film of Myrtle's continuous roll log plays backward from the final completion to the first release. Every tick takes 5/8 millisecond on screen. How long is the film in milliseconds?",
+      "targets": [
+        "qos65ru5hic2dp"
+      ],
+      "answer": "45/2",
+      "justification": "Reversal keeps the full observation span of 36 ticks. Scale it by 5/8 millisecond per tick."
+    },
+    {
+      "id": "lp4u8bzfzallr0",
+      "domain": "Permutation dynamics",
+      "objective": "Pick a mark uniformly among the Flint warp marks that are home on the sixth click. What is the probability it is also home on click three?",
+      "targets": [
+        "pg9n3ws006xa65",
+        "tfrchr14p691hf"
+      ],
+      "answer": "11/34",
+      "justification": "A three-turn return guarantees a six-turn return by repetition. Thus 22 of the 68 eligible marks qualify."
+    },
+    {
+      "id": "fi4d35mq6qvoth",
+      "domain": "Permutation dynamics",
+      "objective": "Count distinct marks that are home after two turns or after three turns, including those home at both times.",
+      "note": "Use Flint threaded on the weft, with both side loops retained.",
+      "targets": [
+        "bkwsajcxpvahno",
+        "ydo9nbwabx61j9",
+        "esyti2rp9jf16x"
+      ],
+      "answer": "53",
+      "justification": "An orbit returning at both times has period dividing both two and three, hence period one. The union therefore has 29 + 35 − 11 marks."
+    },
+    {
+      "id": "demmo3jmdasf71",
+      "domain": "Statistical physics",
+      "objective": "Add one guest to each bare Chalk configuration, keeping one separate copy per original at unit weight. How much statistical weight now has odd occupancy?",
+      "targets": [
+        "rf6lzwp21t29o0"
+      ],
+      "answer": "40",
+      "justification": "Adding one reverses parity. The original even-occupancy mass 40 becomes the new odd mass and the weight of each copy stays one."
+    },
+    {
+      "id": "p5d65xmzi2gu6r",
+      "domain": "Print engineering",
+      "objective": "In a replay of Linen, every waiting job earns three points per tick until it starts service. What aggregate credit is issued, in points?",
+      "targets": [
+        "gbx9l7a3z0kivv"
+      ],
+      "answer": "51",
+      "justification": "The corrected wait total already counts all waiting job-ticks. Multiply 17 by the three points per job-tick."
+    },
+    {
+      "id": "yv25x1xkl8r77h",
+      "domain": "Computational musicology",
+      "objective": "In the notebook copy of Breakwater, how many distinct readings last exactly nine pulses?",
+      "targets": [],
+      "answer": null,
+      "justification": "Only the private notebook census applies. The corrected folio count concerns a different source."
+    },
+    {
+      "id": "uzqznleh1sqvj6",
+      "domain": "Statistical physics",
+      "objective": "Sample uniformly over all bare Garnet states at unit activity. A meter displays the guest count when odd and zero otherwise. What is the mean display in guests?",
+      "targets": [
+        "jf2gvrligc9uzr",
+        "fjouyhh2mbzmcz",
+        "hsfgo9rd0xb8yu"
+      ],
+      "answer": "27/22",
+      "justification": "Remove the even contribution 78 from the full weighted guest count 186. Even states remain in the draw, so divide by the complete rechecked weight 88."
+    },
+    {
+      "id": "o695i7mdo0h626",
+      "domain": "Statistical physics",
+      "objective": "Draw one configuration with probability proportional to its statistical weight. What is the expected number of guests?",
+      "note": "Use Chalk with intact glaze at activity two.",
+      "targets": [
+        "evn27fq0x16a6o",
+        "xmda1isyyf2qw2"
+      ],
+      "answer": "9818/2037",
+      "justification": "Normalize the first occupancy sum 9818 by the total weight 2037 for this surface."
+    },
+    {
+      "id": "obim9ehdodpsmm",
+      "domain": "Computational musicology",
+      "objective": "Open with a complete nine-pulse Breakwater folio reading. Choose an independent continuation, either a ten-pulse square Larkspur reading and a fixed two-pulse rest or a twelve-pulse Dapple reading with marginal ties kept. How many programs are possible, distinguishing sources?",
+      "targets": [
+        "d2ju5487ppkrzb",
+        "t9hr7lxeyicj1d",
+        "llf542vimbv3m6"
+      ],
+      "answer": "1357",
+      "justification": "Each of the 59 rechecked leads admits 12 square readings or 11 tied Dapple readings. The fixed silence adds no choices."
+    },
+    {
+      "id": "c922v05eeoofo5",
+      "domain": "Computational musicology",
+      "objective": "Select one reading uniformly from the Breakwater folio readings of length ten or eleven pulses. What is the probability it lasts eleven pulses?",
+      "targets": [],
+      "answer": null,
+      "justification": "The ten-pulse class is known. The eleven-pulse tally failed its check, and a single cell's spelling count does not determine the missing class."
+    },
+    {
+      "id": "rxq5t1avaf64rt",
+      "domain": "Statistical physics",
+      "objective": "What is the population variance of the guest count in guests squared? Use the weighted mean squared deviation from the weighted mean over all configurations.",
+      "note": "Use Chalk with intact glaze at activity two.",
+      "targets": [
+        "vgq6sxp0irpowd",
+        "evn27fq0x16a6o",
+        "xmda1isyyf2qw2"
+      ],
+      "answer": "25488734/4149369",
+      "justification": "Subtract the square of the weighted mean from the weighted mean square, giving 59834/2037 − (9818/2037)²."
+    },
+    {
+      "id": "dp1awoti220bw6",
+      "domain": "Permutation dynamics",
+      "objective": "How many orbits on Flint's weft have a least return time of nine turns? Keep both side loops.",
+      "targets": [
+        "nb8kpnssmjtfm6",
+        "bkwsajcxpvahno"
+      ],
+      "answer": "6",
+      "justification": "Every proper divisor of nine divides three. Subtract the third-power fixed set, then count nine marks per orbit, giving (89 − 35) / 9."
+    },
+    {
+      "id": "i73xbylex8pql0",
+      "domain": "Computational musicology",
+      "objective": "A performance has two successive passes chosen independently, with reuse allowed. Each lasts at least six pulses. How many ordered performances last thirteen pulses in total, with no gap?",
+      "note": "Use the square text of Larkspur.",
+      "targets": [
+        "gnbmgcm93gd3p7",
+        "kcwfyjovfq790n"
+      ],
+      "answer": "288",
+      "justification": "The duration splits are six then seven or seven then six. Either order admits 8 × 18 choices."
+    },
+    {
+      "id": "gl29re3w9lgrmn",
+      "domain": "Statistical physics",
+      "objective": "For bare Garnet at activity one, restrict the draw to even guest counts, including zero. Under proportional weighting, what is the mean guest count in this restricted draw?",
+      "targets": [
+        "xcaez5oi77bmtx",
+        "fjouyhh2mbzmcz"
+      ],
+      "answer": "13/8",
+      "justification": "Normalize within the even subset. Its weighted guest total is 78 and its weight is 48."
+    },
+    {
+      "id": "lbrvdywpmkyg1e",
+      "domain": "Print engineering",
+      "objective": "In the Copper card log with the feeder latched, how many jobs have identical release and press-start timestamps?",
+      "targets": [
+        "o32tbbbtu2oiz4"
+      ],
+      "answer": "5",
+      "justification": "Equal timestamps are precisely immediate starts. The latched-card census gives 5."
+    },
+    {
+      "id": "jcyphdvzweubao",
+      "domain": "Print engineering",
+      "objective": "For a uniformly selected Copper card job, what is the mean time actually on the press in ticks? Keep the feeder latched and exclude queueing.",
+      "targets": [
+        "bnei614yw92wbo",
+        "ciqffqixfgvq0m"
+      ],
+      "answer": "14/5",
+      "justification": "The single press serves one job at a time. Its 28 busy ticks are partitioned among the 10 jobs."
+    },
+    {
+      "id": "h6hl6rd9z2jky3",
+      "domain": "Permutation dynamics",
+      "objective": "Count distinct marks that are home after two turns or after three turns, including those home at both times.",
+      "note": "The frame is Flint with the ordinary warp binding.",
+      "targets": [
+        "qmx9qcb0a85u4i",
+        "tfrchr14p691hf",
+        "abnykmdl17mqor"
+      ],
+      "answer": "38",
+      "justification": "An orbit returning at both times has period dividing both two and three, hence period one. The union therefore has 23 + 22 − 7 marks."
+    },
+    {
+      "id": "lw3x0ocr7s2eyb",
+      "domain": "Computational musicology",
+      "objective": "A seven-pulse realization from the Breakwater folio leads into an eleven-pulse Dapple realization with marginal ties retained. How many ordered entries can be assembled with independent choices?",
+      "targets": [
+        "l0mhfxtpyii7xu",
+        "w8svd9uazrqzv1"
+      ],
+      "answer": "198",
+      "justification": "For each of the 9 folio leads there are 22 tied Dapple continuations."
+    },
+    {
+      "id": "zwol536c5ms9cm",
+      "domain": "Computational musicology",
+      "objective": "Two independent passes must fill sixteen pulses without a break, each taking at least seven. Count the ordered performances, permitting a repeated realization.",
+      "note": "Use the square text of Larkspur.",
+      "targets": [
+        "vxhr40vcejte7k",
+        "kcwfyjovfq790n",
+        "qaxbmrqv3slogc"
+      ],
+      "answer": "1249",
+      "justification": "The two orders of seven plus nine supply 2 × 18 × 20. A pair of eight-pulse readings contributes 23² including exact repeats."
+    },
+    {
+      "id": "ujse6j3lyidyi6",
+      "domain": "Print engineering",
+      "objective": "In Myrtle's cut-ticket trace with priority override off, discard jobs that started at release. How many ticks of pre-service delay remain on average per retained job?",
+      "targets": [
+        "c8x5jglozsnlea",
+        "nl1auja5ckxp3w",
+        "gaktab47jaeyhr"
+      ],
+      "answer": "7/3",
+      "justification": "The 6 immediate starts contributed no delay. Allocate all 14 job-ticks of delay to the 12 − 6 retained jobs."
+    },
+    {
+      "id": "c3uyfyeymdcb4i",
+      "domain": "Print engineering",
+      "objective": "In Linen's unsuccessful immediate-start census, what was the ratio of the measured service duration in the spot check to its forecast?",
+      "targets": [
+        "lggwkw9nfbzra2"
+      ],
+      "answer": "5/4",
+      "justification": "The diagnostic gives 5 observed service ticks and 4 predicted for the same job. Their ratio does not establish the immediate-start count."
+    },
+    {
+      "id": "zhfdr1j8eaut9o",
+      "domain": "Permutation dynamics",
+      "objective": "Run a six-click rewind, applying the inverse socket permutation once per click. How many marks finish over their own starting sockets?",
+      "note": "The frame is Flint with the ordinary warp binding.",
+      "targets": [
+        "pg9n3ws006xa65"
+      ],
+      "answer": "68",
+      "justification": "A sixth power and its inverse fix exactly the same marks. The forward count in this binding is 68."
+    },
+    {
+      "id": "c7smqbvymk3dei",
+      "domain": "Print engineering",
+      "objective": "On Copper cards with the feeder latched, how many waiting job-ticks accrued before service across the entire run?",
+      "targets": [],
+      "answer": null,
+      "justification": "The wait total was withdrawn. Observing a service duration cannot restore it. Busy time and counts do not fix the release offsets of jobs that had to wait."
+    },
+    {
+      "id": "ossbpgx9a0n6pm",
+      "domain": "Statistical physics",
+      "objective": "Draw uniformly from all bare Chalk configurations at unit activity. A meter shows the guest count for even occupancy and zero for odd. What is its expected display?",
+      "targets": [],
+      "answer": null,
+      "justification": "The even first sum would have to be divided by the total weight. That sum failed its control. The overall moments and even mass leave the allocation among even levels open."
+    },
+    {
+      "id": "eg7lg02t8reki9",
+      "domain": "Statistical physics",
+      "objective": "At activity two on intact glazed Fawn, what is the probability of an even guest count, including zero, if draws are proportional to weight?",
+      "targets": [],
+      "answer": null,
+      "justification": "The even weight failed its recheck. The total is known, but the even guest sum counts each even state with a guest factor and cannot replace its probability mass."
+    },
+    {
+      "id": "s8e9xqzslru1r8",
+      "domain": "Permutation dynamics",
+      "objective": "Run a six-click rewind, applying the inverse socket permutation once per click. How many marks finish over their own starting sockets?",
+      "note": "Use Flint threaded on the weft, with both side loops retained.",
+      "targets": [
+        "tnv4log4nsdprs"
+      ],
+      "answer": "71",
+      "justification": "A sixth power and its inverse fix exactly the same marks. The forward count in this binding is 71."
+    },
+    {
+      "id": "w11bg4s26n0u8e",
+      "domain": "Computational musicology",
+      "objective": "Two independent passes must fill sixteen pulses without a break, each taking at least seven. Count the ordered performances, permitting a repeated realization.",
+      "note": "For lilting Larkspur, sound the red hooks and keep the pickup.",
+      "targets": [
+        "gtuv9hxd9w9pfm",
+        "kbfmgqfxl81gva",
+        "ozim7peuee6tjx"
+      ],
+      "answer": "3075",
+      "justification": "The two orders of seven plus nine supply 2 × 25 × 37. A pair of eight-pulse readings contributes 35² including exact repeats."
+    },
+    {
+      "id": "jj4x008b3q7tw1",
+      "domain": "Print engineering",
+      "objective": "During the Copper proof-sheet log, how many ticks in all was the press actually running jobs?",
+      "targets": [],
+      "answer": null,
+      "justification": "The proof-sheet timing is private. Copper card stock has a separately replayed workload."
+    },
+    {
+      "id": "o23juoivzjjx55",
+      "domain": "Print engineering",
+      "objective": "With Myrtle's cut tickets and priority override off, what was the largest number of jobs waiting simultaneously during any tick? Exclude the job on the press.",
+      "targets": [],
+      "answer": null,
+      "justification": "A total of waiting job-ticks and a count of delayed jobs do not tell how much their waiting intervals overlapped. Different logs can match the released aggregates and have different peaks."
+    },
+    {
+      "id": "ts68bjynbwq3em",
+      "domain": "Print engineering",
+      "objective": "For a uniformly chosen completed job, what is the mean number of ticks from release through completion, including its time on the press?",
+      "note": "Take Myrtle's cut-ticket run with priority override off.",
+      "targets": [
+        "nl1auja5ckxp3w",
+        "gaktab47jaeyhr",
+        "ss5wupade3fxof"
+      ],
+      "answer": "47/12",
+      "justification": "Sum the 14 job-ticks of waiting and the 33 ticks on the sole press. Divide the resulting time in the system by 12 jobs."
+    },
+    {
+      "id": "xok453997hcfnq",
+      "domain": "Computational musicology",
+      "objective": "Two independent Dapple passes of at least eight pulses each must fill eighteen pulses with no gap. How many ordered performances are possible with marginal ties kept and reuse permitted?",
+      "targets": [],
+      "answer": null,
+      "justification": "The nine-plus-nine term is available, but eight plus ten in either order requires the withdrawn ten-pulse count. The lead cell check cannot supply it."
+    },
+    {
+      "id": "georyeh5j994v7",
+      "domain": "Print engineering",
+      "objective": "For a uniformly chosen completed job, what is the mean number of ticks from release through completion, including its time on the press?",
+      "note": "Follow the continuous rolls in the Myrtle log.",
+      "targets": [
+        "r7g6ctmgmgfq3r",
+        "e0clrnm4wp4cnl",
+        "k3060l6er4jzde"
+      ],
+      "answer": "53/11",
+      "justification": "Sum the 21 job-ticks of waiting and the 32 ticks on the sole press. Divide the resulting time in the system by 11 jobs."
+    },
+    {
+      "id": "b9r9n6odc9468g",
+      "domain": "Permutation dynamics",
+      "objective": "In Verdet with the centre pinned, what fraction of the marks back on turn sixteen make their very first return on turn eight?",
+      "targets": [
+        "ze0o9fr755m4nc",
+        "ibyddjegzvf0e8",
+        "ez9agp6vw97i0r"
+      ],
+      "answer": "8/31",
+      "justification": "The proper divisors of eight divide four. The 61 − 37 marks of least period eight all return on turn sixteen, whose full set has size 93."
+    },
+    {
+      "id": "fqo9ilk8s7oicp",
+      "domain": "Computational musicology",
+      "objective": "The editor selects an eight-pulse Dapple reading and circles one pulse position as an entry cue. With marginal ties retained, how many annotated readings are possible?",
+      "targets": [
+        "zudrhlmbaevnhs"
+      ],
+      "answer": "56",
+      "justification": "Each of the 7 readings admits eight distinct cue positions."
+    },
+    {
+      "id": "f7ixv4fvs6vdyu",
+      "domain": "Print engineering",
+      "objective": "At the start of each tick of Linen from first release up to final completion, count all released but unfinished jobs, including any on the press. What is the time average of these counts?",
+      "targets": [
+        "uo2y374qp6k0m4",
+        "gbx9l7a3z0kivv",
+        "grcm6sy44hqrre"
+      ],
+      "answer": "51/40",
+      "justification": "Each pre-service tick and each service tick contributes one unfinished job. The total is 17 + 34 job-ticks over 40 elapsed ticks."
+    },
+    {
+      "id": "lxz19nt7yo5err",
+      "domain": "Statistical physics",
+      "objective": "Draw one configuration with probability proportional to its statistical weight. What is the expected number of guests?",
+      "note": "Use bare Chalk at unit activity.",
+      "targets": [
+        "ngh7vb8slwl9jc",
+        "e0fcv0g6r7rrb9"
+      ],
+      "answer": "229/85",
+      "justification": "Normalize the first occupancy sum 229 by the total weight 85 for this surface."
+    },
+    {
+      "id": "b94h1jpxp0rf1l",
+      "domain": "Statistical physics",
+      "objective": "Attach one permanent extra guest to each admissible state of glazed Chalk, once per state. Keep the glaze intact and activity at two. What is the new total weight if the exponent of two increases by one?",
+      "targets": [
+        "evn27fq0x16a6o"
+      ],
+      "answer": "4074",
+      "justification": "Every old weight doubles. Multiply the original total 2037 by two."
+    },
+    {
+      "id": "ulh41f05dsd6lk",
+      "domain": "Print engineering",
+      "objective": "For Linen jobs that waited a positive time before press service, what was their mean wait in ticks?",
+      "targets": [],
+      "answer": null,
+      "justification": "The corrected delay sum is known, as is the job count. The failed immediate-start census leaves the number of positive waits unknown."
+    },
+    {
+      "id": "v2l2dw32rdjqjk",
+      "domain": "Permutation dynamics",
+      "objective": "On the rejected nine-turn warp trial for Flint, what was the absolute error of the adjoining return forecast, in marks?",
+      "targets": [
+        "tlgl2wh085z9kq"
+      ],
+      "answer": "8",
+      "justification": "The diagnostic measured 78 marks at turn ten against 70 expected. Take the absolute difference. This says nothing decisive about the nine-turn count."
+    },
+    {
+      "id": "jqwm4nu4jfkcxt",
+      "domain": "Permutation dynamics",
+      "objective": "With the Orris heel folded inward, issue a badge for each unordered pair of different marks that are both home at turn ten. How many badges are issued?",
+      "targets": [
+        "z55vrmqp1a5bhu"
+      ],
+      "answer": "4371",
+      "justification": "The rechecked tenth-turn count is 94. Pick distinct marks from that set and divide by the two orders, giving 94 × 93 / 2."
+    },
+    {
+      "id": "p7ue5x8o7tu7xc",
+      "domain": "Permutation dynamics",
+      "objective": "For Verdet with the centre loose, how many marks are back in their original sockets at the fourth turn, allowing earlier visits?",
+      "targets": [],
+      "answer": null,
+      "justification": "Only the private loose-centre survey checks this count. Fixing the centre makes a different permutation."
+    },
+    {
+      "id": "cf18rfswi2j8pr",
+      "domain": "Statistical physics",
+      "objective": "What total statistical weight does bare Fawn carry at unit activity?",
+      "targets": [],
+      "answer": null,
+      "justification": "Only the private bare Fawn ledger has this total. The glazed surface admits a different set of states."
+    },
+    {
+      "id": "dr2kec2izjcy1l",
+      "domain": "Computational musicology",
+      "objective": "How many unordered selections of distinct seven-pulse realizations can fill a pair of unlabelled stands from the square text of Larkspur?",
+      "targets": [
+        "kcwfyjovfq790n"
+      ],
+      "answer": "153",
+      "justification": "Choose two different readings from 18. Interchanging stands changes nothing, so the count is 18 × 17 / 2."
+    },
+    {
+      "id": "vv6ume289ego9y",
+      "domain": "Computational musicology",
+      "objective": "Draw uniformly from the Breakwater folio realizations lasting eight or nine pulses. What is the probability of drawing a nine-pulse realization?",
+      "targets": [
+        "d2ju5487ppkrzb",
+        "aap7li6mwrbtp9"
+      ],
+      "answer": "59/92",
+      "justification": "The 59 rechecked nine-pulse readings are disjoint from the 33 eight-pulse readings. Normalize 59 by their sum."
+    },
+    {
+      "id": "wlyh6b23nsntzz",
+      "domain": "Print engineering",
+      "objective": "What fraction of the time from first release to final completion did the single press spend idle?",
+      "note": "Follow the continuous rolls in the Myrtle log.",
+      "targets": [
+        "r7g6ctmgmgfq3r",
+        "qos65ru5hic2dp"
+      ],
+      "answer": "1/9",
+      "justification": "Busy ticks occupy 32 of the 36 elapsed ticks. The idle share is (36 − 32) / 36."
+    },
+    {
+      "id": "oc72g4f6sl305x",
+      "domain": "Statistical physics",
+      "objective": "What is the population variance of the guest count in guests squared? Use the weighted mean squared deviation from the weighted mean over all configurations.",
+      "note": "Use bare Chalk at unit activity.",
+      "targets": [
+        "ro0kkp3jntw0hz",
+        "e0fcv0g6r7rrb9",
+        "ngh7vb8slwl9jc"
+      ],
+      "answer": "30944/7225",
+      "justification": "Subtract the square of the weighted mean from the weighted mean square, giving 981/85 − (229/85)²."
+    },
+    {
+      "id": "vrarxwea4c32w8",
+      "domain": "Computational musicology",
+      "objective": "A square Larkspur performance uses independent successive readings of at least ten pulses each. How many ordered choices fit twenty-one pulses exactly, without a pause?",
+      "targets": [],
+      "answer": null,
+      "justification": "Only ten plus eleven in either order can work. A ten-pulse count exists but the eleven-pulse count was never established. The longest tested length is not a proved upper bound."
+    },
+    {
+      "id": "pucd1o70cko35o",
+      "domain": "Statistical physics",
+      "objective": "How much weight is carried by unordered pairs of different guests within individual glazed Fawn configurations? Give every such pair the full weight of its parent state. The glaze is intact at activity two.",
+      "targets": [
+        "xjbhmd3cv59ztq",
+        "v5q6hv14amctq7"
+      ],
+      "answer": "16120",
+      "justification": "A state with j guests has j(j − 1)/2 pairs. The weighted sum is the second sum less the first, divided by two, or (38662 − 6422) / 2."
+    },
+    {
+      "id": "dpsbk2tbiw2s1v",
+      "domain": "Permutation dynamics",
+      "objective": "With the heel turned inward, how many Orris marks first regain their own sockets on the tenth turn?",
+      "targets": [],
+      "answer": null,
+      "justification": "Subtract the fifth- and second-turn return sets from the tenth-turn total and restore their intersection at turn one. The fifth and tenth counts are available, but the number of marks of exact period two remains undetermined."
+    },
+    {
+      "id": "nqb0kntacf0dwn",
+      "domain": "Statistical physics",
+      "objective": "Give every state of intact glazed Fawn a permanent extra guest, without splitting or merging states. At activity two, what is the new unnormalized sum of occupancy squared times weight? Weight is two raised to the new guest count.",
+      "targets": [
+        "xjbhmd3cv59ztq",
+        "wj526fz3cjdcsw",
+        "v5q6hv14amctq7"
+      ],
+      "answer": "106056",
+      "justification": "Expanding (j + 1)² supplies the second, twice the first and the zeroth sums. The exponent shift doubles each weight. Use 2 × (38662 + 2 × 6422 + 1522)."
+    },
+    {
+      "id": "sk27qz06nmpr4k",
+      "domain": "Statistical physics",
+      "objective": "On intact glazed Fawn at activity two, mark one guest in every possible way. Guests in a state are distinct. Each marked copy inherits the state's weight. What is the total weight of the marked copies?",
+      "targets": [
+        "xjbhmd3cv59ztq"
+      ],
+      "answer": "6422",
+      "justification": "A state with j guests produces j marked copies, including none for an empty state. The first unnormalized occupancy sum 6422 is exactly this weight."
+    },
+    {
+      "id": "o4p2ksb2o0mcti",
+      "domain": "Computational musicology",
+      "objective": "Choose one Dapple realization uniformly among all those lasting eight, nine or eleven pulses. Preserve the marginal ties. What is its expected length in pulses?",
+      "targets": [
+        "w8svd9uazrqzv1",
+        "n7yc36iqzkndy7",
+        "zudrhlmbaevnhs"
+      ],
+      "answer": "442/45",
+      "justification": "The eligible counts at lengths eight, nine and eleven are 7, 16 and 22. Divide their duration-weighted sum by their total."
+    },
+    {
+      "id": "a7zksuzyn8jv6w",
+      "domain": "Permutation dynamics",
+      "objective": "How many marks are home on the twelfth turn of pinned-centre Verdet, even if they have been home before?",
+      "targets": [],
+      "answer": null,
+      "justification": "The twelfth-turn tally was withdrawn. The adjacent control concerns turn thirteen. The surviving powers of two leave twelve-cycles undetermined."
+    },
+    {
+      "id": "c6fmoeynkcdkzs",
+      "domain": "Statistical physics",
+      "objective": "Order two different configurations of bare Garnet as a before-and-after pair. At unit activity, how many such ordered pairs can be formed?",
+      "targets": [
+        "jf2gvrligc9uzr"
+      ],
+      "answer": "7656",
+      "justification": "With every weight one, the corrected total 88 is a count. After choosing the first configuration there are 87 choices left."
+    },
+    {
+      "id": "pxx0b2st81hqa4",
+      "domain": "Computational musicology",
+      "objective": "A performance has two successive passes chosen independently, with reuse allowed. Each lasts at least six pulses. How many ordered performances last thirteen pulses in total, with no gap?",
+      "note": "For lilting Larkspur, sound the red hooks and keep the pickup.",
+      "targets": [
+        "gtuv9hxd9w9pfm",
+        "tc1tax7mpqvzh7"
+      ],
+      "answer": "500",
+      "justification": "The duration splits are six then seven or seven then six. Either order admits 10 × 25 choices."
+    },
+    {
+      "id": "env0ojp436osfz",
+      "domain": "Permutation dynamics",
+      "objective": "How many distinct cycles of length exactly four occur in the pinned-centre Verdet shuffle? Count a cycle only once across its starting sockets.",
+      "targets": [
+        "h66dthe6st4zbk",
+        "ez9agp6vw97i0r"
+      ],
+      "answer": "5",
+      "justification": "Remove the marks fixed by the square from those fixed by the fourth power. Only period four remains. Each such orbit contributes four marks, so use (37 − 17) / 4."
+    },
+    {
+      "id": "qp3d66v9o3mc6j",
+      "domain": "Permutation dynamics",
+      "objective": "Count ordered pairs of different marks on Flint's weft. The first must be home on turn six and the second on turn nine. Both side loops stay in place.",
+      "targets": [
+        "tnv4log4nsdprs",
+        "bkwsajcxpvahno",
+        "nb8kpnssmjtfm6"
+      ],
+      "answer": "6284",
+      "justification": "The unrestricted ordered product has 71 × 89 choices. Equal entries are the marks fixed at the greatest common divisor, three. Remove those 35 diagonals."
+    },
+    {
+      "id": "ckctvzpfdfkd4l",
+      "domain": "Statistical physics",
+      "objective": "If every configuration of bare Garnet at unit activity is equally likely, what is the probability that it has exactly two guests?",
+      "targets": [],
+      "answer": null,
+      "justification": "The total weight is known, but the listed moments and even aggregates allow different populations at exactly two guests. The point probability is not fixed."
+    },
+    {
+      "id": "qslbi38jwfst2x",
+      "domain": "Print engineering",
+      "objective": "Pick a completed Linen job uniformly. On average, how many ticks elapse between its release and the instant the press begins working on it?",
+      "targets": [
+        "sfj6njtjsakbp1",
+        "gbx9l7a3z0kivv"
+      ],
+      "answer": "17/13",
+      "justification": "Spread the corrected 17 waiting job-ticks over all 13 completions, including immediate starts."
+    },
+    {
+      "id": "pzk9iphswwk2td",
+      "domain": "Print engineering",
+      "objective": "What fraction of the time from first release to final completion did the single press spend idle?",
+      "note": "Take Myrtle's cut-ticket run with priority override off.",
+      "targets": [
+        "hrih3g0p3hf80j",
+        "ss5wupade3fxof"
+      ],
+      "answer": "5/38",
+      "justification": "Busy ticks occupy 33 of the 38 elapsed ticks. The idle share is (38 − 33) / 38."
+    },
+    {
+      "id": "szctuqgdid6sku",
+      "domain": "Permutation dynamics",
+      "objective": "One counter on Flint's weft must return in two clicks, and a second on Orris in five. Count the choices of starting marks, one per frame, allowing earlier returns.",
+      "note": "Keep the two Flint side loops and turn the Orris heel inward.",
+      "targets": [
+        "esyti2rp9jf16x",
+        "e0klezezewerxo"
+      ],
+      "answer": "1392",
+      "justification": "The frames impose independent choices from their fixed sets. Multiply the weft count 29 by the Orris count 48."
+    },
+    {
+      "id": "rmk4v9d9eu0yd1",
+      "domain": "Computational musicology",
+      "objective": "A passage from the Breakwater folio is played twice with the exact same choices. A three-pulse breath separates the passes. How many realizations of the passage yield a total of twenty-one pulses?",
+      "targets": [
+        "d2ju5487ppkrzb"
+      ],
+      "answer": "59",
+      "justification": "Each pass lasts (21 − 3) / 2 = 9 pulses. The rechecked folio count is 59. The second pass is fixed by the first."
+    },
+    {
+      "id": "epzm4j3nz29cou",
+      "domain": "Computational musicology",
+      "objective": "How many realizations fit a seventeen-pulse quotation if each source duration is doubled, the music is played backward and a single pulse of silence is added at the front? Reversal preserves length.",
+      "note": "For lilting Larkspur, sound the red hooks and keep the pickup.",
+      "targets": [
+        "kbfmgqfxl81gva"
+      ],
+      "answer": "35",
+      "justification": "Remove the silent pulse and undo the doubling. That leaves eight original pulses. The lilting text has 35 readings of that length."
+    },
+    {
+      "id": "m1bcc1j8ot11pg",
+      "domain": "Permutation dynamics",
+      "objective": "How many Flint warp marks have least period nine?",
+      "targets": [],
+      "answer": null,
+      "justification": "A third-turn count can remove shorter periods only if a ninth-turn count is known. The failed audit observes turn ten and the weft is a different permutation."
+    }
+  ]
+}

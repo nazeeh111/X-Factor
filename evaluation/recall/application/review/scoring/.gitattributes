@@ -1,0 +1,3 @@
+# Preserve the two independently sealed source digests, including their final line breaks.
+independent.py -whitespace
+diagnostics.py -whitespace
