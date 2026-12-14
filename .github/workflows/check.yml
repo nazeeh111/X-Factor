@@ -116,6 +116,7 @@ jobs:
       - name: Replay all four readers on the independent 64 questions
         run: |
           S=evaluation/recall/transfer
+          python3 -IBS "$S/decisions.py" --check
           python3 -IBS "$S/run.py" "$RUNNER_TEMP/recall-next"
           python3 -IBS "$S/report.py" --repeat "$RUNNER_TEMP/recall-next" --check
       - name: Test record selection on the earlier and later projects
