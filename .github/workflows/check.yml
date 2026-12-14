@@ -41,6 +41,13 @@ jobs:
           cmp "$S/subsets.json" "$RUNNER_TEMP/subsets.json"
           python3 -IBS "$S/trace.py"
           python3 -IBS "$S/timing.py"
+      - name: Recompute support, mass and rounded source products with the independent implementation
+        run: |
+          cd evaluation/into-the-unknown/support-review
+          for entry in check mass rounding; do
+            python3 -B -S "$entry.py" > "$RUNNER_TEMP/$entry.json"
+            cmp "$entry.json" "$RUNNER_TEMP/$entry.json"
+          done
       - name: Check adaptive limits, the extra-axis equivalence and paper data
         run: |
           cd evaluation/into-the-unknown/proposal

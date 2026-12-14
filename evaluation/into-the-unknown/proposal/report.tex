@@ -38,7 +38,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-An image residual can contribute to several local dictionary updates without changing their common objective. Which contributions can we omit? We bound the response of the average update to its input dictionary, holding codes and duals fixed. A semidefinite constraint gives a closed solution for two residuals. With more residuals, forcing symmetric sharing can increase the required mass by an unbounded factor. Minimizing the number of positive assignments gives a different answer. On 16,320 frequency bins from three color-image experiments, exact certificates reduce 2,514 extra assignments in a low-mass solution to a minimum of 670 under an ownership constraint. The sparse witnesses move more mass. When we instead minimize mass during training, the two new draws disagree on the sign of the change in loss and ordinary consensus is faster on every draw. The local guarantee and computational costs delimit when a finer allocation is worth considering.
+An image residual can contribute to several local dictionary updates without changing their common objective. Which contributions can we omit? We bound the response of the average update to its input dictionary, holding codes and duals fixed. A semidefinite constraint gives a closed solution for two residuals. With more residuals, requiring equal shares among nonowners can increase the required mass by an unbounded factor. Minimizing the number of positive assignments gives a different answer. On 16,320 frequency bins from three color-image experiments, exact certificates reduce 2,514 extra assignments in a low-mass solution to a minimum of 670 under an ownership constraint. The sparse witnesses move more mass. When we instead minimize mass during training, the two new draws disagree on the sign of the change in loss and ordinary consensus is faster on every draw. The local guarantee and computational costs delimit when a finer allocation is worth considering.
 \end{abstract}
 
 \section{The cost of splitting a residual}
@@ -173,14 +173,14 @@ Indeed adding $\langle Y,\mathcal D(W)\rangle$ to the trace can only increase it
 \head{One common contrast.}
 For $W=tI+(1-t)\one\one^T/g$ we have $\mathcal D(W)=B+tN$ with $B=I-EE^*/k\succ0$ and $N=\diag_b(gP_b-\sum_iP_i)$. The largest feasible $t\in[0,1]$ is
 $1/\max\{1,-\lambda_{\min}(B^{-1/2}NB^{-1/2})\}$.
-This gives the best mass within that family by one small Hermitian eigenvalue calculation.
+If the row span is empty use $t=1$.
 
 \head{Sharpening the dual check.}
 At a strictly feasible $W$, let $M=\diag_b H_b$, $S=M^{-1}E$ and $T=E^*S$. A barrier multiplier has the form
 \[
  \mu\mathcal D(W)^{-1}=\mu M^{-1}+\mu S(kI-T)^{-1}S^* .
 \]
-The second summand alone is a valid multiplier. In fact its bound in \eqref{eq:dual} is tighter for $\mu>0$. Let $h<g$ bound all $\lambda_{\max}(H_b)$ from above, possible since their sum is $gI$ and all are positive definite. In working dimension $r$, for every allocation $V$,
+Using the second summand alone tightens \eqref{eq:dual} for $\mu>0$, $g\ge2$ and working dimension $r>0$. For $r=0$ they tie. Let $h<g$ bound all $\lambda_{\max}(H_b)$ from above, possible since their sum is $gI$ and all are positive definite. For every allocation $V$,
 \[
  \langle M^{-1},\mathcal D(V)\rangle
  =\sum_b\tr[H_b(W)^{-1}H_b(V)]-\tr(T)/k
@@ -252,7 +252,7 @@ The directed transfer uniquely minimizes the outgoing mass. For $B_i=(h_i^*)^{-2
 \end{align*}
 Only the specified transfer attains the last coefficient. Thus $\ell_*=\delta/g$. A common contrast instead gives $1\pm tc$ at the ends, so its largest feasible value is $a/c$. Its loss divided by the optimum is $(g-1)(1+c-\tau)/c>2(g-1)$. This ratio is unbounded even at fixed $\eps$, for example with $c=(1+a)/2$ and $\tau=(1-c)/2$ as $g$ increases. \hfill\textcolor{sea}{\rule{.8ex}{.8ex}}
 
-At $g=3,\ \eps=\tau=1/8,\ c=3/4$, the powers are $(13,7,1)$, $a=\sqrt{3/19}$ and the cost ratio is $13/3$. This separates two weight policies on a single frequency. It makes no prediction about terminal training loss.
+At $g=3,\ \eps=\tau=1/8,\ c=3/4$, the powers are $(13,7,1)$, $a=\sqrt{3/19}$ and the cost ratio is $13/3$. Mere symmetry $W=W^T$ is weaker than common contrast. Exchanging $(c-a)/(2c)$ between the extremes alone gives $h^*$ and ratio $(1+c-\tau)/c$, approaching two in our family.
 
 \head{Can a different contrast for each column remove the loss?}
 Suppose every column may choose how much to send but divides the amount evenly among the $g-1$ other copies. Put $r=(1-B_1)/(B_g-B_1)=(2+a)(1-a)^2/4$. In the supporting-plane calculation the largest average gain per unit of mass is then at most
@@ -292,11 +292,11 @@ $(g-1)(1+\eps)\beta_g^2-\eps(g-2)\beta_g-\eps=0$.
 The largest feasible contrasts are $\min(1,\beta_g/j_i)$, taking one when $j_i=0$. For a scalar spectral bound $U=\|R\|_2^2 I$, this proves a minimax property of the common rule for that uncertainty set. It does not imply optimality at an individual $X$.
 
 \head{Choosing an envelope for known rows.}
-Write $b=1/\beta_g-1$ and $z_i=\min(1/u_i,b)$ with $z_i=b$ for zero rows. Maximizing total contrast under such certificates reduces to
+Write $b=1/\beta_g-1$ and $z_i=\min(1/u_i,b)$ with $z_i=b$ for zero rows. The supremum of total contrast follows by maximizing
 \[
  \max \sum_i z_i,\qquad 0\le z_i\le b,\qquad R^*\diag(z_i)R\preceq I .
 \]
-For positive $z$, the last inequality is equivalent to $RR^*\preceq\diag(1/z_i)$. Limits from the interior cover zero entries. In the experiments we compare the spectral bound with the absolute row sums of $RR^*$, a valid diagonal majorant by diagonal dominance. We take the better certificate, favoring the spectral one within a floating-point tie. We do not solve the displayed packing problem at every step. This use of a diagonal envelope is related to frame scaling \cite{frames} and differs from majorizing the training functional itself \cite{chun}.
+For positive $z$, the last inequality is equivalent to $RR^*\preceq\diag(1/z_i)$. A zero entry can require an infinite envelope. For $g=2,\ \eps=1/8,\ R=(1,2)^T$, $z_1+4z_2\le1$ forces the unique optimum $(1,0)$. Interpolation toward a small positive feasible vector gives the same supremum. In experiments we choose between the spectral bound and the absolute row sums of $RR^*$, valid by diagonal dominance. This use of a diagonal envelope is related to frame scaling \cite{frames} and differs from majorizing the training functional itself \cite{chun}.
 
 \head{A tie can change the weights.}
 Consider the three-row example with penalty one and tolerance $1/8$,
@@ -402,10 +402,10 @@ We repeated the two experiments at draw 3209 and the directed fit at draw 345 in
 From three envelope runs (345, 2217, 6102) we retained both channel groups at steps 1, 10, 50, 100 and 250. Each has $32\times17$ stored real FFT bins. We solved \eqref{eq:lmi} with a log-determinant barrier on the row span. The identity sufficed for 15,901 of 16,320 bins. For each of the remaining 419 the directed solution has strictly smaller loss than the best common contrast. The mean optimum lies in $[0.00236987969,0.00236995773]$, against $[0.00570966614,0.00570966615]$ for the common restriction. These are numerical certificates on one fixed bank, without sampling uncertainty estimates.
 
 \head{A consequential rounding issue.}
-An independent implementation found 480 indefinite rounded Gram matrices, all in bins assigned the identity. We recaptured all 30 coefficient blocks before multiplication and matched their original digests. Exact products of their binary64 components restored positive semidefiniteness. We normalized each stored allocation column by its exact sum. Exact dual checks using \eqref{eq:dual} bounded the largest per-bin optimality interval by $3.37\,10^{-6}$. Numerical linear algebra alone would have missed the premise failure.
+Fused binary64 products reproduce all 30 Gram digests and 480 indefinite matrices, all inactive. Rounding only the final entries gives 472. We used exact products of the binary64 coefficients and normalized the 1,253 of 1,257 active columns whose recorded sums differ from one. Exact dual checks bound the largest per-bin optimality interval by $3.37\,10^{-6}$.
 
 \head{Links explain a different cost.}
-All nine weights are positive on each of the 419 active bins of the earlier allocation. With an ownership floor of $1/3$, the smallest possible total extra rank drops from 2,514 to 670, using the same tolerance. None needs all six extra links, contrary to our prediction. The sparse witnesses move mean mass 0.00582306. The subset inequalities explain 397 of the 419 minima and fall one link short on 22. The complete proofs use 351 separating multipliers to cover 1,209 masks after preliminary exclusions. These are independent choices per stored bin. Requiring exact symmetry across nearly conjugate rounded inputs could couple the decisions.
+All nine weights are positive on each of the 419 active bins of the earlier allocation. With an ownership floor of $1/3$, the smallest possible total extra rank drops from 2,514 to 670, using the same tolerance. None needs all six extra links, contrary to our prediction. The sparse witnesses move mean mass 0.00582306. The subset inequalities explain 397 of the 419 minima and fall one link short on 22. The complete proofs use 351 separating multipliers to cover 1,209 masks after preliminary exclusions. The sparse weights agree on all 900 conjugate boundary pairs. Of these, 729 input pairs are inexact conjugates. The result concerns the stored inputs.
 
 \articlepage
 \section{Training cost and predictive value}
@@ -457,7 +457,7 @@ Residual weights can be chosen to meet a quantitative response requirement. Cost
 
 \articlepage
 \section*{Evidence and reproducibility}
-This AI-assisted report combines an initial comparison with later mathematical analyses. The first plan preceded the anchor runs. The separation argument, spectral envelopes, free pairs, directed triples and support objectives followed inspection of earlier outputs. The subset analysis followed the support enumeration. Separate AI reviewers challenged the original attribution, found an envelope tie and checked the mass certificates. Reviewers used the same model family. These checks cannot replace external peer review.
+This AI-assisted report combines an initial comparison with later mathematical analyses. The first plan preceded the anchor runs. The separation argument, spectral envelopes, free pairs, directed triples and support objectives followed inspection of earlier outputs. The subset analysis followed the support enumeration. Separate AI reviewers challenged the original attribution, found an envelope tie and independently checked mass, support and rounding. Reviewers used the same model family. These checks cannot replace external peer review.
 
 The \href{https://github.com/nazeeh111/X-Factor/tree/6d0d500/evaluation/into-the-unknown}{research archive} includes the image digests, parameter logs, earlier programs and support witnesses. The accompanying \pathcode{codebase_notes.md} maps tables to runs. The \pathcode{attempts_log.md} records repairs and scale limits. No official benchmark score was obtained.
 

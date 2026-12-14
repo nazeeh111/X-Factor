@@ -1,0 +1,45 @@
+{
+  "python": "3.14.7",
+  "method": "One scientific Python process at a time. In-process CPU clocks exclude interpreter launch, file editing, CLI packet verification, orchestration and model inference. Early probes omit some imports. Initial sample wall times were not recorded.",
+  "development_cpu_s": {
+    "schema_probe": 0.005196,
+    "block_hash_probe": 0.134987,
+    "selected_bins": 0.157023,
+    "boundary_probe": 0.138348,
+    "five_mass_examples": 0.320725,
+    "phase_and_nonminimal_mutations": 0.099261,
+    "run1": 7.309576,
+    "run2": 9.436576,
+    "mass1": 25.052906,
+    "rounding1": 2.089656,
+    "rounding2": 2.802204,
+    "candidates": 0.384222,
+    "kernels": 3.247066
+  },
+  "replays": {
+    "check": {
+      "cpu_s": 10.001027,
+      "wall_s": 37.863485,
+      "receipt_sha256": "8b11cd8e1186a6df262340f3cd622647c7660f3693e9e54811a5e3ba9bf72ae0"
+    },
+    "mass": {
+      "cpu_s": 24.651116,
+      "wall_s": 108.532103,
+      "receipt_sha256": "ae111f307a7b19fe8a960a54c5670e34b5868a9aa9c55c18328ad4b0c1f5956b"
+    },
+    "rounding": {
+      "cpu_s": 2.879762,
+      "wall_s": 13.333118,
+      "receipt_sha256": "1c807e16cb954c02a1adfbc58e828aa1f063e1e2a45cdd399ca6c1faf65c8892"
+    },
+    "portable": {
+      "cpu_s": 7.651309,
+      "wall_s": 36.31689,
+      "receipt_sha256": "1c807e16cb954c02a1adfbc58e828aa1f063e1e2a45cdd399ca6c1faf65c8892"
+    }
+  },
+  "default_three_replays_cpu_s": 37.531905,
+  "packet": "48dede20a6fcbdcc3f76455aa5194d45581d139dcb4df61ec3472a1d248763aa",
+  "receipt_validation_cpu_s": 0.039398,
+  "total_measured_cpu_s": 96.400358
+}

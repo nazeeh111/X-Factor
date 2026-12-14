@@ -1,0 +1,359 @@
+{
+  "active": 419,
+  "active_per_column": [
+    25,
+    28,
+    27,
+    22,
+    26,
+    26,
+    23,
+    25,
+    23,
+    21,
+    25,
+    23,
+    24,
+    31,
+    21,
+    19,
+    30
+  ],
+  "active_ranks": {
+    "3": 419
+  },
+  "capacity_1024_minimum_slack_stored_expanded": [
+    354,
+    -232
+  ],
+  "controls": {
+    "lifted": "all six subset tests pass at identity, optimum 1",
+    "orthogonal": "3 extra, both lower bounds attained",
+    "rank_two": "identity feasible",
+    "repeated": "identity feasible",
+    "scalar": "all six subset tests pass at identity, optimum 1",
+    "zero": "identity feasible"
+  },
+  "cut_sizes": {
+    "1": 276,
+    "2": 37,
+    "3": 27,
+    "4": 11
+  },
+  "cuts": 351,
+  "edge_check": {
+    "active_imperfect_conjugacy": 9,
+    "active_pairs": 15,
+    "averaged_old_feasible_on_both": 9,
+    "distinct_pairs": 900,
+    "imperfect_conjugacy": 729,
+    "real_self_conjugate_bins": 120,
+    "unequal_normalized_old_weights": 9
+  },
+  "edge_split_mismatch_pairs": {},
+  "expanded_minimum": 1256,
+  "expanded_old": 4698,
+  "gram_rank_histogram": {
+    "0": 1088,
+    "1": 1632,
+    "2": 1088,
+    "3": 12512
+  },
+  "least_normalized_offdiagonal": "9.7115122719669291601E-7",
+  "least_normalized_owner": "0.54243282434673381856",
+  "level_one_below": {
+    "column": 498,
+    "cut": 1209,
+    "identity": 287
+  },
+  "lower_bound_shortfall_histograms": {
+    "all_subsets": {
+      "0": 397,
+      "1": 22
+    },
+    "column": {
+      "0": 11,
+      "1": 301,
+      "2": 56,
+      "3": 40,
+      "4": 11
+    },
+    "pairs": {
+      "0": 169,
+      "1": 250
+    },
+    "singleton": {
+      "0": 268,
+      "1": 120,
+      "2": 31
+    },
+    "subsets_and_column": {
+      "0": 397,
+      "1": 22
+    }
+  },
+  "max_abs_old_sum_error": "9.2981178312356860260E-16",
+  "minimum_histogram": {
+    "0": 15901,
+    "1": 287,
+    "2": 47,
+    "3": 53,
+    "4": 30,
+    "5": 2
+  },
+  "minimum_links": 670,
+  "minimum_per_column": [
+    35,
+    35,
+    36,
+    34,
+    40,
+    34,
+    40,
+    41,
+    33,
+    44,
+    44,
+    34,
+    47,
+    50,
+    36,
+    38,
+    49
+  ],
+  "mutation_index": 4898,
+  "normalized_old_mean": "0.0023699577245814867655",
+  "old_column_sum_minus_one_sign": {
+    "-1": 680,
+    "0": 4,
+    "1": 573
+  },
+  "old_links": 2514,
+  "old_per_column": [
+    150,
+    168,
+    162,
+    132,
+    156,
+    156,
+    138,
+    150,
+    138,
+    126,
+    150,
+    138,
+    144,
+    186,
+    126,
+    114,
+    180
+  ],
+  "old_raw_lower_failures": 0,
+  "old_raw_upper_failures": 0,
+  "passing_smaller_masks_excluded_by": {
+    "cut": 12,
+    "identity": 12
+  },
+  "rejected_mutations": [
+    "missing_split",
+    "extra_key",
+    "boolean_weight",
+    "negative_weight",
+    "owner_below_floor",
+    "no_links",
+    "tiny_split",
+    "feasible_but_nonminimal",
+    "conjugated_cuts",
+    "cut_removed",
+    "duplicate_cut",
+    "truncated_cut",
+    "zero_direction",
+    "wrong_direction",
+    "missing_record",
+    "proof_on_identity"
+  ],
+  "required_smaller_masks": {
+    "column": 1004,
+    "cut": 1733,
+    "identity": 419
+  },
+  "single_deletion_failure_counts_per_bin": {
+    "1": 12,
+    "2": 293,
+    "3": 15,
+    "4": 74,
+    "5": 7,
+    "6": 18
+  },
+  "source_sha256": {
+    "contacts/proofs.json.gz": "2cae3a44b172f837d1084888a132413e5dd76aa724a72a009306a272873d83b9",
+    "proposal/logs/directed/coefficients.npz": "67465d1b12766d6cb87951eedd830aa95ae9fe95e2159453a58fa25ab64690ae",
+    "proposal/logs/directed/data.json": "10710c91f101f0d52345f2ad0de2ddc26957fff80daf0221df96610210ac4b88",
+    "proposal/logs/directed/results/witness.npz": "da9e64f3aeded1cfe67d76b8b7fe7558e79824bbe7acb2a068eba4c130a2b23b"
+  },
+  "sparse_mean": "0.0058230550226863612642",
+  "sparse_mean_fraction": "734688792085/126168959287296",
+  "sparse_to_old_mass_ratio": "2.4570290694593130126",
+  "stored_omissions": 1844,
+  "subset_misses": [
+    {
+      "index": 4175,
+      "minimum": 1,
+      "passing_smaller_masks": [
+        0
+      ]
+    },
+    {
+      "index": 4912,
+      "minimum": 3,
+      "passing_smaller_masks": [
+        3,
+        9
+      ]
+    },
+    {
+      "index": 4971,
+      "minimum": 1,
+      "passing_smaller_masks": [
+        0
+      ]
+    },
+    {
+      "index": 4974,
+      "minimum": 1,
+      "passing_smaller_masks": [
+        0
+      ]
+    },
+    {
+      "index": 5245,
+      "minimum": 1,
+      "passing_smaller_masks": [
+        0
+      ]
+    },
+    {
+      "index": 8173,
+      "minimum": 3,
+      "passing_smaller_masks": [
+        17
+      ]
+    },
+    {
+      "index": 8573,
+      "minimum": 1,
+      "passing_smaller_masks": [
+        0
+      ]
+    },
+    {
+      "index": 10340,
+      "minimum": 3,
+      "passing_smaller_masks": [
+        48
+      ]
+    },
+    {
+      "index": 11969,
+      "minimum": 2,
+      "passing_smaller_masks": [
+        32
+      ]
+    },
+    {
+      "index": 11971,
+      "minimum": 2,
+      "passing_smaller_masks": [
+        4,
+        16
+      ]
+    },
+    {
+      "index": 11974,
+      "minimum": 3,
+      "passing_smaller_masks": [
+        24
+      ]
+    },
+    {
+      "index": 11979,
+      "minimum": 3,
+      "passing_smaller_masks": [
+        48
+      ]
+    },
+    {
+      "index": 13056,
+      "minimum": 1,
+      "passing_smaller_masks": [
+        0
+      ]
+    },
+    {
+      "index": 13059,
+      "minimum": 1,
+      "passing_smaller_masks": [
+        0
+      ]
+    },
+    {
+      "index": 14146,
+      "minimum": 2,
+      "passing_smaller_masks": [
+        32
+      ]
+    },
+    {
+      "index": 14148,
+      "minimum": 3,
+      "passing_smaller_masks": [
+        17
+      ]
+    },
+    {
+      "index": 14150,
+      "minimum": 2,
+      "passing_smaller_masks": [
+        2
+      ]
+    },
+    {
+      "index": 14369,
+      "minimum": 1,
+      "passing_smaller_masks": [
+        0
+      ]
+    },
+    {
+      "index": 14469,
+      "minimum": 1,
+      "passing_smaller_masks": [
+        0
+      ]
+    },
+    {
+      "index": 14480,
+      "minimum": 1,
+      "passing_smaller_masks": [
+        0
+      ]
+    },
+    {
+      "index": 15580,
+      "minimum": 1,
+      "passing_smaller_masks": [
+        0
+      ]
+    },
+    {
+      "index": 15713,
+      "minimum": 1,
+      "passing_smaller_masks": [
+        0
+      ]
+    }
+  ],
+  "subset_test_count": 160896,
+  "systems": 16320,
+  "verified_block_digests": 30
+}

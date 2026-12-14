@@ -38,7 +38,7 @@ A [new dual bound derived in review](allocation-review/certificate.md) removes a
 
 ### Can the solver omit whole rows?
 
-A subsequent [support calculation](contacts/README.md) minimizes the number of extra assignments, keeping at least a third of each row at its owner. All earlier directed weights also satisfy this constraint. Of the 2,514 extra links in the earlier witnesses, 670 suffice for the same response bound, and no smaller count does. These sparse witnesses assign more total mass to other copies. The cost counts rank contributions at individual frequencies. No training or communication speedup follows.
+A subsequent [support calculation](contacts/README.md) minimizes the number of extra assignments, keeping at least a third of each row at its owner. All earlier directed weights also satisfy this constraint. Of the 2,514 extra links in the earlier witnesses, 670 suffice for the same response bound, and no smaller count does. These sparse witnesses assign more total mass to other copies. The cost counts rank contributions at individual frequencies. No training or communication speedup follows. A [second calculation](support-review/review.md) checked every smaller mask, tested 16 proof mutations and reproduced all 30 rounded Gram digests.
 
 ### Does directing mass improve training?
 

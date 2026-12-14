@@ -23,6 +23,7 @@ Each experiment folder supplies `records.json.gz` and `dictionaries.npz`. The re
 | Common and envelope guarantees | `logs/check_{channel,envelope}.json`, `logs/groups`, `logs/envelopes`, `logs/repair` | Dense comparison, cyclic permutations and the tied three-row system |
 | Directed mass | `logs/directed`, `code/exact_directed.py`, [independent arithmetic](../allocation-review/report.md) | Exact scalar witness, PSD signs and dual intervals from pre-product coefficients |
 | Extra links | [Proofs and witnesses](../contacts/README.md) | Certified active supports, masks and smaller subset tests |
+| Support audit | [Separate implementation](../support-review/review.md) | Rank-one updates, smaller masks, boundary pairs, old-policy loss and floating-point provenance |
 | Table 2 and Fig. 1 | `logs/gray-*-500`, `logs/color-*-mir-500`, `logs/joint-250`, `logs/mix-*-mir-250`, `logs/collapse-mir-250`, `logs/pairs`, `logs/fit` | [Table and figure generator](code/illustrate.py), independent objective and dictionary comparison |
 | Scale table | `logs/size-*` | All matching prefixes and paired controls in [verify.py](code/verify.py) |
 | Fig. 2 | `logs/limits` | Two pair layouts, one triple, and all three upstream references |

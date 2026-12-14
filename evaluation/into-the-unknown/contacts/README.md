@@ -1,6 +1,6 @@
 # How many links must the local systems keep?
 
-**670 extra residual links suffice and fewer are impossible** under the [specified accounting rule](question.md) on the 16,320 stored frequency bins. The earlier [directed allocation](../proposal/directed.md) used 2,514 such links. Each link is one positive assignment of an input row to a copy other than its owner. Every owner must keep at least a third of its row. These are new, post-run calculations on previously examined inputs. They have an exact replay and await independent verification. There is no priority claim.
+**670 extra residual links suffice and fewer are impossible** under the [specified accounting rule](question.md) on the 16,320 stored frequency bins. The earlier [directed allocation](../proposal/directed.md) used 2,514 such links. Each link is one positive assignment of an input row to a copy other than its owner. Every owner must keep at least a third of its row. These are new, post-run calculations on previously examined inputs. A [second implementation](../support-review/review.md) checked every assignment and all 3,156 smaller masks by exact arithmetic. There is no priority claim.
 
 The distinction matters in practice. Reducing a coefficient on a row leaves the row in the normal equations. Giving it zero weight allows the update to omit that factor. Every system requiring sharing here has three linearly independent rows, so the number of extra links counts the increase in the sum of local ranks over one copy per row. Each optimum is a count per frequency. A spatial communications schedule, simultaneous weighting across conjugate bins or a training implementation could have different costs.
 
@@ -48,6 +48,12 @@ All nine [measurements](blocks.jsonl) on the [frozen revision](https://github.co
 | Fresh ledger | 32.541 | 4 | 4 | 32.685 | 113.667 | 65.231 | 222.951 |
 
 Selective retesting used less CPU and elapsed time for both correction and total work in every paired comparison. Its advantage comes from skipping two expensive proofs. Replacing a coefficient array would remove that advantage. The nine trials consumed 495.277 process CPU seconds, including child processes. A separate development trial cost 35.02 CPU seconds and 168.96 elapsed. The cost of searching for the original proofs, AI inference and human time are outside these figures. This comparison does not justify a speed claim on arbitrary investigations.
+
+## Separate verification
+
+A fresh AI reviewer received the [question](../support-review/brief.md), the paper, data and certificates without the generation or inspection programs. The reviewer used [rank-one updates](../support-review/method.md) to check the inverse inequalities. All 16 deliberate proof changes were rejected. Of 1,257 active columns from the earlier allocation, 1,253 need normalization for exact conservation. The normalized matrix stays feasible. Across the 900 conjugate boundary pairs the sparse weights match. The old normalized weights differ in nine pairs and averaging each of those pairs preserves feasibility at both bins. This checks compatibility for the supplied inputs.
+
+The [replays](../support-review/review.md#replay) used 37.532 CPU seconds in total. [Measured work](../support-review/costs.json) including probes and development used 96.400. The two readers share a model family and a certificate format. The second did not regenerate optimal weights or establish priority.
 
 ## Replay
 
