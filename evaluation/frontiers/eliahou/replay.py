@@ -113,11 +113,12 @@ def replay(home):
             "An absent proof passed")
     execute("--record", "answer.json", "--run", "record", "--config", "config.json", GOAL)
     trace = execute("--trace", "record")
+    state = home / "record/state.json"
+    original = json.loads(state.read_bytes())["history"]
+    require(len(trace["findings"]) == 1, "Missing theorem. " + str(original[-1]["check"].get("detail", ""))[:900])
     row, = trace["findings"]
     require(row["state"] == "current" and row["statement"] == CLAIM and row["status"] == "verified"
             and set(row["evidence_sha256"]) == set(files), "The proof was not registered: " + str(row)[:600])
-    state = home / "record/state.json"
-    original = json.loads(state.read_bytes())["history"]
     print("Verified", row["statement"])
     print(original[0]["check"]["detail"])
     print("Checked axiom reports", STATEMENTS, sorted(AXIOMS))
@@ -137,7 +138,13 @@ if __name__ == "__main__":
     else:
         start = time.monotonic()
         with TemporaryDirectory() as td:
-            replay(Path(td).resolve())
+            try:
+                replay(Path(td).resolve())
+            except (ValueError, subprocess.SubprocessError) as error:
+                if os.getenv("GITHUB_ACTIONS") == "true":
+                    diagnostic = str(error)[:900].replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+                    print("::error title=Lean proof replay::" + diagnostic)
+                raise
         r = resource.getrusage(resource.RUSAGE_CHILDREN)
         print(f"Replay used {time.monotonic()-start:.3f} elapsed seconds and "
               f"{r.ru_utime+r.ru_stime:.3f} reported child CPU seconds.")

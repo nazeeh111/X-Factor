@@ -182,27 +182,41 @@ jobs:
           python3 -IBS "$S/splits/replay.py" 36
   eliahou:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 70
+    defaults:
+      run:
+        working-directory: evaluation/frontiers/eliahou
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      LEAN_NUM_THREADS: "2"
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-      - name: Check the semigroup examples, exhaust small alphabets and verify the Lean proof
-        working-directory: evaluation/frontiers/eliahou
-        env:
-          MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      - name: Check the proof bundle and the independent small cases
         run: |
-          python3 -IBS controls.py
           sha256sum -c inputs.sha256
+          python3 -IBS controls.py
+      - name: Check the official Lean release and install its binaries
+        run: |
           release=lean-4.36.0-linux.tar.zst
           digest=2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb
-          curl --fail --location --silent --show-error --retry 2 \
+          curl --fail --location --silent --show-error --retry 3 \
             "https://github.com/leanprover/lean4/releases/download/v4.36.0/$release" -o "$RUNNER_TEMP/$release"
           echo "$digest  $RUNNER_TEMP/$release" | sha256sum -c -
           tar --zstd -xf "$RUNNER_TEMP/$release" -C "$RUNNER_TEMP"
-          export PATH="$RUNNER_TEMP/lean-4.36.0-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Fetch only the nine pinned dependency revisions
+        run: |
+          lean --version
+          python3 -IBS dependencies.py
+          lake env lean --version
+      - name: Prepare imported Mathlib modules with an optional cache
+        run: |
           mapfile -t modules < <(awk '/^import Mathlib[.]/ {print $2}' Representatives.lean)
           lake exe cache get "${modules[@]}" || echo "Optional cache unavailable. Building from source."
           lake build "${modules[@]}"
-          lake env python3 -IBS replay.py
+          sha256sum -c inputs.sha256
+      - name: Register the Lean theorems and reject the altered hypothesis
+        run: lake env python3 -IBS replay.py
   cube-formal:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
