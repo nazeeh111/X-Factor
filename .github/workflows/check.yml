@@ -163,7 +163,7 @@ jobs:
           python3 -IBS "$S/exposure.py" --check --repeat "$RUNNER_TEMP/browse"
   scheduling:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
       - name: Check all frozen, timed and supplemental Ta32 proofs at both horizons
@@ -178,7 +178,8 @@ jobs:
           (cd "$S/splits" && sha256sum -c SHA256SUMS)
           python3 -IBS "$S/profiles/replay.py" 26
           python3 -IBS "$S/splits/replay.py" 28 --regenerate
-          python3 -IBS "$S/splits/replay.py" 35
+          python3 -IBS "$S/splits/extension/audit.py"
+          python3 -IBS "$S/splits/replay.py" 36
   cube-formal:
     runs-on: ubuntu-24.04
     timeout-minutes: 12

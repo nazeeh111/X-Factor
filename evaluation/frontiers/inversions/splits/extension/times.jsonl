@@ -1,0 +1,20 @@
+{"label": "build-try", "command": ["c++", "-std=c++17", "-O3", "-Wall", "-Wextra", "-Werror", "trial-bound.cpp", "-o", "try"], "cap": 120, "status": 0, "elapsed": 3.458327582979109, "cpu": 1.921373}
+{"label": "build-ref", "command": ["c++", "-std=c++17", "-O3", "-Wall", "-Wextra", "-Werror", "trial-check.cpp", "-o", "ref"], "cap": 120, "status": 0, "elapsed": 3.279869582998799, "cpu": 1.7894450000000002}
+{"label": "gen-B30-first-0", "command": ["./try", "input.txt", 30, "B30-first-0.tree", 0], "cap": 45, "status": 0, "elapsed": 54.262866042001406, "cpu": 17.068655}
+{"label": "verify-B30-first-0", "command": ["./ref", "input.txt", 30, "B30-first-0.tree"], "cap": 27, "status": 0, "elapsed": 35.875705957994796, "cpu": 14.238985999999997}
+{"label": "gen-B30-first-1", "command": ["./try", "input.txt", 30, "B30-first-1.tree", 1], "cap": 45, "status": 0, "elapsed": 27.247598292015027, "cpu": 16.753789000000005}
+{"label": "verify-B30-first-1", "command": ["./ref", "input.txt", 30, "B30-first-1.tree"], "cap": 28, "status": 0, "elapsed": 21.619380040996475, "cpu": 14.238571999999998}
+{"label": "gen-B30-first-2", "command": ["./try", "input.txt", 30, "B30-first-2.tree", 2], "cap": 45, "status": 0, "elapsed": 36.43275999999605, "cpu": 17.53025300000001}
+{"label": "verify-B30-first-2", "command": ["./ref", "input.txt", 30, "B30-first-2.tree"], "cap": 27, "status": 0, "elapsed": 38.26816179198795, "cpu": 14.565579}
+{"label": "gen-B30-first-4", "command": ["./try", "input.txt", 30, "B30-first-4.tree", 4], "cap": 45, "status": 0, "elapsed": 47.00156699999934, "cpu": 17.001243999999986}
+{"label": "verify-B30-first-4", "command": ["./ref", "input.txt", 30, "B30-first-4.tree"], "cap": 27, "status": 0, "elapsed": 37.36313691700343, "cpu": 14.20233900000001}
+{"label": "gen-B32-second-4", "command": ["./try", "input.txt", 32, "B32-second-4.tree", 4], "cap": 315, "status": 0, "elapsed": 239.90053120799712, "cpu": 100.609859}
+{"label": "verify-B32-second-4", "command": ["./ref", "input.txt", 32, "B32-second-4.tree"], "cap": 214, "status": 0, "elapsed": 193.9206024580053, "cpu": 83.44417100000001}
+{"label": "gen-B32-second-2", "command": ["./try", "input.txt", 32, "B32-second-2.tree", 2], "cap": 315, "status": 0, "elapsed": 249.37957966700196, "cpu": 100.26092399999999}
+{"label": "verify-B32-second-2", "command": ["./ref", "input.txt", 32, "B32-second-2.tree"], "cap": 214, "status": 0, "elapsed": 152.1635855829809, "cpu": 81.505447}
+{"label": "gen-B32-second-1", "command": ["./try", "input.txt", 32, "B32-second-1.tree", 1], "cap": 315, "status": 0, "elapsed": 268.4705277500034, "cpu": 100.226134}
+{"label": "verify-B32-second-1", "command": ["./ref", "input.txt", 32, "B32-second-1.tree"], "cap": 214, "status": 0, "elapsed": 417.29733195799054, "cpu": 86.503446}
+{"label": "gen-B32-second-0", "command": ["./try", "input.txt", 32, "B32-second-0.tree", 0], "cap": 315, "status": 0, "elapsed": 357.5780939999968, "cpu": 100.61460499999998}
+{"label": "verify-B32-second-0", "command": ["./ref", "input.txt", 32, "B32-second-0.tree"], "cap": 214, "status": 0, "elapsed": 240.40806833302486, "cpu": 82.52355299999999}
+{"label": "gen-B36-next-0", "command": ["./try", "input.txt", 36, "B36-next-0.tree", 0], "cap": 5500, "status": 0, "elapsed": 2669.8510592919774, "cpu": 1782.634655}
+{"label": "verify-B36-next-0", "command": ["./ref", "input.txt", 36, "B36-next-0.tree"], "cap": 3717, "status": 0, "elapsed": 1276.0103101250133, "cpu": 1218.6766959999998}

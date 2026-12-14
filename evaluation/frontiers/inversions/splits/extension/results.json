@@ -1,0 +1,119 @@
+{
+  "B30-first-0": {
+    "sha256": "aea01305419b5f268b06b768ef555dd9e7b82613060e2c8cb6f3ee9f2585838e",
+    "bytes": 20843,
+    "generator": [
+      "H 1782 budget 30 cap 8 nodes 13895 calls 814197 closed 6948 open 0 timing 0 depth 29",
+      "Split counts by threshold 2529 2042 2373 3 0 0 0 0",
+      "CPU seconds 17.0683"
+    ],
+    "checker": [
+      "Verified H 1782 budget 30 nodes 13895 rejections 6948 redundant 0 calls 761391",
+      "CPU seconds 14.2384"
+    ]
+  },
+  "B30-first-1": {
+    "sha256": "b101ddaf313639f733e52be0d78693f116d57ae3f9109e3ccadc13ed71f5c687",
+    "bytes": 20870,
+    "generator": [
+      "H 1782 budget 30 cap 8 nodes 13897 calls 814143 closed 6949 open 0 timing 3 depth 29",
+      "Split counts by threshold 2529 2042 2373 1 0 0 0 0",
+      "CPU seconds 16.7537"
+    ],
+    "checker": [
+      "Verified H 1782 budget 30 nodes 13897 rejections 6949 redundant 0 calls 761323",
+      "CPU seconds 14.2379"
+    ]
+  },
+  "B30-first-2": {
+    "sha256": "028d1609b533d0d9f32a211c05838bd14b035c2441fc6ee00ab44869db57513e",
+    "bytes": 24607,
+    "generator": [
+      "H 1782 budget 30 cap 8 nodes 14383 calls 814852 closed 7192 open 0 timing 436 depth 29",
+      "Split counts by threshold 2529 2042 2183 1 0 0 0 0",
+      "CPU seconds 17.5301"
+    ],
+    "checker": [
+      "Verified H 1782 budget 30 nodes 14383 rejections 7192 redundant 0 calls 762512",
+      "CPU seconds 14.5654"
+    ]
+  },
+  "B30-first-4": {
+    "sha256": "9e178798aafae3ea828cb25876a59dcf7311507de93870548f665c2a592e9c45",
+    "bytes": 24429,
+    "generator": [
+      "H 1782 budget 30 cap 8 nodes 14015 calls 784458 closed 7008 open 0 timing 492 depth 29",
+      "Split counts by threshold 2529 2042 1943 1 0 0 0 0",
+      "CPU seconds 17.001"
+    ],
+    "checker": [
+      "Verified H 1782 budget 30 nodes 14015 rejections 7008 redundant 0 calls 737415",
+      "CPU seconds 14.202"
+    ]
+  },
+  "B32-second-0": {
+    "sha256": "5478620184df134346d03ecce324bc26a30c43c02412a4c6227a6b42c247c248",
+    "bytes": 97462,
+    "generator": [
+      "H 1782 budget 32 cap 10 nodes 64867 calls 3890132 closed 32434 open 0 timing 22 depth 36",
+      "Split counts by threshold 5351 2645 23763 652 0 0 0 0 0 0",
+      "CPU seconds 100.614"
+    ],
+    "checker": [
+      "Verified H 1782 budget 32 nodes 64867 rejections 32434 redundant 0 calls 3605464",
+      "CPU seconds 82.5228"
+    ]
+  },
+  "B32-second-1": {
+    "sha256": "6e2cc68be5a60ff613d582d4388923c5a9e6b5d35fc16bdc48e2d6b2f79eebf1",
+    "bytes": 100553,
+    "generator": [
+      "H 1782 budget 32 cap 10 nodes 65127 calls 3883423 closed 32564 open 0 timing 387 depth 36",
+      "Split counts by threshold 5351 2645 23763 417 0 0 0 0 0 0",
+      "CPU seconds 100.225"
+    ],
+    "checker": [
+      "Verified H 1782 budget 32 nodes 65127 rejections 32564 redundant 0 calls 3598644",
+      "CPU seconds 86.5018"
+    ]
+  },
+  "B32-second-2": {
+    "sha256": "95419591a1fae043df86e5dac8fcf1fb9d31d040be552e508331b78d9974de17",
+    "bytes": 121712,
+    "generator": [
+      "H 1782 budget 32 cap 10 nodes 68261 calls 3882779 closed 34131 open 0 timing 2773 depth 36",
+      "Split counts by threshold 5351 2645 22955 406 0 0 0 0 0 0",
+      "CPU seconds 100.261"
+    ],
+    "checker": [
+      "Verified H 1782 budget 32 nodes 68261 rejections 34131 redundant 0 calls 3607705",
+      "CPU seconds 81.5046"
+    ]
+  },
+  "B32-second-4": {
+    "sha256": "dd92b0858b4ca693744c1263bf66e6b7600e178f217dbfe87bf44f19ae083d3a",
+    "bytes": 126380,
+    "generator": [
+      "H 1782 budget 32 cap 10 nodes 67757 calls 3754511 closed 33879 open 0 timing 3572 depth 37",
+      "Split counts by threshold 5351 2645 21922 388 0 0 0 0 0 0",
+      "CPU seconds 100.61"
+    ],
+    "checker": [
+      "Verified H 1782 budget 32 nodes 67757 rejections 33879 redundant 0 calls 3504265",
+      "CPU seconds 83.444"
+    ]
+  },
+  "B36-next-0": {
+    "sha256": "54208e6ba99c1cf0a245268e910da5e06488d7715a937867421f14c94c288a79",
+    "bytes": 5499057,
+    "generator": [
+      "H 1782 budget 36 cap 14 nodes 2136013 calls 96303078 closed 1068007 open 0 timing 332370 depth 55",
+      "Split counts by threshold 7152 3022 294592 353471 61297 13729 2213 158 2 0 0 0 0 0",
+      "CPU seconds 1782.63"
+    ],
+    "checker": [
+      "Verified H 1782 budget 36 nodes 2136013 rejections 1068007 redundant 0 calls 87945194",
+      "CPU seconds 1218.68"
+    ]
+  }
+}
