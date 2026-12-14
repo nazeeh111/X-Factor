@@ -20,6 +20,9 @@ import tempfile
 import time
 import uuid
 
+if __name__ == "__main__" and (sys.flags.isolated or getattr(sys.flags, "safe_path", False)):
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 import research_policy
 from integrations import adapter_io, attribution, catalog, involvement, knowledge, lineage, observations, user_context, vault
 
@@ -2279,7 +2282,11 @@ def main(argv=None, *, return_external_decision=False):
             p.add_argument("--against", type=Path, metavar="FILE",
                            help="Compare current evidence with a separate post-run source assessment")
         if name == "recall":
-            p.add_argument("query", help="Look for historical leads under this run's knowledge settings")
+            p.add_argument("query", nargs="?", default="", help="Look for historical leads within this run's grants")
+            mode = p.add_mutually_exclusive_group()
+            mode.add_argument("--browse", action="store_true", help="List registered local findings")
+            mode.add_argument("--pick", nargs="+", metavar="REF", help="Resolve one to three listed findings")
+            p.add_argument("--page", type=int, help="Page of local findings to browse")
         if name == "retest":
             p.add_argument("--all", action="store_true", help="Also rerun unchanged registered certificates")
         if name == "report":
@@ -2346,6 +2353,15 @@ def main(argv=None, *, return_external_decision=False):
 def run_command(args, *, return_external_decision=False):
     root = args.run.resolve()
     if args.cmd == "recall":
+        if args.browse or args.pick:
+            from integrations.prior_findings import browse
+            state = restore_state(read_record(root / "state.json"))
+            result = browse(peer_records(root, state, local_only=True), partial(attempt_receipt, snapshots={}),
+                            query=args.query, page=1 if args.page is None else args.page, pick=args.pick)
+            print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
+            return
+        if args.page is not None:
+            raise ValueError("Use --page with --browse")
         if not args.query.strip():
             raise ValueError("Specify a search question")
         state = restore_state(read_record(root / "state.json"))

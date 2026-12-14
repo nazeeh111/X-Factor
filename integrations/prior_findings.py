@@ -1,4 +1,5 @@
 """Retrieve scoped historical findings for an active research question."""
+import hashlib
 import json
 import re
 from bisect import bisect_left
@@ -19,6 +20,16 @@ def terms(text):
 
 
 SUPPORTED = {"partial", "conditional", "verified"}
+NOTICES = {
+    "withdrawn_finding": (
+        "A registered recheck withdrew support for this candidate. Inspect the recorded "
+        "attempt, recheck and inputs before reusing the method for this objective."
+    ),
+    "candidate_diagnostic": (
+        "The registered verifier returned this observation for the submitted certificate. "
+        "Inspect that attempt before drawing a conclusion about other candidates."
+    ),
+}
 # A second matching word supports transfer only when it identifies something about the subject.
 FUNCTION_WORDS = set("at by from into as when where how who which why can could does do did may "
                      "would should will be been was were are has have had an any its their these those "
@@ -309,10 +320,7 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
                         affected = affected_claims(peer, number, query) if not historical_only else []
                         lead = historical_lead(path, goal, number, finding, check, [],
                                                kind="withdrawn_finding", recheck=recheck)
-                        lead["evidence"]["detail"] = (
-                            "A registered recheck withdrew support for this candidate. Inspect the recorded "
-                            "attempt, recheck and inputs before reusing the method for this objective."
-                        )
+                        lead["evidence"]["detail"] = NOTICES["withdrawn_finding"]
                         request_id = attempt["response"].get("request_id")
                         if isinstance(request_id, str) and request_id:
                             lead["request_id"] = request_id[:200]
@@ -361,10 +369,7 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
                                            kind="candidate_diagnostic", request_id=receipt["request_id"])
                     if recheck is not None:
                         lead["recheck"] = recheck
-                    lead["evidence"]["detail"] = (
-                        "The registered verifier returned this observation for the submitted certificate. "
-                        "Inspect that attempt before drawing a conclusion about other candidates."
-                    )
+                    lead["evidence"]["detail"] = NOTICES["candidate_diagnostic"]
                     if ordinary or anchored:
                         matches.append((shared | shared_objective, lead))
                     if len(note_match) >= 2:
@@ -583,3 +588,112 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
             # Reserve one slot for a scoped diagnostic from the latest note.
             return [*leads[:2], dict(best, context_note=context_note[0])]
     return leads
+
+
+def current_records(peers, receipt):
+    """Only active, locally registered certificates. Rebuild on every read."""
+    for path, peer in peers:
+        if peer.get("_external_knowledge"):
+            continue
+        try:
+            for number, attempt, check, recheck, retired in checked_attempts(peer):
+                response = attempt["response"]
+                if ("tool_call" in response or response.get("certificate") is None
+                        or user_context.affects(peer, number)
+                        or not registered(check, peer["config"], response)):
+                    continue
+                try:
+                    current = receipt(peer, number)
+                except (ValueError, OSError, RecursionError):
+                    continue
+                if (current["evidence_status"] != "current" or current["effective_check"] != check
+                        or current.get("recheck") != recheck):
+                    continue
+                kind = None
+                if check["status"] == "unresolved":
+                    controls = check.get("verifier_controls")
+                    if isinstance(controls, dict) and "failed_case" in controls:
+                        continue
+                    kind = "withdrawn_finding" if retired else "candidate_diagnostic"
+                claim = check["detail"] if kind else check.get("verified_claim") or check["detail"]
+                lead = historical_lead(path, peer["objective"], number, claim[:800], check,
+                                       [] if kind else response.get("sources", []))
+                if kind:
+                    lead["kind"] = kind
+                    lead["evidence"]["detail"] = NOTICES[kind]
+                if recheck is not None:
+                    lead["recheck"] = recheck
+                if recheck is not None or kind:
+                    lead["request_id"] = current["request_id"]
+                # A choice from an old listing cannot silently refer to a different
+                # certificate, input digest, premise or assessment on a later read.
+                key = json.dumps([lead, current], sort_keys=True, allow_nan=False, separators=(",", ":"))
+                ref = hashlib.sha256(key.encode()).hexdigest()[:16]
+                yield ref, lead, claim
+        except (KeyError, TypeError, AttributeError, ValueError, RecursionError):
+            continue
+
+
+def priority(terms, objective, row):
+    """Prefer words in the finding, then its subject and adjacent terms."""
+    tokens, pairs = terms
+    note = "reassessed" if "recheck" in row else ""
+    fields = [row["text"], row["kind"]]
+    if "recorded_detail" in row:
+        fields.append(row["recorded_detail"])
+    if "assumptions" in row:
+        fields.append(json.dumps(row["assumptions"], ensure_ascii=False, sort_keys=True))
+    direct, links = focus_terms(" ".join(fields + [note]))
+    subject, adjacent = focus_terms(objective)
+    return (2 * len(tokens & direct) + len(tokens & (subject - direct))
+            + len(pairs & (links | adjacent)))
+
+
+def browse(peers, receipt, *, query="", page=1, pick=None):
+    """Page through findings or resolve a small set of explicit choices."""
+    if (page < 1 or pick is not None and
+            (query or page != 1 or not 1 <= len(pick) <= 3 or len(set(pick)) != len(pick))):
+        raise ValueError("Use a positive page number or select one to three different references")
+    if query and not query.strip():
+        raise ValueError("Specify a search question or omit it to browse all findings")
+    terms = focus_terms(query)
+    limit = observations.CATALOG_ENTRIES if query else 24
+    first = (page - 1) * limit
+    matches, selected = [], {}
+    for ref, lead, claim in current_records(peers, receipt):
+        if pick is not None:
+            if ref in pick:
+                if ref in selected:
+                    raise ValueError("Ambiguous reference, refresh the listing")
+                selected[ref] = lead
+            continue
+        evidence = lead["evidence"]
+        row = dict(ref=ref, attempt=lead["attempt"], kind=lead.get("kind", evidence["historical_status"]),
+                   text=claim[:observations.PREVIEW_CHARS])
+        if len(row["text"]) < len(claim):
+            row["preview"] = True
+        if "recheck" in lead:
+            row["recheck"] = lead["recheck"]
+        row.update((k, v) for k, v in evidence.items() if k.startswith(("assumptions", "recorded_detail")))
+        score = priority(terms, lead["objective"], row) if query else 1
+        if score:
+            matches.append((score, lead["record"], lead["objective"], row))
+    if pick is not None:
+        if len(selected) != len(pick):
+            raise ValueError("Reference unavailable or changed. Refresh with --browse.")
+        return [selected[k] for k in pick]
+    pages = max(1, (len(matches) + limit - 1) // limit)
+    if page > pages:
+        raise ValueError("Page out of range")
+    if query:
+        matches.sort(key=lambda m: m[0], reverse=True)
+    groups = []
+    previous = None
+    for _, path, objective, row in matches[first:first + limit]:
+        if path != previous:
+            groups.append(dict(objective=objective, findings=[]))
+            previous = path
+        groups[-1]["findings"].append(row)
+    return dict(status="unresolved", page=page, pages=pages, matches=len(matches),
+                detail="Historical leads from registered local checks. Use --pick REF to inspect before reuse.",
+                runs=groups)

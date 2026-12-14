@@ -11,6 +11,11 @@ import stat
 import subprocess
 import sys
 import uuid
+
+HERE = Path(__file__).resolve().parent
+if not sys.path or sys.path[0] != str(HERE):
+    sys.path.insert(0, str(HERE))
+
 from integrations import user_context
 from integrations.three_cubes import target
 from integrations.prior_work import cube_evidence
@@ -18,8 +23,6 @@ from integrations.catalog import lookup
 from integrations.setup import ADVANCED_MODES, ROUND_LIMITS, authorize_projects, preference_root, run_preferences
 from integrations.involvement import MODES as INVOLVEMENT_MODES
 from xfactor import command_timeout, configuration, main as engine_main, read_record
-
-HERE = Path(__file__).resolve().parent
 
 def core(*args, **options):
     return engine_main(list(map(str, args)), **options)
@@ -182,7 +185,7 @@ def main():
     if sys.argv[1:2] == ["--setup"]:
         setup = str(HERE / "integrations" / "setup.py")
         os.execv(sys.executable, [sys.executable, setup, *sys.argv[2:]])
-    p = argparse.ArgumentParser(description=__doc__, epilog="Configure with ./research --setup. List recent runs with --progress. Use --progress RUN, --cancel RUN or --amend RUN for an investigation. Use --trace RUN to inspect claims, --recall RUN QUERY for related work, --retest RUN to rerun affected checks, --export RUN to package a finding, or --save-note RUN for a notebook handoff.")
+    p = argparse.ArgumentParser(description=__doc__, epilog="Configure with ./research --setup. List recent runs with --progress. Use --progress RUN, --cancel RUN or --amend RUN for an investigation. Use --trace RUN to inspect claims, --recall RUN QUERY for related work, --recall RUN --browse to choose local findings, --retest RUN to rerun affected checks, --export RUN to package a finding, or --save-note RUN for a notebook handoff.")
     group = p.add_mutually_exclusive_group()
     group.add_argument("objective", nargs="?", help="Problem name, URL or full objective")
     group.add_argument("--goal-file", type=Path, help="UTF-8 objective, preserved verbatim")
