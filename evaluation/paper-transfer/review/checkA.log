@@ -1,0 +1,8 @@
+Whole semigroup tree populations through genus 16 [1, 1, 2, 4, 7, 12, 23, 39, 67, 118, 204, 343, 592, 1001, 1693, 2857, 4806]
+base 29 379622 43302 5
+correction 29 343826 38932 0
+stress 39 1215130 148391 22
+Alternative enumeration CPU 1.979913
+real 62.24
+user 1.96
+sys 0.10

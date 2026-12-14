@@ -1,0 +1,7 @@
+base (24, 2, 2)
+correction (24, 1, 1)
+stress (24, 3, 4)
+Exact inertia controls CPU 0.415545
+real 13.57
+user 0.44
+sys 0.03

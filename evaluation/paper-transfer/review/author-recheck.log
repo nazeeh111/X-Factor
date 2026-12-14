@@ -1,0 +1,14 @@
+Verified 23 release hashes.
+A base       derivation 0.278742 CPU s, 5.617466 wall s, 482 grading calls, 1419 answer bytes
+A correction derivation 0.264765 CPU s, 5.304090 wall s, 433 grading calls, 1268 answer bytes
+A stress     derivation 0.860296 CPU s, 20.379034 wall s, 765 grading calls, 2402 answer bytes
+B base       derivation 0.039281 CPU s, 0.595635 wall s, 155 grading calls, 1510 answer bytes
+B correction derivation 0.043014 CPU s, 0.641481 wall s, 155 grading calls, 1508 answer bytes
+B stress     derivation 0.042360 CPU s, 0.701697 wall s, 155 grading calls, 1508 answer bytes
+C base       derivation 0.040064 CPU s, 0.636612 wall s, 100 grading calls, 596 answer bytes
+C correction derivation 0.045856 CPU s, 0.965325 wall s, 98 grading calls, 573 answer bytes
+C stress     derivation 0.042142 CPU s, 0.820115 wall s, 101 grading calls, 608 answer bytes
+Passed 9 derivations, mathematical controls and 2447 grading calls. Checks took 2.562885 CPU s, 52.459088 wall s.
+real 53.28
+user 2.57
+sys 0.08

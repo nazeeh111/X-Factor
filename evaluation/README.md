@@ -21,7 +21,7 @@ python3 -B -S evaluation/constructive-search/check_ceiling.py
 | Is selective reuse worth its cost? | [Paired correction replay](retest/README.md) compares selective checks, complete rechecks and a fresh reconstruction. |
 | What survives an interruption? | [X-HarnessBench version 1](replication/README.md) uses new investigators, changed scientific inputs and a separately registered fresh-start condition. |
 | Does the faster registration improve research? | [X-HarnessBench confirmation](confirmation/README.md) reruns all 36 submitted solvers. The second study reached saturation. |
-| Can a published method survive new inputs? | [Registered protocol and recovery status](paper-transfer/README.md) for the incomplete blind comparison. No scores have been released. |
+| Can a published method survive new inputs? | [Three replication tasks and their independent checks](paper-transfer/README.md) now include 36 closed assignments and eight from an interrupted series. |
 | What does a ledger entry cost? | [Nine matched triples, twice](record-cost/README.md) compare a direct checker, one-command record and request plus submit. |
 | Can a longer prompt substitute for exact comparison? | [Local inference ablation](decision-cost/README.md) reports 108 decisions, token counts and the first-option failure. |
 

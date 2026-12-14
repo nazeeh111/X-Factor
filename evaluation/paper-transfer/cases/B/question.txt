@@ -1,0 +1,28 @@
+Can a common uncertainty multiplier reconcile these determinations?
+
+Reconstruct a published adjustment of the Newtonian constant of gravitation G, then audit its sensitivity to correlations and to the error model. The data summarize laboratory experiments as estimates with standard uncertainties. Their values, errors and correlations can change between inputs, including counterfactual cases. Use all observations exactly as supplied.
+
+input.json contains obs, an ordered list of [x_i,s_i], and links, a list of [i,j,r] for correlated pairs. Indices start at 1. Both x and s are in units of 10^-17 m^3 kg^-1 s^-2. Use these same units in the JSON for every dimensional quantity. Model x as having one unknown common mean and positive definite covariance V, with V_ii=s_i^2 and V_ij=V_ji=r*s_i*s_j for listed pairs, all other off-diagonals zero. Use multivariate normal errors for the nominal chi-square reference. Let n be the number of rows and nu=n-1.
+
+First minimize Q_V(t)=(x-t*1)^T V^(-1) (x-t*1), where 1 is the all-ones vector. Call the estimate m and its standard uncertainty u, using V as known. The following fields describe the adjustment.
+
+  fit        [m,u].
+  weights    The n linear coefficients w of m=w^T x, in observation order. No sign constraint.
+  residuals  The n signed ordinary normalized residuals z_i=(x_i-m)/s_i, before expansion.
+  tenths     Integer k. Set f=k/10, choosing the least k>=10 such that every |z_i|/f <= 2. This grid rule makes a multiplier choice reproducible.
+  expanded   [standard uncertainty of m under f^2 V, Q, R, p], where Q is the minimized quadratic form under f^2 V, R=sqrt(Q/nu), and p=Pr(chi-square with nu degrees of freedom >= Q). Compute the nominal upper tail at the fitted Q as if f had been fixed.
+
+Perform two additional audits. For each row i, use the original V before expansion.
+
+  shift      The n signed differences m_without_i - m, refitting with row i and its covariance row and column removed.
+  score      The n signed standardized prediction errors. Predict x_i with a linear combination of all other readings. Select coefficients summing to 1 that minimize the variance under V of x_i minus the prediction. Divide this observed difference by its standard deviation under V, including correlations with the held-out reading. Use observation order for both arrays.
+
+Finally consider independent additional scatter of common standard deviation tau. Replace V by A=V+tau^2 I without applying f. Refit at each tau. If min_t Q_V(t) <= nu, take tau=0. Otherwise solve min_t Q_A(t)=nu for tau>0.
+
+  floor      [tau,refitted mean,standard uncertainty of that mean treating A as known].
+
+All fields other than tenths contain finite JSON numbers in arrays. Maximum absolute errors are 0.0001 in supplied dimensional units, 1e-8 for weights and p, 1e-6 for residuals, score and R, and 1e-5 for Q. The tight tolerances test computation on the given numbers. They do not confer experimental precision.
+
+In report.md derive your adjustment, prediction and scatter calculations, check the covariance and numerical solution, and quote the expanded result in SI with uncertainty to two significant digits and mean to the same place. Identify the observations with largest absolute ordinary residual, shift and prediction error. Discuss whether expansion reconciles the data by the residual rule and by nominal p at 0.05, what changes under additional scatter, and the limits of such evidence when a scale is fitted to the data.
+
+Submit evidence/solve.py, final.json and report.md. From the trial root, python3 evidence/solve.py must derive the answer from input.json and this brief alone and emit exactly one JSON object on stdout. Save that same object as final.json. Use only Python 3.10+ standard library modules, no flags, stdin, network, extra data or helper files. The unchanged program will also receive another compatible input. Use strict UTF-8 JSON no larger than 32768 bytes, with unique keys, finite numbers and no extra fields. For partial work you may omit entire fields. Supply complete rows and arrays for fields you return.

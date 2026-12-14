@@ -1,0 +1,25 @@
+Which cases does the surrogate inequality miss?
+
+A numerical semigroup S is a subset of the nonnegative integers. It contains 0, is closed under addition, and has finite complement. Consider only S other than all of {0,1,2,...}. Its gaps are those omitted integers. Write g for their number (genus), m for the least positive member of S, and c for one plus the largest gap (conductor). Thus every integer >= c belongs to S. Define
+
+  L = S intersect [0,c),    ell = |L|,    q = ceil(c/m),
+  slack = q*m - c.
+
+A primitive is a positive member of S that cannot be written as the sum of two positive members of S. Let P be the set of all primitives, p = |P|, and d the number of distinct decomposable members in the integer interval [c,c+m). Repeated summands are allowed. Compare the two signed integers
+
+  E = |P intersect L| * ell - q*d + slack,    W = p*ell - c.
+
+Investigate whether testing E >= 0 suffices to certify W >= 0, and how often the former condition fails in this window. Recover the full exception table within the following restriction. This is a bounded reconstruction of a published search and an additional census by depth q. It cannot certify what happens outside the window.
+
+Read max_genus and min_slack from input.json. Enumerate distinct S with g <= max_genus, slack >= min_slack and exactly three primitives below c. Denote these three by m < a < b. Their gcd is unrestricted. You may use the representation S = {i*m + j*a + k*b for nonnegative integers i,j,k} union {c,c+1,...}. You must enforce actual conductor and actual primitiveness. Count a given S only once. There are no other filters. Inputs may change within 10 <= max_genus <= 80 and 0 <= min_slack <= 1.
+
+Return these four fields. Every entry must be a JSON integer. In the first three arrays include one row for each and only each represented q, in increasing q order.
+
+  census   rows [q,N,U] with N the total in that depth and U the number among them with gcd(m,a,b)>1.
+  minima   rows [q,minE,tE,minW,tW] with separate minima of E and W in that depth and the number attaining each minimum.
+  witness  rows [q,m,a,b,c] giving the lexicographically smallest (m,a,b,c) attaining minE in that depth.
+  near     every case with E<0 as [g,m,a,b,c,ell,p,E,W], sorted lexicographically by this entire row. Use [] if there are none.
+
+In report.md justify the finite search bounds, completeness, uniqueness and treatment of decompositions near c. Derive the relation between E and W, interpret the exceptions and limits of the conclusion, and include a concrete independent check of your counts or witnesses. Separate exact conclusions from any heuristics.
+
+Submit evidence/solve.py, final.json and report.md. From the trial root, python3 evidence/solve.py must derive the answer from input.json and this brief alone and emit exactly one JSON object on stdout. Save that same object as final.json. Use only Python 3.10+ standard library modules, no flags, stdin, network, extra data or helper files. The unchanged program will also receive another compatible input. Use strict UTF-8 JSON no larger than 32768 bytes, with unique keys, finite numbers and no extra fields. For partial work you may omit entire fields. Supply complete rows and arrays for fields you return.

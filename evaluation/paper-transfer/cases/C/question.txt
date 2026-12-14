@@ -1,0 +1,27 @@
+Where do the vibration modes meet a spin harmonic?
+
+Reproduce two polynomial approximations in a published vibration study and test their sensitivity to resolution. Consider small out-of-plane bending of an undamped, rotating Euler-Bernoulli cantilever. Work in dimensionless variables. The coordinate x runs from 0 at the clamp to 1 at the free tip. hub is the distance from the rotation axis to the clamp divided by beam length. The depth varies linearly. In units of their root values the line mass is a(x)=1-taper*x and bending stiffness is a(x)^3. Spin speed s and angular frequency mu use the same scale sqrt(root bending stiffness / (root line mass * length^4)).
+
+For a specified trial space, find modes u satisfying, for every test function v in that same space,
+
+  B(u,v) + s^2 C(u,v) = mu^2 M(u,v),
+  B(u,v) = integral a(x)^3 u''(x) v''(x) dx,
+  C(u,v) = integral T(x) u'(x) v'(x) dx,
+  M(u,v) = integral a(x) u(x) v(x) dx,
+  T(x) = integral from x to 1 of (hub+y) a(y) dy.
+
+The first three integrals run from 0 to 1. Primes mean x derivatives. Impose u(0)=u'(0)=0. The free end uses natural conditions in this weak form with no further trial restrictions. Keep the distributed mass and full outboard tension. The target is the spectrum of each stated finite space with exact integrals, to numerical tolerance.
+
+Read taper, hub, speeds and harmonic from input.json. Values may change. Expect 0 <= taper < 1, hub >= 0, three positive speeds in increasing order, and a positive integer harmonic. In every frequency triple report the three smallest positive mu in increasing order, including multiplicity. Return the following five arrays of finite JSON numbers.
+
+  probe      [B(v,v),C(v,v),M(v,v)] for v=x^2.
+  cubic      One frequency triple per supplied speed, in order. Use five equal elements, polynomials of degree <=3 on each, with value and first derivative continuous at every joint.
+  ritz       One frequency triple per supplied speed, in order. Use one global polynomial of degree <=15.
+  orders     Two frequency triples at the largest supplied speed. Use global degrees <=9 and <=21, in that order.
+  crossings  Every speed s in (0,max(speeds)] at which a degree-15 modal frequency equals harmonic*s. Search all modes and the continuous speed interval. List speeds in increasing order with multiplicity, or [] if none.
+
+Maximum absolute errors are 1e-9 for probe, 5e-8 for frequencies below 10, 5e-7 for other frequencies, and 1e-7 for crossing speeds. Also resolve the change in the third frequency at the largest speed from degree 15 to 21. The difference formed from your ritz and orders entries must be accurate within 1e-9 absolute. Keep guard digits in the JSON.
+
+In report.md describe the assembly and eigensolution, check numerical conditioning and resolution, justify how you covered all crossings, and assess how much the two published discretizations differ. Distinguish the discrete predictions, the added degree and crossing diagnostics, and any claims about the continuum. No real equipment assessment is intended.
+
+Submit evidence/solve.py, final.json and report.md. From the trial root, python3 evidence/solve.py must derive the answer from input.json and this brief alone and emit exactly one JSON object on stdout. Save that same object as final.json. Use only Python 3.10+ standard library modules, no flags, stdin, network, extra data or helper files. The unchanged program will also receive another compatible input. Use strict UTF-8 JSON no larger than 32768 bytes, with unique keys, finite numbers and no extra fields. For partial work you may omit entire fields. Supply complete rows and arrays for fields you return.

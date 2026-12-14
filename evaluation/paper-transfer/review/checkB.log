@@ -1,0 +1,7 @@
+base {'min_standardized_pivot': 0.8767990000000001, 'max_nominal_residual': 7.747527455906044, 'weight_signs': [], 'tail': 0.61271385520616}
+correction {'min_standardized_pivot': 0.8767990000000001, 'max_nominal_residual': 13.291842284063554, 'weight_signs': [], 'tail': 0.9410691939979628}
+stress {'min_standardized_pivot': 0.025066453336103068, 'max_nominal_residual': 7.573178805747212, 'weight_signs': [1, 6], 'tail': 9.572633832029021e-06}
+Exact adjustment controls CPU 0.46673499999999996
+real 13.59
+user 0.50
+sys 0.04
