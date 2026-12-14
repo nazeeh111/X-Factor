@@ -1,0 +1,1412 @@
+{
+  "scope": "Ta32 follow-up outside all timed comparisons. Durations are seconds on a shared host. Discovery used several generator versions. Selected commands only are metered. No deadline or unclosed trial is a proof.",
+  "platform": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.14.7",
+    "compiler": "Apple clang 21.0.0, C++17 -O3"
+  },
+  "cases": {
+    "frozen": 56,
+    "timed_additions": 9,
+    "beyond_timed": 40,
+    "total": 105,
+    "supplemental": 80,
+    "shared_with_frozen": 31,
+    "repeated_timed_pairs": [
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        3,
+        11
+      ]
+    ],
+    "further_pairs": [
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        12
+      ],
+      [
+        0,
+        13
+      ],
+      [
+        0,
+        14
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        4,
+        12
+      ],
+      [
+        4,
+        13
+      ],
+      [
+        4,
+        14
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        5,
+        11
+      ],
+      [
+        5,
+        12
+      ],
+      [
+        5,
+        13
+      ],
+      [
+        5,
+        14
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        7,
+        9
+      ],
+      [
+        7,
+        12
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        7,
+        14
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        8,
+        13
+      ],
+      [
+        8,
+        14
+      ],
+      [
+        9,
+        12
+      ],
+      [
+        9,
+        13
+      ],
+      [
+        9,
+        14
+      ],
+      [
+        10,
+        12
+      ],
+      [
+        10,
+        13
+      ],
+      [
+        10,
+        14
+      ],
+      [
+        11,
+        14
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        12,
+        14
+      ],
+      [
+        13,
+        14
+      ]
+    ]
+  },
+  "machine_change_floor": 14,
+  "inversion_floor": 26,
+  "global_interval": [
+    1774,
+    1783
+  ],
+  "discovery": {
+    "description": "Nineteen batches of individually started bounded searches. The same root may occur repeatedly. A complete candidate is a proposed proof awaiting independent confirmation. CPU sums search clocks across attempts. Batch numbers identify discovery logs.",
+    "aggregate": {
+      "attempts": 661,
+      "complete_candidates": 61,
+      "stopped_at_limit": 600,
+      "schedule_candidates": 0,
+      "propagation_calls": 1532217,
+      "maximum_calls_in_one_attempt": 52003,
+      "maximum_depth": 133,
+      "maximum_probe_count": 22,
+      "cpu_seconds": 255.946688
+    },
+    "batches": [
+      {
+        "batch": 1,
+        "attempts": 10,
+        "complete_candidates": 8,
+        "stopped_at_limit": 2,
+        "schedule_candidates": 0,
+        "propagation_calls": 5002,
+        "maximum_calls_in_one_attempt": 1201,
+        "maximum_depth": 36,
+        "maximum_probe_count": 4,
+        "cpu_seconds": 3.080315
+      },
+      {
+        "batch": 2,
+        "attempts": 35,
+        "complete_candidates": 7,
+        "stopped_at_limit": 28,
+        "schedule_candidates": 0,
+        "propagation_calls": 37573,
+        "maximum_calls_in_one_attempt": 1255,
+        "maximum_depth": 59,
+        "maximum_probe_count": 3,
+        "cpu_seconds": 22.621673
+      },
+      {
+        "batch": 3,
+        "attempts": 19,
+        "complete_candidates": 7,
+        "stopped_at_limit": 12,
+        "schedule_candidates": 0,
+        "propagation_calls": 27799,
+        "maximum_calls_in_one_attempt": 3003,
+        "maximum_depth": 55,
+        "maximum_probe_count": 3,
+        "cpu_seconds": 10.968732
+      },
+      {
+        "batch": 4,
+        "attempts": 38,
+        "complete_candidates": 10,
+        "stopped_at_limit": 28,
+        "schedule_candidates": 0,
+        "propagation_calls": 79930,
+        "maximum_calls_in_one_attempt": 3505,
+        "maximum_depth": 71,
+        "maximum_probe_count": 3,
+        "cpu_seconds": 22.687853
+      },
+      {
+        "batch": 5,
+        "attempts": 29,
+        "complete_candidates": 6,
+        "stopped_at_limit": 23,
+        "schedule_candidates": 0,
+        "propagation_calls": 79904,
+        "maximum_calls_in_one_attempt": 4005,
+        "maximum_depth": 73,
+        "maximum_probe_count": 3,
+        "cpu_seconds": 11.9822
+      },
+      {
+        "batch": 6,
+        "attempts": 147,
+        "complete_candidates": 8,
+        "stopped_at_limit": 139,
+        "schedule_candidates": 0,
+        "propagation_calls": 149929,
+        "maximum_calls_in_one_attempt": 1655,
+        "maximum_depth": 120,
+        "maximum_probe_count": 3,
+        "cpu_seconds": 21.983588
+      },
+      {
+        "batch": 7,
+        "attempts": 46,
+        "complete_candidates": 5,
+        "stopped_at_limit": 41,
+        "schedule_candidates": 0,
+        "propagation_calls": 99602,
+        "maximum_calls_in_one_attempt": 15001,
+        "maximum_depth": 84,
+        "maximum_probe_count": 10,
+        "cpu_seconds": 15.358002
+      },
+      {
+        "batch": 8,
+        "attempts": 40,
+        "complete_candidates": 4,
+        "stopped_at_limit": 36,
+        "schedule_candidates": 0,
+        "propagation_calls": 62824,
+        "maximum_calls_in_one_attempt": 6237,
+        "maximum_depth": 69,
+        "maximum_probe_count": 3,
+        "cpu_seconds": 9.78174
+      },
+      {
+        "batch": 9,
+        "attempts": 38,
+        "complete_candidates": 3,
+        "stopped_at_limit": 35,
+        "schedule_candidates": 0,
+        "propagation_calls": 123300,
+        "maximum_calls_in_one_attempt": 15003,
+        "maximum_depth": 63,
+        "maximum_probe_count": 3,
+        "cpu_seconds": 19.595452
+      },
+      {
+        "batch": 10,
+        "attempts": 51,
+        "complete_candidates": 1,
+        "stopped_at_limit": 50,
+        "schedule_candidates": 0,
+        "propagation_calls": 138688,
+        "maximum_calls_in_one_attempt": 52003,
+        "maximum_depth": 108,
+        "maximum_probe_count": 15,
+        "cpu_seconds": 19.796582
+      },
+      {
+        "batch": 11,
+        "attempts": 38,
+        "complete_candidates": 1,
+        "stopped_at_limit": 37,
+        "schedule_candidates": 0,
+        "propagation_calls": 92378,
+        "maximum_calls_in_one_attempt": 20001,
+        "maximum_depth": 65,
+        "maximum_probe_count": 15,
+        "cpu_seconds": 12.340035
+      },
+      {
+        "batch": 12,
+        "attempts": 30,
+        "complete_candidates": 0,
+        "stopped_at_limit": 30,
+        "schedule_candidates": 0,
+        "propagation_calls": 88510,
+        "maximum_calls_in_one_attempt": 27527,
+        "maximum_depth": 73,
+        "maximum_probe_count": 15,
+        "cpu_seconds": 11.495956
+      },
+      {
+        "batch": 13,
+        "attempts": 17,
+        "complete_candidates": 1,
+        "stopped_at_limit": 16,
+        "schedule_candidates": 0,
+        "propagation_calls": 75359,
+        "maximum_calls_in_one_attempt": 28523,
+        "maximum_depth": 68,
+        "maximum_probe_count": 22,
+        "cpu_seconds": 9.513768
+      },
+      {
+        "batch": 14,
+        "attempts": 13,
+        "complete_candidates": 0,
+        "stopped_at_limit": 13,
+        "schedule_candidates": 0,
+        "propagation_calls": 71351,
+        "maximum_calls_in_one_attempt": 28003,
+        "maximum_depth": 69,
+        "maximum_probe_count": 22,
+        "cpu_seconds": 10.466751
+      },
+      {
+        "batch": 15,
+        "attempts": 10,
+        "complete_candidates": 0,
+        "stopped_at_limit": 10,
+        "schedule_candidates": 0,
+        "propagation_calls": 56442,
+        "maximum_calls_in_one_attempt": 24005,
+        "maximum_depth": 49,
+        "maximum_probe_count": 19,
+        "cpu_seconds": 7.800821
+      },
+      {
+        "batch": 17,
+        "attempts": 28,
+        "complete_candidates": 0,
+        "stopped_at_limit": 28,
+        "schedule_candidates": 0,
+        "propagation_calls": 66124,
+        "maximum_calls_in_one_attempt": 2882,
+        "maximum_depth": 53,
+        "maximum_probe_count": 12,
+        "cpu_seconds": 9.130552
+      },
+      {
+        "batch": 18,
+        "attempts": 8,
+        "complete_candidates": 0,
+        "stopped_at_limit": 8,
+        "schedule_candidates": 0,
+        "propagation_calls": 77026,
+        "maximum_calls_in_one_attempt": 13519,
+        "maximum_depth": 133,
+        "maximum_probe_count": 15,
+        "cpu_seconds": 11.382526
+      },
+      {
+        "batch": 21,
+        "attempts": 16,
+        "complete_candidates": 0,
+        "stopped_at_limit": 16,
+        "schedule_candidates": 0,
+        "propagation_calls": 74496,
+        "maximum_calls_in_one_attempt": 5515,
+        "maximum_depth": 53,
+        "maximum_probe_count": 12,
+        "cpu_seconds": 10.77051
+      },
+      {
+        "batch": 22,
+        "attempts": 48,
+        "complete_candidates": 0,
+        "stopped_at_limit": 48,
+        "schedule_candidates": 0,
+        "propagation_calls": 125980,
+        "maximum_calls_in_one_attempt": 2975,
+        "maximum_depth": 65,
+        "maximum_probe_count": 15,
+        "cpu_seconds": 15.189632
+      }
+    ],
+    "other_probes": [
+      {
+        "test": "Single-machine subset dynamic programming, giving up on a machine if the state cap was reached. Applied to 13 difficult pair roots.",
+        "state_cap": 12000,
+        "closed_roots": 0
+      },
+      {
+        "test": "Four passes of single orientation forcing on (5,13)",
+        "propagation_calls": 20995,
+        "orientations_retained": 307,
+        "closed_roots": 0
+      },
+      {
+        "test": "Single orientation forcing and bounds common to both branches on (5,13)",
+        "passes": 4,
+        "propagation_calls": 20798,
+        "orientations_retained": 216,
+        "common_updates": 71,
+        "undecided_pairs_after": 2530,
+        "closed_roots": 0
+      }
+    ]
+  },
+  "segmented_search": {
+    "peel": 13,
+    "direct": 64,
+    "close": 88,
+    "finish": 1
+  },
+  "supplemental_trees": {
+    "raw": {
+      "sha256": "f220842a42fb71426efffb484811b7ed6e0246095cceab071adcd81f4ead2e1b",
+      "bytes": 242617,
+      "roots": 44,
+      "splits": 25724,
+      "max_splits": 7917,
+      "depth": 202
+    },
+    "first_pass": {
+      "sha256": "f585b3560a5c175a1bd1c4dd5a2b47a1dfeda4c7948ce9d000fb4b4f5a0c787f",
+      "bytes": 131288,
+      "roots": 44,
+      "splits": 13943,
+      "max_splits": 5053,
+      "depth": 202
+    },
+    "replay": {
+      "sha256": "dbb607e3ac6f61a1bc4b087dd39d509b2b1dc5737071c14e4efa106c1a837a0c",
+      "bytes": 121101,
+      "roots": 44,
+      "splits": 12854,
+      "max_splits": 4462,
+      "depth": 201
+    },
+    "by_root": [
+      {
+        "width": -1,
+        "mask": 8,
+        "machines": [
+          3
+        ],
+        "raw_splits": 1282,
+        "first_pass_splits": 788,
+        "replay_splits": 788,
+        "replay_depth": 29,
+        "pairs_lost_if_omitted": [
+          [
+            3,
+            9
+          ],
+          [
+            3,
+            10
+          ],
+          [
+            3,
+            11
+          ]
+        ]
+      },
+      {
+        "width": -1,
+        "mask": 64,
+        "machines": [
+          6
+        ],
+        "raw_splits": 642,
+        "first_pass_splits": 285,
+        "replay_splits": 285,
+        "replay_depth": 36,
+        "pairs_lost_if_omitted": [
+          [
+            6,
+            8
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 2,
+        "machines": [
+          1
+        ],
+        "raw_splits": 2030,
+        "first_pass_splits": 483,
+        "replay_splits": 483,
+        "replay_depth": 28,
+        "pairs_lost_if_omitted": [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            7
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 36,
+        "machines": [
+          2,
+          5
+        ],
+        "raw_splits": 686,
+        "first_pass_splits": 207,
+        "replay_splits": 207,
+        "replay_depth": 24,
+        "pairs_lost_if_omitted": [
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 48,
+        "machines": [
+          4,
+          5
+        ],
+        "raw_splits": 317,
+        "first_pass_splits": 188,
+        "replay_splits": 188,
+        "replay_depth": 30,
+        "pairs_lost_if_omitted": [
+          [
+            4,
+            5
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 132,
+        "machines": [
+          2,
+          7
+        ],
+        "raw_splits": 8,
+        "first_pass_splits": 7,
+        "replay_splits": 7,
+        "replay_depth": 6,
+        "pairs_lost_if_omitted": [
+          [
+            2,
+            7
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 160,
+        "machines": [
+          5,
+          7
+        ],
+        "raw_splits": 386,
+        "first_pass_splits": 233,
+        "replay_splits": 233,
+        "replay_depth": 31,
+        "pairs_lost_if_omitted": [
+          [
+            5,
+            7
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 257,
+        "machines": [
+          0,
+          8
+        ],
+        "raw_splits": 280,
+        "first_pass_splits": 178,
+        "replay_splits": 178,
+        "replay_depth": 43,
+        "pairs_lost_if_omitted": [
+          [
+            0,
+            8
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 260,
+        "machines": [
+          2,
+          8
+        ],
+        "raw_splits": 89,
+        "first_pass_splits": 16,
+        "replay_splits": 16,
+        "replay_depth": 16,
+        "pairs_lost_if_omitted": [
+          [
+            2,
+            8
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 272,
+        "machines": [
+          4,
+          8
+        ],
+        "raw_splits": 85,
+        "first_pass_splits": 48,
+        "replay_splits": 48,
+        "replay_depth": 13,
+        "pairs_lost_if_omitted": [
+          [
+            4,
+            8
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 288,
+        "machines": [
+          5,
+          8
+        ],
+        "raw_splits": 392,
+        "first_pass_splits": 287,
+        "replay_splits": 287,
+        "replay_depth": 26,
+        "pairs_lost_if_omitted": [
+          [
+            5,
+            8
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 384,
+        "machines": [
+          7,
+          8
+        ],
+        "raw_splits": 51,
+        "first_pass_splits": 33,
+        "replay_splits": 33,
+        "replay_depth": 20,
+        "pairs_lost_if_omitted": [
+          [
+            7,
+            8
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 544,
+        "machines": [
+          5,
+          9
+        ],
+        "raw_splits": 25,
+        "first_pass_splits": 17,
+        "replay_splits": 17,
+        "replay_depth": 13,
+        "pairs_lost_if_omitted": [
+          [
+            5,
+            9
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 640,
+        "machines": [
+          7,
+          9
+        ],
+        "raw_splits": 51,
+        "first_pass_splits": 24,
+        "replay_splits": 24,
+        "replay_depth": 12,
+        "pairs_lost_if_omitted": [
+          [
+            7,
+            9
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 768,
+        "machines": [
+          8,
+          9
+        ],
+        "raw_splits": 50,
+        "first_pass_splits": 23,
+        "replay_splits": 23,
+        "replay_depth": 11,
+        "pairs_lost_if_omitted": [
+          [
+            8,
+            9
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 1040,
+        "machines": [
+          4,
+          10
+        ],
+        "raw_splits": 59,
+        "first_pass_splits": 47,
+        "replay_splits": 47,
+        "replay_depth": 14,
+        "pairs_lost_if_omitted": [
+          [
+            4,
+            10
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 1056,
+        "machines": [
+          5,
+          10
+        ],
+        "raw_splits": 834,
+        "first_pass_splits": 284,
+        "replay_splits": 284,
+        "replay_depth": 33,
+        "pairs_lost_if_omitted": [
+          [
+            5,
+            10
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 2080,
+        "machines": [
+          5,
+          11
+        ],
+        "raw_splits": 30,
+        "first_pass_splits": 21,
+        "replay_splits": 21,
+        "replay_depth": 10,
+        "pairs_lost_if_omitted": [
+          [
+            5,
+            11
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 4097,
+        "machines": [
+          0,
+          12
+        ],
+        "raw_splits": 320,
+        "first_pass_splits": 162,
+        "replay_splits": 162,
+        "replay_depth": 37,
+        "pairs_lost_if_omitted": [
+          [
+            0,
+            12
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 4100,
+        "machines": [
+          2,
+          12
+        ],
+        "raw_splits": 186,
+        "first_pass_splits": 66,
+        "replay_splits": 66,
+        "replay_depth": 29,
+        "pairs_lost_if_omitted": [
+          [
+            2,
+            12
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 4112,
+        "machines": [
+          4,
+          12
+        ],
+        "raw_splits": 92,
+        "first_pass_splits": 41,
+        "replay_splits": 41,
+        "replay_depth": 14,
+        "pairs_lost_if_omitted": [
+          [
+            4,
+            12
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 4128,
+        "machines": [
+          5,
+          12
+        ],
+        "raw_splits": 2149,
+        "first_pass_splits": 795,
+        "replay_splits": 795,
+        "replay_depth": 40,
+        "pairs_lost_if_omitted": [
+          [
+            5,
+            12
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 4224,
+        "machines": [
+          7,
+          12
+        ],
+        "raw_splits": 127,
+        "first_pass_splits": 67,
+        "replay_splits": 67,
+        "replay_depth": 30,
+        "pairs_lost_if_omitted": [
+          [
+            7,
+            12
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 4352,
+        "machines": [
+          8,
+          12
+        ],
+        "raw_splits": 249,
+        "first_pass_splits": 176,
+        "replay_splits": 176,
+        "replay_depth": 34,
+        "pairs_lost_if_omitted": [
+          [
+            8,
+            12
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 4608,
+        "machines": [
+          9,
+          12
+        ],
+        "raw_splits": 10,
+        "first_pass_splits": 8,
+        "replay_splits": 8,
+        "replay_depth": 6,
+        "pairs_lost_if_omitted": [
+          [
+            9,
+            12
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 5120,
+        "machines": [
+          10,
+          12
+        ],
+        "raw_splits": 70,
+        "first_pass_splits": 59,
+        "replay_splits": 59,
+        "replay_depth": 26,
+        "pairs_lost_if_omitted": [
+          [
+            10,
+            12
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 8193,
+        "machines": [
+          0,
+          13
+        ],
+        "raw_splits": 174,
+        "first_pass_splits": 54,
+        "replay_splits": 54,
+        "replay_depth": 19,
+        "pairs_lost_if_omitted": [
+          [
+            0,
+            13
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 8208,
+        "machines": [
+          4,
+          13
+        ],
+        "raw_splits": 296,
+        "first_pass_splits": 190,
+        "replay_splits": 190,
+        "replay_depth": 25,
+        "pairs_lost_if_omitted": [
+          [
+            4,
+            13
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 8320,
+        "machines": [
+          7,
+          13
+        ],
+        "raw_splits": 154,
+        "first_pass_splits": 56,
+        "replay_splits": 56,
+        "replay_depth": 23,
+        "pairs_lost_if_omitted": [
+          [
+            7,
+            13
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 8448,
+        "machines": [
+          8,
+          13
+        ],
+        "raw_splits": 240,
+        "first_pass_splits": 158,
+        "replay_splits": 158,
+        "replay_depth": 39,
+        "pairs_lost_if_omitted": [
+          [
+            8,
+            13
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 8704,
+        "machines": [
+          9,
+          13
+        ],
+        "raw_splits": 17,
+        "first_pass_splits": 11,
+        "replay_splits": 11,
+        "replay_depth": 9,
+        "pairs_lost_if_omitted": [
+          [
+            9,
+            13
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 9216,
+        "machines": [
+          10,
+          13
+        ],
+        "raw_splits": 116,
+        "first_pass_splits": 83,
+        "replay_splits": 83,
+        "replay_depth": 25,
+        "pairs_lost_if_omitted": [
+          [
+            10,
+            13
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 12288,
+        "machines": [
+          12,
+          13
+        ],
+        "raw_splits": 2342,
+        "first_pass_splits": 1442,
+        "replay_splits": 1111,
+        "replay_depth": 60,
+        "pairs_lost_if_omitted": [
+          [
+            12,
+            13
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 16385,
+        "machines": [
+          0,
+          14
+        ],
+        "raw_splits": 29,
+        "first_pass_splits": 24,
+        "replay_splits": 24,
+        "replay_depth": 11,
+        "pairs_lost_if_omitted": [
+          [
+            0,
+            14
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 16400,
+        "machines": [
+          4,
+          14
+        ],
+        "raw_splits": 23,
+        "first_pass_splits": 19,
+        "replay_splits": 19,
+        "replay_depth": 8,
+        "pairs_lost_if_omitted": [
+          [
+            4,
+            14
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 16416,
+        "machines": [
+          5,
+          14
+        ],
+        "raw_splits": 582,
+        "first_pass_splits": 388,
+        "replay_splits": 388,
+        "replay_depth": 53,
+        "pairs_lost_if_omitted": [
+          [
+            5,
+            14
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 16512,
+        "machines": [
+          7,
+          14
+        ],
+        "raw_splits": 258,
+        "first_pass_splits": 102,
+        "replay_splits": 102,
+        "replay_depth": 30,
+        "pairs_lost_if_omitted": [
+          [
+            7,
+            14
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 16640,
+        "machines": [
+          8,
+          14
+        ],
+        "raw_splits": 419,
+        "first_pass_splits": 281,
+        "replay_splits": 281,
+        "replay_depth": 19,
+        "pairs_lost_if_omitted": [
+          [
+            8,
+            14
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 16896,
+        "machines": [
+          9,
+          14
+        ],
+        "raw_splits": 81,
+        "first_pass_splits": 51,
+        "replay_splits": 51,
+        "replay_depth": 16,
+        "pairs_lost_if_omitted": [
+          [
+            9,
+            14
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 17408,
+        "machines": [
+          10,
+          14
+        ],
+        "raw_splits": 56,
+        "first_pass_splits": 46,
+        "replay_splits": 46,
+        "replay_depth": 20,
+        "pairs_lost_if_omitted": [
+          [
+            10,
+            14
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 18432,
+        "machines": [
+          11,
+          14
+        ],
+        "raw_splits": 129,
+        "first_pass_splits": 72,
+        "replay_splits": 72,
+        "replay_depth": 17,
+        "pairs_lost_if_omitted": [
+          [
+            11,
+            14
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 20480,
+        "machines": [
+          12,
+          14
+        ],
+        "raw_splits": 2155,
+        "first_pass_splits": 1157,
+        "replay_splits": 990,
+        "replay_depth": 44,
+        "pairs_lost_if_omitted": [
+          [
+            12,
+            14
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 24576,
+        "machines": [
+          13,
+          14
+        ],
+        "raw_splits": 236,
+        "first_pass_splits": 213,
+        "replay_splits": 213,
+        "replay_depth": 57,
+        "pairs_lost_if_omitted": [
+          [
+            13,
+            14
+          ]
+        ]
+      },
+      {
+        "width": 0,
+        "mask": 8224,
+        "machines": [
+          5,
+          13
+        ],
+        "raw_splits": 7917,
+        "first_pass_splits": 5053,
+        "replay_splits": 4462,
+        "replay_depth": 201,
+        "pairs_lost_if_omitted": [
+          [
+            5,
+            13
+          ]
+        ]
+      }
+    ]
+  },
+  "input_sha256": {
+    "evaluation/field-research/ta32/ta32.txt": "2f51a55a21922c37c643aaa3a78fa4910782b77c46d7ff81818c2ac47d4f3732",
+    "evaluation/field-research/ta32/witness.json": "d054176be71e0d00f3ba4cd9d4ab3d91d0a133a8356bf446941625a2fcf37c84",
+    "evaluation/frontiers/scheduling/plateau.py": "24a5c468f6b2f3d463ec5b7f10d4ee07fd961564e059de3fb8c842fde77850a9",
+    "evaluation/frontiers/scheduling/review/bounds.cpp": "50841d85fddaf540efffeff177bc169450e54bccd2fde5dd9a0a12e2c6a69664",
+    "evaluation/frontiers/scheduling/check.cpp": "f0de1892243d280a018a6904828d347f9025ba41a30e8f8b319bf1b423430f89",
+    "evaluation/frontiers/scheduling/replay.py": "03f01ffeb5f683381862065ce05aa32db24084e60c1dc1ef1ace7a572e827f08",
+    "evaluation/frontiers/scheduling/certificate.txt": "78876c4af5e94cc321d6b04629505e49319d3c6d21ede065731475071a864a04",
+    "evaluation/frontiers/scheduling/profile.json": "b893c0c7d64806c6bdc87c59a0ab28d3317ab6166841e43b4a5284f482b4d705",
+    "evaluation/frontiers/continuations/results/E1/paper-01/evidence/trees.txt": "e2cb3f3460aa5052cc85b54b9d88b68cc741fa544c71c649b721cde887d80dba"
+  },
+  "regeneration": {
+    "search_calls": 189644,
+    "simplification_calls": 171075,
+    "byte_identical": true
+  },
+  "full_replay": {
+    "command": "python3 -IBS verify.py --regenerate --prior --secondary",
+    "wall": 4468.58,
+    "child_CPU": 217.44,
+    "stages": {
+      "Build generator": {
+        "wall": 135.21,
+        "child_CPU": 5.06
+      },
+      "Search and simplification": {
+        "wall": 2410.99,
+        "child_CPU": 70.69
+      },
+      "Build original checker": {
+        "wall": 47.09,
+        "child_CPU": 3.27
+      },
+      "All frozen proofs": {
+        "wall": 496.93,
+        "child_CPU": 24.22
+      },
+      "Timed proofs": {
+        "wall": 12.77,
+        "child_CPU": 0.79
+      },
+      "Supplemental proofs": {
+        "wall": 1164.42,
+        "child_CPU": 86.56
+      },
+      "Rank-based checker including build and controls": {
+        "wall": 190.54,
+        "child_CPU": 26.8
+      }
+    },
+    "description": "Historical run of the original driver. The rank-based checker ran on the supplemental roots only. The current driver also checks the frozen roots and, with --prior, the timed roots in rank-based mode.",
+    "historical_driver_sha256": "32c75b169ade2ee0e6d79a1cddfa0617793fd919f97f3c8857267c180a29a75f",
+    "transcript_sha256": "8c500c02fd209f33975255004131b80e92df773da4e9d082ed7ff3f849e8a404"
+  },
+  "metered_commands": {
+    "description": "Cumulative child CPU and elapsed seconds in metered commands, including discovery, builds and replay. Bootstrap, interactive checks and editing outside the meter are omitted. Unsuccessful commands are included.",
+    "unsuccessful_commands": 1,
+    "count": 81,
+    "child_CPU": 699.297,
+    "wall": 15622.316,
+    "budget_log_sha256": "f93bb4c5eec96e0f76635faf3fcff21e8e49a257076c3a01458cf015ef90138f",
+    "failed_attempt_and_retry": [
+      {
+        "argv": [
+          "python3",
+          "-BS",
+          "audit.py",
+          "compact7.trees",
+          "exp6.txt"
+        ],
+        "cpu": 2.694595,
+        "elapsed": 44.990968374999284,
+        "status": 1
+      },
+      {
+        "argv": [
+          "python3",
+          "-BS",
+          "audit.py",
+          "compact7.trees",
+          "exp6.txt"
+        ],
+        "cpu": 2.7340269999999998,
+        "elapsed": 51.17432050000025,
+        "status": 0
+      }
+    ]
+  }
+}

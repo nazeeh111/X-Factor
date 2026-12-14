@@ -28,7 +28,9 @@ jobs:
           python3 -B -S evaluation/replication/tables.py "$RUNNER_TEMP/v2-rows.json" --target record --check evaluation/confirmation/results.md
           python3 -B -S evaluation/confirmation/replay.py --solvers
       - name: Test the publication-transfer desk on invented inputs
-        run: python3 -B -S evaluation/paper-transfer/controls.py
+        run: |
+          python3 -B -S evaluation/paper-transfer/controls.py
+          python3 -B -S evaluation/paper-transfer/status.py --test
       - name: Recheck the one-step submission controls
         run: |
           python3 -B -S evaluation/record-cost/score.py
@@ -68,6 +70,17 @@ jobs:
           python3 -B -S "$S/native_scores.py" --check "$RUNNER_TEMP/native"
           python3 -B -S evaluation/retest/recall.py
           python3 -B -S "$S/ablate.py" --measure "$RUNNER_TEMP/ablate" --rounds 1 --check
+  scheduling:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Check all frozen, timed and supplemental Ta32 proofs at both horizons
+        run: |
+          (cd evaluation/frontiers/ta32 && sha256sum -c SHA256SUMS)
+          python3 -IBS evaluation/frontiers/ta32/verify.py --prior --secondary
+      - name: Test the inversion bound and the original schedule
+        run: python3 -IBS evaluation/frontiers/inversions/replay.py --sanitize
   cube223:
     runs-on: ubuntu-24.04
     timeout-minutes: 32

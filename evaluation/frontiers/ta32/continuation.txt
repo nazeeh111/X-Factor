@@ -1,0 +1,166 @@
+peel product+task+larger 3 4400 796
+peel product+archive+larger 6 420 2
+peel product+task+larger 3 350 36
+peel product+archive+task+reverse 6 4500 832
+peel product+task+larger 3 4400 1494
+peel product+task+reverse 4 1800 8
+direct 445 427
+direct 282 288
+direct 91 94
+direct 35 49
+direct 422 427
+direct 194 195
+direct 117 94
+direct 379 364
+direct 219 224
+direct 38 43
+direct 372 364
+direct 90 98
+direct 101 94
+direct 110 94
+direct 383 366
+direct 145 138
+direct 364 381
+direct 240 253
+direct 253 246
+direct 210 218
+direct 26 24
+direct 369 381
+direct 54 48
+direct 224 211
+direct 124 138
+direct 428 423
+direct 24 4
+direct 136 124
+direct 49 32
+close 136 127 product 3 180 8
+close 344 342 product 3 180 3
+close 340 359 product 3 180 2
+close 180 209 product 3 180 2
+close 145 131 product 3 180 25
+close 264 255 product 3 180 12
+direct 346 359
+close 100 107 product+archive+task 3 380 2
+close 263 255 product+archive+task 3 380 16
+close 37 36 product+archive+task 3 380 19
+direct 440 441
+direct 440 426
+close 338 336 product 9 650 2
+close 35 43 product 9 650 50
+close 124 127 product 9 650 34
+close 425 441 product 9 650 1
+close 99 94 product+task 10 1800 10
+close 278 270 product+task 10 1800 12
+close 369 364 product+archive 6 2600 38
+close 94 116 product+archive 6 2600 59
+close 50 37 product+archive 6 2600 175
+peel product+task+reverse 6 9000 1362
+peel product+archive+task+reverse 6 4800 896
+direct 259 261
+direct 106 98
+direct 292 288
+direct 29 24
+direct 112 98
+direct 100 118
+direct 88 84
+close 355 334 product 3 195 9
+close 4 12 product 3 195 3
+close 77 64 product 3 195 29
+close 4 1 product 3 195 7
+close 269 257 product 3 195 7
+direct 307 315
+close 133 135 product 3 195 8
+close 71 84 product 3 195 5
+close 121 135 product 3 195 4
+close 354 334 product 3 195 15
+direct 421 435
+direct 341 345
+close 131 135 product 3 195 42
+close 87 64 product 3 195 3
+close 355 333 product 3 195 36
+close 117 97 product 3 195 2
+direct 27 4
+direct 115 91
+direct 353 336
+close 50 32 product+archive+task 4 400 48
+close 195 209 product+archive+task 4 400 19
+close 17 28 product+archive+task 4 400 14
+close 117 91 product+archive+task 4 400 3
+close 1 12 product+archive+task 4 400 7
+close 5 4 product+archive+task 4 400 12
+close 107 97 product+archive 6 720 62
+close 370 364 product+archive 6 720 20
+close 355 336 product+archive 6 720 15
+close 299 294 product+archive 6 720 6
+close 19 12 product+compatible 6 1300 89
+close 107 91 product 15 2100 92
+close 128 130 product+archive+task 6 3400 119
+close 295 274 product+archive+task 6 3400 153
+close 295 273 product+archive+task 6 3400 88
+close 64 84 product+archive+task 6 3400 1
+close 295 296 product+archive+task 6 3400 140
+peel product+archive+task+reverse 6 4900 598
+peel product+archive+task+reverse 6 1500 226
+peel product+archive+task+reverse 6 4900 466
+peel product+task+reverse 6 9200 1542
+peel product+task+reverse 6 9200 1702
+direct 54 56
+direct 354 356
+direct 77 88
+direct 87 88
+direct 144 131
+direct 242 252
+direct 72 71
+direct 351 334
+close 355 348 product+archive 3 300 1
+close 1 11 product+archive 3 300 1
+close 355 337 product+archive 3 300 5
+close 312 324 product+archive 3 300 36
+close 193 197 product+archive 3 300 1
+close 255 269 product+archive 3 300 7
+close 114 99 product+archive 3 300 12
+close 192 204 product+archive 3 300 46
+close 354 348 product+archive 3 300 5
+direct 182 197
+close 385 365 product+archive 3 300 39
+close 264 241 product+archive 3 300 18
+close 322 320 product+archive 3 300 11
+close 260 248 product+archive 3 300 1
+close 354 336 product+archive 3 300 2
+direct 17 24
+close 424 440 product+archive 3 300 12
+close 144 133 product+archive 3 300 4
+direct 27 28
+direct 57 54
+direct 95 91
+direct 197 201
+direct 351 336
+close 145 133 product+archive+task 6 650 4
+close 117 107 product+archive+task 6 650 10
+close 242 264 product+archive+task 6 650 1
+close 445 426 product+archive+task 6 650 20
+close 115 107 product+archive+task 6 650 6
+close 248 258 product+archive+task 6 650 7
+close 78 88 product+archive+task 6 650 19
+close 24 6 product+archive+task 6 650 3
+close 103 114 product+archive+task 6 650 2
+direct 27 24
+direct 28 6
+direct 117 118
+direct 115 118
+close 113 114 product 12 1250 10
+close 324 328 product 12 1250 8
+close 207 199 product 12 1250 26
+close 448 444 product 12 1250 31
+close 116 104 product 12 1250 52
+close 251 248 product 12 1250 30
+close 205 208 product+archive 6 2200 4
+close 294 289 product+archive 6 2200 77
+close 25 29 product+archive 6 2200 192
+close 444 420 product+archive 6 2200 1
+close 54 41 product+archive 6 2200 140
+close 354 337 product+task 5 2800 20
+close 43 54 product+task 5 2800 5
+close 68 62 product+task 5 2800 70
+close 85 80 product+task 5 2800 52
+finish product+archive+task+reverse 6 11600 533
