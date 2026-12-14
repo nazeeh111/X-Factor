@@ -14,7 +14,7 @@ The [open continuations](continuations/README.md) start from these findings. The
 
 The [supplemental Ta32 proofs](ta32/README.md) now exclude all 105 pairs of unchanged machine orders. A strict improvement must change at least 14 orders and reverse at least 26 pairs. Two [inversion calculations](inversions/README.md) exclude totals of 26 and 27, raising the lower bound to **28**. The original table above gives the starting results for the timed investigations.
 
-A later [attachment calculation for 112 vertices](cube221/README.md) supports a **candidate ceiling of 221 edges**. It tests whether a dense 8-dimensional layer can be completed on the other side of the cut. One implementation has covered both size cases. A fully independent check of this step is still open.
+Two programs now support a **ceiling of 221 edges**. The first [attachment calculation](cube221/README.md) rules out completing a dense 112-vertex layer to a prefix of length 222. A [separate implementation](cube221/review/REVIEW.md) bounds the opposite layer by 108 vertices where the prefix needs 111. The checks share the original reduction and some lower-dimensional code.
 
 An additional [111-vertex search](cube220/README.md) treats two equal layers. An induced prefix of 221 edges would place 111 vertices on each side of the chosen cut, and one layer would have at most one endpoint. The new calculation ruled out that possibility. Its zero count for a weaker exterior test cannot exclude a 220-edge prefix, where the larger layer may contain both endpoints. The candidate 220 ceiling uses the earlier finite exclusions. An independent full repetition of the 111-vertex step remains open.
 

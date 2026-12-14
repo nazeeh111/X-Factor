@@ -366,7 +366,7 @@ def main():
         work.mkdir()
         run(frontiers,prior,work,a.mode)
     else:
-        with tempfile.TemporaryDirectory(prefix='cube-review-',dir=Path.cwd()) as tmp:
+        with tempfile.TemporaryDirectory(prefix='cube-review-') as tmp:
             run(frontiers,prior,Path(tmp),a.mode)
 
 if __name__=='__main__':

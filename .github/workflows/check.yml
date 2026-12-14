@@ -154,6 +154,11 @@ jobs:
           (cd "$S/cube221" && sha256sum -c SHA256SUMS)
           python3 -IBS "$S/cube221/audit.py"
           python3 -IBS "$S/cube221/replay.py" controls
+          python3 -IBS "$S/cube221/review/replay.py" --mode recorded
+          python3 -IBS "$S/cube221/review/audit_tests.py"
+      - name: Check independent faces, screens and crossing labels
+        if: steps.scope.outputs.cube221 == 'controls'
+        run: python3 -IBS evaluation/frontiers/cube221/review/replay.py --mode controls
       - name: Check both 113-vertex implementations on short controls
         if: steps.scope.outputs.cube223 == 'controls'
         run: python3 -IBS evaluation/frontiers/cube223/replay.py controls
@@ -170,6 +175,18 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
       - name: Rebuild the 112-vertex attachment exclusion
         run: python3 -IBS evaluation/frontiers/cube221/replay.py ${{ matrix.section }}
+  cube221-independent:
+    needs: cube-review
+    if: needs.cube-review.outputs.cube221 != 'controls'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Rebuild both independent catalogues and check all 19 balanced intervals
+        run: |
+          S=evaluation/frontiers/cube221/review
+          python3 -IBS "$S/replay.py" --work "$RUNNER_TEMP/independent"
+          python3 -IBS "$S/compare.py" "$RUNNER_TEMP/independent"
   cube223:
     needs: cube-review
     if: needs.cube-review.outputs.cube223 != 'controls'
