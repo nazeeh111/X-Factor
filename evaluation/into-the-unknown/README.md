@@ -4,6 +4,28 @@
 
 This is an untimed investigation of [Into the Unknown, P3](https://github.com/prometheus-eval/into-the-unknown/blob/3c401e159f5151d2fe651b5bcdc4efe203c1f6b4/tasks/paper3/task_spec.md). There was no submission or official grading. The [original plan](proposal/code/framework_plan.md), [separating example](proposal/code/separation.md), [sensitivity grid](proposal/code/generalization.md), [symmetric rule](proposal/code/channel_rule.md) and [envelope prediction](proposal/code/envelopes.md) record when each question was posed and which pilots had already run.
 
+## Directing mass to the copy that needs it
+
+**The cost of an imposed symmetry can grow with the number of copies.** Suppose there are three local solves, one coefficient per row with squared magnitudes 13, 7 and 1, a common penalty of 1 and an inverse error allowance of 1/8. The least mass sent away from its own copy is obtained by transferring a fraction (6 − 8√(3/19))/13 of the first row to the third. Average this over the three rows to get the objective. The best rule using one common contrast sends **13/3 times as much**. This statement concerns mass assigned to the other copies, with the labels fixed. It places no bound on communication, rank, convergence or runtime.
+
+The [proof for any number of copies](proposal/directed.md) uses a supporting plane of the reciprocal sum. The [exact certificate](proposal/code/exact_directed.py) works over the rationals with √(3/19) and checks the bound on every vertex of the three-column allocation domain. A [second calculation](proposal/commuting.md) treats commuting row contributions as separate scalar transportation problems. The proofs and new numerical work follow the initial image runs. Grouped consensus and the convex optimization tools were already available. Priority on the allocation results remains open.
+
+### What happens on real coefficient maps?
+
+These calculations reuse the three envelope trajectories below. They solve the allocation problem again with the same actual coefficients at steps 1, 10, 50, 100 and 250. Each seed supplies 5,440 stored frequency bins including both image groups and DC. The unrestricted result gives a feasible loss and a lower bound derived from a positive semidefinite multiplier. The column bound uses only a small matrix inverse. It can be weak where cooperation between columns matters.
+
+| Seed | Unrestricted interval, mean | Column lower bound, mean | Best common contrast | Envelope | Bins requiring sharing |
+|---:|---:|---:|---:|---:|---:|
+| 345 | 0.00164228–0.00164244 | 0.0011765 | 0.005558 | 0.097939 | 131 |
+| 2217 | 0.00259078–0.00259093 | 0.0023340 | 0.006040 | 0.004988 | 128 |
+| 6102 | 0.00287633–0.00287652 | 0.0021658 | 0.005531 | 0.027119 | 160 |
+
+The identity was feasible for 15,901 of 16,320 bins. The directed rule used less mass than the common contrast on all 419 others and less than the envelope on 3,245 bins, at a 10⁻⁸ margin. The common contrast can need less sharing than the conservative envelope or more, since the envelope permits distinct columns. The mean directed interval over all bins is contained in [0.00236980, 0.00236996]. The largest numerical interval width for an individual bin was below 0.00000640. These intervals reflect numerical optimization error. They give no statistical confidence about another draw.
+
+The [witnesses](proposal/logs/directed/results/) contain the actual masses and multipliers. [A separate NumPy check](proposal/code/direct_verify.py) reconstructs the normalized response and the dual bound from [the Gram matrices](proposal/logs/directed/grams.npz). It re-estimates the optimal common contrast by scalar bisection. This is a floating-point check written as part of this investigation. A different implementation or reviewer could change the assessment. The directed fit took 1.96 process CPU seconds, versus 0.270 for the common contrast and 0.039 for the envelope, excluding extraction of the rows. Checking the directed result and recomputing the common contrast took a further 0.539 CPU seconds. The cheap lower bound took 0.023 CPU seconds within the check and was strictly positive on 385 bins. Reconstructing the original training inputs and trajectories took an additional 14.61 CPU seconds. Timing reflects one shared machine.
+
+The first solver pilot lost precision by subtracting nearly equal log determinants and failed during the two-row, five-filter block. The repaired line search works with relative eigenvalues. [Controls](proposal/code/check_directed.py) cover 1,200 synthetic matrices, their exchanges and 96 scalar, orthogonal and commuting examples. These controls overlap development data. The [later training design](proposal/fit.md) separates application of the method inside the iteration from these fixed-coefficient results.
+
 ## Two rows with unequal weights
 
 When each copy may retain a different fraction of its own row, the [two-row derivation](proposal/code/two_rows.md) gives the largest feasible pair coordinate by coordinate. This optimizes a local constraint on the mean inverse with fixed coefficients. The [proof and prediction](https://github.com/nazeeh111/X-Factor/blob/a795f64/evaluation/into-the-unknown/proposal/code/two_rows.md) preceded this implementation. The choice of question followed earlier experiments. It is a candidate contribution with open priority.
@@ -120,11 +142,13 @@ py="$work/.venv/bin/python"
 replay="$work/proposal/code/repeat.py"
 "$py" -B "$replay" --controls
 "$py" -B "$src/independent.py"
-"$py" -B "$replay" --envelopes
+"$py" -B "$replay" --directed
 "$py" -B "$replay" --pairs
 "$py" -B "$replay" --only panels/p-915-2-3-natural-scalar
 python3 -B "$src/verify.py" --replay "$work/proposal/logs"
 ```
+
+For the exact scalar example alone use `python3 -IBS "$src/exact_directed.py"`. For the saved numerical certificates, `"$py" -B "$src/direct_verify.py" "$src/../logs/directed"` needs NumPy only. The `--directed` option reruns the earlier envelope experiments before generating new Grams, solutions and certificates. Use `--envelopes` instead to skip the matrix optimization.
 
 The last comparison requires exact numerical agreement with the archived runs and controls found in the replay directory. It checks solver fingerprints and the reordered input digest. Timing and process memory may differ. Floating-point libraries can change hashes. Use `--list` to see other available cases. In a fresh destination `--all` runs every grid panel and the stress test, including the 100-step scalar rerun. It also repeats the seven trajectories for frequency-level checks. The [original aborted log](proposal/logs/channels-345/) retains four missing-key errors in channel statistics. Its corrected comparisons are under [groups](proposal/logs/groups/). The [interruption records](proposal/logs/interrupted/) preserve the incomplete seed 6102, the incomplete grid case and the larger stress test. Completed prefixes of the first two matched on rerun. Only the summary, including the array hashes, survived for the interrupted scalar reference.
 

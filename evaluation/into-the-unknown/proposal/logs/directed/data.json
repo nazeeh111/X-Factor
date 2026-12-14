@@ -1,0 +1,329 @@
+[
+  {
+    "coefficient": "70ae7ee799e475308bbb4ec6ab3bc6b4c20eb0de7969f68336669a1573d79b5c",
+    "cpu_s": 4.8811599999999995,
+    "dictionary": "7f8776ecc6347dca1b8282ad3c34243b595c77db41d9418c804adc958b8bf679",
+    "probes": [
+      {
+        "code": "80114c057c47494679f6d5b814fbe4a536f08e6eb86fede0df8a5a8fd728770f",
+        "gram": "a79e2b3c23c56a395dad14f3df48cfda7c293bb7a586371da90a99575f40d2be",
+        "group": [
+          0,
+          2,
+          4
+        ],
+        "step": 1
+      },
+      {
+        "code": "d748144622039627a4a0a967c1d0f522d220d55f28319f3b8897d76d84e20fab",
+        "gram": "31b84edf72870f9f170d6937c2b5565a4a3ec03a659ec0c392a295a8e80b19c6",
+        "group": [
+          1,
+          3,
+          5
+        ],
+        "step": 1
+      },
+      {
+        "code": "8228ec50ac7d98fd3a5f9fa0ad0c7b4b00e94663bea766c9c59d384a1f92263b",
+        "gram": "6f5e4d984b84a1fc5058314c7d1f4a8282df99b6d4751d4afbb1c7431e56df1c",
+        "group": [
+          0,
+          2,
+          4
+        ],
+        "step": 10
+      },
+      {
+        "code": "d1fdfa612ea06a1d89bcc12449cabbf62f39997a26b45c9ab084865aa54361f3",
+        "gram": "1a0bc10082a78fb68bcb39414f54eb230ddd87d8eb43d0326d3249173dd98b39",
+        "group": [
+          1,
+          3,
+          5
+        ],
+        "step": 10
+      },
+      {
+        "code": "21f40498c46e67b6ce1dcdadb67e4f6b91f5063918533e03b012f38ddac68208",
+        "gram": "7b88d548812b154d58c85d095d649cb87599be3607bdb2e192569a70660938e1",
+        "group": [
+          0,
+          2,
+          4
+        ],
+        "step": 50
+      },
+      {
+        "code": "f6828cead61fb3cb381962d4d92bc19fff218d64818d61f3a7407f3ebe96ade6",
+        "gram": "3d1ef63be7171bcc7f5d8d11d9e7d2089c204f78fdbe81022657ffe381d63c19",
+        "group": [
+          1,
+          3,
+          5
+        ],
+        "step": 50
+      },
+      {
+        "code": "93f9e65f1baf2cdfc91fe9c19efecf09f35e71ff5f5817c22321f8079df5739c",
+        "gram": "647d88f29f7bf5d2650bf4176200c58b3f54286abde88e0cbfd40c54cefe95f2",
+        "group": [
+          0,
+          2,
+          4
+        ],
+        "step": 100
+      },
+      {
+        "code": "31d3d6d884720c59fe9724e6e9720a1280cdfdbdf867d4c24559f4c40d1c5cf4",
+        "gram": "6e23bb343bee4f9482ce0114e7acb105a370f80ba96b8d0003e44a583b65d6d5",
+        "group": [
+          1,
+          3,
+          5
+        ],
+        "step": 100
+      },
+      {
+        "code": "8b6781201e7cf940da1e8a00bf437526b878934c916294813d16209110a309ee",
+        "gram": "631ff6f22d0cb8fa7e38634b18dbf477016ea2b797dd2a2862d6e10e66cbc0c4",
+        "group": [
+          0,
+          2,
+          4
+        ],
+        "step": 250
+      },
+      {
+        "code": "8a7e2bbfcf7efcdc54464f999db096658012be535a48404c5dda93a644adc8c4",
+        "gram": "f46c328dad74dbcc08c4a807b5c2560ab187d3097d148d789d84ef2d5adec0be",
+        "group": [
+          1,
+          3,
+          5
+        ],
+        "step": 250
+      }
+    ],
+    "run": "envelopes/channels-345",
+    "wall_s": 36.73798550000356
+  },
+  {
+    "coefficient": "c933a1d0bde49c508f882940dba56fa2d8ed59fad953efb58a9a7225cd27eaa8",
+    "cpu_s": 4.825919000000001,
+    "dictionary": "49499aa2b9bb2a6230ae108df5e66d165d378963cab889d998977661e1d8b97e",
+    "probes": [
+      {
+        "code": "6937bf82c7b41a247f05c991de59b737b47a13e72ea44197b2af60497a2cefe7",
+        "gram": "93b750cdaba989a539174cb4412e859a62f568a8d1ea1c5c8f1a257d5981404c",
+        "group": [
+          0,
+          2,
+          4
+        ],
+        "step": 1
+      },
+      {
+        "code": "aba7e984eba621bdf97127b3894a02237ee59d07d033d5f5f0e6350bdda55d16",
+        "gram": "93b750cdaba989a539174cb4412e859a62f568a8d1ea1c5c8f1a257d5981404c",
+        "group": [
+          1,
+          3,
+          5
+        ],
+        "step": 1
+      },
+      {
+        "code": "b97778e39ffc2d93fe3e40aa4199394fd2fcc74a57501963b8e5b8c7d46a9f9e",
+        "gram": "c5a9f41a528a1d3997f20164c7e0a03e85a4eb5a125c655b35549bca83df5b75",
+        "group": [
+          0,
+          2,
+          4
+        ],
+        "step": 10
+      },
+      {
+        "code": "25d00fb37e46cb3b2b433b4825a2df848edddc3d51fad696d56c16dd691f3f70",
+        "gram": "0d227615ff1fdc0a8730fc059ebded5f97651569474d837cab12856e56b55986",
+        "group": [
+          1,
+          3,
+          5
+        ],
+        "step": 10
+      },
+      {
+        "code": "8937401ac609a1f50f7eb3386c25b7cb096c651b8b98b0036206272f19f736fa",
+        "gram": "e8a5d80784f5cd2f3aa2b6485dcf137699b37ecace613d6eccf82eeab07f228e",
+        "group": [
+          0,
+          2,
+          4
+        ],
+        "step": 50
+      },
+      {
+        "code": "614deb56f62097b66300467fb7cd06b8291436458fe9696306c0372025e8a3a6",
+        "gram": "67bf5fc57071220869c4807404f7b1f98f98ed7b6b8e711b242456d50cd9ca71",
+        "group": [
+          1,
+          3,
+          5
+        ],
+        "step": 50
+      },
+      {
+        "code": "83ce669c009b108bf9c410f191a6d321e619b02ce0af8f161aa49ae2b9f8ef88",
+        "gram": "cd60ce7c1751e82822964bf49069db13896e3401885f0bd0e39f19af47e19add",
+        "group": [
+          0,
+          2,
+          4
+        ],
+        "step": 100
+      },
+      {
+        "code": "1a5043ab95a8c09d8ef95133cfb85e7a82d5998d7077c9c466ba7ece5ce334b1",
+        "gram": "59799d44d8348269cc216a620e0ba36f90745e3e49243c05492db4538433cd44",
+        "group": [
+          1,
+          3,
+          5
+        ],
+        "step": 100
+      },
+      {
+        "code": "19e81c9e2f79503a39c2eaa2009fde0d9bbd57f7b2c231e358548da46b58da4a",
+        "gram": "749a9ff7ff7d1d9e204734a9c1f7c0c3ee45b004c2610b144637a26686fdb7e2",
+        "group": [
+          0,
+          2,
+          4
+        ],
+        "step": 250
+      },
+      {
+        "code": "583b712a8ebbc786f16720dec8d117f34f4ebb445a2baefe6b9e6ed770504174",
+        "gram": "f3844eefe966bafe6367ee57c439894396aa6a80000c679481a2da0d8fa9b275",
+        "group": [
+          1,
+          3,
+          5
+        ],
+        "step": 250
+      }
+    ],
+    "run": "envelopes/channels-2217",
+    "wall_s": 40.77892804099247
+  },
+  {
+    "coefficient": "2158d66fef5509317d363dca512fe12c11db91413f4897cbf8de8c0583c8f0d5",
+    "cpu_s": 4.899194,
+    "dictionary": "55e34a0d2e4b05bcd153cf81225a8378e5478682fb19c949f4e6e641491288e1",
+    "probes": [
+      {
+        "code": "2b5a946fa4597aacfce257942f597ce62b654bbe6a7147aa8dab4b9964eb3774",
+        "gram": "b033ca7d5133be5439137efae7f70e3afb7a0040da91f5598d27e044e0e51440",
+        "group": [
+          0,
+          2,
+          4
+        ],
+        "step": 1
+      },
+      {
+        "code": "be8dd9413b06e9342a31ef1c898a410ac73d2bd1cb2a50aec1148b0f0edd50db",
+        "gram": "42efd324e28ac569883a0b9f6b164675e6c46435da29c7a440fd571696e9d565",
+        "group": [
+          1,
+          3,
+          5
+        ],
+        "step": 1
+      },
+      {
+        "code": "7ac727d7f08aeb5260409901d95be26523aed2e16fe347f67789d76d04c0d8d3",
+        "gram": "881560385d622e9c2419c0d848f57323b0dfa62d12c3ac68f916f7814ec4ede0",
+        "group": [
+          0,
+          2,
+          4
+        ],
+        "step": 10
+      },
+      {
+        "code": "7013f1ed8406dfd956990d5b372083a1b7b56a42f2edaa7e1176a8695f858e55",
+        "gram": "d5b3b2566546506b889fb40d424667d5cdb3d9cc4c2f2aa5e6e3357ccb088295",
+        "group": [
+          1,
+          3,
+          5
+        ],
+        "step": 10
+      },
+      {
+        "code": "2b6807a3934c80b193a571a39ccbee06cce5fb38d478c6416f085c7e9f6eca66",
+        "gram": "dbde8a476e765739f3ff13000caf897708a249531a4e6254fb95de458d4549bc",
+        "group": [
+          0,
+          2,
+          4
+        ],
+        "step": 50
+      },
+      {
+        "code": "d30f6aad1141457825d761207cd7b78a144a5e1507dee11241eed90ee2932b59",
+        "gram": "3cd9c9f3e4cf00ec314d12bfb962dfa4d94be7a6ce1e5d09aab22ab444132d90",
+        "group": [
+          1,
+          3,
+          5
+        ],
+        "step": 50
+      },
+      {
+        "code": "e2ab71440837430da1de2a335ab9f2e00d746fad72685707c326ea6b8144be47",
+        "gram": "71af0fcc440385b245d392f3f0361808162b54dc945b7bfa2680693c966ed56d",
+        "group": [
+          0,
+          2,
+          4
+        ],
+        "step": 100
+      },
+      {
+        "code": "326a454351aba515323d88731d72010999c38af901a40889ed535a1cef9c8894",
+        "gram": "8e45670db93bfcc73b1977c365c0f8eddc9c6c7f16e10a0cba59ddddbf252dd1",
+        "group": [
+          1,
+          3,
+          5
+        ],
+        "step": 100
+      },
+      {
+        "code": "affa65f7a2eea4215610ffe25b966c9bf17ac3b2bd406a9cef876e01ba7513c9",
+        "gram": "5743308f028d53e9ff83626ec67f3336661d3ee7dd1057a34c8c627b4c210120",
+        "group": [
+          0,
+          2,
+          4
+        ],
+        "step": 250
+      },
+      {
+        "code": "86deca57af01d1cfe96f38d6affdaa842a4de051e3ccbab503a342afe580ee37",
+        "gram": "ddd862d270b9f6bdf37f0448b67c214994878848d61ae165313b1fd3d90c17c0",
+        "group": [
+          1,
+          3,
+          5
+        ],
+        "step": 250
+      }
+    ],
+    "run": "envelopes/channels-6102",
+    "wall_s": 40.411549332988216
+  }
+]

@@ -13,6 +13,7 @@ from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import paired_report
+import direct_report
 from audit import (BASE, DEFAULT, PANEL, close, count, decode, input_check, line_check,
                    need, read, required, validate)
 
@@ -171,7 +172,8 @@ def check_rejections(data):
 def without_timing(value):
     if isinstance(value, dict):
         return {k:without_timing(v) for k,v in value.items()
-                if k not in {"cpu_s","wall_s","mean_cpu_s","mean_wall_s","peak_process_rss"}}
+                if k not in {"cpu_s","wall_s","mean_cpu_s","mean_wall_s","peak_process_rss","column_cpu_s",
+                             "retrain_cpu_s","verify_cpu_s"}}
     if isinstance(value, list):
         return [without_timing(v) for v in value]
     return value
@@ -194,6 +196,20 @@ def compare_replay(folder, data):
         need(without_timing(rows) == without_timing(paired_report.load_bins(DEFAULT/"bins.jsonl")),
              "Replay bin probes differ")
         controls_found.append("bins.jsonl")
+    if (folder/"directed").exists():
+        before,after = DEFAULT/"directed",folder/"directed"
+        direct_report.summarize(after,data)
+        for name in ("data.json","results/check.json","check_directed.json.gz"):
+            need(without_timing(read(before/name)) == without_timing(read(after/name)), "Different "+name)
+        for name in ("grams.npz","results/witness.npz"):
+            with ZipFile(before/name) as a, ZipFile(after/name) as b:
+                need(sorted(a.namelist()) == sorted(b.namelist()) and
+                     all(a.read(k) == b.read(k) for k in a.namelist()), "Different "+name)
+        def measurements(src):
+            lines = (src/"results/design.jsonl").read_bytes().splitlines()
+            return without_timing([json.loads(line) for line in lines])
+        need(measurements(before) == measurements(after), "Different directed optimum")
+        controls_found.append("directed")
     need(cases or controls_found, "No solver runs or controls to compare")
     for name, fresh in validate(folder,cases).items():
         saved = data[name]
@@ -286,6 +302,7 @@ def report(data):
     need(max(cyclic) < 1e-10, "Whole-channel cycle")
     return dict(archive=count(data), controls=controls(), invalid_cases_rejected=check_rejections(data),
                 two_row=paired_report.checks(data),
+                directed=direct_report.summarize(DEFAULT/"directed",data),
                 max_reference_error=max(reference),
                 max_cycle_error=max(cyclic), allocation=allocation(data), panels=panels(data))
 

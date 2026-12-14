@@ -83,17 +83,30 @@ def recompute(selected, complete):
     print(json.dumps(audit.count(data),indent=2),flush=True)
 
 
+def directed():
+    from check_directed import run
+    from direct_verify import verify
+    from experiment import log_json
+    folder=LOGS/"directed"
+    subprocess.run([sys.executable,"-B",CODE/"direct_data.py",folder],check=True)
+    subprocess.run([sys.executable,"-B",CODE/"direct_runs.py",folder,folder/"results"],check=True)
+    log_json(folder/"check_directed.json.gz",run())
+    output=folder/"results/check.json"
+    output.write_text(json.dumps(verify(folder),indent=2,allow_nan=False)+"\n")
+
+
 def main():
     cli=ArgumentParser(description=__doc__)
     group=cli.add_mutually_exclusive_group()
     group.add_argument("--all",action="store_true")
     group.add_argument("--pairs",action="store_true",help="Two-row experiments and row exchanges")
+    group.add_argument("--directed",action="store_true",help="Envelope runs and full matrix witnesses")
     group.add_argument("--envelopes",action="store_true",help="Three paired whole-channel runs and cyclic 6102")
     group.add_argument("--list",action="store_true")
     group.add_argument("--only",action="append")
     group.add_argument("--controls",action="store_true",help="Run dense and channel checks only")
     args=cli.parse_args()
-    if args.envelopes:
+    if args.envelopes or args.directed:
         args.only=["groups/channels-345","groups/channels-2217",
                    "envelopes/channels-345","envelopes/channels-2217","envelopes/cyclic-6102"]
     if args.pairs:
@@ -115,6 +128,8 @@ def main():
              ("check_envelope","check_envelope"), ("check_pair","check_pair")]
     if not args.controls:
         recompute(args.only,args.all)
+        if args.directed or args.all:
+            directed()
         if not args.only:
             helpers.append(("conditioning","conditioning"))
             if args.all:

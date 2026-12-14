@@ -1,0 +1,306 @@
+{
+  "rows": [
+    {
+      "index": 0,
+      "maximum_error": 1.3342587531712662e-12,
+      "minimum_gap": 0.0,
+      "maximum_gap": 0.0,
+      "mean_bound": 0.0,
+      "column_cpu_s": 0.0008089999999999486,
+      "positive": 0,
+      "maximum_slack": 0.0
+    },
+    {
+      "index": 1,
+      "maximum_error": 0.028373106815198525,
+      "minimum_gap": 0.0,
+      "maximum_gap": 0.0,
+      "mean_bound": 0.0,
+      "column_cpu_s": 0.0007940000000000169,
+      "positive": 0,
+      "maximum_slack": 0.0
+    },
+    {
+      "index": 2,
+      "maximum_error": 0.01729477623033411,
+      "minimum_gap": 0.0,
+      "maximum_gap": 0.0,
+      "mean_bound": 0.0,
+      "column_cpu_s": 0.0006960000000000299,
+      "positive": 0,
+      "maximum_slack": 0.0
+    },
+    {
+      "index": 3,
+      "maximum_error": 0.1249990219227496,
+      "minimum_gap": 0.0,
+      "maximum_gap": 6.216499831838973e-06,
+      "mean_bound": 0.0018261357195393812,
+      "column_cpu_s": 0.0006670000000000842,
+      "positive": 15,
+      "maximum_slack": 0.10834762347994538
+    },
+    {
+      "index": 4,
+      "maximum_error": 0.008741597452187605,
+      "minimum_gap": 0.0,
+      "maximum_gap": 0.0,
+      "mean_bound": 0.0,
+      "column_cpu_s": 0.0007230000000000292,
+      "positive": 0,
+      "maximum_slack": 0.0
+    },
+    {
+      "index": 5,
+      "maximum_error": 0.12499945073913787,
+      "minimum_gap": 0.0,
+      "maximum_gap": 6.322945101402966e-06,
+      "mean_bound": 0.0018459159612721782,
+      "column_cpu_s": 0.0005740000000000745,
+      "positive": 16,
+      "maximum_slack": 0.09789500116121552
+    },
+    {
+      "index": 6,
+      "maximum_error": 0.0057266012461224345,
+      "minimum_gap": 0.0,
+      "maximum_gap": 0.0,
+      "mean_bound": 0.0,
+      "column_cpu_s": 0.0006450000000000067,
+      "positive": 0,
+      "maximum_slack": 0.0
+    },
+    {
+      "index": 7,
+      "maximum_error": 0.12499945893992928,
+      "minimum_gap": 0.0,
+      "maximum_gap": 6.39525497948823e-06,
+      "mean_bound": 0.0027996012844155836,
+      "column_cpu_s": 0.0006760000000000099,
+      "positive": 30,
+      "maximum_slack": 0.09923381886267901
+    },
+    {
+      "index": 8,
+      "maximum_error": 0.008111204980010875,
+      "minimum_gap": 0.0,
+      "maximum_gap": 0.0,
+      "mean_bound": 0.0,
+      "column_cpu_s": 0.0006699999999999484,
+      "positive": 0,
+      "maximum_slack": 0.0
+    },
+    {
+      "index": 9,
+      "maximum_error": 0.12499958629923419,
+      "minimum_gap": 0.0,
+      "maximum_gap": 6.391433828693144e-06,
+      "mean_bound": 0.005293761802308058,
+      "column_cpu_s": 0.0009349999999999081,
+      "positive": 47,
+      "maximum_slack": 0.07212176700585204
+    },
+    {
+      "index": 10,
+      "maximum_error": 0.0,
+      "minimum_gap": 0.0,
+      "maximum_gap": 0.0,
+      "mean_bound": 0.0,
+      "column_cpu_s": 0.0006619999999999404,
+      "positive": 0,
+      "maximum_slack": 0.0
+    },
+    {
+      "index": 11,
+      "maximum_error": 0.0,
+      "minimum_gap": 0.0,
+      "maximum_gap": 0.0,
+      "mean_bound": 0.0,
+      "column_cpu_s": 0.0008310000000000262,
+      "positive": 0,
+      "maximum_slack": 0.0
+    },
+    {
+      "index": 12,
+      "maximum_error": 0.007549438974470891,
+      "minimum_gap": 0.0,
+      "maximum_gap": 0.0,
+      "mean_bound": 0.0,
+      "column_cpu_s": 0.0007740000000000524,
+      "positive": 0,
+      "maximum_slack": 0.0
+    },
+    {
+      "index": 13,
+      "maximum_error": 0.12499958545365561,
+      "minimum_gap": 0.0,
+      "maximum_gap": 6.015958026184265e-06,
+      "mean_bound": 0.004847090459079361,
+      "column_cpu_s": 0.0006530000000000147,
+      "positive": 17,
+      "maximum_slack": 0.032433738471709744
+    },
+    {
+      "index": 14,
+      "maximum_error": 0.017333877957919464,
+      "minimum_gap": 0.0,
+      "maximum_gap": 0.0,
+      "mean_bound": 0.0,
+      "column_cpu_s": 0.0008590000000000542,
+      "positive": 0,
+      "maximum_slack": 0.0
+    },
+    {
+      "index": 15,
+      "maximum_error": 0.12499959813867566,
+      "minimum_gap": 0.0,
+      "maximum_gap": 6.3733782478259116e-06,
+      "mean_bound": 0.003964211635999184,
+      "column_cpu_s": 0.0006399999999999739,
+      "positive": 23,
+      "maximum_slack": 0.04868360221350261
+    },
+    {
+      "index": 16,
+      "maximum_error": 0.008879524088326093,
+      "minimum_gap": 0.0,
+      "maximum_gap": 0.0,
+      "mean_bound": 0.0,
+      "column_cpu_s": 0.0010040000000000049,
+      "positive": 0,
+      "maximum_slack": 0.0
+    },
+    {
+      "index": 17,
+      "maximum_error": 0.1249995903325849,
+      "minimum_gap": 0.0,
+      "maximum_gap": 6.3928922687558724e-06,
+      "mean_bound": 0.006000765627096169,
+      "column_cpu_s": 0.0007139999999999924,
+      "positive": 36,
+      "maximum_slack": 0.0357118148784568
+    },
+    {
+      "index": 18,
+      "maximum_error": 0.005871160159359644,
+      "minimum_gap": 0.0,
+      "maximum_gap": 0.0,
+      "mean_bound": 0.0,
+      "column_cpu_s": 0.0007910000000000972,
+      "positive": 0,
+      "maximum_slack": 0.0
+    },
+    {
+      "index": 19,
+      "maximum_error": 0.12499961512770746,
+      "minimum_gap": 0.0,
+      "maximum_gap": 6.33347012378091e-06,
+      "mean_bound": 0.008527883103991205,
+      "column_cpu_s": 0.0008599999999999719,
+      "positive": 51,
+      "maximum_slack": 0.027414069070620828
+    },
+    {
+      "index": 20,
+      "maximum_error": 1.4273527184638368e-06,
+      "minimum_gap": 0.0,
+      "maximum_gap": 0.0,
+      "mean_bound": 0.0,
+      "column_cpu_s": 0.0007340000000000124,
+      "positive": 0,
+      "maximum_slack": 0.0
+    },
+    {
+      "index": 21,
+      "maximum_error": 3.774758283725532e-15,
+      "minimum_gap": 0.0,
+      "maximum_gap": 0.0,
+      "mean_bound": 0.0,
+      "column_cpu_s": 0.0008089999999999486,
+      "positive": 0,
+      "maximum_slack": 0.0
+    },
+    {
+      "index": 22,
+      "maximum_error": 0.12499978670214407,
+      "minimum_gap": 0.0,
+      "maximum_gap": 6.275935933962307e-06,
+      "mean_bound": 0.0029046048047910683,
+      "column_cpu_s": 0.0006850000000000467,
+      "positive": 16,
+      "maximum_slack": 0.12956562630625768
+    },
+    {
+      "index": 23,
+      "maximum_error": 0.010483570906338967,
+      "minimum_gap": 0.0,
+      "maximum_gap": 0.0,
+      "mean_bound": 0.0,
+      "column_cpu_s": 0.0006869999999999932,
+      "positive": 0,
+      "maximum_slack": 0.0
+    },
+    {
+      "index": 24,
+      "maximum_error": 0.12499971314633489,
+      "minimum_gap": 0.0,
+      "maximum_gap": 6.361542369255277e-06,
+      "mean_bound": 0.003849606981028081,
+      "column_cpu_s": 0.0007059999999999844,
+      "positive": 15,
+      "maximum_slack": 0.12005487218463422
+    },
+    {
+      "index": 25,
+      "maximum_error": 0.007973106468928324,
+      "minimum_gap": 0.0,
+      "maximum_gap": 0.0,
+      "mean_bound": 0.0,
+      "column_cpu_s": 0.0006669999999999732,
+      "positive": 0,
+      "maximum_slack": 0.0
+    },
+    {
+      "index": 26,
+      "maximum_error": 0.12499973460572966,
+      "minimum_gap": 0.0,
+      "maximum_gap": 6.397997270119024e-06,
+      "mean_bound": 0.00581798445656035,
+      "column_cpu_s": 0.0007909999999999862,
+      "positive": 44,
+      "maximum_slack": 0.10323217986292584
+    },
+    {
+      "index": 27,
+      "maximum_error": 0.005443788309123811,
+      "minimum_gap": 0.0,
+      "maximum_gap": 0.0,
+      "mean_bound": 0.0,
+      "column_cpu_s": 0.0010019999999999474,
+      "positive": 0,
+      "maximum_slack": 0.0
+    },
+    {
+      "index": 28,
+      "maximum_error": 0.12499970192901921,
+      "minimum_gap": 0.0,
+      "maximum_gap": 6.3967614198441516e-06,
+      "mean_bound": 0.00908612789113636,
+      "column_cpu_s": 0.0007750000000000812,
+      "positive": 75,
+      "maximum_slack": 0.09175813817923
+    },
+    {
+      "index": 29,
+      "maximum_error": 0.007039333996680524,
+      "minimum_gap": 0.0,
+      "maximum_gap": 0.0,
+      "mean_bound": 0.0,
+      "column_cpu_s": 0.0007169999999999677,
+      "positive": 0,
+      "maximum_slack": 0.0
+    }
+  ],
+  "cpu_s": 0.5391250000000001,
+  "wall_s": 2.9222768750041723
+}
