@@ -2,6 +2,8 @@
 
 **Incomplete and sealed.** At the 14 December 2026 recovery check, eight of the 36 registered slots had closing receipts. The eighth had opened before interruption. The original controller recovered it from its last durable observation, charged the full 900 seconds and admitted no further files. Slot nine was staged but unopened. The remaining 27 had no desk. No numerical grade, winner or cost per success is available.
 
+A [new matched series](continuation.md) was specified before any results were opened. It retains every closed observation separately.
+
 The [registered comparison](protocol.md) uses the original host’s GPT-6 setting with default reasoning. The resumed session has a different explicit effort setting and no verified match for the original execution profile. Keep the paused cohort separate from any new experiment. A later matched resumption must use the pinned versions and schedule, including all failed attempts. Do not start a replacement for an opened desk.
 
 ## Inspect a stopped campaign
