@@ -29,6 +29,11 @@ DIAGNOSTIC_GENERIC = FUNCTION_WORDS | set("failed failure rejected invalid error
                                           "investigate evaluate analyze compute classify understand".split())
 
 
+SMALL_COUNTS = {name: str(n) for n, name in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
+    "fifteen sixteen seventeen eighteen nineteen twenty".split())}
+
+
 def focus_terms(text):
     """Keep short labels and neighbours, dropping common English question words."""
     words = [word for word in WORD.findall(re.sub(r"['’]s\b", "", text.casefold()))
@@ -37,18 +42,18 @@ def focus_terms(text):
     # distinguishes it from the same integer elsewhere in an objective.
     words = [word[:-1] if len(word) > 4 and word.isalpha() and word.endswith("s")
              and not word.endswith(("ss","us","is")) else word for word in words]
+    words = [SMALL_COUNTS.get(w, w) for w in words]
     return set(words), set(zip(words, words[1:]))
 
 
 def dimensions(text):
     """Distinguish explicit counts in 'three-axis' or '9-dimensional' descriptions."""
     tags = {}
-    names = "zero one two three four five six seven eight nine ten eleven twelve".split()
-    for value, unit in re.findall(r"\b(\w+)-(\w+)\b", text.casefold()):
-        if value in names:
-            value = str(names.index(value))
-        if value.isdecimal():
-            tags.setdefault(unit, set()).add(value)
+    for previous, value, unit in re.findall(r"\b(?:(\w+)-\s+(?:and|or)\s+)?(\w+)-(\w+)\b", text.casefold()):
+        for count in (previous, value):
+            count = SMALL_COUNTS.get(count, count)
+            if count.isdecimal():
+                tags.setdefault(unit, set()).add(count)
     return tags
 
 
@@ -182,7 +187,8 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
     ask = (objective + " " + note_text).casefold()
     compare = re.search(r"\b(compare|both|versus|vs|all (?:two|three)|together)\b", ask)
     tags = dimensions(objective)
-    failures = re.search(r"\b(fail\w*|reject\w*|withdr\w*|lost|why|wrong|violat\w*|recheck)\b", ask)
+    failures = re.search(r"\b(fail\w*|reject\w*|withdr\w*|lost|why|wrong|violat\w*|recheck|"
+                         r"discrepanc\w*|inconsistent|breakdown|break down)\b", ask)
     # Retain only query terms shared with a withdrawn statement, never the answer.
     retired_relevance = {}
     group_match = {}
@@ -263,7 +269,11 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
                     note_match = note_terms & finding_terms
                     ordinary = len(shared - DIAGNOSTIC_GENERIC) >= 2
                     anchored = len(shared_objective - DIAGNOSTIC_GENERIC) >= 2
-                    if ((not query & anchors and not (anchored and len(note_match) >= 2))
+                    # A named count can disambiguate a failed calculation whose
+                    # description repeats its entire subject. Keep the receipt check.
+                    labelled = (failures and anchored and ordinary
+                                and any(w.isdecimal() for w, _ in pairs & focus_terms(finding)[1]))
+                    if ((not labelled and not query & anchors and not (anchored and len(note_match) >= 2))
                             or (not ordinary and len(note_match) < 2)):
                         continue
                     try:
@@ -354,34 +364,25 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
         except (KeyError, TypeError, AttributeError):
             continue
 
-    # Measure selectivity over eligible statements, never over filenames or
-    # unshared candidates. A premise can qualify a result without being it.
-    details = {}
-    frequency = Counter()
-    for path, matches, anchored in candidates:
+    # Measure selectivity over eligible statements, never paths or private material.
+    details, frequency = {}, Counter()
+    for path, matches, _ in candidates:
+        subject = focus_terms(matches[0][1]["objective"])[0]
         for _, lead in matches:
             direct, adjacent = focus_terms(lead["prior_claim"])
             assumptions = lead["evidence"].get("assumptions")
             premise, linked = (focus_terms(json.dumps(assumptions, ensure_ascii=False))
                                if assumptions else (set(), set()))
             retired, joined = retired_relevance.get(locator(lead), (set(), set()))
-            details[locator(lead)] = direct, adjacent, premise, linked, retired, joined
-            frequency.update(direct | premise | retired)
+            details[locator(lead)] = subject, direct, adjacent, premise, linked, retired, joined
+            frequency.update(subject | direct | premise | retired)
+
+    weights = {word: log1p(len(details) / count) for word, count in frequency.items()}
 
     def value(words):
-        return sum(log1p(len(details) / frequency[w]) for w in sorted(words))
-
-    def include_context_match(leads):
-        if not focused:
-            return leads
-        _, best = focused
-        if best in leads or different_size(best):
-            return leads
-        # Reserve at most one slot for a note. Keep the strongest original leads.
-        return [*leads[:2], dict(best, context_note=context_note[0])]
+        return sum(weights[w] for w in sorted(words))
 
     def different_size(lead):
-        # A bare number might be the answer. Only check explicit count-unit pairs.
         if not tags:
             return False
         stated = dimensions(lead["objective"] + " " + lead["prior_claim"])
@@ -389,45 +390,42 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
 
     ranked = []
     for path, matches, anchored in candidates:
-        goal = matches[0][1]["objective"]
-        subject = focus_terms(goal)[0]
+        subject = details[locator(matches[0][1])][0]
         covered = set(subject)
-        # A comparison can need separate records from the same run.
         if compare:
             for _, row in matches:
                 if not row.get("kind"):
-                    covered |= details[locator(row)][0]
+                    covered.update(details[locator(row)][1])
         scored = []
         for _, lead in matches:
-            direct, adjacent, premise, linked, retired, joined = details[locator(lead)]
+            key = locator(lead)
+            _, direct, adjacent, premise, linked, retired, joined = details[key]
             observed = focus & (direct | covered | premise | retired)
             if different_size(lead):
                 continue
-            overlap = note & (direct | premise) if anchored and "scope" not in lead else set()
-            # On a long question, a place name alone is poor evidence. Keep
-            # lower coverage for comparisons involving multiple subjects.
-            # A distinctive phrase from a check can transfer even between
-            # differently named experiments. Repeated title words cannot.
-            if (len(focus) >= 6 and len(observed)*2 < len(focus) and len(overlap) < 2
-                    and (not compare or len(observed) < len(focus)/3)
-                    and not any(a not in subject and b not in subject for a, b in pairs & adjacent)):
+            # A note may distinguish close variants once the question anchors the topic.
+            overlap = note & (direct | premise) if (anchored or len(observed) >= 2) and "scope" not in lead else set()
+            phrases = pairs & adjacent
+            if (len(focus) >= 6 and len(observed) * (3 if compare else 2) < len(focus) and not overlap
+                    and not any(a not in subject and b not in subject for a, b in phrases)):
                 continue
-            local = max(value(focus & direct) + 2*len(pairs & adjacent),
-                        value(retired) + 2*len(joined))
-            order = local + 0.75 * (value((focus - direct) & premise) + 2*len((pairs - adjacent) & linked))
-            order += 0.25 * len(focus & subject)
-            if locator(lead) in group_match:
+            # Value a number in its local context more than a loose number in an answer.
+            local = max(value(focus & direct) + 2 * (len(phrases) + sum(a.isdecimal() for a, _ in phrases)),
+                        value(retired) + 2 * len(joined))
+            order = local + .75 * (value((focus - direct) & premise) + 2 * len((pairs - adjacent) & linked)
+                                    + value(focus & subject))
+            if key in group_match:
                 order += 4
             elif lead.get("affected_attempts"):
                 order += 2
             if overlap:
-                order += 2*value(overlap & direct) + value(overlap - direct) + 4*len(note_pairs & adjacent)
+                order += 2 * value(overlap & direct) + value(overlap - direct) + 4 * len(note_pairs & adjacent)
             if (failures and "kind" not in lead) or (not failures and lead.get("kind") == "candidate_diagnostic"):
-                order *= 0.5
+                order *= .5
             order /= 1 + len(direct) / 20 + len(premise) / 80
-            key = (order, bool(lead.get("affected_attempts")), local,
-                   lead["evidence"]["historical_status"] in SUPPORTED, lead["attempt"])
-            scored.append((key, lead, focus & premise, overlap))
+            rank = (order, bool(lead.get("affected_attempts")), local,
+                    lead["evidence"]["historical_status"] in SUPPORTED, lead["attempt"])
+            scored.append((rank, lead, focus & premise, overlap))
         if not scored:
             continue
         key, best, primary, overlap = max(scored, key=lambda row: row[0])
@@ -449,7 +447,9 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
             different = bool(primary - words and words - primary)
             if other is warning:
                 ranked.append(((key[0]*0.85, *score[1:]), str(path), other, []))
-            elif other is not best and (different or (compare and score[0] >= key[0]/3)):
+            elif other is not best and (different or (
+                    other["attempt"] != best["attempt"] and score[0] > 0
+                    and score[0] >= key[0] * (1/3 if compare else .8))):
                 ranked.append(((score[0]*0.85, *score[1:]), str(path), other, []))
 
     def evidence_order(row):
@@ -466,12 +466,14 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
             distinct.add(key)
             leads.append(lead)
         if len(leads) == 3:
-            return include_context_match(leads)
+            break
 
     # Fill spare slots with distinct premises for the same finding or a supplementary check.
     seen = {claim_scope(lead) for lead in leads}
     companions = []
     for _, path, lead, matches in ranked:
+        if len(leads) == 3:
+            break
         if lead not in leads or lead["evidence"]["historical_status"] not in SUPPORTED:
             continue
         winner_scope = claim_scope(lead)
@@ -491,4 +493,9 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
             leads.append(other)
             if len(leads) == 3:
                 break
-    return include_context_match(leads)
+    if focused:
+        _, best = focused
+        if best not in leads and not different_size(best):
+            # Reserve one slot for a scoped diagnostic from the latest note.
+            return [*leads[:2], dict(best, context_note=context_note[0])]
+    return leads
