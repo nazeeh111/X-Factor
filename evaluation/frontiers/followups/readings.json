@@ -1,0 +1,26 @@
+{
+  "engineering": {
+    "alternate": "e60718816cb11eb3093af8aa5b78ef24b4a0c346173528584b1a775c1f8f0502",
+    "challenge": "8957fc6863c79122fa001a86a2fe1cea0f5355ed15c826b9a7d25bcfc71d1264",
+    "evidence": "cab7a9a2dc0736b86f79024b80250ab3b38a7a3f38abb5e198aa4983d3f16ddc",
+    "grades": "d653de754f3794e136dad712d2b61e59725fe7e4615dc02df537891ab7ab3b38",
+    "packet": "d63252124e4517738c20e4e858eac5907a5db6c3068a4e5ae53c7528a6d0125b",
+    "primary": "4ec902c03badf0b809528ca15ae9452edf2e381c429d68e720d051628225efbc"
+  },
+  "math": {
+    "alternate": "d059405d11269d78ff1cd670470cb16e4bb1e5b553c4fbbf78bcf23cf7f6bbee",
+    "challenge": "a0546f2ff4250a3f46f5bb5c1543f92aaaade0fc88282efa46515968c4890b4e",
+    "evidence": "475b4f0a7fa1816147f9ed4946cb3b18120d40fb4b68bd4ef4a0376e494f1297",
+    "grades": "641d003e91cdccb86edf75cd38ec3d7a994555c8bff242a7e935e3a8fe6f8e87",
+    "packet": "11dd79ede6bfbbbf5b1083915b26df575be0b300023ad89ca66eb6566be5e37c",
+    "primary": "8569c86b8b8247d17b30411b296f182c4567d562dd546c4df79afe0fb97519e9"
+  },
+  "physics": {
+    "alternate": "ee3848b70233505e0ac2e2060b64882d12549a671455da5cc7e1570f398a552a",
+    "challenge": "8e0b1d2b127bae9ca3af85bc72d7fce4028326a5ae57e6ae2fbe85fb5759890a",
+    "evidence": "0c709511d83ae1418401fc499a4270dc44056344fe702bb0d94255beafb24c71",
+    "grades": "ddec5450fe01a1c168e8ab83dc88de783a5a8d6788c52394ceaeeb1dc2bcb849",
+    "packet": "6173adf1452bd501435d5becbcdf1977664268aeb4a94b245e397adcba4b9c95",
+    "primary": "5c540d7688b0dcfc73c0146acde01f0f0ec887e6105b98e28cc1444f6b68b08f"
+  }
+}
