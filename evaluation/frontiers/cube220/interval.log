@@ -1,0 +1,15 @@
+Q5  v=13  labelled=3337120
+Q5  v=14  labelled=637440
+Q5  v=15  labelled=52832
+Q5  v=16  labelled=1772
+Q6  v=29  joins=164511  orbits=1939  max edges=24
+Q6  v=30  joins=20757  orbits=198  max edges=24
+Q6  v=31  joins=1632  orbits=18  max edges=24
+Q6  v=32  joins=102  orbits=6  max edges=24
+Q5 all forests=64233113 weighted entries=1679616 cpu=11.6273
+Scalar orientations 56 first=705 55 first=403
+Group a=56 e=42 cap=45 masks=9 entered=9 tests=0 exterior=0 survivors 220..222 0 0 0 cpu=11.8112
+Group a=56 e=43 cap=46 masks=11 entered=6 tests=0 exterior=0 survivors 220..222 0 0 0 cpu=16.2857
+PARTIAL range=[98200,98220) total=2670899 entered=15 tests=0 exterior=0 cpu=16.2857
+v=111 survivors 220..222 0 0 0
+Requested interval complete. No full-proof conclusion.

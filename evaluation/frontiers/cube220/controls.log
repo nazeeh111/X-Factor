@@ -1,0 +1,24 @@
+Edge floor 99 at (width, endpoints in layer zero) [(23, 1), (24, 0), (24, 2)]
+Admissible integer triples by first size {56: 705, 55: 403} width-bound checks 8133
+Size 56 minimum first 28-face edge count 18 feasible triples 425
+Size 55 minimum first 28-face edge count 16 feasible triples 357
+Scalar orientations 56 first=705 55 first=403
+Q4 legal=14911 exact=5361 rejected quota=3704
+Q4 comparisons=480869 positive=83834 no disagreements.
+Independent Q4 masks=65536 legal=14911 three-axis entries=393216
+High four-face index, cardinality, drop and restore comparisons=32842
+Local edge charges tested=89466 beyond incident edges=6144 tight with extra losses=5232
+Q7 free masks=12 subsets=458752 positives=275 rejected=388
+Size 55 with 46 edges requires leading 28-face with 21 edges before 27-face with 25.
+Product at 111 vertices recovered at 103 edges, rejected at 104 and rejected outside at 221.
+Scalar orientations 56 first=705 55 first=403
+Q4 legal=14911 exact=5361 rejected quota=3704
+Q4 comparisons=480869 positive=83834 no disagreements.
+Independent Q4 masks=65536 legal=14911 three-axis entries=393216
+High four-face index, cardinality, drop and restore comparisons=32842
+Local edge charges tested=89466 beyond incident edges=6144 tight with extra losses=5232
+Q7 free masks=12 subsets=458752 positives=275 rejected=388
+Size 55 with 46 edges requires leading 28-face with 21 edges before 27-face with 25.
+Product at 111 vertices recovered at 103 edges, rejected at 104 and rejected outside at 221.
+Q5 all forests=64233113 weighted entries=1679616 cpu=10.6871
+Global projection positives=722 extra edge rejected=722 weighted=722 high frame=722 one endpoint=206 positive least width=722

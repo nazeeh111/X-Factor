@@ -1,0 +1,289 @@
+Q5  v=13  labelled=3337120
+Q5  v=14  labelled=637440
+Q5  v=15  labelled=52832
+Q5  v=16  labelled=1772
+Q6  v=29  joins=164511  orbits=1939  max edges=24
+Q6  v=30  joins=20757  orbits=198  max edges=24
+Q6  v=31  joins=1632  orbits=18  max edges=24
+Q6  v=32  joins=102  orbits=6  max edges=24
+Q5 all forests=64233113 weighted entries=1679616 cpu=11.5396
+Scalar orientations 56 first=705 55 first=403
+Checkpoint next=50000 a=56 e=42 group=50000 tests=0 exterior=0 cpu=13.1185
+Group a=56 e=42 cap=45 masks=98209 entered=79843 tests=0 exterior=0 survivors 220..222 0 0 0 cpu=14.7276
+Checkpoint next=148209 a=56 e=43 group=50000 tests=0 exterior=0 cpu=23.0058
+Group a=56 e=43 cap=46 masks=91510 entered=87480 tests=0 exterior=0 survivors 220..222 0 0 0 cpu=29.9191
+Group a=56 e=44 cap=47 masks=49355 entered=41635 tests=0 exterior=0 survivors 220..222 0 0 0 cpu=59.6145
+Group a=56 e=45 cap=48 masks=18907 entered=18893 tests=214 exterior=0 survivors 220..222 0 0 0 cpu=84.131
+Group a=56 e=46 cap=48 masks=15626 entered=15626 tests=46 exterior=0 survivors 220..222 0 0 0 cpu=107.881
+Group a=56 e=47 cap=48 masks=18209 entered=18209 tests=575 exterior=0 survivors 220..222 0 0 0 cpu=148.563
+Checkpoint next=293864 a=56 e=48 group=2048 tests=12 exterior=0 cpu=153.053
+Checkpoint next=295912 a=56 e=48 group=4096 tests=25 exterior=0 cpu=159.608
+Checkpoint next=297960 a=56 e=48 group=6144 tests=42 exterior=0 cpu=166.654
+Checkpoint next=300008 a=56 e=48 group=8192 tests=100 exterior=0 cpu=174.415
+Checkpoint next=302056 a=56 e=48 group=10240 tests=511 exterior=0 cpu=182.384
+Checkpoint next=304104 a=56 e=48 group=12288 tests=1487 exterior=0 cpu=188.733
+Checkpoint next=306152 a=56 e=48 group=14336 tests=3905 exterior=0 cpu=195.043
+Checkpoint next=308200 a=56 e=48 group=16384 tests=4280 exterior=0 cpu=201.506
+Checkpoint next=310248 a=56 e=48 group=18432 tests=4983 exterior=0 cpu=207.687
+Checkpoint next=312296 a=56 e=48 group=20480 tests=5858 exterior=0 cpu=215.081
+Checkpoint next=314344 a=56 e=48 group=22528 tests=8438 exterior=0 cpu=219.79
+Checkpoint next=316392 a=56 e=48 group=24576 tests=9098 exterior=0 cpu=225.283
+Checkpoint next=318440 a=56 e=48 group=26624 tests=9549 exterior=0 cpu=230.18
+Checkpoint next=320488 a=56 e=48 group=28672 tests=9646 exterior=0 cpu=234.15
+Checkpoint next=322536 a=56 e=48 group=30720 tests=9960 exterior=0 cpu=239.499
+Checkpoint next=324584 a=56 e=48 group=32768 tests=10310 exterior=0 cpu=249.709
+Checkpoint next=326632 a=56 e=48 group=34816 tests=10317 exterior=0 cpu=256.629
+Checkpoint next=328680 a=56 e=48 group=36864 tests=10492 exterior=0 cpu=261.215
+Checkpoint next=330728 a=56 e=48 group=38912 tests=11650 exterior=0 cpu=266.226
+Checkpoint next=332776 a=56 e=48 group=40960 tests=14848 exterior=0 cpu=272.932
+Checkpoint next=334824 a=56 e=48 group=43008 tests=17340 exterior=0 cpu=279.151
+Checkpoint next=336872 a=56 e=48 group=45056 tests=17651 exterior=0 cpu=281.626
+Checkpoint next=338920 a=56 e=48 group=47104 tests=17815 exterior=0 cpu=285.607
+Checkpoint next=340968 a=56 e=48 group=49152 tests=20385 exterior=0 cpu=290.265
+Checkpoint next=343016 a=56 e=48 group=51200 tests=24123 exterior=0 cpu=295.636
+Checkpoint next=345064 a=56 e=48 group=53248 tests=27297 exterior=0 cpu=301.709
+Group a=56 e=48 cap=48 masks=54584 entered=54584 tests=27601 exterior=0 survivors 220..222 0 0 0 cpu=305.161
+Checkpoint next=348448 a=56 e=49 group=2048 tests=9800 exterior=0 cpu=318.062
+Checkpoint next=350496 a=56 e=49 group=4096 tests=151013 exterior=12 cpu=329.932
+Checkpoint next=352544 a=56 e=49 group=6144 tests=188543 exterior=12 cpu=343.833
+Checkpoint next=354592 a=56 e=49 group=8192 tests=283612 exterior=26 cpu=360.367
+Checkpoint next=356640 a=56 e=49 group=10240 tests=298377 exterior=26 cpu=376.408
+Checkpoint next=358688 a=56 e=49 group=12288 tests=362932 exterior=42 cpu=392.407
+Group a=56 e=49 cap=49 masks=13062 entered=13062 tests=369209 exterior=42 survivors 220..222 0 0 0 cpu=398.686
+Checkpoint next=359712 a=56 e=50 group=250 tests=29629 exterior=0 cpu=402.316
+Checkpoint next=359962 a=56 e=50 group=500 tests=77703 exterior=26 cpu=406.74
+Checkpoint next=360212 a=56 e=50 group=750 tests=192330 exterior=79 cpu=410.303
+Checkpoint next=360462 a=56 e=50 group=1000 tests=451469 exterior=308 cpu=414.283
+Checkpoint next=360712 a=56 e=50 group=1250 tests=630703 exterior=342 cpu=419.277
+Checkpoint next=360962 a=56 e=50 group=1500 tests=653009 exterior=467 cpu=424.536
+Checkpoint next=361212 a=56 e=50 group=1750 tests=744965 exterior=490 cpu=430.105
+Checkpoint next=361462 a=56 e=50 group=2000 tests=771096 exterior=764 cpu=435.347
+Checkpoint next=361712 a=56 e=50 group=2250 tests=904337 exterior=1061 cpu=440.384
+Group a=56 e=50 cap=50 masks=2273 entered=2273 tests=916226 exterior=1497 survivors 220..222 0 0 0 cpu=440.989
+Checkpoint next=361985 a=56 e=51 group=250 tests=674079 exterior=19202 cpu=451.105
+Group a=56 e=51 cap=51 masks=397 entered=397 tests=1121394 exterior=31947 survivors 220..222 0 0 0 cpu=457.425
+Group a=56 e=52 cap=51 masks=63 entered=63 tests=1978886 exterior=514238 survivors 220..222 0 0 0 cpu=463.769
+Checkpoint next=412195 a=55 e=46 group=50000 tests=0 exterior=0 cpu=465.047
+Checkpoint next=462195 a=55 e=46 group=100000 tests=0 exterior=0 cpu=466.484
+Checkpoint next=512195 a=55 e=46 group=150000 tests=0 exterior=0 cpu=467.909
+Checkpoint next=562195 a=55 e=46 group=200000 tests=0 exterior=0 cpu=469.346
+Checkpoint next=612195 a=55 e=46 group=250000 tests=0 exterior=0 cpu=470.784
+Checkpoint next=662195 a=55 e=46 group=300000 tests=0 exterior=0 cpu=472.024
+Checkpoint next=712195 a=55 e=46 group=350000 tests=0 exterior=0 cpu=473.281
+Checkpoint next=762195 a=55 e=46 group=400000 tests=0 exterior=0 cpu=474.472
+Checkpoint next=812195 a=55 e=46 group=450000 tests=0 exterior=0 cpu=475.93
+Checkpoint next=862195 a=55 e=46 group=500000 tests=0 exterior=0 cpu=477.739
+Checkpoint next=912195 a=55 e=46 group=550000 tests=0 exterior=0 cpu=479.082
+Checkpoint next=962195 a=55 e=46 group=600000 tests=0 exterior=0 cpu=480.494
+Checkpoint next=1012195 a=55 e=46 group=650000 tests=0 exterior=0 cpu=482.053
+Checkpoint next=1062195 a=55 e=46 group=700000 tests=0 exterior=0 cpu=483.461
+Checkpoint next=1112195 a=55 e=46 group=750000 tests=0 exterior=0 cpu=484.724
+Checkpoint next=1162195 a=55 e=46 group=800000 tests=0 exterior=0 cpu=486.369
+Checkpoint next=1212195 a=55 e=46 group=850000 tests=0 exterior=0 cpu=487.728
+Checkpoint next=1262195 a=55 e=46 group=900000 tests=0 exterior=0 cpu=489.038
+Checkpoint next=1312195 a=55 e=46 group=950000 tests=0 exterior=0 cpu=490.538
+Checkpoint next=1362195 a=55 e=46 group=1000000 tests=0 exterior=0 cpu=492.169
+Group a=55 e=46 cap=42 masks=1002011 entered=690448 tests=0 exterior=0 survivors 220..222 0 0 0 cpu=492.238
+Checkpoint next=1414206 a=55 e=47 group=50000 tests=0 exterior=0 cpu=493.934
+Checkpoint next=1464206 a=55 e=47 group=100000 tests=0 exterior=0 cpu=496.509
+Checkpoint next=1514206 a=55 e=47 group=150000 tests=0 exterior=0 cpu=499.034
+Checkpoint next=1564206 a=55 e=47 group=200000 tests=0 exterior=0 cpu=501.971
+Checkpoint next=1614206 a=55 e=47 group=250000 tests=0 exterior=0 cpu=504.702
+Checkpoint next=1664206 a=55 e=47 group=300000 tests=0 exterior=0 cpu=507.407
+Checkpoint next=1714206 a=55 e=47 group=350000 tests=0 exterior=0 cpu=510.436
+Checkpoint next=1764206 a=55 e=47 group=400000 tests=0 exterior=0 cpu=513.405
+Checkpoint next=1814206 a=55 e=47 group=450000 tests=0 exterior=0 cpu=516.134
+Checkpoint next=1864206 a=55 e=47 group=500000 tests=0 exterior=0 cpu=518.61
+Checkpoint next=1914206 a=55 e=47 group=550000 tests=0 exterior=0 cpu=520.958
+Checkpoint next=1964206 a=55 e=47 group=600000 tests=0 exterior=0 cpu=523.163
+Checkpoint next=2014206 a=55 e=47 group=650000 tests=0 exterior=0 cpu=526.329
+Checkpoint next=2064206 a=55 e=47 group=700000 tests=0 exterior=0 cpu=528.744
+Checkpoint next=2114206 a=55 e=47 group=750000 tests=0 exterior=0 cpu=531.922
+Checkpoint next=2164206 a=55 e=47 group=800000 tests=0 exterior=0 cpu=534.775
+Checkpoint next=2214206 a=55 e=47 group=850000 tests=0 exterior=0 cpu=537.977
+Checkpoint next=2264206 a=55 e=47 group=900000 tests=0 exterior=0 cpu=540.691
+Checkpoint next=2314206 a=55 e=47 group=950000 tests=0 exterior=0 cpu=544.088
+Group a=55 e=47 cap=43 masks=992033 entered=930488 tests=0 exterior=0 survivors 220..222 0 0 0 cpu=546.079
+Checkpoint next=2358287 a=55 e=48 group=2048 tests=0 exterior=0 cpu=546.306
+Checkpoint next=2360335 a=55 e=48 group=4096 tests=0 exterior=0 cpu=546.514
+Checkpoint next=2362383 a=55 e=48 group=6144 tests=0 exterior=0 cpu=546.642
+Checkpoint next=2364431 a=55 e=48 group=8192 tests=0 exterior=0 cpu=546.761
+Checkpoint next=2366479 a=55 e=48 group=10240 tests=0 exterior=0 cpu=546.93
+Checkpoint next=2368527 a=55 e=48 group=12288 tests=0 exterior=0 cpu=547.045
+Checkpoint next=2370575 a=55 e=48 group=14336 tests=0 exterior=0 cpu=547.158
+Checkpoint next=2372623 a=55 e=48 group=16384 tests=0 exterior=0 cpu=547.289
+Checkpoint next=2374671 a=55 e=48 group=18432 tests=0 exterior=0 cpu=547.456
+Checkpoint next=2376719 a=55 e=48 group=20480 tests=0 exterior=0 cpu=547.614
+Checkpoint next=2378767 a=55 e=48 group=22528 tests=0 exterior=0 cpu=547.974
+Checkpoint next=2380815 a=55 e=48 group=24576 tests=0 exterior=0 cpu=548.145
+Checkpoint next=2382863 a=55 e=48 group=26624 tests=0 exterior=0 cpu=548.406
+Checkpoint next=2384911 a=55 e=48 group=28672 tests=0 exterior=0 cpu=548.6
+Checkpoint next=2386959 a=55 e=48 group=30720 tests=0 exterior=0 cpu=548.763
+Checkpoint next=2389007 a=55 e=48 group=32768 tests=0 exterior=0 cpu=548.871
+Checkpoint next=2391055 a=55 e=48 group=34816 tests=0 exterior=0 cpu=549.056
+Checkpoint next=2393103 a=55 e=48 group=36864 tests=0 exterior=0 cpu=549.217
+Checkpoint next=2395151 a=55 e=48 group=38912 tests=0 exterior=0 cpu=549.352
+Checkpoint next=2397199 a=55 e=48 group=40960 tests=0 exterior=0 cpu=549.523
+Checkpoint next=2399247 a=55 e=48 group=43008 tests=0 exterior=0 cpu=549.755
+Checkpoint next=2401295 a=55 e=48 group=45056 tests=0 exterior=0 cpu=549.982
+Checkpoint next=2403343 a=55 e=48 group=47104 tests=0 exterior=0 cpu=550.173
+Checkpoint next=2405391 a=55 e=48 group=49152 tests=0 exterior=0 cpu=550.332
+Checkpoint next=2407439 a=55 e=48 group=51200 tests=0 exterior=0 cpu=550.411
+Checkpoint next=2409487 a=55 e=48 group=53248 tests=0 exterior=0 cpu=550.538
+Checkpoint next=2411535 a=55 e=48 group=55296 tests=0 exterior=0 cpu=550.724
+Checkpoint next=2413583 a=55 e=48 group=57344 tests=0 exterior=0 cpu=550.909
+Checkpoint next=2415631 a=55 e=48 group=59392 tests=0 exterior=0 cpu=551.097
+Checkpoint next=2417679 a=55 e=48 group=61440 tests=0 exterior=0 cpu=551.216
+Checkpoint next=2419727 a=55 e=48 group=63488 tests=0 exterior=0 cpu=551.353
+Checkpoint next=2421775 a=55 e=48 group=65536 tests=0 exterior=0 cpu=551.514
+Checkpoint next=2423823 a=55 e=48 group=67584 tests=0 exterior=0 cpu=551.667
+Checkpoint next=2425871 a=55 e=48 group=69632 tests=0 exterior=0 cpu=551.838
+Checkpoint next=2427919 a=55 e=48 group=71680 tests=0 exterior=0 cpu=552.007
+Checkpoint next=2429967 a=55 e=48 group=73728 tests=0 exterior=0 cpu=552.144
+Checkpoint next=2432015 a=55 e=48 group=75776 tests=0 exterior=0 cpu=552.294
+Checkpoint next=2434063 a=55 e=48 group=77824 tests=0 exterior=0 cpu=552.394
+Checkpoint next=2436111 a=55 e=48 group=79872 tests=0 exterior=0 cpu=552.52
+Checkpoint next=2438159 a=55 e=48 group=81920 tests=0 exterior=0 cpu=552.616
+Checkpoint next=2440207 a=55 e=48 group=83968 tests=0 exterior=0 cpu=552.739
+Checkpoint next=2442255 a=55 e=48 group=86016 tests=0 exterior=0 cpu=552.87
+Checkpoint next=2444303 a=55 e=48 group=88064 tests=0 exterior=0 cpu=552.971
+Checkpoint next=2446351 a=55 e=48 group=90112 tests=0 exterior=0 cpu=553.104
+Checkpoint next=2448399 a=55 e=48 group=92160 tests=0 exterior=0 cpu=553.25
+Checkpoint next=2450447 a=55 e=48 group=94208 tests=0 exterior=0 cpu=553.376
+Checkpoint next=2452495 a=55 e=48 group=96256 tests=0 exterior=0 cpu=553.579
+Checkpoint next=2454543 a=55 e=48 group=98304 tests=0 exterior=0 cpu=553.749
+Checkpoint next=2456591 a=55 e=48 group=100352 tests=0 exterior=0 cpu=553.892
+Checkpoint next=2458639 a=55 e=48 group=102400 tests=0 exterior=0 cpu=554.068
+Checkpoint next=2460687 a=55 e=48 group=104448 tests=0 exterior=0 cpu=554.16
+Checkpoint next=2462735 a=55 e=48 group=106496 tests=0 exterior=0 cpu=554.287
+Checkpoint next=2464783 a=55 e=48 group=108544 tests=0 exterior=0 cpu=554.458
+Checkpoint next=2466831 a=55 e=48 group=110592 tests=0 exterior=0 cpu=554.57
+Checkpoint next=2468879 a=55 e=48 group=112640 tests=0 exterior=0 cpu=554.757
+Checkpoint next=2470927 a=55 e=48 group=114688 tests=0 exterior=0 cpu=554.926
+Checkpoint next=2472975 a=55 e=48 group=116736 tests=0 exterior=0 cpu=555.092
+Checkpoint next=2475023 a=55 e=48 group=118784 tests=0 exterior=0 cpu=555.281
+Checkpoint next=2477071 a=55 e=48 group=120832 tests=0 exterior=0 cpu=555.512
+Checkpoint next=2479119 a=55 e=48 group=122880 tests=0 exterior=0 cpu=555.64
+Checkpoint next=2481167 a=55 e=48 group=124928 tests=0 exterior=0 cpu=555.812
+Checkpoint next=2483215 a=55 e=48 group=126976 tests=0 exterior=0 cpu=556.052
+Checkpoint next=2485263 a=55 e=48 group=129024 tests=0 exterior=0 cpu=556.218
+Checkpoint next=2487311 a=55 e=48 group=131072 tests=0 exterior=0 cpu=556.348
+Checkpoint next=2489359 a=55 e=48 group=133120 tests=0 exterior=0 cpu=556.468
+Checkpoint next=2491407 a=55 e=48 group=135168 tests=0 exterior=0 cpu=556.562
+Checkpoint next=2493455 a=55 e=48 group=137216 tests=0 exterior=0 cpu=556.68
+Checkpoint next=2495503 a=55 e=48 group=139264 tests=0 exterior=0 cpu=556.811
+Checkpoint next=2497551 a=55 e=48 group=141312 tests=0 exterior=0 cpu=556.96
+Checkpoint next=2499599 a=55 e=48 group=143360 tests=0 exterior=0 cpu=557.133
+Checkpoint next=2501647 a=55 e=48 group=145408 tests=0 exterior=0 cpu=557.243
+Checkpoint next=2503695 a=55 e=48 group=147456 tests=0 exterior=0 cpu=557.369
+Checkpoint next=2505743 a=55 e=48 group=149504 tests=0 exterior=0 cpu=557.628
+Checkpoint next=2507791 a=55 e=48 group=151552 tests=0 exterior=0 cpu=557.8
+Checkpoint next=2509839 a=55 e=48 group=153600 tests=0 exterior=0 cpu=557.991
+Checkpoint next=2511887 a=55 e=48 group=155648 tests=0 exterior=0 cpu=558.17
+Checkpoint next=2513935 a=55 e=48 group=157696 tests=0 exterior=0 cpu=558.279
+Checkpoint next=2515983 a=55 e=48 group=159744 tests=0 exterior=0 cpu=558.445
+Checkpoint next=2518031 a=55 e=48 group=161792 tests=0 exterior=0 cpu=558.562
+Checkpoint next=2520079 a=55 e=48 group=163840 tests=0 exterior=0 cpu=558.691
+Checkpoint next=2522127 a=55 e=48 group=165888 tests=0 exterior=0 cpu=558.831
+Checkpoint next=2524175 a=55 e=48 group=167936 tests=0 exterior=0 cpu=558.943
+Checkpoint next=2526223 a=55 e=48 group=169984 tests=0 exterior=0 cpu=559.102
+Checkpoint next=2528271 a=55 e=48 group=172032 tests=0 exterior=0 cpu=559.268
+Checkpoint next=2530319 a=55 e=48 group=174080 tests=0 exterior=0 cpu=559.474
+Checkpoint next=2532367 a=55 e=48 group=176128 tests=0 exterior=0 cpu=559.649
+Checkpoint next=2534415 a=55 e=48 group=178176 tests=0 exterior=0 cpu=559.837
+Checkpoint next=2536463 a=55 e=48 group=180224 tests=0 exterior=0 cpu=559.903
+Checkpoint next=2538511 a=55 e=48 group=182272 tests=0 exterior=0 cpu=559.992
+Checkpoint next=2540559 a=55 e=48 group=184320 tests=0 exterior=0 cpu=560.171
+Checkpoint next=2542607 a=55 e=48 group=186368 tests=0 exterior=0 cpu=560.304
+Checkpoint next=2544655 a=55 e=48 group=188416 tests=0 exterior=0 cpu=560.419
+Checkpoint next=2546703 a=55 e=48 group=190464 tests=0 exterior=0 cpu=560.516
+Checkpoint next=2548751 a=55 e=48 group=192512 tests=0 exterior=0 cpu=560.658
+Checkpoint next=2550799 a=55 e=48 group=194560 tests=0 exterior=0 cpu=560.786
+Checkpoint next=2552847 a=55 e=48 group=196608 tests=0 exterior=0 cpu=560.914
+Checkpoint next=2554895 a=55 e=48 group=198656 tests=0 exterior=0 cpu=561.035
+Checkpoint next=2556943 a=55 e=48 group=200704 tests=0 exterior=0 cpu=561.174
+Checkpoint next=2558991 a=55 e=48 group=202752 tests=0 exterior=0 cpu=561.293
+Checkpoint next=2561039 a=55 e=48 group=204800 tests=0 exterior=0 cpu=561.44
+Checkpoint next=2563087 a=55 e=48 group=206848 tests=0 exterior=0 cpu=561.555
+Checkpoint next=2565135 a=55 e=48 group=208896 tests=0 exterior=0 cpu=561.664
+Checkpoint next=2567183 a=55 e=48 group=210944 tests=0 exterior=0 cpu=561.841
+Checkpoint next=2569231 a=55 e=48 group=212992 tests=0 exterior=0 cpu=561.949
+Checkpoint next=2571279 a=55 e=48 group=215040 tests=0 exterior=0 cpu=562.059
+Checkpoint next=2573327 a=55 e=48 group=217088 tests=0 exterior=0 cpu=562.175
+Checkpoint next=2575375 a=55 e=48 group=219136 tests=0 exterior=0 cpu=562.332
+Checkpoint next=2577423 a=55 e=48 group=221184 tests=0 exterior=0 cpu=562.522
+Checkpoint next=2579471 a=55 e=48 group=223232 tests=0 exterior=0 cpu=562.66
+Checkpoint next=2581519 a=55 e=48 group=225280 tests=0 exterior=0 cpu=562.762
+Checkpoint next=2583567 a=55 e=48 group=227328 tests=0 exterior=0 cpu=562.861
+Checkpoint next=2585615 a=55 e=48 group=229376 tests=0 exterior=0 cpu=562.962
+Checkpoint next=2587663 a=55 e=48 group=231424 tests=0 exterior=0 cpu=563.086
+Checkpoint next=2589711 a=55 e=48 group=233472 tests=0 exterior=0 cpu=563.163
+Checkpoint next=2591759 a=55 e=48 group=235520 tests=0 exterior=0 cpu=563.346
+Checkpoint next=2593807 a=55 e=48 group=237568 tests=0 exterior=0 cpu=563.544
+Checkpoint next=2595855 a=55 e=48 group=239616 tests=0 exterior=0 cpu=563.689
+Checkpoint next=2597903 a=55 e=48 group=241664 tests=0 exterior=0 cpu=563.829
+Checkpoint next=2599951 a=55 e=48 group=243712 tests=0 exterior=0 cpu=563.955
+Checkpoint next=2601999 a=55 e=48 group=245760 tests=0 exterior=0 cpu=564.08
+Checkpoint next=2604047 a=55 e=48 group=247808 tests=0 exterior=0 cpu=564.235
+Checkpoint next=2606095 a=55 e=48 group=249856 tests=0 exterior=0 cpu=564.401
+Checkpoint next=2608143 a=55 e=48 group=251904 tests=0 exterior=0 cpu=564.558
+Checkpoint next=2610191 a=55 e=48 group=253952 tests=0 exterior=0 cpu=564.688
+Checkpoint next=2612239 a=55 e=48 group=256000 tests=0 exterior=0 cpu=564.878
+Checkpoint next=2614287 a=55 e=48 group=258048 tests=0 exterior=0 cpu=565.01
+Group a=55 e=48 cap=44 masks=258961 entered=258961 tests=0 exterior=0 survivors 220..222 0 0 0 cpu=565.088
+Checkpoint next=2617248 a=55 e=49 group=2048 tests=412 exterior=0 cpu=567.64
+Checkpoint next=2619296 a=55 e=49 group=4096 tests=944 exterior=0 cpu=570.284
+Checkpoint next=2621344 a=55 e=49 group=6144 tests=1502 exterior=0 cpu=573.192
+Checkpoint next=2623392 a=55 e=49 group=8192 tests=2029 exterior=0 cpu=575.728
+Checkpoint next=2625440 a=55 e=49 group=10240 tests=3434 exterior=0 cpu=578.456
+Checkpoint next=2627488 a=55 e=49 group=12288 tests=6646 exterior=0 cpu=581.117
+Checkpoint next=2629536 a=55 e=49 group=14336 tests=7100 exterior=0 cpu=584.555
+Checkpoint next=2631584 a=55 e=49 group=16384 tests=8342 exterior=0 cpu=587.543
+Checkpoint next=2633632 a=55 e=49 group=18432 tests=24610 exterior=0 cpu=589.728
+Checkpoint next=2635680 a=55 e=49 group=20480 tests=64690 exterior=0 cpu=591.17
+Checkpoint next=2637728 a=55 e=49 group=22528 tests=83146 exterior=0 cpu=594.135
+Checkpoint next=2639776 a=55 e=49 group=24576 tests=92984 exterior=0 cpu=596.969
+Checkpoint next=2641824 a=55 e=49 group=26624 tests=102167 exterior=0 cpu=599.434
+Checkpoint next=2643872 a=55 e=49 group=28672 tests=105996 exterior=0 cpu=603.077
+Checkpoint next=2645920 a=55 e=49 group=30720 tests=119263 exterior=0 cpu=605.981
+Checkpoint next=2647968 a=55 e=49 group=32768 tests=122025 exterior=0 cpu=608.941
+Checkpoint next=2650016 a=55 e=49 group=34816 tests=122323 exterior=0 cpu=611.932
+Checkpoint next=2652064 a=55 e=49 group=36864 tests=122704 exterior=0 cpu=614.61
+Checkpoint next=2654112 a=55 e=49 group=38912 tests=124711 exterior=0 cpu=617.55
+Checkpoint next=2656160 a=55 e=49 group=40960 tests=125041 exterior=0 cpu=620.224
+Checkpoint next=2658208 a=55 e=49 group=43008 tests=125519 exterior=0 cpu=623.003
+Checkpoint next=2660256 a=55 e=49 group=45056 tests=126296 exterior=0 cpu=625.683
+Checkpoint next=2662304 a=55 e=49 group=47104 tests=131909 exterior=0 cpu=628.405
+Group a=55 e=49 cap=48 masks=48346 entered=48346 tests=132219 exterior=0 survivors 220..222 0 0 0 cpu=630.042
+Checkpoint next=2663796 a=55 e=50 group=250 tests=149 exterior=0 cpu=630.545
+Checkpoint next=2664046 a=55 e=50 group=500 tests=5059 exterior=4 cpu=631.639
+Checkpoint next=2664296 a=55 e=50 group=750 tests=6605 exterior=13 cpu=632.742
+Checkpoint next=2664546 a=55 e=50 group=1000 tests=7049 exterior=13 cpu=633.818
+Checkpoint next=2664796 a=55 e=50 group=1250 tests=7379 exterior=13 cpu=635.028
+Checkpoint next=2665046 a=55 e=50 group=1500 tests=20041 exterior=13 cpu=636.078
+Checkpoint next=2665296 a=55 e=50 group=1750 tests=21194 exterior=14 cpu=637.051
+Checkpoint next=2665546 a=55 e=50 group=2000 tests=30430 exterior=14 cpu=638.086
+Checkpoint next=2665796 a=55 e=50 group=2250 tests=44865 exterior=16 cpu=639.481
+Checkpoint next=2666046 a=55 e=50 group=2500 tests=46216 exterior=18 cpu=640.985
+Checkpoint next=2666296 a=55 e=50 group=2750 tests=55602 exterior=187 cpu=643.303
+Checkpoint next=2666546 a=55 e=50 group=3000 tests=191173 exterior=287 cpu=644.792
+Checkpoint next=2666796 a=55 e=50 group=3250 tests=316288 exterior=313 cpu=645.826
+Checkpoint next=2667046 a=55 e=50 group=3500 tests=353582 exterior=323 cpu=647.328
+Checkpoint next=2667296 a=55 e=50 group=3750 tests=470526 exterior=569 cpu=648.914
+Checkpoint next=2667546 a=55 e=50 group=4000 tests=504243 exterior=592 cpu=650.568
+Checkpoint next=2667796 a=55 e=50 group=4250 tests=581088 exterior=594 cpu=652.261
+Checkpoint next=2668046 a=55 e=50 group=4500 tests=588829 exterior=625 cpu=653.369
+Checkpoint next=2668296 a=55 e=50 group=4750 tests=612326 exterior=632 cpu=654.938
+Checkpoint next=2668546 a=55 e=50 group=5000 tests=660572 exterior=642 cpu=656.998
+Checkpoint next=2668796 a=55 e=50 group=5250 tests=742480 exterior=649 cpu=658.431
+Checkpoint next=2669046 a=55 e=50 group=5500 tests=744146 exterior=666 cpu=659.974
+Checkpoint next=2669296 a=55 e=50 group=5750 tests=744760 exterior=674 cpu=661.763
+Checkpoint next=2669546 a=55 e=50 group=6000 tests=747040 exterior=678 cpu=663.32
+Checkpoint next=2669796 a=55 e=50 group=6250 tests=752358 exterior=678 cpu=665.056
+Checkpoint next=2670046 a=55 e=50 group=6500 tests=753206 exterior=678 cpu=666.566
+Checkpoint next=2670296 a=55 e=50 group=6750 tests=817603 exterior=701 cpu=668.141
+Group a=55 e=50 cap=49 masks=6855 entered=6855 tests=821556 exterior=706 survivors 220..222 0 0 0 cpu=668.575
+Checkpoint next=2670651 a=55 e=51 group=250 tests=282649 exterior=31475 cpu=671.101
+Group a=55 e=51 cap=50 masks=498 entered=498 tests=1047789 exterior=127634 survivors 220..222 0 0 0 cpu=674.805
+FULL range=[0,2670899) total=2670899 entered=2267661 tests=6415715 exterior=676064 cpu=674.805
+v=111 survivors 220..222 0 0 0

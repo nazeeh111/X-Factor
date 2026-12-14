@@ -4,7 +4,7 @@ The three investigations below began from the public X Factor research archive. 
 
 | Problem | Starting evidence | Result checked here | Still unresolved |
 |---|---|---|---|
-| [Induced paths in the binary 9-cube](cube/README.md) | A 191-edge construction and an archived post-trial bound of 247 | [**At most 223 edges**](cube223/README.md) by two enumerations after a timed contribution. The earlier seven-face table also implies 244. | The optimum, an improved construction and whether any further reduction is possible |
+| [Induced paths in the binary 9-cube](cube/README.md) | A 191-edge construction and an archived post-trial bound of 247 | [223 edges by two enumerations](cube223/README.md) and a [candidate 220](cube220/README.md) after a timed contribution. The earlier seven-face table also implies 244. | The optimum, an improved construction and whether any further reduction is possible |
 | [Relaxation in a three-state system](physics/README.md) | Published Fig. 2 and Fig. 4 parameters. The earlier project replication covered cooling. | A unique cooling KL crossing near 8.43172423. For the printed heating inputs, no strict reversal under the stated convex divergences. A uniform KL comparison extends across the physical rounding region. | The authors' unrounded inputs and a complete boundary for transient reversal under parameter uncertainty |
 | [Ta32 job-shop schedules](scheduling/README.md) | Posted length 1783, machine load 1774, a previous 12-row floor and partial exclusions | A shorter schedule must change at least **13 machine orders** and invert at least **25 pairs** relative to the posted one. Exactly **444,299,227,924,285,440** disjoint-swap order vectors tie. | Whether any shorter schedule exists, and whether an improvement could leave two posted orders unchanged |
 
@@ -15,6 +15,8 @@ The [open continuations](continuations/README.md) start from these findings. The
 The [supplemental Ta32 proofs](ta32/README.md) now exclude all 105 pairs of unchanged machine orders. A strict improvement must change at least 14 orders and reverse at least 26 pairs. Two [inversion calculations](inversions/README.md) exclude totals of 26 and 27, raising the lower bound to **28**. The original table above gives the starting results for the timed investigations.
 
 A later [attachment calculation for 112 vertices](cube221/README.md) supports a **candidate ceiling of 221 edges**. It tests whether a dense 8-dimensional layer can be completed on the other side of the cut. One implementation has covered both size cases. A fully independent check of this step is still open.
+
+An additional [111-vertex search](cube220/README.md) treats two equal layers. An induced prefix of 221 edges would place 111 vertices on each side of the chosen cut, and one layer would have at most one endpoint. The new calculation ruled out that possibility. Its zero count for a weaker exterior test cannot exclude a 220-edge prefix, where the larger layer may contain both endpoints. The candidate 220 ceiling uses the earlier finite exclusions. An independent full repetition of the 111-vertex step remains open.
 
 The [114-vertex exclusion](cube225/README.md) uses a face test from a direct investigator and a subsequent search covering all remaining cases. See the [second program](cube225/review/REVIEW.md). The [113-vertex exclusion](cube223/README.md) came later. Its [counterexample on 112 vertices](cube223/review/more/EXTENSION.md) limits that argument. The timed starting point stays at [227](cube/README.md).
 
