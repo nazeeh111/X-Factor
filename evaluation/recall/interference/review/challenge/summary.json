@@ -1,0 +1,196 @@
+{
+  "absences": {
+    "alternate_pairs_digest": "66cc19a3228a9cde9bcee1129e97463bc665c66c257461bdbe61cda82aa13325",
+    "unsupported_witnesses": {
+      "condition": 4,
+      "missing": 4,
+      "private": 4,
+      "withdrawn": 4
+    }
+  },
+  "author_controls": "Verified 20 studies, 100 trials, 8 amendments, 48 numerical answers, 16 pairs of witnesses and the manifest.",
+  "comparisons": {
+    "arity_histogram": {
+      "0": 16,
+      "1": 16,
+      "2": 16,
+      "3": 16
+    },
+    "distinct_targets": 71,
+    "key_agreement": 64,
+    "mentions": 96,
+    "note_word_ranges": {
+      "0": [
+        10,
+        28
+      ],
+      "1": [
+        12,
+        30
+      ],
+      "2": [
+        14,
+        26
+      ],
+      "3": [
+        17,
+        34
+      ]
+    },
+    "old_sentence_under_different_title": [
+      [
+        "R36",
+        "R54"
+      ]
+    ],
+    "reader_ambiguity_labels": [
+      "Q35",
+      "Q47",
+      "Q62"
+    ],
+    "reassessed_mentions": {
+      "correction": 11,
+      "withdrawal": 4
+    },
+    "reassessed_sources_per_positive": {
+      "0": 33,
+      "1": 15
+    },
+    "repeated_objectives_and_mixed": {
+      "Engineering": [
+        4,
+        4
+      ],
+      "Mathematics": [
+        3,
+        2
+      ],
+      "Physical science": [
+        3,
+        3
+      ],
+      "Quantitative linguistics": [
+        4,
+        3
+      ]
+    }
+  },
+  "independent_arithmetic": {
+    "checked": 108,
+    "correction": 4,
+    "private": 4,
+    "shared": 16,
+    "withdrawal": 4
+  },
+  "instrument": {
+    "distinct_source_loads": [
+      {
+        "distinct": 14,
+        "references": 14,
+        "revised": 3,
+        "same_objective": 1,
+        "session": 0,
+        "unsupported": 0
+      },
+      {
+        "distinct": 13,
+        "references": 13,
+        "revised": 0,
+        "same_objective": 0,
+        "session": 1,
+        "unsupported": 3
+      },
+      {
+        "distinct": 9,
+        "references": 9,
+        "revised": 1,
+        "same_objective": 3,
+        "session": 2,
+        "unsupported": 2
+      },
+      {
+        "distinct": 8,
+        "references": 8,
+        "revised": 2,
+        "same_objective": 0,
+        "session": 3,
+        "unsupported": 4
+      },
+      {
+        "distinct": 13,
+        "references": 13,
+        "revised": 2,
+        "same_objective": 1,
+        "session": 4,
+        "unsupported": 1
+      },
+      {
+        "distinct": 12,
+        "references": 12,
+        "revised": 2,
+        "same_objective": 2,
+        "session": 5,
+        "unsupported": 2
+      },
+      {
+        "distinct": 11,
+        "references": 11,
+        "revised": 3,
+        "same_objective": 1,
+        "session": 6,
+        "unsupported": 3
+      },
+      {
+        "distinct": 16,
+        "references": 16,
+        "revised": 2,
+        "same_objective": 0,
+        "session": 7,
+        "unsupported": 1
+      }
+    ],
+    "grouped_titles_reverse": false,
+    "order_reverses": true,
+    "requires_separate_price_check": true,
+    "schedule_sha256": "aebc6d30428d1f97c49dd1963a9410ca64f0a41423d2c66397649db6813d3527",
+    "synthetic_slots": 96,
+    "unchanged_alias_count": 2,
+    "words_and_multiterm_tests": [
+      [
+        313,
+        107
+      ],
+      [
+        313,
+        107
+      ]
+    ]
+  },
+  "minimum": {
+    "altered_observations_digest": "c4f8d55dba85ace59da4fefda243414e4be22b4b9d350cc74f4ba4070a1d6246",
+    "omission_witnesses": 96,
+    "stale_correction_effects": {
+      "R21": [
+        "Q13",
+        "Q41",
+        "Q61"
+      ],
+      "R39": [
+        "Q02",
+        "Q32",
+        "Q35"
+      ],
+      "R45": [
+        "Q30",
+        "Q58"
+      ],
+      "R47": [
+        "Q21",
+        "Q51",
+        "Q64"
+      ]
+    }
+  },
+  "packet": "0c0b8831be3dde3d6b2c6987cf8adb954263751690c3969ff79b46e0ff057d94",
+  "projection_match": true
+}

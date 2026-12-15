@@ -39,7 +39,7 @@ These are separate research investigations. They provide no estimate of how ofte
 ./research --resume RUN
 ```
 
-Replace `RUN` with a local run directory. Use your own search terms to find shared records containing every word, then inspect the supporting evidence and assumptions. [How search affected 96 investigations](evaluation/recall/application/README.md) The impact view shows what changed and which premises lost support. Retest uses the configured verifier. The claims view returns the current statements with their assumptions and sources. [Compare three paired corrections](evaluation/repair/README.md) Review that command and its inputs before using it on another person's run. For an interpretation or assumption that changed, attach a note with `--resume RUN --context "…"`. [Register inputs, earlier premises and prior bounds](CLI.md#trace-a-claim-and-test-a-correction)
+Replace `RUN` with a local run directory. Use your own search terms to find shared records containing every word, then inspect the supporting evidence and assumptions. [When literal search helped](evaluation/recall/interference/README.md) The impact view shows what changed and which premises lost support. Retest uses the configured verifier. The claims view returns the current statements with their assumptions and sources. [Compare three paired corrections](evaluation/repair/README.md) Review that command and its inputs before using it on another person's run. For an interpretation or assumption that changed, attach a note with `--resume RUN --context "…"`. [Register inputs, earlier premises and prior bounds](CLI.md#trace-a-claim-and-test-a-correction)
 
 ## Replay a checked result
 

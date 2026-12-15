@@ -1,0 +1,4 @@
+{"cpu_seconds": 1.398071, "child_cpu_seconds": 0.191139, "elapsed_seconds": 62.250439, "python": "3.14.7"}
+real 63.18
+user 1.41
+sys 0.20

@@ -66,7 +66,12 @@ def windows(folder, setup):
         check(key == logged["slot"] and digest(raw) == closed.pop(key)
               and raw == (compact(logged)+"\n").encode(), "Changed observer record")
         case = slot(setup,i)
-        if logged.get("terminal") == "unopened":
+        check((i==15)==(logged.get("terminal")=="interrupted")
+              and (i!=16 or logged["terminal"]=="unopened"), "Wrong restart boundary")
+        if i==15:
+            from partial import inspect
+            result = inspect(logged,case,key)
+        elif logged.get("terminal") == "unopened":
             check(logged == dict(slot=key, terminal="unopened"), "Ambiguous missing start")
             result = dict(answer=None, status="unopened", delivered=[], bodies=[],
                           tokens=0, seconds=0.0, cpu=0.0)
@@ -126,7 +131,7 @@ def evaluate(base, work, encoder=None):
         base_row = dict(trial=i+1, block=spec["block"], session=spec["session"],method=spec["method"])
         people.append(dict(base_row,slot=run["slot"],status=result["status"],commands=actions,failed=failed,
                            unconfirmed=lost,elapsed=result["seconds"],cpu=result["cpu"],tokens=result["tokens"],
-                           start=run.get("start"), observer=run.get("observer_cpu",0)/1e9,
+                           start=run.get("clock"), observer=run.get("observer_cpu",0)/1e9,
                            setup=run.get("setup_ns",0)/1e9, records=len(result["delivered"]), distinct=len(delivered)))
         for rule, reading in variants.items():
             answers = expected(case, spec, mapping, reading)

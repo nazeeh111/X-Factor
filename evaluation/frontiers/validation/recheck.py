@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from scope import ROOT, CHECKED, EQUAL, ORIGINAL, SCHEDULE, snapshots, groups, repeat_schedule
-from scope import INDEPENDENT, repeat_independent
+from scope import INDEPENDENT, repeat_independent, FOLLOWUPS, repeat_math
 
 
 def need(ok,message):
@@ -130,6 +130,27 @@ def scheduling(history):
     print("Three scheduling steps took",sum(r["seconds"] for r in rows),"seconds.")
 
 
+def mathematical_replay(history):
+    item=json.loads((HERE/"math.json").read_bytes())
+    need(item["inputs"]==FOLLOWUPS and item["conclusion"]=="success","Wrong mathematical inputs")
+    need(item["url"]==f"https://github.com/nazeeh111/X-Factor/actions/runs/{item['run']}/job/{item['job']}",
+         "Wrong mathematical replay link")
+    for step in item["steps"]:
+        duration=(datetime.fromisoformat(step["end"][:-1])-datetime.fromisoformat(step["start"][:-1]))
+        need(step["conclusion"]=="success" and duration.total_seconds()==step["seconds"]>0,"Bad time")
+    if history:
+        found,_=snapshots(ROOT,item["head"],math=True)
+        need(found==FOLLOWUPS,"Missing mathematical input")
+    event="pull_request/synchronize"
+    need(not repeat_math(FOLLOWUPS,set(),event),"Wrong scope for unchanged input")
+    for key in FOLLOWUPS:
+        need(repeat_math(FOLLOWUPS,{key},event) and repeat_math({**FOLLOWUPS,key:"0"*40},set(),event)
+             and repeat_math({k:v for k,v in FOLLOWUPS.items() if k!=key},set(),event),"Missed change")
+    for other in ("","push/","workflow_dispatch/","pull_request/opened","pull_request/ready_for_review"):
+        need(repeat_math(FOLLOWUPS,set(),other),"Wrong release scope")
+    print("Fresh mathematical replay",item["steps"][-1]["seconds"],"elapsed seconds")
+
+
 def controls():
     event="pull_request/synchronize"
     names=("cube225","cube223","cube221","cube220","cube219")
@@ -192,3 +213,4 @@ if __name__=="__main__":
     unequal(history)
     independent(history)
     scheduling(history)
+    mathematical_replay(history)

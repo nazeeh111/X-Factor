@@ -20,12 +20,18 @@ def audit(root, measurement, author, reader, destination):
     freeze = read(HERE/"freeze.json")
     check(seal.cases(prepared, keys) == freeze, "Changed frozen assignments")
     order = [seal.name(i) for i in range(96)]
-    check(order == read(root/"indices.json") and set(order) ==
-          {p.name for p in (root/"jobs").iterdir() if p.is_dir()}, "Incomplete set of desks")
-    jobs = [root/"jobs"/key for key in order]
+    check(order == read(root/"indices.json"), "Different order")
+    for name, group in (("jobs",order[:18]), ("resumed",order[17:])):
+        check(set(group) == {p.name for p in (root/name).iterdir() if p.is_dir()}, "Incomplete set of desks")
+    # Only the unassigned staging of desk 18 existed on the earlier host.
+    unused = root/"jobs"/order[17]
+    check(not (unused/"opened.json").exists()
+          and {p.name for p in (unused/"desk").iterdir()}=={"ask.py"}, "Multiple starts")
+    jobs = [root/("jobs" if i<17 else "resumed")/key for i,key in enumerate(order)]
     # In particular, do not look at request bodies during an active window.
     for p in jobs:
-        check((p/"done.json").is_file() != (p/"unopened.json").is_file(), "Open or ambiguous desk")
+        check(sum((p/(k+".json")).is_file() for k in ("done","unopened","interrupted"))==1,
+              "Open or ambiguous desk")
     lines, digests = [], {}
     for i, (key, folder) in enumerate(zip(order,jobs)):
         desk = folder/"desk"
@@ -34,23 +40,43 @@ def audit(root, measurement, author, reader, destination):
         check(read(folder/"ready.json") == ready, "Wrong opening")
         data = slot(prepared,i)
         check(sha((root/"slots"/(key+".json")).read_bytes()) == freeze["slots"][key], "Changed desk")
-        if (folder/"unopened.json").is_file():
+        stopped = (folder/"interrupted.json").is_file()
+        check(stopped==(i in (15,16)), "Unknown restart")
+        if stopped:
+            check(read(folder/"interrupted.json")==dict(slot=key, opened=i==15, reason="host_restart",
+                  terminal="interrupted" if i==15 else "unopened") and not (folder/"run.json").exists(),
+                  "Ambiguous interruption")
+        if stopped and i==16:
+            check(not (folder/"opened.json").exists(), "Unexpected opening")
+            raw = (compact(dict(slot=key,terminal="unopened"))+"\n").encode()
+        elif (folder/"unopened.json").is_file():
             check(not (folder/"opened.json").exists() and not (folder/"run.json").exists()
                   and read(folder/"unopened.json") == {"slot":key}, "Unexpected attempt")
             raw = (compact(dict(slot=key,terminal="unopened"))+"\n").encode()
         else:
-            raw = (folder/"run.json").read_bytes()
-            state = decode(raw)
-            check(read(folder/"done.json") == dict(slot=key, digest=digest(raw)), "Wrong completion")
+            if stopped:
+                from partial import inspect
+                from desk import TOTAL_NS
+                observed = read(folder/"opened.json")
+                log = folder/"progress.jsonl"
+                prefix = [decode(x) for x in log.read_bytes().splitlines()] if log.exists() else []
+                state = dict(slot=key, terminal="interrupted", start=observed["start"], clock=observed["wall"],
+                             events=prefix, allowance_ns=TOTAL_NS, input=sha(compact(data).encode()))
+                inspect(state, data, key)
+                raw = (compact(state)+"\n").encode()
+            else:
+                raw = (folder/"run.json").read_bytes()
+                state = decode(raw)
+                check(read(folder/"done.json") == dict(slot=key, digest=digest(raw)), "Wrong completion")
+                verify(state, data, key)
             check((desk/"closed").read_bytes() == b"", "Missing close")
             check(read(folder/"opened.json") == dict(slot=key, start=state["start"], wall=state["clock"]),
                   "Start clock mismatch")
-            verify(state, data, key)
             log = folder/"progress.jsonl"
             real = [decode(line) for line in log.read_bytes().splitlines()] if log.exists() else []
             # Timing out while awaiting a request leaves the last completed event in progress.
             events = state["events"]
-            check(real == events[:-1] or (state["terminal"] == "expired" and real == events),
+            check(real == events[:-1] or (state["terminal"] in ("expired","interrupted") and real == events),
                   "Mismatched observer progress")
             for j, item in enumerate(events):
                 stem = desk/f"{j:04d}"

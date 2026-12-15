@@ -88,6 +88,20 @@ def report(people, items, counts):
                   "Perfect and valid count whole sessions.", ""])
     lines += table(["Method","Full","Positive correct","Null correct","Available","Number","Sources",
                     "Unseen","Unsupported","Perfect","Valid"],summary)
+    title_only = {"Q08","Q45","Q53","Q54"}
+    secondary = []
+    for key in a.METHODS:
+        group = a.subset(primary,key)
+        easy = [r for r in group if r["id"] in title_only]
+        a.check(len(easy)==8 and all(not r["positive"] for r in easy),"Different title absences")
+        harder = [r for r in group if r["id"] not in title_only]
+        secondary.append([NAMES[key],a.totals(easy)["full"],a.totals(harder)["absent"],a.totals(harder)["full"]])
+    lines += ["## What the free inventory reveals","",
+              "The [pretrial challenge](review/challenge/challenge.md) found four missing profiles "
+              "recognizable by title alone. Those are Q08, Q45, Q53 and Q54 in the second reading. "
+              "The table separates their eight appearances from the other 120 requests. A null can be "
+              "correct without showing why the evidence was inadequate.",""]
+    lines += table(["Method","Title nulls / 8","Other nulls / 24","Other full / 120"],secondary)
     lines += ["## Resources", "",
               "For incomplete or invalid windows, charge all allowances. A missing start contributes no measured "
               "usage and full charges. Charged / full includes losses. Evidence tokens price complete delivered "
@@ -131,6 +145,38 @@ def report(people, items, counts):
     lines += table(["Remove","Index or field","Author W / T / L","Second W / T / L","Both pass"],
                    [[kind,label,join(first),join(second),decision]
                     for kind,label,first,second,decision in a.sensitivity(people,items)])
+    lines += ["## Restart sensitivity", "",
+              "The host lost the observers for trials 16 and 17. The primary comparison retains both as "
+              "failures with full charges. Measured times and costs on those two rows are lower bounds. "
+              "The following split uses assignment order. Different sessions can have different difficulty. "
+              "Elapsed time on either side of the restart is not a randomized comparison.", ""]
+    split = []
+    for label,lo,hi in (("Before",1,15),("Interrupted",16,17),("After",18,96)):
+        for m in a.METHODS:
+            trials = [p for p in people if lo<=p["trial"]<=hi and p["method"]==m]
+            if not trials:
+                continue
+            base = [r for r in primary if lo<=r["trial"]<=hi and r["method"]==m]
+            split.append([label,NAMES[m],sum(p["status"]=="received" for p in trials),len(trials),
+                          a.totals(base)["full"],len(base),a.cost(trials,"tokens",True),
+                          round(a.cost(trials,"elapsed",True),2)])
+    lines += table(["Period","Method","Valid","Sessions","Correct","Requests","Charged tokens",
+                    "Charged seconds"],split)
+    lines += ["To retain the same tasks for all six methods, omit each affected session in its block "
+              "across every method. The last comparison restricts to complete assignment groups after "
+              "the restart. The first and second keys are scored separately.", ""]
+    cells = {(p["block"],p["session"]) for p in people}
+    pairs = []
+    for label,threshold in (("Omit interrupted groups",16),("Post-restart groups",1)):
+        remove = {(p["block"],p["session"]) for p in people if threshold<=p["trial"]<=17}
+        keep = cells-remove
+        sample = [p for p in people if (p["block"],p["session"]) in keep]
+        a.check(len(sample)==len(keep)*len(a.METHODS),"Uneven restart subset")
+        for key in ("author","second"):
+            rows = [r for r in items if r["rule"]==key and (r["block"],r["session"]) in keep]
+            pairs.append([label,key,len(keep)*8,*[a.totals(a.subset(rows,m))["full"] for m in a.METHODS],
+                          join(a.paired(rows)),a.preference(sample,rows)])
+    lines += table(["Subset","Key","Per arm",*[NAMES[m] for m in a.METHODS],"W / T / L","Pass"],pairs)
     lines += ["## Start and closure checks","",
               f"{len(sequence)} of 96 assignments opened. " +
               ("All observed starts followed the registered order." if sequence==sorted(sequence)

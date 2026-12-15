@@ -1,0 +1,1925 @@
+{
+  "runs": [
+    {
+      "id": "svgnsezgcf",
+      "domain": "Mathematics",
+      "objective": "Audit grid trapezoids with foot 9 and cap 5",
+      "share": true,
+      "attempts": [
+        {
+          "id": "lmeo4vpqz0",
+          "certificate": 20,
+          "check": {
+            "status": "unresolved",
+            "detail": "The cap starts 3 steps right of the foot's left end. The proposed border tally is too large by 2 lattice sites. No interior tally certified."
+          }
+        },
+        {
+          "id": "n0l28l929s",
+          "certificate": 16,
+          "check": {
+            "status": "conditional",
+            "detail": "Height 5 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "At a signed offset of -2 steps (cap left end minus foot left end), the rim contains 16 grid points and the open interior contains 28.",
+            "assumptions": {
+              "cap ruling": "lower"
+            }
+          }
+        },
+        {
+          "id": "k8j4uog2j0",
+          "certificate": 16,
+          "check": {
+            "status": "partial",
+            "detail": "Height 8 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "When the cap starts 1 step left of the foot's left end, the trapezoid has 16 border points including the corners, plus 49 strictly interior grid points."
+          }
+        },
+        {
+          "id": "q885569rb1",
+          "certificate": 18,
+          "check": {
+            "status": "partial",
+            "detail": "Height 9 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "At a signed offset of +1 steps (cap left end minus foot left end), the rim contains 18 grid points and the open interior contains 55."
+          }
+        },
+        {
+          "id": "pujo6sgix5",
+          "certificate": 16,
+          "check": {
+            "status": "partial",
+            "detail": "Height 8 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "The cap starts 3 steps left of the foot's left end. There are 49 lattice sites strictly inside the tile and 16 on its boundary."
+          },
+          "updated": {
+            "status": "partial",
+            "detail": "Height 10 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "The cap starts 3 steps left of the foot's left end. There are 63 lattice sites strictly inside the tile and 16 on its boundary."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sw25mhguq6",
+      "domain": "Physical science",
+      "objective": "Integrate the output from the cyan sheet alone",
+      "share": true,
+      "attempts": [
+        {
+          "id": "o7m9jkeixj",
+          "certificate": 440,
+          "check": {
+            "status": "partial",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "For the independent scan at a 5 mm slit the five lines together carry 349/8 mW after filtration. The 440 nm component carries the most power."
+          },
+          "updated": {
+            "status": "unresolved",
+            "detail": "With the 5 mm entrance slit the proposed peak wavelength is 50 nm below the true peak. No transmitted total certified."
+          }
+        },
+        {
+          "id": "in4wa3l8t9",
+          "certificate": 440,
+          "check": {
+            "status": "conditional",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "An opening of 6 mm gives a combined exit power of 157/4 mW from the five lines. The peak by line power is at 440 nm.",
+            "assumptions": {
+              "lamp preset": "tungsten"
+            }
+          }
+        },
+        {
+          "id": "nnxv33dwn9",
+          "certificate": 490,
+          "check": {
+            "status": "partial",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "With an entrance width of 1 mm, the strongest outgoing line is at 490 nm. Total transmitted power across the lines is 271/8 mW."
+          }
+        },
+        {
+          "id": "a7rjhctalu",
+          "certificate": 490,
+          "check": {
+            "status": "partial",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "With an entrance width of 4 mm, the strongest outgoing line is at 490 nm. Total transmitted power across the lines is 161/4 mW."
+          }
+        },
+        {
+          "id": "rk73wvqz5b",
+          "certificate": 440,
+          "check": {
+            "status": "conditional",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "An opening of 3 mm gives a combined exit power of 309/8 mW from the five lines. The peak by line power is at 440 nm.",
+            "assumptions": {
+              "lamp preset": "daylight"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "jx3ng4uous",
+      "domain": "Engineering",
+      "objective": "Scan for peak mean thickness with a full 3 by 3 square",
+      "share": true,
+      "attempts": [
+        {
+          "id": "qsj1gkcxcf",
+          "certificate": 11,
+          "check": {
+            "status": "conditional",
+            "detail": "Scanned all 9 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "On the 30 µm grade, mean coating peaks at 281/9 µm over the covered cells. The top left corner is row 3, column 1.",
+            "assumptions": {
+              "coupon face": "matte"
+            }
+          }
+        },
+        {
+          "id": "py200tt2jz",
+          "certificate": 11,
+          "check": {
+            "status": "partial",
+            "detail": "Scanned all 9 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "The 20 µm coupon has its thickest average patch, 200/9 µm, with the stencil's top left at row 3, column 1."
+          }
+        },
+        {
+          "id": "qz7jawik4w",
+          "certificate": 13,
+          "check": {
+            "status": "partial",
+            "detail": "Scanned all 9 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "For nominal thickness 40 µm the best placement starts at row 3, column 3 (top left). It averages 43 µm."
+          },
+          "updated": {
+            "status": "partial",
+            "detail": "Scanned all 9 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "For nominal thickness 40 µm the best placement starts at row 3, column 3 (top left). It averages 389/9 µm."
+          }
+        },
+        {
+          "id": "z4jlxr6v1o",
+          "certificate": 6,
+          "check": {
+            "status": "conditional",
+            "detail": "Scanned all 9 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "For nominal thickness 25 µm the best placement starts at row 2, column 1 (top left). It averages 74/3 µm.",
+            "assumptions": {
+              "coupon face": "glossy"
+            }
+          }
+        },
+        {
+          "id": "xszlq4hmei",
+          "certificate": 11,
+          "check": {
+            "status": "partial",
+            "detail": "Scanned all 9 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "On the 45 µm grade, mean coating peaks at 419/9 µm over the covered cells. The top left corner is row 3, column 1."
+          }
+        }
+      ]
+    },
+    {
+      "id": "xbwngm0x2k",
+      "domain": "Quantitative linguistics",
+      "objective": "Audit segmentations with singles, VC and VCV groups",
+      "share": true,
+      "attempts": [
+        {
+          "id": "g5h0k6qvt2",
+          "certificate": 9,
+          "check": {
+            "status": "partial",
+            "detail": "All 13 signs covered once, including the disputed sign if present.",
+            "verified_claim": "The minimum group count for the neck inscription is 9. Counting all lengths gives 14 possible segmentations with no overlaps or gaps."
+          }
+        },
+        {
+          "id": "lnqkxnnrtz",
+          "certificate": 8,
+          "check": {
+            "status": "conditional",
+            "detail": "All 11 signs covered once, including the disputed sign if present.",
+            "verified_claim": "The handle strip has 10 distinct ways to place word boundaries. The shortest full reading uses 8 groups in the given sign order.",
+            "assumptions": {
+              "unclear sign": "vowel"
+            }
+          }
+        },
+        {
+          "id": "f7t88hanc7",
+          "certificate": 12,
+          "check": {
+            "status": "unresolved",
+            "detail": "On the shoulder strip the trial overstates the minimum by 1 group. The total number of complete segmentations remains open."
+          }
+        },
+        {
+          "id": "hzrhnwpd32",
+          "certificate": 11,
+          "check": {
+            "status": "partial",
+            "detail": "All 14 signs covered once, including the disputed sign if present.",
+            "verified_claim": "The minimum group count for the base inscription is 11. Counting all lengths gives 10 possible segmentations with no overlaps or gaps."
+          }
+        },
+        {
+          "id": "ugzn7d7dlq",
+          "certificate": 8,
+          "check": {
+            "status": "conditional",
+            "detail": "All 12 signs covered once, including the disputed sign if present.",
+            "verified_claim": "The rim strip has 14 distinct ways to place word boundaries. The shortest full reading uses 8 groups in the given sign order.",
+            "assumptions": {
+              "unclear sign": "consonant"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "el7ytliib0",
+      "domain": "Engineering",
+      "objective": "Check the highest mean under a solid 2 by 2 square",
+      "share": false,
+      "attempts": [
+        {
+          "id": "z9hkz7xs2m",
+          "certificate": 6,
+          "check": {
+            "status": "partial",
+            "detail": "Scanned all 16 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "The 40 µm coupon has its thickest average patch, 42 µm, with the stencil's top left at row 2, column 1."
+          }
+        },
+        {
+          "id": "ezw36cuewb",
+          "certificate": 17,
+          "check": {
+            "status": "partial",
+            "detail": "Scanned all 16 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "The 25 µm coupon has its thickest average patch, 103/4 µm, with the stencil's top left at row 4, column 2."
+          }
+        },
+        {
+          "id": "ibr70ynve8",
+          "certificate": 17,
+          "check": {
+            "status": "conditional",
+            "detail": "Scanned all 16 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "On the 35 µm grade, mean coating peaks at 39 µm over the covered cells. The top left corner is row 4, column 2.",
+            "assumptions": {
+              "coupon face": "matte"
+            }
+          }
+        },
+        {
+          "id": "dc1hsiqrn5",
+          "certificate": 9,
+          "check": {
+            "status": "conditional",
+            "detail": "Scanned all 16 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "On the 20 µm grade, mean coating peaks at 21 µm over the covered cells. The top left corner is row 2, column 4.",
+            "assumptions": {
+              "coupon face": "glossy"
+            }
+          }
+        },
+        {
+          "id": "ljyexjyszu",
+          "certificate": 6,
+          "check": {
+            "status": "partial",
+            "detail": "Scanned all 16 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "For nominal thickness 30 µm the best placement starts at row 2, column 1 (top left). It averages 133/4 µm."
+          }
+        }
+      ]
+    },
+    {
+      "id": "yw7msq0vq1",
+      "domain": "Mathematics",
+      "objective": "Check lattice counts on a 9-unit foot under a 7-unit cap",
+      "share": true,
+      "attempts": [
+        {
+          "id": "mw25edseji",
+          "certificate": 18,
+          "check": {
+            "status": "partial",
+            "detail": "Height 7 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "At a signed offset of +1 steps (cap left end minus foot left end), the rim contains 18 grid points and the open interior contains 48."
+          }
+        },
+        {
+          "id": "rwf2okx76k",
+          "certificate": 20,
+          "check": {
+            "status": "conditional",
+            "detail": "Height 9 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "The cap starts 3 steps right of the foot's left end. There are 63 lattice sites strictly inside the tile and 20 on its boundary.",
+            "assumptions": {
+              "cap ruling": "lower"
+            }
+          }
+        },
+        {
+          "id": "si3o7t1e9f",
+          "certificate": 20,
+          "check": {
+            "status": "conditional",
+            "detail": "Height 12 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "When the cap starts 1 step left of the foot's left end, the trapezoid has 20 border points including the corners, plus 87 strictly interior grid points.",
+            "assumptions": {
+              "cap ruling": "higher"
+            }
+          }
+        },
+        {
+          "id": "vpftlvqvi7",
+          "certificate": 24,
+          "check": {
+            "status": "partial",
+            "detail": "Height 7 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "When the cap starts 2 steps right of the foot's left end, the trapezoid has 24 border points including the corners, plus 45 strictly interior grid points."
+          },
+          "updated": {
+            "status": "unresolved",
+            "detail": "The cap starts 2 steps right of the foot's left end. The proposed border tally is short by 4 lattice sites. No interior tally certified."
+          }
+        },
+        {
+          "id": "otm2fvtgk3",
+          "certificate": 20,
+          "check": {
+            "status": "partial",
+            "detail": "Height 10 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "At a signed offset of -2 steps (cap left end minus foot left end), the rim contains 20 grid points and the open interior contains 71."
+          }
+        }
+      ]
+    },
+    {
+      "id": "o0utc6zskg",
+      "domain": "Quantitative linguistics",
+      "objective": "Segment pottery strips into singles, CV or VCV",
+      "share": true,
+      "attempts": [
+        {
+          "id": "git5uxo1ld",
+          "certificate": 11,
+          "check": {
+            "status": "conditional",
+            "detail": "All 15 signs covered once, including the disputed sign if present.",
+            "verified_claim": "The handle strip has 16 distinct ways to place word boundaries. The shortest full reading uses 11 groups in the given sign order.",
+            "assumptions": {
+              "unclear sign": "consonant"
+            }
+          }
+        },
+        {
+          "id": "xunl8e1y8w",
+          "certificate": 6,
+          "check": {
+            "status": "conditional",
+            "detail": "All 10 signs covered once, including the disputed sign if present.",
+            "verified_claim": "The rim strip has 15 distinct ways to place word boundaries. The shortest full reading uses 6 groups in the given sign order.",
+            "assumptions": {
+              "unclear sign": "vowel"
+            }
+          }
+        },
+        {
+          "id": "qpmkjbobzn",
+          "certificate": 8,
+          "check": {
+            "status": "partial",
+            "detail": "All 12 signs covered once, including the disputed sign if present.",
+            "verified_claim": "On the shoulder, the entire line splits into allowed units in 15 ways. The minimum of 8 groups covers every sign exactly once."
+          }
+        },
+        {
+          "id": "d6nea312bc",
+          "certificate": 8,
+          "check": {
+            "status": "partial",
+            "detail": "All 14 signs covered once, including the disputed sign if present.",
+            "verified_claim": "The minimum group count for the neck inscription is 8. Counting all lengths gives 42 possible segmentations with no overlaps or gaps."
+          }
+        },
+        {
+          "id": "i7czhtjc9f",
+          "certificate": 11,
+          "check": {
+            "status": "partial",
+            "detail": "All 15 signs covered once, including the disputed sign if present.",
+            "verified_claim": "On the belly, the entire line splits into allowed units in 12 ways. The minimum of 11 groups covers every sign exactly once."
+          },
+          "updated": {
+            "status": "unresolved",
+            "detail": "On the belly strip the trial overstates the minimum by 1 group. The total number of complete segmentations remains open."
+          }
+        }
+      ]
+    },
+    {
+      "id": "vvs159v13p",
+      "domain": "Physical science",
+      "objective": "Measure transmitted power through amber glass alone",
+      "share": true,
+      "attempts": [
+        {
+          "id": "tq8rh5gniq",
+          "certificate": 640,
+          "check": {
+            "status": "partial",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "An opening of 3 mm gives a combined exit power of 137/4 mW from the five lines. The peak by line power is at 640 nm."
+          }
+        },
+        {
+          "id": "dqts3ijdzk",
+          "certificate": 590,
+          "check": {
+            "status": "conditional",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "With an entrance width of 4 mm, the strongest outgoing line is at 590 nm. Total transmitted power across the lines is 49 mW.",
+            "assumptions": {
+              "lamp preset": "tungsten"
+            }
+          }
+        },
+        {
+          "id": "d9bqqqe5h0",
+          "certificate": 640,
+          "check": {
+            "status": "conditional",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "With an entrance width of 1 mm, the strongest outgoing line is at 640 nm. Total transmitted power across the lines is 223/8 mW.",
+            "assumptions": {
+              "lamp preset": "daylight"
+            }
+          }
+        },
+        {
+          "id": "rf52bwr55t",
+          "certificate": 540,
+          "check": {
+            "status": "unresolved",
+            "detail": "With the 6 mm entrance slit the proposed peak wavelength is 50 nm below the true peak. No transmitted total certified."
+          }
+        },
+        {
+          "id": "hswhjm0eyu",
+          "certificate": 590,
+          "check": {
+            "status": "partial",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "For the independent scan at a 2 mm slit the five lines together carry 227/8 mW after filtration. The 590 nm component carries the most power."
+          }
+        }
+      ]
+    },
+    {
+      "id": "e78ijm6jyh",
+      "domain": "Mathematics",
+      "objective": "Trace grid tiles with a 9-unit cap on an 11-unit foot",
+      "share": false,
+      "attempts": [
+        {
+          "id": "azre8dxh30",
+          "certificate": 22,
+          "check": {
+            "status": "conditional",
+            "detail": "Height 6 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "The cap starts 1 step right of the foot's left end. There are 50 lattice sites strictly inside the tile and 22 on its boundary.",
+            "assumptions": {
+              "cap ruling": "lower"
+            }
+          }
+        },
+        {
+          "id": "bu9y4ua5k6",
+          "certificate": 30,
+          "check": {
+            "status": "partial",
+            "detail": "Height 9 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "At a signed offset of +2 steps (cap left end minus foot left end), the rim contains 30 grid points and the open interior contains 76."
+          }
+        },
+        {
+          "id": "x4bjyxe94j",
+          "certificate": 24,
+          "check": {
+            "status": "conditional",
+            "detail": "Height 15 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "When the cap starts 3 steps right of the foot's left end, the trapezoid has 24 border points including the corners, plus 139 strictly interior grid points.",
+            "assumptions": {
+              "cap ruling": "higher"
+            }
+          }
+        },
+        {
+          "id": "k9omj4y0wo",
+          "certificate": 22,
+          "check": {
+            "status": "partial",
+            "detail": "Height 11 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "At a signed offset of -1 steps (cap left end minus foot left end), the rim contains 22 grid points and the open interior contains 100."
+          }
+        },
+        {
+          "id": "w4ydvuiij2",
+          "certificate": 22,
+          "check": {
+            "status": "partial",
+            "detail": "Height 14 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "When the cap starts 3 steps left of the foot's left end, the trapezoid has 22 border points including the corners, plus 130 strictly interior grid points."
+          }
+        }
+      ]
+    },
+    {
+      "id": "uoz2uvej8u",
+      "domain": "Engineering",
+      "objective": "Find the thickest mean patch under a solid 3-row, 2-column stencil",
+      "share": true,
+      "attempts": [
+        {
+          "id": "s62f0oqk3k",
+          "certificate": 1,
+          "check": {
+            "status": "partial",
+            "detail": "Scanned all 12 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "For nominal thickness 25 µm the best placement starts at row 1, column 1 (top left). It averages 157/6 µm."
+          }
+        },
+        {
+          "id": "oxdr6aie1p",
+          "certificate": 4,
+          "check": {
+            "status": "partial",
+            "detail": "Scanned all 12 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "The 35 µm coupon has its thickest average patch, 113/3 µm, with the stencil's top left at row 1, column 4."
+          }
+        },
+        {
+          "id": "xsgiawclax",
+          "certificate": 1,
+          "check": {
+            "status": "unresolved",
+            "detail": "For the 30 µm grade the nominated top left corner is 1 grid step from the winning corner (row and column distances added). Peak mean unverified."
+          }
+        },
+        {
+          "id": "k6re4hcilg",
+          "certificate": 9,
+          "check": {
+            "status": "conditional",
+            "detail": "Scanned all 12 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "On the 45 µm grade, mean coating peaks at 46 µm over the covered cells. The top left corner is row 2, column 4.",
+            "assumptions": {
+              "coupon face": "matte"
+            }
+          }
+        },
+        {
+          "id": "wna6conau4",
+          "certificate": 14,
+          "check": {
+            "status": "conditional",
+            "detail": "Scanned all 12 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "The 20 µm coupon has its thickest average patch, 45/2 µm, with the stencil's top left at row 3, column 4.",
+            "assumptions": {
+              "coupon face": "glossy"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "hcrjrduey5",
+      "domain": "Physical science",
+      "objective": "Test cyan glass followed by a rose sheet",
+      "share": true,
+      "attempts": [
+        {
+          "id": "qem140nxdg",
+          "certificate": 440,
+          "check": {
+            "status": "conditional",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "For the independent scan at a 1 mm slit the five lines together carry 101/8 mW after filtration. The 440 nm component carries the most power.",
+            "assumptions": {
+              "lamp preset": "tungsten"
+            }
+          }
+        },
+        {
+          "id": "p0ydz1w5f2",
+          "certificate": 440,
+          "check": {
+            "status": "partial",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "An opening of 2 mm gives a combined exit power of 1101/64 mW from the five lines. The peak by line power is at 440 nm."
+          }
+        },
+        {
+          "id": "r016bx8ld7",
+          "certificate": 440,
+          "check": {
+            "status": "partial",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "With an entrance width of 3 mm, the strongest outgoing line is at 440 nm. Total transmitted power across the lines is 817/64 mW."
+          }
+        },
+        {
+          "id": "ato7e6bdc0",
+          "certificate": 440,
+          "check": {
+            "status": "conditional",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "An opening of 5 mm gives a combined exit power of 1457/64 mW from the five lines. The peak by line power is at 440 nm.",
+            "assumptions": {
+              "lamp preset": "daylight"
+            }
+          }
+        },
+        {
+          "id": "ekcnletlr6",
+          "certificate": 490,
+          "check": {
+            "status": "unresolved",
+            "detail": "With the 4 mm entrance slit the proposed peak wavelength is 50 nm above the true peak. No transmitted total certified."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ockbcedo0f",
+      "domain": "Engineering",
+      "objective": "Maximize mean coating under a solid stencil of 2 rows by 3 columns",
+      "share": true,
+      "attempts": [
+        {
+          "id": "dkmwew5lw7",
+          "certificate": 13,
+          "check": {
+            "status": "partial",
+            "detail": "Scanned all 12 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "On the 35 µm grade, mean coating peaks at 109/3 µm over the covered cells. The top left corner is row 3, column 3."
+          },
+          "updated": {
+            "status": "unresolved",
+            "detail": "For the 35 µm grade the nominated top left corner is 3 grid steps from the winning corner (row and column distances added). Peak mean unverified."
+          }
+        },
+        {
+          "id": "pxut1520p7",
+          "certificate": 16,
+          "check": {
+            "status": "conditional",
+            "detail": "Scanned all 12 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "The 25 µm coupon has its thickest average patch, 28 µm, with the stencil's top left at row 4, column 1.",
+            "assumptions": {
+              "coupon face": "matte"
+            }
+          }
+        },
+        {
+          "id": "iwsqyfach8",
+          "certificate": 12,
+          "check": {
+            "status": "partial",
+            "detail": "Scanned all 12 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "On the 20 µm grade, mean coating peaks at 70/3 µm over the covered cells. The top left corner is row 3, column 2."
+          }
+        },
+        {
+          "id": "x31v8ldaqv",
+          "certificate": 6,
+          "check": {
+            "status": "partial",
+            "detail": "Scanned all 12 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "For nominal thickness 30 µm the best placement starts at row 2, column 1 (top left). It averages 100/3 µm."
+          }
+        },
+        {
+          "id": "vxld3v931o",
+          "certificate": 3,
+          "check": {
+            "status": "partial",
+            "detail": "Scanned all 12 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "The 40 µm coupon has its thickest average patch, 42 µm, with the stencil's top left at row 1, column 3."
+          }
+        }
+      ]
+    },
+    {
+      "id": "xdvcd43gl6",
+      "domain": "Quantitative linguistics",
+      "objective": "Parse inscriptions allowing single signs, VC and CVC",
+      "share": true,
+      "attempts": [
+        {
+          "id": "u65kbatrs4",
+          "certificate": 9,
+          "check": {
+            "status": "partial",
+            "detail": "All 15 signs covered once, including the disputed sign if present.",
+            "verified_claim": "On the shoulder, the entire line splits into allowed units in 60 ways. The minimum of 9 groups covers every sign exactly once."
+          },
+          "updated": {
+            "status": "partial",
+            "detail": "All 15 signs covered once, including the disputed sign if present.",
+            "verified_claim": "On the shoulder, the entire line splits into allowed units in 75 ways. The minimum of 9 groups covers every sign exactly once."
+          }
+        },
+        {
+          "id": "czcqrbdo4u",
+          "certificate": 9,
+          "check": {
+            "status": "conditional",
+            "detail": "All 12 signs covered once, including the disputed sign if present.",
+            "verified_claim": "The minimum group count for the base inscription is 9. Counting all lengths gives 10 possible segmentations with no overlaps or gaps.",
+            "assumptions": {
+              "unclear sign": "vowel"
+            }
+          }
+        },
+        {
+          "id": "p40abq0o8z",
+          "certificate": 8,
+          "check": {
+            "status": "partial",
+            "detail": "All 13 signs covered once, including the disputed sign if present.",
+            "verified_claim": "The minimum group count for the neck inscription is 8. Counting all lengths gives 18 possible segmentations with no overlaps or gaps."
+          }
+        },
+        {
+          "id": "cl8ycilssv",
+          "certificate": 11,
+          "check": {
+            "status": "conditional",
+            "detail": "All 15 signs covered once, including the disputed sign if present.",
+            "verified_claim": "On the belly, the entire line splits into allowed units in 12 ways. The minimum of 11 groups covers every sign exactly once.",
+            "assumptions": {
+              "unclear sign": "consonant"
+            }
+          }
+        },
+        {
+          "id": "pupst3vr2x",
+          "certificate": 10,
+          "check": {
+            "status": "partial",
+            "detail": "All 15 signs covered once, including the disputed sign if present.",
+            "verified_claim": "The rim strip has 18 distinct ways to place word boundaries. The shortest full reading uses 10 groups in the given sign order."
+          }
+        }
+      ]
+    },
+    {
+      "id": "auc3aj5dim",
+      "domain": "Mathematics",
+      "objective": "Count lattice sites in tiles with foot 11 and cap 7",
+      "share": true,
+      "attempts": [
+        {
+          "id": "xkhx7q1k8l",
+          "certificate": 22,
+          "check": {
+            "status": "conditional",
+            "detail": "Height 12 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "The cap starts 1 step right of the foot's left end. There are 98 lattice sites strictly inside the tile and 22 on its boundary.",
+            "assumptions": {
+              "cap ruling": "higher"
+            }
+          }
+        },
+        {
+          "id": "eujykbmabm",
+          "certificate": 20,
+          "check": {
+            "status": "partial",
+            "detail": "Height 11 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "At a signed offset of +2 steps (cap left end minus foot left end), the rim contains 20 grid points and the open interior contains 90."
+          }
+        },
+        {
+          "id": "q4zfzz1ueh",
+          "certificate": 20,
+          "check": {
+            "status": "partial",
+            "detail": "Height 9 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "At a signed offset of -1 steps (cap left end minus foot left end), the rim contains 20 grid points and the open interior contains 72."
+          }
+        },
+        {
+          "id": "v5p6q1dkwd",
+          "certificate": 20,
+          "check": {
+            "status": "partial",
+            "detail": "Height 11 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "When the cap starts 3 steps right of the foot's left end, the trapezoid has 20 border points including the corners, plus 90 strictly interior grid points."
+          }
+        },
+        {
+          "id": "vfo49vkz7v",
+          "certificate": 20,
+          "check": {
+            "status": "partial",
+            "detail": "Height 8 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "When the cap starts 3 steps left of the foot's left end, the trapezoid has 20 border points including the corners, plus 63 strictly interior grid points."
+          }
+        }
+      ]
+    },
+    {
+      "id": "zjhx321yz3",
+      "domain": "Physical science",
+      "objective": "Track outgoing lines through amber followed by cyan",
+      "share": true,
+      "attempts": [
+        {
+          "id": "qiw1kmw5ih",
+          "certificate": 540,
+          "check": {
+            "status": "partial",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "For the independent scan at a 1 mm slit the five lines together carry 411/32 mW after filtration. The 540 nm component carries the most power."
+          }
+        },
+        {
+          "id": "x7atr88mzd",
+          "certificate": 540,
+          "check": {
+            "status": "conditional",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "With an entrance width of 6 mm, the strongest outgoing line is at 540 nm. Total transmitted power across the lines is 243/16 mW.",
+            "assumptions": {
+              "lamp preset": "daylight"
+            }
+          }
+        },
+        {
+          "id": "fnhjt6a1p7",
+          "certificate": 540,
+          "check": {
+            "status": "partial",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "With an entrance width of 3 mm, the strongest outgoing line is at 540 nm. Total transmitted power across the lines is 423/32 mW."
+          },
+          "updated": {
+            "status": "partial",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "With an entrance width of 3 mm, the strongest outgoing line is at 540 nm. Total transmitted power across the lines is 431/32 mW."
+          }
+        },
+        {
+          "id": "vh1psevibw",
+          "certificate": 540,
+          "check": {
+            "status": "conditional",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "An opening of 2 mm gives a combined exit power of 183/16 mW from the five lines. The peak by line power is at 540 nm.",
+            "assumptions": {
+              "lamp preset": "tungsten"
+            }
+          }
+        },
+        {
+          "id": "toydks71e7",
+          "certificate": 540,
+          "check": {
+            "status": "partial",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "An opening of 5 mm gives a combined exit power of 247/16 mW from the five lines. The peak by line power is at 540 nm."
+          }
+        }
+      ]
+    },
+    {
+      "id": "eyks87s6jc",
+      "domain": "Quantitative linguistics",
+      "objective": "Read pottery lines using singles, CV or VC",
+      "share": false,
+      "attempts": [
+        {
+          "id": "bygxi0k1mk",
+          "certificate": 9,
+          "check": {
+            "status": "partial",
+            "detail": "All 13 signs covered once, including the disputed sign if present.",
+            "verified_claim": "The minimum group count for the neck inscription is 9. Counting all lengths gives 54 possible segmentations with no overlaps or gaps."
+          }
+        },
+        {
+          "id": "to5ldzyf09",
+          "certificate": 10,
+          "check": {
+            "status": "conditional",
+            "detail": "All 14 signs covered once, including the disputed sign if present.",
+            "verified_claim": "The minimum group count for the base inscription is 10. Counting all lengths gives 54 possible segmentations with no overlaps or gaps.",
+            "assumptions": {
+              "unclear sign": "consonant"
+            }
+          }
+        },
+        {
+          "id": "o6ixkq59mb",
+          "certificate": 7,
+          "check": {
+            "status": "conditional",
+            "detail": "All 12 signs covered once, including the disputed sign if present.",
+            "verified_claim": "The rim strip has 78 distinct ways to place word boundaries. The shortest full reading uses 7 groups in the given sign order.",
+            "assumptions": {
+              "unclear sign": "vowel"
+            }
+          }
+        },
+        {
+          "id": "h6jp0dyw2q",
+          "certificate": 10,
+          "check": {
+            "status": "partial",
+            "detail": "All 15 signs covered once, including the disputed sign if present.",
+            "verified_claim": "On the shoulder, the entire line splits into allowed units in 78 ways. The minimum of 10 groups covers every sign exactly once."
+          }
+        },
+        {
+          "id": "e42x5kfiw9",
+          "certificate": 6,
+          "check": {
+            "status": "partial",
+            "detail": "All 10 signs covered once, including the disputed sign if present.",
+            "verified_claim": "On the belly, the entire line splits into allowed units in 63 ways. The minimum of 6 groups covers every sign exactly once."
+          }
+        }
+      ]
+    },
+    {
+      "id": "iphhs84j78",
+      "domain": "Physical science",
+      "objective": "Check light emerging from amber then rose glass",
+      "share": false,
+      "attempts": [
+        {
+          "id": "e8fdvsmgz1",
+          "certificate": 640,
+          "check": {
+            "status": "partial",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "For the independent scan at a 1 mm slit the five lines together carry 1427/64 mW after filtration. The 640 nm component carries the most power."
+          }
+        },
+        {
+          "id": "mkfed6oflq",
+          "certificate": 640,
+          "check": {
+            "status": "partial",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "An opening of 2 mm gives a combined exit power of 1245/64 mW from the five lines. The peak by line power is at 640 nm."
+          }
+        },
+        {
+          "id": "miuerxduib",
+          "certificate": 640,
+          "check": {
+            "status": "conditional",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "For the independent scan at a 4 mm slit the five lines together carry 1345/64 mW after filtration. The 640 nm component carries the most power.",
+            "assumptions": {
+              "lamp preset": "daylight"
+            }
+          }
+        },
+        {
+          "id": "bt2i0mjbv3",
+          "certificate": 640,
+          "check": {
+            "status": "partial",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "An opening of 5 mm gives a combined exit power of 401/16 mW from the five lines. The peak by line power is at 640 nm."
+          }
+        },
+        {
+          "id": "o0u6xcpk1a",
+          "certificate": 640,
+          "check": {
+            "status": "conditional",
+            "detail": "Five incident lines from 440 to 640 nm inclusive, spaced by 50 nm.",
+            "verified_claim": "With an entrance width of 3 mm, the strongest outgoing line is at 640 nm. Total transmitted power across the lines is 125/4 mW.",
+            "assumptions": {
+              "lamp preset": "tungsten"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r40jkes3xe",
+      "domain": "Mathematics",
+      "objective": "Measure trapezoids with cap 5 above foot 11",
+      "share": true,
+      "attempts": [
+        {
+          "id": "tf08ns4jy6",
+          "certificate": 18,
+          "check": {
+            "status": "conditional",
+            "detail": "Height 11 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "The cap starts 2 steps left of the foot's left end. There are 80 lattice sites strictly inside the tile and 18 on its boundary.",
+            "assumptions": {
+              "cap ruling": "higher"
+            }
+          }
+        },
+        {
+          "id": "id7ub4ugi8",
+          "certificate": 22,
+          "check": {
+            "status": "conditional",
+            "detail": "Height 9 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "When the cap starts 3 steps right of the foot's left end, the trapezoid has 22 border points including the corners, plus 62 strictly interior grid points.",
+            "assumptions": {
+              "cap ruling": "lower"
+            }
+          }
+        },
+        {
+          "id": "f60n6kxspe",
+          "certificate": 20,
+          "check": {
+            "status": "partial",
+            "detail": "Height 10 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "At a signed offset of +2 steps (cap left end minus foot left end), the rim contains 20 grid points and the open interior contains 71."
+          }
+        },
+        {
+          "id": "z5eknip1om",
+          "certificate": 22,
+          "check": {
+            "status": "partial",
+            "detail": "Height 12 grid steps. Each corner enters the rim count once.",
+            "verified_claim": "When the cap starts 3 steps left of the foot's left end, the trapezoid has 22 border points including the corners, plus 86 strictly interior grid points."
+          }
+        },
+        {
+          "id": "dnd1niq99z",
+          "certificate": 16,
+          "check": {
+            "status": "unresolved",
+            "detail": "The cap starts 1 step left of the foot's left end. The proposed border tally is short by 2 lattice sites. No interior tally certified."
+          }
+        }
+      ]
+    },
+    {
+      "id": "fqo4o14s7g",
+      "domain": "Engineering",
+      "objective": "Survey coating under a 3 by 3 frame with the center omitted",
+      "share": true,
+      "attempts": [
+        {
+          "id": "nraifv306x",
+          "certificate": 8,
+          "check": {
+            "status": "conditional",
+            "detail": "Scanned all 9 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "The 35 µm coupon has its thickest average patch, 291/8 µm, with the stencil's top left at row 2, column 3.",
+            "assumptions": {
+              "coupon face": "glossy"
+            }
+          }
+        },
+        {
+          "id": "tzh4gu0jld",
+          "certificate": 8,
+          "check": {
+            "status": "partial",
+            "detail": "Scanned all 9 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "The 20 µm coupon has its thickest average patch, 165/8 µm, with the stencil's top left at row 2, column 3."
+          }
+        },
+        {
+          "id": "rgyri172hg",
+          "certificate": 2,
+          "check": {
+            "status": "conditional",
+            "detail": "Scanned all 9 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "For nominal thickness 40 µm the best placement starts at row 1, column 2 (top left). It averages 329/8 µm.",
+            "assumptions": {
+              "coupon face": "matte"
+            }
+          }
+        },
+        {
+          "id": "bydv7iw0rd",
+          "certificate": 3,
+          "check": {
+            "status": "unresolved",
+            "detail": "For the 45 µm grade the nominated top left corner is 2 grid steps from the winning corner (row and column distances added). Peak mean unverified."
+          }
+        },
+        {
+          "id": "sameyyb0z8",
+          "certificate": 8,
+          "check": {
+            "status": "partial",
+            "detail": "Scanned all 9 placements on this 5 by 5 coupon without rotation.",
+            "verified_claim": "On the 30 µm grade, mean coating peaks at 247/8 µm over the covered cells. The top left corner is row 2, column 3."
+          }
+        }
+      ]
+    },
+    {
+      "id": "vjjo4pthkh",
+      "domain": "Quantitative linguistics",
+      "objective": "Count readings using single signs, CV and CVC groups",
+      "share": true,
+      "attempts": [
+        {
+          "id": "lpztgnj63z",
+          "certificate": 10,
+          "check": {
+            "status": "conditional",
+            "detail": "All 14 signs covered once, including the disputed sign if present.",
+            "verified_claim": "On the shoulder, the entire line splits into allowed units in 20 ways. The minimum of 10 groups covers every sign exactly once.",
+            "assumptions": {
+              "unclear sign": "consonant"
+            }
+          }
+        },
+        {
+          "id": "guv2q47jox",
+          "certificate": 10,
+          "check": {
+            "status": "unresolved",
+            "detail": "On the handle strip the trial overstates the minimum by 1 group. The total number of complete segmentations remains open."
+          }
+        },
+        {
+          "id": "mofrthrnrx",
+          "certificate": 8,
+          "check": {
+            "status": "conditional",
+            "detail": "All 12 signs covered once, including the disputed sign if present.",
+            "verified_claim": "On the belly, the entire line splits into allowed units in 12 ways. The minimum of 8 groups covers every sign exactly once.",
+            "assumptions": {
+              "unclear sign": "vowel"
+            }
+          }
+        },
+        {
+          "id": "hcsnxlefe6",
+          "certificate": 11,
+          "check": {
+            "status": "partial",
+            "detail": "All 15 signs covered once, including the disputed sign if present.",
+            "verified_claim": "The minimum group count for the base inscription is 11. Counting all lengths gives 12 possible segmentations with no overlaps or gaps."
+          }
+        },
+        {
+          "id": "ofc6oiezv7",
+          "certificate": 11,
+          "check": {
+            "status": "partial",
+            "detail": "All 15 signs covered once, including the disputed sign if present.",
+            "verified_claim": "The rim strip has 12 distinct ways to place word boundaries. The shortest full reading uses 11 groups in the given sign order."
+          }
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "gwxxu0do11",
+      "domain": "Mathematics",
+      "objective": "What fraction of the pooled interior points belongs to the tile with the 9-unit foot? Count tiles separately.",
+      "note": "Use foot/cap pairs 9/7, 11/5 and 11/7. Each upper left end is three steps right of the lower one. Follow the lower rulings where needed.",
+      "targets": [
+        "rwf2okx76k",
+        "v5p6q1dkwd",
+        "id7ub4ugi8"
+      ],
+      "answer": "63/215",
+      "justification": "The 9-unit foot contributes 63 sites to a total of 63 + 62 + 90. Divide its count by the total. Result 63/215."
+    },
+    {
+      "id": "eh285td5qg",
+      "domain": "Engineering",
+      "objective": "What is the absolute difference in µm between the peak means for the selected coupons? Optimize each separately.",
+      "note": "Use solid rectangles of 2 rows by 3 columns and 3 rows by 2 columns on 25 µm stock. Take matte if a face is specified.",
+      "targets": [
+        "pxut1520p7",
+        "s62f0oqk3k"
+      ],
+      "answer": "11/6",
+      "justification": "Take the absolute difference of the independently maximized means 28 and 157/6 µm. Result 11/6."
+    },
+    {
+      "id": "ynumdffi6t",
+      "domain": "Quantitative linguistics",
+      "objective": "How many segmentations of the strip contain a group of more than one sign? A single sign can always stand alone.",
+      "note": "Read the belly inscription allowing CV and VCV beyond singles.",
+      "targets": [],
+      "answer": null,
+      "justification": "Only an error in the minimum survives the recheck. Either revised strip CVVVCVCCVVVCCVC or VVCVCVCCVVVCCVC gives the same error with distinct parse totals. These give 23 or 27 for the request."
+    },
+    {
+      "id": "qgnj8r8tzp",
+      "domain": "Physical science",
+      "objective": "A neutral cover passes three quarters of every exiting line. What power in mW now reaches the receiver?",
+      "note": "The entrance is 5 mm wide. Use the cyan pane on its own before the cover.",
+      "targets": [],
+      "answer": null,
+      "justification": "The failed peak test leaves the total open. The revised incident powers (16, 19, 19, 12, 9) or (16, 20, 19, 12, 9) mW, in increasing wavelength order, give the same peak error. These give 555/16 or 1131/32 for the request."
+    },
+    {
+      "id": "ijw8yar63y",
+      "domain": "Mathematics",
+      "objective": "What area do the selected tiles cover in square grid units without overlap? For each, area equals the interior count plus half the border count minus one.",
+      "note": "Read foot/cap widths as 9/5, 11/5 and 11/7. Each cap begins three steps left of its foot.",
+      "targets": [
+        "pujo6sgix5",
+        "vfo49vkz7v",
+        "z5eknip1om"
+      ],
+      "answer": "238",
+      "justification": "Apply the lattice area formula to each current interior and rim count, then sum 70 + 96 + 72 square units. Result 238."
+    },
+    {
+      "id": "xuau7jwo3y",
+      "domain": "Quantitative linguistics",
+      "objective": "What is the minimum total number of groups for a complete reading? Keep the breaks between strips mandatory.",
+      "note": "Take the rim texts with longer units CV and CVC, and VC and VCV. Read a doubtful sign as a consonant.",
+      "targets": [
+        "ofc6oiezv7",
+        "ugzn7d7dlq"
+      ],
+      "answer": "19",
+      "justification": "Each strip can achieve its own shortest reading. Add 11 + 8 groups. Result 19."
+    },
+    {
+      "id": "rwurev3z5g",
+      "domain": "Physical science",
+      "objective": "What total power in mW does a receiver collect from the selected exit beams? The independent scans add without interference.",
+      "note": "At 5 mm combine amber alone with the cyan then rose path. Use daylight where the preset matters.",
+      "targets": [],
+      "answer": null,
+      "justification": "Only the layered output is fixed. On the amber path, incident powers (4,8,12,18,10) or (4,8,12,18,12) mW in increasing wavelength order fit. These give 3745/64 or 3873/64 for the request."
+    },
+    {
+      "id": "ul8o878al5",
+      "domain": "Mathematics",
+      "objective": "How many strictly interior lattice sites do the selected tiles contribute in all? Count them separately.",
+      "note": "Foot 11 with cap lengths 5 and 7. The left endpoints above sit three steps left of those below.",
+      "targets": [
+        "z5eknip1om",
+        "vfo49vkz7v"
+      ],
+      "answer": "149",
+      "justification": "Add the strict interior counts 86 + 63. Result 149."
+    },
+    {
+      "id": "nvbdg3u0k7",
+      "domain": "Engineering",
+      "objective": "At the highest-mean placement, how much coating lies under the active cells in mm³? Each cell is 2 mm² and 1 µm is 1/1000 mm.",
+      "note": "Choose the glossy face on the 20 µm stock under a solid stencil covering 3 rows and 2 columns as filed.",
+      "targets": [
+        "wna6conau4"
+      ],
+      "answer": "27/100",
+      "justification": "6 active cells at a mean of 45/2 µm give 6 × 45/2 × 2/1000 mm³. Result 27/100."
+    },
+    {
+      "id": "mfgeoqi8qc",
+      "domain": "Physical science",
+      "objective": "A neutral cover passes three quarters of every exiting line. What power in mW now reaches the receiver?",
+      "note": "Add it to the single cyan pane with a 4 mm aperture.",
+      "targets": [
+        "a7rjhctalu"
+      ],
+      "answer": "483/16",
+      "justification": "The neutral factor applies to the whole sum. Multiply 161/4 mW by 3/4. Result 483/16."
+    },
+    {
+      "id": "au0tfv6h2l",
+      "domain": "Physical science",
+      "objective": "How much energy in millijoules leaves the optics in a steady 8 s exposure? One mW for one second gives one mJ. Each sheet acts by a scalar multiplier per line, without reflections.",
+      "note": "Take the 2 mm opening and put rose ahead of amber by exchanging those sheets.",
+      "targets": [],
+      "answer": null,
+      "justification": "The amber and rose arrangement has no shared power. Incident line powers (11, 17, 9, 9, 12) mW or one mW more on every line are possible in wavelength order. These give 1245/8 or 679/4 for the request."
+    },
+    {
+      "id": "zp4x1k9vs7",
+      "domain": "Engineering",
+      "objective": "How many single-axis grid steps in all are needed to reach the winning top left corners by shortest paths? Start anew from row 1, column 1 on each coupon.",
+      "note": "Use 25 µm stock. Take the matte solid 2-row by 3-column mask, solid 3-row by 2-column mask and glossy full 3 by 3 square.",
+      "targets": [
+        "z4jlxr6v1o",
+        "s62f0oqk3k",
+        "pxut1520p7"
+      ],
+      "answer": "4",
+      "justification": "Each trip takes row minus one plus column minus one. Sum the separate distances 3 + 0 + 1. Result 4."
+    },
+    {
+      "id": "dcik0mjojx",
+      "domain": "Engineering",
+      "objective": "What is the highest remaining mean thickness in µm after uniform polishing removes 3 µm from every cell without wearing through?",
+      "note": "Use the 40 µm grade and count the entire 3 by 3 square, center included.",
+      "targets": [
+        "qz7jawik4w"
+      ],
+      "answer": "362/9",
+      "justification": "Every placement loses the same thickness, so the peak falls from 389/9 µm by 3 µm. Result 362/9."
+    },
+    {
+      "id": "enlp2tcfr7",
+      "domain": "Mathematics",
+      "objective": "How many strictly interior lattice sites do the selected tiles contribute in all? Count them separately.",
+      "note": "Use a foot of 11 with caps of 5 and 7. Both left ends are displaced three to the right. Take the higher ruling where needed.",
+      "targets": [],
+      "answer": null,
+      "justification": "For cap 5 the certified lower ruling stays at height 9. A higher ruling at 11 or at 14 leaves that evidence intact. The other tile is fixed. These give 170 or 194 for the request."
+    },
+    {
+      "id": "p86dkl22l1",
+      "domain": "Quantitative linguistics",
+      "objective": "How many joint readings are possible? Each strip is parsed independently and a hard boundary forbids groups crossing between strips.",
+      "note": "Use the base lines allowing singles and VC. Supplement one with CVC and the other with VCV. Resolve any unclear sign as a vowel.",
+      "targets": [
+        "hzrhnwpd32",
+        "czcqrbdo4u"
+      ],
+      "answer": "100",
+      "justification": "Stops isolate the parses. Independent choices multiply to give 10 × 10. Result 100."
+    },
+    {
+      "id": "lcmkrdqnu8",
+      "domain": "Engineering",
+      "objective": "What is the absolute difference in µm between the peak means for the selected coupons? Optimize each separately.",
+      "note": "Take the 40 µm grade and compare the full 3 by 3 square with its open-center frame. Use matte where needed.",
+      "targets": [
+        "rgyri172hg",
+        "qz7jawik4w"
+      ],
+      "answer": "151/72",
+      "justification": "Take the absolute difference of the independently maximized means 389/9 and 329/8 µm. Result 151/72."
+    },
+    {
+      "id": "vgtpeduqdc",
+      "domain": "Physical science",
+      "objective": "How much energy in millijoules leaves the optics in a steady 8 s exposure? One mW for one second gives one mJ. Each sheet acts by a scalar multiplier per line, without reflections.",
+      "note": "With a 5 mm opening and the daylight preset, use rose ahead of cyan by reversing that stack.",
+      "targets": [
+        "ato7e6bdc0"
+      ],
+      "answer": "1457/8",
+      "justification": "The sheets commute line by line, so their order does not affect the total. Multiply 1457/64 mW by 8 s. Result 1457/8."
+    },
+    {
+      "id": "lr7w09zmti",
+      "domain": "Quantitative linguistics",
+      "objective": "How many joint readings are possible? Each strip is parsed independently and a hard boundary forbids groups crossing between strips.",
+      "note": "Use the belly strips whose longer units are CV with CVC, and VC with CVC. Treat each doubtful sign as a vowel.",
+      "targets": [],
+      "answer": null,
+      "justification": "The VC with CVC total assumes a consonant. Consonant/vowel possibilities CCVCVVVVCVVVCCC/CCVCVVVVCVVVCVC and CCVCVVVVCVVVVCC/CCVCVVVVCVVVVVC preserve the visible consonant facts. These give 360 or 144 for the request."
+    },
+    {
+      "id": "jalwrs326o",
+      "domain": "Mathematics",
+      "objective": "What is the combined number of grid sites on or inside the selected tiles after removing all corners? Count each tile separately.",
+      "note": "Foot/cap widths 9/5, 9/7 and 11/5. Each cap begins two steps left of the foot. Take the lower ruling for 9/5 and the higher for 11/5.",
+      "targets": [
+        "tf08ns4jy6",
+        "otm2fvtgk3",
+        "n0l28l929s"
+      ],
+      "answer": "221",
+      "justification": "Subtract four corner sites from each sum of rim and interior. The remaining counts add as 40 + 87 + 94. Result 221."
+    },
+    {
+      "id": "wlrsfmw4cj",
+      "domain": "Quantitative linguistics",
+      "objective": "What is the minimum total number of groups for a complete reading? Keep the breaks between strips mandatory.",
+      "note": "Combine the belly texts with CV and CVC under the vowel reading and VC and CVC under the consonant reading. Include the neck line allowing VC and VCV. Singles are always legal.",
+      "targets": [
+        "g5h0k6qvt2",
+        "mofrthrnrx",
+        "cl8ycilssv"
+      ],
+      "answer": "28",
+      "justification": "Each strip can achieve its own shortest reading. Add 8 + 11 + 9 groups. Result 28."
+    },
+    {
+      "id": "sgcskcfqqw",
+      "domain": "Mathematics",
+      "objective": "What is the combined number of grid sites on or inside the selected tiles after removing all corners? Count each tile separately.",
+      "note": "Take widths 9/5, 9/7 and 11/7 in foot/cap order. Upper left ends are one step to the right. Use the higher ruling if needed.",
+      "targets": [
+        "q885569rb1",
+        "xkhx7q1k8l",
+        "mw25edseji"
+      ],
+      "answer": "247",
+      "justification": "Subtract four corner sites from each sum of rim and interior. The remaining counts add as 69 + 62 + 116. Result 247."
+    },
+    {
+      "id": "souct1uprp",
+      "domain": "Physical science",
+      "objective": "What total power in mW does a receiver collect from the selected exit beams? The independent scans add without interference.",
+      "note": "At a 2 mm entrance combine amber alone, amber then cyan, and cyan then rose. Use tungsten where a preset matters.",
+      "targets": [
+        "p0ydz1w5f2",
+        "vh1psevibw",
+        "hswhjm0eyu"
+      ],
+      "answer": "3649/64",
+      "justification": "Power is additive for these independent paths. Sum 227/8 + 183/16 + 1101/64 mW. Result 3649/64."
+    },
+    {
+      "id": "ltq21m3qa9",
+      "domain": "Engineering",
+      "objective": "What is the highest remaining mean thickness in µm after uniform polishing removes 3 µm from every cell without wearing through?",
+      "note": "Take the glossy face of the 35 µm coupon and leave out the middle cell of a 3 by 3 square.",
+      "targets": [
+        "nraifv306x"
+      ],
+      "answer": "267/8",
+      "justification": "Every placement loses the same thickness, so the peak falls from 291/8 µm by 3 µm. Result 267/8."
+    },
+    {
+      "id": "vp9cynbipo",
+      "domain": "Physical science",
+      "objective": "What is the absolute difference in integrated output power, in mW, between the specified paths?",
+      "note": "Compare the independent 3 mm exposures of amber alone and the amber then cyan stack.",
+      "targets": [
+        "tq8rh5gniq",
+        "fnhjt6a1p7"
+      ],
+      "answer": "665/32",
+      "justification": "Take the absolute difference between the two integrated outputs, 137/4 and 431/32 mW. Result 665/32."
+    },
+    {
+      "id": "t9scby2wp2",
+      "domain": "Mathematics",
+      "objective": "How many strictly interior lattice sites do the selected tiles contribute in all? Count them separately.",
+      "note": "On foot 11 take cap 5 starting two and three steps left of the foot, plus cap 7 starting two steps left. Use the higher ruling where needed.",
+      "targets": [],
+      "answer": null,
+      "justification": "Both narrow-cap tiles are covered. For the 7-unit cap at this shift there is no shared tally. Heights 8 and 10 both have border 22, with interiors 62 and 80. These give 228 or 246 for the request."
+    },
+    {
+      "id": "s76o5mndtn",
+      "domain": "Quantitative linguistics",
+      "objective": "How many independent joint readings contain a longer unit on every strip? Keep the strips separate. Each single sign is legal.",
+      "note": "Take the shoulder lines with longer groups CV and CVC, CV and VCV, and VC and CVC. Treat an uncertain mark as a consonant.",
+      "targets": [
+        "lpztgnj63z",
+        "qpmkjbobzn",
+        "u65kbatrs4"
+      ],
+      "answer": "19684",
+      "justification": "Eliminate the unique all-single reading separately on each strip. Multiply the remaining counts 19 × 14 × 74. Result 19684."
+    },
+    {
+      "id": "gukfmksm14",
+      "domain": "Quantitative linguistics",
+      "objective": "How large are the proposed minimum-length errors in all, measured in groups? Sum absolute values.",
+      "note": "Combine the handle test allowing singles, CV and CVC with the belly test allowing singles, CV and VCV.",
+      "targets": [
+        "guv2q47jox",
+        "i7czhtjc9f"
+      ],
+      "answer": "2",
+      "justification": "Use only the reported sizes of the test errors, including the failed recheck. Add 1 + 1. Result 2."
+    },
+    {
+      "id": "xjvj78y4ru",
+      "domain": "Engineering",
+      "objective": "What is the pooled mean thickness in µm across the best placements? Give each active cell equal weight, excluding any hole.",
+      "note": "Use the 45 µm grade with a solid 3-row by 2-column stencil and a complete 3 by 3 stencil. Choose matte where needed.",
+      "targets": [
+        "k6re4hcilg",
+        "xszlq4hmei"
+      ],
+      "answer": "139/3",
+      "justification": "Weight means by active cell counts, with no contribution from a frame's hole. Divide the thickness sum 276 + 419 by 15 cells. Result 139/3."
+    },
+    {
+      "id": "khdvmc9aov",
+      "domain": "Engineering",
+      "objective": "What is the pooled mean thickness in µm across the best placements? Give each active cell equal weight, excluding any hole.",
+      "note": "Use solid 3 rows by 2 columns on 35 µm stock, the full 3 by 3 on 40 µm stock and the glossy 3 by 3 frame on 35 µm stock.",
+      "targets": [
+        "nraifv306x",
+        "qz7jawik4w",
+        "oxdr6aie1p"
+      ],
+      "answer": "906/23",
+      "justification": "Weight means by active cell counts, with no contribution from a frame's hole. Divide the thickness sum 226 + 389 + 291 by 23 cells. Result 906/23."
+    },
+    {
+      "id": "i1wzqm6f50",
+      "domain": "Engineering",
+      "objective": "At the highest-mean placement, how much coating lies under the active cells in mm³? Each cell is 2 mm² and 1 µm is 1/1000 mm.",
+      "note": "Use a 20 µm coupon. In the view after a quarter turn the solid mask spans 3 rows and 2 columns. The coupon and mask turned together, preserving the readings.",
+      "targets": [
+        "iwsqyfach8"
+      ],
+      "answer": "7/25",
+      "justification": "Undo the turn, giving 2 rows by 3 columns. 6 active cells at a mean of 70/3 µm give 6 × 70/3 × 2/1000 mm³. Result 7/25."
+    },
+    {
+      "id": "a3zo2g2jln",
+      "domain": "Physical science",
+      "objective": "What total power in mW does a receiver collect from the selected exit beams? The independent scans add without interference.",
+      "note": "Use the 1 mm slit. Pair the daylight exposure of amber alone with the tungsten exposure of cyan followed by rose.",
+      "targets": [
+        "d9bqqqe5h0",
+        "qem140nxdg"
+      ],
+      "answer": "81/2",
+      "justification": "Power is additive for these independent paths. Sum 223/8 + 101/8 mW. Result 81/2."
+    },
+    {
+      "id": "h9fj23hcuk",
+      "domain": "Mathematics",
+      "objective": "How many sites are strictly inside after doubling both coordinates? For boundary count B and interior count I, area is I + B/2 − 1. Doubling quadruples area and doubles B.",
+      "note": "The 11-unit foot carries a cap of length 7 on the higher ruling. Its left end is one step right of the foot's.",
+      "targets": [
+        "xkhx7q1k8l"
+      ],
+      "answer": "411",
+      "justification": "Original area 98 + 22/2 − 1 = 108. Enlarged interior count is 4 × 108 − 44/2 + 1. Result 411."
+    },
+    {
+      "id": "ntorez81en",
+      "domain": "Quantitative linguistics",
+      "objective": "How many ordered pairs of distinct segmentations of this strip are possible? Every sign may also stand alone.",
+      "note": "In the reversed shoulder text the longer units are CV and CVC. Reverse both the signs and each allowed unit to return to the filed reading, preserving cuts bijectively.",
+      "targets": [
+        "u65kbatrs4"
+      ],
+      "answer": "5550",
+      "justification": "Reverse CV back to VC while CVC is unchanged. There are 75 choices for the first segmentation and 74 different choices for the second. Result 5550."
+    },
+    {
+      "id": "px5a0x7edh",
+      "domain": "Physical science",
+      "objective": "What is the combined absolute wavelength error, in nm, in the proposed peaks?",
+      "note": "Use the single-sheet scans of cyan at 5 mm and amber at 6 mm.",
+      "targets": [
+        "rf52bwr55t",
+        "o7m9jkeixj"
+      ],
+      "answer": "100",
+      "justification": "Use only the reported sizes of the test errors, including the failed recheck. Add 50 + 50. Result 100."
+    },
+    {
+      "id": "kemtdxsxm4",
+      "domain": "Mathematics",
+      "objective": "What is the sum of the absolute errors in the proposed border counts, measured in lattice sites?",
+      "note": "Use the 9-wide feet. The 5-unit cap starts three steps right and the 7-unit cap two steps right of their respective lower left endpoints.",
+      "targets": [
+        "vpftlvqvi7",
+        "lmeo4vpqz0"
+      ],
+      "answer": "6",
+      "justification": "Use only the reported sizes of the test errors, including the failed recheck. Add 2 + 4. Result 6."
+    },
+    {
+      "id": "xf81olkw2j",
+      "domain": "Quantitative linguistics",
+      "objective": "How many ordered pairs of distinct segmentations of this strip are possible? Every sign may also stand alone.",
+      "note": "Use the neck strip where the longer units are CV and VC.",
+      "targets": [],
+      "answer": null,
+      "justification": "No shared reading uses exactly that inventory here. The unseen strip could be CCCVCCVCCVVCV or CCCCCCVVVV, leading to different counts. These give 2862 or 2 for the request."
+    },
+    {
+      "id": "pitd1tz1qt",
+      "domain": "Mathematics",
+      "objective": "How many grid points lie in the closed trapezoid, sides included?",
+      "note": "Take widths 9 below and 7 above. Shift the top left endpoint two steps right relative to the bottom one.",
+      "targets": [],
+      "answer": null,
+      "justification": "The recheck establishes only a shortfall of four border sites. Either height 10 or 11 gives border 28 against a trial of 24, with different interiors. These give 95 or 103 for the request."
+    },
+    {
+      "id": "uvvwlyjfar",
+      "domain": "Physical science",
+      "objective": "What fraction of the combined power comes from the isolated amber sheet? The independently measured output powers add.",
+      "note": "At 1 mm take amber alone with daylight, cyan alone, and the path through amber followed by cyan.",
+      "targets": [
+        "nnxv33dwn9",
+        "d9bqqqe5h0",
+        "qiw1kmw5ih"
+      ],
+      "answer": "892/2387",
+      "justification": "The single amber pane contributes 223/8 mW. Divide by the combined power of 223/8 + 271/8 + 411/32 mW. Result 892/2387."
+    },
+    {
+      "id": "nzehu5betn",
+      "domain": "Quantitative linguistics",
+      "objective": "How many ordered pairs of distinct segmentations of this strip are possible? Every sign may also stand alone.",
+      "note": "Take the base strip as filed and allow VC and VCV beyond singles.",
+      "targets": [
+        "hzrhnwpd32"
+      ],
+      "answer": "90",
+      "justification": "There are 10 choices for the first segmentation and 9 different choices for the second. Result 90."
+    },
+    {
+      "id": "wbk53wd10m",
+      "domain": "Mathematics",
+      "objective": "How many grid points lie in the closed trapezoid, sides included?",
+      "note": "Foot 9 and cap 5. The left end of the cap is three steps left of the foot's.",
+      "targets": [
+        "pujo6sgix5"
+      ],
+      "answer": "79",
+      "justification": "Interior and boundary are disjoint. Add 63 inside to 16 along the border. Result 79."
+    },
+    {
+      "id": "azzlpczd8y",
+      "domain": "Engineering",
+      "objective": "How many grid steps of corner error do the proposed placements accumulate? Add horizontal and vertical distances without cancellation.",
+      "note": "Use solid rectangles on 35 µm stock at 2 rows by 3 columns and on 30 µm stock at 3 rows by 2 columns.",
+      "targets": [
+        "dkmwew5lw7",
+        "xsgiawclax"
+      ],
+      "answer": "4",
+      "justification": "Use only the reported sizes of the test errors, including the failed recheck. Add 3 + 1. Result 4."
+    },
+    {
+      "id": "fp28z46443",
+      "domain": "Mathematics",
+      "objective": "How many border sites other than corners are on the reflected tile? Reflection across midheight preserves grid sites, swaps foot and cap and reverses the signed left-end offset.",
+      "note": "In the reflected view the bottom spans 5 and the top spans 11. The top begins three steps to the right of the bottom.",
+      "targets": [
+        "z5eknip1om"
+      ],
+      "answer": "18",
+      "justification": "The original has foot 11, cap 5 and offset −3. Its 22 boundary sites survive. Remove the four corners. Result 18."
+    },
+    {
+      "id": "dcsujiau8q",
+      "domain": "Physical science",
+      "objective": "What is the weighted mean wavelength in nm of the strongest outgoing lines? Weight each scan's peak wavelength by that scan's total transmitted power.",
+      "note": "Use tungsten with amber alone at 4 mm, amber then cyan at 5 mm, and daylight with cyan then rose at 5 mm.",
+      "targets": [
+        "dqts3ijdzk",
+        "ato7e6bdc0",
+        "toydks71e7"
+      ],
+      "answer": "3024840/5581",
+      "justification": "Total power weights give a wavelength moment of 28910 + 33345/4 + 80135/8 mW nm. Divide by the power sum 49 + 247/16 + 1457/64 mW. Result 3024840/5581."
+    },
+    {
+      "id": "zo7edccfmt",
+      "domain": "Engineering",
+      "objective": "What is the pooled mean thickness in µm across the best placements? Give each active cell equal weight, excluding any hole.",
+      "note": "Use 30 µm stock under the solid 2-row by 3-column footprint, the full 3 by 3 square and the same square without its center. Select matte where needed.",
+      "targets": [
+        "sameyyb0z8",
+        "x31v8ldaqv",
+        "qsj1gkcxcf"
+      ],
+      "answer": "728/23",
+      "justification": "Weight means by active cell counts, with no contribution from a frame's hole. Divide the thickness sum 200 + 281 + 247 by 23 cells. Result 728/23."
+    },
+    {
+      "id": "c3mxndtfi5",
+      "domain": "Engineering",
+      "objective": "What is the highest remaining mean thickness in µm after uniform polishing removes 3 µm from every cell without wearing through?",
+      "note": "Use the 25 µm coupon and the solid 2 by 2 square.",
+      "targets": [],
+      "answer": null,
+      "justification": "The 2 by 2 coupon has no shared map result. Its registered readings or a map raised uniformly by 1 µm both fit the public evidence. These give 91/4 or 95/4 for the request."
+    },
+    {
+      "id": "a8lmmhqufz",
+      "domain": "Mathematics",
+      "objective": "How many grid points lie in the closed trapezoid, sides included?",
+      "note": "Widths 9 below and 5 above. The cap starts two steps left of the foot. Follow the lower ruling.",
+      "targets": [
+        "n0l28l929s"
+      ],
+      "answer": "44",
+      "justification": "Interior and boundary are disjoint. Add 28 inside to 16 along the border. Result 44."
+    },
+    {
+      "id": "kp6gf5ouw0",
+      "domain": "Quantitative linguistics",
+      "objective": "How many joint readings are possible? Each strip is parsed independently and a hard boundary forbids groups crossing between strips.",
+      "note": "Use shoulder lines allowing singles plus VC and CVC on one, and singles plus CV and VCV on the other.",
+      "targets": [
+        "u65kbatrs4",
+        "qpmkjbobzn"
+      ],
+      "answer": "1125",
+      "justification": "Stops isolate the parses. Independent choices multiply to give 75 × 15. Result 1125."
+    },
+    {
+      "id": "vnqhlrjo0n",
+      "domain": "Quantitative linguistics",
+      "objective": "How many ways can one select a strip and a full reading of it? Keep the strip label even when boundary patterns coincide.",
+      "note": "Use the base strips allowing singles with CV and CVC, VC and CVC, or VC and VCV. Interpret any unclear sign as a vowel.",
+      "targets": [
+        "czcqrbdo4u",
+        "hcsnxlefe6",
+        "hzrhnwpd32"
+      ],
+      "answer": "32",
+      "justification": "A choice carries a strip label, so the alternatives are disjoint. Sum 12 + 10 + 10. Result 32."
+    },
+    {
+      "id": "ci3lq191bc",
+      "domain": "Physical science",
+      "objective": "What is the arithmetic mean of the integrated exit powers in mW? Give every specified path equal weight.",
+      "note": "At 3 mm use cyan by itself, preceded by amber, and followed by rose. Take daylight for any disputed preset.",
+      "targets": [
+        "r016bx8ld7",
+        "fnhjt6a1p7",
+        "rk73wvqz5b"
+      ],
+      "answer": "4151/192",
+      "justification": "Use the cyan path alone and its two listed combinations. The mean is (431/32 + 309/8 + 817/64)/3 mW. Result 4151/192."
+    },
+    {
+      "id": "ux7jeto20q",
+      "domain": "Engineering",
+      "objective": "What is the absolute difference in µm between the peak means for the selected coupons? Optimize each separately.",
+      "note": "Use the 40 µm grade and the solid rectangles covering 2 rows by 3 columns and 3 rows by 2 columns.",
+      "targets": [],
+      "answer": null,
+      "justification": "There is no 3-row by 2-column result for this grade. That independent coupon could be 40 µm everywhere except for 43 or 44 µm in its upper left cell. These give 3/2 or 4/3 for the request."
+    },
+    {
+      "id": "zbfsosrxrm",
+      "domain": "Physical science",
+      "objective": "How many mJ reach the detector across these steady exposures? Multiply mW by seconds for each exposure and add.",
+      "note": "Set both slits to 6 mm. Give the daylight amber then cyan path 4 s and the tungsten cyan-only path 7 s.",
+      "targets": [
+        "in4wa3l8t9",
+        "x7atr88mzd"
+      ],
+      "answer": "671/2",
+      "justification": "Weight each exit power by its duration, giving 4 × 243/16 + 7 × 157/4 mJ. Result 671/2."
+    },
+    {
+      "id": "pezby683bu",
+      "domain": "Mathematics",
+      "objective": "How many strictly interior lattice sites do the selected tiles contribute in all? Count them separately.",
+      "note": "Use cap lengths 5 and 7 over a foot of 11. Each top begins two grid steps right of the bottom's left endpoint.",
+      "targets": [
+        "f60n6kxspe",
+        "eujykbmabm"
+      ],
+      "answer": "161",
+      "justification": "Add the strict interior counts 71 + 90. Result 161."
+    },
+    {
+      "id": "oqblnod5lf",
+      "domain": "Quantitative linguistics",
+      "objective": "How many segmentations of the strip contain a group of more than one sign? A single sign can always stand alone.",
+      "note": "Use the belly line allowing CV and CVC in addition to singles. Read the doubtful mark as a vowel.",
+      "targets": [
+        "mofrthrnrx"
+      ],
+      "answer": "11",
+      "justification": "Among 12 complete readings, exactly one splits every sign off by itself. Exclude it. Result 11."
+    },
+    {
+      "id": "s52pwx9arc",
+      "domain": "Mathematics",
+      "objective": "How many grid points lie in the closed trapezoid, sides included?",
+      "note": "Foot 11 and cap 9. The upper left endpoint falls one step left of the lower one.",
+      "targets": [],
+      "answer": null,
+      "justification": "No shared count fixes this tile. Integer heights 8 and 11 both fit the widths and offset. Each gives 22 border points but a different area. These give 92 or 122 for the request."
+    },
+    {
+      "id": "ych0cqoz1z",
+      "domain": "Quantitative linguistics",
+      "objective": "How many segmentations of the strip contain a group of more than one sign? A single sign can always stand alone.",
+      "note": "Take the rim inscription with CV and VCV as the longer units. Use the vowel interpretation.",
+      "targets": [
+        "xunl8e1y8w"
+      ],
+      "answer": "14",
+      "justification": "Among 15 complete readings, exactly one splits every sign off by itself. Exclude it. Result 14."
+    },
+    {
+      "id": "t7ihe6dp5a",
+      "domain": "Mathematics",
+      "objective": "Join the closed trapezoids on opposite sides of their common foot with no other overlap. How many distinct grid points are in the union? A length n horizontal foot includes n + 1 lattice sites.",
+      "note": "Match feet of length 9 under caps 5 and 7. Each cap began one step left of its foot. Use the higher ruling if needed.",
+      "targets": [
+        "k8j4uog2j0",
+        "si3o7t1e9f"
+      ],
+      "answer": "162",
+      "justification": "Closed counts 65 + 107 include the seam twice. A foot of length 9 has 10 integer sites including endpoints, so subtract 10. Result 162."
+    },
+    {
+      "id": "xtb6r54klq",
+      "domain": "Engineering",
+      "objective": "At the highest-mean placement, how much coating lies under the active cells in mm³? Each cell is 2 mm² and 1 µm is 1/1000 mm.",
+      "note": "Keep the filed orientation on the 35 µm grade. Use the solid footprint spanning 2 rows and 3 columns.",
+      "targets": [],
+      "answer": null,
+      "justification": "The recheck gives a corner error only. Holding every other revised cell fixed, row 1 column 2 can be 40 or 41 µm. The winning corner and error are unchanged. These give 219/500 or 11/25 for the request."
+    },
+    {
+      "id": "zyusrufwgk",
+      "domain": "Physical science",
+      "objective": "How much energy in millijoules leaves the optics in a steady 8 s exposure? One mW for one second gives one mJ. Each sheet acts by a scalar multiplier per line, without reflections.",
+      "note": "Use the 3 mm slit with amber and cyan. Exchange the panes on that same incident beam.",
+      "targets": [
+        "fnhjt6a1p7"
+      ],
+      "answer": "431/4",
+      "justification": "The sheets commute line by line, so their order does not affect the total. Multiply 431/32 mW by 8 s. Result 431/4."
+    },
+    {
+      "id": "em6t4xkw0v",
+      "domain": "Physical science",
+      "objective": "What total power in mW does a receiver collect from the selected exit beams? The independent scans add without interference.",
+      "note": "At a 2 mm entrance combine amber alone, amber then cyan, and cyan then rose. Use daylight where a preset matters.",
+      "targets": [],
+      "answer": null,
+      "justification": "The paired stack is supported only for tungsten. Daylight inputs (12, 7, 9, 13, 5) mW in wavelength order or one mW more at each line change nothing shown. These give 3513/64 or 3577/64 for the request."
+    },
+    {
+      "id": "ren7pq9o0z",
+      "domain": "Engineering",
+      "objective": "If each coating is leveled to its own peak mean and the layers are bonded without gaps, what total thickness in µm results? The thicknesses add.",
+      "note": "Take 20 µm stock for solid rectangles of 2 rows by 3 columns and 3 rows by 2 columns, plus the hollow 3 by 3 frame. Select glossy where needed.",
+      "targets": [
+        "tzh4gu0jld",
+        "iwsqyfach8",
+        "wna6conau4"
+      ],
+      "answer": "1595/24",
+      "justification": "Each leveled layer contributes its own peak mean. Add 70/3 + 45/2 + 165/8 µm. Result 1595/24."
+    },
+    {
+      "id": "psz2780aa4",
+      "domain": "Physical science",
+      "objective": "A neutral cover passes three quarters of every exiting line. What power in mW now reaches the receiver?",
+      "note": "Place it after the lone amber sheet at a 4 mm slit with the tungsten setting.",
+      "targets": [
+        "dqts3ijdzk"
+      ],
+      "answer": "147/4",
+      "justification": "The neutral factor applies to the whole sum. Multiply 49 mW by 3/4. Result 147/4."
+    },
+    {
+      "id": "im0g8rukdj",
+      "domain": "Quantitative linguistics",
+      "objective": "How many independent joint readings use a longer unit somewhere? Each sign may stand alone, and a group must stay on its own strip.",
+      "note": "Use the consonant reading of the handle with CV and VCV, the neck with VC and CVC, and the vowel reading of the handle with VC and VCV. These are the extensions beyond singles.",
+      "targets": [
+        "lnqkxnnrtz",
+        "p40abq0o8z",
+        "git5uxo1ld"
+      ],
+      "answer": "2879",
+      "justification": "The independent product 16 × 18 × 10 contains exactly one all-single joint reading. Subtract one. Result 2879."
+    },
+    {
+      "id": "gxj1rbyo2r",
+      "domain": "Engineering",
+      "objective": "What is the pooled mean thickness in µm across the best placements? Give each active cell equal weight, excluding any hole.",
+      "note": "Take 25 µm stock under both orientations of a solid 2 by 3 rectangle and the full 3 by 3 square. Use matte faces where applicable.",
+      "targets": [],
+      "answer": null,
+      "justification": "The full square has a glossy result only. Keep its glossy map fixed and take its matte map as registered or raised everywhere by 1 µm. These give 584/21 or 593/21 for the request."
+    },
+    {
+      "id": "m2ds13n51s",
+      "domain": "Quantitative linguistics",
+      "objective": "How many joint readings are possible? Each strip is parsed independently and a hard boundary forbids groups crossing between strips.",
+      "note": "Use the base lines with longer units CV and CVC, CV and VCV, and VC and CVC. Resolve an unclear sign as a vowel.",
+      "targets": [],
+      "answer": null,
+      "justification": "The base strip under singles, CV and VCV has no shared count. Transcriptions CVCV and CVVC differ in how many cuts are legal. These give 600 or 240 for the request."
+    }
+  ]
+}

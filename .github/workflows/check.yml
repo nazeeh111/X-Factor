@@ -108,6 +108,17 @@ jobs:
           python3 -IBS "$A/review/instrument/retest/retest.py"
           python3 -IBS "$A/review/scoring/independent.py" | cmp - "$A/review/scoring/independent.json"
           python3 -IBS "$A/review/scoring/diagnostics.py" | cmp - "$A/review/scoring/diagnostics.json"
+      - name: Check 96 retrieval windows and reconstruct both independent assessments
+        run: |
+          C=evaluation/recall/interference
+          D="$RUNNER_TEMP/evidence-reader"
+          python3 -IBS "$C/instrument.py" "$D" create
+          python3 -IBS "$C/test_seal.py" "$D" "$C/measurements"
+          python3 -IBS "$C/test_scope.py" "$D"
+          python3 -IBS "$C/cases/controls.py"
+          python3 -IBS "$C/report.py"
+          python3 -IBS "$C/preflight.py"
+          python3 -IBS "$C/referee.py"
       - name: Regrade 32 investigations and verify both archived technical readings
         run: |
           B=evaluation/frontiers/followups
@@ -115,7 +126,13 @@ jobs:
           python3 -IBS "$B/negative.py"
           python3 -IBS "$B/audit.py" recorded
           python3 -IBS "$B/review/controls.py" | cmp - "$B/review/controls.txt"
+      - id: submissions
+        name: Check the input trees of the previous clean mathematical replay
+        env:
+          EVENT: ${{ github.event_name }}/${{ github.event.action }}
+        run: python3 -IBS evaluation/frontiers/validation/scope.py --math "$EVENT" >> "$GITHUB_OUTPUT"
       - name: Recompute the reviewed mathematical submissions and both independent readings
+        if: steps.submissions.outputs.math != 'controls'
         run: |
           B=evaluation/frontiers/followups
           python3 -IBS "$B/audit.py" solvers --task math --out "$RUNNER_TEMP/rebuilt-math"

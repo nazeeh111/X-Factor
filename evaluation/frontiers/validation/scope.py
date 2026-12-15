@@ -38,6 +38,19 @@ SCHEDULE = {
 }
 
 
+FOLLOWUPS = {
+    "evaluation/confirmation": "8a3e34f516c60bc187ebac3e81bff10c70dda50e",
+    "evaluation/discovery-and-transfer": "56d3f16fe394d9d453c1c9b3a1c49a2ea7666242",
+    "evaluation/frontiers/continuations": "a69e5e2af82bd1e6da6cf32e690b648adfcede73",
+    "evaluation/frontiers/followups": "6aee3246c5a072669e9b81b067c1d909447ca718",
+    "evaluation/replication": "0f9f76e46328974755d05c483d69d7b330a2d847"
+}
+
+
+def repeat_math(trees,dirty,event):
+    return event!="pull_request/synchronize" or trees!=FOLLOWUPS or bool(dirty)
+
+
 def repeat_schedule(trees, dirty, event):
     return event != "pull_request/synchronize" or trees != SCHEDULE or bool(dirty)
 
@@ -52,13 +65,15 @@ def repeat_independent(name, trees, dirty, event):
             or name not in INDEPENDENT or trees.get(name) != INDEPENDENT[name])
 
 
-def snapshots(root,revision="HEAD",*,schedule=False,independent=False):
+def snapshots(root,revision="HEAD",*,schedule=False,independent=False,math=False):
     paths=list(SCHEDULE) if schedule else ["evaluation/frontiers/"+name for name in CHECKED]
+    if math:
+        paths=list(FOLLOWUPS)
     if independent:
         paths.extend("evaluation/frontiers/"+name for name in INDEPENDENT)
 
     def key(path):
-        return path if schedule else Path(path).name
+        return path if schedule or math else Path(path).name
 
     def git(*args):
         return subprocess.check_output(["git","-C",root,*args])
@@ -76,12 +91,16 @@ def snapshots(root,revision="HEAD",*,schedule=False,independent=False):
 
 def main():
     schedule=sys.argv[1:2]==["--schedule"]
-    args=sys.argv[2:] if schedule else sys.argv[1:]
+    math=sys.argv[1:2]==["--math"]
+    args=sys.argv[2:] if schedule or math else sys.argv[1:]
     event=args[0] if len(args)==1 else ""
     try:
-        trees,dirty=snapshots(ROOT,schedule=schedule,independent=not schedule)
+        trees,dirty=snapshots(ROOT,schedule=schedule,independent=not (schedule or math),math=math)
     except (subprocess.SubprocessError,OSError,ValueError):
         trees,dirty={},set()
+    if math:
+        print("math=" + ("full" if repeat_math(trees,dirty,event) else "controls"))
+        return
     if schedule:
         print("scheduling=" + ("full" if repeat_schedule(trees,dirty,event) else "controls"))
         return
