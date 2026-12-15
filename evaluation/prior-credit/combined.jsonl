@@ -1,0 +1,8 @@
+{"block": 1, "first": "review", "combined": false, "calls": 2, "cpu": 0.464377, "elapsed": 6.113734, "stdout_bytes": 36719, "tokens": 10607, "signed_gains": [-3, -7, -3, -3, -7, -7]}
+{"block": 1, "first": "review", "combined": true, "calls": 1, "cpu": 0.211912, "elapsed": 4.545169, "stdout_bytes": 21198, "tokens": 6030, "signed_gains": [-3, -7, -3, -3, -7, -7]}
+{"block": 2, "first": "review", "combined": true, "calls": 1, "cpu": 0.239139, "elapsed": 3.994276, "stdout_bytes": 21198, "tokens": 6030, "signed_gains": [-3, -7, -3, -3, -7, -7]}
+{"block": 2, "first": "review", "combined": false, "calls": 2, "cpu": 0.466662, "elapsed": 10.411686, "stdout_bytes": 36719, "tokens": 10607, "signed_gains": [-3, -7, -3, -3, -7, -7]}
+{"block": 3, "first": "opening", "combined": false, "calls": 2, "cpu": 0.448144, "elapsed": 8.741048, "stdout_bytes": 36719, "tokens": 10607, "signed_gains": [-3, -7, -3, -3, -7, -7]}
+{"block": 3, "first": "opening", "combined": true, "calls": 1, "cpu": 0.229851, "elapsed": 3.796459, "stdout_bytes": 21198, "tokens": 6030, "signed_gains": [-3, -7, -3, -3, -7, -7]}
+{"block": 4, "first": "opening", "combined": true, "calls": 1, "cpu": 0.227208, "elapsed": 2.853425, "stdout_bytes": 21198, "tokens": 6030, "signed_gains": [-3, -7, -3, -3, -7, -7]}
+{"block": 4, "first": "opening", "combined": false, "calls": 2, "cpu": 0.450446, "elapsed": 7.242425, "stdout_bytes": 36719, "tokens": 10607, "signed_gains": [-3, -7, -3, -3, -7, -7]}

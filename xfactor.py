@@ -1105,6 +1105,8 @@ def best_finding(root, state, snapshots):
         result["assumptions"] = check["assumptions"]
     if check["status"] == "conditional":
         result["recorded_detail"] = check["detail"]
+    if prior := attribution.summary(state, check, number):
+        result["prior_work"] = prior
     return result
 
 
@@ -2185,6 +2187,23 @@ def handoff_note(root, state):
         if "assumptions" in best:
             parts.extend(["Assumptions for this comparison", literal(json.dumps(best["assumptions"], ensure_ascii=False))])
         parts.append(f"[Certificate from attempt {best['attempt']}]({best['certificate']})")
+        if prior := best.get("prior_work"):
+            if prior["relation"] in {"prior_implies_candidate", "reported_prior_implication"}:
+                parts.append("A recorded assessment says prior work already implies this result. Recheck its derivation.")
+            elif prior["relation"] == "refresh_required":
+                parts.append("The reference needs a fresh reading before judging any improvement.")
+            else:
+                parts.append("The source comparison does not establish priority.")
+            if prior["phase"] == "later_review":
+                parts.append("This comparison uses a review recorded after the attempt.")
+            refs = []
+            if baseline := prior.get("baseline"):
+                refs.append((baseline["attempt"], baseline["source"]))
+            if "review_source_index" in prior:
+                refs.append((prior["review_attempt"], prior["review_source_index"]))
+            for n, i in dict.fromkeys(refs):
+                parts.append(f"[Source {i} in assessment {n}]({(root / 'state.json').as_uri()}"
+                             f"#/history/{n-1}/research/assessment/sources/{i-1})")
 
     if current:
         evidence = "The registered inputs matched the recorded digests at export."
@@ -2293,8 +2312,8 @@ def main(argv=None, *, return_external_decision=False):
             view.add_argument("--claims", action="store_true", help="Show current claims with their premises and sources")
             view.add_argument("--impact", action="store_true", help="List changed inputs and affected premises")
         if name == "trace":
-            view.add_argument("--against", type=Path, metavar="FILE",
-                              help="Compare current evidence with a separate post-run source assessment")
+            view.add_argument("--against", type=Path, action="append", metavar="FILE",
+                              help="Compare with a source assessment. Repeat to consider several together.")
         if name == "recall":
             p.add_argument("query", nargs="?", default="", help="Look for historical leads within this run's grants")
             mode = p.add_mutually_exclusive_group()
@@ -2389,7 +2408,7 @@ def run_command(args, *, return_external_decision=False):
         state = restore_state(read_record(root / "state.json"))
         trace = lineage.impact(state) if args.impact else lineage.trace(state, root=root)
         if args.against:
-            attribution.post_run(trace, read_record(args.against))
+            attribution.post_run(trace, *(read_record(path) for path in args.against))
         print(json.dumps(lineage.claims(trace) if args.claims else trace, indent=2, ensure_ascii=False))
         return
     if args.cmd == "progress":

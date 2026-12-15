@@ -429,6 +429,27 @@ class Lineage(unittest.TestCase):
         self.assertEqual(remaining[0]["prior_work"]["baseline"]["assessment_attempt"],2)
         self.assertEqual(remaining[2]["state"],"disputed")
 
+        # Revisit channel a. Keep its first tied certificate and attach the later b assessment.
+        self.request = self.call(ENGINE, "next", self.run)
+        self.submit("a")
+        before = self.path.read_bytes(), self.calls.read_bytes()
+        best = self.call(CLI, "--progress", self.run)["best_checked"]
+        self.assertEqual(best["attempt"], 1)
+        prior = best["prior_work"]
+        self.assertEqual((prior["phase"], prior["relation"]), ("later_review", "prior_implies_candidate"))
+        self.assertEqual((prior["signed_gain"], prior["earlier_signed_gain"]), ("-3", "5"))
+        self.assertEqual((prior["baseline"]["attempt"], prior["baseline"]["value"]), (2, 247))
+        note = subprocess.check_output([sys.executable, "-BS", ENGINE, "report", self.run, "--handoff"],
+                                       cwd=self.d, text=True, timeout=120)
+        self.assertIn("prior work already implies", note)
+        self.assertIn("recorded after the attempt", note)
+        self.assertIn("#/history/1/research/assessment/sources/0", note)
+        self.assertNotIn("private=omit", note + json.dumps(best))
+        self.assertEqual((self.path.read_bytes(), self.calls.read_bytes()), before)
+        self.call(ENGINE, "context", self.run, "--attempt", "2", "The second source was for a different tariff.")
+        revised = self.call(CLI, "--progress", self.run)["best_checked"]["prior_work"]
+        self.assertEqual((revised["baseline"]["value"], revised["relation"]), (255, "candidate_improvement"))
+
     def test_post_run_qualified_match_needs_the_same_experimental_settings(self):
         for path in (1, 2):
             self.submit("a",certificate=dict(status="conditional", assumptions={"path":path}))

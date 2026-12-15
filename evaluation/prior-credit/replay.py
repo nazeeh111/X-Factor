@@ -76,7 +76,26 @@ def replay(work):
     before = snapshot()
     old = execute(ROOT/"research","--trace",run)
     new = execute(ROOT/"research","--trace",run,"--against",HERE/"review.json")
-    need(snapshot()==before and old["remaining"]==new["remaining"]==0, "A review must leave the run unchanged")
+    # The old parser kept only the final file. A weaker last source hid the 247 consequence.
+    brief = work/"opening.json"
+    brief.write_text(json.dumps(opening))
+    def together(*names):
+        flags = [arg for name in names for arg in ("--against", name)]
+        return execute(ROOT/"research", "--trace", run, *flags)
+    pair = together(HERE/"review.json", brief)
+    need(pair == together(brief, HERE/"review.json") == together(brief, HERE/"review.json", brief),
+         "Order or repetition changed the reading")
+    indexes = pair.pop("post_run_assessments")
+    need(len(indexes) == 2, "Lost or repeated assessment")
+    for single, combined in zip(new["findings"], pair["findings"], strict=True):
+        receipt = combined["post_run"]["baseline"].pop("assessment")
+        need(indexes[receipt - 1] == new["post_run_assessment"] and combined == single,
+             "A later file obscured the stronger implication")
+    best = execute(ROOT/"research", "--progress", run)["best_checked"]
+    need(best["value"] == 250 and best["prior_work"]["baseline"]["value"] == 255
+         and best["prior_work"]["priority"] == "unestablished", "Rewrote the strongest timed result")
+    need(snapshot()==before and old["remaining"]==new["remaining"]==pair["remaining"]==0,
+         "A review must leave the run unchanged")
     need(len(new["findings"])==6 and len(old["findings"])==6, "A missing observation cannot pass")
     for a,b,t in zip(old["findings"],new["findings"],trials):
         late=b.pop("post_run")
@@ -87,7 +106,7 @@ def replay(work):
         need(late["phase"]=="post_run" and late["priority"]=="unestablished" and
              late["relation"]=="prior_implies_candidate" and late["baseline"]==source, "Attribution")
     print(json.dumps(dict(timed=trials,review=record["review"],rounds_spent_by_review=0,
-                          unchanged=True,comparison_sha256=new["post_run_assessment"]["input_sha256"]),indent=2))
+                          both_orders_and_duplicate=True,unchanged=True,comparison_sha256=new["post_run_assessment"]["input_sha256"]),indent=2))
 
 
 if __name__ == "__main__":

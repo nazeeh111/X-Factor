@@ -206,34 +206,80 @@ def for_finding(state, check, attempt, *, reports=None):
     return result
 
 
-def post_run(trace, value):
-    """Apply supplied source evidence without turning a review into a new attempt."""
+def summary(state, check, attempt):
+    """Project the strongest witness's own source history without copying private URLs."""
+    result = for_finding(state, check, attempt)
+    if not result or not ("baseline" in result or "reported_relation" in result):
+        return None
+    fields = ("phase", "relation", "priority", "signed_gain", "integer_bound", "review_attempt",
+              "review_source_index", "reported_relation", "review_pending")
+    brief = {k: result[k] for k in fields if k in result}
+    if "baseline" in result:
+        baseline = result["baseline"]
+        brief["baseline"] = dict(attempt=baseline["assessment_attempt"], source=baseline["source_index"],
+                                 value=baseline["metric"]["value"], stale=baseline["stale_at_assessment"])
+    if "earlier_numeric_comparison" in result:
+        brief["earlier_signed_gain"] = result["earlier_numeric_comparison"]["signed_gain"]
+    return brief
+
+
+def assessment(value):
+    """Validate a separate reading under the same rules as an in-run source report."""
     import research_policy
     from integrations.lineage import digest
 
+    if not isinstance(value, dict):
+        raise ValueError("Supply a source assessment object.")
     reply = {"research_check": value}
     if value.get("phase") == "novelty":
         reply["novelty_review"] = value.get("candidate")
     report = research_policy.record({"history": []}, reply)["assessment"]
-    priors = report.get("prior_bounds", [])
-    match = report.get("comparison")
-    if not priors and not match:
+    if not report.get("prior_bounds") and not report.get("comparison"):
         raise ValueError("Supply prior_bounds or an exact-candidate comparison in the assessment.")
-    trace["post_run_assessment"] = dict(report, input_sha256=digest(value),
-                                        basis="Reported sources only. Check their hypotheses and derivations.")
+    return dict(report, input_sha256=digest(value),
+                basis="Reported sources only. Check their hypotheses and derivations.")
+
+
+def post_run(trace, value, *others):
+    """Compare all supplied readings without changing the run or giving priority credit."""
+    by_digest = {}
+    for source in (value, *others):
+        report = assessment(source)
+        by_digest[report["input_sha256"]] = report
+    reports = [by_digest[k] for k in sorted(by_digest)]
+    multiple = len(reports) > 1
+    # Preserve the original wire format for a single distinct reading. In a
+    # collection, source numbers are local to their one-based assessment.
+    if multiple:
+        trace["post_run_assessments"] = reports
+    else:
+        trace["post_run_assessment"] = reports[0]
+    priors, reviews = [], {}
+    for i, report in enumerate(reports, 1):
+        for item in report.get("prior_bounds", []):
+            priors.append(dict(item, assessment=i) if multiple else item)
+        if "comparison" in report:
+            reviews.setdefault(report["candidate"], []).append((i, report["comparison"]))
+
     for row in trace["findings"]:
         if row["state"] != "current":
             continue
         outcome = compare(dict(row, verified_claim=row["statement"]), priors, post_run=True)
-        # A favorable comparison with a user-selected reference is never enough
-        # to displace stronger evidence in the original investigation.
+        # A weaker source cannot award discovery credit or cancel a reported implication.
         if outcome["relation"] == "candidate_improvement":
             outcome["relation"] = "weaker_reference"
-        if match and row["statement"] == report["candidate"] and applies(row, match):
-            outcome["reported_relation"] = match["relation"]
-            if match["relation"] == "implies_candidate" and outcome["relation"] in (
-                    "no_matching_baseline", "no_numeric_metric", "weaker_reference"):
-                outcome["relation"] = "reported_prior_implication"
-        if "baseline" in outcome or "reported_relation" in outcome:
+        readings = reviews.get(row["statement"], []) if isinstance(row["statement"], str) else []
+        matches = [dict(assessment=i, relation=m["relation"]) for i, m in readings if applies(row, m)]
+        if matches:
+            if multiple:
+                outcome["comparisons"] = matches
+            relations = {m["relation"] for m in matches}
+            if "implies_candidate" in relations:
+                outcome["reported_relation"] = "implies_candidate"
+                if outcome["relation"] in ("no_matching_baseline", "no_numeric_metric", "weaker_reference"):
+                    outcome["relation"] = "reported_prior_implication"
+            elif len(relations) == 1:
+                outcome["reported_relation"] = matches[0]["relation"]
+        if "baseline" in outcome or matches:
             row["post_run"] = outcome
     return trace

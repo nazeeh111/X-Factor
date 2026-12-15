@@ -22,6 +22,26 @@ This starts from the preserved submissions and [review receipts](../discovery-an
 
 For a separate project, replace the reference and scope with the actual dated source, hypotheses, units, derivation and matching metric. Then run `./research --trace RUN --against review.json`. A supplied implication is a report. Check its premises and the original evidence before drawing a scientific conclusion. [How comparisons work](../../CLI.md#trace-a-claim-and-test-a-correction)
 
+## Does the order of the two readings matter?
+
+An earlier reader silently kept only the final `--against` file. On [the earlier revision](https://github.com/nazeeh111/X-Factor/tree/f6675f64ed9ed4d00bedc97c5e28aec1f065f223), supplying the 247 review before the 255 brief hid all six implications. Reversing the order recovered them. The regression now requires identical results in both orders, also after repeating a file. It checks the source locator back to the input digest. It also checks that the original ledger still names 250 as its best timely result and 255 as its recorded baseline.
+
+```sh
+./research --trace RUN --against earlier.json --against later.json
+python3 -IBS evaluation/prior-credit/multi.py
+```
+
+When several readings match, inspect the whole `post_run_assessments` list. The combined answer links each numeric comparison to its source, prioritizes a reported implication and displays conflicting verbal readings. The original score and the post-run score remain separate. Settings have to match even when two papers use the same sentence. Disputed conclusions get no new credit.
+
+[Four paired measurements](combined.jsonl) on this reconstructed ledger gave the following costs. Each file went first in two blocks. The order of methods alternated. Each comparison used the same checked outcomes. The separate reads were reconciled by an exact minimum for this upper-bound question.
+
+| Source reading | CLI calls per block | Median command CPU s | Median elapsed s | Returned bytes | Returned tokens |
+|---|---:|---:|---:|---:|---:|
+| Separate | 2 | 0.457 | 7.992 | 36,719 | 10,607 |
+| Combined | 1 | 0.229 | 3.895 | 21,198 | 6,030 |
+
+The count uses tiktoken 0.14.0 with `o200k_base` on captured stdout. Add `--tokens` to reproduce token counting with tiktoken installed. Identifiers and local paths may affect token and byte counts. Times cover the CLI processes on a shared Mac. They exclude ledger preparation, caller reconciliation, token counting and reading the papers. There were no model calls. These four blocks measure reuse of one ledger, so they cannot estimate research performance on other problems.
+
 ## When a fraction already implies the integer result
 
 A [constructed case in the fifth evidence bank](../recall/continuation/cases/catalogue.json) changes from unrestricted adjacency to forbidding consecutive twos. Count compositions of 18 into eight parts from 1 through 3, identifying a word with its reversal. The archive contains the result **200**. Here the question is whether a deliberately weaker calculation already implies its upper bound.

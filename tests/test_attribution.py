@@ -177,3 +177,49 @@ class Attribution(unittest.TestCase):
             after = attribution.for_finding(state,dict(self.check,**change),1)
             self.assertNotIn("earlier_numeric_comparison",after)
             self.assertEqual(after["relation"],"prior_implies_candidate")
+
+    def test_several_later_assessments_preserve_conflicting_readings_and_matching_scope(self):
+        def source(relation, condition=None):
+            comparison = dict(source=1, locator="Table 1", published_result="An earlier restriction",
+                              relation=relation, reasoning="Apply the recorded hypotheses.")
+            if condition is not None:
+                comparison["assumptions"] = condition
+            return dict(self.assessment, phase="novelty", candidate="A bound", prior_bounds=[weak],
+                        comparison=comparison)
+
+        weak = dict(self.prior, metric=dict(self.prior["metric"], value=255))
+        loose, strong = source("weaker"), source("implies_candidate")
+        different = source("implies_candidate", {"window": 1})
+        trace = dict(findings=[dict(self.check, state="current", statement="A bound"),
+                               dict(self.check, state="stale", statement="A bound")])
+        result = attribution.post_run(deepcopy(trace), strong, loose, different, strong)
+        self.assertEqual(result, attribution.post_run(deepcopy(trace), different, loose, strong))
+        self.assertNotIn("post_run", result["findings"][1])
+        self.assertEqual(len(result["post_run_assessments"]), 3)
+        post = result["findings"][0]["post_run"]
+        self.assertEqual(post["relation"], "reported_prior_implication")
+        self.assertEqual(post["reported_relation"], "implies_candidate")
+        self.assertCountEqual([r["relation"] for r in post["comparisons"]], ["weaker", "implies_candidate"])
+        for item in post["comparisons"]:
+            original = result["post_run_assessments"][item["assessment"]-1]["comparison"]
+            self.assertNotIn("assumptions", original)
+            self.assertEqual(original["relation"], item["relation"])
+        for invalid in (None, [], {}, dict(loose, prior_bounds=[dict(weak,source=2)])):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                attribution.post_run(trace, loose, invalid, strong)
+            self.assertEqual(list(trace), ["findings"])
+        # A contradictory numerical comparison takes precedence over a verbal downgrade.
+        result = attribution.post_run(deepcopy(trace), self.assessment, loose)
+        self.assertEqual(result["findings"][0]["post_run"]["relation"], "prior_implies_candidate")
+
+    def test_later_bound_skips_disputed_and_unchecked_candidates(self):
+        one = dict(self.check, state="current", statement="A bound")
+        missing = dict(one, evidence_sha256={})
+        disputed = dict(one, state="disputed")
+        trace = dict(findings=[one, missing, disputed])
+        high = dict(self.prior, metric=dict(self.prior["metric"], value=255))
+        other = dict(self.assessment, prior_bounds=[high])
+        result = attribution.post_run(trace, other, self.assessment)
+        self.assertEqual(result["findings"][0]["post_run"]["signed_gain"], "-3")
+        for row in result["findings"][1:]:
+            self.assertNotIn("post_run", row)
