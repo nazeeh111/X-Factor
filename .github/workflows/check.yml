@@ -479,6 +479,11 @@ jobs:
           python3 -B -S evaluation/upgrade.py --git-upgrade --previous "$RUNNER_TEMP/previous" --older "$RUNNER_TEMP/older"
       - name: Recompute the design comparison and challenge its original validator
         run: python3 -IBS evaluation/policies/review/reproduce_policy.py
+      - name: Check both amended inputs, independent predictions and interrupted verifier recovery
+        run: |
+          python3 -IBS evaluation/repair/report.py
+          python3 -IBS evaluation/repair/frozen.py
+          python3 -IBS evaluation/repair/audit.py
       - name: Check implication, cost and correction controls
         run: |
           python3 -B -S evaluation/discovery-and-transfer/discovery/credit.py
