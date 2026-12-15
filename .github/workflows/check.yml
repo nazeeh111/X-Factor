@@ -291,6 +291,8 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
       - name: Reject incomplete 220-edge prefix searches and verify archived residuals
         run: python3 -IBS evaluation/frontiers/prefix/replay.py
+      - name: Check boundary cases, published paths and exact lower-dimensional attachments
+        run: python3 -IBS evaluation/frontiers/prefix-check/replay.py
       - name: Rebuild every input and audit the independent 111 plus 110 search
         if: needs.cube-review.outputs.prefix != 'controls'
         run: |

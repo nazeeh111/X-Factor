@@ -1,0 +1,13 @@
+Pinned inputs checked 45 Python 3.14.7
+Plan only, no receipts 283 ranges 32 families {'direct1': 5828430, 'direct3': 331358, 'fastrow': 23148} sum 6182936
+Outer cases 36 by p {0: 12, 1: 12, 2: 12}
+Inner scalar cases 11484 first orders {55: 408, 56: 868, 57: 1276, 58: 1276, 59: 1276, 60: 1276, 61: 1276, 62: 1276, 63: 1276, 64: 1276} E98 1566
+First Q6 size 28, corner order 55 minimum edges under scalar tests 14
+First Q6 size 28, corner order 56 minimum edges under scalar tests 19
+Q4 linear forests 14911 maximum order 8
+Q5 even paths through bit 4, all other widths allowed {'paths': 349760, 'queries': 1252, 'p1': 173, 'two_isolates': 10, 'two_small': 30, 'tied_least': 64, 'p2': 142, 'p0': 69}
+First-side orbit representatives 101 positive placements 384 missed or extra 0 search stats {'tested': 1252, 'nodes': 2570, 'depth': 9, 'passes': 4489, 'terminals': 545}
+Verified induced Q9 witness 191 edges, widths [2, 4, 9, 9, 26, 29, 35, 38, 39]
+Q9 positive queries 250 {'minimum': 18, 'tied_minimum': 10, 'x24_p2_nonminimum': 6, 'p1': 82, 'p0': 84, 'p2': 84} stats {'tested': 250, 'nodes': 2349, 'depth': 47, 'passes': 5181, 'terminals': 253}
+Python CPU seconds 3.909
+python3 -B -S probes.py  3.63s user 0.30s system 1% cpu 3:52.02 total

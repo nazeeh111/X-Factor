@@ -1,0 +1,16 @@
+Widths (25, 25, 25, 25, 24, 24, 24, 24, 24)
+T[i,j] counts direction j in the zero side of cut i
+0 13 13 12 11 12 13 12 12
+12 0 13 13 12 11 12 13 12
+12 12 0 13 11 12 13 12 13
+13 12 12 0 12 11 12 13 13
+12 13 12 13 0 12 12 12 12
+13 12 13 12 12 0 12 12 12
+12 13 12 13 12 12 0 12 12
+13 12 13 12 12 12 12 0 12
+13 13 12 12 12 12 12 12 0
+All 36 pairs passed. Counts by (Q7 components,edges) {(12, 43): 72, (12, 44): 4, (13, 42): 36, (13, 43): 32}
+The tested scalar equalities and published Q7 caps alone admit this table.
+This is no claim of joint realizability or of a 220-edge path.
+CPU seconds 0.0614
+python3 -B -S relax.py  0.04s user 0.03s system 3% cpu 1.736 total

@@ -1,0 +1,20 @@
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.2.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+Child CPU seconds 0.0757 wall seconds 1.0486
+simple.cpp
+Child CPU seconds 9.2225 wall seconds 367.7102
+Tied width-one boundary masks reached before attachment 72, safely rejected by attachment 72, peak C++ cap 84
+Child CPU seconds 0.0981 wall seconds 2.8527
+screen.cpp
+Child CPU seconds 13.2033 wall seconds 481.6855
+Tied width-one boundary masks reached before attachment 72, safely rejected by attachment 72, peak C++ cap 84
+Q3+Q4 edge upper tables compared 65792, strict Q4 bounds 27085, occupancy anchors 105, masks 2031616, nonunique 1360217
+Local charge comparisons on Q6, opposite order at least 12 476, less than 12 476, with omissions 0/1/2 952/825/558, needing credit 0/149/89, negative actual prices 322
+Q9 witness comparisons by endpoints 84 82 84
+Generated Q8 order 111 product deletions 163 E98 70 with small components 79 dyads 39 highest opposite cap 100 reaching 110 0
+C++ screen/attachment checks 413 rows 3304 ordinary 724 flexible 10427 gap30 234 gap>30 outside test 263
+CPU seconds 1.30099
+Child CPU seconds 1.3124 wall seconds 57.7794
+python3 -B -S build.py  19.80s user 4.37s system 2% cpu 15:16.08 total

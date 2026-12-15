@@ -1,0 +1,5 @@
+Pinned inputs checked 45 Python 3.14.7
+Wynn Q9 verified, widths [37, 37, 18, 32, 37, 18, 8, 2, 1]
+Positive cuts {'tested': 18, 'nodes': 18, 'depth': 0, 'passes': 36, 'terminals': 18} wrong minimum controls {'cap': 8, 'tested': 8, 'nodes': 8, 'depth': 0, 'passes': 16, 'direction': 8}
+CPU seconds 0.2109
+python3 -B -S wynn.py  0.19s user 0.04s system 4% cpu 5.236 total
