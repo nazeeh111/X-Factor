@@ -1,0 +1,22 @@
+{"name": "build-gen0", "command": ["c++", "-O3", "-std=c++17", "gen0.cpp", "-o", "gen0"], "exit": 0, "cpu": 2.216002, "elapsed": 8.55101008299971}
+{"name": "build-ver0", "command": ["c++", "-O3", "-std=c++17", "ver0.cpp", "-o", "ver0"], "exit": 0, "cpu": 1.9103550000000005, "elapsed": 7.717719250009395}
+{"name": "build-gen1", "command": ["c++", "-O3", "-std=c++17", "gen1.cpp", "-o", "gen1"], "exit": 0, "cpu": 2.323340999999999, "elapsed": 9.514000042021507}
+{"name": "build-ver1", "command": ["c++", "-O3", "-std=c++17", "ver1.cpp", "-o", "ver1"], "exit": 0, "cpu": 2.2424479999999996, "elapsed": 8.01494962500874}
+{"name": "g30-0-0", "command": ["./gen0", "input.txt", "30", "ball-30-0-0.tree"], "exit": 0, "cpu": 14.980425, "elapsed": 73.35087987498264}
+{"name": "v30-0-0", "command": ["./ver0", "input.txt", "30", "ball-30-0-0.tree"], "exit": 0, "cpu": 13.148076999999997, "elapsed": 71.2519550829893}
+{"name": "g30-1-1", "command": ["./gen1", "input.txt", "30", "ball-30-1-1.tree"], "exit": 0, "cpu": 16.763287000000005, "elapsed": 107.2851673749974}
+{"name": "v30-1-1", "command": ["./ver1", "input.txt", "30", "ball-30-1-1.tree"], "exit": 0, "cpu": 13.957479999999997, "elapsed": 142.34377358300844}
+{"name": "g30-2-1", "command": ["./gen1", "input.txt", "30", "ball-30-2-1.tree"], "exit": 0, "cpu": 15.621620999999998, "elapsed": 68.36813495800016}
+{"name": "v30-2-1", "command": ["./ver1", "input.txt", "30", "ball-30-2-1.tree"], "exit": 0, "cpu": 13.540637000000004, "elapsed": 67.07367337497999}
+{"name": "g30-3-0", "command": ["./gen0", "input.txt", "30", "ball-30-3-0.tree"], "exit": 0, "cpu": 15.427367000000004, "elapsed": 58.27063954199548}
+{"name": "v30-3-0", "command": ["./ver0", "input.txt", "30", "ball-30-3-0.tree"], "exit": 0, "cpu": 13.47651599999999, "elapsed": 89.38433337499737}
+{"name": "compile37", "command": ["c++", "-O3", "-std=c++17", "test37.cpp", "-o", "check37"], "exit": 0, "cpu": 2.33705, "elapsed": 10.586730125010945}
+{"name": "controls37", "command": ["./check37", "input.txt"], "exit": 0, "cpu": 0.28350399999999976, "elapsed": 0.9616565839969553}
+{"name": "g32-0-1", "command": ["./gen1", "input.txt", "32", "ball-32-0-1.tree"], "exit": 0, "cpu": 91.017098, "elapsed": 710.3513142089942}
+{"name": "v32-0-1", "command": ["./ver1", "input.txt", "32", "ball-32-0-1.tree"], "exit": 0, "cpu": 78.29987599999998, "elapsed": 767.8538036249811}
+{"name": "g32-1-0", "command": ["./gen0", "input.txt", "32", "ball-32-1-0.tree"], "exit": 0, "cpu": 95.44434600000002, "elapsed": 1375.3341907499998}
+{"name": "v32-1-0", "command": ["./ver0", "input.txt", "32", "ball-32-1-0.tree"], "exit": 0, "cpu": 86.41324100000003, "elapsed": 3869.6980464170047}
+{"name": "g32-2-0", "command": ["./gen0", "input.txt", "32", "ball-32-2-0.tree"], "exit": 0, "cpu": 95.88345099999998, "elapsed": 5313.7171114160155}
+{"name": "v32-2-0", "command": ["./ver0", "input.txt", "32", "ball-32-2-0.tree"], "exit": 0, "cpu": 87.752231, "elapsed": 6015.711687832983}
+{"name": "g32-3-1", "command": ["./gen1", "input.txt", "32", "ball-32-3-1.tree"], "exit": 0, "cpu": 119.00923, "elapsed": 3959.683837666991}
+{"name": "v32-3-1-replay", "command": ["./ver1", "input.txt", "32", "ball-32-3-1.tree"], "exit": 0, "cpu": 81.490255, "elapsed": 2326.2081480419997}
