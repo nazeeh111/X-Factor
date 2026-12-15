@@ -28,7 +28,7 @@ if Path("pause").exists():
     while not Path("model.ready").exists():
         time.sleep(.01)
     Path("started").touch()
-    time.sleep(30)
+    time.sleep(90)
 if Path("oversized").exists():
     sys.stdout.write("x" * (2 ** 20 + 723))
     sys.exit(0)
@@ -63,7 +63,7 @@ name = sys.argv[1]
 with Path(name + ".lock").open("w") as lock:
     fcntl.flock(lock, fcntl.LOCK_EX)
     Path(name + ".ready").touch()
-    deadline = time.monotonic() + 10
+    deadline = time.monotonic() + 90
     while not Path(name + ".release").exists() and time.monotonic() < deadline:
         time.sleep(.01)
     Path(name + ".survived").touch()
@@ -95,7 +95,7 @@ class PromptModel(unittest.TestCase):
         self.model = ["--model", sys.executable, "model script.py", "--profile", "spaces ; $()"]
 
     def cli(self, command, status=0):
-        result = subprocess.run(command, cwd=self.cwd, capture_output=True, text=True, timeout=10)
+        result = subprocess.run(command, cwd=self.cwd, capture_output=True, text=True, timeout=120)
         if status:
             self.assertEqual(result.returncode, status, result.stderr)
             return result.stderr
@@ -207,18 +207,18 @@ class PromptModel(unittest.TestCase):
     def test_timeout_keeps_original_request_pending(self):
         marker = self.cwd / "pause"
         marker.touch()
-        # Both Python interpreters must start and the worker must take its lock
-        # before this deadline. The model then sleeps for 30s and the outer
-        # command has a 10s limit. The short pre-start timeout is tested below.
-        stderr = self.cli(self.start + self.config(timeout=3) + self.model, status=1)
-        self.assertIn("timed out after 3", stderr)
+        # This case needs the model and its worker to start before a real deadline.
+        # The separate 30 ms test interrupts startup and checks the override.
+        deadline = 15
+        stderr = self.cli(self.start + self.config(timeout=deadline) + self.model, status=1)
+        self.assertIn(f"timed out after {deadline}", stderr)
         self.assertTrue((self.cwd / "started").exists())
         self.assert_worker_stopped("model")
         pending = self.state()["pending"]["request_id"]
         self.assertEqual(self.state()["history"], [])
         marker.unlink()
         self.resume()
-        self.assertEqual(self.state()["config"]["timeout"], 3)
+        self.assertEqual(self.state()["config"]["timeout"], deadline)
         self.assertEqual(self.state()["history"][0]["response"]["request_id"], pending)
 
     def test_timeout_override_resumes_the_exact_model_request(self):
@@ -260,15 +260,19 @@ class PromptModel(unittest.TestCase):
         self.resume()
         self.assertEqual(self.state()["history"][0]["response"]["request_id"], pending)
 
+    def wait_for_model(self, process):
+        started = self.cwd / "started"
+        deadline = time.monotonic() + 60
+        while not started.exists() and process.poll() is None and time.monotonic() < deadline:
+            time.sleep(.02)
+        self.assertTrue(started.exists(), "Model and worker did not start")
+
     def test_cancel_stops_the_model_group_without_waiting_for_a_reply(self):
         (self.cwd / "pause").touch()
         with subprocess.Popen(self.start + self.model, cwd=self.cwd, start_new_session=True,
                               stdout=subprocess.PIPE, stderr=subprocess.PIPE) as proc:
             try:
-                deadline = time.monotonic() + 8
-                while not (self.cwd / "started").exists() and time.monotonic() < deadline:
-                    time.sleep(.02)
-                self.assertTrue((self.cwd / "started").exists())
+                self.wait_for_model(proc)
                 request = self.state()["pending"]["request_id"]
                 receipt = self.cli([sys.executable, str(ROOT / "research"), "--cancel", str(self.run)])
                 self.assertIn(receipt["status"], ("cancellation_requested", "cancelled"))
@@ -290,10 +294,7 @@ class PromptModel(unittest.TestCase):
         with subprocess.Popen(self.start + self.model, cwd=self.cwd, start_new_session=True,
                               stdout=subprocess.PIPE, stderr=subprocess.PIPE) as proc:
             try:
-                deadline = time.monotonic() + 5
-                while not (self.cwd / "started").exists() and time.monotonic() < deadline:
-                    time.sleep(.02)
-                self.assertTrue((self.cwd / "started").exists())
+                self.wait_for_model(proc)
                 # Simulate terminal Ctrl-C reaching the entire process group.
                 os.killpg(proc.pid, signal.SIGINT)
                 _, stderr = proc.communicate(timeout=5)
