@@ -1,0 +1,7 @@
+# Host interruption in the timing comparison
+
+All 15 scientific controls and correction sequences completed before a host restart on 15 December 2026. The separate timing stream stopped after 21 complete lines. The prefix of `timing.jsonl` through line 21, including the final newline, has SHA-256 `3e1eae4d794211befff7ce16a3fa4cf0ef38ceb2cfa66f0acde63052c73ac4aa`.
+
+The driver runs synchronously and does not write start receipts. The next scheduled cell was the second mathematics repetition of rechecking all eligible certificates. We cannot tell how far it got. Reserve it as one failure, with no result, unknown CPU, elapsed time and storage, and no savings credited. Preserve the completed work. Continue with the following cell in the original rotation, with the same sealed code, inputs and resource accounting. Host contention can change across this boundary. Include an analysis restricted to comparable completed pairs. A separate fresh repetition of the interrupted cell can check reproducibility but cannot erase a loss.
+
+The [protocol](protocol.md) covers costs on the corrected models. An independent reviewer subsequently identified two limits. The compact view did not distinguish a missing input from a change in content, and the aggregate count of pending claims did not identify which independent recheck succeeded. The later [audit](audit.py) challenges both. Keep that evidence separate from the recorded timings.

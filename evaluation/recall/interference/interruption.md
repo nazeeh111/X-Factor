@@ -1,0 +1,5 @@
+# Observer restart
+
+Before grading, the host restarted between assignments 17 and 18 on 15 December 2026. The first 15 desks have completion markers. Assignment 16 had opened and lost its observer. Assignment 17 had an investigator but no start receipt. Count both as failures with full allowances under the [registered rule](protocol.md). Do not reconstruct a successful answer from a partial delivery. Preserve available measurements as lower bounds and disclose unknown quantities.
+
+The observer for 18 had staged a client but had received no investigator. Resume with a new empty directory at assignment 18 using the same slot identity and unchanged instrument, then follow the committed order. Record observed starts using their wall clocks across the restart. Only differences within a single observer's monotonic clock measure a session. Compare results on each side of the restart for sensitivity to operating conditions. Capacity waits without an assigned investigator do not consume a window.
