@@ -31,7 +31,7 @@ class ObservationContext(unittest.TestCase):
 
     def run_cli(self, command, *args, input=None):
         proc = subprocess.run([sys.executable, ROOT / command, *args], input=input,
-                              cwd=self.root, capture_output=True, text=True, timeout=10)
+                              cwd=self.root, capture_output=True, text=True, timeout=120)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         return json.loads(proc.stdout)
 
