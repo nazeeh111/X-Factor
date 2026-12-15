@@ -34,6 +34,16 @@ For [question 35](review/evidence.json) both rankings began with the same wrong 
 * All 96 windows closed with matching acknowledgments. We compared the actual request, publication, reply and acknowledgment files to each completed observer log before archiving. We retained [one digest per completed observer](measurements/closed.json), [ordered receipts](measurements/runs.jsonl.gz) and [prelaunch instrument hashes](freeze.json). The replay reconstructs all 1,766 events. It treats calculator commands and outputs as data. No wrong or private result was delivered. The frozen reader omitted two receipt fields on 25 proposals. The common renderer resolves actual records independently before delivery.
 * Total open time was 8,551.792 investigator seconds across overlapping windows. Calculator use was 5.252413 CPU seconds. The independent observer used 50.492916 CPU seconds. The [accounting](review/scoring/REVIEW.md#integrity-additional-costs-and-limits) includes the pilot, two builds, an extra public-only reconstruction and repeated external indexes. The [visible text measurements](visible.json) price transmitted text separately from charged records. The 47 suggestion requests, 1,063 literal searches and 375 explicit opens are observed choices. They do not isolate the causal effect of any operation.
 
+## Cost of literal search on disk
+
+We replayed all 1,063 search requests (317 distinct strings) against a fresh local archive of the 100 records, with 80 eligible. [Both implementations](literal.py) returned the same 1,267 matches with the same order and references. Checking every eligible receipt on each request took 85,040 checks and 61.27 or 83.92 CPU seconds. Filtering by words before reading current inputs took 1,267 checks and 16.22 or 18.06 CPU seconds. Each implementation ran once in each query order. In a separate launcher check a changed file removed its result and restoring the bytes brought it back.
+
+[Timings](literal.json) include registration separately. Host load was high. These measurements cover the local reader inside a running process. They exclude repeated command startup, model costs and the time to make a decision. The experiment used a public bank after grading. It cannot estimate investigator success under the optimized command. To repeat with full Git history, use a new output path.
+
+```sh
+python3 -IBS evaluation/recall/application/literal.py "$(mktemp -d)/timings.json"
+```
+
 ## Replay
 
 From the repository root, use Python 3.10 or later with assertions enabled. The first three checks use the standard library, with no model calls, network access or execution of participant code.

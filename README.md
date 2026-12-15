@@ -27,18 +27,19 @@ If work stalls, ask the agent to **try a moonshot**. It can test a different exp
 
 **Does sharing less information across color channels improve training?** A directed rule reduced sharing on all five tested sets of coefficients. The two unused draws split on training and test losses. The rule took 8.5–25.1 times the training CPU of ordinary consensus, including diagnostic work. [Analysis and comparisons](evaluation/into-the-unknown/README.md) · [Applied weights and inverse checks](evaluation/into-the-unknown/proposal/code/fit_probe.py)
 
-These are separate research investigations. They provide no estimate of how often a workflow will make a discovery. [Open questions and replays](evaluation/frontiers/README.md) · [Matched corrections](evaluation/replication/protocol.md) · [What it costs to reuse evidence](evaluation/retest/README.md)
+These are separate research investigations. They provide no estimate of how often a workflow will make a discovery. [Open questions and replays](evaluation/frontiers/README.md) · [32 follow-up trials and two independent readings](evaluation/frontiers/followups/README.md) · [Matched corrections](evaluation/replication/protocol.md) · [What it costs to reuse evidence](evaluation/retest/README.md)
 
 ## Continue after a correction
 
 ```sh
 ./research --progress
+./research --recall RUN --find "sensor offset"
 ./research --trace RUN
 ./research --retest RUN
 ./research --resume RUN
 ```
 
-Replace `RUN` with a local run directory. The trace reads the record without executing its programs. Retest uses the configured verifier. Review that command and its inputs before using it on another person's run. For an interpretation or assumption that changed, attach a note with `--resume RUN --context "…"`. [Register inputs, earlier premises and prior bounds](CLI.md#trace-a-claim-and-test-a-correction)
+Replace `RUN` with a local run directory. Use your own search terms to find shared records containing every word, then inspect the supporting evidence and assumptions. [How search affected 96 investigations](evaluation/recall/application/README.md) The trace reads the record without executing its programs. Retest uses the configured verifier. Review that command and its inputs before using it on another person's run. For an interpretation or assumption that changed, attach a note with `--resume RUN --context "…"`. [Register inputs, earlier premises and prior bounds](CLI.md#trace-a-claim-and-test-a-correction)
 
 ## Replay a checked result
 

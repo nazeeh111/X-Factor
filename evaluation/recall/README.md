@@ -14,6 +14,8 @@ On [120 fresh questions](continuation/README.md) with similar settings and diffe
 
 For an explicit choice use `./research --recall RUN --browse "question"`. The [optional listing](browse/README.md) gave access to all 240 eligible records from four collections of synthetic investigations saved as real runs, with stale-reference checks. On the 120 newest questions, 75 of 90 positive searches included all the right evidence on the first page. The researcher must still choose among the alternatives and recognize absent evidence.
 
+For known terms, `./research --recall RUN --find "two words"` keeps records that contain both words in any order. The search checks the current evidence of every match. [96 fresh sessions](application/README.md) measured whether investigators could use records, including absent evidence. Direct access with literal search tied four other conditions on full credit. Automatic suggestions missed one answer. The [next experiment](interference/protocol.md) isolates the option to search.
+
 ## Confirmation on saved runs
 
 [Protocol](confirmation-protocol.md) · [Frozen readers](confirm-pins.json) · [Case commitment](confirm-holdout.sha256) · [Independent review](confirmation-review/review.md) · [All rankings](native/outcomes.json) · [Time samples](native/cost.json)

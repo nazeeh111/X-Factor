@@ -10,6 +10,8 @@ The three investigations below began from the public X Factor research archive. 
 
 The [open continuations](continuations/README.md) start from these findings. Their [pre-trial reviews](continuations/review/README.md) examine which new claims would change the known bounds.
 
+In [32 follow-up investigations](followups/README.md), separate teams assessed the mathematical arguments, numerical intervals and engineering certificates without seeing the workflow labels. Physics and engineering reached the highest score in every window. Two math trials produced no answer. The [literature check](followups/sources.md) separates an earlier implication from the remaining contributions.
+
 ## Work outside the timed comparison
 
 The [small-residue criterion](eliahou/README.md) gives a sufficient condition for nonnegativity of the Eliahou number. In particular, with exactly four left primitives $m,m+1,m+k,b$ and $2\le k\le4$, $m+k<b$, it holds at every depth. [The acceptance statement](eliahou/Check.lean) uses membership, sums, the multiplicity and conductor directly. This extension came after the anonymous mathematics investigations and contributes no points to their scores.
