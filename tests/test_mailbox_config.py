@@ -50,8 +50,9 @@ class MailboxConfig(unittest.TestCase):
 
     def check_resume(self, preanswered):
         # A slow/disconnected host returns after the original adapter deadline.
-        halted = subprocess.run(self.start, cwd=self.project, capture_output=True, timeout=10)
+        halted = subprocess.run(self.start, cwd=self.project, capture_output=True, timeout=120)
         self.assertNotEqual(halted.returncode, 0)
+        self.assertIn(b"--command-timeout", halted.stderr)
         first_path, = self.mailbox.glob("*.request.json")
         first = json.loads(first_path.read_bytes())
         state = json.loads((self.run / "state.json").read_bytes())
@@ -62,9 +63,12 @@ class MailboxConfig(unittest.TestCase):
         if preanswered:
             self.answer(first, 8, ["S", "A", "T"], [0, 2, 3, 8])
 
-        with subprocess.Popen([str(ENGINE / "research"), "--resume", str(self.run)], cwd=self.project,
+        # Follow the recovery hint. Do not race two real interpreter launches against the
+        # intentionally short deadline that forced the disconnection above.
+        retry = [str(ENGINE / "research"), "--resume", str(self.run), "--command-timeout", "60"]
+        with subprocess.Popen(retry, cwd=self.project,
                               text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as running:
-            deadline = time.monotonic() + 8
+            deadline = time.monotonic() + 120
             while time.monotonic() < deadline and running.poll() is None:
                 if not preanswered and json.loads(first_path.read_bytes())["remaining"] == first["remaining"] + 1:
                     self.answer(first, 8, ["S", "A", "T"], [0, 2, 3, 8])
@@ -76,7 +80,7 @@ class MailboxConfig(unittest.TestCase):
                     self.answer(second, 7, ["S", "A", "B", "T"], [0, 2, 3, 7])
                     break
                 time.sleep(0.02)
-            stdout, stderr = running.communicate(timeout=10)
+            stdout, stderr = running.communicate(timeout=120)
         self.assertEqual(running.returncode, 0, stderr)
         self.assertEqual(json.loads(first_path.read_bytes()), {**first, "remaining": first["remaining"] + 1})
         self.assertEqual(json.loads(stdout)["status"], "verified")
@@ -86,6 +90,7 @@ class MailboxConfig(unittest.TestCase):
         self.assertEqual(state["history"][0]["response"]["request_id"], first["request_id"])
         self.assertEqual(set(state["history"][1]["check"]["evidence_sha256"]), set(self.settings["evidence_files"]))
         self.assertEqual(state["config"]["model"][-1], str(self.mailbox))
+        self.assertEqual(state["config"]["timeout"], 60)
         self.assertEqual(json.loads(self.config.read_bytes()), self.settings)
 
     def test_same_id_rejects_changed_evidence_and_conflicting_answers(self):
