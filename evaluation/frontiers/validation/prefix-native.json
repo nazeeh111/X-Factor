@@ -1,0 +1,413 @@
+{
+  "tracked_children": {
+    "commands": 188,
+    "CPU_seconds": 1983.984607,
+    "wall_seconds": 21586.648931,
+    "peak_child_RSS_bytes": 385990656
+  },
+  "failed_children": {
+    "commands": 4,
+    "CPU_seconds": 161.790976,
+    "wall_seconds": 5298.155363,
+    "peak_child_RSS_bytes": 26460160
+  },
+  "failed_receipts": [
+    {
+      "name": "stage",
+      "cmd": [
+        "python3",
+        "-B",
+        "-S",
+        "stage.py"
+      ],
+      "maxCPU": 20,
+      "cwd": ".",
+      "start": "2026-12-14T21:23:32.290868+00:00",
+      "exit": 1,
+      "wall": 0.312201,
+      "cpu": 0.186209,
+      "rss": 25493504,
+      "sha256": "f1bae6ac062e70c776245b9f2f883f854809a4a7269acf665f60ad2c14efd974"
+    },
+    {
+      "name": "pilot3-56g",
+      "cmd": [
+        "./direct3",
+        "56",
+        "m56-49.bin",
+        "0",
+        "5000000",
+        "229"
+      ],
+      "maxCPU": 80,
+      "cwd": "src",
+      "start": "2026-12-14T21:46:46.761804+00:00",
+      "exit": -24,
+      "wall": 331.221377,
+      "cpu": 80.147183,
+      "rss": 13664256,
+      "sha256": "94eb712c895cc99b3724994e5a982725055242e5f655acc3784a1cc2aa8ab60b"
+    },
+    {
+      "name": "ship-check",
+      "cmd": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-B",
+        "-S",
+        "linux/resume.py",
+        "check",
+        "--work",
+        "linux-check"
+      ],
+      "maxCPU": 45,
+      "cwd": ".",
+      "start": "2026-12-15T00:59:59.565112+00:00",
+      "exit": 1,
+      "wall": 31.403392,
+      "cpu": 1.099029,
+      "rss": 26460160,
+      "sha256": "887734fd4b7573c5eca72330cc1a0bcffb618901f8ac783def3296f916f4d2b1"
+    },
+    {
+      "name": "labelled-high",
+      "cmd": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-B",
+        "-S",
+        "contact_exact.py",
+        "logs/run-fastrow-m56-52-0-35.log"
+      ],
+      "maxCPU": 80,
+      "cwd": ".",
+      "start": "2026-12-15T01:25:37.817912+00:00",
+      "exit": -24,
+      "wall": 4935.218393,
+      "cpu": 80.358555,
+      "rss": 19857408,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "additional_archive_seal": {
+    "name": "transfer-seal",
+    "wall": 5.0275483329896815,
+    "cpu": 0.271136,
+    "rss": 23445504,
+    "utc_end": "2026-12-15T01:03:18.299846+00:00"
+  },
+  "total_recorded_cpu_with_seal": 1984.255743,
+  "first_start": "2026-12-14T21:23:32.290868+00:00",
+  "clean_stop": {
+    "when": "2026-12-15T03:28:01.232189+00:00",
+    "action": "stop before unstarted next interval as requested by lead after complete fresh Linux verification",
+    "not_started": [
+      "run-fastrow-m56-49-3500-3850",
+      "175",
+      "src",
+      "./fastrow",
+      "56",
+      "m56-49.bin",
+      "3500",
+      "3850",
+      "1"
+    ]
+  },
+  "overall_elapsed_seconds": 21868.941321,
+  "elapsed_outside_child_intervals_seconds": 282.29239,
+  "completed_searches": {
+    "commands": 102,
+    "CPU_seconds": 1379.599164,
+    "wall_seconds": 12586.320015,
+    "peak_child_RSS_bytes": 141410304
+  },
+  "coverage": {
+    "q7-64.bin": {
+      "count": 0,
+      "closed": [
+        0,
+        0
+      ],
+      "missing": null
+    },
+    "q7-63.bin": {
+      "count": 0,
+      "closed": [
+        0,
+        0
+      ],
+      "missing": null
+    },
+    "q7-62.bin": {
+      "count": 0,
+      "closed": [
+        0,
+        0
+      ],
+      "missing": null
+    },
+    "q7-61.bin": {
+      "count": 6,
+      "closed": [
+        0,
+        6
+      ],
+      "missing": null
+    },
+    "q7-60.bin": {
+      "count": 619,
+      "closed": [
+        0,
+        619
+      ],
+      "missing": null
+    },
+    "q7-59.bin": {
+      "count": 16315,
+      "closed": [
+        0,
+        16315
+      ],
+      "missing": null
+    },
+    "q7-58.bin": {
+      "count": 281937,
+      "closed": [
+        0,
+        281937
+      ],
+      "missing": null
+    },
+    "q7-57.bin": {
+      "count": 4208966,
+      "closed": [
+        0,
+        4208966
+      ],
+      "missing": null
+    },
+    "m55-44.bin": {
+      "count": 366775,
+      "closed": [
+        0,
+        366775
+      ],
+      "missing": null
+    },
+    "m55-45.bin": {
+      "count": 273155,
+      "closed": [
+        0,
+        273155
+      ],
+      "missing": null
+    },
+    "m55-46.bin": {
+      "count": 305410,
+      "closed": [
+        0,
+        305410
+      ],
+      "missing": null
+    },
+    "m55-47.bin": {
+      "count": 190408,
+      "closed": [
+        0,
+        190408
+      ],
+      "missing": null
+    },
+    "m55-48.bin": {
+      "count": 130255,
+      "closed": [
+        0,
+        130255
+      ],
+      "missing": null
+    },
+    "m55-49.bin": {
+      "count": 48346,
+      "closed": [
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        48346
+      ]
+    },
+    "m55-50.bin": {
+      "count": 6855,
+      "closed": [
+        0,
+        6855
+      ],
+      "missing": null
+    },
+    "m55-51.bin": {
+      "count": 498,
+      "closed": [
+        0,
+        498
+      ],
+      "missing": null
+    },
+    "m55-52.bin": {
+      "count": 0,
+      "closed": [
+        0,
+        0
+      ],
+      "missing": null
+    },
+    "m55-53.bin": {
+      "count": 0,
+      "closed": [
+        0,
+        0
+      ],
+      "missing": null
+    },
+    "m55-54.bin": {
+      "count": 0,
+      "closed": [
+        0,
+        0
+      ],
+      "missing": null
+    },
+    "m56-43.bin": {
+      "count": 180915,
+      "closed": [
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        180915
+      ]
+    },
+    "m56-44.bin": {
+      "count": 49355,
+      "closed": [
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        49355
+      ]
+    },
+    "m56-45.bin": {
+      "count": 18907,
+      "closed": [
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        18907
+      ]
+    },
+    "m56-46.bin": {
+      "count": 15626,
+      "closed": [
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        15626
+      ]
+    },
+    "m56-47.bin": {
+      "count": 18209,
+      "closed": [
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        18209
+      ]
+    },
+    "m56-48.bin": {
+      "count": 54584,
+      "closed": [
+        0,
+        0
+      ],
+      "missing": [
+        0,
+        54584
+      ]
+    },
+    "m56-49.bin": {
+      "count": 13062,
+      "closed": [
+        0,
+        3500
+      ],
+      "missing": [
+        3500,
+        13062
+      ]
+    },
+    "m56-50.bin": {
+      "count": 2273,
+      "closed": [
+        0,
+        2273
+      ],
+      "missing": null
+    },
+    "m56-51.bin": {
+      "count": 397,
+      "closed": [
+        0,
+        397
+      ],
+      "missing": null
+    },
+    "m56-52.bin": {
+      "count": 63,
+      "closed": [
+        0,
+        63
+      ],
+      "missing": null
+    },
+    "m56-53.bin": {
+      "count": 0,
+      "closed": [
+        0,
+        0
+      ],
+      "missing": null
+    },
+    "m56-54.bin": {
+      "count": 0,
+      "closed": [
+        0,
+        0
+      ],
+      "missing": null
+    },
+    "m56-55.bin": {
+      "count": 0,
+      "closed": [
+        0,
+        0
+      ],
+      "missing": null
+    }
+  },
+  "covered_first_masks": 5787432,
+  "remaining_first_masks": 395504,
+  "labelled_opposite_tests": [
+    [
+      "run-fastrow-m56-52-0-35.log",
+      8
+    ]
+  ],
+  "frozen_linux_archive": "b217dbd62dd36918e478926ec1c1d63c6ff0cde21dc62cbcc607a235e7f5c05d"
+}

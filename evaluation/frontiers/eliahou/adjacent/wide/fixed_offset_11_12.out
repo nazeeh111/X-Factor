@@ -1,0 +1,5 @@
+control m=200 u=306 a=307 b=310 c=800 L=19 D=20 E=-4
+control m=13 u=14 a=17 b=19 c=26 L=5 D=10 E=0
+control m=16 u=17 a=22 b=30 c=59 L=21 D=15 E=29
+k=11 pairs=66282 tail=162 events=16520918 maximum_m=1730 cells=711735062 minimum_sample=(16,29,43,3,8,11,4) cpu=2.0669
+k=12 pairs=122579 tail=247 events=40286384 maximum_m=2337 cells=1853427269 minimum_sample=(17,31,46,3,8,11,4) cpu=5.2951

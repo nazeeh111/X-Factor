@@ -8,6 +8,8 @@ Its Eliahou number is nonnegative. There is no depth or conductor limit. This fo
 
 This is a post-investigation result. The earlier open trials concerned *three* left primitives. The immediate starting point was the coordinate reflection in anonymous math report 09. The underlying pairing argument and lexicographic representatives already appear in [Zhai, §§3–4](https://arxiv.org/pdf/1111.2779#page=4). Extending the argument by breaking ties on a second weight is separate from their scores. This establishes a class within [Bacher's Conjecture 6.7](https://arxiv.org/html/2604.25051v11), which allows any number of left primitives and first gaps through six. The full conjecture remains open in this analysis. Publication priority is unestablished.
 
+[A later investigation](adjacent/README.md) covers exactly four left primitives $m,m+1,a,b$ when the smaller residue of $a,b$ modulo $m$ is at most 12. It combines a proof with two finite computations. Its [first review](adjacent/small/REVIEW.md) tests the translation into Lean.
+
 ## What the criterion tests
 
 A numerical semigroup contains zero, is closed under addition and omits only finitely many nonnegative integers. Its multiplicity $m$ is its first positive member. Its conductor $c$ is the first integer after the final omission. Primitive means positive and not a sum of two positive members.
@@ -46,7 +48,7 @@ The tie is essential to this argument. With left primitives $(31,32,35,61)$, the
 
 [Bacher, §§2 and 6](https://arxiv.org/html/2604.25051v11) gives the residue description, the early-generator test $3a_1\ge c+m$, the two-left-primitive case and an extension by very late generators. These results do not cover the whole displayed family. For example, at $(136,137,140,204)$ and $c=680$, $3a_1=411<816$ and $204<816-137$. [Eliahou's true-grading criterion](https://ems.press/content/serial-article-files/32312#page=21) uses an Apéry grading condition. Here the sufficient bound $(q-1)b<c$ fails. [Almirón and Moyano-Fernández, Theorem 4.4](https://arxiv.org/pdf/2104.03793#page=8) uses concentration. In this example the gap from 204 to 272 gives concentration at least 68, too large for that test.
 
-[Zhai's pairing](https://arxiv.org/pdf/1111.2779#page=4) bounds the sum of linear weights. We need control of the sum after dividing by $m$ and taking floors. Our deduction uses the specific carry argument in step 3. [Svoray's result on Wilf's inequality](https://arxiv.org/abs/2612.15621) addresses a different quantity. With $R$ right primitives the Wilf number is $W=E+R(L-q)$. Even a proof of $W\ge0$ for all four-left-primitive cases would not by itself yield $E\ge0$. The examples above test specific hypotheses. The possibility of another prior implication remains open.
+[Zhai's pairing](https://arxiv.org/pdf/1111.2779#page=4) bounds the sum of linear weights. We need control of the sum after dividing by $m$ and taking floors. Our deduction uses the specific carry argument in step 3. [Svoray, §4.3, equation (4.8)](https://arxiv.org/html/2612.15621v1) already develops reflected heights and mixed carries on the full Apéry set. The present argument uses the left-generated part and a second key for equal weights. With $R$ right primitives the Wilf number is $W=E+R(L-q)$. Even a proof of $W\ge0$ for all four-left-primitive cases would not by itself yield $E\ge0$. The examples above test specific hypotheses. The possibility of another prior implication remains open.
 
 ## Independent controls
 

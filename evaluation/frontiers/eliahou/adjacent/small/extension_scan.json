@@ -1,0 +1,88 @@
+{
+  "by_k": {
+    "5": {
+      "examples": {
+        "b_residue_minus_1": {
+          "D": 7,
+          "E": 13,
+          "L": 8,
+          "b": 13,
+          "c": 19,
+          "m": 7,
+          "mixed": 1,
+          "unpaid": 1
+        }
+      },
+      "max_mixed": 11,
+      "max_unpaid": 1,
+      "patterns": {
+        "b_residue_minus_1": 6574
+      },
+      "total": {
+        "all": 874128,
+        "conductor_gt_400": 242859,
+        "mixed": 6574,
+        "negative_E": 0
+      }
+    },
+    "6": {
+      "examples": {
+        "2b_residue_minus_1": {
+          "D": 13,
+          "E": 29,
+          "L": 18,
+          "b": 22,
+          "c": 51,
+          "m": 15,
+          "mixed": 1,
+          "unpaid": 1
+        },
+        "b_residue_minus_1": {
+          "D": 8,
+          "E": 10,
+          "L": 8,
+          "b": 15,
+          "c": 22,
+          "m": 8,
+          "mixed": 1,
+          "unpaid": 1
+        },
+        "b_residue_minus_2": {
+          "D": 15,
+          "E": 28,
+          "L": 21,
+          "b": 28,
+          "c": 56,
+          "m": 15,
+          "mixed": 3,
+          "unpaid": 3
+        },
+        "v_plus_b_residue_minus_1": {
+          "D": 12,
+          "E": 28,
+          "L": 17,
+          "b": 21,
+          "c": 48,
+          "m": 14,
+          "mixed": 1,
+          "unpaid": 1
+        }
+      },
+      "max_mixed": 18,
+      "max_unpaid": 3,
+      "patterns": {
+        "2b_residue_minus_1": 1205,
+        "b_residue_minus_1": 10887,
+        "b_residue_minus_2": 5428,
+        "v_plus_b_residue_minus_1": 2988
+      },
+      "total": {
+        "all": 790717,
+        "conductor_gt_400": 179726,
+        "mixed": 20508,
+        "negative_E": 0
+      }
+    }
+  },
+  "m_max": 64
+}

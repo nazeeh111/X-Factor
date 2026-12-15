@@ -1,0 +1,13 @@
+# A sufficient condition for Eliahou positivity in every dimension
+
+Post-run direction, December 14. Inspired by reflected fibers (especially anonymous math paper 09). No priority claim yet.
+
+Take multiplicity m < conductor c. Let the left primitives be m plus a_1,...,a_s. Put d_i=a_i mod m in {1,...,m-1}, u_i=floor(a_i/m) ≥1. Let g=gcd(m,a_1,...,a_s). Put B=second largest d_i or 1 if s<2. Assume that every positive multiple r of g below B equals sum y_i d_i for nonnegative integer coefficients with sum y_i u_i ≤ 3. Then E=(s+1)L-qD+ρ ≥0 with q=ceil(c/m), ρ=qm-c. A simple application is m,m+1,m+k,b for k=2,3,4 and arbitrary remaining left primitive b, with exactly four left primitives. Can include arbitrarily many axes and gaps.
+
+For each residue of the submonoid spanned by the other primitives choose the exponent vector minimizing, in order, w=x.a, U=x.d, and x in lex order. This refines the paper's tie rule. Retain those of weight below c+m. These form a finite order ideal A by translation of strict lex comparisons and positivity. D=|A| because every threshold decomposable is generated on the left, every retained class contributes its unique generated element in the threshold interval which cannot be a left primitive. L=sum(q-k(x)) with k=floor((ρ+w)/m) by counting m shifts below c.
+
+For x in A, first take all copies in the largest residue coordinate j, then add the other factors one at a time. There is no carry after the initial block. Otherwise take the first crossing prefix P of x. It has at least two factors (each residue below m) and weight K m+r with K≥3, r a multiple of g, 0≤r<B, and U(P)≥m+r. The assumed representation of r (zero uses no factors) has weight ≤3m+r and raw residue sum r. It improves the minimal prefix or its tie, a contradiction.
+
+Thus k(x)=sum floor(x_i a_i/m) + ε(x) where ε is 0 or 1 and sum_A ε ≤ρ by distinct residues. For each axis reflect x_i through its fiber [0,h_i(x)], giving a permutation T_i of A. Then k(T_i x) + floor(x_i a_i/m) ≤ k(top_i x) ≤ q. Summing shows sum_A floor(x_i a_i/m) ≤ L. Therefore qD−L = sum_A k(x) ≤ sL+ρ as claimed.
+
+Possible generalization: replace global cutoff 3 by exact forwarding via a finite shortest-representation graph. Test all reachable residue crossings ignoring those whose total cannot lie below c+m. Characterize all qualifying semigroups by additive descent with an exceptional large axis. Check existing results on Apéry orders, concentration, packed semigroups and free generators. Need verify scientific novelty and controls and give a class not subsumed by prior results.

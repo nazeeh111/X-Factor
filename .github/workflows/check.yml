@@ -224,6 +224,8 @@ jobs:
         run: |
           sha256sum -c inputs.sha256
           python3 -IBS controls.py
+      - name: Compare two integer calculations and replay the independent challenges
+        run: python3 -IBS adjacent/replay.py
       - name: Check the official Lean release and install its binaries
         run: |
           release=lean-4.36.0-linux.tar.zst

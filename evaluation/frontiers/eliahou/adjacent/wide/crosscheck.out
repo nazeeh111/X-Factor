@@ -1,0 +1,5 @@
+Truncated corner residue 11 with predecessors at 74, 69, 61 confirmed
+Exact additional bitset verification of 174652 events
+All reported minima verified by direct positive pair sums. Aggregate counts {'pairs': 292977, 'events': 72895154, 'tail': 784}
+Affine check, families 36 paired endpoints 6063 dominated conductors 350609
+CPU 0.7048 s
