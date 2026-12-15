@@ -1,0 +1,15 @@
+size 56 input bands/y49-3.bin records=1814 from=0 to=800 stride=1
+Priority threshold=48 E=0..55
+a=56 index=1 layers=1 widths=10 visits=252 stored=249 pairs=6637 joins=6442 residual=5979 branches=474771 degreeOK=19 fills=0 attempts=0 complete=0 graphs=0 cpu=0.046059
+seen=1 candidates=0 checked=0 best=-1 last=0.02748
+a=56 index=2 layers=2 widths=20 visits=796 stored=787 pairs=13777 joins=12595 residual=11908 branches=1215760 degreeOK=7361 fills=2459 attempts=7575 complete=5263 graphs=0 cpu=0.089439
+seen=2 candidates=3449 checked=0 best=98 last=0.043213
+a=56 index=3 layers=3 widths=30 visits=1046 stored=1011 pairs=16843 joins=15176 residual=14436 branches=1522370 degreeOK=7932 fills=2493 attempts=7689 complete=5347 graphs=0 cpu=0.105962
+seen=3 candidates=3491 checked=0 best=98 last=0.016426
+a=56 index=4 layers=4 widths=40 visits=1590 stored=1549 pairs=23054 joins=20452 residual=19590 branches=2273709 degreeOK=15078 fills=4888 attempts=15042 complete=10448 graphs=0 cpu=0.148728
+seen=4 candidates=6866 checked=0 best=98 last=0.04267
+a=56 index=500 layers=500 widths=5813 visits=169086 stored=157163 pairs=1357966 joins=1083858 residual=1049556 branches=201579964 degreeOK=1837386 fills=207487 attempts=696240 complete=511901 graphs=6 cpu=9.83312
+seen=500 candidates=256015 checked=0 best=104 last=0.018642
+a=56 index=800 layers=800 widths=9356 visits=269753 stored=250614 pairs=2069353 joins=1656725 residual=1606651 branches=319045356 degreeOK=3093299 fills=449874 attempts=1494849 complete=1083372 graphs=12 cpu=15.466
+Closed bands/y49-3.bin [0,800) of 1814 stride=1 cumulative=800 candidates=532401 direct=1 best=107
+{"start": "2026-12-14T12:44:51.042637+00:00", "command": ["./rank", "56", "bands/y49-3.bin", "48", "0", "800", "1"], "log": "high-y49-3-rank-0-800.log", "exit": 0, "cpu": 15.46621, "rss": 8732672, "wall": 43.874, "limit": 155}

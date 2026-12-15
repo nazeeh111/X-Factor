@@ -1,0 +1,135 @@
+--- more/generate_high.cpp
++++ alternate.cpp
+@@ -1,54 +1,32 @@
+-// Regenerate Q7 layers of sizes 56 through 64 and at least a-12 edges.
+-// No outer minimum direction or profile constraints on those Q7 layers.
++// Cross-check the new classes using the older vertex-branching generator.
++// Compare under the same width filters, with independent generation.
+ #define COMPARE_ONLY
+ #include "parity.cpp"
+ #include <ctime>
+ 
++#include "more/observed.hpp"
++#include "more/envelope.hpp"
++#include "selector.hpp"
+ namespace catalogue {
+ using namespace std;
+-#include "dense28.hpp"
+-int upper6[33],minE[65];
+-void precompute(){
+-    corners(q4);
+-    p6.run();
+-    Dense28{}.run();
++int upper6[33],minE[65],topEdge;
++set<H> checked;
++void precompute(int a,int low,int hi){
++    for(int n=28;n<=32;n++){
++        ifstream file("dense-six-"+to_string(n)+".bin",ios::binary);
++        M count;
++        check(bool(file.read((char*)&count,8)),"six-header");
++        for(M i=0;i<count;i++){
++            M x;check(bool(file.read((char*)&x,8))&&q6.ok(x)&&card(x)==n,"six-record");
++            p6.classes[n].insert(x);
++        }
++        check(p6.classes[n].size()==count,"duplicate");
++    }
+     for(int j=1;j<28;j++)upper6[j]=j-1;
+     for(int j=28;j<=32;j++)for(M x:p6.classes[j])upper6[j]=max(upper6[j],q6.count(x));
+-    for(int a=56;a<=64;a++)minE[a]=a-12;
+-}
+-// This is deliberately only a partial symmetry reduction. Each axis is
+-// oriented by size, edge count, and then by number of isolated vertices.
+-// Sort by this signature and by the total number of edges in the axis.
+-H normalize(H s, H isolated, const int dir[7]) {
+-    pair<array<int,4>,int> sig[7];
+-    for(int i=0;i<7;i++){
+-        H b=s&q7.side[i],a=s^b;
+-        int da=card(a),db=card(b);
+-        int ea=q7.count(a),eb=q7.count(b);
+-        int ia=card(a&isolated),ib=card(b&isolated);
+-        if(array<int,3>{da,ea,ia}<array<int,3>{db,eb,ib}){
+-            s=q7.flip(s,i);
+-            isolated=q7.flip(isolated,i);
+-            swap(da,db);swap(ea,eb);swap(ia,ib);
+-        }
+-        sig[i]={{dir[i],da,ea,ia},i};
+-    }
+-    sort(sig,sig+7);
+-    // Swap the positions of each original axis into the requested order.
+-    int slot[]={0,1,2,3,4,5,6};
+-    for(int i=0;i<7;i++){
+-        int j=i;
+-        while(slot[j]!=sig[i].second)++j;
+-        if(i==j)continue;
+-        H zone=q7.side[i]&~q7.side[j];
+-        int distance=(1<<j)-(1<<i);
+-        H differing=(s^(s>>distance))&zone;
+-        s^=differing^(differing<<distance);
+-        swap(slot[i],slot[j]);
+-    }
+-    return s;
++    minE[a]=low;topEdge=hi;
+ }
+ struct Rebuild {
+-    vector<H> keep;
++
+     M left;
+     int a,right,el,axis[6],need,wide,width;
+@@ -77,7 +55,8 @@
+         ++forests;
+         check(card(s)==a&&card(left&rem)==width&&q7.count(s)==e,"bad stored layer");
+-        H w=normalize(s,isolated,d);
+-        check(card(w)==a&&q7.count(w)==e,"normalization error");
+-        keep.push_back(w);
++        if(e>topEdge)return;
++        H actual=H(left)|(H(rem)<<64);
++        if(!criterion::active(actual,a,e,e>=48?55:43,false))return;
++        checked.insert(q7.canonical(actual));
+     }
+     // When there are no remaining overloads, trimming deletes an
+@@ -184,23 +163,28 @@
+             <<" tested="<<leaf<<" passed="<<passed<<" forests="<<forests
+             <<" cpu="<<double(clock())/CLOCKS_PER_SEC<<endl;
+-        sort(keep.begin(),keep.end());
+-        keep.erase(unique(keep.begin(),keep.end()),keep.end());
+-        string name="more/high-"+to_string(a)+".bin";
+-        check(!ifstream(name,ios::binary),"would overwrite high catalogue");
+-        ofstream out(name,ios::binary);
+-        check(bool(out),"open output");
+-        M count=keep.size();
+-        out.write((const char*)&count,sizeof count);
+-        for(H x: keep){
+-            check(q7.ok(x)&&card(x)==a,"export failed");
+-            out.write((const char*)&x,sizeof x);
+-        }
+-        out.close();check(bool(out),"flush output");
+-        cout<<"Q7 size="<<a<<" representatives="<<count<<" cpu="<<double(clock())/CLOCKS_PER_SEC<<endl;
+     }
+ };
++void compare(int n,int floor,int top,string path){
++    ifstream file(path,ios::binary);
++    M count;
++    check(bool(file.read((char*)&count,8)),"seven-header");
++    set<H> target;
++    for(M i=0;i<count;i++){
++        H a;
++        check(bool(file.read((char*)&a,16))&&card(a)==n&&q7.ok(a),"seven-record");
++        if(q7.count(a)>=floor&&q7.count(a)<=top)
++            check(target.insert(q7.canonical(a)).second,"duplicate orbit");
++    }
++    check(checked==target&&!checked.empty(),"independent Q7 mismatch");
++    cout<<"Alternate construction order="<<n<<" edges="<<floor<<".."<<top
++        <<" classes="<<checked.size()<<endl;
+ }
+-int main(){
+-    catalogue::precompute();
+-    for(int a=64;a>=56;a--)catalogue::Rebuild{}.run(a);
+ }
++int main(int argc,char** argv){
++    check(argc==5,"order, lower, upper edge bounds and original file");
++    ind::setup();ind::initializeAxes();envelope::initialize();
++    int n=stoi(argv[1]),floor=stoi(argv[2]),top=stoi(argv[3]);
++    check((n==55&&floor>=44)||(n==56&&floor>=43),"scope");
++    catalogue::precompute(n,floor,top);catalogue::Rebuild{}.run(n);
++    catalogue::compare(n,floor,top,argv[4]);
++}

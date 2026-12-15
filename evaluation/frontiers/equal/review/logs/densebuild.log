@@ -1,0 +1,1 @@
+{"start": "2026-12-14T10:53:05.269965+00:00", "command": ["c++", "-std=c++17", "-O3", "-I../candidate4", "-I../candidate4/more", "../frontier/dense55.cpp", "-o", "dense55"], "log": "densebuild.log", "exit": 0, "cpu": 3.73763, "rss": 151044096, "wall": 13.704, "limit": 15}

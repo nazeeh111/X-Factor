@@ -1,0 +1,873 @@
+[
+  {
+    "name": "upper-64",
+    "solver": "primary",
+    "path": "q7-64.bin",
+    "start": 0,
+    "stop": 0
+  },
+  {
+    "name": "upper-63",
+    "solver": "primary",
+    "path": "q7-63.bin",
+    "start": 0,
+    "stop": 0
+  },
+  {
+    "name": "upper-62",
+    "solver": "primary",
+    "path": "q7-62.bin",
+    "start": 0,
+    "stop": 0
+  },
+  {
+    "name": "upper-61",
+    "solver": "primary",
+    "path": "q7-61.bin",
+    "start": 0,
+    "stop": 6
+  },
+  {
+    "name": "upper-60",
+    "solver": "primary",
+    "path": "q7-60.bin",
+    "start": 0,
+    "stop": 619
+  },
+  {
+    "name": "upper-59",
+    "solver": "primary",
+    "path": "q7-59.bin",
+    "start": 0,
+    "stop": 16315
+  },
+  {
+    "name": "upper-58",
+    "solver": "primary",
+    "path": "q7-58.bin",
+    "start": 0,
+    "stop": 281937
+  },
+  {
+    "name": "upper-57-0",
+    "solver": "primary",
+    "path": "q7-57.bin",
+    "start": 0,
+    "stop": 700000
+  },
+  {
+    "name": "upper-57-700000",
+    "solver": "primary",
+    "path": "q7-57.bin",
+    "start": 700000,
+    "stop": 1400000
+  },
+  {
+    "name": "upper-57-1400000",
+    "solver": "primary",
+    "path": "q7-57.bin",
+    "start": 1400000,
+    "stop": 2100000
+  },
+  {
+    "name": "upper-57-2100000",
+    "solver": "primary",
+    "path": "q7-57.bin",
+    "start": 2100000,
+    "stop": 2800000
+  },
+  {
+    "name": "upper-57-2800000",
+    "solver": "primary",
+    "path": "q7-57.bin",
+    "start": 2800000,
+    "stop": 3500000
+  },
+  {
+    "name": "upper-57-3500000",
+    "solver": "primary",
+    "path": "q7-57.bin",
+    "start": 3500000,
+    "stop": 4208966
+  },
+  {
+    "name": "low-x45-0",
+    "solver": "rank",
+    "path": "batch/x45.bin",
+    "start": 0,
+    "stop": 75000
+  },
+  {
+    "name": "low-x45-75000",
+    "solver": "rank",
+    "path": "batch/x45.bin",
+    "start": 75000,
+    "stop": 147392
+  },
+  {
+    "name": "low-x46-0",
+    "solver": "rank",
+    "path": "batch/x46.bin",
+    "start": 0,
+    "stop": 75000
+  },
+  {
+    "name": "low-x46-75000",
+    "solver": "rank",
+    "path": "batch/x46.bin",
+    "start": 75000,
+    "stop": 150000
+  },
+  {
+    "name": "low-x46-150000",
+    "solver": "rank",
+    "path": "batch/x46.bin",
+    "start": 150000,
+    "stop": 160262
+  },
+  {
+    "name": "low-x47-0",
+    "solver": "rank",
+    "path": "batch/x47.bin",
+    "start": 0,
+    "stop": 75000
+  },
+  {
+    "name": "low-x47-75000",
+    "solver": "rank",
+    "path": "batch/x47.bin",
+    "start": 75000,
+    "stop": 101944
+  },
+  {
+    "name": "low-x48-0",
+    "solver": "rank",
+    "path": "batch/x48.bin",
+    "start": 0,
+    "stop": 75000
+  },
+  {
+    "name": "low-x48-75000",
+    "solver": "rank",
+    "path": "batch/x48.bin",
+    "start": 75000,
+    "stop": 150000
+  },
+  {
+    "name": "low-x48-150000",
+    "solver": "rank",
+    "path": "batch/x48.bin",
+    "start": 150000,
+    "stop": 225000
+  },
+  {
+    "name": "low-x48-225000",
+    "solver": "rank",
+    "path": "batch/x48.bin",
+    "start": 225000,
+    "stop": 258961
+  },
+  {
+    "name": "low-y43-0",
+    "solver": "rank",
+    "path": "batch/y43.bin",
+    "start": 0,
+    "stop": 50000
+  },
+  {
+    "name": "low-y43-50000",
+    "solver": "rank",
+    "path": "batch/y43.bin",
+    "start": 50000,
+    "stop": 100000
+  },
+  {
+    "name": "low-y43-100000",
+    "solver": "rank",
+    "path": "batch/y43.bin",
+    "start": 100000,
+    "stop": 150000
+  },
+  {
+    "name": "low-y43-150000",
+    "solver": "rank",
+    "path": "batch/y43.bin",
+    "start": 150000,
+    "stop": 181015
+  },
+  {
+    "name": "low-y44-0",
+    "solver": "rank",
+    "path": "batch/y44.bin",
+    "start": 0,
+    "stop": 25000
+  },
+  {
+    "name": "low-y44-25000",
+    "solver": "rank",
+    "path": "batch/y44.bin",
+    "start": 25000,
+    "stop": 49355
+  },
+  {
+    "name": "low-y45-0",
+    "solver": "rank",
+    "path": "batch/y45.bin",
+    "start": 0,
+    "stop": 16000
+  },
+  {
+    "name": "low-y45-16000",
+    "solver": "rank",
+    "path": "batch/y45.bin",
+    "start": 16000,
+    "stop": 18907
+  },
+  {
+    "name": "low-y46-0",
+    "solver": "rank",
+    "path": "batch/y46.bin",
+    "start": 0,
+    "stop": 15000
+  },
+  {
+    "name": "low-y46-15000",
+    "solver": "rank",
+    "path": "batch/y46.bin",
+    "start": 15000,
+    "stop": 15626
+  },
+  {
+    "name": "low-y47-0",
+    "solver": "rank",
+    "path": "batch/y47.bin",
+    "start": 0,
+    "stop": 10000
+  },
+  {
+    "name": "low-y47-10000",
+    "solver": "rank",
+    "path": "batch/y47.bin",
+    "start": 10000,
+    "stop": 18209
+  },
+  {
+    "name": "low-y48-0",
+    "solver": "rank",
+    "path": "batch/y48.bin",
+    "start": 0,
+    "stop": 7500
+  },
+  {
+    "name": "low-y48-7500",
+    "solver": "rank",
+    "path": "batch/y48.bin",
+    "start": 7500,
+    "stop": 15000
+  },
+  {
+    "name": "low-y48-15000",
+    "solver": "rank",
+    "path": "batch/y48.bin",
+    "start": 15000,
+    "stop": 22500
+  },
+  {
+    "name": "low-y48-22500",
+    "solver": "rank",
+    "path": "batch/y48.bin",
+    "start": 22500,
+    "stop": 23675
+  },
+  {
+    "name": "low-r48-0",
+    "solver": "rank",
+    "path": "batch/r48.bin",
+    "start": 0,
+    "stop": 7500
+  },
+  {
+    "name": "low-r48-7500",
+    "solver": "rank",
+    "path": "batch/r48.bin",
+    "start": 7500,
+    "stop": 15000
+  },
+  {
+    "name": "low-r48-15000",
+    "solver": "rank",
+    "path": "batch/r48.bin",
+    "start": 15000,
+    "stop": 22500
+  },
+  {
+    "name": "low-r48-22500",
+    "solver": "rank",
+    "path": "batch/r48.bin",
+    "start": 22500,
+    "stop": 30000
+  },
+  {
+    "name": "low-r48-30000",
+    "solver": "rank",
+    "path": "batch/r48.bin",
+    "start": 30000,
+    "stop": 30909
+  },
+  {
+    "name": "high-x49-0-flow-0-4000",
+    "solver": "flow",
+    "path": "bands/x49-0.bin",
+    "start": 0,
+    "stop": 4000,
+    "record": "more/flow-high-x49-0-flow-0-4000-0-4000-1.bin"
+  },
+  {
+    "name": "high-x49-0-flow-4000-8000",
+    "solver": "flow",
+    "path": "bands/x49-0.bin",
+    "start": 4000,
+    "stop": 8000,
+    "record": "more/flow-high-x49-0-flow-4000-8000-4000-8000-1.bin"
+  },
+  {
+    "name": "high-x49-0-flow-8000-8864",
+    "solver": "flow",
+    "path": "bands/x49-0.bin",
+    "start": 8000,
+    "stop": 8864,
+    "record": "more/flow-high-x49-0-flow-8000-8864-8000-8864-1.bin"
+  },
+  {
+    "name": "high-x50-0-flow-0-1232",
+    "solver": "flow",
+    "path": "bands/x50-0.bin",
+    "start": 0,
+    "stop": 1232,
+    "record": "more/flow-high-x50-0-flow-0-1232-0-1232-1.bin"
+  },
+  {
+    "name": "high-x51-0-flow-0-74",
+    "solver": "flow",
+    "path": "bands/x51-0.bin",
+    "start": 0,
+    "stop": 74,
+    "record": "more/flow-high-x51-0-flow-0-74-0-74-1.bin"
+  },
+  {
+    "name": "high-x49-1-flow-0-4000",
+    "solver": "flow",
+    "path": "bands/x49-1.bin",
+    "start": 0,
+    "stop": 4000,
+    "record": "more/flow-high-x49-1-flow-0-4000-0-4000-1.bin"
+  },
+  {
+    "name": "high-x49-1-flow-4000-8000",
+    "solver": "flow",
+    "path": "bands/x49-1.bin",
+    "start": 4000,
+    "stop": 8000,
+    "record": "more/flow-high-x49-1-flow-4000-8000-4000-8000-1.bin"
+  },
+  {
+    "name": "high-x49-1-flow-8000-12000",
+    "solver": "flow",
+    "path": "bands/x49-1.bin",
+    "start": 8000,
+    "stop": 12000,
+    "record": "more/flow-high-x49-1-flow-8000-12000-8000-12000-1.bin"
+  },
+  {
+    "name": "high-x49-1-flow-12000-16000",
+    "solver": "flow",
+    "path": "bands/x49-1.bin",
+    "start": 12000,
+    "stop": 16000,
+    "record": "more/flow-high-x49-1-flow-12000-16000-12000-16000-1.bin"
+  },
+  {
+    "name": "high-x49-1-flow-16000-19663",
+    "solver": "flow",
+    "path": "bands/x49-1.bin",
+    "start": 16000,
+    "stop": 19663,
+    "record": "more/flow-high-x49-1-flow-16000-19663-16000-19663-1.bin"
+  },
+  {
+    "name": "high-x50-1-flow-0-3052",
+    "solver": "flow",
+    "path": "bands/x50-1.bin",
+    "start": 0,
+    "stop": 3052,
+    "record": "more/flow-high-x50-1-flow-0-3052-0-3052-1.bin"
+  },
+  {
+    "name": "high-x51-1-flow-0-246",
+    "solver": "flow",
+    "path": "bands/x51-1.bin",
+    "start": 0,
+    "stop": 246,
+    "record": "more/flow-high-x51-1-flow-0-246-0-246-1.bin"
+  },
+  {
+    "name": "high-x50-2-flow-0-1250",
+    "solver": "flow",
+    "path": "bands/x50-2.bin",
+    "start": 0,
+    "stop": 1250,
+    "record": "more/flow-high-x50-2-flow-0-1250-0-1250-1.bin"
+  },
+  {
+    "name": "high-x50-2-flow-1250-1929",
+    "solver": "flow",
+    "path": "bands/x50-2.bin",
+    "start": 1250,
+    "stop": 1929,
+    "record": "more/flow-high-x50-2-flow-1250-1929-1250-1929-1.bin"
+  },
+  {
+    "name": "high-x51-2-flow-0-150",
+    "solver": "flow",
+    "path": "bands/x51-2.bin",
+    "start": 0,
+    "stop": 150,
+    "record": "more/flow-high-x51-2-flow-0-150-0-150-1.bin"
+  },
+  {
+    "name": "high-r52-1-flow-0-38",
+    "solver": "flow",
+    "path": "bands/r52-1.bin",
+    "start": 0,
+    "stop": 38,
+    "record": "more/flow-high-r52-1-flow-0-38-0-38-1.bin"
+  },
+  {
+    "name": "high-r51-1-flow-0-190",
+    "solver": "flow",
+    "path": "bands/r51-1.bin",
+    "start": 0,
+    "stop": 190,
+    "record": "more/flow-high-r51-1-flow-0-190-0-190-1.bin"
+  },
+  {
+    "name": "high-r50-1-flow-0-500",
+    "solver": "flow",
+    "path": "bands/r50-1.bin",
+    "start": 0,
+    "stop": 500,
+    "record": "more/flow-high-r50-1-flow-0-500-0-500-1.bin"
+  },
+  {
+    "name": "high-r50-1-flow-500-977",
+    "solver": "flow",
+    "path": "bands/r50-1.bin",
+    "start": 500,
+    "stop": 977,
+    "record": "more/flow-high-r50-1-flow-500-977-500-977-1.bin"
+  },
+  {
+    "name": "high-r49-1-flow-0-950",
+    "solver": "flow",
+    "path": "bands/r49-1.bin",
+    "start": 0,
+    "stop": 950,
+    "record": "more/flow-high-r49-1-flow-0-950-0-950-1.bin"
+  },
+  {
+    "name": "high-r49-1-flow-950-1900",
+    "solver": "flow",
+    "path": "bands/r49-1.bin",
+    "start": 950,
+    "stop": 1900,
+    "record": "more/flow-high-r49-1-flow-950-1900-950-1900-1.bin"
+  },
+  {
+    "name": "high-r49-1-flow-1900-2850",
+    "solver": "flow",
+    "path": "bands/r49-1.bin",
+    "start": 1900,
+    "stop": 2850,
+    "record": "more/flow-high-r49-1-flow-1900-2850-1900-2850-1.bin"
+  },
+  {
+    "name": "high-r49-1-flow-2850-3800",
+    "solver": "flow",
+    "path": "bands/r49-1.bin",
+    "start": 2850,
+    "stop": 3800,
+    "record": "more/flow-high-r49-1-flow-2850-3800-2850-3800-1.bin"
+  },
+  {
+    "name": "high-r49-1-flow-3800-4750",
+    "solver": "flow",
+    "path": "bands/r49-1.bin",
+    "start": 3800,
+    "stop": 4750,
+    "record": "more/flow-high-r49-1-flow-3800-4750-3800-4750-1.bin"
+  },
+  {
+    "name": "high-r49-1-flow-4750-5700",
+    "solver": "flow",
+    "path": "bands/r49-1.bin",
+    "start": 4750,
+    "stop": 5700,
+    "record": "more/flow-high-r49-1-flow-4750-5700-4750-5700-1.bin"
+  },
+  {
+    "name": "high-r49-1-flow-5700-6353",
+    "solver": "flow",
+    "path": "bands/r49-1.bin",
+    "start": 5700,
+    "stop": 6353,
+    "record": "more/flow-high-r49-1-flow-5700-6353-5700-6353-1.bin"
+  },
+  {
+    "name": "high-y50-2-flow-0-320",
+    "solver": "flow",
+    "path": "bands/y50-2.bin",
+    "start": 0,
+    "stop": 320,
+    "record": "more/flow-high-y50-2-flow-0-320-0-320-1.bin"
+  },
+  {
+    "name": "high-y50-2-flow-320-640",
+    "solver": "flow",
+    "path": "bands/y50-2.bin",
+    "start": 320,
+    "stop": 640,
+    "record": "more/flow-high-y50-2-flow-320-640-320-640-1.bin"
+  },
+  {
+    "name": "high-y50-2-flow-640-743",
+    "solver": "flow",
+    "path": "bands/y50-2.bin",
+    "start": 640,
+    "stop": 743,
+    "record": "more/flow-high-y50-2-flow-640-743-640-743-1.bin"
+  },
+  {
+    "name": "high-y51-2-flow-0-137",
+    "solver": "flow",
+    "path": "bands/y51-2.bin",
+    "start": 0,
+    "stop": 137,
+    "record": "more/flow-high-y51-2-flow-0-137-0-137-1.bin"
+  },
+  {
+    "name": "high-y52-2-flow-0-10",
+    "solver": "flow",
+    "path": "bands/y52-2.bin",
+    "start": 0,
+    "stop": 10,
+    "record": "more/flow-high-y52-2-flow-0-10-0-10-1.bin"
+  },
+  {
+    "name": "high-x49-2-rank-0-3000",
+    "solver": "rank",
+    "path": "bands/x49-2.bin",
+    "start": 0,
+    "stop": 3000
+  },
+  {
+    "name": "high-x49-2-rank-3000-6000",
+    "solver": "rank",
+    "path": "bands/x49-2.bin",
+    "start": 3000,
+    "stop": 6000
+  },
+  {
+    "name": "high-x49-2-rank-6000-9000",
+    "solver": "rank",
+    "path": "bands/x49-2.bin",
+    "start": 6000,
+    "stop": 9000
+  },
+  {
+    "name": "high-x49-2-rank-9000-12000",
+    "solver": "rank",
+    "path": "bands/x49-2.bin",
+    "start": 9000,
+    "stop": 12000
+  },
+  {
+    "name": "high-x49-2-rank-12000-13421",
+    "solver": "rank",
+    "path": "bands/x49-2.bin",
+    "start": 12000,
+    "stop": 13421
+  },
+  {
+    "name": "high-x49-3-rank-0-3000",
+    "solver": "rank",
+    "path": "bands/x49-3.bin",
+    "start": 0,
+    "stop": 3000
+  },
+  {
+    "name": "high-x49-3-rank-3000-5594",
+    "solver": "rank",
+    "path": "bands/x49-3.bin",
+    "start": 3000,
+    "stop": 5594
+  },
+  {
+    "name": "high-x49-4-rank-0-679",
+    "solver": "rank",
+    "path": "bands/x49-4.bin",
+    "start": 0,
+    "stop": 679
+  },
+  {
+    "name": "high-x49-5-rank-0-98",
+    "solver": "rank",
+    "path": "bands/x49-5.bin",
+    "start": 0,
+    "stop": 98
+  },
+  {
+    "name": "high-x49-6-rank-0-25",
+    "solver": "rank",
+    "path": "bands/x49-6.bin",
+    "start": 0,
+    "stop": 25
+  },
+  {
+    "name": "high-x49-7-rank-0-1",
+    "solver": "rank",
+    "path": "bands/x49-7.bin",
+    "start": 0,
+    "stop": 1
+  },
+  {
+    "name": "high-x49-8-rank-0-1",
+    "solver": "rank",
+    "path": "bands/x49-8.bin",
+    "start": 0,
+    "stop": 1
+  },
+  {
+    "name": "high-y49-2-flow-0-625",
+    "solver": "flow",
+    "path": "bands/y49-2.bin",
+    "start": 0,
+    "stop": 625,
+    "record": "more/flow-high-y49-2-flow-0-625-0-625-1.bin"
+  },
+  {
+    "name": "high-y49-2-flow-625-1250",
+    "solver": "flow",
+    "path": "bands/y49-2.bin",
+    "start": 625,
+    "stop": 1250,
+    "record": "more/flow-high-y49-2-flow-625-1250-625-1250-1.bin"
+  },
+  {
+    "name": "high-y49-2-flow-1250-1875",
+    "solver": "flow",
+    "path": "bands/y49-2.bin",
+    "start": 1250,
+    "stop": 1875,
+    "record": "more/flow-high-y49-2-flow-1250-1875-1250-1875-1.bin"
+  },
+  {
+    "name": "high-y49-2-flow-1875-2500",
+    "solver": "flow",
+    "path": "bands/y49-2.bin",
+    "start": 1875,
+    "stop": 2500,
+    "record": "more/flow-high-y49-2-flow-1875-2500-1875-2500-1.bin"
+  },
+  {
+    "name": "high-y49-2-flow-2500-3125",
+    "solver": "flow",
+    "path": "bands/y49-2.bin",
+    "start": 2500,
+    "stop": 3125,
+    "record": "more/flow-high-y49-2-flow-2500-3125-2500-3125-1.bin"
+  },
+  {
+    "name": "high-y49-2-flow-3125-3750",
+    "solver": "flow",
+    "path": "bands/y49-2.bin",
+    "start": 3125,
+    "stop": 3750,
+    "record": "more/flow-high-y49-2-flow-3125-3750-3125-3750-1.bin"
+  },
+  {
+    "name": "high-y49-2-flow-3750-3996",
+    "solver": "flow",
+    "path": "bands/y49-2.bin",
+    "start": 3750,
+    "stop": 3996,
+    "record": "more/flow-high-y49-2-flow-3750-3996-3750-3996-1.bin"
+  },
+  {
+    "name": "high-y49-3-rank-0-800",
+    "solver": "rank",
+    "path": "bands/y49-3.bin",
+    "start": 0,
+    "stop": 800
+  },
+  {
+    "name": "high-y49-3-rank-800-1600",
+    "solver": "rank",
+    "path": "bands/y49-3.bin",
+    "start": 800,
+    "stop": 1600
+  },
+  {
+    "name": "high-y49-3-rank-1600-1814",
+    "solver": "rank",
+    "path": "bands/y49-3.bin",
+    "start": 1600,
+    "stop": 1814
+  },
+  {
+    "name": "high-y49-4-rank-0-795",
+    "solver": "rank",
+    "path": "bands/y49-4.bin",
+    "start": 0,
+    "stop": 795
+  },
+  {
+    "name": "high-y49-5-rank-0-93",
+    "solver": "rank",
+    "path": "bands/y49-5.bin",
+    "start": 0,
+    "stop": 93
+  },
+  {
+    "name": "high-y49-6-rank-0-11",
+    "solver": "rank",
+    "path": "bands/y49-6.bin",
+    "start": 0,
+    "stop": 11
+  },
+  {
+    "name": "high-x50-3-spatial-0-576",
+    "solver": "spatial",
+    "path": "bands/x50-3.bin",
+    "start": 0,
+    "stop": 576
+  },
+  {
+    "name": "high-x50-4-spatial-0-56",
+    "solver": "spatial",
+    "path": "bands/x50-4.bin",
+    "start": 0,
+    "stop": 56
+  },
+  {
+    "name": "high-x50-5-spatial-0-9",
+    "solver": "spatial",
+    "path": "bands/x50-5.bin",
+    "start": 0,
+    "stop": 9
+  },
+  {
+    "name": "high-x50-6-spatial-0-1",
+    "solver": "spatial",
+    "path": "bands/x50-6.bin",
+    "start": 0,
+    "stop": 1
+  },
+  {
+    "name": "high-x51-3-spatial-0-22",
+    "solver": "spatial",
+    "path": "bands/x51-3.bin",
+    "start": 0,
+    "stop": 22
+  },
+  {
+    "name": "high-x51-4-spatial-0-3",
+    "solver": "spatial",
+    "path": "bands/x51-4.bin",
+    "start": 0,
+    "stop": 3
+  },
+  {
+    "name": "high-x51-5-spatial-0-3",
+    "solver": "spatial",
+    "path": "bands/x51-5.bin",
+    "start": 0,
+    "stop": 3
+  },
+  {
+    "name": "high-y50-3-spatial-0-185",
+    "solver": "spatial",
+    "path": "bands/y50-3.bin",
+    "start": 0,
+    "stop": 185
+  },
+  {
+    "name": "high-y50-3-spatial-185-370",
+    "solver": "spatial",
+    "path": "bands/y50-3.bin",
+    "start": 185,
+    "stop": 370
+  },
+  {
+    "name": "high-y50-3-spatial-370-406",
+    "solver": "spatial",
+    "path": "bands/y50-3.bin",
+    "start": 370,
+    "stop": 406
+  },
+  {
+    "name": "high-y50-4-spatial-0-134",
+    "solver": "spatial",
+    "path": "bands/y50-4.bin",
+    "start": 0,
+    "stop": 134
+  },
+  {
+    "name": "high-y50-5-spatial-0-10",
+    "solver": "spatial",
+    "path": "bands/y50-5.bin",
+    "start": 0,
+    "stop": 10
+  },
+  {
+    "name": "high-y50-6-spatial-0-3",
+    "solver": "spatial",
+    "path": "bands/y50-6.bin",
+    "start": 0,
+    "stop": 3
+  },
+  {
+    "name": "high-y51-3-spatial-0-67",
+    "solver": "spatial",
+    "path": "bands/y51-3.bin",
+    "start": 0,
+    "stop": 67
+  },
+  {
+    "name": "high-y51-4-spatial-0-2",
+    "solver": "spatial",
+    "path": "bands/y51-4.bin",
+    "start": 0,
+    "stop": 2
+  },
+  {
+    "name": "high-y51-5-spatial-0-1",
+    "solver": "spatial",
+    "path": "bands/y51-5.bin",
+    "start": 0,
+    "stop": 1
+  },
+  {
+    "name": "high-y52-3-spatial-0-13",
+    "solver": "spatial",
+    "path": "bands/y52-3.bin",
+    "start": 0,
+    "stop": 13
+  },
+  {
+    "name": "high-y52-5-spatial-0-2",
+    "solver": "spatial",
+    "path": "bands/y52-5.bin",
+    "start": 0,
+    "stop": 2
+  }
+]

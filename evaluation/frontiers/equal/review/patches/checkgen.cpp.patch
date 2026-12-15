@@ -1,0 +1,50 @@
+--- small56.cpp
++++ checkgen.cpp
+@@ -19,5 +19,5 @@
+     int e=q7.count(x);
+     ensure(e>=split&&size128(x)==56,"bad order 56 candidate");
+-    if(e>=44)return true;
++    
+     if(size128(l)==28&&q6.count(M(l))<q6.count(M(r)))return true;
+     if(!criterion::active(x,56,e,split,false))return true;
+@@ -75,26 +75,21 @@
+         report(p,n,at);
+     }
+-    ensure(!ifstream(path,ios::binary),"output exists");
+-    ofstream out(path,ios::binary);
+-    M n=keep.size();out.write((char*)&n,8);
+-    Word by[56]={};
+-    for(Mask a:keep){
+-        a=envelope::orderByDirection(a);
+-        out.write((const char*)&a,16);int e=q7.count(a);
+-        by[e]++;
++    set<Mask> compare;
++    for(string name:{"first56-regular.bin","first56-other.bin"}){
++        ifstream in(name,ios::binary);
++        Word n;ensure(bool(in.read((char*)&n,8)),"file");
++        for(Word j=0;j<n;j++){
++            Mask a;ensure(bool(in.read((char*)&a,16)),"mask");
++            ensure(compare.insert(q7.canonical(a)).second,"duplicate");
++        }
++        ensure(in.peek()==char_traits<char>::eof(),"trailing mask");
+     }
+-    out.close();ensure(bool(out),"save");
+-    for(int i=split;i<44;i++)cout<<"E="<<i<<" count="<<by[i]<<endl;
+-    cout<<"Q7-56 size="<<n<<" split="<<split<<" stride="<<stride<<" limit="<<limit<<" output="<<path<<endl;
+-
++    ensure(compare==keep&&keep.size()==172476,"Q7 generation mismatch");
++    cout<<"Order-56 first sides at 44 and above compared="<<keep.size()<<endl;
+ }
+ }
+-int main(int argc,char** argv){
++int main(){
+     ind::setup();ind::initializeAxes();envelope::initialize();
+-    if(argc==1)five::base();
+-    else{
+-        ind::ensure(argc==5,"split, limit, stride, path");
+-        five::split=stoi(argv[1]);ind::ensure(41<=five::split&&five::split<=43,"56 threshold");
+-        five::run(stoi(argv[2]),stoi(argv[3]),argv[4]);
+-    }
++    five::split=44;
++    five::run(0,1,"");
+ }

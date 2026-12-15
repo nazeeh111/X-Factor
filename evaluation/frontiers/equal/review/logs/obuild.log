@@ -1,0 +1,1 @@
+{"start": "2026-12-14T12:27:30.439841+00:00", "command": ["c++", "-O3", "-std=c++17", "-I../candidate4", "-I../candidate4/more", "-I../frontier", "-I../frontier/more", "src/occupancy_test.cpp", "-o", "boundaries"], "log": "obuild.log", "exit": 0, "cpu": 4.86978, "rss": 161824768, "wall": 15.962, "limit": 15}

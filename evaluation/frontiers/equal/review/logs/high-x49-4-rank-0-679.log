@@ -1,0 +1,15 @@
+size 55 input bands/x49-4.bin records=679 from=0 to=679 stride=1
+Priority threshold=48 E=0..55
+a=55 index=1 layers=1 widths=11 visits=160 stored=160 pairs=1595 joins=1541 residual=1486 branches=256614 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.035514
+seen=1 candidates=0 checked=0 best=-1 last=0.021213
+a=55 index=2 layers=2 widths=22 visits=320 stored=319 pairs=3004 joins=2896 residual=2838 branches=437710 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.046902
+seen=2 candidates=0 checked=0 best=-1 last=0.011308
+a=55 index=3 layers=3 widths=32 visits=464 stored=463 pairs=3900 joins=3749 residual=3681 branches=548772 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.054988
+seen=3 candidates=0 checked=0 best=-1 last=0.007985
+a=55 index=4 layers=4 widths=41 visits=544 stored=543 pairs=4505 joins=4127 residual=4059 branches=578944 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.059082
+seen=4 candidates=0 checked=0 best=-1 last=0.003988
+a=55 index=500 layers=500 widths=5177 visits=78840 stored=77683 pairs=640493 joins=569296 residual=559227 branches=83049670 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=5.50464
+seen=500 candidates=0 checked=0 best=-1 last=0.020875
+a=55 index=679 layers=679 widths=6935 visits=102486 stored=100625 pairs=808153 joins=713359 residual=702441 branches=105570733 degreeOK=15 fills=5 attempts=9 complete=2 graphs=0 cpu=6.97255
+Closed bands/x49-4.bin [0,679) of 679 stride=1 cumulative=679 candidates=1 direct=0 best=-1
+{"start": "2026-12-14T12:55:50.440410+00:00", "command": ["./rank", "55", "bands/x49-4.bin", "48", "0", "679", "1"], "log": "high-x49-4-rank-0-679.log", "exit": 0, "cpu": 6.97284, "rss": 10534912, "wall": 11.348, "limit": 150}

@@ -1,0 +1,109 @@
+size 56 input batch/y44.bin records=49355 from=25000 to=49355 stride=1
+Priority threshold=48 E=0..55
+a=56 index=25001 layers=1 widths=2 visits=8562 stored=831 pairs=10853 joins=6698 residual=1889 branches=3773 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.021602
+seen=1 candidates=0 checked=0 best=-1 last=0.003674
+a=56 index=25002 layers=2 widths=3 visits=33451 stored=1365 pairs=13319 joins=7492 residual=2203 branches=5779 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.024875
+seen=2 candidates=0 checked=0 best=-1 last=0.003121
+a=56 index=25003 layers=3 widths=5 visits=106943 stored=1458 pairs=13788 joins=7745 residual=2217 branches=5943 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.027541
+seen=3 candidates=0 checked=0 best=-1 last=0.00259
+a=56 index=25004 layers=4 widths=8 visits=112816 stored=1600 pairs=14771 joins=8154 residual=2242 branches=5985 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.029373
+seen=4 candidates=0 checked=0 best=-1 last=0.001788
+a=56 index=25500 layers=500 widths=2109 visits=4334118 stored=637796 pairs=12892663 joins=3742710 residual=1176716 branches=2689954 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.894135
+seen=500 candidates=0 checked=0 best=-1 last=2.9e-05
+a=56 index=26000 layers=1000 widths=4780 visits=6796381 stored=1552479 pairs=29704777 joins=6827342 residual=2229615 branches=4320295 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=1.61674
+seen=1000 candidates=0 checked=0 best=-1 last=0.000567
+a=56 index=26500 layers=1500 widths=7479 visits=9711304 stored=2332629 pairs=40629517 joins=8672973 residual=2876202 branches=5468150 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=2.14578
+seen=1500 candidates=0 checked=0 best=-1 last=0.00035
+a=56 index=27000 layers=2000 widths=10473 visits=12467504 stored=3375750 pairs=56208257 joins=11231475 residual=3728266 branches=6741609 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=2.77392
+seen=2000 candidates=0 checked=0 best=-1 last=0.00045
+a=56 index=27500 layers=2499 widths=12756 visits=15377743 stored=3911321 pairs=64297510 joins=13019751 residual=4299470 branches=7716185 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=3.24245
+seen=2500 candidates=0 checked=0 best=-1 last=0.000736
+a=56 index=28000 layers=2999 widths=14585 visits=16669221 stored=4399524 pairs=67990576 joins=13709824 residual=4510687 branches=8001230 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=3.46396
+seen=3000 candidates=0 checked=0 best=-1 last=0.000156
+a=56 index=28500 layers=3499 widths=17076 visits=20466021 stored=4964961 pairs=75623076 joins=16218522 residual=5374391 branches=9755369 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=4.07058
+seen=3500 candidates=0 checked=0 best=-1 last=6.1e-05
+a=56 index=29000 layers=3999 widths=20047 visits=24014653 stored=6369103 pairs=99821273 joins=21130716 residual=7115502 branches=12617726 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=5.04192
+seen=4000 candidates=0 checked=0 best=-1 last=0.000154
+a=56 index=29500 layers=4499 widths=22997 visits=26035527 stored=7305387 pairs=121012117 joins=25669902 residual=8696261 branches=15081470 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=5.83856
+seen=4500 candidates=0 checked=0 best=-1 last=0.001495
+a=56 index=30000 layers=4999 widths=26067 visits=28336055 stored=8376830 pairs=139662188 joins=29642514 residual=10007809 branches=16984487 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=6.57249
+seen=5000 candidates=0 checked=0 best=-1 last=0.001136
+a=56 index=30500 layers=5499 widths=29093 visits=30325948 stored=9225020 pairs=146590957 joins=31104167 residual=10497874 branches=17622165 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=6.9503
+seen=5500 candidates=0 checked=0 best=-1 last=0.003262
+a=56 index=31000 layers=5999 widths=31551 visits=35768732 stored=10123917 pairs=159625303 joins=33393332 residual=11218997 branches=19230100 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=7.63188
+seen=6000 candidates=0 checked=0 best=-1 last=0.001023
+a=56 index=31500 layers=6499 widths=33795 visits=39443023 stored=10624088 pairs=170395666 joins=35403235 residual=11869279 branches=20151699 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=8.13035
+seen=6500 candidates=0 checked=0 best=-1 last=7.7e-05
+a=56 index=32000 layers=6999 widths=36150 visits=41798623 stored=11268004 pairs=177382961 joins=36628289 residual=12241636 branches=20672242 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=8.46545
+seen=7000 candidates=0 checked=0 best=-1 last=1.4e-05
+a=56 index=32500 layers=7499 widths=38441 visits=47797746 stored=11892131 pairs=186083714 joins=38908499 residual=12992993 branches=22327850 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=9.14146
+seen=7500 candidates=0 checked=0 best=-1 last=0.00029
+a=56 index=33000 layers=7999 widths=41082 visits=54101228 stored=12730962 pairs=204000441 joins=42412109 residual=14111268 branches=24993044 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=10.0168
+seen=8000 candidates=0 checked=0 best=-1 last=0.000229
+a=56 index=33500 layers=8499 widths=43874 visits=58508261 stored=13737912 pairs=224039119 joins=46038954 residual=15192485 branches=26666887 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=10.8005
+seen=8500 candidates=0 checked=0 best=-1 last=0.000735
+a=56 index=34000 layers=8999 widths=46889 visits=60839203 stored=14754834 pairs=237824404 joins=48621793 residual=16138291 branches=27990969 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=11.3625
+seen=9000 candidates=0 checked=0 best=-1 last=0.00128
+a=56 index=34500 layers=9499 widths=49872 visits=63419251 stored=15715828 pairs=249193202 joins=50685349 residual=16911435 branches=29052204 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=11.8395
+seen=9500 candidates=0 checked=0 best=-1 last=0.000374
+a=56 index=35000 layers=9999 widths=52399 visits=66268632 stored=16318602 pairs=253810626 joins=51517563 residual=17168799 branches=29414700 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=12.1504
+seen=10000 candidates=0 checked=0 best=-1 last=0.000184
+a=56 index=35500 layers=10499 widths=54435 visits=72286250 stored=16647361 pairs=258377809 joins=52702816 residual=17517447 branches=30025292 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=12.5937
+seen=10500 candidates=0 checked=0 best=-1 last=3.6e-05
+a=56 index=36000 layers=10997 widths=56268 visits=75075319 stored=17067436 pairs=262142977 joins=53497181 residual=17790103 branches=30431125 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=12.8932
+seen=11000 candidates=0 checked=0 best=-1 last=0.000629
+a=56 index=36500 layers=11497 widths=58116 visits=76935113 stored=17507548 pairs=266475421 joins=54202064 residual=18007585 branches=30764397 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=13.1249
+seen=11500 candidates=0 checked=0 best=-1 last=0.000608
+a=56 index=37000 layers=11997 widths=59980 visits=78441303 stored=18165737 pairs=275437883 joins=55654670 residual=18504825 branches=31548746 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=13.4576
+seen=12000 candidates=0 checked=0 best=-1 last=3.1e-05
+a=56 index=37500 layers=12497 widths=60861 visits=78831098 stored=18309855 pairs=276042698 joins=55733393 residual=18513641 branches=31557747 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=13.4933
+seen=12500 candidates=0 checked=0 best=-1 last=2.9e-05
+a=56 index=38000 layers=12997 widths=62913 visits=81462609 stored=18895408 pairs=284063170 joins=57660512 residual=19179134 branches=32638806 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=13.9302
+seen=13000 candidates=0 checked=0 best=-1 last=0.000241
+a=56 index=38500 layers=13495 widths=64624 visits=84259548 stored=19380451 pairs=289786701 joins=59232101 residual=19742731 branches=33616924 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=14.3482
+seen=13500 candidates=0 checked=0 best=-1 last=1.3e-05
+a=56 index=39000 layers=13995 widths=66682 visits=87930669 stored=19968456 pairs=296494977 joins=60762468 residual=20249429 branches=36254949 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=14.8642
+seen=14000 candidates=0 checked=0 best=-1 last=4.2e-05
+a=56 index=39500 layers=14495 widths=68987 visits=92241006 stored=20587932 pairs=304256592 joins=62436730 residual=20696190 branches=37590499 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=15.3585
+seen=14500 candidates=0 checked=0 best=-1 last=0.00331
+a=56 index=40000 layers=14995 widths=71294 visits=96577690 stored=21216010 pairs=313371838 joins=64479816 residual=21230207 branches=38788386 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=15.8653
+seen=15000 candidates=0 checked=0 best=-1 last=0.00017
+a=56 index=40500 layers=15495 widths=74032 visits=100473927 stored=21822849 pairs=322238452 joins=66697307 residual=21956182 branches=40593513 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=16.4035
+seen=15500 candidates=0 checked=0 best=-1 last=0.000133
+a=56 index=41000 layers=15994 widths=76800 visits=103025904 stored=22643727 pairs=333801963 joins=68875894 residual=22654546 branches=41677621 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=16.871
+seen=16000 candidates=0 checked=0 best=-1 last=0.000147
+a=56 index=41500 layers=16494 widths=79159 visits=109087865 stored=23098605 pairs=341132472 joins=70636719 residual=23273742 branches=43015983 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=17.4215
+seen=16500 candidates=0 checked=0 best=-1 last=0.000921
+a=56 index=42000 layers=16994 widths=81115 visits=114402328 stored=23663073 pairs=349664437 joins=71992043 residual=23701690 branches=43787322 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=17.9167
+seen=17000 candidates=0 checked=0 best=-1 last=0.001621
+a=56 index=42500 layers=17494 widths=83525 visits=117488057 stored=24342209 pairs=360064572 joins=75011166 residual=24666681 branches=45572618 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=18.4988
+seen=17500 candidates=0 checked=0 best=-1 last=0.000497
+a=56 index=43000 layers=17994 widths=86284 visits=122504922 stored=25678167 pairs=379824535 joins=81411870 residual=26810534 branches=49087283 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=19.6517
+seen=18000 candidates=0 checked=0 best=-1 last=7.2e-05
+a=56 index=43500 layers=18494 widths=89081 visits=127480932 stored=26626498 pairs=393851801 joins=84471077 residual=27866799 branches=53718761 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=20.5403
+seen=18500 candidates=0 checked=0 best=-1 last=0.000815
+a=56 index=44000 layers=18994 widths=92004 visits=131129012 stored=27370917 pairs=405248398 joins=86465276 residual=28495575 branches=55591941 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=21.0882
+seen=19000 candidates=0 checked=0 best=-1 last=0.001661
+a=56 index=44500 layers=19494 widths=94724 visits=135046663 stored=28031774 pairs=415563203 joins=88966085 residual=29349080 branches=56933391 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=21.6484
+seen=19500 candidates=0 checked=0 best=-1 last=1.7e-05
+a=56 index=45000 layers=19994 widths=97167 visits=139678628 stored=28509519 pairs=420832650 joins=89894897 residual=29653131 branches=57471783 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=22.0266
+seen=20000 candidates=0 checked=0 best=-1 last=5e-05
+a=56 index=45500 layers=20494 widths=99238 visits=141003196 stored=28964874 pairs=426962626 joins=91242716 residual=30113019 branches=58097669 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=22.3037
+seen=20500 candidates=0 checked=0 best=-1 last=4.7e-05
+a=56 index=46000 layers=20994 widths=101242 visits=142519305 stored=29587428 pairs=436169039 joins=93190308 residual=30806781 branches=59098090 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=22.6922
+seen=21000 candidates=0 checked=0 best=-1 last=9.5e-05
+a=56 index=46500 layers=21493 widths=102761 visits=144725369 stored=29978520 pairs=441982234 joins=94456388 residual=31225572 branches=59730845 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=23.0146
+seen=21500 candidates=0 checked=0 best=-1 last=9.4e-05
+a=56 index=47000 layers=21993 widths=104671 visits=147232224 stored=30823041 pairs=455860249 joins=97322229 residual=32184854 branches=61367390 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=23.6125
+seen=22000 candidates=0 checked=0 best=-1 last=0.000611
+a=56 index=47500 layers=22493 widths=107459 visits=151576899 stored=31949296 pairs=470422253 joins=100314318 residual=33212482 branches=62926295 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=24.322
+seen=22500 candidates=0 checked=0 best=-1 last=0.000218
+a=56 index=48000 layers=22993 widths=110405 visits=154501752 stored=32850415 pairs=480687411 joins=102549884 residual=33942608 branches=64241165 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=24.8327
+seen=23000 candidates=0 checked=0 best=-1 last=0.001938
+a=56 index=48500 layers=23493 widths=113556 visits=156279699 stored=33608769 pairs=490493562 joins=104938688 residual=34782343 branches=65656000 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=25.3105
+seen=23500 candidates=0 checked=0 best=-1 last=0.000161
+a=56 index=49000 layers=23993 widths=116482 visits=158683966 stored=34693306 pairs=500759054 joins=107804676 residual=35832595 branches=67071491 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=25.8906
+seen=24000 candidates=0 checked=0 best=-1 last=0.005213
+a=56 index=49355 layers=24348 widths=118750 visits=159964540 stored=35293299 pairs=507743199 joins=109215416 residual=36346664 branches=67898123 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=26.2031
+Closed batch/y44.bin [25000,49355) of 49355 stride=1 cumulative=24355 candidates=0 direct=0 best=-1
+{"start": "2026-12-14T11:25:28.362888+00:00", "command": ["./rank", "56", "batch/y44.bin", "48", "25000", "49355", "1"], "log": "low-y44-25000.log", "exit": 0, "cpu": 26.20326, "rss": 37109760, "wall": 117.013, "limit": 180}

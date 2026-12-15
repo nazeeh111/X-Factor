@@ -1,0 +1,27 @@
+--- more/ranked.hpp
++++ more/spatial.hpp
+@@ -129,4 +129,5 @@
+ #include "../axes.hpp"
+ #include "q4111.hpp"
++#include "occupancy.hpp"
+ struct Option {
+     Word packed;
+@@ -161,5 +162,5 @@
+     int t,minG,minPer[2],requiredF,gEdgeFloor;
+     Pair J,outer,fixedWitness,canTouch,singles;
+-    local::Local face;
++    local::Local face;occupancy::Projection packing;
+     bool ordered=true;
+     int limitF,split=44;
+@@ -431,4 +432,5 @@
+             if((fixed[c]&~fixedWitness[c]) || (fixedWitness[c]&~(J[c]|outer[c]|g[c])))return false;
+         }
++        if(t<=2&&!packing.restrict(g,fixed,b))return false;
+         int s0=pop(g[0]),s1=pop(g[1]);
+         if(s0+s1<minG||s0<minPer[0]||s1<minPer[1])return false;
+@@ -549,4 +551,5 @@
+         minPer[1]=(requiredF-pop(J[1])+1)/2-x.contactCap;
+         ++count.residual;
++        if(t<=2)packing.prepare(J,outer);
+         return reduce(u,{});
+     }

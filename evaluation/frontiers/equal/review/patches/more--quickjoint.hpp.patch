@@ -1,0 +1,58 @@
+--- more/sixbound.hpp
++++ more/quickjoint.hpp
+@@ -33,5 +33,5 @@
+ struct Pocket {
+     vector<Piece> list;
+-    int one=0,two=0;
++    int floor[9][K]={};
+     bool ready=false;
+ } candidates[65536];
+@@ -54,12 +54,20 @@
+ const vector<Piece>& possible(int a){
+     auto& p=candidates[a];
+-    if(!p.ready)for(int m:legal){
+-        int n=pop(m);
+-        if(n<4)break;
+-        if((a&full[m])||(m&full[a]))continue;
+-        if(!q5.ok(M(a)|(M(m)<<16)))continue;
+-        p.list.push_back({m,n,E[m],full[m]|(a&once[m]),pop(a&m)});
++    if(!p.ready){
++        for(auto& band:p.floor)for(int& x:band)x=999;
++        for(int m:legal){
++            int n=pop(m);
++            if(n<4)break;
++            if((a&full[m])||(m&full[a]))continue;
++            if(!q5.ok(M(a)|(M(m)<<16)))continue;
++            int t=pop(a&m);
++            p.list.push_back({m,n,E[m],full[m]|(a&once[m]),t});
++            for(int i=0;i<K;i++)
++                p.floor[n][i]=min(p.floor[n][i],E[m]+mu[i]*t+lam[i]*(8-n)+min(0,nu[i])*n);
++        }
++        for(int n=5;n<=8;n++)for(int i=0;i<K;i++)
++            p.floor[n][i]=min(p.floor[n][i],p.floor[n-1][i]);
++        p.ready=true;
+     }
+-    p.ready=true;
+     return p.list;
+ }
+@@ -83,8 +91,19 @@
+             if((u&~pool)||pop(u^pool)>1)continue;
+             int miss=pop(u^pool);
++            int prior=-1;
+             for(auto d:possible(b)){
+                 int n=c.n+d.n;
+                 if(n<12)break;
+-                if((c.m&d.m)&(c.full|d.full))continue;
++                if(d.n!=prior){
++                    prior=d.n;
++                    bool helps=false;
++                    for(int i=0;i<K;i++){
++                        int lo=pair+c.e+mu[i]*c.hit+nu[i]*pop(cross)+lam[i]*(6-c.n)
++                               +candidates[b].floor[d.n][i];
++                        helps|=lo<v[miss][i];
++                    }
++                    if(!helps)break;
++                }
++                if(((c.m&d.m)&(c.full|d.full))||E[c.m&d.m])continue;
+                 int x=c.hit+d.hit,y=pop(cross)+pop(c.m&d.m);
+                 int h=pair+c.e+d.e;

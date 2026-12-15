@@ -1,0 +1,1 @@
+{"start": "2026-12-14T11:15:53.416398+00:00", "command": ["c++", "-std=c++17", "-O3", "-I../candidate4", "-I../candidate4/more", "src/assign.cpp", "-o", "assign"], "log": "assignbuild.log", "exit": 0, "cpu": 3.31652, "rss": 143032320, "wall": 11.235, "limit": 20}

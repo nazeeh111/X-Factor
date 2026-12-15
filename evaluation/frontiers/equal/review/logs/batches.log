@@ -1,0 +1,28 @@
+batch/x45.bin order=55 edges=45 size=147392 sha256=defd619767f0d21e31dcdeeee03be58d27e691bd24e3c09d94de07610e95335e
+batch/x46.bin order=55 edges=46 size=160262 sha256=435d9bb2b023c4c4b095f3f4f8edcbc8b2a060785d9106b4408fb7a9e74f810e
+batch/x47.bin order=55 edges=47 size=101944 sha256=6fcfa711b7b8ae22e7fea1c7d4be0b9605e9cac4af196154107d42a58d8e4b0b
+batch/x48.bin order=55 edges=48 size=258961 sha256=1ee98b63638345e7182e18ab49f1fc4808f7fcdf1bb4bbd55f661eafce29fc4e
+batch/x49.bin order=55 edges=49 size=48346 sha256=0c74bf96baca84b465d1bcb371a0a8f5aa9ca99ec9312347e77a21f1df607316
+batch/x50.bin order=55 edges=50 size=6855 sha256=c3274690221ffb0e6760d0770900a69e5ce7f3afe887b4fcd379963f36b34931
+batch/x51.bin order=55 edges=51 size=498 sha256=586a7410746cbffb1c4a7e9ee278ae252769d7c84c9bff0ec9132ad6f09a7f99
+Read 724258 from accepted55.bin
+batch/y43.bin order=56 edges=43 size=181015 sha256=15a3f8535c48cf3a2c4174e936e95120a92a95b4e539e36918ae9a1c35b6bffe
+Read 181015 from accepted56.bin
+batch/y44.bin order=56 edges=44 size=49355 sha256=52816c2bc1a66ffe08b9462f85fb00c640501a3aa6794aed89cb195bdb74d532
+batch/y45.bin order=56 edges=45 size=18907 sha256=dbcfc378ae0ebe3e9089affdfc3d1ec2f24914ec9786fb8e501993ca97ba71c2
+batch/y46.bin order=56 edges=46 size=15626 sha256=f2b71d8f7875a8e4aa0d73160fec6595068c0beedc8f1fcb5c6b9e842907f279
+batch/y47.bin order=56 edges=47 size=18209 sha256=cbc8c6a0662217f715577f158ffc07cac33ec1e3ec65c0511dfe1636ad4a4983
+batch/y48.bin order=56 edges=48 size=23675 sha256=c0c77065fa0368df323a30f6121656c42eb1f65e058033fb092dd762028964a2
+batch/y49.bin order=56 edges=49 size=6709 sha256=1e8e98112c517335e1445ec55fbef31e48133ae0baccaa0d7bb4d2df426aaccd
+batch/y50.bin order=56 edges=50 size=1296 sha256=66e3e5b43197a0dd06d56b5c2a8aade64d377182ce463bc3c3941851eac01aa4
+batch/y51.bin order=56 edges=51 size=207 sha256=f558a0d6cd51358417fd2b3b6bb6df6145306e77119ab4b7bf6d1666f73051ed
+batch/y52.bin order=56 edges=52 size=25 sha256=3268548429f57416c073571ec9d15524cc5e2d2888b555b73794d811fb0abe99
+Read 134009 from first56-other.bin
+batch/r48.bin order=56 edges=48 size=30909 sha256=01d08396205c03d4a085cb6cb97fb2246d6f2c3894f13d6a04b5be9dd3e6631c
+batch/r49.bin order=56 edges=49 size=6353 sha256=a6604b85d834c4551e8568f6bee8960310a1592faf04cc41ff2a9a846d1439e3
+batch/r50.bin order=56 edges=50 size=977 sha256=46c143300933380ca9b25fc8016e6a871fd2bf09dc50858f69ec6d05cf22ce8d
+batch/r51.bin order=56 edges=51 size=190 sha256=c916f34601aeff06dcdfde035b3a450f53f986743ef40b0e79659d613f54432e
+batch/r52.bin order=56 edges=52 size=38 sha256=e21989cf4885eb238c502088d1a38a2adfe73b004a419754007f2b2b3ed630b8
+Read 38467 from first56-regular.bin
+Class sizes 55=724258 low56=181015 general56=134009 regular56=38467 overall=1077749
+{"start": "2026-12-14T11:14:36.950695+00:00", "command": ["python3", "-B", "-S", "src/batches.py"], "log": "batches.log", "exit": 0, "cpu": 3.68635, "rss": 141393920, "wall": 15.686, "limit": 20}

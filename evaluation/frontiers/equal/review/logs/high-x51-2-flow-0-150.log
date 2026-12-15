@@ -1,0 +1,7 @@
+i=0 e=51 cases=96 last=0.424268 nodes=59779 leaves=24810 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.445153 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=1 e=51 cases=96 last=0.015649 nodes=116442 leaves=48999 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.461028 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=2 e=51 cases=96 last=0.017254 nodes=184733 leaves=75267 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.478378 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=3 e=51 cases=96 last=0.015995 nodes=249225 leaves=99604 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.494522 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Covered [0,150) of 150 step=1 count=150
+nodes=8627424 leaves=4045018 passed=7156 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=110 top=110 cpu=4.37123 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+{"start": "2026-12-14T12:19:33.513926+00:00", "command": ["./flow", "bands/x51-2.bin", "0", "150", "1", "high-x51-2-flow-0-150"], "log": "high-x51-2-flow-0-150.log", "exit": 0, "cpu": 4.37936, "rss": 171606016, "wall": 13.536, "limit": 145}

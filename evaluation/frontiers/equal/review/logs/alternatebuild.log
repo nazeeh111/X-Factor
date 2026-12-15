@@ -1,0 +1,1 @@
+{"start": "2026-12-14T13:13:15.922702+00:00", "command": ["c++", "-O3", "-std=c++17", "-I../candidate4", "-I../candidate4/more", "-I../frontier", "src/alternate.cpp", "-o", "alternate"], "log": "alternatebuild.log", "exit": 0, "cpu": 2.94739, "rss": 127680512, "wall": 8.394, "limit": 18}

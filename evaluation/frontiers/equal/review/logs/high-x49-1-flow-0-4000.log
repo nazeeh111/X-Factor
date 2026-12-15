@@ -1,0 +1,23 @@
+i=0 e=49 cases=19 last=0.127779 nodes=5725 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.147721 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=1 e=49 cases=19 last=0.003603 nodes=10496 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.151463 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=2 e=49 cases=19 last=0.004323 nodes=23348 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.15587 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=3 e=49 cases=19 last=0.004143 nodes=34820 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.160162 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=249 e=49 cases=33 last=0.005291 nodes=1916062 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=1.54278 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=499 e=49 cases=18 last=0.002965 nodes=3032432 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=3.02964 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=749 e=49 cases=19 last=0.003526 nodes=4498781 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=4.15421 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=999 e=49 cases=33 last=0.006624 nodes=5780961 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=5.25204 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=1249 e=49 cases=20 last=0.00346 nodes=7021838 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=6.36193 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=1499 e=49 cases=19 last=0.003944 nodes=7754644 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=7.35251 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=1749 e=49 cases=19 last=0.003232 nodes=8437940 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=8.28199 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=1999 e=49 cases=18 last=0.002482 nodes=9388279 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=9.20347 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=2249 e=49 cases=18 last=0.003487 nodes=10171643 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=10.1279 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=2499 e=49 cases=20 last=0.004346 nodes=11522255 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=11.2425 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=2749 e=49 cases=18 last=0.002503 nodes=12397666 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=12.2167 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=2999 e=49 cases=20 last=0.002553 nodes=13187700 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=13.0687 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=3249 e=49 cases=18 last=0.003911 nodes=14054944 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=14.0874 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=3499 e=49 cases=19 last=0.004543 nodes=15205042 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=15.0487 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=3749 e=49 cases=18 last=0.002771 nodes=16571426 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=15.9802 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=3999 e=49 cases=33 last=0.005011 nodes=17491409 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=16.8544 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Covered [0,4000) of 19663 step=1 count=4000
+nodes=17491409 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=16.8545 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+{"start": "2026-12-14T12:14:49.592971+00:00", "command": ["./flow", "bands/x49-1.bin", "0", "4000", "1", "high-x49-1-flow-0-4000"], "log": "high-x49-1-flow-0-4000.log", "exit": 0, "cpu": 16.85935, "rss": 133283840, "wall": 54.664, "limit": 115}

@@ -1,0 +1,13 @@
+size 56 input bands/y49-5.bin records=93 from=0 to=93 stride=1
+Priority threshold=48 E=0..55
+a=56 index=1 layers=1 widths=13 visits=256 stored=255 pairs=4872 joins=4482 residual=4387 branches=788082 degreeOK=65 fills=6 attempts=20 complete=14 graphs=0 cpu=0.059289
+seen=1 candidates=8 checked=0 best=69 last=0.041845
+a=56 index=2 layers=2 widths=26 visits=448 stored=447 pairs=8524 joins=7896 residual=7779 branches=1646571 degreeOK=364 fills=15 attempts=53 complete=39 graphs=0 cpu=0.100686
+seen=2 candidates=23 checked=0 best=91 last=0.041277
+a=56 index=3 layers=3 widths=39 visits=992 stored=991 pairs=17470 joins=16237 residual=15383 branches=3105551 degreeOK=919 fills=124 attempts=376 complete=253 graphs=0 cpu=0.175871
+seen=3 candidates=179 checked=0 best=99 last=0.075087
+a=56 index=4 layers=4 widths=52 visits=1248 stored=1241 pairs=21838 joins=20166 residual=19222 branches=3682139 degreeOK=963 fills=126 attempts=384 complete=259 graphs=0 cpu=0.204783
+seen=4 candidates=181 checked=0 best=99 last=0.028813
+a=56 index=93 layers=93 widths=1194 visits=24829 stored=24104 pairs=330784 joins=282688 residual=276338 branches=58182678 degreeOK=32998 fills=12338 attempts=35595 complete=23519 graphs=0 cpu=2.85924
+Closed bands/y49-5.bin [0,93) of 93 stride=1 cumulative=93 candidates=15970 direct=0 best=104
+{"start": "2026-12-14T12:46:52.660942+00:00", "command": ["./rank", "56", "bands/y49-5.bin", "48", "0", "93", "1"], "log": "high-y49-5-rank-0-93.log", "exit": 0, "cpu": 2.85936, "rss": 6340608, "wall": 5.792, "limit": 155}

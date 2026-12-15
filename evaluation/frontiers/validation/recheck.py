@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
 from scope import ROOT, CHECKED, EQUAL, ORIGINAL, SCHEDULE, snapshots, groups, repeat_schedule
+from scope import INDEPENDENT, repeat_independent
 
 
 def need(ok,message):
@@ -77,6 +78,33 @@ def unequal(history):
              and step["seconds"]==(end-start).total_seconds(),"Wrong interval")
         total+=step["seconds"]
     print("Three unequal-layer steps took",total,"seconds.")
+
+
+def independent(history):
+    kind = "pull_request/synchronize"
+    clean = dict(CHECKED, **INDEPENDENT)
+    for name, expected in INDEPENDENT.items():
+        row = json.loads((HERE / (name + ".json")).read_bytes())
+        step = row["steps"][-1]
+        need(row["tree"] == expected and row["conclusion"] == step["conclusion"] == "success",
+             "Different or unsuccessful independent search")
+        need(row["url"] == f"https://github.com/nazeeh111/X-Factor/actions/runs/{row['run']}/job/{row['job']}",
+             "Wrong reproduction link")
+        seconds = (datetime.strptime(step["end"], "%Y-%m-%dT%H:%M:%SZ") -
+                   datetime.strptime(step["start"], "%Y-%m-%dT%H:%M:%SZ")).total_seconds()
+        need(seconds > 0 and step["seconds"] == seconds, "Wrong duration")
+        if history:
+            found, _ = snapshots(ROOT, row["head"], independent=True)
+            need(not repeat_independent(name, found, set(), kind), "Mismatched dependency tree")
+        need(not repeat_independent(name, clean, set(), kind), "Identical trees")
+        for item in ("cube", "cube225", "cube223", "cube221", name):
+            need(repeat_independent(name, clean, {item}, kind)
+                 and repeat_independent(name, {**clean, item:"0"*40}, set(), kind)
+                 and repeat_independent(name, {k:v for k,v in clean.items() if k!=item}, set(), kind),
+                 "Unverified independent proof input")
+        for event in ("", "push/", "workflow_dispatch/", "pull_request/opened"):
+            need(repeat_independent(name, clean, set(), event), "Unverified release")
+        print(name, "fresh search", int(seconds), "elapsed seconds")
 
 
 def scheduling(history):
@@ -162,4 +190,5 @@ if __name__=="__main__":
     workload(history,"runs.json",ORIGINAL)
     workload(history,"followup.json",EQUAL)
     unequal(history)
+    independent(history)
     scheduling(history)

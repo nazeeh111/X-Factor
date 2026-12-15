@@ -42,8 +42,19 @@ def repeat_schedule(trees, dirty, event):
     return event != "pull_request/synchronize" or trees != SCHEDULE or bool(dirty)
 
 
-def snapshots(root,revision="HEAD",*,schedule=False):
+# A clean, independent all-interval replay. Reuse is restricted to PR updates.
+INDEPENDENT = {"prefix": "7ff4556bed5dc1c8d62d0ff4b06a3e56936d9969"}
+
+
+def repeat_independent(name, trees, dirty, event):
+    return (groups(trees, dirty, event)["cube221"] or name in dirty
+            or name not in INDEPENDENT or trees.get(name) != INDEPENDENT[name])
+
+
+def snapshots(root,revision="HEAD",*,schedule=False,independent=False):
     paths=list(SCHEDULE) if schedule else ["evaluation/frontiers/"+name for name in CHECKED]
+    if independent:
+        paths.extend("evaluation/frontiers/"+name for name in INDEPENDENT)
 
     def key(path):
         return path if schedule else Path(path).name
@@ -67,12 +78,14 @@ def main():
     args=sys.argv[2:] if schedule else sys.argv[1:]
     event=args[0] if len(args)==1 else ""
     try:
-        trees,dirty=snapshots(ROOT,schedule=schedule)
+        trees,dirty=snapshots(ROOT,schedule=schedule,independent=not schedule)
     except (subprocess.SubprocessError,OSError,ValueError):
         trees,dirty={},set()
     if schedule:
         print("scheduling=" + ("full" if repeat_schedule(trees,dirty,event) else "controls"))
         return
+    for name in INDEPENDENT:
+        print(name+"="+("full" if repeat_independent(name,trees,dirty,event) else "controls"))
     for name,repeat in groups(trees,dirty,event).items():
         print(name+"="+("full" if repeat else "controls"))
 

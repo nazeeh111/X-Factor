@@ -1,0 +1,13 @@
+size 55 input bands/x49-6.bin records=25 from=0 to=25 stride=1
+Priority threshold=48 E=0..55
+a=55 index=1 layers=1 widths=10 visits=144 stored=144 pairs=1156 joins=1025 residual=1003 branches=300584 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.037207
+seen=1 candidates=0 checked=0 best=-1 last=0.022045
+a=55 index=2 layers=2 widths=20 visits=288 stored=288 pairs=2509 joins=2352 residual=2306 branches=485483 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.049894
+seen=2 candidates=0 checked=0 best=-1 last=0.012587
+a=55 index=3 layers=3 widths=29 visits=422 stored=421 pairs=2974 joins=2751 residual=2701 branches=495080 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.052119
+seen=3 candidates=0 checked=0 best=-1 last=0.002177
+a=55 index=4 layers=4 widths=38 visits=478 stored=477 pairs=3472 joins=3249 residual=3179 branches=517957 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.054842
+seen=4 candidates=0 checked=0 best=-1 last=0.00268
+a=55 index=25 layers=25 widths=230 visits=2667 stored=2652 pairs=16274 joins=14360 residual=13993 branches=1422816 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.140828
+Closed bands/x49-6.bin [0,25) of 25 stride=1 cumulative=25 candidates=0 direct=0 best=-1
+{"start": "2026-12-14T12:56:03.028628+00:00", "command": ["./rank", "55", "bands/x49-6.bin", "48", "0", "25", "1"], "log": "high-x49-6-rank-0-25.log", "exit": 0, "cpu": 0.14098, "rss": 5324800, "wall": 0.189, "limit": 150}

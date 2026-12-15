@@ -1,0 +1,63 @@
+--- rank55.cpp
++++ small56.cpp
+@@ -18,6 +18,8 @@
+     ++tested;
+     int e=q7.count(x);
+-    ensure(e>=44&&size128(x)==55,"bad order 55 candidate");
+-    if(!criterion::active(x,55,e,e>=48?55:split,false))return true;
++    ensure(e>=split&&size128(x)==56,"bad order 56 candidate");
++    if(e>=44)return true;
++    if(size128(l)==28&&q6.count(M(l))<q6.count(M(r)))return true;
++    if(!criterion::active(x,56,e,split,false))return true;
+     ++early;
+     if(!q7.ok(x))return true;
+@@ -30,5 +32,5 @@
+     cout<<"Q6 order="<<n<<" reached="<<at<<" candidate="<<tested<<" profile="<<early
+         <<" actual="<<valid<<" unique="<<keep.size()<<" cpu="<<double(clock())/CLOCKS_PER_SEC<<endl;
+-    p.count.report(55,at);
++    p.count.report(56,at);
+ }
+ void base(){
+@@ -63,8 +65,8 @@
+         for(M i=0;i<count;i++){
+             ensure(bool(file.read((char*)&a,8)),"short base");
+-            int left=q6.count(a),right=55-n;
+-            if(i%stride||left+right-1+7<44)continue;
++            int left=q6.count(a),right=56-n;
++            if(i%stride||left+right-1+7<split||(n==28&&2*left+7<split))continue;
+             ensure(q6.ok(a)&&card(a)==n,"corrupt Q6 entry");
+-            ensure(!p.run(a,55,44,64,255,6),"halted generation");
++            ensure(!p.run(a,56,split,64,255,6),"halted generation");
+             at++;
+             if(at<=4||at%500==0)report(p,n,at);
+@@ -76,18 +78,14 @@
+     ofstream out(path,ios::binary);
+     M n=keep.size();out.write((char*)&n,8);
+-    Word by[55][6]={};
++    Word by[56]={};
+     for(Mask a:keep){
+         a=envelope::orderByDirection(a);
+         out.write((const char*)&a,16);int e=q7.count(a);
+-        for(int i=0;i<5;i++)by[e][i]+=bool(criterion::active(a,55,e,42+i,true));
+-        by[e][5]++;
++        by[e]++;
+     }
+     out.close();ensure(bool(out),"save");
+-    for(int i=44;i<55;i++){
+-        cout<<"E="<<i<<" counts";
+-        for(int j=0;j<6;j++)cout<<" "<<by[i][j];
+-        cout<<endl;
+-    }
+-    cout<<"Q7-55 size="<<n<<" split="<<split<<" stride="<<stride<<" limit="<<limit<<" output="<<path<<endl;
++    for(int i=split;i<44;i++)cout<<"E="<<i<<" count="<<by[i]<<endl;
++    cout<<"Q7-56 size="<<n<<" split="<<split<<" stride="<<stride<<" limit="<<limit<<" output="<<path<<endl;
++
+ }
+ }
+@@ -97,5 +95,5 @@
+     else{
+         ind::ensure(argc==5,"split, limit, stride, path");
+-        five::split=stoi(argv[1]);ind::ensure(five::split==43,"under 43 only");
++        five::split=stoi(argv[1]);ind::ensure(41<=five::split&&five::split<=43,"56 threshold");
+         five::run(stoi(argv[2]),stoi(argv[3]),argv[4]);
+     }

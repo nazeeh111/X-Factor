@@ -1,0 +1,23 @@
+--- more/screen.hpp
++++ more/screen111.hpp
+@@ -55,5 +55,5 @@
+     int combined(const int caps[2][3])const{
+         int best=-1;
+-        for(int a=0;a+isolated<=2;a++)for(int b=0;b+a+isolated<=2;b++){
++        for(int a=0;a+isolated<=1;a++)for(int b=0;b+a+isolated<=1;b++){
+             int p=isolated+a+b;
+             int k0=k[0]-a,k1=k[1]-b;
+@@ -67,5 +67,5 @@
+     // With two omissions, at most two new common neighbours are released.
+     int bound(int goal)const {
+-        if(isolated>2)return -1;
++        if(isolated>1)return -1;
+         int caps[2][3];
+         Mask singles[2],tips[2];
+@@ -110,5 +110,5 @@
+                 Mask partial=j[c]^(t&-t);
+                 refine(partial,1);
+-                if(!isolated)for(Mask y=t&(t-1);y;y&=y-1)refine(partial^(y&-y),2);
++                
+             }
+         }

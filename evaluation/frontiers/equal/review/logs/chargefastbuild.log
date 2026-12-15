@@ -1,0 +1,1 @@
+{"start": "2026-12-14T12:22:32.988771+00:00", "command": ["c++", "-O3", "-std=c++17", "-I../candidate4", "-I../candidate4/more", "-I../frontier", "src/chargefast.cpp", "-o", "chargefast"], "log": "chargefastbuild.log", "exit": 0, "cpu": 3.10875, "rss": 171868160, "wall": 9.555, "limit": 20}

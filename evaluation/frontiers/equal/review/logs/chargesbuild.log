@@ -1,0 +1,1 @@
+{"start": "2026-12-14T12:03:15.882863+00:00", "command": ["c++", "-O3", "-std=c++17", "-I../candidate4", "-I../candidate4/more", "src/test_joint.cpp", "-o", "charges"], "log": "chargesbuild.log", "exit": 0, "cpu": 3.21828, "rss": 171655168, "wall": 10.213, "limit": 20}

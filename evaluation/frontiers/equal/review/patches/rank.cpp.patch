@@ -1,0 +1,55 @@
+--- elevenx.cpp
++++ rank.cpp
+@@ -4,5 +4,5 @@
+ #define COMPARE_ONLY
+ #include "parity.cpp"
+-#include "more/search111x.hpp"
++#include "more/ranked.hpp"
+ #include "more/extension.hpp"
+ #include "more/bit_extension.hpp"
+@@ -43,16 +43,20 @@
+     }
+ }
+-void check(int a,const string& name,Word offset,Word limit,Word stride){
++void check(int a,const string& name,Word offset,Word limit,Word stride,int split,int low,int high){
++    ensure(a>=55&&a<=64&&stride>=1&&split>=47&&split<=54&&low>=0&&high<=55,"range");
+     ifstream file(name,ios::binary);Word n=0;
+     ensure(bool(file.read((char*)&n,8))&&offset<=n,"input");
+     cout<<"size "<<a<<" input "<<name<<" records="<<n<<" from="<<offset<<" to="<<min(n,limit)<<" stride="<<stride<<endl;
+-    Partner p;p.dismiss=dismiss;p.observe=found;
++    cout<<"Priority threshold="<<split<<" E="<<low<<".."<<high<<endl;
++    Partner p;p.split=split;p.dismiss=dismiss;p.observe=found;
+     for(Word i=offset;i<min(n,limit);i+=stride){
+         Mask s;
+         file.seekg(8+16*i);ensure(bool(file.read((char*)&s,16))&&size128(s)==a,"input record");
+-        int e=q7.count(s),top=a==55?e-1:a==56?e:110-a;
++        int e=q7.count(s),top=a==55?(e>split?e-1:42):a==56?max(split,e):110-a;
++        if(e<low||e>high)continue;
++        ensure((a==55&&e>=44)||(a==56&&e>=43),"wrong tier");
+         int lo=max(0,99-e-top),hi=min({13,(e+top)/7,2*(a-e)});
+         double start=double(clock())/CLOCKS_PER_SEC;
+-        if(a==55)s=envelope::orderByDirection(s);
++        if(a<=56)s=envelope::orderByDirection(s);
+         int directions[7];for(int j=0;j<7;j++)directions[j]=q7.used(s,j);
+         int active=hi>=lo?envelope::widths(s,e,111-a,top,lo,hi,directions):0;
+@@ -60,5 +64,5 @@
+         ++done;
+         double cpu=double(clock())/CLOCKS_PER_SEC-start;
+-        if(done<=4||done%50000==0||cpu>0.5){
++        if(done<=4||done%500==0||cpu>0.4){
+             p.count.report(a,i+1);cout<<"seen="<<done<<" candidates="<<cases<<" checked="<<compared<<" best="<<upper<<" last="<<cpu<<endl;
+         }
+@@ -73,10 +77,7 @@
+     using namespace minimum;
+     ind::setup();ind::initializeAxes();envelope::initialize();ind::local::setup();projected::setup();filter::init();
+-    if(argc==1){
+-        for(int a=64;a>=57;a--)check(a,"q7-"+to_string(a)+".bin",0,~Word(0),1);
+-    }else{
+-        ensure(argc>=3,"order, file and optional interval");
+-        check(stoi(argv[1]),argv[2],argc>3?stoull(argv[3]):0,argc>4?stoull(argv[4]):~Word(0),argc>5?stoull(argv[5]):1);
+-    }
++    ensure(argc>=4,"order, file, tier split, optional interval, stride, edge range");
++    check(stoi(argv[1]),argv[2],argc>4?stoull(argv[4]):0,argc>5?stoull(argv[5]):~Word(0),
++            argc>6?stoull(argv[6]):1,stoi(argv[3]),argc>7?stoi(argv[7]):0,argc>8?stoi(argv[8]):55);
+ }
+ #endif

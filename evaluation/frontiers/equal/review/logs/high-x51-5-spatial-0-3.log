@@ -1,0 +1,11 @@
+size 55 input bands/x51-5.bin records=3 from=0 to=3 stride=1
+Priority threshold=48 E=0..55
+a=55 index=1 layers=1 widths=9 visits=40 stored=39 pairs=217 joins=210 residual=210 branches=281865 degreeOK=181 fills=0 attempts=0 complete=181 graphs=0 cpu=0.062267
+seen=1 candidates=79 checked=0 best=104 last=0.046543
+a=55 index=2 layers=2 widths=18 visits=80 stored=78 pairs=434 joins=420 residual=420 branches=436405 degreeOK=726 fills=0 attempts=0 complete=726 graphs=0 cpu=0.078589
+seen=2 candidates=472 checked=0 best=105 last=0.016225
+a=55 index=3 layers=3 widths=27 visits=120 stored=118 pairs=647 joins=633 residual=633 branches=679281 degreeOK=907 fills=0 attempts=0 complete=907 graphs=0 cpu=0.110381
+seen=3 candidates=551 checked=0 best=105 last=0.031697
+a=55 index=3 layers=3 widths=27 visits=120 stored=118 pairs=647 joins=633 residual=633 branches=679281 degreeOK=907 fills=0 attempts=0 complete=907 graphs=0 cpu=0.11047
+Closed bands/x51-5.bin [0,3) of 3 stride=1 cumulative=3 candidates=551 direct=0 best=105
+{"start": "2026-12-14T12:42:10.110164+00:00", "command": ["./spatial", "55", "bands/x51-5.bin", "48", "0", "3", "1"], "log": "high-x51-5-spatial-0-3.log", "exit": 0, "cpu": 0.11055, "rss": 9469952, "wall": 0.151, "limit": 135}

@@ -1,0 +1,14 @@
+e=44 general=49355 regular=0
+e=45 general=18907 regular=0
+e=46 general=15626 regular=0
+e=47 general=18209 regular=0
+e=48 general=23675 regular=30909
+e=49 general=6709 regular=6353
+e=50 general=1296 regular=977
+e=51 general=207 regular=190
+e=52 general=25 regular=38
+e=53 general=0 regular=0
+e=54 general=0 regular=0
+e=55 general=0 regular=0
+Inputs=503287 passed=503287 jobs=172476 general=134009 regular=38467
+{"start": "2026-12-14T10:57:46.027327+00:00", "command": ["./choose56", "more/high-56.bin", "44", "55", "first56"], "log": "select56.log", "exit": 0, "cpu": 7.05166, "rss": 18776064, "wall": 14.913, "limit": 45}

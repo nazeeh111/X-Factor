@@ -1,0 +1,12 @@
+i=0 e=50 cases=110 last=0.478755 nodes=1634 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.499928 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=1 e=50 cases=123 last=0.136441 nodes=9299 leaves=1 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.636528 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=2 e=50 cases=110 last=0.015554 nodes=10778 leaves=1 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.652246 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=3 e=50 cases=123 last=0.020347 nodes=26961 leaves=1 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.672706 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=249 e=50 cases=110 last=0.017702 nodes=2477502 leaves=38029 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=7.76404 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=499 e=50 cases=126 last=0.016551 nodes=4401537 leaves=47177 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=12.9411 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=749 e=50 cases=98 last=0.011789 nodes=6280661 leaves=71926 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=17.6961 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=999 e=50 cases=110 last=0.012792 nodes=7636406 leaves=78379 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=22.2725 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=1249 e=50 cases=110 last=0.014714 nodes=8812068 leaves=80831 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=26.6426 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Covered [0,1250) of 1929 step=1 count=1250
+nodes=8812068 leaves=80831 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=26.6427 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+{"start": "2026-12-14T12:19:47.335541+00:00", "command": ["./flow", "bands/x50-2.bin", "0", "1250", "1", "high-x50-2-flow-0-1250"], "log": "high-x50-2-flow-0-1250.log", "exit": 0, "cpu": 26.66801, "rss": 203849728, "wall": 93.488, "limit": 145}

@@ -260,7 +260,27 @@ jobs:
           echo "$digest  $RUNNER_TEMP/$release" | sha256sum -c -
           tar --zstd -xf "$RUNNER_TEMP/$release" -C "$RUNNER_TEMP"
           python3 -IBS evaluation/frontiers/face-limits/replay.py --lean "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean"
+  equal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 175
+    defaults:
+      run:
+        working-directory: evaluation/frontiers/equal/review
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Check all equal-layer intervals, altered records and attachment tests
+        run: |
+          python3 -BS replay.py --mode recorded
+          python3 -BS negative.py
+          python3 -BS costs.py
+          python3 -BS attachment.py
+      - name: Rebuild the equal-layer search and compare the counters and all labelled placements
+        run: |
+          python3 -BS replay.py --mode full --work "$RUNNER_TEMP/equal"
+          python3 -BS replay.py --mode compare --work "$RUNNER_TEMP/equal"
+          python3 -BS trace.py --work "$RUNNER_TEMP/equal"
   prefix:
+    needs: cube-review
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     steps:
@@ -268,6 +288,7 @@ jobs:
       - name: Reject incomplete 220-edge prefix searches and verify archived residuals
         run: python3 -IBS evaluation/frontiers/prefix/replay.py
       - name: Rebuild every input and audit the independent 111 plus 110 search
+        if: needs.cube-review.outputs.prefix != 'controls'
         run: |
           python3 -IBS evaluation/frontiers/prefix/replay.py --jobs 4 --fresh "$RUNNER_TEMP/prefix"
           cat "$RUNNER_TEMP/prefix/reproduction.json" >> "$GITHUB_STEP_SUMMARY"
@@ -302,6 +323,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     outputs:
+      prefix: ${{ steps.scope.outputs.prefix }}
       cube219: ${{ steps.scope.outputs.cube219 }}
       cube220: ${{ steps.scope.outputs.cube220 }}
       cube221: ${{ steps.scope.outputs.cube221 }}
@@ -310,7 +332,7 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
       - id: scope
-        name: Check proof inputs against the three recorded builds
+        name: Check proof inputs against the recorded builds
         env:
           EVENT: ${{ github.event_name }}/${{ github.event.action }}
         run: |

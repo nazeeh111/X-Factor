@@ -1,0 +1,16 @@
+--- more/search111x.hpp
++++ more/ranked.hpp
+@@ -163,5 +163,5 @@
+     local::Local face;
+     bool ordered=true;
+-    int limitF;
++    int limitF,split=44;
+     bool (*dismiss)(Pair,Pair)=nullptr;
+     int contactQ[2];
+@@ -584,5 +584,5 @@
+             e+=axisA[i];
+         }
+-        limitF=a==55?e-1:a==56?e:b-1;
++        limitF=a==55?(e>split?e-1:42):a==56?max(split,e):b-1;
+         rmin=10000;lo=16;hi=-1;
+         int active=0;

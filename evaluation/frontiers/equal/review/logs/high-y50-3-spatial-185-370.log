@@ -1,0 +1,17 @@
+size 56 input bands/y50-3.bin records=406 from=185 to=370 stride=1
+Priority threshold=48 E=0..55
+a=56 index=186 layers=1 widths=13 visits=128 stored=128 pairs=1435 joins=1313 residual=1303 branches=1199803 degreeOK=73586 fills=1198 attempts=4610 complete=19184 graphs=0 cpu=0.156758
+seen=1 candidates=16924 checked=0 best=104 last=0.141164
+a=56 index=187 layers=2 widths=26 visits=256 stored=256 pairs=3182 joins=2938 residual=2902 branches=2353863 degreeOK=137815 fills=2412 attempts=9252 complete=31594 graphs=1 cpu=0.277636
+seen=2 candidates=27140 checked=1 best=106 last=0.120741
+a=56 index=188 layers=3 widths=39 visits=384 stored=384 pairs=4332 joins=3926 residual=3890 branches=2629127 degreeOK=137871 fills=2460 attempts=9372 complete=31666 graphs=1 cpu=0.308256
+seen=3 candidates=27192 checked=1 best=106 last=0.030501
+a=56 index=189 layers=4 widths=52 visits=512 stored=511 pairs=5500 joins=4967 residual=4927 branches=3023801 degreeOK=138448 fills=2541 attempts=9624 complete=31840 graphs=1 cpu=0.355204
+seen=4 candidates=27279 checked=1 best=106 last=0.046801
+a=56 index=337 layers=152 widths=1880 visits=21741 stored=21476 pairs=183715 joins=165651 residual=164306 branches=148324948 degreeOK=18803162 fills=45264 attempts=138210 complete=11143008 graphs=490 cpu=14.2598
+seen=152 candidates=10421376 checked=337 best=110 last=0.426741
+a=56 index=341 layers=156 widths=1932 visits=22253 stored=21984 pairs=189313 joins=170742 residual=169337 branches=154722753 degreeOK=19909698 fills=45631 attempts=139440 complete=11849109 graphs=520 cpu=14.8934
+seen=156 candidates=11079974 checked=359 best=110 last=0.424096
+a=56 index=370 layers=185 widths=2279 visits=26012 stored=25708 pairs=221815 joins=198426 residual=196721 branches=180672441 degreeOK=23388586 fills=55484 attempts=165579 complete=14061937 graphs=616 cpu=17.4426
+Closed bands/y50-3.bin [185,370) of 406 stride=1 cumulative=185 candidates=13160596 direct=424 best=110
+{"start": "2026-12-14T12:42:52.941155+00:00", "command": ["./spatial", "56", "bands/y50-3.bin", "48", "185", "370", "1"], "log": "high-y50-3-spatial-185-370.log", "exit": 0, "cpu": 17.44601, "rss": 43384832, "wall": 43.828, "limit": 145}

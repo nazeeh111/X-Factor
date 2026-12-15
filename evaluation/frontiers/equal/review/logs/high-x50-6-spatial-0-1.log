@@ -1,0 +1,7 @@
+size 55 input bands/x50-6.bin records=1 from=0 to=1 stride=1
+Priority threshold=48 E=0..55
+a=55 index=1 layers=1 widths=10 visits=72 stored=72 pairs=454 joins=454 residual=450 branches=359116 degreeOK=52 fills=0 attempts=0 complete=52 graphs=0 cpu=0.06801
+seen=1 candidates=4 checked=0 best=83 last=0.052388
+a=55 index=1 layers=1 widths=10 visits=72 stored=72 pairs=454 joins=454 residual=450 branches=359116 degreeOK=52 fills=0 attempts=0 complete=52 graphs=0 cpu=0.068132
+Closed bands/x50-6.bin [0,1) of 1 stride=1 cumulative=1 candidates=4 direct=0 best=83
+{"start": "2026-12-14T12:42:08.411086+00:00", "command": ["./spatial", "55", "bands/x50-6.bin", "48", "0", "1", "1"], "log": "high-x50-6-spatial-0-1.log", "exit": 0, "cpu": 0.06846, "rss": 8863744, "wall": 0.094, "limit": 135}

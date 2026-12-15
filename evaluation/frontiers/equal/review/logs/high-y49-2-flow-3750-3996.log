@@ -1,0 +1,7 @@
+i=3750 e=49 cases=188 last=0.579757 nodes=367892 leaves=4 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.599344 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=3751 e=49 cases=188 last=0.039134 nodes=402751 leaves=10 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.638722 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=3752 e=49 cases=188 last=0.067524 nodes=444120 leaves=14 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.706334 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=3753 e=49 cases=188 last=0.034613 nodes=477209 leaves=18 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.741032 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Covered [3750,3996) of 3996 step=1 count=246
+nodes=49695450 leaves=1664 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=14.0463 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+{"start": "2026-12-14T13:07:47.514592+00:00", "command": ["./flow", "bands/y49-2.bin", "3750", "3996", "1", "high-y49-2-flow-3750-3996"], "log": "high-y49-2-flow-3750-3996.log", "exit": 0, "cpu": 14.06003, "rss": 94666752, "wall": 66.061, "limit": 150}

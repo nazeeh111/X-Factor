@@ -1,0 +1,10 @@
+i=3800 e=49 cases=22 last=0.166294 nodes=500279 leaves=1 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.186886 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=3801 e=49 cases=22 last=0.046541 nodes=996365 leaves=5 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.233628 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=3802 e=49 cases=22 last=0.04033 nodes=1447834 leaves=9 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.274046 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=3803 e=49 cases=22 last=0.039586 nodes=1869394 leaves=9 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.313757 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=4049 e=49 cases=22 last=0.041196 nodes=98364373 leaves=1112 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=9.08338 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=4299 e=49 cases=22 last=0.050651 nodes=182979475 leaves=1862 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=16.988 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=4549 e=49 cases=22 last=0.034757 nodes=262791512 leaves=3377 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=24.4769 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Covered [3800,4750) of 6353 step=1 count=950
+nodes=347872698 leaves=3918 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=32.0968 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+{"start": "2026-12-14T12:36:10.668928+00:00", "command": ["./flow", "bands/r49-1.bin", "3800", "4750", "1", "high-r49-1-flow-3800-4750"], "log": "high-r49-1-flow-3800-4750.log", "exit": 0, "cpu": 32.10088, "rss": 45907968, "wall": 74.049, "limit": 128}

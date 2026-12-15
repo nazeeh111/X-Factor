@@ -1,0 +1,1 @@
+{"start": "2026-12-14T11:11:47.130168+00:00", "command": ["c++", "-O3", "-std=c++17", "-I../candidate4", "src/parity_check.cpp", "-o", "parity_check"], "log": "paritybuild.log", "exit": 0, "cpu": 2.17478, "rss": 126795776, "wall": 4.749, "limit": 15}

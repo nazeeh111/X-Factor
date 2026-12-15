@@ -1,0 +1,74 @@
+--- more/search.hpp
++++ more/make55.hpp
+@@ -174,5 +174,5 @@
+         Pair combined={g[0]|live[0],g[1]|live[1]};
+         int need=0;
+-        for(int i=0;i<7;i++)if(axisA[i]<t){
++        for(int i=0;i<n;i++)if(axisA[i]<t){
+             int d=t-axisA[i]-pop(g[0]&along(g[1],i));
+             if(d<=0)continue;
+@@ -292,23 +292,6 @@
+         }
+     }
+-    void seeds(int c) {
+-        // Explicit loops for no, one or two dropped isolates.
+-        auto pick=[&](Word j){
+-            int m=pop(j);
+-            if(m>last[c] || m+pop(ends[c])<first[c])return;
+-            Word forbidden=0,twice=0;
+-            for(Word s=j;s;){
+-                Word h=adjacent[pull(s)];
+-                twice|=forbidden&h;forbidden|=h;
+-            }
+-            expand(c,j,ends[c],forbidden,(forbidden&~twice)&H[1-c],m,m);
+-        };
+-        Word available=iso[c];
+-        pick(available);
+-        if(quota>=1)for(Word v=available;v;){
+-            Word x=bit(pull(v));
+-            pick(available^x);
+-            if(quota>=2)for(Word w=v;w;)pick(available^x^bit(pull(w)));
+-        }
++    void seeds(int c){
++        expand(c,0,iso[c]|ends[c],0,0,0,0);
+     }
+     bool finalCheck(Pair s) {
+@@ -411,5 +394,5 @@
+         int cap=min(row[0].capacity(g[0]),row[1].capacity(g[1]));
+         if(cap<gEdgeFloor)return false;
+-        if(ordered&&t&&s0+s1-minG<=5 && !room(g,row,s0+s1-minG,cap))return false;
++        if(t&&s0+s1-minG<=5 && !room(g,row,s0+s1-minG,cap))return false;
+         if(gEdgeFloor>0){
+             int half=(gEdgeFloor+1)/2;
+@@ -490,5 +473,5 @@
+         gEdgeFloor=requiredF-allowance;
+         J={x.selected,y.selected};
+-        if(ordered)for(int c=0;c<2;c++){
++        for(int c=0;c<2;c++){
+             auto hits=degrees(J[1-c]);
+             outer[c]=(H[c]^u[c])&~hits.over;
+@@ -499,5 +482,5 @@
+             int f=pop(u[0]&along(u[1],i));
+             edges+=f;
+-            if(ordered && t>f+axisA[i]){
++            if(t>f+axisA[i]){
+                 int over=pop((u[0]|singles[0])&along((u[1]|singles[1]),i))
+                          +pop(J[0]&along(outer[1],i))+pop(outer[0]&along(J[1],i));
+@@ -507,8 +490,8 @@
+         }
+         if(pay>allowance||edges<gEdgeFloor)return false;
+-        if(ordered && !axesPossible(u,outer,allowance))return false;
++        if(!axesPossible(u,outer,allowance))return false;
+         J={x.selected,y.selected};
+         if(exact && ((original&witness)!=encode(J)))return false;
+-        if(!ordered)outer={H[0]^u[0],H[1]^u[1]};
++        
+         leftSmall=quotaLeft;
+         canTouch={neighbors(outer[1]&~degrees(J[0]).twice),
+@@ -525,5 +508,5 @@
+         if(ordered)ensure(total==112&&dim==7&&size128(source)==56&&small==2,"ordered scope");
+         original=source;if(exact)fixedWitness=decompose(witness);n=dim;quota=small;target=floor;
+-        ensure(n>=1&&n<=7&&quota>=0&&quota<=2,"bad task");
++        ensure(n==6&&quota==64,"generation only");
+         A=decompose(source);
+         Word all=n==7?~Word(0):bit(1<<(n-1))-1;

@@ -1,0 +1,18 @@
+--- more/face_bounds.hpp
++++ more/q4111.hpp
+@@ -86,12 +86,12 @@
+         return x;
+     }
+-    bool allows(Word x,int t,int e)const{
++    bool allows(Word x,int t,int e,int b)const{
+         Word data=0;
+         for(int i=0;i<8;i++)data+=rules[i][(x>>(8*i))&255].profile;
+-        int spare=int(data&255)-56;
++        int spare=int(data&255)-b;
+         if(spare<0)return false;
+         int required=0;
+         for(int j=0;j<3;j++)required+=max(0,t-widths[j]);
+-        for(int r=0;r<5;r++)if(int((data>>(8+9*r))&511)-8*(r+1)>e-required)return false;
++        for(int r=0;r<5;r++)if(int((data>>(8+9*r))&511)-(64-b)*(r+1)>e-required)return false;
+         if(spare<=2){
+             unsigned u[8];for(int i=0;i<8;i++)u[i]=rules[i][(x>>(8*i))&255].possible[spare];

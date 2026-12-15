@@ -1,0 +1,1 @@
+{"start": "2026-12-14T11:14:52.739126+00:00", "command": ["c++", "-O3", "-std=c++17", "-I../candidate4", "-I../candidate4/more", "-I../frontier", "src/control.cpp", "-o", "control"], "log": "controlbuild.log", "exit": 0, "cpu": 4.74306, "rss": 153272320, "wall": 17.031, "limit": 20}

@@ -1,0 +1,97 @@
+--- rank55.cpp
++++ dense55.cpp
+@@ -7,23 +7,41 @@
+ #include "more/dense14.hpp"
+ #include "more/envelope.hpp"
+-#include "selector.hpp"
+-#include <map>
+ namespace five {
+ using namespace ind;
+-int split;
+-Word tested=0,early=0,valid=0;
++int block=0;
++Word tested=0,early=0,valid=0,retained=0;
+ set<Mask> keep;
+ bool accept(Mask l,Mask r){
+     Mask x=l|(r<<64);
+     ++tested;
+-    int e=q7.count(x);
++    int e=0,d[7];
++    for(int i=0;i<7;i++)e+=d[i]=q7.used(x,i);
+     ensure(e>=44&&size128(x)==55,"bad order 55 candidate");
+-    if(!criterion::active(x,55,e,e>=48?55:split,false))return true;
++    int lo=max(0,100-2*e),hi=min({13,(2*e-1)/7,2*(55-e)});
++    if(hi<lo)return true;
++    // Reject if even the most favorable allowance on each of the
++    // seven axes leaves a deficit not payable by the crossings.
++    int required=0;
++    for(int j=0;j<7;j++)required+=max(0,lo-d[j]-q7.used(~x,j));
++    if(required>hi)return true;
++    int small=0;
++    Mask active=0,rich=0;
++    for(int j=0;j<7;j++){
++        Mask p=x&q7.flip(x,j);
++        rich|=p&active;active|=p;
++    }
++    small=card(x^active)+q7.count(active^rich);
++    lo=max(lo,small-1);
++    if(hi<lo||projectionLimit(x,7,hi,lo,d)<lo)return true;
++    x=envelope::orderByDirection(x);
++    for(int j=0;j<7;j++)d[j]=q7.used(x,j);
++    if(!envelope::widths(x,e,56,e-1,lo,hi,d))return true;
+     ++early;
+     if(!q7.ok(x))return true;
+     ++valid;
+-    keep.insert(q7.canonical(x));
++    Mask canonical=q7.canonical(x);
++    keep.insert(canonical);++retained;
+     if(keep.size()>12000000)throw runtime_error("memory scope");
+-    return true;
++    return true; // all callbacks record their own result
+ }
+ void report(Partner& p,int n,int at){
+@@ -54,5 +72,5 @@
+     }
+ }
+-void run(int limit,int stride,string path){
++void run(int limit,int stride){
+     Partner p;p.dismiss=accept;
+     for(int n=32;n>=28;n--){
+@@ -73,21 +91,11 @@
+         report(p,n,at);
+     }
+-    ensure(!ifstream(path,ios::binary),"output exists");
+-    ofstream out(path,ios::binary);
+-    M n=keep.size();out.write((char*)&n,8);
+-    Word by[55][6]={};
+-    for(Mask a:keep){
+-        a=envelope::orderByDirection(a);
+-        out.write((const char*)&a,16);int e=q7.count(a);
+-        for(int i=0;i<5;i++)by[e][i]+=bool(criterion::active(a,55,e,42+i,true));
+-        by[e][5]++;
++    if(!limit&&stride==1){
++        ensure(!ifstream("dense-55.bin",ios::binary),"existing output");
++        ofstream out("dense-55.bin",ios::binary);
++        M n=keep.size();out.write((char*)&n,8);
++        for(Mask a:keep)out.write((char*)&a,16);
++        out.close();ensure(bool(out),"save");
+     }
+-    out.close();ensure(bool(out),"save");
+-    for(int i=44;i<55;i++){
+-        cout<<"E="<<i<<" counts";
+-        for(int j=0;j<6;j++)cout<<" "<<by[i][j];
+-        cout<<endl;
+-    }
+-    cout<<"Q7-55 size="<<n<<" split="<<split<<" stride="<<stride<<" limit="<<limit<<" output="<<path<<endl;
+ }
+ }
+@@ -95,8 +103,4 @@
+     ind::setup();ind::initializeAxes();envelope::initialize();
+     if(argc==1)five::base();
+-    else{
+-        ind::ensure(argc==5,"split, limit, stride, path");
+-        five::split=stoi(argv[1]);ind::ensure(five::split==43,"under 43 only");
+-        five::run(stoi(argv[2]),stoi(argv[3]),argv[4]);
+-    }
++    else five::run(stoi(argv[1]),argc>2?stoi(argv[2]):1);
+ }
