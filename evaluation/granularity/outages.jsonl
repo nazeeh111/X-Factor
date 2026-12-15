@@ -1,0 +1,9 @@
+{"field": "math", "method": "each", "cost": {"wall_s": 57.736017, "cpu_s": 4.432069}, "missing": [["amber", 6, 6], ["blue", 6, 6], ["copper", 8, 8], ["focus", 17, 17]]}
+{"field": "math", "method": "one", "cost": {"wall_s": 6.146467, "cpu_s": 0.401347}, "missing": [["amber", 0, 6], ["blue", 0, 6], ["copper", 0, 8], ["focus", 0, 17]]}
+{"field": "math", "method": "inputs", "cost": {"wall_s": 18.452205, "cpu_s": 1.43111}, "missing": [["amber", 6, 6], ["blue", 6, 6], ["copper", 8, 8], ["focus", 17, 17]]}
+{"field": "science", "method": "each", "cost": {"wall_s": 57.550629, "cpu_s": 4.518332}, "missing": [["calorimeter", 7, 7], ["plateau", 6, 6], ["heater", 6, 6], ["protocol", 10, 10]]}
+{"field": "science", "method": "one", "cost": {"wall_s": 8.468491, "cpu_s": 0.456901}, "missing": [["calorimeter", 0, 7], ["plateau", 0, 6], ["heater", 0, 6], ["protocol", 0, 10]]}
+{"field": "science", "method": "inputs", "cost": {"wall_s": 20.645875, "cpu_s": 1.319564}, "missing": [["calorimeter", 7, 7], ["plateau", 6, 6], ["heater", 6, 6], ["protocol", 10, 10]]}
+{"field": "engineering", "method": "each", "cost": {"wall_s": 65.092296, "cpu_s": 4.44501}, "missing": [["counter", 10, 10], ["printstock", 10, 10], ["plate", 6, 6], ["rack", 10, 10]]}
+{"field": "engineering", "method": "one", "cost": {"wall_s": 5.03131, "cpu_s": 0.362109}, "missing": [["counter", 0, 10], ["printstock", 0, 10], ["plate", 0, 6], ["rack", 0, 10]]}
+{"field": "engineering", "method": "inputs", "cost": {"wall_s": 17.73025, "cpu_s": 1.23382}, "missing": [["counter", 10, 10], ["printstock", 10, 10], ["plate", 6, 6], ["rack", 10, 10]]}

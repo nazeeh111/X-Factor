@@ -24,6 +24,7 @@ python3 -B -S evaluation/constructive-search/check_ceiling.py
 | Does a host need the whole history again? | [Rebuild all 79 prompts from the design comparison](update-cost/README.md) and measure bytes, tokens and CPU. |
 | Can a small change reverse an engineering decision? | [Image residual assignments](into-the-unknown/contacts/README.md) test actual weights, minimum support and the effect of counting reflected frequencies on a capacity decision. |
 | What if two premises change together? | [Three interacting corrections](repair/README.md) track 60 findings across four input versions, with independent calculations, a missing file and an interrupted verifier. |
+| How much belongs in one certificate? | [Three layouts and 54 corrections](granularity/README.md) compare check costs and quantify unrelated results withheld by one wrong value. |
 | Is selective reuse worth its cost? | [Paired correction replay](retest/README.md) compares selective checks, complete rechecks and a fresh reconstruction. |
 | What survives an interruption? | [X-HarnessBench version 1](replication/README.md) uses new investigators, changed scientific inputs and a separately registered fresh-start condition. |
 | Does the faster registration improve research? | [X-HarnessBench confirmation](confirmation/README.md) reruns all 36 submitted solvers. The second study reached saturation. |
