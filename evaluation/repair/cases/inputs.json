@@ -1,0 +1,771 @@
+{
+  "math": {
+    "objective": "Find the largest common set of centres for three disjoint-translate packings on a 36-site cycle. Recover the intermediate exclusion sets and optima, count maximum sets with and without symmetry identifications, then favour specified pair distances and reduce the largest gap. Report the exact optima and the number of inequivalent designs meeting both preferences among maximum sets.",
+    "original": {
+      "amber": {
+        "offsets": [
+          0,
+          8,
+          18,
+          20
+        ]
+      },
+      "blue": {
+        "offsets": [
+          0,
+          3,
+          10,
+          15
+        ]
+      },
+      "copper": {
+        "offsets": [
+          0,
+          1,
+          2
+        ]
+      },
+      "focus": {
+        "favoured": [
+          5,
+          7,
+          10,
+          17,
+          18
+        ]
+      }
+    },
+    "revisions": [
+      {
+        "group": "amber",
+        "replacement": {
+          "offsets": [
+            0,
+            8,
+            19,
+            20
+          ]
+        }
+      },
+      {
+        "group": "blue",
+        "replacement": {
+          "offsets": [
+            0,
+            3,
+            11,
+            15
+          ]
+        }
+      }
+    ],
+    "nodes": [
+      {
+        "id": "q4r",
+        "question": "How many sites does one amber translate occupy?",
+        "group": "amber",
+        "parents": []
+      },
+      {
+        "id": "z8u",
+        "question": "What is the dimensionless integer mask of forbidden centre distances on amber alone?",
+        "group": "amber",
+        "parents": []
+      },
+      {
+        "id": "h2b",
+        "question": "What is the maximum number of centres on amber alone?",
+        "group": null,
+        "parents": [
+          "q4r",
+          "z8u"
+        ]
+      },
+      {
+        "id": "b6w",
+        "question": "How many sites does one blue translate occupy?",
+        "group": "blue",
+        "parents": []
+      },
+      {
+        "id": "q0d",
+        "question": "What is the dimensionless integer mask of forbidden centre distances on blue alone?",
+        "group": "blue",
+        "parents": []
+      },
+      {
+        "id": "y7j",
+        "question": "What is the maximum number of centres on blue alone?",
+        "group": null,
+        "parents": [
+          "b6w",
+          "q0d"
+        ]
+      },
+      {
+        "id": "a3v",
+        "question": "How many sites does one copper translate occupy?",
+        "group": "copper",
+        "parents": []
+      },
+      {
+        "id": "m9g",
+        "question": "What is the dimensionless integer mask of forbidden centre distances on copper alone?",
+        "group": "copper",
+        "parents": []
+      },
+      {
+        "id": "c5e",
+        "question": "What is the maximum number of centres on copper alone?",
+        "group": null,
+        "parents": [
+          "a3v",
+          "m9g"
+        ]
+      },
+      {
+        "id": "f2p",
+        "question": "What is the dimensionless integer mask of distances forbidden when amber and blue must both work?",
+        "group": null,
+        "parents": [
+          "z8u",
+          "q0d"
+        ]
+      },
+      {
+        "id": "k8c",
+        "question": "What is the maximum number of centres satisfying amber and blue together?",
+        "group": null,
+        "parents": [
+          "f2p",
+          "h2b",
+          "y7j"
+        ]
+      },
+      {
+        "id": "u4n",
+        "question": "What is the dimensionless integer mask of forbidden distances for all three layers together?",
+        "group": null,
+        "parents": [
+          "f2p",
+          "m9g"
+        ]
+      },
+      {
+        "id": "g6a",
+        "question": "What is the maximum number of centres satisfying all three layers?",
+        "group": null,
+        "parents": [
+          "u4n",
+          "k8c",
+          "c5e"
+        ]
+      },
+      {
+        "id": "r9x",
+        "question": "How many maximum three-layer sets are there on the labelled cycle?",
+        "group": null,
+        "parents": [
+          "u4n",
+          "g6a"
+        ]
+      },
+      {
+        "id": "e1t",
+        "question": "How many rotation classes of maximum three-layer sets are there?",
+        "group": null,
+        "parents": [
+          "u4n",
+          "g6a"
+        ]
+      },
+      {
+        "id": "p0f",
+        "question": "How many dihedral classes of maximum three-layer sets are there?",
+        "group": null,
+        "parents": [
+          "u4n",
+          "g6a"
+        ]
+      },
+      {
+        "id": "d5k",
+        "question": "How many rotation classes of maximum three-layer sets are fixed by reflection?",
+        "group": null,
+        "parents": [
+          "e1t",
+          "p0f"
+        ]
+      },
+      {
+        "id": "w8m",
+        "question": "Among maximum three-layer sets, what is the largest number of favoured unordered pairs?",
+        "group": "focus",
+        "parents": [
+          "u4n",
+          "g6a"
+        ]
+      },
+      {
+        "id": "t3z",
+        "question": "Among maximum three-layer sets attaining the best pair count, what is the least possible largest gap, in cycle edges?",
+        "group": "focus",
+        "parents": [
+          "u4n",
+          "g6a",
+          "w8m"
+        ]
+      },
+      {
+        "id": "n7s",
+        "question": "How many dihedral classes of maximum three-layer sets attain both the best pair count and the least largest gap at that count?",
+        "group": "focus",
+        "parents": [
+          "u4n",
+          "g6a",
+          "w8m",
+          "t3z"
+        ]
+      }
+    ]
+  },
+  "science": {
+    "objective": "Calibrate a discrete model of a colour tile from energy and power readings. Determine full-drive limits and count the binary heating programmes that pass the observations, first at the fitted pair and then uniformly under the stated parameter uncertainty. Minimise electrical energy over uniform passes, count the energy minimisers and minimise worst terminal excess temperature among them.",
+    "original": {
+      "calorimeter": {
+        "observations": [
+          [
+            1000,
+            47500
+          ],
+          [
+            1000,
+            53500
+          ],
+          [
+            500,
+            26000
+          ]
+        ]
+      },
+      "plateau": {
+        "observations": [
+          [
+            1000,
+            4500
+          ],
+          [
+            1000,
+            6500
+          ],
+          [
+            600,
+            2500
+          ]
+        ]
+      },
+      "heater": {
+        "millivolts": 23000,
+        "milliamps": 920,
+        "permille": 900
+      },
+      "protocol": {
+        "active": 14,
+        "passive": 3,
+        "sample": 2,
+        "samplemin": 992,
+        "viewfirst": 6,
+        "viewlast": 14,
+        "viewmin": 1400,
+        "peak": 2650,
+        "endmax": 1700
+      }
+    },
+    "revisions": [
+      {
+        "group": "calorimeter",
+        "replacement": {
+          "observations": [
+            [
+              1000,
+              55500
+            ],
+            [
+              1000,
+              53500
+            ],
+            [
+              500,
+              26000
+            ]
+          ]
+        }
+      },
+      {
+        "group": "plateau",
+        "replacement": {
+          "observations": [
+            [
+              1000,
+              4500
+            ],
+            [
+              1000,
+              6500
+            ],
+            [
+              400,
+              2500
+            ]
+          ]
+        }
+      }
+    ],
+    "nodes": [
+      {
+        "id": "g7u",
+        "question": "What is the minimum possible maximum absolute calorimeter residual in mJ?",
+        "group": "calorimeter",
+        "parents": []
+      },
+      {
+        "id": "d5x",
+        "question": "At the optimal maximum, what is the minimum sum of absolute calorimeter residuals in mJ?",
+        "group": "calorimeter",
+        "parents": [
+          "g7u"
+        ]
+      },
+      {
+        "id": "r2n",
+        "question": "What is the smallest heat capacity in J/K attaining both calorimeter optima?",
+        "group": "calorimeter",
+        "parents": [
+          "g7u",
+          "d5x"
+        ]
+      },
+      {
+        "id": "k1z",
+        "question": "What is the minimum possible maximum absolute plateau residual in mW?",
+        "group": "plateau",
+        "parents": []
+      },
+      {
+        "id": "f8y",
+        "question": "At the optimal maximum, what is the minimum sum of absolute plateau residuals in mW?",
+        "group": "plateau",
+        "parents": [
+          "k1z"
+        ]
+      },
+      {
+        "id": "j6t",
+        "question": "What is the smallest thermal conductance in W/K attaining both plateau optima?",
+        "group": "plateau",
+        "parents": [
+          "k1z",
+          "f8y"
+        ]
+      },
+      {
+        "id": "s0q",
+        "question": "What electrical power is drawn during an on slot, in mW?",
+        "group": "heater",
+        "parents": []
+      },
+      {
+        "id": "e2g",
+        "question": "What heating power reaches the tile during an on slot, in mW?",
+        "group": "heater",
+        "parents": [
+          "s0q"
+        ]
+      },
+      {
+        "id": "m4w",
+        "question": "How much electrical energy does one on slot use, in mJ?",
+        "group": null,
+        "parents": [
+          "s0q"
+        ]
+      },
+      {
+        "id": "v3b",
+        "question": "What is the floor in µK of the smallest continuous full-drive equilibrium excess over the uncertainty set?",
+        "group": null,
+        "parents": [
+          "j6t",
+          "e2g"
+        ]
+      },
+      {
+        "id": "x8r",
+        "question": "With uninterrupted full drive from the bath, what is the floor in µK of the smallest excess at the sample slot end over the uncertainty set?",
+        "group": "protocol",
+        "parents": [
+          "r2n",
+          "j6t",
+          "e2g"
+        ]
+      },
+      {
+        "id": "t8f",
+        "question": "How many uninterrupted full-drive slots from the bath are first needed for every model to reach at least samplemin, ignoring other bounds?",
+        "group": "protocol",
+        "parents": [
+          "r2n",
+          "j6t",
+          "e2g"
+        ]
+      },
+      {
+        "id": "n1h",
+        "question": "How many uninterrupted full-drive slots from the bath are first needed for every model to reach at least viewmin, ignoring other bounds?",
+        "group": "protocol",
+        "parents": [
+          "r2n",
+          "j6t",
+          "e2g"
+        ]
+      },
+      {
+        "id": "u6s",
+        "question": "How many distinct programmes pass the full protocol at the fitted pair alone, with no uncertainty test?",
+        "group": "protocol",
+        "parents": [
+          "r2n",
+          "j6t",
+          "e2g"
+        ]
+      },
+      {
+        "id": "c0f",
+        "question": "How many distinct programmes pass the full protocol uniformly over the uncertainty set?",
+        "group": "protocol",
+        "parents": [
+          "r2n",
+          "j6t",
+          "e2g"
+        ]
+      },
+      {
+        "id": "b9d",
+        "question": "How many programmes pass at the fitted pair but fail at least one model in the uncertainty set?",
+        "group": null,
+        "parents": [
+          "u6s",
+          "c0f"
+        ]
+      },
+      {
+        "id": "l3p",
+        "question": "What is the minimum number of on slots in a uniform pass?",
+        "group": "protocol",
+        "parents": [
+          "r2n",
+          "j6t",
+          "e2g"
+        ]
+      },
+      {
+        "id": "a5j",
+        "question": "What is the minimum electrical energy in mJ for a uniform pass?",
+        "group": null,
+        "parents": [
+          "l3p",
+          "m4w"
+        ]
+      },
+      {
+        "id": "p7e",
+        "question": "How many distinct uniform passes attain the minimum on-slot count?",
+        "group": "protocol",
+        "parents": [
+          "r2n",
+          "j6t",
+          "e2g",
+          "l3p"
+        ]
+      },
+      {
+        "id": "h8k",
+        "question": "Among uniform passes with the minimum on-slot count, what is the least integer upper bound in µK on excess at the final passive slot end over every model?",
+        "group": "protocol",
+        "parents": [
+          "r2n",
+          "j6t",
+          "e2g",
+          "l3p"
+        ]
+      }
+    ]
+  },
+  "engineering": {
+    "objective": "Specify a two-stage gear train for a scrolling print exhibit. Infer motor speed, target roller speed and shaft geometry, enumerate compatible assemblies and check the angular repeat requirement. Count passes under the quoted speed tolerance and find the minimum whole-ppm error allowance required with drift and phase repeat. Break ties by the earliest angular repeat, and quantify the effects of dropping either condition.",
+    "original": {
+      "counter": {
+        "opens": 700,
+        "closes": 504,
+        "rollovers": 4,
+        "marks": 52,
+        "gatems": 5000
+      },
+      "printstock": {
+        "pitchmm": 48,
+        "permin": 250,
+        "travelmm": 2500,
+        "turns": 25
+      },
+      "plate": {
+        "main": [
+          5000,
+          8000
+        ],
+        "counter": [
+          32000,
+          44000
+        ],
+        "moduleum": 1000
+      },
+      "rack": {
+        "teeth": [
+          18,
+          20,
+          21,
+          23,
+          24,
+          25,
+          26,
+          27,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          38,
+          39,
+          40,
+          42,
+          43,
+          44,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          63,
+          64,
+          65,
+          66,
+          67,
+          69,
+          70,
+          72
+        ]
+      }
+    },
+    "revisions": [
+      {
+        "group": "counter",
+        "replacement": {
+          "opens": 700,
+          "closes": 504,
+          "rollovers": 4,
+          "marks": 50,
+          "gatems": 5000
+        }
+      },
+      {
+        "group": "printstock",
+        "replacement": {
+          "pitchmm": 48,
+          "permin": 250,
+          "travelmm": 2400,
+          "turns": 25
+        }
+      }
+    ],
+    "nodes": [
+      {
+        "id": "j3c",
+        "question": "How many encoder pulses accumulated during the measurement gate?",
+        "group": "counter",
+        "parents": []
+      },
+      {
+        "id": "n8u",
+        "question": "How many motor revolutions occurred during the gate?",
+        "group": "counter",
+        "parents": [
+          "j3c"
+        ]
+      },
+      {
+        "id": "f0p",
+        "question": "What is the nominal motor speed in rpm?",
+        "group": "counter",
+        "parents": [
+          "n8u"
+        ]
+      },
+      {
+        "id": "r2h",
+        "question": "What is the requested linear strip speed in mm/min?",
+        "group": "printstock",
+        "parents": []
+      },
+      {
+        "id": "g6w",
+        "question": "What is the effective roller circumference in mm per roller revolution?",
+        "group": "printstock",
+        "parents": []
+      },
+      {
+        "id": "x4b",
+        "question": "What is the required roller speed in rpm?",
+        "group": null,
+        "parents": [
+          "r2h",
+          "g6w"
+        ]
+      },
+      {
+        "id": "t9m",
+        "question": "What is the absolute horizontal separation of the shaft axes in µm?",
+        "group": "plate",
+        "parents": []
+      },
+      {
+        "id": "c1v",
+        "question": "What is the absolute vertical separation of the shaft axes in µm?",
+        "group": "plate",
+        "parents": []
+      },
+      {
+        "id": "b5s",
+        "question": "What is the exact Euclidean centre distance of the two axes in µm?",
+        "group": null,
+        "parents": [
+          "t9m",
+          "c1v"
+        ]
+      },
+      {
+        "id": "w7k",
+        "question": "How many teeth in total must the two gears in each mesh have?",
+        "group": "plate",
+        "parents": [
+          "b5s"
+        ]
+      },
+      {
+        "id": "e0r",
+        "question": "How many different single reducing meshes can the rack supply at that centre distance?",
+        "group": "rack",
+        "parents": [
+          "w7k"
+        ]
+      },
+      {
+        "id": "p3n",
+        "question": "How many ordered assemblies are available before phase and speed tests?",
+        "group": null,
+        "parents": [
+          "e0r"
+        ]
+      },
+      {
+        "id": "l9d",
+        "question": "How many ordered assemblies meet the phase requirement, ignoring speed?",
+        "group": "rack",
+        "parents": [
+          "w7k"
+        ]
+      },
+      {
+        "id": "u6h",
+        "question": "How many ordered assemblies meet phase and the quoted speed tolerance at nominal speed alone, without a drift test?",
+        "group": "rack",
+        "parents": [
+          "w7k",
+          "f0p",
+          "x4b"
+        ]
+      },
+      {
+        "id": "v4z",
+        "question": "How many ordered assemblies meet phase and the quoted speed tolerance throughout the drift interval?",
+        "group": "rack",
+        "parents": [
+          "w7k",
+          "f0p",
+          "x4b"
+        ]
+      },
+      {
+        "id": "m8x",
+        "question": "How many ordered assemblies pass phase and the nominal tolerance but fail the drift test at that tolerance?",
+        "group": null,
+        "parents": [
+          "u6h",
+          "v4z"
+        ]
+      },
+      {
+        "id": "i3g",
+        "question": "Among assemblies meeting phase, what is the least sufficient whole-ppm allowance for nominal speed only?",
+        "group": "rack",
+        "parents": [
+          "w7k",
+          "f0p",
+          "x4b"
+        ]
+      },
+      {
+        "id": "k7q",
+        "question": "Without a phase restriction, what is the least sufficient whole-ppm allowance throughout the drift interval?",
+        "group": "rack",
+        "parents": [
+          "w7k",
+          "f0p",
+          "x4b"
+        ]
+      },
+      {
+        "id": "a1t",
+        "question": "Among assemblies meeting phase, what is the least sufficient whole-ppm allowance throughout the drift interval?",
+        "group": "rack",
+        "parents": [
+          "w7k",
+          "f0p",
+          "x4b"
+        ]
+      },
+      {
+        "id": "d8c",
+        "question": "Among phase-compliant assemblies attaining the optimal whole-ppm allowance throughout the drift interval, what is the shortest repeat period in roller revolutions?",
+        "group": "rack",
+        "parents": [
+          "w7k",
+          "f0p",
+          "x4b",
+          "a1t"
+        ]
+      }
+    ]
+  }
+}

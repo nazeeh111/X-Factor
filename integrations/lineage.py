@@ -245,7 +245,58 @@ def trace(state, rechecked=(), *, root=None):
     return result
 
 
-def retest(root, state, *, fresh):
+def impact(state, rechecked=()):
+    """Summarize the live repair work without issuing verdicts or writing a cache."""
+    import xfactor
+    counts, pending = {}, []
+    snapshots = {}
+    lookup = xfactor.attempt_checks(state)
+    for row in rows(state, project=False, snapshots=snapshots):
+        status = row["state"]
+        counts[status] = counts.get(status, 0) + 1
+        if status == "current":
+            continue
+        number = row["attempt"]
+        check, owner = lookup(number)
+        pending.append(row)
+        if owner is not state:
+            continue
+        # Several input files may have changed even when the first stale
+        # premise blocks this check. Never read a path outside its active group.
+        response = state["history"][number-1]["response"]
+        evidence = check.get("evidence_sha256", {})
+        if evidence:
+            registered = set(files(state["config"], response))
+            if evidence.keys() != registered:
+                row["manifest_changed"] = True
+            changed = []
+            for name in sorted(registered.intersection(evidence)):
+                single = {"evidence_sha256": {name: evidence[name]}}
+                if xfactor.current_inputs(single, state, snapshots) is not single:
+                    changed.append(name)
+            if changed:
+                row["changed_inputs"] = changed
+        if row["depends_on"]:
+            invalid = []
+            pins = check.get("dependency_sha256")
+            for parent in row["depends_on"]:
+                # Check every incoming edge, including a still-valid premise
+                # whose receipt has changed since this conclusion was checked.
+                premise = {"depends_on": [parent], "certificate": True}
+                try:
+                    actual = dependencies(state, premise, before=number, snapshots=snapshots)
+                    if isinstance(pins, dict) and pins.get(str(parent)) == actual[str(parent)]:
+                        continue
+                except ValueError:
+                    pass
+                invalid.append(parent)
+            if invalid:
+                row["invalidated_by"] = invalid
+    return dict(remaining=state["steps"]-len(state["history"]), counts=counts,
+                rechecked=list(rechecked), noncurrent=pending)
+
+
+def retest(root, state, *, fresh, compact=False):
     """Recompute in submission order. Commit each finished check before spending more."""
     import xfactor
     if xfactor.has_checkpoint(root, state):
@@ -286,7 +337,7 @@ def retest(root, state, *, fresh):
             unavailable.append(number)
             continue
         checked.append(number)
-    result = trace(state, checked, root=root)
+    result = impact(state, checked) if compact else trace(state, checked, root=root)
     if unavailable:
         result["unavailable"] = unavailable
     return result

@@ -71,6 +71,39 @@ class Lineage(unittest.TestCase):
         self.assertEqual(self.calls.read_text().split(), list("abcd"))
         self.original = json.loads(self.path.read_text())["history"]
 
+    def test_impact_of_independent_changes_and_converging_premises(self):
+        self.submit("a")
+        self.submit("b")
+        self.submit("c", [1, 2])
+        self.submit("d", [1, 3])
+        before = self.path.read_bytes()
+        self.assertEqual(self.call(CLI, "--trace", self.run, "--impact")["noncurrent"], [])
+        for letter in "ac":
+            (self.d/(letter+".txt")).write_text("250 ")
+        (self.d/"b.txt").unlink()
+        summary = self.call(CLI, "--trace", self.run, "--impact")
+        self.assertEqual(summary["counts"], {"stale": 2, "blocked": 2})
+        self.assertEqual(summary["remaining"], 4)
+        a, b, c, d = summary["noncurrent"]
+        self.assertEqual([r["changed_inputs"] for r in (a, b, c)], [["a.txt"], ["b.txt"], ["c.txt"]])
+        self.assertEqual(c["invalidated_by"], [1, 2])
+        self.assertEqual(d["invalidated_by"], [1, 3])
+        self.assertNotIn("changed_inputs", d)
+        self.call(CLI, "--trace", self.run, "--impact", "--against", self.path, ok=False)
+        self.assertEqual(before, self.path.read_bytes())
+        self.assertEqual(self.calls.read_text().split(), list("abcd"))
+
+        missing = self.call(CLI, "--retest", self.run, "--impact")
+        self.assertEqual(missing["rechecked"], [1])
+        self.assertEqual(missing["unavailable"], [2])
+        self.assertEqual(missing["noncurrent"][1]["invalidated_by"], [1, 2])
+        self.assertEqual(missing["noncurrent"][1]["changed_inputs"], ["c.txt"])
+        (self.d/"b.txt").write_text("250 ")
+        result = self.call(CLI, "--retest", self.run, "--impact")
+        self.assertEqual(result, dict(counts={"current": 4}, rechecked=[2, 3, 4], noncurrent=[], remaining=4))
+        self.assertEqual(json.loads(before)["history"], json.loads(self.path.read_bytes())["history"])
+        self.assertEqual(self.calls.read_text().split(), list("abcdabcd"))
+
     def test_missing_input_does_not_starve_an_independent_branch(self):
         self.branch()
         (self.d/"a.txt").unlink()
