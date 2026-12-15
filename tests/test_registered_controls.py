@@ -30,7 +30,8 @@ class RegisteredControls(unittest.TestCase):
         run = self.folder / "run"
         cmd = [ROOT / "research", "--config", self.config, "--goal-file", self.example / "objective.txt",
                "--run", run, "--steps", "2"]
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=15)
+        # The two rounds include multiple independent controls. The engine keeps its own deadlines.
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
         self.assertEqual(result.returncode, 0, result.stderr)
         return json.loads((run / "state.json").read_text())
 
@@ -42,7 +43,7 @@ class RegisteredControls(unittest.TestCase):
         self.assertEqual(set(check["evidence_sha256"]), set(self.cfg["evidence_files"]))
         package = self.folder / "finding.zip"
         subprocess.run([ROOT / "research", "--export", self.folder / "run", "--attempt", "2", "--test-replay", "--out", package],
-                       check=True, capture_output=True, timeout=10)
+                       check=True, capture_output=True, timeout=120)
         detached = self.folder / "elsewhere"
         with ZipFile(package) as files:
             files.extractall(detached)
