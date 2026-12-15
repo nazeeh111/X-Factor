@@ -95,7 +95,7 @@ jobs:
         run: python3 -B -S evaluation/replication/review/run.py
   evidence:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
       - name: Verify 96 delivery logs and independently score all 768 decisions
@@ -115,6 +115,10 @@ jobs:
           python3 -IBS "$B/negative.py"
           python3 -IBS "$B/audit.py" recorded
           python3 -IBS "$B/review/controls.py" | cmp - "$B/review/controls.txt"
+      - name: Recompute the reviewed mathematical submissions and both independent readings
+        run: |
+          B=evaluation/frontiers/followups
+          python3 -IBS "$B/audit.py" solvers --task math --out "$RUNNER_TEMP/rebuilt-math"
   recall:
     runs-on: ubuntu-24.04
     timeout-minutes: 30

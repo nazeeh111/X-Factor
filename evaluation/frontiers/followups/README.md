@@ -53,4 +53,6 @@ python3 -IBS "$B/audit.py" solvers --task engineering
 python3 -IBS "$B/audit.py" solvers --task math --out new-math-check
 ```
 
+When using `--out`, choose a new directory with enough room for the input packets, compiler files and both reviews. The driver writes there as the calculation proceeds. A stopped calculation can leave an incomplete last file. Check the receipt, digest and full coverage before using an output. Unfinished work receives no credit. With no output directory the calculation uses disposable scratch space.
+
 For a new experiment use different unseen problems, keep the old cases unchanged and obtain a fresh technical reading of the tasks, baselines and evaluation rules.

@@ -3,7 +3,7 @@ import argparse
 import gzip
 import json
 import os
-import shutil
+from contextlib import nullcontext
 from pathlib import Path
 import subprocess
 import sys
@@ -127,7 +127,7 @@ def main():
     parser.add_argument("mode", choices=["inventory", "recorded", "independent", "solvers"],
                         default="recorded", nargs="?")
     parser.add_argument("--task", choices=bench.TASKS)
-    parser.add_argument("--out", type=Path, help="New directory for output files, including failed checks")
+    parser.add_argument("--out", type=Path, help="New directory for staged inputs and outputs, retained even on interruption")
     args = parser.parse_args()
     if os.name != "posix" or not __debug__:
         parser.error("Use POSIX with assertions enabled")
@@ -141,18 +141,17 @@ def main():
             r = resource.getrusage(resource.RUSAGE_CHILDREN)
             return r.ru_utime + r.ru_stime
         before = cpu()
-        with TemporaryDirectory() as tmp:
+        # Publish each output where it was measured. A host interruption cannot
+        # run a finally block to copy an hours-long investigation out of scratch.
+        with nullcontext(args.out / task) if args.out else TemporaryDirectory() as tmp:
             work = Path(tmp).resolve()
+            if args.out:
+                work.mkdir()
             try:
                 audit(work, task, args.mode)
             finally:
                 print(f"{task} {args.mode} ran in {monotonic()-start:.2f} s, "
                       f"{cpu()-before:.2f} child CPU seconds", flush=True)
-                if args.out:
-                    for name in ("primary", "challenge"):
-                        if (work / name).is_dir():
-                            shutil.copytree(work / name, args.out / task / name,
-                                            ignore=shutil.ignore_patterns("modules"), symlinks=True)
         print(task, args.mode, "passed", flush=True)
 
 

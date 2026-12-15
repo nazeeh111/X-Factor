@@ -2,7 +2,9 @@
 from copy import deepcopy
 import json
 from pathlib import Path
+import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from observations import OUT, bench, digest, qualifies, require, timeline, windows
@@ -16,7 +18,35 @@ def reject(fn, *args):
     raise ValueError("Changed record was accepted")
 
 
+def check_interruption():
+    """Model the loss of the controller after it completed one recorded check."""
+    child = """
+import os, sys
+sys.path.insert(0, ".")
+import audit
+run = audit.run
+def stop(root, *a, **k):
+    run(root, *a, **k)
+    (root/"one-check").write_bytes(b"partial")
+    os._exit(75)
+audit.run = stop
+audit.main()
+"""
+    with TemporaryDirectory() as d:
+        saved = Path(d).resolve()/"resumed case"
+        proc = subprocess.run([sys.executable, "-IBS", "-c", child, "recorded", "--task", "math",
+                               "--out", saved], cwd=Path(__file__).resolve().parent, capture_output=True)
+        require(proc.returncode==75, proc.stderr[-500:].decode(errors="replace"))
+        file = saved/"math"/"primary"/"one-check"
+        require(file.read_bytes()==b"partial", "Lost previous evidence")
+        again = subprocess.run([sys.executable, "-IBS", Path(__file__).resolve().with_name("audit.py"),
+                                "inventory", "--out", saved], capture_output=True)
+        require(again.returncode!=0 and b"FileExistsError" in again.stderr and file.read_bytes()==b"partial",
+                "Overwrote an existing result")
+
+
 def main():
+    check_interruption()
     checked = list(windows())
     data = [json.loads(line) for line in (OUT / "windows.jsonl").read_bytes().splitlines()]
     regular = next(r for r in data if r["stop"] == "participant" and r["duration_s"] > 900)
