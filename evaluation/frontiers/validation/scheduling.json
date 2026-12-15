@@ -1,0 +1,32 @@
+[
+  {
+    "run": 49407989911,
+    "job": 152075266579,
+    "commit": "9213d3c2150bee8c2aa6fe4474f6927f6806e133",
+    "name": "Reconstruct the independent cost search and check every split against the four premises",
+    "conclusion": "success",
+    "start": "2026-12-14T22:27:22Z",
+    "end": "2026-12-14T22:47:10Z",
+    "seconds": 1188
+  },
+  {
+    "run": 49414510677,
+    "job": 152098416844,
+    "commit": "928ee9d3010b30f87c6bff4743fb113bdfb0a60e",
+    "name": "Reconstruct the independent cost search and check every split against the four premises",
+    "conclusion": "success",
+    "start": "2026-12-14T23:09:34Z",
+    "end": "2026-12-14T23:27:36Z",
+    "seconds": 1082
+  },
+  {
+    "run": 49420322166,
+    "job": 152118715270,
+    "commit": "9134ad9be214c48dcd72fda807eb9e5fddf2f90e",
+    "name": "Reconstruct the independent cost search and check every split against the four premises",
+    "conclusion": "success",
+    "start": "2026-12-14T23:58:03Z",
+    "end": "2026-12-15T00:16:08Z",
+    "seconds": 1085
+  }
+]

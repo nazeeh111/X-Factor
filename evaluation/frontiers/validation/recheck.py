@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE))
-from scope import ROOT, CHECKED, EQUAL, ORIGINAL, snapshots, groups
+from scope import ROOT, CHECKED, EQUAL, ORIGINAL, SCHEDULE, snapshots, groups, repeat_schedule
 
 
 def need(ok,message):
@@ -79,6 +79,29 @@ def unequal(history):
     print("Three unequal-layer steps took",total,"seconds.")
 
 
+def scheduling(history):
+    rows = json.loads((HERE / "scheduling.json").read_bytes())
+    need(len(rows)==3 and all(len({r[k] for r in rows})==3 for k in ("commit","run","job")),
+         "Different independent cost runs required")
+    for row in rows:
+        if history:
+            trees, _ = snapshots(ROOT, row["commit"], schedule=True)
+            need(trees==SCHEDULE, "Different scheduling inputs")
+        elapsed = [datetime.strptime(row[k], "%Y-%m-%dT%H:%M:%SZ") for k in ("start","end")]
+        need(row["conclusion"]=="success" and row["name"]==
+             "Reconstruct the independent cost search and check every split against the four premises"
+             and (elapsed[1]-elapsed[0]).total_seconds()==row["seconds"]>0, "Unverified timing")
+    kind = "pull_request/synchronize"
+    need(not repeat_schedule(SCHEDULE,set(),kind), "Clean, repeated scheduling inputs")
+    for name in SCHEDULE:
+        need(repeat_schedule({**SCHEDULE,name:"0"*40},set(),kind)
+             and repeat_schedule({p:h for p,h in SCHEDULE.items() if p!=name},set(),kind)
+             and repeat_schedule(SCHEDULE,{name},kind), "Changed scheduling input")
+    for event in ("push/", "workflow_dispatch/", "pull_request/opened", "pull_request/ready_for_review", ""):
+        need(repeat_schedule(SCHEDULE,set(),event), "Unverified release")
+    print("Three scheduling steps took",sum(r["seconds"] for r in rows),"seconds.")
+
+
 def controls():
     event="pull_request/synchronize"
     names=("cube225","cube223","cube221","cube220","cube219")
@@ -139,3 +162,4 @@ if __name__=="__main__":
     workload(history,"runs.json",ORIGINAL)
     workload(history,"followup.json",EQUAL)
     unequal(history)
+    scheduling(history)

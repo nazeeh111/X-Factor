@@ -1,4 +1,4 @@
-"""Choose whether to regenerate previously reproduced cube searches in a PR update."""
+"""Choose whether to regenerate previously reproduced searches in a PR update."""
 from pathlib import Path
 import subprocess
 import sys
@@ -30,8 +30,23 @@ def groups(trees,dirty,event):
     return result
 
 
-def snapshots(root,revision="HEAD"):
-    paths=["evaluation/frontiers/"+name for name in CHECKED]
+SCHEDULE = {
+    "evaluation/field-research/ta32": "bc12f64085c405685718297f85fc73ff48833d97",
+    "evaluation/frontiers/inversions": "ad93839b7185edff6b7dc8ed8de87fa586ffc260",
+    "evaluation/frontiers/scheduling": "d9c9dd76c31d4c5dae059fbb0d6d54e1d127e0f5",
+    "evaluation/frontiers/ta32": "c4280c21493b704a731de18ee547520446786c88",
+}
+
+
+def repeat_schedule(trees, dirty, event):
+    return event != "pull_request/synchronize" or trees != SCHEDULE or bool(dirty)
+
+
+def snapshots(root,revision="HEAD",*,schedule=False):
+    paths=list(SCHEDULE) if schedule else ["evaluation/frontiers/"+name for name in CHECKED]
+
+    def key(path):
+        return path if schedule else Path(path).name
 
     def git(*args):
         return subprocess.check_output(["git","-C",root,*args])
@@ -41,18 +56,23 @@ def snapshots(root,revision="HEAD"):
         info,folder=line.split("\t")
         mode,kind,digest=info.split()
         if (mode,kind)==("040000","tree"):
-            found[Path(folder).name]=digest
-    dirty={Path(path).name for path in paths if git(
+            found[key(folder)]=digest
+    dirty={key(path) for path in paths if git(
         "status","--porcelain","--ignored","--untracked-files=all","--",path)}
     return found,dirty
 
 
 def main():
-    event=sys.argv[1] if len(sys.argv)==2 else ""
+    schedule=sys.argv[1:2]==["--schedule"]
+    args=sys.argv[2:] if schedule else sys.argv[1:]
+    event=args[0] if len(args)==1 else ""
     try:
-        trees,dirty=snapshots(ROOT)
+        trees,dirty=snapshots(ROOT,schedule=schedule)
     except (subprocess.SubprocessError,OSError,ValueError):
         trees,dirty={},set()
+    if schedule:
+        print("scheduling=" + ("full" if repeat_schedule(trees,dirty,event) else "controls"))
+        return
     for name,repeat in groups(trees,dirty,event).items():
         print(name+"="+("full" if repeat else "controls"))
 
