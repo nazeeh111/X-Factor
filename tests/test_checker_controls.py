@@ -20,10 +20,12 @@ class CheckerControls(unittest.TestCase):
     def run_controls(self, cases, config=None, goal=None):
         manifest = self.folder / "controls.json"
         manifest.write_text(json.dumps({"cases": cases}))
+        # This process runs up to four real checkers. Their individual limits
+        # come from the config. This outer guard also covers process startup.
         run = subprocess.run(
             [sys.executable, "-B", "-S", TOOL, "--controls", manifest, "--config", config or ROUTE / "config.json",
              "--goal-file", goal or ROUTE / "objective.txt"],
-            cwd=self.folder, capture_output=True, text=True, timeout=10,
+            cwd=self.folder, capture_output=True, text=True, timeout=120,
         )
         report = json.loads(run.stdout)
         self.assertEqual(run.returncode, 0 if report["passed"] else 1, run.stderr)
