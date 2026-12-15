@@ -157,14 +157,36 @@ def ancestors(state, response):
     return sorted(found)
 
 
-def rows(state, *, project=True, snapshots=None):
+def selection(state, attempt):
+    """Resolve a request before running a checker. Keep dependency order and reject forward edges."""
+    history = state["history"]
+    if attempt is None:
+        return range(1, len(history)+1)
+    if type(attempt) is not int or not 1 <= attempt <= len(history):
+        raise ValueError("Choose an existing certificate attempt.")
+    todo, selected = [attempt], set()
+    while todo:
+        number = todo.pop()
+        if number in selected:
+            continue
+        entry = history[number-1]
+        reply = entry["response"]
+        if ("tool_call" in reply or reply.get("certificate") is None or entry["check"].get("research_checkpoint")):
+            raise ValueError(f"Attempt {number} is not a certificate.")
+        todo.extend(_parents(state["config"], reply, number))
+        selected.add(number)
+    return sorted(selected)
+
+
+def rows(state, *, project=True, snapshots=None, attempt=None):
     import xfactor
     if snapshots is None:
         snapshots = {}
     revision = -1
     if project:
         reports = attribution.assessments(state)
-    for number, entry in enumerate(state["history"], 1):
+    for number in selection(state, attempt):
+        entry = state["history"][number-1]
         if revision != len(state.get("rechecks", [])):
             # A verifier may have changed files or superseded any earlier
             # result since this iterator yielded. Discard both views.
@@ -226,9 +248,12 @@ def rows(state, *, project=True, snapshots=None):
         yield row
 
 
-def trace(state, rechecked=(), *, root=None):
+def trace(state, rechecked=(), *, root=None, attempt=None):
     result = dict(objective=state["objective"], remaining=state["steps"] - len(state["history"]),
-                  rechecked=list(rechecked), findings=list(rows(state)))
+                  rechecked=list(rechecked), findings=list(rows(state, attempt=attempt)))
+    if attempt is not None:
+        result["target_attempt"] = attempt
+    # A later source outside the proof can still imply this result.
     assessments = [dict(assessment, attempt=i)
                    for i, entry in enumerate(state["history"], 1)
                    if (assessment := entry.get("research", {}).get("assessment")) and assessment.get("sources")]
@@ -242,6 +267,8 @@ def trace(state, rechecked=(), *, root=None):
     if root is not None and state["config"].get("verifier"):
         # No environment, adapter credentials or untrusted command text in the instructions.
         result["retest_argv"] = [str(Path(__file__).resolve().parents[1]/"research"), "--retest", str(root), "--all"]
+        if attempt is not None:
+            result["retest_argv"].extend(["--attempt", str(attempt)])
     return result
 
 
@@ -257,13 +284,13 @@ def claims(full):
     return dict(full, counts=counts, findings=active)
 
 
-def impact(state, rechecked=()):
+def impact(state, rechecked=(), *, attempt=None):
     """Summarize the live repair work without issuing verdicts or writing a cache."""
     import xfactor
     counts, pending = {}, []
     snapshots = {}
     lookup = xfactor.attempt_checks(state)
-    for row in rows(state, project=False, snapshots=snapshots):
+    for row in rows(state, project=False, snapshots=snapshots, attempt=attempt):
         status = row["state"]
         counts[status] = counts.get(status, 0) + 1
         if status == "current":
@@ -309,11 +336,14 @@ def impact(state, rechecked=()):
                 invalid.append(parent)
             if invalid:
                 row["invalidated_by"] = invalid
-    return dict(remaining=state["steps"]-len(state["history"]), counts=counts,
-                rechecked=list(rechecked), noncurrent=pending)
+    result = dict(remaining=state["steps"]-len(state["history"]), counts=counts,
+                  rechecked=list(rechecked), noncurrent=pending)
+    if attempt is not None:
+        result["target_attempt"] = attempt
+    return result
 
 
-def retest(root, state, *, fresh, compact=False):
+def retest(root, state, *, fresh, compact=False, attempt=None):
     """Recompute in submission order. Commit each finished check before spending more."""
     import xfactor
     if xfactor.has_checkpoint(root, state):
@@ -323,7 +353,7 @@ def retest(root, state, *, fresh, compact=False):
     checked = []
     unavailable = []
     snapshots = {}
-    for row in rows(state, project=False, snapshots=snapshots):
+    for row in rows(state, project=False, snapshots=snapshots, attempt=attempt):
         number = row["attempt"]
         if row["state"] == "disputed":
             continue
@@ -354,7 +384,8 @@ def retest(root, state, *, fresh, compact=False):
             unavailable.append(number)
             continue
         checked.append(number)
-    result = impact(state, checked) if compact else trace(state, checked, root=root)
+    result = (impact(state, checked, attempt=attempt) if compact else
+              trace(state, checked, root=root, attempt=attempt))
     if unavailable:
         result["unavailable"] = unavailable
     return result

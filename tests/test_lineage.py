@@ -71,6 +71,39 @@ class Lineage(unittest.TestCase):
         self.assertEqual(self.calls.read_text().split(), list("abcd"))
         self.original = json.loads(self.path.read_text())["history"]
 
+    def test_focus_on_one_conclusion_and_its_prerequisites(self):
+        self.branch()
+        for name in "abcd":
+            (self.d/(name+".txt")).write_text("250 ")
+        # An unrequested branch would stop the verifier. It should stay stale.
+        (self.d/"d.busy").touch()
+        for n in ("0", "-1", "5"):
+            self.call(CLI, "--retest", self.run, "--attempt", n, ok=False)
+        self.assertEqual(self.calls.read_text().split(), list("abcd"))
+        change = self.call(CLI, "--trace", self.run, "--impact", "--attempt", "3")
+        self.assertEqual(change["target_attempt"], 3)
+        self.assertEqual(change["counts"], {"stale": 1, "blocked": 2})
+        self.assertEqual([r["attempt"] for r in change["noncurrent"]], [1, 2, 3])
+        result = self.call(CLI, "--retest", self.run, "--attempt", "3")
+        self.assertEqual(result["target_attempt"], 3)
+        self.assertEqual(result["rechecked"], [1, 2, 3])
+        self.assertEqual(result["retest_argv"][-2:], ["--attempt", "3"])
+        whole = self.call(CLI, "--trace", self.run)["findings"]
+        self.assertEqual(result["findings"], whole[:3])
+        self.assertEqual(whole[3]["state"], "stale")
+        self.assertEqual(self.calls.read_text().split(), list("abcdabc"))
+        result = self.call(CLI, "--retest", self.run, "--attempt", "3", "--claims")
+        self.assertEqual((result["counts"], result["rechecked"]), ({"current": 3}, []))
+        result = self.call(CLI, "--retest", self.run, "--all", "--attempt", "2", "--impact")
+        self.assertEqual(result["rechecked"], [1, 2])
+        self.assertEqual(self.calls.read_text().split(), list("abcdabcab"))
+        (self.d/"a.txt").write_text("251")
+        result = self.call(CLI, "--retest", self.run, "--attempt", "3", "--claims")
+        self.assertEqual(result["rechecked"], [1])
+        self.assertEqual(result["counts"], {"blocked": 2, "unresolved": 1})
+        self.assertEqual(result["findings"], [])
+        self.assertEqual(json.loads(self.path.read_bytes())["history"], self.original)
+
     def test_read_current_statements_and_scope_without_receipts(self):
         self.branch()
         original = (self.path.read_bytes(), self.calls.read_bytes())
@@ -412,6 +445,9 @@ class Lineage(unittest.TestCase):
         review = self.call(CLI,"--trace",self.run)["findings"]
         self.assertEqual([r["prior_work"]["signed_gain"] for r in review],["-3"]*3)
         self.assertEqual(review[0]["prior_work"]["phase"],"later_review")
+        focused = self.call(CLI, "--trace", self.run, "--attempt", "1")
+        self.assertEqual(focused["findings"], review[:1])
+        self.assertEqual(len(focused["source_assessments"]), 3)
         initial = review[0]["prior_work"]["earlier_numeric_comparison"]
         self.assertEqual((initial["metric"]["value"], initial["signed_gain"]), (255, "5"))
         self.assertEqual(review[0]["prior_work"]["relation"], "prior_implies_candidate")

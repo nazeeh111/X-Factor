@@ -2254,7 +2254,7 @@ def handoff_note(root, state):
 
 
 def recheck_attempt(root, state, number, candidate):
-    previous = latest_check(state)
+    previous = latest_check(state) if number == len(state["history"]) else None
     result = verify(state, candidate)
     state.setdefault("rechecks", []).append(dict(attempt=number, after_attempt=len(state["history"]),
                                                 revision=len(state.get("configuration_history", [])),
@@ -2308,6 +2308,7 @@ def main(argv=None, *, return_external_decision=False):
         p = sub.add_parser(name)
         p.add_argument("run", type=existing_run)
         if name in ("trace", "retest"):
+            p.add_argument("--attempt", type=int, metavar="N", help="Select this certificate and its prerequisites")
             view = p.add_mutually_exclusive_group()
             view.add_argument("--claims", action="store_true", help="Show current claims with their premises and sources")
             view.add_argument("--impact", action="store_true", help="List changed inputs and affected premises")
@@ -2406,7 +2407,8 @@ def run_command(args, *, return_external_decision=False):
         return
     if args.cmd == "trace":
         state = restore_state(read_record(root / "state.json"))
-        trace = lineage.impact(state) if args.impact else lineage.trace(state, root=root)
+        trace = (lineage.impact(state, attempt=args.attempt) if args.impact else
+                 lineage.trace(state, root=root, attempt=args.attempt))
         if args.against:
             attribution.post_run(trace, *(read_record(path) for path in args.against))
         print(json.dumps(lineage.claims(trace) if args.claims else trace, indent=2, ensure_ascii=False))
@@ -2464,7 +2466,7 @@ def run_command(args, *, return_external_decision=False):
             if attempt is not None and same_json(saved, research_response(state["history"][attempt - 1]["response"])):
                 checkpoint.unlink()
         if args.cmd == "retest":
-            trace = lineage.retest(root, state, fresh=args.all, compact=args.impact)
+            trace = lineage.retest(root, state, fresh=args.all, compact=args.impact, attempt=args.attempt)
             print(json.dumps(lineage.claims(trace) if args.claims else trace, indent=2, ensure_ascii=False))
             return
         result = None

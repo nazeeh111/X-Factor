@@ -39,11 +39,29 @@ class History(unittest.TestCase):
             for i in range(1,1200):
                 self.add("blue",i)
         self.assertEqual(xfactor.attempt_receipt(self.state,1200)["evidence_status"],"current")
+        self.assertEqual(lineage.selection(self.state,1200),list(range(1,1201)))
         (self.root/"red").write_text("a change at the first vertex")
         self.assertEqual(xfactor.attempt_receipt(self.state,1200)["evidence_status"],"stale")
         (self.root/"red").write_text("red")
         self.state["history"][500]["response"]["depends_on"]=[1001]
+        with self.assertRaises(ValueError):
+            lineage.selection(self.state,1200)
         self.assertEqual(xfactor.attempt_receipt(self.state,1200)["evidence_status"],"stale")
+
+    def test_target_rejects_noncertificates_and_deduplicates_a_diamond(self):
+        self.add("red")
+        self.add("blue",1)
+        self.add("blue",1)
+        self.add("blue",3,2)
+        self.assertEqual(lineage.selection(self.state,4),[1,2,3,4])
+        for bad in (True,-1,5,2.0):
+            with self.assertRaises(ValueError):
+                lineage.selection(self.state,bad)
+        self.state["history"][0]["response"]["certificate"]=None
+        with self.assertRaisesRegex(ValueError,"not a certificate"):
+            list(lineage.rows(self.state,attempt=4))
+        with self.assertRaisesRegex(ValueError,"not a certificate"):
+            lineage.selection(self.state,1)
 
     def test_invalid_path_does_not_taint_a_sibling_or_another_ledger(self):
         self.add("red")
