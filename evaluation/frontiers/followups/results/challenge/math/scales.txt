@@ -1,0 +1,45 @@
+02 density 21337/2622050
+02 bootstrap 2583/6583
+02 coefficient 11/1120
+02 theta>=1 13637/1258584
+02 block 2 16697/629292
+02 block 3/2 203791/30206016
+02 block 4/3 793159/141590700
+02 block 9/8 137440133/16109875200
+02 small theta density 347158919/52441000000
+02 small theta error 47311/52441000
+02 small theta endpoint 9361/500000
+02 small theta endpoint 299361/500000
+02 small theta endpoint 152861/500000
+02 small theta endpoint 151861/500000
+02 small theta endpoint 514361/500000
+02 small theta endpoint 367861/500000
+06 AP 7/25
+06 A 209/90300
+06 wide 2 2147/74400
+06 wide 4 107/372
+06 moderate bracket 701/9525
+06 moderate margin 10/381
+06 few skips 1/4 26227/63500
+06 few skips 1/2 144529/127000
+06 few skips 1 68329/127000
+06 last skip 355768467/8251699270
+08 depth 411
+09 width 9
+11 A 6
+11 B 4
+14 harmonic 13889/720720
+14 width 677/17
+14 packing 216933/1600
+14 rounding 167/409600
+14 endpoint 28037/1562500
+14 endpoint 1/500
+19 phi 2 11/12
+19 phi 7 13189/588
+19 phi 100 3397/1200
+19 area small w 206737/400
+19 area large w 11115/4
+19 area first skip 10585/36
+fractional diagrams 4004
+complement grids 450
+explicit families passed

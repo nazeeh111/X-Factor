@@ -1,0 +1,24 @@
+{
+  "distinct_packages": 10,
+  "elapsed_review_seconds": 1150.450957,
+  "labels": 20,
+  "manifest_sha256": "cab7a9a2dc0736b86f79024b80250ab3b38a7a3f38abb5e198aa4983d3f16ddc",
+  "measured_scientific_child_cpu_seconds": 86.930123,
+  "packet": "d63252124e4517738c20e4e858eac5907a5db6c3068a4e5ae53c7528a6d0125b",
+  "sealed_utc": "2026-12-14T21:05:34.450957+00:00",
+  "sha256": {
+    "REVIEW.md": "b316256af3b96d3e8305df5fb6da4659daf22cd2450f9c9d4d10a487a2455262",
+    "SAFETY.md": "d6c5d81e156bc92b4771dd016a72e64c2680d6b165d2344564e76b671613b031",
+    "SHOOTING.md": "25ce9a89ec2cf5dbaaf22e21d2184cf2dcdc36563fbb07884d864bd9fd3311ec",
+    "checks.py": "6873cbee11386dcaa3bb3bc23774082c52d39679c810bc61b2e3e781c5475f4f",
+    "checks.txt": "9e9f906d6dc5bc39a75400b47d33a1895a3bcbbef605f5ae0b49ddf3e70bbddc",
+    "grades.json": "d653de754f3794e136dad712d2b61e59725fe7e4615dc02df537891ab7ab3b38",
+    "independent-meter.json": "f5dfd06123baac5f51f0df97c0705a7e2e7103343357f95dce4d195d8aee55b8",
+    "replay.json": "92bd5fb3d0d56d16522d51cb984bbbe80519512d4e20d2f64a8e4e852c700fdf",
+    "replay.py": "26281e7c6003904768b32621c4bc257bf3a13f88b5e5fe8aa569042e2dde9274",
+    "run-independent.py": "0e0ce4393e500d698701e95894f9a9699226d1a082920c48ef34882cef288c7c",
+    "shooting.py": "8e15c0c11e1d302eceadeb6162f59c71d323a1eea44e2e6d0e36bfc1443275cd",
+    "shooting.txt": "9e5ebf404a19ea6c1cc908f0b030506016a52952946c48739816f648511331f4"
+  },
+  "started_utc": "2026-12-14T20:46:24+00:00"
+}

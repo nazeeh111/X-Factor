@@ -1,0 +1,11 @@
+control 19 26 27 90 L 23 D 15 E -1
+control 14 16 20 66 L 22 D 7 E 35
+through 80 attempted 414071 eligible 199647 depth_ge_4 52219 min_deep 0 gcd_gt_1 28561 c_mod_m_nonzero 189134
+by gap 35061 34713 33909 33296 31753 30915
+through 128 attempted 1839215 eligible 1035439 depth_ge_4 322979 min_deep 0 gcd_gt_1 155359 c_mod_m_nonzero 999111
+by gap 176490 176182 174135 173253 168214 167165
+through 200 attempted 7359491 eligible 4644143 depth_ge_4 1647015 min_deep 0 gcd_gt_1 716782 c_mod_m_nonzero 4531009
+by gap 780647 782048 777142 777607 762791 763908
+through 256 attempted 15720879 eligible 10452726 depth_ge_4 3925662 min_deep 0 gcd_gt_1 1631480 c_mod_m_nonzero 10246284
+by gap 1749364 1754216 1746111 1750340 1722415 1730280
+All comparisons passed.

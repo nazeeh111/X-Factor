@@ -1,0 +1,19 @@
+d 3 paper 22 parameters 800 divides 373 tied 173 equality 2 passed 25
+22 3 inputs 25 primitive 25 cuts 8246 hits 1980 badcuts 6266 shared 0 aligned 111 zeros 39 sumL 66198 sumD 28925 sumE 55835 maxm 44 maxq 14 maxc 578 min 0 9 12 13 18 4 6
+22-relaxed 3 inputs 97 primitive 97 cuts 76547 hits 28667 badcuts 47880 shared 0 aligned 655 zeros 45 sumL 3798151 sumD 863566 sumE 2402188 maxm 185 maxq 25 maxc 4596 min 0 9 12 13 18 4 6
+d 3 paper 13 parameters 800 divides 364 tied 184 equality 0 passed 23
+13-as-filed 3 inputs 184 primitive 184 cuts 289578 hits 130020 badcuts 159558 shared 0 aligned 1600 zeros 85 sumL 37783937 sumD 6670966 sumE 19812423 maxm 366 maxq 31 maxc 11324 min 0 9 12 13 18 4 6
+d 4 paper 22 parameters 73818 divides 24865 tied 9091 equality 10 passed 419
+22 4 inputs 306 primitive 306 cuts 620777 hits 224089 badcuts 396688 shared 0 aligned 3449 zeros 275 sumL 60523791 sumD 8575093 sumE 48933205 maxm 277 maxq 41 maxc 10153 min 0 7 11 12 18 5 6
+22-relaxed 4 inputs 2921 primitive 2921 cuts 38666003 hits 18721337 badcuts 19944666 shared 0 aligned 56323 zeros 2230 sumL 39976777753 sumD 3226830277 sumE 17449819052 maxm 2225 maxq 81 maxc 153475 min 0 7 11 12 18 5 6
+d 4 paper 13 parameters 73818 divides 24694 tied 10088 equality 0 passed 416
+13-as-filed 4 inputs 3965 primitive 3962 cuts 68991231 hits 34388825 badcuts 34602406 shared 0 aligned 84472 zeros 3369 sumL 88458647754 sumD 6754157349 sumE 38300460236 maxm 2215 maxq 85 maxc 169679 min 0 7 11 12 18 5 6
+d 5 paper 22 parameters 1455024 divides 393529 tied 155251 equality 51 passed 3164
+22 5 inputs 1983 primitive 1983 cuts 13120530 hits 4254918 badcuts 8865612 shared 0 aligned 35517 zeros 2731 sumL 3444904772 sumD 335575310 sumE 2340767729 maxm 744 maxq 71 maxc 45230 min 0 8 13 14 21 5 6
+22-relaxed 5 inputs 32301 primitive 32301 cuts 2541956105 hits 1196170944 badcuts 1345785161 shared 0 aligned 1183669 zeros 39015 sumL 12235159246542 sumD 590296800401 sumE 3792391025969 maxm 6333 maxq 167 maxc 924505 min 0 8 13 14 21 5 6
+d 5 paper 13 parameters 1455024 divides 392240 tied 157299 equality 0 passed 3187
+13-as-filed 5 inputs 36523 primitive 36497 cuts 3156886355 hits 1511231309 badcuts 1645655046 shared 0 aligned 1385844 zeros 45265 sumL 17246807528964 sumD 804323249623 sumE 5146854582522 maxm 6565 maxq 167 maxc 933118 min 0 8 13 14 21 5 6
+d 6 paper 22 parameters 13948380 divides 2678973 tied 1091252 equality 52 passed 11416
+22 6 inputs 5745 primitive 5745 cuts 113452211 hits 47435841 badcuts 66016370 shared 3384118 aligned 176034 zeros 3783 sumL 123984511875 sumD 6743420221 sumE 98656329434 maxm 1721 maxq 109 maxc 156354 min 0 9 15 16 24 5 6
+22-relaxed 6 inputs 119185 primitive 119185 cuts 30532362158 hits 14735309343 badcuts 15797052815 shared 362240520 aligned 6706978 zeros 163738 sumL 528109628841018 sumD 14865532754613 sumE 253688372633863 maxm 14935 maxq 265 maxc 3957562 min 0 9 15 16 24 5 6
+per-triple SHA256 8296aaeabc156542b4f354f7c7f95fafcdd9871345efddd09efbb2686fc1ec44

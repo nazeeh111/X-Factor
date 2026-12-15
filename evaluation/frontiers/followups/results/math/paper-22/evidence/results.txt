@@ -1,0 +1,38 @@
+d=3 parameters=800 integral=373 tied=173 passed=25 distinct=25 invalid=0 primitive=25 empty=0 cases=1980 common_factor=0 c_mod_m_nonzero=1869 max_m=44 max_q=14 max_c=578 min=0 zeros=39 min_above_400=97 example=44,47,48,402
+d=4 parameters=73818 integral=24865 tied=9091 passed=419 distinct=306 invalid=0 primitive=306 empty=0 cases=224089 common_factor=0 c_mod_m_nonzero=220640 max_m=277 max_q=41 max_c=10153 min=0 zeros=275 min_above_400=0 example=101,105,106,404
+d=5 parameters=1455024 integral=393529 tied=155251 passed=3164 distinct=1983 invalid=0 primitive=1983 empty=0 cases=4254918 common_factor=0 c_mod_m_nonzero=4219401 max_m=744 max_q=71 max_c=45230 min=0 zeros=2731 min_above_400=0 example=58,63,66,406
+d=6 parameters=13948380 integral=2678973 tied=1091252 passed=11416 distinct=5745 invalid=0 primitive=5745 empty=0 cases=47435841 common_factor=3384118 c_mod_m_nonzero=47259807 max_m=1721 max_q=109 max_c=156354 min=0 zeros=3783 min_above_400=0 example=67,73,74,402
+
+d=3 replayed=25
+d=4 replayed=306
+d=5 replayed=1983
+d=6 replayed=5745
+
+Tables equal, 8059 triples and 51916828 total admissible tuples.
+SHA-256 of either output table  8296aaeabc156542b4f354f7c7f95fafcdd9871345efddd09efbb2686fc1ec44
+
+d=3 retained=173 passed=97 distinct=97 invalid=0 primitive=97 domain=84562 cases=28667 detailed=647
+d=4 retained=9091 passed=3450 distinct=2921 invalid=0 primitive=2921 domain=40203535 cases=18721337 detailed=8255
+d=5 retained=155251 passed=41819 distinct=32301 invalid=0 primitive=32301 domain=2596138646 cases=1196170944 detailed=28823
+d=6 retained=1091252 passed=177540 distinct=119185 invalid=0 primitive=119185 domain=30948837697 cases=14735309343 detailed=29370
+
+Gap seven (19, 26, 27, 90) L D q E (23, 15, 5, -1)
+Outside the stated prior inequalities (91, 97, 136, 454) L D q E (29, 17, 5, 3)
+Equality (67, 73, 74, 402) L D q E (56, 28, 6, 0)
+Equality (58, 63, 66, 406) L D q E (84, 36, 7, 0)
+Equality (101, 105, 106, 404) L D q E (20, 15, 4, 0)
+d 1 count 35061 common 0 nonmultiple 33222 q range 2 8 first conductor 8 missing later []
+d 2 count 34713 common 7939 nonmultiple 32867 q range 2 20 first conductor 10 missing later []
+d 3 count 33909 common 2968 nonmultiple 32152 q range 2 14 first conductor 11 missing later []
+d 4 count 33296 common 7677 nonmultiple 31491 q range 2 14 first conductor 13 missing later []
+d 5 count 31753 common 747 nonmultiple 30162 q range 2 10 first conductor 12 missing later [13, 14]
+d 6 count 30915 common 9230 nonmultiple 29240 q range 2 20 first conductor 14 missing later []
+All valid small tuples 199647
+
+Negative control (19, 26, 27, 90) rho 5 A 3 positive B 0 P 3 N 6 late total 3 ties [[(4, 1, 2), (4, 2, 1), (4, 3, 0)], [(4, 3, 0), (4, 2, 1), (4, 1, 2)]]
+d 1 checked 35061 excess units 0 with forced collision 0 with late label 0
+d 2 checked 34713 excess units 566 with forced collision 0 with late label 5475
+d 3 checked 33909 excess units 1762 with forced collision 19 with late label 9252
+d 4 checked 33296 excess units 3130 with forced collision 45 with late label 12143
+d 5 checked 31753 excess units 5224 with forced collision 101 with late label 13677
+d 6 checked 30915 excess units 6356 with forced collision 104 with late label 15324

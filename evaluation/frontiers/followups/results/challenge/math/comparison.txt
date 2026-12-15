@@ -1,0 +1,25 @@
+Manifest matches 113 files. Missing reports [1, 5, 12, 15]
+Sources 46 distinct 44
+11 finite hits 3207821304
+23 finite hits 3207821304
+09 finite hits 4374731210
+08,10 all five short ranges and 08 all four long ranges matched
+6 row comparisons 253 totals for cells, negative, residual, raw, eligible [771241180, 427799265, 314426, 47398292, 14483133]
+20 row comparisons 251 totals for cells, negative, residual, raw, eligible [771241140, 427799256, 314417, 47395470, 14481552]
+17 cumulative rows 228 final [229, 336173180, 1299443, 4625178, 411952155, 12930002, 241505004, 157517149, 1304, 57646, 33438, 920537, 3618522, 13969817, 31702275, 107272560]
+19 residual cells matched as multisets 2570
+14 by-depth matches 124 totals 4254138 8908092 2034977 sums [608039953, 91999044, 416985662]
+19 by-depth matches 195 totals 20467817 5697140 1456574 sums [1577372322, 140372613, 1306379749]
+21 q=4..15 eligible 2081810
+04 q=40..100 cells with no residual integer checks 1360488
+13 reported restricted totals matched. 22 all main and relaxed totals and per-triple digest matched.
+07 all five search rows incl. minima and raw 16 counts matched
+17 all six independent census rows matched
+through 80 raw 414071 eligible 199647
+through 120 raw 1502011 eligible 830426
+through 128 raw 1839215 eligible 1035439
+through 200 raw 7359491 eligible 4644143
+through 256 raw 15720879 eligible 10452726
+through 80, reflected misses, present top and D=m 6521 29425 798
+Distinct reported witnesses checked 67
+All requested comparisons succeeded.

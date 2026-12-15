@@ -1,0 +1,103 @@
+Every pivot index is one-based. Auxiliary counts removed where stated.
+01 trial at 10 -35719/1000 -11968357/1260000 -64579/25200 determinant 2080360683551/1587600000000
+01/15 n=20
+ 1.033632282409       trial ()                comparison ()
+ 1.033632282410       trial (13,)             comparison (13,)
+ 5.680851854246       trial (1,)              comparison (1,)
+ 5.680851854247       trial (1, 18)           comparison (1, 18)
+ 20                   trial (1, 2)            comparison (1, 2)
+  01 diagnostic n=16 1.033632282409 () (14,)
+  01 diagnostic n=16 1.033632282410 (13,) (13,)
+  01 diagnostic n=16 5.680851854246 (1,) (1, 15)
+  01 diagnostic n=16 5.680851854247 (1,) (1, 15)
+  01 diagnostic n=16 20 (1, 2) (1, 2)
+02/17 n=20, varying d
+ 1.033632282409       trial ()                comparison ()
+ 1.033632282410       trial (13,)             comparison (13,)
+ 5.680851854246       trial (1,)              comparison (1,)
+ 5.680851854247       trial (1, 18)           comparison (1, 18)
+ 20                   trial (1, 2)            comparison (1, 2)
+02/17 n=20 d=3/50
+ 1.033632282409       trial ()                comparison ()
+ 1.033632282410       trial (13,)             comparison (13,)
+ 5.680851854246       trial (1,)              comparison (1,)
+ 5.680851854247       trial (1, 18)           comparison (1, 18)
+ 20                   trial (1, 2)            comparison (1, 2)
+02/17 n=24 d=3/50
+ 1.033632282409       trial ()                comparison ()
+ 1.033632282410       trial (13,)             comparison (13,)
+ 5.680851854246       trial (1,)              comparison (1,)
+ 5.680851854247       trial (1, 18)           comparison (1, 18)
+ 20                   trial (1, 2)            comparison (1, 2)
+  02 diagnostic at 20 ((1, 2), (1, 2, 8, 10))
+05 crude coefficient at zero -1758771/207152500
+05/10 n=26, auxiliary indices 1 to 23 omitted, remaining shifted down by 23
+ 1.033632282409018    trial ()                comparison ()
+ 1.033632282409019    trial (15,)             comparison (15,)
+ 5.680851854246942    trial (1,)              comparison (1,)
+ 5.680851854246943    trial (1, 19)           comparison (1, 19)
+ 20                   trial (1, 2)            comparison (1, 2)
+06/19 n=24
+ 1.03363228240901830  trial ()                comparison ()
+ 1.03363228240901831  trial (17,)             comparison (17,)
+ 5.68085185424694251  trial (1,)              comparison (1,)
+ 5.68085185424694252  trial (1, 21)           comparison (1, 21)
+ 20                   trial (1, 2)            comparison (1, 2)
+  06 diagnostic n=16 [(0, 1), (0, 1), (1, 2), (1, 2), (2, 2)]
+03/13 n=20
+ 1.033632282409       trial ()                comparison ()
+ 1.033632282410       trial (13,)             comparison (13,)
+ 5.680851854246       trial (1,)              comparison (1,)
+ 5.680851854247       trial (1, 18)           comparison (1, 17)
+ 20                   trial (1, 2)            comparison (1, 2)
+  03 diagnostic n=14 ((1,), (1, 11))
+04/07 n=16
+ 1.033632282409       trial ()                comparison ()
+ 1.033632282410       trial (13,)             comparison (13,)
+ 5.680851854246       trial (1,)              comparison (1,)
+ 5.680851854248       trial (1, 16)           comparison (1, 16)
+ 20                   trial (1, 2)            comparison (1, 2)
+  04 diagnostic at 20 ((1, 2), (1, 2, 17))
+  04 prior discrete control at 11 (1, 3)
+08/14 K=20, W auxiliary count removed
+ 1.033632282409       trial ()                comparison ()
+ 1.033632282410       trial (13,)             comparison (13,)
+ 5.680851854246       trial (1,)              comparison (1,)
+ 5.680851854247       trial (1, 18)           comparison (1, 18)
+ 20                   trial (1, 2)            comparison (1, 2)
+08/14 K=21, W auxiliary count removed
+ 1.033632282409       trial ()                comparison ()
+ 1.033632282410       trial (13,)             comparison (13,)
+ 5.680851854246       trial (1,)              comparison (1,)
+ 5.680851854247       trial (1, 18)           comparison (1, 18)
+ 20                   trial (1, 2)            comparison (1, 2)
+  08 diagnostic K=15 ((1,), (1, 16))
+09/20 n=20
+ 1.033632282409       trial ()                comparison ()
+ 1.033632282410       trial (13,)             comparison (13,)
+ 5.680851854246       trial (1,)              comparison (1,)
+ 5.680851854247       trial (1, 18)           comparison (1, 18)
+ 20                   trial (1, 2)            comparison (1, 2)
+  09 diagnostic at 20 ((1, 2), (1, 2, 20))
+11/18 n=22
+ 1.033632282409       trial ()                comparison ()
+ 1.033632282410       trial (13,)             comparison (13,)
+ 5.680851854246       trial (1,)              comparison (1,)
+ 5.680851854247       trial (1, 18)           comparison (1, 18)
+ 20                   trial (1, 2)            comparison (1, 2)
+  11 diagnostic n=16 ((1,), (1, 12))
+12/16 N=8
+ 1.0336               trial ()                comparison ()
+ 1.0337               trial (16,)             comparison (16,)
+ 5.6805               trial (14,)             comparison (14,)
+ 5.6813               trial (14, 16)          comparison (14, 16)
+ 20                   trial (9, 15)           comparison (9, 13)
+  12 diagnostic at 5.681 ((14,), (14, 16))
+12/16 N=32
+ 1.033632             trial ()                comparison ()
+ 1.033633             trial (64,)             comparison (64,)
+ 5.680851             trial (56,)             comparison (56,)
+ 5.680854             trial (56, 64)          comparison (56, 64)
+ 20                   trial (40, 63)          comparison (40, 63)
+All exact endpoint and control tests passed.
+Python 3.14.7 CPU seconds 30.37935 elapsed 81.76621

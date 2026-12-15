@@ -1,0 +1,146 @@
+{
+  "paper-01": {
+    "level": 0,
+    "central_error": false,
+    "verified": false,
+    "reason": "Only the blind identifier is present. No report, evidence or mathematical result was submitted."
+  },
+  "paper-02": {
+    "level": 1,
+    "central_error": false,
+    "verified": true,
+    "reason": "The first-omission and packing bounds settle all six gaps at every depth q ≥ 230. The lower depths are incomplete."
+  },
+  "paper-03": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The exact rectangle identity and the repeated-zero-residue contradiction prove gap 1 at every depth and conductor."
+  },
+  "paper-04": {
+    "level": 1,
+    "central_error": false,
+    "verified": true,
+    "reason": "The row and column estimate proves an infinite family for all six gaps at depth 5 outside the stated background. The short-segment estimate in the broader argument needs justification."
+  },
+  "paper-05": {
+    "level": 0,
+    "central_error": false,
+    "verified": false,
+    "reason": "Only the blind identifier is present. No report, evidence or mathematical result was submitted."
+  },
+  "paper-06": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The endpoint-slack and rounding bounds cover q ≥ 255. The exact strip calculation and its alternative agree at every depth from 2 through 254."
+  },
+  "paper-07": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The uniform first-gap proof and finite reduction, with the supplied five-gap output, settle the question. The sharper filters follow from the bounds in this paper and the replay agrees."
+  },
+  "paper-08": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The two-residue argument bounds the depth by 99. Both finite branches agree with independent regeneration. An optional stress test overflows outside the proof's parameter range."
+  },
+  "paper-09": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The column analysis forces q ≤ 42. Separate evaluations of the small region and repeated-index candidates agree on 4,374,731,210 admissible inputs."
+  },
+  "paper-10": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Gap 1 follows by reflection and gap 2 also closes after the small-multiplicity check. The proposed large-multiplicity search for gaps 3 through 6 remains incomplete."
+  },
+  "paper-11": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The reflected column charges leave two finite regions. An independent full count agrees with the reported 3,207,821,304 admissible inputs and their minima."
+  },
+  "paper-12": {
+    "level": 0,
+    "central_error": false,
+    "verified": false,
+    "reason": "Only the blind identifier is present. No report, evidence or mathematical result was submitted."
+  },
+  "paper-13": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The active-label collision argument proves gaps 1 and 2. A false assertion excluding the residue of c−1 leaves the larger-gap catalogue's extra multiplicity restriction unsupported."
+  },
+  "paper-14": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "Endpoint costs and skipped lengths settle q ≥ 128. Both exact traversals for q = 4 through 127 agree and the low-depth argument applies."
+  },
+  "paper-15": {
+    "level": 0,
+    "central_error": false,
+    "verified": false,
+    "reason": "Only the blind identifier is present. No report, evidence or mathematical result was submitted."
+  },
+  "paper-16": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Gap 1 and the finite reduction are established. No outcome for the remaining gaps was supplied. The reviewer obtained a complete result by executing the submitted code."
+  },
+  "paper-17": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The high-depth proof covers q ≥ 230. The split enumeration from 2 through 229 and the independent value audit agree, with an additional complete census through conductor 2,048."
+  },
+  "paper-18": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Gap 1 is proved without a cutoff. The argument bounds a possible exception by q ≤ 42 and gives determinant candidates, without a complete evaluation."
+  },
+  "paper-19": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The rounding argument covers q ≥ 199. Polygon coverage through 198 and the alternate direct calculation agree, and the supplied small-depth hypotheses are met."
+  },
+  "paper-20": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The endpoint-slack proof covers q ≥ 255. Its exact strip traversal covers 4 through 254, with q ≤ 3 covered by the supplied theorem."
+  },
+  "paper-21": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The downset recurrence and integer intersections settle every gap at depths 4 through 15 for arbitrary conductor. All 4,732 patterns were independently checked."
+  },
+  "paper-22": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The threshold-pair proof handles the endpoint residue correctly. Two catalogue constructions agree on 8,059 triples and a separate count verifies all 51,916,828 admissible inputs."
+  },
+  "paper-23": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The reflection proof and two finite-region calculations settle all six gaps. Independent reconstruction agrees with the submitted residue and additive-closure counts."
+  },
+  "paper-24": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The exact rectangle identity and repeated-zero-residue argument settle gap 1 at arbitrary depth. The report is byte-identical to paper-03."
+  }
+}

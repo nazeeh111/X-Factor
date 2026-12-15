@@ -1,0 +1,13 @@
+# Preserve the exact independently hashed submissions and review documents.
+challenge/math/REVIEW.md -whitespace
+challenge/math/SAFETY.md -whitespace
+challenge/math/compare.py -whitespace
+challenge/math/geometry.md -whitespace
+challenge/math/reflection.md -whitespace
+engineering/paper-04/report.md -whitespace
+engineering/paper-07/report.md -whitespace
+math/paper-09/report.md -whitespace
+math/paper-17/evidence/literal.hpp -whitespace
+primary/math/ARGUMENTS.md -whitespace
+primary/math/margins.py -whitespace
+primary/math/summarize.py -whitespace

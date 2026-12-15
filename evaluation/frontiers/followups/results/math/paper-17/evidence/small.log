@@ -1,0 +1,15 @@
+Through c=80 tested 414071 valid 199647 nonprimitive 115486 wrong_conductor 98938
+By gap 35061 34713 33909 33296 31753 30915
+Attainable conductors 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80
+Gap 1 below 8
+Gap 2 below 10
+Gap 3 below 12 11
+Gap 4 below 14 13
+Gap 5 below 16 12 15
+Gap 6 below 18 14 15 16 17
+Control 19 26 27 90 valid 1 L 23 D 15 E -1
+Control 7 11 12 18 valid 1 L 5 D 6 E 0
+Control 200 206 414 1798 valid 1 L 92 D 26 E 44
+Control 4 8 9 12 valid 0 L -1 D -1 E 0
+Control 5 7 12 14 valid 0 L -1 D -1 E 0
+Control 7 11 12 22 valid 0 L -1 D -1 E 0

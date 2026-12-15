@@ -1,0 +1,122 @@
+{
+  "paper-01": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The fixed-mean eigenvalue bound and the exact multiple of the residual vector give a verified 1e-12 bracket. The integer crossing also holds.",
+    "verified": true
+  },
+  "paper-02": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The positive radical slack and a direct fit of the specified vector resolve both signs at width 1e-18. Reversing the vector misses.",
+    "verified": true
+  },
+  "paper-03": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The conditional old-row bound and an admissible decimal witness give a 1e-14 bracket. Convex contact supports a unique positive optimum.",
+    "verified": true
+  },
+  "paper-04": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The norm ceiling and exact joint fit establish a 1e-12 bracket. The derivative bounds support positive optimal components.",
+    "verified": true
+  },
+  "paper-05": {
+    "central_error": false,
+    "level": 3,
+    "reason": "Bounding just the mixed term and fitting the six-decimal witness certify a gap below 1e-11. Four-decimal rounding fails as reported.",
+    "verified": true
+  },
+  "paper-06": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The common-mean norm ceiling and the exact four-component witness certify a 1e-11 bracket with strict tail margins.",
+    "verified": true
+  },
+  "paper-07": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The norm ceiling and exact joint fit establish a 1e-12 bracket. The derivative bounds support positive optimal components.",
+    "verified": true
+  },
+  "paper-08": {
+    "central_error": false,
+    "level": 3,
+    "reason": "Both radical sign conditions and the witness score separation hold at width 1e-12. Positivity of the optimal direction survives the challenge.",
+    "verified": true
+  },
+  "paper-09": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The exact trial norm, critical increment and full fit support a 1e-20 bracket even at the extremely small tail margins.",
+    "verified": true
+  },
+  "paper-10": {
+    "central_error": false,
+    "level": 3,
+    "reason": "Both radical sign conditions and the witness score separation hold at width 1e-12. Positivity of the optimal direction survives the challenge.",
+    "verified": true
+  },
+  "paper-11": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The fixed-mean eigenvalue bound and the exact multiple of the residual vector give a verified 1e-12 bracket. The integer crossing also holds.",
+    "verified": true
+  },
+  "paper-12": {
+    "central_error": false,
+    "level": 3,
+    "reason": "Bounding just the mixed term and fitting the six-decimal witness certify a gap below 1e-11. Four-decimal rounding fails as reported.",
+    "verified": true
+  },
+  "paper-13": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The all-direction ceiling and direct fit give a 1e-12 bracket. The separate tail guarantee above 0.053 through radius 0.5 holds.",
+    "verified": true
+  },
+  "paper-14": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The exact trial norm, critical increment and full fit support a 1e-20 bracket even at the extremely small tail margins.",
+    "verified": true
+  },
+  "paper-15": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The common-mean norm ceiling and the exact four-component witness certify a 1e-11 bracket with strict tail margins.",
+    "verified": true
+  },
+  "paper-16": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The all-direction ceiling and direct fit give a 1e-12 bracket. The separate tail guarantee above 0.053 through radius 0.5 holds.",
+    "verified": true
+  },
+  "paper-17": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The conditional old-row bound and an admissible decimal witness give a 1e-14 bracket. Convex contact supports a unique positive optimum.",
+    "verified": true
+  },
+  "paper-18": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The conditional row bound and exact witness establish a 1e-15 bracket. The simpler exclusion through 0.50721 also passes.",
+    "verified": true
+  },
+  "paper-19": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The conditional row bound and exact witness establish a 1e-15 bracket. The simpler exclusion through 0.50721 also passes.",
+    "verified": true
+  },
+  "paper-20": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The positive radical slack and a direct fit of the specified vector resolve both signs at width 1e-18. Reversing the vector misses.",
+    "verified": true
+  }
+}

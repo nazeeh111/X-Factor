@@ -1,0 +1,122 @@
+{
+  "paper-01": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The n=20 bending projection and five exact couplings certify two simple crossings in the stated 10^-12 brackets and exclude 20. The upward-shift typo only overestimates the coefficient."
+  },
+  "paper-02": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The n=20 comparison gives identical strict and inclusive counts at all five speeds, with two simple 10^-12 enclosures. The uniform 3/50 allowance works too."
+  },
+  "paper-03": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The three weighted projections leave a positive global tail bound. Different last pivot positions still give equal counts and two simple 10^-12 enclosures through 20."
+  },
+  "paper-04": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The projected square controls all omitted curvatures and certifies two simple crossings at widths 10^-12 and 2*10^-12. The upward-shift typo leaves the bound valid."
+  },
+  "paper-05": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "Removing the 23 negative auxiliary directions from the 54-dimensional comparison gives two simple 10^-15 enclosures and excludes all other speeds through 20."
+  },
+  "paper-06": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The n=24 tail coefficient and mixed-term signs close all five counts, yielding two simple 10^-17 enclosures and no endpoint equality."
+  },
+  "paper-07": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The projected square controls all omitted curvatures and certifies two simple crossings at widths 10^-12 and 2*10^-12. The upward-shift typo leaves the bound valid."
+  },
+  "paper-08": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The 20-mode positive projection and 25-mode trial bound both confirm two simple 10^-12 enclosures and exclude 20. The K=21 variant also closes."
+  },
+  "paper-09": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The quadratic reciprocal-weight majorant controls all five coupled tail modes. The certified count through 20 is two, both simple in the stated 10^-12 intervals."
+  },
+  "paper-10": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "Removing the 23 negative auxiliary directions from the 54-dimensional comparison gives two simple 10^-15 enclosures and excludes all other speeds through 20."
+  },
+  "paper-11": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The five-mode interaction bound and n=22 positive tail remainder yield two simple 10^-12 enclosures and exclude 20. The upward-shift typo is conservative."
+  },
+  "paper-12": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "Both Hermite meshes certify two simple crossings with no endpoint equality. The 32-element residual calculation gives widths 10^-6 and 3*10^-6. The earlier sign error was retracted."
+  },
+  "paper-13": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The three weighted projections leave a positive global tail bound. Different last pivot positions still give equal counts and two simple 10^-12 enclosures through 20."
+  },
+  "paper-14": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The 20-mode positive projection and 25-mode trial bound both confirm two simple 10^-12 enclosures and exclude 20. The K=21 variant also closes."
+  },
+  "paper-15": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The n=20 bending projection and five exact couplings certify two simple crossings in the stated 10^-12 brackets and exclude 20. The upward-shift typo only overestimates the coefficient."
+  },
+  "paper-16": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "Both Hermite meshes certify two simple crossings with no endpoint equality. The 32-element residual calculation gives widths 10^-6 and 3*10^-6. The earlier sign error was retracted."
+  },
+  "paper-17": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The n=20 comparison gives identical strict and inclusive counts at all five speeds, with two simple 10^-12 enclosures. The uniform 3/50 allowance works too."
+  },
+  "paper-18": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The five-mode interaction bound and n=22 positive tail remainder yield two simple 10^-12 enclosures and exclude 20. The upward-shift typo is conservative."
+  },
+  "paper-19": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The n=24 tail coefficient and mixed-term signs close all five counts, yielding two simple 10^-17 enclosures and no endpoint equality."
+  },
+  "paper-20": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The quadratic reciprocal-weight majorant controls all five coupled tail modes. The certified count through 20 is two, both simple in the stated 10^-12 intervals."
+  }
+}

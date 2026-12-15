@@ -1,0 +1,4 @@
+3 raw 89508 probes 14 bad 0 good 14 maxq 14 maxm 140 maxc 1722 min 19
+4 raw 2213101 probes 145174 bad 9543 good 135631 maxq 99 maxm 24071 maxc 2378402 min 16
+5 raw 10277717 probes 3274183 bad 288484 good 2985699 maxq 99 maxm 33885 maxc 3354191 min 14
+6 raw 29764194 probes 14778819 bad 1875171 good 12903648 maxq 99 maxm 40679 maxc 4026712 min 18
