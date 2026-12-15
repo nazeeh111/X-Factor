@@ -591,7 +591,24 @@ def related_findings(peers, objective, supplementary=None, attempt_receipt=None,
     return leads
 
 
-def current_records(peers, receipt, required=None):
+def preview(lead, claim):
+    evidence = lead["evidence"]
+    row = dict(attempt=lead["attempt"], kind=lead.get("kind", evidence["historical_status"]),
+               text=claim[:observations.PREVIEW_CHARS])
+    if len(row["text"]) < len(claim):
+        row["preview"] = True
+    if "recheck" in lead:
+        row["recheck"] = lead["recheck"]
+    row.update((k, v) for k, v in evidence.items() if k.startswith(("assumptions", "recorded_detail")))
+    return row
+
+
+def reference(lead, record):
+    key = json.dumps([lead, record], sort_keys=True, allow_nan=False, separators=(",", ":"))
+    return hashlib.sha256(key.encode()).hexdigest()[:16]
+
+
+def current_records(peers, receipt, required=None, *, terms=None, pick=None):
     """Only active, locally registered certificates. Rebuild on every read."""
     for path, peer in peers:
         if peer.get("_external_knowledge"):
@@ -620,6 +637,23 @@ def current_records(peers, receipt, required=None):
                 # Matching can remove a row, but only a fresh receipt can admit it.
                 if required and not contains_words(lead, required):
                     continue
+                row = None
+                score = 1
+                if pick is not None:
+                    # Compute the reference this record would have if still current.
+                    # A match only merits checking the actual evidence below.
+                    if kind or recheck is not None:
+                        lead["request_id"] = response["request_id"]
+                    possible = observations.receipt_fields(peer["objective"], number, response, "current",
+                                                           scientific(check), recheck)
+                    if reference(lead, possible) not in pick:
+                        continue
+                else:
+                    row = preview(lead, claim)
+                    if terms is not None:
+                        score = priority(terms, lead["objective"], row)
+                        if not score:
+                            continue
                 try:
                     current = receipt(peer, number)
                 except (ValueError, OSError, RecursionError):
@@ -631,9 +665,7 @@ def current_records(peers, receipt, required=None):
                     lead["request_id"] = current["request_id"]
                 # A choice from an old listing cannot silently refer to a different
                 # certificate, input digest, premise or assessment on a later read.
-                key = json.dumps([lead, current], sort_keys=True, allow_nan=False, separators=(",", ":"))
-                ref = hashlib.sha256(key.encode()).hexdigest()[:16]
-                yield ref, lead, claim
+                yield reference(lead, current), lead, row, score
         except (KeyError, TypeError, AttributeError, ValueError, RecursionError):
             continue
 
@@ -675,33 +707,24 @@ def browse(peers, receipt, *, query="", page=1, pick=None, literal=False):
         raise ValueError("Use a positive page number or select one to three different references")
     if query and not query.strip():
         raise ValueError("Specify a search question or omit it to browse all findings")
+    terms = required = None
     if literal:
         required = set(WORD.findall(query.casefold()))
         if not required or pick is not None:
             raise ValueError("Use --find with one or more words")
-    else:
+    elif query:
         terms = focus_terms(query)
     limit = observations.CATALOG_ENTRIES if query else 24
     first = (page - 1) * limit
     matches, selected = [], {}
-    for ref, lead, claim in current_records(peers, receipt, required if literal else None):
+    for ref, lead, row, score in current_records(peers, receipt, required, terms=terms, pick=pick):
         if pick is not None:
             if ref in pick:
                 if ref in selected:
                     raise ValueError("Ambiguous reference, refresh the listing")
                 selected[ref] = lead
             continue
-        evidence = lead["evidence"]
-        row = dict(ref=ref, attempt=lead["attempt"], kind=lead.get("kind", evidence["historical_status"]),
-                   text=claim[:observations.PREVIEW_CHARS])
-        if len(row["text"]) < len(claim):
-            row["preview"] = True
-        if "recheck" in lead:
-            row["recheck"] = lead["recheck"]
-        row.update((k, v) for k, v in evidence.items() if k.startswith(("assumptions", "recorded_detail")))
-        score = priority(terms, lead["objective"], row) if query and not literal else 1
-        if score:
-            matches.append((score, lead["record"], lead["objective"], row))
+        matches.append((score, lead["record"], lead["objective"], dict(ref=ref, **row)))
     if pick is not None:
         if len(selected) != len(pick):
             raise ValueError("Reference unavailable or changed. Refresh with --browse.")

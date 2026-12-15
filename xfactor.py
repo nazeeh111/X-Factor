@@ -960,10 +960,8 @@ def attempt_receipt(state, attempt, snapshots=None):
         else:
             status = "unregistered"
             effective = {"status": "unresolved", "detail": "The recorded digests do not cover the selected verifier’s registered inputs."}
-    result = dict(objective=state["objective"], attempt=attempt, request_id=response["request_id"],
-                  certificate=response["certificate"], evidence_status=status, effective_check=research_check(effective))
-    if locator and "recheck" in locator:
-        result["recheck"] = locator["recheck"]
+    result = observations.receipt_fields(state["objective"], attempt, response, status, research_check(effective),
+                                         locator.get("recheck") if locator else None)
     if user_context.affects(state, attempt):
         result["later_researcher_context"] = True
     if status == "unregistered":

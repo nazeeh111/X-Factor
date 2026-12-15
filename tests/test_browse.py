@@ -108,6 +108,46 @@ class Browse(unittest.TestCase):
         self.assertEqual(search()["matches"], 0)
         self.assertEqual(calls, [1, 1])
 
+    def test_irrelevant_records_do_not_trigger_checks_and_match_is_never_sufficient(self):
+        self.save()
+        calls = []
+        def observe(peer, number):
+            calls.append(number)
+            return xfactor.attempt_receipt(peer, number)
+
+        def read(**options):
+            return findings.browse(xfactor.peer_records(self.reader, self.state, local_only=True),
+                                   observe, **options)
+
+        first = read(query="Cold")["runs"][0]["findings"][0]
+        self.assertEqual(calls, [1])
+        self.assertEqual(read(pick=[first["ref"]])[0]["attempt"], 1)
+        self.assertEqual(calls, [1, 1])
+        self.data.write_text("recalibrated")
+        with self.assertRaises(ValueError):
+            read(pick=[first["ref"]])
+        self.assertEqual(calls, [1, 1, 1])
+        with self.assertRaises(ValueError):
+            read(pick=["does-not-match"])
+        self.assertEqual(calls, [1, 1, 1])
+
+    def test_reordered_proof_or_withdrawal_cannot_substitute_for_current_match(self):
+        self.save()
+        self.peer["rechecks"] = [dict(attempt=i, revision=0, check=row["check"])
+                                 for i,row in enumerate(self.history,1)]
+        self.save()
+        a,b = self.browse()["runs"][0]["findings"]
+        steps = self.browse(pick=[b["ref"],a["ref"]])
+        self.assertEqual([(s["attempt"],s["recheck"]) for s in steps], [(2,2),(1,1)])
+        self.history[1]["response"]["certificate"] = {"method":"different"}
+        self.save()
+        with self.assertRaises(ValueError):
+            self.browse(pick=[a["ref"],b["ref"]])
+        self.peer["rechecks"].reverse()
+        self.save()
+        with self.assertRaises(ValueError):
+            self.browse(pick=[a["ref"]])
+
     def test_find_is_paged_and_obeys_memory_settings(self):
         for i in range(9):
             self.add(f"Repeated result {i}.")
