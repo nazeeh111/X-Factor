@@ -2288,11 +2288,13 @@ def main(argv=None, *, return_external_decision=False):
     for name in ["next", "submit", "drive", "cancel", "progress", "trace", "recall", "retest", "context", "status", "extend", "report", "equip", "recheck", "check-claim"]:
         p = sub.add_parser(name)
         p.add_argument("run", type=existing_run)
-        if name == "trace":
+        if name in ("trace", "retest"):
             view = p.add_mutually_exclusive_group()
+            view.add_argument("--claims", action="store_true", help="Show current claims with their premises and sources")
+            view.add_argument("--impact", action="store_true", help="List changed inputs and affected premises")
+        if name == "trace":
             view.add_argument("--against", type=Path, metavar="FILE",
                               help="Compare current evidence with a separate post-run source assessment")
-            view.add_argument("--impact", action="store_true", help="List changed inputs and affected premises")
         if name == "recall":
             p.add_argument("query", nargs="?", default="", help="Look for historical leads within this run's grants")
             mode = p.add_mutually_exclusive_group()
@@ -2302,7 +2304,6 @@ def main(argv=None, *, return_external_decision=False):
             p.add_argument("--page", type=int, help="Page of local findings to browse")
         if name == "retest":
             p.add_argument("--all", action="store_true", help="Also rerun unchanged registered certificates")
-            p.add_argument("--impact", action="store_true", help="Summarize retests and remaining issues")
         if name == "report":
             output = p.add_mutually_exclusive_group()
             output.add_argument("--save-note", type=Path, metavar="PROJECT", help="Save the checked handoff in the project's chosen vault")
@@ -2389,7 +2390,7 @@ def run_command(args, *, return_external_decision=False):
         trace = lineage.impact(state) if args.impact else lineage.trace(state, root=root)
         if args.against:
             attribution.post_run(trace, read_record(args.against))
-        print(json.dumps(trace, indent=2, ensure_ascii=False))
+        print(json.dumps(lineage.claims(trace) if args.claims else trace, indent=2, ensure_ascii=False))
         return
     if args.cmd == "progress":
         print(json.dumps(progress_snapshot(root), indent=2, ensure_ascii=False))
@@ -2444,7 +2445,8 @@ def run_command(args, *, return_external_decision=False):
             if attempt is not None and same_json(saved, research_response(state["history"][attempt - 1]["response"])):
                 checkpoint.unlink()
         if args.cmd == "retest":
-            print(json.dumps(lineage.retest(root, state, fresh=args.all, compact=args.impact), indent=2, ensure_ascii=False))
+            trace = lineage.retest(root, state, fresh=args.all, compact=args.impact)
+            print(json.dumps(lineage.claims(trace) if args.claims else trace, indent=2, ensure_ascii=False))
             return
         result = None
         drive_due = True

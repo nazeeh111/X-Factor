@@ -486,6 +486,8 @@ jobs:
           python3 -IBS evaluation/repair/report.py
           python3 -IBS evaluation/repair/frozen.py
           python3 -IBS evaluation/repair/audit.py
+          python3 -IBS evaluation/repair/readback.py --check
+          python3 -IBS evaluation/repair/readback.py --native
       - name: Check implication, cost and correction controls
         run: |
           python3 -B -S evaluation/discovery-and-transfer/discovery/credit.py

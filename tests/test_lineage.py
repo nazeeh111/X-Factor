@@ -71,6 +71,44 @@ class Lineage(unittest.TestCase):
         self.assertEqual(self.calls.read_text().split(), list("abcd"))
         self.original = json.loads(self.path.read_text())["history"]
 
+    def test_read_current_statements_and_scope_without_receipts(self):
+        self.branch()
+        original = (self.path.read_bytes(), self.calls.read_bytes())
+        full = self.call(CLI, "--trace", self.run)["findings"]
+        brief = self.call(CLI, "--trace", self.run, "--claims")
+        self.assertEqual(brief["counts"], {"current": 4})
+        receipts = {"request_id", "claim_sha256", "certificate_sha256", "dependency_sha256", "evidence_sha256"}
+        self.assertEqual(brief["findings"], [{k: v for k, v in r.items() if k not in receipts} for r in full])
+        b = brief["findings"][1]
+        self.assertEqual((b["depends_on"], b["sources"], b["assumptions"]),
+                         ([1], ["paper appendix A"], ["metres"]))
+        self.assertEqual(b["progress_metric"]["value"], 250)
+        self.assertEqual(b["statement"], "Channel b reads 250.")
+        for mode in ("--trace", "--retest"):
+            self.call(CLI, mode, self.run, "--claims", "--impact", ok=False)
+        self.call(CLI, "--trace", self.run, "--claims", "--against", self.path, ok=False)
+        (self.d/"a.txt").unlink()
+        affected = self.call(CLI, "--trace", self.run, "--claims")
+        self.assertEqual(affected["counts"], {"current": 1, "stale": 1, "blocked": 2})
+        self.assertEqual(affected["findings"], brief["findings"][3:])
+        self.assertEqual(original, (self.path.read_bytes(), self.calls.read_bytes()))
+        absent = self.call(CLI, "--retest", self.run, "--claims")
+        self.assertEqual(absent["unavailable"], [1])
+        self.assertEqual(absent["findings"], affected["findings"])
+        (self.d/"a.txt").write_text("250 ")
+        (self.d/"d.txt").write_text("249")
+        repaired = self.call(CLI, "--retest", self.run, "--claims")
+        self.assertEqual(repaired["counts"], {"current": 3, "unresolved": 1})
+        # The number survived, but the updated input digest changes both downstream pins.
+        self.assertEqual(repaired["rechecked"], [1, 2, 3, 4])
+        self.assertEqual([r["attempt"] for r in repaired["findings"]], [1, 2, 3])
+        self.assertEqual(repaired["findings"][0]["recheck"], 1)
+        self.call(ENGINE, "context", self.run, "--attempt", "1", "Calibration disputed")
+        disputed = self.call(CLI, "--trace", self.run, "--claims")
+        self.assertEqual(disputed["findings"], [])
+        self.assertEqual(disputed["counts"]["disputed"], 1)
+        self.assertEqual(json.loads(self.path.read_text())["history"], self.original)
+
     def test_impact_of_independent_changes_and_converging_premises(self):
         self.submit("a")
         self.submit("b")

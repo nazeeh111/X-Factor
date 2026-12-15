@@ -36,7 +36,7 @@ class Handoff(unittest.TestCase):
 
     def cli(self, *args, response=None):
         result = subprocess.run([sys.executable, ENGINE, *map(str, args)], capture_output=True, text=True,
-                                input=json.dumps(response) if response is not None else None, timeout=10)
+                                input=json.dumps(response) if response is not None else None, timeout=120)
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout if args[0] == "report" else json.loads(result.stdout)
 

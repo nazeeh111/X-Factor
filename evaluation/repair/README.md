@@ -18,6 +18,20 @@ Before retesting the two edits, the compact view named all 15 direct changes and
 
 The timed implementation could not distinguish an unreadable file from one with new contents in its compact output. The outage control could miss an exchange of two verdicts. A [subsequent audit](audit.py) now requires the precise missing files, current set and intermediate verdicts, and checks each input digest and all 104 dependency pins after recovery. It challenges swapped verdicts and altered pins and resumes an outstanding request after a verifier exits with code 75. All three [later checks](audit.jsonl) passed. This revision adds `unavailable_inputs` to the optional summary. None of the earlier measurements is replaced.
 
+## Reading the current claims
+
+After the timing comparison, a [development test](readback-plan.md) asked how much information a researcher needs to **continue** a calculation. The impact summary locates trouble but omits the supported quantities. We tested four ways to deliver the findings, using the same three full replies in each field. A second run used the actual `--claims` option on the public parser to retest and read the final answer twice. The solver had to recover the supported quantities from this output alone before rebuilding blocked branches. All 60 corrected quantities matched. Each run kept all earlier receipts. [Measurement code](readback.py) · [Projection](projected.jsonl) · [Integrated reader](integrated.jsonl)
+
+| Field | Full bytes | Remove whitespace | Current rows with receipts | Current claims | All correction tokens, default | All correction tokens, claims |
+|---|---:|---:|---:|---:|---:|---:|
+| Mathematics | 113,801 | 93,862 | 56,167 | 18,435 | 87,263 | 46,954 |
+| Numerical science | 125,534 | 103,957 | 59,032 | 19,105 | 98,834 | 53,737 |
+| Engineering | 107,785 | 89,348 | 62,931 | 20,641 | 74,503 | 36,805 |
+
+The byte columns cover one retest and two final reads. The token columns include every returned repair packet, counted with o200k_base. The integrated run saved 35.3–38.7% of total returned bytes and 45.6–50.6% of tokens. This measures output size on familiar cases. It cannot establish a model performance gain. The renderer derives its answer from the same evidence checks, so a shorter reply need not be faster.
+
+Use `--claims` to see only current claims, their status, assumptions, sources, progress metrics and prerequisite numbers. For every view, the original record remains available. Use a full trace for receipt validation, and `--impact` for missing evidence and affected premises.
+
 ## Counting costs
 
 Each rotation changes the field and method order. One host restart left a single all-eligible slot with unknown cost. It stays a failure, with its [separate repeat](supplement.jsonl) excluded. Timings sum the recorded setup and correction regions, including child CPU time. Outer clocks in [the ledger](timing.jsonl) additionally include driver work such as temporary directory cleanup. Commands count calls to the parser in one process. Submitted bytes count proposal files and returned bytes count captured output. Storage includes the preserved original alongside a clean run. It measures logical run files, excluding the solver and inputs.
@@ -32,7 +46,11 @@ Run these commands from a full Git checkout. The first grades the archived order
 python3 -IBS evaluation/repair/report.py
 python3 -IBS evaluation/repair/frozen.py
 python3 -IBS evaluation/repair/audit.py
+python3 -IBS evaluation/repair/readback.py --check
+python3 -IBS evaluation/repair/readback.py --native
 ```
+
+The last two commands check the output measurements and reproduce the smaller read. Omit `--native` to repeat the original projections. For fresh token counts, add `--tokens` in an environment with tiktoken and the o200k_base data.
 
 To generate new observations without overwriting the archive, use a new directory and run the original controller. The controls accept `--tokens` when run without Python isolation in an environment containing tiktoken and the o200k_base data. Fresh timing runs should have all 36 slots. The historical interruption is specific to the archived host.
 

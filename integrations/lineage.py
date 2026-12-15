@@ -245,6 +245,18 @@ def trace(state, rechecked=(), *, root=None):
     return result
 
 
+def claims(full):
+    """Current statements and their scope, with the full trace available by attempt."""
+    counts, active = {}, []
+    receipts = {"request_id", "certificate_sha256", "claim_sha256", "evidence_sha256", "dependency_sha256"}
+    for row in full["findings"]:
+        status = row["state"]
+        counts[status] = counts.get(status, 0) + 1
+        if status == "current":
+            active.append({k: v for k, v in row.items() if k not in receipts})
+    return dict(full, counts=counts, findings=active)
+
+
 def impact(state, rechecked=()):
     """Summarize the live repair work without issuing verdicts or writing a cache."""
     import xfactor
