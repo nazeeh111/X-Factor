@@ -269,13 +269,18 @@ def impact(state, rechecked=()):
             registered = set(files(state["config"], response))
             if evidence.keys() != registered:
                 row["manifest_changed"] = True
-            changed = []
+            changed, unavailable = [], []
             for name in sorted(registered.intersection(evidence)):
                 single = {"evidence_sha256": {name: evidence[name]}}
-                if xfactor.current_inputs(single, state, snapshots) is not single:
+                current = xfactor.current_inputs(single, state, snapshots)
+                if current is not single:
                     changed.append(name)
+                    if "changed_inputs" not in current:
+                        unavailable.append(name)
             if changed:
                 row["changed_inputs"] = changed
+            if unavailable:
+                row["unavailable_inputs"] = unavailable
         if row["depends_on"]:
             invalid = []
             pins = check.get("dependency_sha256")

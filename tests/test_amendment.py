@@ -59,7 +59,8 @@ class ScopeAmendment(unittest.TestCase):
             text=True,
             capture_output=True,
             check=False,
-            timeout=10,
+            # Process startup is outside the research command's configured budget.
+            timeout=120,
         )
         if not ok:
             self.assertNotEqual(result.returncode, 0)

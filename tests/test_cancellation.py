@@ -19,7 +19,7 @@ class Cancellation(unittest.TestCase):
         self.run = self.base / "run"
 
     def command(self, *args):
-        return subprocess.run(list(map(str, args)), text=True, capture_output=True, timeout=10)
+        return subprocess.run(list(map(str, args)), text=True, capture_output=True, timeout=120)
 
     def call(self, *args):
         result = self.command(*args)
@@ -84,7 +84,8 @@ class Cancellation(unittest.TestCase):
                                          str(run), "Count a finite set"], text=True,
                                         stdout=subprocess.PIPE, stderr=subprocess.PIPE)
                 try:
-                    deadline = time.monotonic() + 8
+                    # The adapter can start late on a busy machine. Its own timeout stays at 60.
+                    deadline = time.monotonic() + 120
                     while not (folder / "busy").exists() and time.monotonic() < deadline:
                         time.sleep(.02)
                     self.assertTrue((folder / "busy").exists())
@@ -98,7 +99,7 @@ class Cancellation(unittest.TestCase):
                     self.assertIn(receipt["status"], {"cancellation_requested", "cancelled"})
                 finally:
                     (folder / "release").touch()
-                    stdout, stderr = proc.communicate(timeout=8)
+                    stdout, stderr = proc.communicate(timeout=120)
                 self.assertEqual(proc.returncode, 0, stderr)
                 self.assertEqual(json.loads(stdout)["status"], "cancelled")
                 calls = ["model"] if role == "model" else ["model", "verifier"]

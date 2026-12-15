@@ -86,6 +86,9 @@ class Lineage(unittest.TestCase):
         self.assertEqual(summary["remaining"], 4)
         a, b, c, d = summary["noncurrent"]
         self.assertEqual([r["changed_inputs"] for r in (a, b, c)], [["a.txt"], ["b.txt"], ["c.txt"]])
+        self.assertNotIn("unavailable_inputs", a)
+        self.assertEqual(b["unavailable_inputs"], ["b.txt"])
+        self.assertNotIn("unavailable_inputs", c)
         self.assertEqual(c["invalidated_by"], [1, 2])
         self.assertEqual(d["invalidated_by"], [1, 3])
         self.assertNotIn("changed_inputs", d)
@@ -96,6 +99,7 @@ class Lineage(unittest.TestCase):
         missing = self.call(CLI, "--retest", self.run, "--impact")
         self.assertEqual(missing["rechecked"], [1])
         self.assertEqual(missing["unavailable"], [2])
+        self.assertEqual(missing["noncurrent"][0]["unavailable_inputs"], ["b.txt"])
         self.assertEqual(missing["noncurrent"][1]["invalidated_by"], [1, 2])
         self.assertEqual(missing["noncurrent"][1]["changed_inputs"], ["c.txt"])
         (self.d/"b.txt").write_text("250 ")
