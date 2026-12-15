@@ -43,7 +43,8 @@ def repeat_schedule(trees, dirty, event):
 
 
 # A clean, independent all-interval replay. Reuse is restricted to PR updates.
-INDEPENDENT = {"prefix": "7ff4556bed5dc1c8d62d0ff4b06a3e56936d9969"}
+INDEPENDENT = {"prefix": "7ff4556bed5dc1c8d62d0ff4b06a3e56936d9969",
+               "equal": "4be8ec9e2b7bb2532e56f1454cfba2c3a51e4a8b"}
 
 
 def repeat_independent(name, trees, dirty, event):

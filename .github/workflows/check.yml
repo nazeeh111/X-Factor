@@ -263,6 +263,7 @@ jobs:
           tar --zstd -xf "$RUNNER_TEMP/$release" -C "$RUNNER_TEMP"
           python3 -IBS evaluation/frontiers/face-limits/replay.py --lean "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean"
   equal:
+    needs: cube-review
     runs-on: ubuntu-24.04
     timeout-minutes: 175
     defaults:
@@ -277,6 +278,7 @@ jobs:
           python3 -BS costs.py
           python3 -BS attachment.py
       - name: Rebuild the equal-layer search and compare the counters and all labelled placements
+        if: needs.cube-review.outputs.equal != 'controls'
         run: |
           python3 -BS replay.py --mode full --work "$RUNNER_TEMP/equal"
           python3 -BS replay.py --mode compare --work "$RUNNER_TEMP/equal"
@@ -326,6 +328,7 @@ jobs:
     timeout-minutes: 18
     outputs:
       prefix: ${{ steps.scope.outputs.prefix }}
+      equal: ${{ steps.scope.outputs.equal }}
       cube219: ${{ steps.scope.outputs.cube219 }}
       cube220: ${{ steps.scope.outputs.cube220 }}
       cube221: ${{ steps.scope.outputs.cube221 }}
