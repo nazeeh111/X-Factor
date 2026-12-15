@@ -1,0 +1,31 @@
+{
+  "body": "Size 55 input m55-51.bin records=498 from=0 to=150 stride=1\nSeen 0 slack=1 last=0.080972 nodes=70140 leaves=11734 passed=327 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=92 top=92 cpu=0.104304 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 1 slack=0 last=0.01247 nodes=125057 leaves=21402 passed=789 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=96 top=96 cpu=0.116868 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 2 slack=1 last=0.02113 nodes=176047 leaves=31799 passed=1085 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=99 top=99 cpu=0.138084 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nRows=148 empty=0 direct=2 maxloss=2\nnodes=7100876 leaves=1725359 passed=257925 forests=24 evals=24 fixed=25 further110=0 further111=0 further112=0 first=109 top=109 cpu=2.50769 widths 24 0 0 0 0 0 0 0 0 0 0 0 0 0\na=55 index=150 layers=2 widths=18 visits=80 stored=80 pairs=373 joins=366 residual=366 branches=406678 degreeOK=85574 fills=0 attempts=0 complete=84699 graphs=0 cpu=2.50772\nClosed m55-51.bin [0,150) of 498 stride=1 cumulative=150 candidates=335532 direct=24 best=109 remaining=0\n",
+  "job": {
+    "file": "m55-51.bin",
+    "name": "run-fastrow-m55-51-0-150",
+    "order": 55,
+    "solver": "fastrow",
+    "start": 0,
+    "stop": 150
+  },
+  "proof_id": "6ffb250c54a29986af01eb8003880d6f23d47226e4e1e0843e10f54606a30d0f",
+  "receipt": {
+    "cmd": [
+      "./fastrow",
+      "55",
+      "m55-51.bin",
+      "0",
+      "150",
+      "1"
+    ],
+    "cpu": 2.527661,
+    "cwd": "src",
+    "exit": 0,
+    "maxCPU": 175,
+    "name": "run-fastrow-m55-51-0-150",
+    "rss": 92192768,
+    "sha256": "8172946ae15fb85375a7639888b13aefd62ed48427c69c9d4727dc3fb1052535",
+    "start": "2026-12-14T22:21:18.590905+00:00",
+    "wall": 5.499578
+  }
+}

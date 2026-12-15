@@ -1,0 +1,31 @@
+{
+  "body": "Size 56 input m56-50.bin records=2273 from=2240 to=2273 stride=1\nSeen 2240 slack=2 last=0.545045 nodes=511405 leaves=42 passed=0 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=-1 top=-1 cpu=0.567827 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 2241 slack=2 last=0.094451 nodes=896621 leaves=42 passed=0 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=-1 top=-1 cpu=0.662351 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 2242 slack=2 last=0.060777 nodes=1293460 leaves=43 passed=0 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=-1 top=-1 cpu=0.723204 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nRows=26 empty=0 direct=7 maxloss=2\nnodes=13244250 leaves=4459 passed=34 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=89 top=89 cpu=2.89925 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\na=56 index=2273 layers=7 widths=80 visits=875 stored=820 pairs=4274 joins=3107 residual=3107 branches=3476702 degreeOK=541493 fills=43148 attempts=110728 complete=309290 graphs=3 cpu=2.89928\nClosed m56-50.bin [2240,2273) of 2273 stride=1 cumulative=33 candidates=305638 direct=2 best=104 remaining=0\n",
+  "job": {
+    "file": "m56-50.bin",
+    "name": "run-fastrow-m56-50-2240-2273",
+    "order": 56,
+    "solver": "fastrow",
+    "start": 2240,
+    "stop": 2273
+  },
+  "proof_id": "6ffb250c54a29986af01eb8003880d6f23d47226e4e1e0843e10f54606a30d0f",
+  "receipt": {
+    "cmd": [
+      "./fastrow",
+      "56",
+      "m56-50.bin",
+      "2240",
+      "2273",
+      "1"
+    ],
+    "cpu": 2.901623,
+    "cwd": "src",
+    "exit": 0,
+    "maxCPU": 175,
+    "name": "run-fastrow-m56-50-2240-2273",
+    "rss": 73695232,
+    "sha256": "a5298155aa99dd7c31c56ab93091157b4020ad1c592db06e43bc533a3c1c8e67",
+    "start": "2026-12-14T22:51:43.562792+00:00",
+    "wall": 11.257095
+  }
+}

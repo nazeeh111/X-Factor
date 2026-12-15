@@ -1,0 +1,31 @@
+{
+  "body": "Size 56 input m56-50.bin records=2273 from=1600 to=1760 stride=1\nSeen 1600 slack=3 last=0.389103 nodes=0 leaves=0 passed=0 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=-1 top=-1 cpu=0.412242 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 1601 slack=5 last=0.106561 nodes=0 leaves=0 passed=0 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=-1 top=-1 cpu=0.518943 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 1602 slack=4 last=0.330702 nodes=0 leaves=0 passed=0 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=-1 top=-1 cpu=0.849752 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 1619 slack=3 last=0.502831 nodes=102666 leaves=127 passed=1 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=97 top=97 cpu=3.3678 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 1620 slack=3 last=0.520977 nodes=102666 leaves=127 passed=1 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=97 top=97 cpu=3.88894 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 1651 slack=3 last=0.512432 nodes=14182931 leaves=228 passed=1 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=97 top=97 cpu=8.95512 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nRows=92 empty=0 direct=68 maxloss=2\nnodes=114256508 leaves=3705 passed=2 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=98 top=98 cpu=25.6989 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\na=56 index=1760 layers=68 widths=847 visits=8877 stored=8730 pairs=96841 joins=91339 residual=89356 branches=139237680 degreeOK=28234928 fills=56858 attempts=164053 complete=17772577 graphs=560 cpu=25.699\nClosed m56-50.bin [1600,1760) of 2273 stride=1 cumulative=160 candidates=17585166 direct=244 best=109 remaining=0\n",
+  "job": {
+    "file": "m56-50.bin",
+    "name": "run-fastrow-m56-50-1600-1760",
+    "order": 56,
+    "solver": "fastrow",
+    "start": 1600,
+    "stop": 1760
+  },
+  "proof_id": "6ffb250c54a29986af01eb8003880d6f23d47226e4e1e0843e10f54606a30d0f",
+  "receipt": {
+    "cmd": [
+      "./fastrow",
+      "56",
+      "m56-50.bin",
+      "1600",
+      "1760",
+      "1"
+    ],
+    "cpu": 25.723272,
+    "cwd": "src",
+    "exit": 0,
+    "maxCPU": 175,
+    "name": "run-fastrow-m56-50-1600-1760",
+    "rss": 77414400,
+    "sha256": "f0221b2adb608606dfa5b73b850e4b2ccdfbda3f72d8d30af2b68432357728af",
+    "start": "2026-12-14T22:42:37.160899+00:00",
+    "wall": 129.6969
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "body": "Size 56 input m56-51.bin records=397 from=300 to=360 stride=1\nSeen 300 slack=2 last=0.480255 nodes=389302 leaves=1103 passed=150 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=109 top=109 cpu=0.501925 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 301 slack=1 last=0.159969 nodes=1588624 leaves=3808 passed=449 forests=6 evals=6 fixed=6 further110=0 further111=0 further112=0 first=111 top=109 cpu=0.661983 widths 6 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 302 slack=1 last=0.128222 nodes=2779164 leaves=6329 passed=725 forests=12 evals=12 fixed=12 further110=0 further111=0 further112=0 first=111 top=109 cpu=0.790285 widths 12 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 318 slack=3 last=0.543699 nodes=8938333 leaves=92208 passed=10208 forests=148 evals=148 fixed=148 further110=0 further111=0 further112=0 first=113 top=109 cpu=2.16569 widths 148 0 0 0 0 0 0 0 0 0 0 0 0 0\nRows=54 empty=0 direct=6 maxloss=2\nnodes=24975182 leaves=383110 passed=38284 forests=877 evals=877 fixed=877 further110=0 further111=0 further112=0 first=114 top=109 cpu=4.79625 widths 877 0 0 0 0 0 0 0 0 0 0 0 0 0\na=56 index=360 layers=6 widths=64 visits=352 stored=351 pairs=3586 joins=3532 residual=3491 branches=7164122 degreeOK=1806719 fills=207 attempts=556 complete=1546412 graphs=93 cpu=4.79628\nClosed m56-51.bin [300,360) of 397 stride=1 cumulative=60 candidates=1583340 direct=962 best=109 remaining=0\n",
+  "job": {
+    "file": "m56-51.bin",
+    "name": "run-fastrow-m56-51-300-360",
+    "order": 56,
+    "solver": "fastrow",
+    "start": 300,
+    "stop": 360
+  },
+  "proof_id": "6ffb250c54a29986af01eb8003880d6f23d47226e4e1e0843e10f54606a30d0f",
+  "receipt": {
+    "cmd": [
+      "./fastrow",
+      "56",
+      "m56-51.bin",
+      "300",
+      "360",
+      "1"
+    ],
+    "cpu": 4.810628,
+    "cwd": "src",
+    "exit": 0,
+    "maxCPU": 175,
+    "name": "run-fastrow-m56-51-300-360",
+    "rss": 73482240,
+    "sha256": "6953d0cd7c3c2cc9b3e809cb83b28c653607dd3f90c58844416e12c704e0163b",
+    "start": "2026-12-14T22:20:55.250759+00:00",
+    "wall": 12.061132
+  }
+}

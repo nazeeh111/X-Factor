@@ -1,0 +1,31 @@
+{
+  "body": "Size 55 input m55-50.bin records=6855 from=5500 to=6000 stride=1\nSeen 5500 slack=2 last=0.521912 nodes=2892 leaves=0 passed=0 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=-1 top=-1 cpu=0.546336 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 5501 slack=2 last=0.063682 nodes=8075 leaves=0 passed=0 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=-1 top=-1 cpu=0.610115 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 5502 slack=4 last=0.031651 nodes=8075 leaves=0 passed=0 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=-1 top=-1 cpu=0.641883 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 5999 slack=2 last=0.01714 nodes=6743071 leaves=7884 passed=57 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=105 top=105 cpu=8.42021 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nRows=427 empty=0 direct=73 maxloss=2\nnodes=6743071 leaves=7884 passed=57 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=105 top=105 cpu=8.4204 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\na=55 index=6000 layers=73 widths=777 visits=6033 stored=5948 pairs=41003 joins=39298 residual=38609 branches=13108348 degreeOK=509700 fills=9830 attempts=21294 complete=475524 graphs=3 cpu=8.42045\nClosed m55-50.bin [5500,6000) of 6855 stride=1 cumulative=500 candidates=388758 direct=2 best=109 remaining=0\n",
+  "job": {
+    "file": "m55-50.bin",
+    "name": "run-fastrow-m55-50-5500-6000",
+    "order": 55,
+    "solver": "fastrow",
+    "start": 5500,
+    "stop": 6000
+  },
+  "proof_id": "6ffb250c54a29986af01eb8003880d6f23d47226e4e1e0843e10f54606a30d0f",
+  "receipt": {
+    "cmd": [
+      "./fastrow",
+      "55",
+      "m55-50.bin",
+      "5500",
+      "6000",
+      "1"
+    ],
+    "cpu": 8.451782,
+    "cwd": "src",
+    "exit": 0,
+    "maxCPU": 175,
+    "name": "run-fastrow-m55-50-5500-6000",
+    "rss": 83968000,
+    "sha256": "05f6310cabfaeca5d70136b6191ff4c6eec90fb962a1347721f1c089514eedf2",
+    "start": "2026-12-14T23:00:33.157340+00:00",
+    "wall": 67.001579
+  }
+}

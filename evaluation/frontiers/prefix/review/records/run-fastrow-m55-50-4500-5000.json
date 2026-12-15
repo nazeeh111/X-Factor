@@ -1,0 +1,31 @@
+{
+  "body": "Size 55 input m55-50.bin records=6855 from=4500 to=5000 stride=1\nSeen 4500 slack=2 last=0.664465 nodes=47199 leaves=2703 passed=15 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=98 top=98 cpu=0.685672 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 4501 slack=3 last=0.072033 nodes=47199 leaves=2703 passed=15 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=98 top=98 cpu=0.757775 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 4502 slack=3 last=0.021564 nodes=47199 leaves=2703 passed=15 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=98 top=98 cpu=0.779412 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 4999 slack=1 last=0.00499 nodes=8084575 leaves=12075 passed=47 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=98 top=98 cpu=8.32995 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nRows=460 empty=0 direct=40 maxloss=2\nnodes=8084575 leaves=12075 passed=47 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=98 top=98 cpu=8.33005 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\na=55 index=5000 layers=40 widths=432 visits=2991 stored=2978 pairs=24044 joins=22881 residual=22644 branches=7553736 degreeOK=949199 fills=31 attempts=64 complete=891415 graphs=8 cpu=8.33008\nClosed m55-50.bin [4500,5000) of 6855 stride=1 cumulative=500 candidates=687639 direct=7 best=109 remaining=0\n",
+  "job": {
+    "file": "m55-50.bin",
+    "name": "run-fastrow-m55-50-4500-5000",
+    "order": 55,
+    "solver": "fastrow",
+    "start": 4500,
+    "stop": 5000
+  },
+  "proof_id": "6ffb250c54a29986af01eb8003880d6f23d47226e4e1e0843e10f54606a30d0f",
+  "receipt": {
+    "cmd": [
+      "./fastrow",
+      "55",
+      "m55-50.bin",
+      "4500",
+      "5000",
+      "1"
+    ],
+    "cpu": 8.370688,
+    "cwd": "src",
+    "exit": 0,
+    "maxCPU": 175,
+    "name": "run-fastrow-m55-50-4500-5000",
+    "rss": 116424704,
+    "sha256": "d5db77add749c2a0795cd1d877913785f1e4320bf11e870041614244ac7e4a27",
+    "start": "2026-12-14T22:58:50.521403+00:00",
+    "wall": 49.609377
+  }
+}

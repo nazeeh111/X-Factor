@@ -260,6 +260,17 @@ jobs:
           echo "$digest  $RUNNER_TEMP/$release" | sha256sum -c -
           tar --zstd -xf "$RUNNER_TEMP/$release" -C "$RUNNER_TEMP"
           python3 -IBS evaluation/frontiers/face-limits/replay.py --lean "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean"
+  prefix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Reject incomplete 220-edge prefix searches and verify archived residuals
+        run: python3 -IBS evaluation/frontiers/prefix/replay.py
+      - name: Rebuild every input and audit the independent 111 plus 110 search
+        run: |
+          python3 -IBS evaluation/frontiers/prefix/replay.py --jobs 4 --fresh "$RUNNER_TEMP/prefix"
+          cat "$RUNNER_TEMP/prefix/reproduction.json" >> "$GITHUB_STEP_SUMMARY"
   cube219:
     needs: cube-review
     if: needs.cube-review.outputs.cube219 != 'controls'

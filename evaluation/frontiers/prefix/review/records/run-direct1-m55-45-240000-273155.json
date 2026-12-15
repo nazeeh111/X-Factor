@@ -1,0 +1,31 @@
+{
+  "body": "Size 55 input m55-45.bin records=273155 from=240000 to=273155 stride=1\na=55 index=240001 layers=1 widths=1 visits=630 stored=405 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.018525\nseen=1 candidates=0 checked=0 best=-1 last=0.003041\na=55 index=240002 layers=2 widths=2 visits=1277 stored=829 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.019857\nseen=2 candidates=0 checked=0 best=-1 last=0.001232\na=55 index=240003 layers=3 widths=3 visits=1939 stored=1289 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.020022\nseen=3 candidates=0 checked=0 best=-1 last=7e-05\na=55 index=250000 layers=10000 widths=15598 visits=12592062 stored=5717181 pairs=790217 joins=480949 residual=87 branches=97 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=1.68262\nseen=10000 candidates=0 checked=0 best=-1 last=9.7e-05\na=55 index=260000 layers=20000 widths=31323 visits=27051856 stored=12120626 pairs=3381528 joins=2202041 residual=235 branches=1280 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=2.77579\nseen=20000 candidates=0 checked=0 best=-1 last=2.7e-05\na=55 index=270000 layers=30000 widths=47647 visits=40714976 stored=18088672 pairs=4740524 joins=3069491 residual=1332 branches=3141 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=3.79671\nseen=30000 candidates=0 checked=0 best=-1 last=6e-05\na=55 index=273155 layers=33155 widths=53353 visits=44726599 stored=20127383 pairs=5061843 joins=3275765 residual=1520 branches=3802 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=4.11425\nClosed m55-45.bin [240000,273155) of 273155 stride=1 cumulative=33155 candidates=0 direct=0 best=-1 remaining=0\n",
+  "job": {
+    "file": "m55-45.bin",
+    "name": "run-direct1-m55-45-240000-273155",
+    "order": 55,
+    "solver": "direct1",
+    "start": 240000,
+    "stop": 273155
+  },
+  "proof_id": "6ffb250c54a29986af01eb8003880d6f23d47226e4e1e0843e10f54606a30d0f",
+  "receipt": {
+    "cmd": [
+      "./direct1",
+      "55",
+      "m55-45.bin",
+      "240000",
+      "273155",
+      "1"
+    ],
+    "cpu": 4.114441,
+    "cwd": "src",
+    "exit": 0,
+    "maxCPU": 180,
+    "name": "run-direct1-m55-45-240000-273155",
+    "rss": 42500096,
+    "sha256": "1730aad05e908a8f794d588edcb520c6866c238710d7bcbb26e3419d5706493d",
+    "start": "2026-12-14T21:41:02.831017+00:00",
+    "wall": 16.126439
+  }
+}

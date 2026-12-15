@@ -1,0 +1,31 @@
+{
+  "body": "Size 55 input m55-44.bin records=366775 from=320000 to=366775 stride=1\na=55 index=320001 layers=1 widths=1 visits=625 stored=362 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.017506\nseen=1 candidates=0 checked=0 best=-1 last=0.003161\na=55 index=320002 layers=2 widths=2 visits=1386 stored=813 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.019874\nseen=2 candidates=0 checked=0 best=-1 last=0.002264\na=55 index=320003 layers=3 widths=3 visits=2286 stored=1272 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.023162\nseen=3 candidates=0 checked=0 best=-1 last=0.003149\na=55 index=330000 layers=9996 widths=9996 visits=14950859 stored=6290832 pairs=1120578 joins=573037 residual=2 branches=2 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=2.14622\nseen=10000 candidates=0 checked=0 best=-1 last=6.3e-05\na=55 index=340000 layers=19996 widths=19996 visits=32088388 stored=12732985 pairs=3328641 joins=1791030 residual=3 branches=3 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=3.3894\nseen=20000 candidates=0 checked=0 best=-1 last=7.6e-05\na=55 index=350000 layers=29995 widths=29995 visits=47539039 stored=18143353 pairs=4759692 joins=2563412 residual=12 branches=12 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=4.40349\nseen=30000 candidates=0 checked=0 best=-1 last=8.5e-05\na=55 index=360000 layers=39994 widths=39994 visits=63189113 stored=24115312 pairs=6188565 joins=3396607 residual=38 branches=50 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=5.57301\nseen=40000 candidates=0 checked=0 best=-1 last=8e-05\na=55 index=366775 layers=46769 widths=46769 visits=73624266 stored=28310743 pairs=6796713 joins=3747635 residual=102 branches=114 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=6.33275\nClosed m55-44.bin [320000,366775) of 366775 stride=1 cumulative=46775 candidates=0 direct=0 best=-1 remaining=0\n",
+  "job": {
+    "file": "m55-44.bin",
+    "name": "run-direct1-m55-44-320000-366775",
+    "order": 55,
+    "solver": "direct1",
+    "start": 320000,
+    "stop": 366775
+  },
+  "proof_id": "6ffb250c54a29986af01eb8003880d6f23d47226e4e1e0843e10f54606a30d0f",
+  "receipt": {
+    "cmd": [
+      "./direct1",
+      "55",
+      "m55-44.bin",
+      "320000",
+      "366775",
+      "1"
+    ],
+    "cpu": 6.334993,
+    "cwd": "src",
+    "exit": 0,
+    "maxCPU": 180,
+    "name": "run-direct1-m55-44-320000-366775",
+    "rss": 62717952,
+    "sha256": "72dbf695d8fd2f5f7a7e4a301ca70f98adca79f888434ff31165f98722ca6427",
+    "start": "2026-12-14T21:38:57.557952+00:00",
+    "wall": 22.222291
+  }
+}

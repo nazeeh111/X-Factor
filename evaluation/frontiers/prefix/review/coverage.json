@@ -1,0 +1,1466 @@
+{
+  "jobs": 283,
+  "masks_covered": 5787082,
+  "masks_remaining": 395854,
+  "pending": [
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-0-1300",
+      "order": 55,
+      "solver": "direct3",
+      "start": 0,
+      "stop": 1300
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-1300-2600",
+      "order": 55,
+      "solver": "direct3",
+      "start": 1300,
+      "stop": 2600
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-2600-3900",
+      "order": 55,
+      "solver": "direct3",
+      "start": 2600,
+      "stop": 3900
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-3900-5200",
+      "order": 55,
+      "solver": "direct3",
+      "start": 3900,
+      "stop": 5200
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-5200-6500",
+      "order": 55,
+      "solver": "direct3",
+      "start": 5200,
+      "stop": 6500
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-6500-7800",
+      "order": 55,
+      "solver": "direct3",
+      "start": 6500,
+      "stop": 7800
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-7800-9100",
+      "order": 55,
+      "solver": "direct3",
+      "start": 7800,
+      "stop": 9100
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-9100-10400",
+      "order": 55,
+      "solver": "direct3",
+      "start": 9100,
+      "stop": 10400
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-10400-11700",
+      "order": 55,
+      "solver": "direct3",
+      "start": 10400,
+      "stop": 11700
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-11700-13000",
+      "order": 55,
+      "solver": "direct3",
+      "start": 11700,
+      "stop": 13000
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-13000-14300",
+      "order": 55,
+      "solver": "direct3",
+      "start": 13000,
+      "stop": 14300
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-14300-15600",
+      "order": 55,
+      "solver": "direct3",
+      "start": 14300,
+      "stop": 15600
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-15600-16900",
+      "order": 55,
+      "solver": "direct3",
+      "start": 15600,
+      "stop": 16900
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-16900-18200",
+      "order": 55,
+      "solver": "direct3",
+      "start": 16900,
+      "stop": 18200
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-18200-19500",
+      "order": 55,
+      "solver": "direct3",
+      "start": 18200,
+      "stop": 19500
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-19500-20800",
+      "order": 55,
+      "solver": "direct3",
+      "start": 19500,
+      "stop": 20800
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-20800-22100",
+      "order": 55,
+      "solver": "direct3",
+      "start": 20800,
+      "stop": 22100
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-22100-23400",
+      "order": 55,
+      "solver": "direct3",
+      "start": 22100,
+      "stop": 23400
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-23400-24700",
+      "order": 55,
+      "solver": "direct3",
+      "start": 23400,
+      "stop": 24700
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-24700-26000",
+      "order": 55,
+      "solver": "direct3",
+      "start": 24700,
+      "stop": 26000
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-26000-27300",
+      "order": 55,
+      "solver": "direct3",
+      "start": 26000,
+      "stop": 27300
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-27300-28600",
+      "order": 55,
+      "solver": "direct3",
+      "start": 27300,
+      "stop": 28600
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-28600-29900",
+      "order": 55,
+      "solver": "direct3",
+      "start": 28600,
+      "stop": 29900
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-29900-31200",
+      "order": 55,
+      "solver": "direct3",
+      "start": 29900,
+      "stop": 31200
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-31200-32500",
+      "order": 55,
+      "solver": "direct3",
+      "start": 31200,
+      "stop": 32500
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-32500-33800",
+      "order": 55,
+      "solver": "direct3",
+      "start": 32500,
+      "stop": 33800
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-33800-35100",
+      "order": 55,
+      "solver": "direct3",
+      "start": 33800,
+      "stop": 35100
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-35100-36400",
+      "order": 55,
+      "solver": "direct3",
+      "start": 35100,
+      "stop": 36400
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-36400-37700",
+      "order": 55,
+      "solver": "direct3",
+      "start": 36400,
+      "stop": 37700
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-37700-39000",
+      "order": 55,
+      "solver": "direct3",
+      "start": 37700,
+      "stop": 39000
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-39000-40300",
+      "order": 55,
+      "solver": "direct3",
+      "start": 39000,
+      "stop": 40300
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-40300-41600",
+      "order": 55,
+      "solver": "direct3",
+      "start": 40300,
+      "stop": 41600
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-41600-42900",
+      "order": 55,
+      "solver": "direct3",
+      "start": 41600,
+      "stop": 42900
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-42900-44200",
+      "order": 55,
+      "solver": "direct3",
+      "start": 42900,
+      "stop": 44200
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-44200-45500",
+      "order": 55,
+      "solver": "direct3",
+      "start": 44200,
+      "stop": 45500
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-45500-46800",
+      "order": 55,
+      "solver": "direct3",
+      "start": 45500,
+      "stop": 46800
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-46800-48100",
+      "order": 55,
+      "solver": "direct3",
+      "start": 46800,
+      "stop": 48100
+    },
+    {
+      "file": "m55-49.bin",
+      "name": "run-direct3-m55-49-48100-48346",
+      "order": 55,
+      "solver": "direct3",
+      "start": 48100,
+      "stop": 48346
+    },
+    {
+      "file": "m56-43.bin",
+      "name": "run-direct3-m56-43-0-12000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 0,
+      "stop": 12000
+    },
+    {
+      "file": "m56-43.bin",
+      "name": "run-direct3-m56-43-12000-24000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 12000,
+      "stop": 24000
+    },
+    {
+      "file": "m56-43.bin",
+      "name": "run-direct3-m56-43-24000-36000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 24000,
+      "stop": 36000
+    },
+    {
+      "file": "m56-43.bin",
+      "name": "run-direct3-m56-43-36000-48000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 36000,
+      "stop": 48000
+    },
+    {
+      "file": "m56-43.bin",
+      "name": "run-direct3-m56-43-48000-60000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 48000,
+      "stop": 60000
+    },
+    {
+      "file": "m56-43.bin",
+      "name": "run-direct3-m56-43-60000-72000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 60000,
+      "stop": 72000
+    },
+    {
+      "file": "m56-43.bin",
+      "name": "run-direct3-m56-43-72000-84000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 72000,
+      "stop": 84000
+    },
+    {
+      "file": "m56-43.bin",
+      "name": "run-direct3-m56-43-84000-96000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 84000,
+      "stop": 96000
+    },
+    {
+      "file": "m56-43.bin",
+      "name": "run-direct3-m56-43-96000-108000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 96000,
+      "stop": 108000
+    },
+    {
+      "file": "m56-43.bin",
+      "name": "run-direct3-m56-43-108000-120000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 108000,
+      "stop": 120000
+    },
+    {
+      "file": "m56-43.bin",
+      "name": "run-direct3-m56-43-120000-132000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 120000,
+      "stop": 132000
+    },
+    {
+      "file": "m56-43.bin",
+      "name": "run-direct3-m56-43-132000-144000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 132000,
+      "stop": 144000
+    },
+    {
+      "file": "m56-43.bin",
+      "name": "run-direct3-m56-43-144000-156000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 144000,
+      "stop": 156000
+    },
+    {
+      "file": "m56-43.bin",
+      "name": "run-direct3-m56-43-156000-168000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 156000,
+      "stop": 168000
+    },
+    {
+      "file": "m56-43.bin",
+      "name": "run-direct3-m56-43-168000-180000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 168000,
+      "stop": 180000
+    },
+    {
+      "file": "m56-43.bin",
+      "name": "run-direct3-m56-43-180000-180915",
+      "order": 56,
+      "solver": "direct3",
+      "start": 180000,
+      "stop": 180915
+    },
+    {
+      "file": "m56-44.bin",
+      "name": "run-direct3-m56-44-0-6000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 0,
+      "stop": 6000
+    },
+    {
+      "file": "m56-44.bin",
+      "name": "run-direct3-m56-44-6000-12000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 6000,
+      "stop": 12000
+    },
+    {
+      "file": "m56-44.bin",
+      "name": "run-direct3-m56-44-12000-18000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 12000,
+      "stop": 18000
+    },
+    {
+      "file": "m56-44.bin",
+      "name": "run-direct3-m56-44-18000-24000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 18000,
+      "stop": 24000
+    },
+    {
+      "file": "m56-44.bin",
+      "name": "run-direct3-m56-44-24000-30000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 24000,
+      "stop": 30000
+    },
+    {
+      "file": "m56-44.bin",
+      "name": "run-direct3-m56-44-30000-36000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 30000,
+      "stop": 36000
+    },
+    {
+      "file": "m56-44.bin",
+      "name": "run-direct3-m56-44-36000-42000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 36000,
+      "stop": 42000
+    },
+    {
+      "file": "m56-44.bin",
+      "name": "run-direct3-m56-44-42000-48000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 42000,
+      "stop": 48000
+    },
+    {
+      "file": "m56-44.bin",
+      "name": "run-direct3-m56-44-48000-49355",
+      "order": 56,
+      "solver": "direct3",
+      "start": 48000,
+      "stop": 49355
+    },
+    {
+      "file": "m56-45.bin",
+      "name": "run-direct3-m56-45-0-3000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 0,
+      "stop": 3000
+    },
+    {
+      "file": "m56-45.bin",
+      "name": "run-direct3-m56-45-3000-6000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 3000,
+      "stop": 6000
+    },
+    {
+      "file": "m56-45.bin",
+      "name": "run-direct3-m56-45-6000-9000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 6000,
+      "stop": 9000
+    },
+    {
+      "file": "m56-45.bin",
+      "name": "run-direct3-m56-45-9000-12000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 9000,
+      "stop": 12000
+    },
+    {
+      "file": "m56-45.bin",
+      "name": "run-direct3-m56-45-12000-15000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 12000,
+      "stop": 15000
+    },
+    {
+      "file": "m56-45.bin",
+      "name": "run-direct3-m56-45-15000-18000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 15000,
+      "stop": 18000
+    },
+    {
+      "file": "m56-45.bin",
+      "name": "run-direct3-m56-45-18000-18907",
+      "order": 56,
+      "solver": "direct3",
+      "start": 18000,
+      "stop": 18907
+    },
+    {
+      "file": "m56-46.bin",
+      "name": "run-direct3-m56-46-0-2500",
+      "order": 56,
+      "solver": "direct3",
+      "start": 0,
+      "stop": 2500
+    },
+    {
+      "file": "m56-46.bin",
+      "name": "run-direct3-m56-46-2500-5000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 2500,
+      "stop": 5000
+    },
+    {
+      "file": "m56-46.bin",
+      "name": "run-direct3-m56-46-5000-7500",
+      "order": 56,
+      "solver": "direct3",
+      "start": 5000,
+      "stop": 7500
+    },
+    {
+      "file": "m56-46.bin",
+      "name": "run-direct3-m56-46-7500-10000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 7500,
+      "stop": 10000
+    },
+    {
+      "file": "m56-46.bin",
+      "name": "run-direct3-m56-46-10000-12500",
+      "order": 56,
+      "solver": "direct3",
+      "start": 10000,
+      "stop": 12500
+    },
+    {
+      "file": "m56-46.bin",
+      "name": "run-direct3-m56-46-12500-15000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 12500,
+      "stop": 15000
+    },
+    {
+      "file": "m56-46.bin",
+      "name": "run-direct3-m56-46-15000-15626",
+      "order": 56,
+      "solver": "direct3",
+      "start": 15000,
+      "stop": 15626
+    },
+    {
+      "file": "m56-47.bin",
+      "name": "run-direct3-m56-47-0-1250",
+      "order": 56,
+      "solver": "direct3",
+      "start": 0,
+      "stop": 1250
+    },
+    {
+      "file": "m56-47.bin",
+      "name": "run-direct3-m56-47-1250-2500",
+      "order": 56,
+      "solver": "direct3",
+      "start": 1250,
+      "stop": 2500
+    },
+    {
+      "file": "m56-47.bin",
+      "name": "run-direct3-m56-47-2500-3750",
+      "order": 56,
+      "solver": "direct3",
+      "start": 2500,
+      "stop": 3750
+    },
+    {
+      "file": "m56-47.bin",
+      "name": "run-direct3-m56-47-3750-5000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 3750,
+      "stop": 5000
+    },
+    {
+      "file": "m56-47.bin",
+      "name": "run-direct3-m56-47-5000-6250",
+      "order": 56,
+      "solver": "direct3",
+      "start": 5000,
+      "stop": 6250
+    },
+    {
+      "file": "m56-47.bin",
+      "name": "run-direct3-m56-47-6250-7500",
+      "order": 56,
+      "solver": "direct3",
+      "start": 6250,
+      "stop": 7500
+    },
+    {
+      "file": "m56-47.bin",
+      "name": "run-direct3-m56-47-7500-8750",
+      "order": 56,
+      "solver": "direct3",
+      "start": 7500,
+      "stop": 8750
+    },
+    {
+      "file": "m56-47.bin",
+      "name": "run-direct3-m56-47-8750-10000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 8750,
+      "stop": 10000
+    },
+    {
+      "file": "m56-47.bin",
+      "name": "run-direct3-m56-47-10000-11250",
+      "order": 56,
+      "solver": "direct3",
+      "start": 10000,
+      "stop": 11250
+    },
+    {
+      "file": "m56-47.bin",
+      "name": "run-direct3-m56-47-11250-12500",
+      "order": 56,
+      "solver": "direct3",
+      "start": 11250,
+      "stop": 12500
+    },
+    {
+      "file": "m56-47.bin",
+      "name": "run-direct3-m56-47-12500-13750",
+      "order": 56,
+      "solver": "direct3",
+      "start": 12500,
+      "stop": 13750
+    },
+    {
+      "file": "m56-47.bin",
+      "name": "run-direct3-m56-47-13750-15000",
+      "order": 56,
+      "solver": "direct3",
+      "start": 13750,
+      "stop": 15000
+    },
+    {
+      "file": "m56-47.bin",
+      "name": "run-direct3-m56-47-15000-16250",
+      "order": 56,
+      "solver": "direct3",
+      "start": 15000,
+      "stop": 16250
+    },
+    {
+      "file": "m56-47.bin",
+      "name": "run-direct3-m56-47-16250-17500",
+      "order": 56,
+      "solver": "direct3",
+      "start": 16250,
+      "stop": 17500
+    },
+    {
+      "file": "m56-47.bin",
+      "name": "run-direct3-m56-47-17500-18209",
+      "order": 56,
+      "solver": "direct3",
+      "start": 17500,
+      "stop": 18209
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-0-900",
+      "order": 56,
+      "solver": "direct1",
+      "start": 0,
+      "stop": 900
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-900-1800",
+      "order": 56,
+      "solver": "direct1",
+      "start": 900,
+      "stop": 1800
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-1800-2700",
+      "order": 56,
+      "solver": "direct1",
+      "start": 1800,
+      "stop": 2700
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-2700-3600",
+      "order": 56,
+      "solver": "direct1",
+      "start": 2700,
+      "stop": 3600
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-3600-4500",
+      "order": 56,
+      "solver": "direct1",
+      "start": 3600,
+      "stop": 4500
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-4500-5400",
+      "order": 56,
+      "solver": "direct1",
+      "start": 4500,
+      "stop": 5400
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-5400-6300",
+      "order": 56,
+      "solver": "direct1",
+      "start": 5400,
+      "stop": 6300
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-6300-7200",
+      "order": 56,
+      "solver": "direct1",
+      "start": 6300,
+      "stop": 7200
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-7200-8100",
+      "order": 56,
+      "solver": "direct1",
+      "start": 7200,
+      "stop": 8100
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-8100-9000",
+      "order": 56,
+      "solver": "direct1",
+      "start": 8100,
+      "stop": 9000
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-9000-9900",
+      "order": 56,
+      "solver": "direct1",
+      "start": 9000,
+      "stop": 9900
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-9900-10800",
+      "order": 56,
+      "solver": "direct1",
+      "start": 9900,
+      "stop": 10800
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-10800-11700",
+      "order": 56,
+      "solver": "direct1",
+      "start": 10800,
+      "stop": 11700
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-11700-12600",
+      "order": 56,
+      "solver": "direct1",
+      "start": 11700,
+      "stop": 12600
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-12600-13500",
+      "order": 56,
+      "solver": "direct1",
+      "start": 12600,
+      "stop": 13500
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-13500-14400",
+      "order": 56,
+      "solver": "direct1",
+      "start": 13500,
+      "stop": 14400
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-14400-15300",
+      "order": 56,
+      "solver": "direct1",
+      "start": 14400,
+      "stop": 15300
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-15300-16200",
+      "order": 56,
+      "solver": "direct1",
+      "start": 15300,
+      "stop": 16200
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-16200-17100",
+      "order": 56,
+      "solver": "direct1",
+      "start": 16200,
+      "stop": 17100
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-17100-18000",
+      "order": 56,
+      "solver": "direct1",
+      "start": 17100,
+      "stop": 18000
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-18000-18900",
+      "order": 56,
+      "solver": "direct1",
+      "start": 18000,
+      "stop": 18900
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-18900-19800",
+      "order": 56,
+      "solver": "direct1",
+      "start": 18900,
+      "stop": 19800
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-19800-20700",
+      "order": 56,
+      "solver": "direct1",
+      "start": 19800,
+      "stop": 20700
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-20700-21600",
+      "order": 56,
+      "solver": "direct1",
+      "start": 20700,
+      "stop": 21600
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-21600-22500",
+      "order": 56,
+      "solver": "direct1",
+      "start": 21600,
+      "stop": 22500
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-22500-23400",
+      "order": 56,
+      "solver": "direct1",
+      "start": 22500,
+      "stop": 23400
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-23400-24300",
+      "order": 56,
+      "solver": "direct1",
+      "start": 23400,
+      "stop": 24300
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-24300-25200",
+      "order": 56,
+      "solver": "direct1",
+      "start": 24300,
+      "stop": 25200
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-25200-26100",
+      "order": 56,
+      "solver": "direct1",
+      "start": 25200,
+      "stop": 26100
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-26100-27000",
+      "order": 56,
+      "solver": "direct1",
+      "start": 26100,
+      "stop": 27000
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-27000-27900",
+      "order": 56,
+      "solver": "direct1",
+      "start": 27000,
+      "stop": 27900
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-27900-28800",
+      "order": 56,
+      "solver": "direct1",
+      "start": 27900,
+      "stop": 28800
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-28800-29700",
+      "order": 56,
+      "solver": "direct1",
+      "start": 28800,
+      "stop": 29700
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-29700-30600",
+      "order": 56,
+      "solver": "direct1",
+      "start": 29700,
+      "stop": 30600
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-30600-31500",
+      "order": 56,
+      "solver": "direct1",
+      "start": 30600,
+      "stop": 31500
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-31500-32400",
+      "order": 56,
+      "solver": "direct1",
+      "start": 31500,
+      "stop": 32400
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-32400-33300",
+      "order": 56,
+      "solver": "direct1",
+      "start": 32400,
+      "stop": 33300
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-33300-34200",
+      "order": 56,
+      "solver": "direct1",
+      "start": 33300,
+      "stop": 34200
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-34200-35100",
+      "order": 56,
+      "solver": "direct1",
+      "start": 34200,
+      "stop": 35100
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-35100-36000",
+      "order": 56,
+      "solver": "direct1",
+      "start": 35100,
+      "stop": 36000
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-36000-36900",
+      "order": 56,
+      "solver": "direct1",
+      "start": 36000,
+      "stop": 36900
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-36900-37800",
+      "order": 56,
+      "solver": "direct1",
+      "start": 36900,
+      "stop": 37800
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-37800-38700",
+      "order": 56,
+      "solver": "direct1",
+      "start": 37800,
+      "stop": 38700
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-38700-39600",
+      "order": 56,
+      "solver": "direct1",
+      "start": 38700,
+      "stop": 39600
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-39600-40500",
+      "order": 56,
+      "solver": "direct1",
+      "start": 39600,
+      "stop": 40500
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-40500-41400",
+      "order": 56,
+      "solver": "direct1",
+      "start": 40500,
+      "stop": 41400
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-41400-42300",
+      "order": 56,
+      "solver": "direct1",
+      "start": 41400,
+      "stop": 42300
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-42300-43200",
+      "order": 56,
+      "solver": "direct1",
+      "start": 42300,
+      "stop": 43200
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-43200-44100",
+      "order": 56,
+      "solver": "direct1",
+      "start": 43200,
+      "stop": 44100
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-44100-45000",
+      "order": 56,
+      "solver": "direct1",
+      "start": 44100,
+      "stop": 45000
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-45000-45900",
+      "order": 56,
+      "solver": "direct1",
+      "start": 45000,
+      "stop": 45900
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-45900-46800",
+      "order": 56,
+      "solver": "direct1",
+      "start": 45900,
+      "stop": 46800
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-46800-47700",
+      "order": 56,
+      "solver": "direct1",
+      "start": 46800,
+      "stop": 47700
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-47700-48600",
+      "order": 56,
+      "solver": "direct1",
+      "start": 47700,
+      "stop": 48600
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-48600-49500",
+      "order": 56,
+      "solver": "direct1",
+      "start": 48600,
+      "stop": 49500
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-49500-50400",
+      "order": 56,
+      "solver": "direct1",
+      "start": 49500,
+      "stop": 50400
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-50400-51300",
+      "order": 56,
+      "solver": "direct1",
+      "start": 50400,
+      "stop": 51300
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-51300-52200",
+      "order": 56,
+      "solver": "direct1",
+      "start": 51300,
+      "stop": 52200
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-52200-53100",
+      "order": 56,
+      "solver": "direct1",
+      "start": 52200,
+      "stop": 53100
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-53100-54000",
+      "order": 56,
+      "solver": "direct1",
+      "start": 53100,
+      "stop": 54000
+    },
+    {
+      "file": "m56-48.bin",
+      "name": "run-direct1-m56-48-54000-54584",
+      "order": 56,
+      "solver": "direct1",
+      "start": 54000,
+      "stop": 54584
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-3150-3500",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 3150,
+      "stop": 3500
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-3500-3850",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 3500,
+      "stop": 3850
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-3850-4200",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 3850,
+      "stop": 4200
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-4200-4550",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 4200,
+      "stop": 4550
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-4550-4900",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 4550,
+      "stop": 4900
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-4900-5250",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 4900,
+      "stop": 5250
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-5250-5600",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 5250,
+      "stop": 5600
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-5600-5950",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 5600,
+      "stop": 5950
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-5950-6300",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 5950,
+      "stop": 6300
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-6300-6650",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 6300,
+      "stop": 6650
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-6650-7000",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 6650,
+      "stop": 7000
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-7000-7350",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 7000,
+      "stop": 7350
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-7350-7700",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 7350,
+      "stop": 7700
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-7700-8050",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 7700,
+      "stop": 8050
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-8050-8400",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 8050,
+      "stop": 8400
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-8400-8750",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 8400,
+      "stop": 8750
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-8750-9100",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 8750,
+      "stop": 9100
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-9100-9450",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 9100,
+      "stop": 9450
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-9450-9800",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 9450,
+      "stop": 9800
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-9800-10150",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 9800,
+      "stop": 10150
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-10150-10500",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 10150,
+      "stop": 10500
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-10500-10850",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 10500,
+      "stop": 10850
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-10850-11200",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 10850,
+      "stop": 11200
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-11200-11550",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 11200,
+      "stop": 11550
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-11550-11900",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 11550,
+      "stop": 11900
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-11900-12250",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 11900,
+      "stop": 12250
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-12250-12600",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 12250,
+      "stop": 12600
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-12600-12950",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 12600,
+      "stop": 12950
+    },
+    {
+      "file": "m56-49.bin",
+      "name": "run-fastrow-m56-49-12950-13062",
+      "order": 56,
+      "solver": "fastrow",
+      "start": 12950,
+      "stop": 13062
+    }
+  ],
+  "proof_id": "6ffb250c54a29986af01eb8003880d6f23d47226e4e1e0843e10f54606a30d0f",
+  "residuals_to_recheck": 8,
+  "verified_jobs": 101
+}
