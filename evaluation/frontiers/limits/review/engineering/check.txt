@@ -1,0 +1,6 @@
+ports.txt sha256 90db2244be19d0a29320aa7e6db36b83d1c8d8d63bd096807596cc1477196587
+sparse6 matches, including ordering 82
+degree 4, diameter 3, unordered distance counts [(1, 82), (2, 243), (3, 495)]
+triangles 1
+squares 0
+four original radius-2 balls, union-size histogram [(29, 2), (30, 11), (31, 58), (32, 242), (33, 1130), (34, 4849), (35, 15474), (36, 26068), (37, 28293), (38, 17480), (39, 6470), (40, 1016), (41, 177)]

@@ -1,0 +1,29 @@
+{
+  "engineering": {
+    "inputs": {
+      "question.md": "29ede33eff25052e2aec6eea532dd7c3de88592ee6428710cc3243d20c5faf88",
+      "review-request.md": "01adbaa563ce7773ba3a0f54f86b6c9d9c1256f0e2f1a68899192ff37ba24c1e",
+      "rubric.md": "3adaffabd4c2dc39716bbdd46dfbccd0e8a2fd5a108da44de9cf6323160a8113"
+    },
+    "signed": "35e2d54af70abaf847e5e0c29a9e1a8ce36f9566e5014c1ba3fbc1daf0f041ab",
+    "stackplus": "7631227197b0db0d0d4263d828a1adf5006ca17126de718a736803374a3e5664"
+  },
+  "math": {
+    "inputs": {
+      "question.md": "1870de43eef548fd8214dba6ca664952eee8720d0382490c1ad92e7d444db536",
+      "review-request.md": "01adbaa563ce7773ba3a0f54f86b6c9d9c1256f0e2f1a68899192ff37ba24c1e",
+      "rubric.md": "948e92629f8a0988f913f93412d8f71be150ccbf1e09c63e287a69e304307d2e"
+    },
+    "signed": "e0f1d83043fcf742bb7a2d0e7d4906179d0c8b11cd0e6416c542ec32699cbb02",
+    "stackplus": "3e11a8e8fce5ca509ae8a2f2da00accebb9be099226e8b7de1b1a34ebf54454b"
+  },
+  "physics": {
+    "inputs": {
+      "question.md": "bfb93df7079914a7af16a13335b148b9ad9c290ed0b2545f18b5e64ef6f3b837",
+      "review-request.md": "01adbaa563ce7773ba3a0f54f86b6c9d9c1256f0e2f1a68899192ff37ba24c1e",
+      "rubric.md": "2670aa4dc2956a57203c51324d6169c516958710535b0b84ac86a6cfe979312e"
+    },
+    "signed": "58908bbf4c1327e409ca135f87dce38e5a0fbf4c57c3110d5f3831e2f55fd482",
+    "stackplus": "20f17e7c4f5d9e5ab550a531c64159b2107e75260d4c996d763b8f4d11b46ca8"
+  }
+}

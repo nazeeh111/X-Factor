@@ -1,0 +1,340 @@
+{
+  "controller": {
+    "confirmation/bench.py": "fa24e9fa88949284b000e5dd243a426497804f0386ce1bd1169b96d839f0f3b6",
+    "discovery-and-transfer/baseline.json": "66fb911232ead83fb73dd55efd08e3fa055fc4e1d1def0df921725b4557b8cbb",
+    "frontiers/continuations/bench.py": "3681ca5a19b481768a1acbb8d2b2fd70b9fd66e869ae8cd6d05adf539cd185b9",
+    "frontiers/continuations/pins.json": "27378fc239f03ffb1bc53d57627671ad55363fb642ff8db5983b2ca0d001dd61",
+    "frontiers/continuations/protocol.md": "0163da252daac1123fa0a5b10591b741c980146517e4482ec504c68202682cef",
+    "frontiers/continuations/public.py": "cf9ef803a9f91aca20217100184bf188ad668923ddf4e5060df887f06044aa5a",
+    "frontiers/continuations/work.py": "4cc479ed7e861e58a3c8745e3105df2aa4e878d03ee491e585e1f71f9c4f7464",
+    "frontiers/followups/bench.py": "de3bb0135ba946f0dbf225d6bbe7b54734e7264800169d9e46d045ba06c3c803",
+    "frontiers/limits/assessment.md": "e2b934086828507dcbea6264b35c4d131794324b08bd0af6bf942aaa8d4e543d",
+    "frontiers/limits/bench.py": "5f5c45d8df4f2f28f4fafce14b94f47ddbc6b75bdb8bb1144d4a69df8a809403",
+    "frontiers/limits/controls.py": "551539b0c4d9d9bb9b1958686f001884a9a0883cb247dd43fcf32a1c5ad59651",
+    "frontiers/limits/launch.txt": "efef3853900318b5360a79f07813defe2bbc3e8bb3b0a9bc1b12021c331427f2",
+    "frontiers/limits/protocol.md": "96de635d598a381956dd5328c3605af594d188f75dc5febf3f6b4521059e4282",
+    "frontiers/limits/short.md": "2f07d0b2f72b92b06ce4b9bb72de99350c0f5d377ba274d335fe53f07f3d2bd6",
+    "replication/desks.py": "1bc3a9c6e60a8e7af0c571d2f55d33ad387d9864a18f6ee2e4f3cc82a82cc506",
+    "replication/participant.py": "635ccf59014d14fbc46566c09453ef1a642c078c7f7b0c6ebad6716a6cfc99f3"
+  },
+  "engines": {
+    "current": "ee842fb21ea28a96932a9e2cbf0596378369fdf54e5fda9f573d4fa65d40e8ce",
+    "frozen": "2004ba7ab214a18873fef6569d129b4780b48c3c55b48450e7036056d570138a",
+    "short": "3c7129bc46610bcad1bb999eda99bfdd15c972b0ca0fc78ff2ff03cc8e97a887"
+  },
+  "inputs": {
+    "engineering": {
+      "ports.txt": "90db2244be19d0a29320aa7e6db36b83d1c8d8d63bd096807596cc1477196587",
+      "question.md": "276d1e020ffec6d8e72d3fd7aaf0a7bf8b47572675a92c6ae124690fa0247e6e"
+    },
+    "math": {
+      "engelsma.txt": "4c9de9eeb7504fc00b7dd1b65de060b9c15a6831df4bb5b7cce60c5d2bb4bf9a",
+      "optimal342.txt": "09be385b8c9d956a7c778386758c7cbedf1cbf16aa69109413f61a3e53247ff9",
+      "question.md": "1c97c13c66075d51bc1b0dc30d0e60a629627a86c70fd69240e342c199e3707d"
+    },
+    "physics": {
+      "question.md": "cdb5f87a0f6e516ec544081efe957e85c2965af9a8686b14f7c02d4eafa9b441"
+    }
+  },
+  "questions": {
+    "engineering": "7266a78bf21ff7232f08d001eb0942ccbec085df0075a24cb88221968312b3ec",
+    "math": "e688fb2c1b22cec51abf7f304331390138f9b9f40aa5362af14d60cd684c34c0",
+    "physics": "e52b62e2cb95f59aea3ed81444cd43c9444e97c0da91aadea341be377ea2e1fd"
+  },
+  "revisions": {
+    "current": "1e74d676f9d43af2d1692644d0f00e5156c3741c",
+    "frozen": "45fef7e96c6bfeaa657dfe7e4381d8e22ce9542a",
+    "short": "1e74d676f9d43af2d1692644d0f00e5156c3741c"
+  },
+  "schedule": [
+    {
+      "arm": "mathrsi",
+      "cpu": 240,
+      "first": 900,
+      "id": "dd7aa10bb904",
+      "repeat": 1,
+      "seconds": 2700,
+      "task": "math"
+    },
+    {
+      "arm": "current",
+      "cpu": 240,
+      "first": 900,
+      "id": "eec8400b75bf",
+      "repeat": 1,
+      "seconds": 2700,
+      "task": "math"
+    },
+    {
+      "arm": "auto",
+      "cpu": 240,
+      "first": 900,
+      "id": "cea42732241e",
+      "repeat": 1,
+      "seconds": 2700,
+      "task": "physics"
+    },
+    {
+      "arm": "frozen",
+      "cpu": 240,
+      "first": 900,
+      "id": "9b90d352b53c",
+      "repeat": 1,
+      "seconds": 2700,
+      "task": "engineering"
+    },
+    {
+      "arm": "short",
+      "cpu": 240,
+      "first": 900,
+      "id": "06f419571319",
+      "repeat": 1,
+      "seconds": 2700,
+      "task": "math"
+    },
+    {
+      "arm": "native",
+      "cpu": 240,
+      "first": 900,
+      "id": "246baa379ef1",
+      "repeat": 1,
+      "seconds": 2700,
+      "task": "physics"
+    },
+    {
+      "arm": "current",
+      "cpu": 240,
+      "first": 900,
+      "id": "b16ad260bd44",
+      "repeat": 1,
+      "seconds": 2700,
+      "task": "engineering"
+    },
+    {
+      "arm": "auto",
+      "cpu": 240,
+      "first": 900,
+      "id": "90c80a477d26",
+      "repeat": 1,
+      "seconds": 2700,
+      "task": "math"
+    },
+    {
+      "arm": "frozen",
+      "cpu": 240,
+      "first": 900,
+      "id": "71bd6731f677",
+      "repeat": 1,
+      "seconds": 2700,
+      "task": "physics"
+    },
+    {
+      "arm": "short",
+      "cpu": 240,
+      "first": 900,
+      "id": "36a75e04fea2",
+      "repeat": 1,
+      "seconds": 2700,
+      "task": "engineering"
+    },
+    {
+      "arm": "native",
+      "cpu": 240,
+      "first": 900,
+      "id": "606e01dcd8b7",
+      "repeat": 1,
+      "seconds": 2700,
+      "task": "math"
+    },
+    {
+      "arm": "current",
+      "cpu": 240,
+      "first": 900,
+      "id": "fcefbee6ba89",
+      "repeat": 1,
+      "seconds": 2700,
+      "task": "physics"
+    },
+    {
+      "arm": "auto",
+      "cpu": 240,
+      "first": 900,
+      "id": "d408d96a088a",
+      "repeat": 1,
+      "seconds": 2700,
+      "task": "engineering"
+    },
+    {
+      "arm": "frozen",
+      "cpu": 240,
+      "first": 900,
+      "id": "91553a5630d3",
+      "repeat": 1,
+      "seconds": 2700,
+      "task": "math"
+    },
+    {
+      "arm": "short",
+      "cpu": 240,
+      "first": 900,
+      "id": "31ed1ea5acf0",
+      "repeat": 1,
+      "seconds": 2700,
+      "task": "physics"
+    },
+    {
+      "arm": "native",
+      "cpu": 240,
+      "first": 900,
+      "id": "7be183b92fbb",
+      "repeat": 1,
+      "seconds": 2700,
+      "task": "engineering"
+    },
+    {
+      "arm": "native",
+      "cpu": 240,
+      "first": 900,
+      "id": "946407a0676a",
+      "repeat": 2,
+      "seconds": 2700,
+      "task": "engineering"
+    },
+    {
+      "arm": "short",
+      "cpu": 240,
+      "first": 900,
+      "id": "de33dcb56a22",
+      "repeat": 2,
+      "seconds": 2700,
+      "task": "physics"
+    },
+    {
+      "arm": "frozen",
+      "cpu": 240,
+      "first": 900,
+      "id": "f86b922b98d7",
+      "repeat": 2,
+      "seconds": 2700,
+      "task": "math"
+    },
+    {
+      "arm": "auto",
+      "cpu": 240,
+      "first": 900,
+      "id": "bf9e23532543",
+      "repeat": 2,
+      "seconds": 2700,
+      "task": "engineering"
+    },
+    {
+      "arm": "current",
+      "cpu": 240,
+      "first": 900,
+      "id": "f04b09286d88",
+      "repeat": 2,
+      "seconds": 2700,
+      "task": "physics"
+    },
+    {
+      "arm": "native",
+      "cpu": 240,
+      "first": 900,
+      "id": "957018b5e0f1",
+      "repeat": 2,
+      "seconds": 2700,
+      "task": "math"
+    },
+    {
+      "arm": "short",
+      "cpu": 240,
+      "first": 900,
+      "id": "b1d6788d7c7d",
+      "repeat": 2,
+      "seconds": 2700,
+      "task": "engineering"
+    },
+    {
+      "arm": "frozen",
+      "cpu": 240,
+      "first": 900,
+      "id": "50f6729b75e7",
+      "repeat": 2,
+      "seconds": 2700,
+      "task": "physics"
+    },
+    {
+      "arm": "auto",
+      "cpu": 240,
+      "first": 900,
+      "id": "a508cdf4da9c",
+      "repeat": 2,
+      "seconds": 2700,
+      "task": "math"
+    },
+    {
+      "arm": "current",
+      "cpu": 240,
+      "first": 900,
+      "id": "7aed91dce230",
+      "repeat": 2,
+      "seconds": 2700,
+      "task": "engineering"
+    },
+    {
+      "arm": "native",
+      "cpu": 240,
+      "first": 900,
+      "id": "38c5106baff9",
+      "repeat": 2,
+      "seconds": 2700,
+      "task": "physics"
+    },
+    {
+      "arm": "short",
+      "cpu": 240,
+      "first": 900,
+      "id": "ea05fe9cbd85",
+      "repeat": 2,
+      "seconds": 2700,
+      "task": "math"
+    },
+    {
+      "arm": "frozen",
+      "cpu": 240,
+      "first": 900,
+      "id": "c592f8cacef5",
+      "repeat": 2,
+      "seconds": 2700,
+      "task": "engineering"
+    },
+    {
+      "arm": "auto",
+      "cpu": 240,
+      "first": 900,
+      "id": "4a4248c35a84",
+      "repeat": 2,
+      "seconds": 2700,
+      "task": "physics"
+    },
+    {
+      "arm": "current",
+      "cpu": 240,
+      "first": 900,
+      "id": "55e1bc86e3e7",
+      "repeat": 2,
+      "seconds": 2700,
+      "task": "math"
+    },
+    {
+      "arm": "mathrsi",
+      "cpu": 240,
+      "first": 900,
+      "id": "5421df2b1a18",
+      "repeat": 2,
+      "seconds": 2700,
+      "task": "math"
+    }
+  ],
+  "work": "b8cacf63224ce002f77d756577982817867f9699c3876cfd8fe77ede6104dac6"
+}

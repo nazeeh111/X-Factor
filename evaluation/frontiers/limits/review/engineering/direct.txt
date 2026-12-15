@@ -1,0 +1,5 @@
+c++ wall=17.0528 user=1.1120 sys=0.2634
+k=2 cuts=3321 labelled=3321 simple_exact=3075 radius_new=0 diameter_all=0
+k=3 cuts=88560 labelled=1328400 simple_exact=856545 radius_new=0 diameter_all=0
+k=4 cuts=1749060 labelled=367302600 simple_exact=195149583 radius_new=4906 diameter_all=0
+direct wall=307.8182 user=11.9170 sys=0.4475

@@ -1,0 +1,6 @@
+c++ wall=33.0587 user=1.4090 sys=0.3123
+k=2 cuts=3321 possible=10 completions=5 diameter_all=0
+k=3 cuts=88560 possible=342 completions=50 diameter_all=0
+k=4 cuts=1749060 possible=19930 completions=7582 diameter_all=0
+k=5 cuts=27285336 possible=780948 completions=591314 diameter_all=0
+filter wall=56.3433 user=1.8957 sys=0.0901
