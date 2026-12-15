@@ -33,3 +33,15 @@ From the repository root use Python 3.10 or later and a fresh path for new obser
 python3 -IBS evaluation/checkpoint-cost/compare.py
 python3 -IBS evaluation/checkpoint-cost/compare.py --measure /tmp/xf-checkpoint.jsonl
 ```
+
+## Validating long handoffs
+
+One correction can include 256 KiB of UTF-8 text. The revised reader checks the Unicode control ranges directly, preserving tabs, CR and LF. [Eight pairs per sample](notes.jsonl) on the same machine gave the following medians in CPU milliseconds. Version 0 is the earlier character loop and version 1 is the revised validator.
+
+| Input near the size limit | Earlier | Revised | Decision |
+|---|---:|---:|---|
+| Repeated ASCII text | 32.382 | 1.712 | Accept |
+| Repeated multilingual text | 28.733 | 1.458 | Accept |
+| Final byte is DEL | 30.791 | 1.726 | Reject |
+
+All 24 comparisons agreed on the returned bytes or rejection. A [separate test](../../tests/test_user_context.py) checks the selected character set against every code point in the interpreter's Unicode database. Run `python3 -IBS evaluation/checkpoint-cost/notes.py` for fresh measurements. This isolates validation on repeated strings. Process startup, reading files, saving a note, opening model context and any downstream use are outside the timer.

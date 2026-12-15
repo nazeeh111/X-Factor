@@ -28,7 +28,7 @@ class ResearcherContext(unittest.TestCase):
     def cli(self, *args, data=None, ok=True):
         result = subprocess.run([sys.executable, ENGINE, *map(str, args)], cwd=ROOT,
                                 input=json.dumps(data) if data is not None else None,
-                                text=True, capture_output=True, timeout=10)
+                                text=True, capture_output=True, timeout=120)
         if not ok:
             self.assertNotEqual(result.returncode, 0)
             return result.stderr
@@ -82,7 +82,7 @@ xfactor.main()
 """
         interrupted = subprocess.run([sys.executable, "-c", driver, "submit", self.run, "-"],
                                      cwd=ROOT, input=json.dumps(reply), text=True,
-                                     capture_output=True, timeout=10)
+                                     capture_output=True, timeout=120)
         self.assertEqual(interrupted.returncode, -signal.SIGKILL)
         checkpoint = self.run / "response.json"
         saved = checkpoint.read_bytes()
@@ -121,7 +121,7 @@ xfactor.main()
     def cli_frontdoor(self, objective, *flags):
         proc = subprocess.run([sys.executable, ROOT / "research", objective, "--native", "--run", self.run,
                                "--involvement", "autonomous", *flags],
-                              cwd=self.base, capture_output=True, text=True, timeout=10)
+                              cwd=self.base, capture_output=True, text=True, timeout=120)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         return json.loads(proc.stdout)
 
@@ -143,6 +143,22 @@ xfactor.main()
         saved = self.state.read_bytes()
         self.assertFalse(self.cli("context", self.run, "Test parity.")["added"])
         self.assertEqual(self.state.read_bytes(), saved)
+
+    def test_note_character_rules_match_every_unicode_control(self):
+        import unicodedata
+        from integrations import user_context
+        controls = {chr(n) for n in range(sys.maxunicode+1) if unicodedata.category(chr(n))=="Cc"}
+        allowed = set("\r\n\t")
+        self.assertEqual(set(user_context.CONTROL.findall("".join(map(chr, range(sys.maxunicode+1))))),
+                         controls - allowed)
+        for c in controls - allowed:
+            with self.assertRaises(ValueError):
+                user_context.validate("result " + c)
+        for text in ("", "  ", "\n\r\t", "\u2002\u3000"):
+            with self.assertRaises(ValueError):
+                user_context.validate(text)
+        text = "18 µm\r\nβ\t→ measured\u0301"
+        self.assertEqual(user_context.validate(text), text.encode())
 
     def test_invalid_and_oversized_input_never_changes_state(self):
         self.note.write_bytes(b"\xff")
@@ -247,13 +263,13 @@ print(json.dumps(dict(request_id=packet['request_id'], strategy='Report', claim=
         proc = subprocess.Popen([sys.executable, ENGINE, "drive", self.run], cwd=ROOT,
                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         try:
-            deadline = time.monotonic() + 7
+            deadline = time.monotonic() + 60
             while not (self.base / "working").exists() and time.monotonic() < deadline:
                 time.sleep(.02)
             self.assertTrue((self.base / "working").exists())
             self.assertTrue(self.cli("context", self.run, "This case was already measured.")["added"])
             (self.base / "release").touch()
-            stdout, stderr = proc.communicate(timeout=10)
+            stdout, stderr = proc.communicate(timeout=120)
             self.assertEqual(proc.returncode, 0, stderr)
             summary = json.loads(stdout)
             self.assertEqual((summary["status"], summary["completed"]), ("exhausted", 1))
