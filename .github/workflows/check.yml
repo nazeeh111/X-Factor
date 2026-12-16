@@ -217,7 +217,7 @@ jobs:
           python3 -IBS "$S/exposure.py" --check --repeat "$RUNNER_TEMP/browse"
   scheduling:
     runs-on: ubuntu-24.04
-    timeout-minutes: 100
+    timeout-minutes: 255
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
       - name: Check all frozen, timed and supplemental Ta32 proofs at both horizons
@@ -245,6 +245,8 @@ jobs:
       - name: Check all 2,136,013 nodes in the independent tree
         if: steps.checks.outputs.scheduling != 'controls'
         run: python3 -IBS evaluation/frontiers/inversions/splits/replay.py 36
+      - name: Independently check the 37-pair tree after all movement premises
+        run: python3 -IBS evaluation/frontiers/movement/exclusion.py --tree-only
   eliahou:
     runs-on: ubuntu-24.04
     timeout-minutes: 70

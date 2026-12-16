@@ -1,0 +1,1 @@
+{"tag": "generate-0", "command": ["./pieces", "input.txt", "37", "12", "6", "search37"], "exit": 0, "cpu": 3973.441623, "elapsed": 14907.366859, "cap": 10000, "completed": 580, "digest": "c14fd7a4779196da2e170e70f994f897a5fb1d5239e38b74bdd36e1cb9369ec0", "size": 21110782}
