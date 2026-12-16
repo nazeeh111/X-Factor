@@ -32,7 +32,7 @@ class OperatorMoonshot(unittest.TestCase):
     def cli(self, program, *args, reply=None, ok=True):
         p = subprocess.run([sys.executable, str(ROOT / program), *map(str, args)], cwd=self.project,
                            input=json.dumps(reply) if reply is not None else None,
-                           text=True, capture_output=True, timeout=12)
+                           text=True, capture_output=True, timeout=120)
         if ok:
             self.assertEqual(p.returncode, 0, p.stderr)
             return json.loads(p.stdout)

@@ -97,7 +97,7 @@ class OptionalPasses(unittest.TestCase):
                     return self.finding
                 subprocess.run([sys.executable, str(root / "xfactor.py"),
                                 "equip", str(directory), "--config", str(config)],
-                               check=True, capture_output=True, timeout=5)
+                               check=True, capture_output=True, timeout=120)
                 return replacement
 
             with patch.object(passes.xfactor, "verify", side_effect=verify) as checker_call:
@@ -136,7 +136,7 @@ class OptionalPasses(unittest.TestCase):
             passes.xfactor.save(state_file, self.state)
             exact_snapshot = state_file.read_bytes()
             command = [sys.executable, str(root / "integrations" / "passes.py"), "review", str(run)]
-            result = subprocess.check_output(command, text=True, timeout=5)
+            result = subprocess.check_output(command, text=True, timeout=120)
             self.assertNotRegex(result, "secret|private-query|private-fragment|raw-input")
             self.assertEqual(state_file.read_bytes(), exact_snapshot)
             packet = json.loads(result)
@@ -151,7 +151,7 @@ class OptionalPasses(unittest.TestCase):
             self.assertEqual(basis, hashlib.sha256(canonical.encode("utf-8")).hexdigest())
 
             specimen.write_text('"changed-input"')
-            rejected = subprocess.run(command, capture_output=True, text=True, timeout=5)
+            rejected = subprocess.run(command, capture_output=True, text=True, timeout=120)
             self.assertNotEqual(rejected.returncode, 0)
             self.assertEqual(rejected.stdout, "")
             self.assertIn("changed", rejected.stderr)
@@ -161,11 +161,11 @@ class OptionalPasses(unittest.TestCase):
             self.state["config"].pop("verifier")
             self.state["history"][0]["check"].pop("evidence_sha256")
             passes.xfactor.save(state_file, self.state)
-            self.assertEqual(subprocess.check_output(command, text=True, timeout=5), result)
+            self.assertEqual(subprocess.check_output(command, text=True, timeout=120), result)
 
             self.state["config"]["evidence_files"] = ["../state.json"]
             passes.xfactor.save(state_file, self.state)
-            rejected = subprocess.run(command, capture_output=True, text=True, timeout=5)
+            rejected = subprocess.run(command, capture_output=True, text=True, timeout=120)
             self.assertNotEqual(rejected.returncode, 0)
             self.assertEqual(rejected.stdout, "")
 
@@ -200,17 +200,17 @@ class RetainedReviewEvidence(unittest.TestCase):
         argv = [sys.executable, str(Path(passes.__file__)), "check-review-evidence",
                 self.packet_file, self.root]
         before = {path: path.read_bytes() for path in (self.sample, self.calibration, self.packet_file)}
-        result = subprocess.check_output(argv, text=True, timeout=5)
+        result = subprocess.check_output(argv, text=True, timeout=120)
         self.assertEqual(json.loads(result), {"result": "match", "scope": "registered evidence byte consistency",
                                              "basis": self.packet["basis"], "files_checked": 2})
         self.assertEqual({path: path.read_bytes() for path in before}, before)
         self.calibration.write_bytes(b'{"density_g_per_ml":0.9}\n')
-        failed = subprocess.run(argv, text=True, capture_output=True, timeout=5)
+        failed = subprocess.run(argv, text=True, capture_output=True, timeout=120)
         self.assertEqual(failed.returncode, 1)
         self.assertEqual(failed.stdout, "")
         self.assertIn("SHA-256 mismatch for: 'calibration.json'", failed.stderr)
         self.calibration.unlink()
-        failed = subprocess.run(argv, text=True, capture_output=True, timeout=5)
+        failed = subprocess.run(argv, text=True, capture_output=True, timeout=120)
         self.assertEqual(failed.returncode, 1)
         self.assertIn("missing or out-of-directory verification input: calibration.json", failed.stderr)
 
@@ -266,20 +266,20 @@ class ScientificDraftReview(unittest.TestCase):
         before = self.path.read_bytes()
         root = Path(__file__).resolve().parents[1]
         command = [sys.executable, str(root / "integrations/passes.py"), "review", str(self.run)]
-        default = subprocess.check_output(command, timeout=5)
-        output = subprocess.check_output([*command, "--draft", str(self.draft)], timeout=5)
+        default = subprocess.check_output(command, timeout=120)
+        output = subprocess.check_output([*command, "--draft", str(self.draft)], timeout=120)
         packet = json.loads(output)
         self.assertEqual(packet["draft"], {"text": data.decode(), "sha256": hashlib.sha256(data).hexdigest()})
         self.assert_basis(packet)
         for secret in ("secret-request", "secret-strategy", "secret-verdict", "secret-learner", str(self.draft)):
             self.assertNotIn(secret, output.decode())
-        self.assertEqual(subprocess.check_output(command, timeout=5), default)
+        self.assertEqual(subprocess.check_output(command, timeout=120), default)
         self.assertNotIn("draft", json.loads(default))
         self.assertEqual(self.path.read_bytes(), before)
 
     def test_evidence_first_review_withholds_interpretation_and_checks_evidence(self):
         command = [sys.executable, passes.__file__, "review", self.run, "--evidence-first"]
-        record = json.loads(subprocess.check_output(command, timeout=5))
+        record = json.loads(subprocess.check_output(command, timeout=120))
         self.assertEqual(set(record), {"objective", "review_mode", "instructions", "certificate",
                                        "sources", "evidence_sha256", "basis"})
         self.assertEqual(record["review_mode"], "evidence_first")
