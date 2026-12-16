@@ -1,0 +1,3 @@
+# Preserve the final blank lines of the sealed reports.
+engineering/paper-20/report.md whitespace=-blank-at-eof
+physics/paper-14/report.md whitespace=-blank-at-eof

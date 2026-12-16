@@ -1,0 +1,5 @@
+# Upgrading the supplied 41-vertex network
+
+Work in progress. The reference script checks 82 links, all degrees 4, and unordered distance counts 82, 243, 495 for distances 1, 2, 3. Single-link deletions leave between 10 and 29 unordered pairs farther apart than 3. I am checking all choices of k lost old edges together with all degree-restoring rewirings including links among old nodes. Relabeling any injection to the identity and the new vertex to 41 is free.
+
+A necessary test used by the program is as follows. Let S be the endpoints of the deleted edges. If deletion of a single selected edge leaves two vertices beyond distance 3 then every repair must use a new link on a path joining them. With both vertices outside S the new link must be between their old neighborhoods, and with one vertex outside the closed neighborhood of S the new link must be the last link from within the old two-ball of that vertex. A vertex losing a single link must satisfy every constraint forcing its use with the very same new neighbor.

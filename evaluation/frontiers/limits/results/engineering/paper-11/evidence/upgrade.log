@@ -1,0 +1,7 @@
+reference distances 1 2 3: 82 243 495
+critical pairs per deleted edge: 2:5 3:32 4:28 5:4 6:12 8:1
+k=2 sets=3321/3321 pass=10 calls=10 leaf[0..0]=5, checks=5 reach=0 solutions=0
+k=3 sets=88560/88560 pass=342 calls=678 leaf[0..1]=24,10, checks=90 reach=0 solutions=0
+k=4 sets=1749060/1749060 pass=19930 calls=43014 leaf[0..2]=614,327,128, checks=9460 reach=4 solutions=0
+k=5 sets=27285336/27285336 pass=780948 calls=1742038 leaf[0..3]=13156,9830,3102,597, checks=743302 reach=336 solutions=0
+k=6 sets=350161812/350161812 pass=22040769 calls=51549643 leaf[0..4]=309313,292920,138187,36885,4620, checks=79741511 reach=8046 solutions=0

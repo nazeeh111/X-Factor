@@ -1,0 +1,4 @@
+Reference pair counts by distance {1: 82, 2: 243, 3: 495}
+Two-loss regular insertions 3075
+Minimum far pairs, deleted edges, distance counts, far pairs (6, (6, 12), (16, 20), {1: 84, 2: 246, 3: 525, 4: 6}, [(0, 41, 4), (10, 12, 4), (10, 20, 4), (12, 14, 4), (20, 30, 4), (26, 41, 4)])
+Number attaining this minimum 1
