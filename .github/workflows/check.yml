@@ -144,6 +144,7 @@ jobs:
           python3 -IBS "$B/negative.py"
           (cd "$B/math" && python3 -IBS ../prior/math/compare.py)
           python3 -IBS "$B/prior/physics/check.py"
+          python3 -IBS evaluation/skill-transfer/report.py
           for field in physics engineering math; do
             for role in first second; do
               work="$(mktemp -d)"
