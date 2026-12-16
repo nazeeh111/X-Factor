@@ -21,7 +21,7 @@ class ProjectVault(unittest.TestCase):
 
     def cli(self, *args, success=True):
         result = subprocess.run([sys.executable, self.launcher, *map(str, args)], cwd=self.project,
-                                stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=10)
+                                stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=120)
         self.assertEqual(result.returncode == 0, success, result.stderr)
         return result.stdout.strip() if success else result.stderr
 

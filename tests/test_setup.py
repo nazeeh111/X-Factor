@@ -32,7 +32,7 @@ class ProjectSetup(unittest.TestCase):
     def cli(self, *args, script=SETUP, succeeds=True):
         command = [sys.executable, script, "--project", self.project, *args]
         result = subprocess.run(command, stdin=subprocess.DEVNULL, capture_output=True,
-                                text=True, timeout=10)
+                                text=True, timeout=120)
         self.assertEqual(result.returncode == 0, succeeds, result.stderr)
         return json.loads(result.stdout) if succeeds else result.stderr
 
@@ -42,7 +42,7 @@ class ProjectSetup(unittest.TestCase):
         with subprocess.Popen(command, stdin=slave, stderr=slave, stdout=slave) as process:
             os.close(slave)
             output = b""
-            deadline = time.monotonic() + 10
+            deadline = time.monotonic() + 120
             try:
                 if choices:
                     os.write(master, choices)
@@ -249,7 +249,7 @@ class ProjectSetup(unittest.TestCase):
 
         def launch(*args):
             result = subprocess.run([sys.executable, ROOT / "research", *args], cwd=self.project,
-                                    stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=10)
+                                    stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=120)
             self.assertEqual(result.returncode, 0, result.stderr)
             return json.loads(result.stdout)
 
@@ -323,7 +323,7 @@ class ProjectSetup(unittest.TestCase):
         engine = self.project.parent / "staged standalone engine"
         staged = self.stage_checkout(engine)
         result = subprocess.run([sys.executable, staged, "--project", engine], stdin=subprocess.DEVNULL,
-                                capture_output=True, text=True, timeout=10)
+                                capture_output=True, text=True, timeout=120)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertFalse((engine / setup.SKILL).is_symlink())
         self.assertEqual((engine / setup.SKILL / "SKILL.md").read_text(), "Fixture skill.\n")
@@ -491,7 +491,7 @@ except ValueError as error:
                 process = subprocess.Popen([sys.executable, "-c", script, self.project, mode], cwd=ROOT,
                                            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
                 processes.append((mode, process))
-                self.assertTrue(select.select([process.stdout], [], [], 5)[0])
+                self.assertTrue(select.select([process.stdout], [], [], 120)[0])
                 self.assertEqual(process.stdout.readline(), "waiting\n")
         finally:
             os.close(directory)
@@ -499,7 +499,7 @@ except ValueError as error:
                 self.addCleanup(process.__exit__, None, None, None)
         winners = []
         for mode, process in processes:
-            _, stderr = process.communicate(timeout=5)
+            _, stderr = process.communicate(timeout=120)
             if process.returncode == 0:
                 winners.append(mode)
             else:

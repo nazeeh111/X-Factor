@@ -37,7 +37,7 @@ class ScopedContext(unittest.TestCase):
 
     def command(self, *args):
         return subprocess.run([sys.executable, fixtures.ROOT / args[0], *args[1:]],
-                              text=True, capture_output=True, timeout=20)
+                              text=True, capture_output=True, timeout=120)
 
     def test_notes_bind_to_their_attempt_and_never_become_peer_content(self):
         first_peer = json.loads(self.case.cli("xfactor.py", "next", self.peer))

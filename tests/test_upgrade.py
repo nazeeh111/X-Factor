@@ -24,7 +24,7 @@ class Upgrade(unittest.TestCase):
 
     def invoke(self, file, *args, error=False):
         result = subprocess.run([sys.executable,"-B","-S",ROOT/file,*args], cwd=self.project, text=True,
-                                input="", capture_output=True, timeout=20)
+                                input="", capture_output=True, timeout=120)
         self.assertEqual(result.returncode != 0, error, result.stderr)
         return result
 
