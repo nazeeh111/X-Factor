@@ -53,3 +53,43 @@ python3 -IBS evaluation/on-demand/report.py "$work/repeat.jsonl"
 ```
 
 The application tests also cover unavailable inputs, a shared or withdrawn premise, changed assumptions, conflicting references, rechecks of unchanged evidence, malformed or cyclic edges and a deep chain. Source comparisons outside the proof can still bear on the result. A shortened trace must retain them.
+
+## Follow-up with incremental requests
+
+The [second protocol](wire.md) held all 72 assignments fixed. The host used `--changes` and reconstructed each request before continuing. Each arm paid for its own final confirmation. After answering, we also obtained the other view of the same proof and required the extracted statements and their links to agree.
+
+All 72 answers and all 72 full recoveries passed. The 47.4% reduction in immediate checks passed the check-count criterion. The **23.15%** byte reduction missed the other criterion again. The first comparison used a focused confirmation for both arms. At the same confirmation scope, changing the transport alone raised the measured byte saving to 13.14%.
+
+| Immediate work | Whole | Target | Fresh |
+|---|---:|---:|---:|
+| Checker calls | 342 | 180 | 180 |
+| CPU seconds | 67.50 | 36.43 | 38.41 |
+| Elapsed seconds | 1,048.09 | 579.90 | 603.05 |
+| Bytes returned | 638,238 | 490,516 | 494,754 |
+| Later CPU seconds | 24.73 | 56.65 | 65.48 |
+| CPU including later work and diagnostic | 92.50 | 93.40 | 104.18 |
+
+For immediate CPU, Target won 20 pairs and lost four against Whole. It won 14 and lost ten against Fresh. On output it won 22 and lost two against Whole. Against Fresh it won twelve and lost twelve. Fresh had less to send after the two substantive edits, at 247,374 bytes versus 402,162 with Target. Target's largest savings against Whole came from edits to file formatting, at 88,354 versus 208,948 bytes. Both methods still have to recheck a changed file.
+
+| Confirmation for Whole and Target | Incremental requests | Full requests, calculated from reconstructed messages |
+|---|---:|---:|
+| Full and focused respectively | 23.15% | 16.92% |
+| Both focused | 13.14% | 9.28% |
+| Both full | 21.34% | 15.60% |
+
+Whole returned 140,200 bytes in retests, 159,722 in confirmation and 338,316 from the remaining commands. Target used 65,844, 86,226 and 338,446. Repeating the same input information on every continuing request would have added 234,840 bytes to each route. Keeping a complete investigation current cost nearly the same CPU on Whole and Target. These figures support separate reporting of a quick answer and complete recovery. We retain whole-ledger rechecking as the default.
+
+The [raw log](wire.jsonl) has SHA-256 `58b7b4cc1eeccb03c5dbfb4a986b4a14dc061ade6fa78801c0fc4ce851c19029`. [Replay](traffic.py) checks the original answer digests, every checker invocation, the command totals and costs including the diagnostic read. The earlier [initial comparison](#the-request-and-the-rest-of-the-work) remains separate.
+
+```sh
+python3 -IBS evaluation/on-demand/traffic.py
+work="$(mktemp -d)"
+git archive f9f6eeaad75569aff62e3e0725ff9dd6ba67e531 | tar -xC "$work"
+(
+  set -e
+  cd "$work"
+  shasum -a 256 -c evaluation/on-demand/wire.sha256
+  python3 -IBS evaluation/on-demand/wire.py repeat.jsonl
+)
+python3 -IBS evaluation/on-demand/traffic.py "$work/repeat.jsonl"
+```
