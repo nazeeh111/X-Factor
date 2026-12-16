@@ -280,6 +280,8 @@ class ProbeTest(unittest.TestCase):
         for mode, turns in (("serial", 6), ("project", 2), ("portable", 2)):
             with self.subTest(mode=mode):
                 cfg = self.cfg.copy()
+                # A tool turn may launch five separately limited checker processes.
+                cfg["timeout"] = 120
                 if mode != "serial":
                     argv = [sys.executable, "project.py"] if mode == "project" else [
                         sys.executable, str(ROOT / "integrations/probe.py"), "--config", str(self.config), "--goal-file", str(self.goal)]

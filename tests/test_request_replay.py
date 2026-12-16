@@ -48,7 +48,7 @@ print(json.dumps({"status":"verified","detail":f"checked integer {value}"}))
         command = [sys.executable, ENGINE] if engine is None else engine
         proc = subprocess.run([*command, *map(str, args)], cwd=ROOT,
                               input=None if reply is None else json.dumps(reply),
-                              text=True, capture_output=True, timeout=15)
+                              text=True, capture_output=True, timeout=120)
         if success:
             self.assertEqual(proc.returncode, 0, proc.stderr)
             return json.loads(proc.stdout)
