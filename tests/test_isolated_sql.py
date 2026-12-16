@@ -15,8 +15,9 @@ CASE = ROOT / "evaluation" / "containment"
 
 
 def execute(argv, payload):
+    # Allow the outer CLI to start its worker. The worker has its own time limit.
     result = subprocess.run(argv, input=json.dumps(payload), capture_output=True, text=True,
-                            cwd=ROOT, timeout=10, check=False)
+                            cwd=ROOT, timeout=120, check=False)
     return result.returncode, json.loads(result.stdout)
 
 

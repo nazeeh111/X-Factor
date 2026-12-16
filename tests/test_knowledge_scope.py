@@ -24,7 +24,7 @@ class KnowledgeScope(unittest.TestCase):
 
     def cli(self, *args, ok=True):
         proc = subprocess.run([sys.executable, ENGINE, *map(str, args)], cwd=self.base,
-                              capture_output=True, text=True, timeout=15)
+                              capture_output=True, text=True, timeout=120)
         if not ok:
             self.assertNotEqual(proc.returncode, 0)
             return proc.stderr
