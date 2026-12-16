@@ -1,8 +1,6 @@
 # Testing faster ways to check a schedule
 
-A complete refutation must rule out every schedule within a stated number of pair reversals from the supplied Ta32 orders, under a makespan limit of 1782. A forward calculation proposes a tree. A different dynamic program reverses time and must confirm every leaf. The [published distance through 36](../inversions/splits/README.md) requires at least 37 reversals for a strict improvement. The exact minimum makespan remains unknown.
-
-The [next complete tree](37.md) has a separate checker and accounting. Count the premises and verify the leaves before inferring a stronger distance.
+A complete refutation must rule out every schedule within a stated number of pair reversals from the supplied Ta32 orders, under a makespan limit of 1782. A forward calculation proposes a tree. A different dynamic program reverses time and must confirm every leaf. The [earlier proof](../inversions/splits/README.md) excludes totals through 36. The [next complete tree](37.md) excludes 37. Every strict improvement requires **at least 38 reversed pairs**. The exact minimum makespan remains unknown.
 
 ## Which added work helped?
 
