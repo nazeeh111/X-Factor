@@ -1,6 +1,6 @@
 # P vs NP live research example
 
-On December 3, 2026, the active Codex host followed the repository's [X Factor skill](../../.agents/skills/x-factor/SKILL.md) for the bare objective `P vs NP` using the native packet interface and a five-round budget.
+On December 3, 2026, the active Codex host followed the then-current X Factor skill, now [Project Z](../../.agents/skills/project-z/SKILL.md) for the bare objective `P vs NP` using the native packet interface and a five-round budget.
 
 ```sh
 ./research --native --run research-runs/p-vs-np --steps 5 'P vs NP'

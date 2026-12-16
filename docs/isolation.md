@@ -12,7 +12,7 @@ The fixture has two series of five scale readings against a 1,000 mg reference. 
 python3 -B -S -m unittest discover -s tests -p test_isolated_sql.py -v
 ```
 
-The test submits both series through X Factor's configured tool. It observes **10 mg²** for the baseline and **31 mg²** for the shifted series. A submitted certificate that repeats 10 for the shifted series is rejected. The independent Python checker accepts the two correct integers against the registered readings. A successful SQL evaluation alone produces a tool observation.
+The test submits both series through Project Z's configured tool. It observes **10 mg²** for the baseline and **31 mg²** for the shifted series. A submitted certificate that repeats 10 for the shifted series is rejected. The independent Python checker accepts the two correct integers against the registered readings. A successful SQL evaluation alone produces a tool observation.
 
 To run a project calculation, copy the capability entry into your trusted configuration and set its script path relative to that configuration's working directory. Keep `-I -S` on the Python command. Supply the source statement in `sql` and its positional arguments in `parameters`. A native host can use the same adapter directly with JSON on stdin.
 

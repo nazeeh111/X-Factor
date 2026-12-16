@@ -81,4 +81,4 @@ An exit code of zero confirms all three expected decisions for the recorded inpu
 
 ## Portable regression
 
-After copying this example into your own project, run its full regression against your installed engine with `X_FACTOR_ROOT=/path/to/X-Factor python3 test.py`. Inside the original checkout the script finds the engine automatically.
+After copying this example into your own project, run its full regression against your installed engine with `PROJECT_Z_ROOT=/path/to/Project-Z python3 test.py`. Inside the original checkout the script finds the engine automatically.

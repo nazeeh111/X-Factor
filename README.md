@@ -1,24 +1,23 @@
-# <img src="docs/media/masthead.svg" width="860" alt="X Factor">
+# <img src="docs/media/masthead.svg" width="860" alt="Project Z">
 
-**X Factor helps coding agents investigate open questions and check their answers.** Use your current model and tools. For research that spans sessions, keep the original question, remaining budget, evidence and failed attempts in a local run. If an input changes, retest the conclusions that used it.
+**Project Z helps coding agents investigate open questions and check their answers.** Use your current model and tools. For research that spans sessions, keep the original question, remaining budget, evidence and failed attempts in a local run. If an input changes, retest the conclusions that used it.
 
 ## Start in your project
 
 Open your project in a coding agent that can read files and run commands, such as Codex, OpenCode or Claude Code. Paste this into the chat.
 
 ```text
-Install X Factor in this project from https://github.com/nazeeh111/X-Factor.
-While pull request #31 is open, use the codex/project-x-research branch.
+Install Project Z in this project from https://github.com/nazeeh111/Project-Z.
 Check that I can start and resume a question without spending a research round.
 ```
 
-Then ask a question in the same chat. For example, attach a paper and ask, “Can you reproduce Figure 2 from the parameters in the caption?” A bounded question can end with an answer and a working checker. For an investigation that spans sessions, ask the agent to **keep a research run**. You can return with new measurements and see how they change the earlier conclusion. [Project setup](docs/connect.md#set-up-x-factor-in-a-project) · [Resume from notes](docs/connect.md#continue-work-already-in-progress) · [Connect a model command](docs/connect.md#run-a-model-command)
+Then ask a question in the same chat. For example, attach a paper and ask, “Can you reproduce Figure 2 from the parameters in the caption?” A bounded question can end with an answer and a working checker. For an investigation that spans sessions, ask the agent to **keep a research run**. You can return with new measurements and see how they change the earlier conclusion. [Project setup](docs/connect.md#set-up-project-z-in-a-project) · [Resume from notes](docs/connect.md#continue-work-already-in-progress) · [Connect a model command](docs/connect.md#run-a-model-command)
 
 If work stalls, ask the agent to **try a moonshot**. It can test a different explanation or representation against a small case, then return to focused work within the same budget. Ask “Where did we leave off?” to recover the current evidence and next test. [Research controls](CLI.md)
 
 ## What has been checked?
 
-In [32 timed investigations](evaluation/frontiers/limits/README.md), two readers per field checked progress at 15 and 45 minutes. Native use and AutoResearch reached a verified milestone in 6 of 6 assignments each. Both X Factor versions and the shorter skill reached 5 of 6 each. MathRSI reached 2 of 2 on mathematics alone. There were only two repeats per question. Most investigators worked directly, so this tests the workflows offered to the model. [All trials and costs](evaluation/frontiers/limits/results.md) · [Why the skill is shorter](evaluation/skill-transfer/README.md)
+We tested the framework under its earlier name, X Factor. In [32 timed investigations](evaluation/frontiers/limits/README.md), two readers per field checked progress at 15 and 45 minutes. Native use and AutoResearch reached a verified milestone in 6 of 6 assignments each. Both X Factor versions and the shorter skill reached 5 of 6 each. MathRSI reached 2 of 2 on mathematics alone. There were only two repeats per question. Most investigators worked directly, so this tests the workflows offered to the model. [All trials and costs](evaluation/frontiers/limits/results.md) · [Why the skill is shorter](evaluation/skill-transfer/README.md)
 
 | Research question | Result and limit |
 |---|---|
@@ -30,7 +29,7 @@ These are findings across several workflows. Publication priority remains unveri
 
 ### Earlier results and follow-up proofs
 
-- **Paths in a 9-cube.** The best timed proof improved 255 to 250. A [prior table already implies 247](evaluation/prior-credit/README.md), so this earned no discovery credit. [Lean checks the 247 deduction and a later 244 argument](evaluation/frontiers/face-limits/README.md). Two later searches support **at most 219 edges** under the earlier forest bounds. They share lower-dimensional code. [First search](evaluation/frontiers/cube219/README.md) · [Second implementation](evaluation/frontiers/prefix/README.md) · [Fresh Linux replay](https://github.com/nazeeh111/X-Factor/actions/runs/49442522261/job/152195292086)
+- **Paths in a 9-cube.** The best timed proof improved 255 to 250. A [prior table already implies 247](evaluation/prior-credit/README.md), so this earned no discovery credit. [Lean checks the 247 deduction and a later 244 argument](evaluation/frontiers/face-limits/README.md). Two later searches support **at most 219 edges** under the earlier forest bounds. They share lower-dimensional code. [First search](evaluation/frontiers/cube219/README.md) · [Second implementation](evaluation/frontiers/prefix/README.md) · [Fresh Linux replay](https://github.com/nazeeh111/Project-Z/actions/runs/49442522261/job/152195292086)
 - **Numerical semigroups.** With four left primitives $m,m+1,a,b$, the Eliahou number is nonnegative for [every residue through depth 24](evaluation/frontiers/depth/README.md). The proof characterizes equality. A [separate criterion at any depth](evaluation/frontiers/depth/review/PATHS.md) needs an additional hypothesis. The unrestricted case remains open.
 - **Ta32 scheduling.** A shorter schedule must change [at least 14 machine orders](evaluation/frontiers/ta32/README.md) and [reverse at least 38 pairs](evaluation/frontiers/movement/37.md). The optimal length remains between 1774 and 1783.
 - **Reproducing a paper.** The [three-state cooling example](evaluation/frontiers/physics/README.md) reproduces near time 8.4317. Its printed heating parameters give no strict reversal under the specified divergences. [Four-page note](evaluation/frontiers/physics/mpemba.pdf) · [Rounding analysis](evaluation/frontiers/power/README.md)
@@ -46,7 +45,7 @@ These are findings across several workflows. Publication priority remains unveri
 ./research --resume RUN
 ```
 
-Replace `RUN` with a local run directory. Use your own search terms to find shared records containing every word, then inspect the supporting evidence and assumptions. [When literal search helped](evaluation/recall/interference/README.md) The impact view shows what changed and which premises lost support. Retest uses the configured verifier. The claims view returns the current statements with their assumptions and sources. [Compare three paired corrections](evaluation/repair/README.md) Review that command and its inputs before using it on another person's run. For an interpretation or assumption that changed, attach a note with `--resume RUN --context "…"`. [Register inputs, earlier premises and prior bounds](CLI.md#trace-a-claim-and-test-a-correction)
+Replace `RUN` with a local run directory. Use your own search terms to find shared records containing every word, then inspect the supporting evidence and assumptions. [When literal search helped](evaluation/recall/interference/README.md) The impact view shows what changed and which premises lost support. Retest uses the configured verifier. The claims view returns the current statements with their assumptions and sources. [Compare reuse and a fresh start on three new problems](evaluation/repair-transfer/README.md) Review that command and its inputs before using it on another person's run. For an interpretation or assumption that changed, attach a note with `--resume RUN --context "…"`. [Register inputs, earlier premises and prior bounds](CLI.md#trace-a-claim-and-test-a-correction)
 
 ## Replay a checked result
 

@@ -8,7 +8,7 @@ import tempfile
 from pathlib import Path
 
 EXAMPLE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("X_FACTOR_ROOT", EXAMPLE.parents[1])).resolve()
+ROOT = Path(os.environ.get("PROJECT_Z_ROOT") or os.environ.get("X_FACTOR_ROOT", EXAMPLE.parents[1])).resolve()
 
 
 def run(program, *args, payload=None):
@@ -25,7 +25,7 @@ def run(program, *args, payload=None):
 
 def main():
     if not (ROOT / "research").is_file():
-        sys.exit("Set X_FACTOR_ROOT to the X Factor checkout to test this copied plug-in.")
+        sys.exit("Set PROJECT_Z_ROOT to the Project Z checkout to test this copied plug-in.")
     with tempfile.TemporaryDirectory(prefix="xf-route-") as temp:
         directory = Path(temp)
         config = EXAMPLE / "config.json"

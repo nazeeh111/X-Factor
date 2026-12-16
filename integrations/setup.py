@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Register a trusted X Factor checkout and save defaults for one project."""
+"""Register a trusted Project Z checkout and save defaults for one project."""
 
 from __future__ import annotations
 
@@ -19,14 +19,15 @@ if not __package__:
 
 from integrations import involvement, knowledge, legacy, stack_tools, vault
 
-SKILL = Path(".agents", "skills", "x-factor")
-HOST_SKILLS = {"codex": SKILL, "opencode": SKILL, "claude-code": Path(".claude", "skills", "x-factor")}
-PREFERENCES = Path(".x-factor", "preferences.json")
-STACK_OFFER = Path(".x-factor", "stack-tools.json")
+SKILL = Path(".agents", "skills", "project-z")
+HOST_SKILLS = {"codex": SKILL, "opencode": SKILL, "claude-code": Path(".claude", "skills", "project-z")}
+PREFERENCES = Path(".project-z", "preferences.json")
+STACK_OFFER = Path(".project-z", "stack-tools.json")
+PREVIOUS = Path(".x-factor", "preferences.json")
 MODES = {"involvement": involvement.MODES}
 QUESTIONS = {
     "involvement": ("How involved would you like to be in the research?",
-                    ("Let X Factor run independently", "Send me updates", "Ask me when you need me to choose")),
+                    ("Let Project Z run independently", "Send me updates", "Ask me when you need me to choose")),
 }
 
 ROUND_LIMITS = {"efficient": 2, "balanced": 4, "maximum": 12}
@@ -38,7 +39,7 @@ ADVANCED_MODES = {
 ADVANCED_QUESTIONS = {
     "effort": ("How much effort should a new investigation use?",
                tuple(f"{mode.title()} ({limit} rounds)" for mode, limit in ROUND_LIMITS.items()) + ("Custom round limit",)),
-    "follow_up": ("If the question remains unresolved, what should X Factor pursue?",
+    "follow_up": ("If the question remains unresolved, what should Project Z pursue?",
                   ("Stay focused on the original question", "Investigate related questions", "Choose based on the evidence")),
     "knowledge": ("Which past research may a new investigation use?",
                   ("Only this investigation", "Other investigations in this project", "This project and specific projects I authorize")),
@@ -52,10 +53,23 @@ def local_directory(path, *, create=False):
         info = path.lstat()
     except FileNotFoundError:
         if create:
-            path.mkdir(mode=0o700 if path.name == ".x-factor" else 0o755)
+            path.mkdir(mode=0o700 if path.name in {".project-z", ".x-factor"} else 0o755)
         return
     if not stat.S_ISDIR(info.st_mode):
         raise ValueError(f"{path} must be a local directory.")
+
+
+def settings_path(project, record):
+    """Keep one profile and its related settings in place across the rename."""
+    project = Path(project)
+    old, new = project / PREVIOUS, project / PREFERENCES
+    for parent in (old.parent, new.parent):
+        local_directory(parent)
+    if old.exists() or old.is_symlink():
+        if new.exists() or new.is_symlink():
+            raise ValueError(f"Two project profiles found at {old} and {new}. Review both before continuing.")
+        return old.with_name(record.name)
+    return project / record
 
 
 def unique_object(pairs):
@@ -89,7 +103,7 @@ def validate_advanced(choices):
 
 def project_preferences(project: Path | str) -> dict:
     """Read the saved choices for new runs. An absent file yields no choices."""
-    path = Path(project) / PREFERENCES
+    path = settings_path(project, PREFERENCES)
     local_directory(path.parent)
     try:
         fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
@@ -127,12 +141,12 @@ def preference_root(workdir):
     start = Path(workdir).resolve()
     for directory in (start, *start.parents):
         if directory == Path.home() or directory == directory.parent:
-            if directory == start and (directory / PREFERENCES).is_file():
+            if directory == start and any((directory / p).is_file() for p in (PREFERENCES, PREVIOUS)):
                 return directory
             break
-        settings = directory / PREFERENCES
-        if (settings.exists() or settings.is_symlink() or (directory / ".git").exists()
-                or (directory / SKILL).exists() or (directory / ".claude/skills/x-factor").exists()):
+        if (any(os.path.lexists(directory / p) for p in (PREFERENCES, PREVIOUS))
+                or (directory / ".git").exists()
+                or (directory / SKILL).exists() or (directory / ".claude/skills/project-z").exists()):
             return directory
     return None
 
@@ -202,7 +216,7 @@ def skill_registered(project, destination, source):
 
 
 def install(project, source, destination, registered, current, chosen):
-    settings = project / PREFERENCES
+    settings = settings_path(project, PREFERENCES)
     local_directory(settings.parent, create=True)
     temporary = None
     link = None
@@ -321,7 +335,7 @@ def setup_project(project, *, involvement=None, interactive=False, skills_dir=SK
     optional = {"effort": effort, "follow_up": follow_up, "knowledge": knowledge}
     source = (ENGINE / SKILL).resolve()
     if destination is not None and not (source / "SKILL.md").is_file():
-        raise ValueError("This checkout is missing its X Factor skill.")
+        raise ValueError("This checkout is missing its Project Z skill.")
     initial = project_preferences(project)
     directory = os.open(project, os.O_RDONLY | os.O_DIRECTORY)
     try:
@@ -346,6 +360,14 @@ def setup_project(project, *, involvement=None, interactive=False, skills_dir=SK
             if initial.get(key) != current.get(key) and current.get(key) != chosen.get(key):
                 raise ValueError(f"Another setup saved a different {key} choice. Review it before updating.")
         install(project, source, destination, registered, current, chosen)
+        # A Git upgrade moves only our own skill. Clean up the previous
+        # registration after its replacement works, never a local skill.
+        if destination is not None:
+            old_link = destination.with_name("x-factor")
+            old_source = source.with_name("x-factor")
+            if (old_link.is_symlink() and not old_source.exists()
+                    and Path(os.path.abspath(old_link.parent / old_link.readlink())) == old_source):
+                old_link.unlink()
         if interactive and not current and not customize:
             print("You can also set a round budget, follow-up direction and past projects with --setup --customize.",
                   file=sys.stderr)
@@ -378,7 +400,7 @@ def ask_stack_tools():
 
 
 def setup_stack_tools(project, folder, names, interactive):
-    marker = project / STACK_OFFER
+    marker = settings_path(project, STACK_OFFER)
     directory = os.open(project, os.O_RDONLY | os.O_DIRECTORY)
     try:
         fcntl.flock(directory, fcntl.LOCK_EX)
@@ -407,7 +429,7 @@ def setup_stack_tools(project, folder, names, interactive):
                 args = [str(ENGINE / "research"), "--setup", "--project", str(project), "--skills-dir", str(folder)]
                 for name in selected:
                     args.extend(["--stack-tool", name])
-                raise ValueError(f"X Factor is ready. Stack+ installation did not finish. {error}\n"
+                raise ValueError(f"Project Z is ready. Stack+ installation did not finish. {error}\n"
                                  f"Retry with {shlex.join(args)}") from error
         if not answered:
             with NamedTemporaryFile(dir=marker.parent, mode="w", encoding="utf-8") as out:
@@ -460,7 +482,7 @@ def main():
             extras.update(vault.configure(project.resolve(), mode, args.vault or args.create_vault,
                                           interactive and extras["stack_offer_answered"]))
         except (OSError, ValueError) as error:
-            raise ValueError(f"X Factor is ready. Could not configure the vault. {error}") from error
+            raise ValueError(f"Project Z is ready. Could not configure the vault. {error}") from error
     except (EOFError, KeyboardInterrupt):
         parser.exit(1, "Setup stopped. Run setup again when you are ready.\n")
     except (OSError, ValueError) as error:

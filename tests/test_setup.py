@@ -293,13 +293,13 @@ class ProjectSetup(unittest.TestCase):
         raw = subprocess.check_output([sys.executable, ROOT / "research", "--setup", "--host", "claude-code"],
                                       cwd=folder, stdin=subprocess.DEVNULL, text=True)
         self.assertEqual(json.loads(raw)["project"], str(self.project))
-        self.assertTrue((self.project / ".claude/skills/x-factor").is_symlink())
-        self.assertFalse((folder / ".x-factor").exists())
+        self.assertTrue((self.project / ".claude/skills/project-z").is_symlink())
+        self.assertFalse((folder / ".project-z").exists())
 
     def test_explicit_run_settings_can_bypass_an_unsupported_project_profile(self):
         with tempfile.TemporaryDirectory() as directory:
             project = Path(directory)
-            profile = project / ".x-factor/preferences.json"
+            profile = project / ".project-z/preferences.json"
             profile.parent.mkdir()
             profile.write_text('{"version":99}')
             self.assertEqual(setup.run_preferences(project, involvement="autonomous")["knowledge"], "isolated")
@@ -312,6 +312,47 @@ class ProjectSetup(unittest.TestCase):
             self.assertNotIn("learning", packet)
             self.assertNotIn("consultation", packet)
             self.assertEqual(profile.read_text(), '{"version":99}')
+
+    def test_upgrade_keeps_one_profile_and_only_replaces_our_registration(self):
+        home = self.project / ".x-factor"
+        engine = home / "engine"
+        script = self.stage_checkout(engine)
+        settings = home / "preferences.json"
+        settings.write_text('{"version":3,"involvement":"updates","knowledge":"isolated"}')
+        (home / "stack-tools.json").write_text('{"version":1,"answered":true}')
+        (home / "vault.json").write_text('{"version":1,"vault":null}')
+        original = {path: path.read_bytes() for path in home.glob("*.json")}
+        link = self.registration.with_name("x-factor")
+        link.parent.mkdir(parents=True)
+        link.symlink_to("../../.x-factor/engine/.agents/skills/x-factor")
+        sibling = self.project / ".claude/skills/x-factor"
+        sibling.parent.mkdir(parents=True)
+        sibling.symlink_to("../../unrelated")
+        for host in ("codex", "opencode", "claude-code"):
+            entry = self.cli("--host", host, script=script)
+            self.assertEqual(Path(entry["skill"]).name, "project-z")
+            self.assertEqual(entry["knowledge"], "isolated")
+            self.assertTrue(entry["stack_offer_answered"])
+            self.assertEqual(setup.run_preferences(link.parent)["involvement"], "updates")
+        self.assertFalse(link.is_symlink())
+        self.assertEqual(sibling.readlink(), Path("../../unrelated"))
+        self.assertFalse(self.preferences.parent.exists())
+        self.assertEqual({p: p.read_bytes() for p in original}, original)
+        self.cli("--involvement", "consult", script=script)
+        self.assertEqual(json.loads(settings.read_bytes())["involvement"], "consult")
+        self.assertFalse(self.preferences.parent.exists())
+
+    def test_ambiguous_upgrade_cannot_broaden_knowledge_or_replace_settings(self):
+        old = self.project / setup.PREVIOUS
+        for path, mode in ((old, "isolated"), (self.preferences, "project")):
+            path.parent.mkdir()
+            path.write_text(json.dumps(dict(version=3, involvement="updates", knowledge=mode)))
+        snapshot = [path.read_bytes() for path in (old, self.preferences)]
+        self.assertIn("Two project profiles", self.cli(succeeds=False))
+        with self.assertRaisesRegex(ValueError, "Two project profiles"):
+            setup.run_preferences(self.project)
+        self.assertEqual(snapshot, [path.read_bytes() for path in (old, self.preferences)])
+        self.assertFalse(self.registration.exists())
 
     def test_matching_skill_and_standalone_checkout(self):
         self.registration.parent.mkdir(parents=True)
@@ -329,7 +370,7 @@ class ProjectSetup(unittest.TestCase):
         self.assertEqual((engine / setup.SKILL / "SKILL.md").read_text(), "Fixture skill.\n")
 
     def test_host_registration_shares_preferences_and_source(self):
-        claude_skill = self.project / ".claude" / "skills" / "x-factor"
+        claude_skill = self.project / ".claude" / "skills" / "project-z"
         claude = self.cli("--host", "claude-code", "--involvement", "consult")
         self.assertEqual(claude["skill"], str(claude_skill.relative_to(self.project)))
         self.assertEqual(claude_skill.resolve(), (ROOT / setup.SKILL).resolve())
@@ -353,7 +394,7 @@ class ProjectSetup(unittest.TestCase):
             with self.subTest(directory=directory):
                 installed = self.cli("--skills-dir", directory, "--involvement", "consult")
                 target = self.project / installed["skill"]
-                self.assertEqual(target, self.project / directory / "x-factor")
+                self.assertEqual(target, self.project / directory / "project-z")
                 self.assertEqual(target.resolve(), (ROOT / setup.SKILL).resolve())
                 saved = self.preferences.stat()
                 link = target.lstat()
@@ -379,7 +420,7 @@ class ProjectSetup(unittest.TestCase):
                 self.cli("--skills-dir", directory, succeeds=False)
                 self.assertFalse(self.preferences.exists())
                 self.assertEqual(list(outside.iterdir()), [])
-        occupied = self.project / "unrelated/skills/x-factor"
+        occupied = self.project / "unrelated/skills/project-z"
         occupied.mkdir(parents=True)
         (occupied / "SKILL.md").write_text("Another local skill.\n")
         self.assertIn("different entry", self.cli("--skills-dir", "unrelated/skills", succeeds=False))
@@ -390,7 +431,7 @@ class ProjectSetup(unittest.TestCase):
     def test_conflicting_host_skill_preserves_other_registration_and_preferences(self):
         self.cli("--host", "codex", "--involvement", "updates")
         original = self.preferences.read_bytes()
-        unrelated = self.project / ".claude" / "skills" / "x-factor" / "SKILL.md"
+        unrelated = self.project / ".claude" / "skills" / "project-z" / "SKILL.md"
         unrelated.parent.mkdir(parents=True)
         unrelated.write_text("Local Claude skill.\n")
         self.assertIn("different entry", self.cli("--host", "claude-code", succeeds=False))
@@ -409,7 +450,7 @@ class ProjectSetup(unittest.TestCase):
         return integration / SETUP.name
 
     def test_project_local_engine_uses_a_portable_registration(self):
-        engine = self.project / ".x-factor" / "engine"
+        engine = self.project / ".project-z" / "engine"
         result = self.cli(script=self.stage_checkout(engine))
         self.assertEqual(result["project"], str(self.project))
         self.assertFalse(self.registration.readlink().is_absolute())

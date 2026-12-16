@@ -21,11 +21,13 @@ Every [operator receipt](runs.jsonl) correctly distinguished the partial numeric
 
 Run `python3 -IBS evaluation/skill-transfer/report.py` in the repository. It checks the archived rows against their digest, verifies the schedule, recomputes the operational checks from the reported fields and tests the threshold against both sets of scientific grades. The published records omit private workspace paths and the open request IDs. Only repeating the exercise can directly test a new installation. The [counting method](../frontiers/limits/operation.md#visible-instruction-cost) separates supplied instructions from actual model use.
 
-To repeat slot 1, use a full checkout containing the [fixture revision](https://github.com/nazeeh111/X-Factor/tree/2bfce3e3f3eedb8833579fa2be9596a6b61977b8), Python 3.10+ and C++17. The exercise uses local Git archives and checks for changes to the fixture code and data. Choose a new slot directory for each assignment.
+To repeat slot 1, use a full checkout containing the [fixture revision](https://github.com/nazeeh111/Project-Z/tree/2bfce3e3f3eedb8833579fa2be9596a6b61977b8), Python 3.10+ and C++17. The exercise uses local Git archives and checks for changes to the fixture code and data. Use the archived installation before the Project Z rename so both operators see the original skill name. Choose a new slot directory for each assignment.
 
 ```sh
-B=evaluation/skill-transfer
 work="$(mktemp -d)"
+git clone --quiet --no-checkout . "$work/replay"
+git -C "$work/replay" switch --detach 5c8faf217d712ba026177cdcb50b07ef51a4ac97
+B="$work/replay/evaluation/skill-transfer"
 python3 -IBS "$B/exercise.py" prepare "$work/desk" 1
 python3 -IBS "$B/exercise.py" open "$work/desk" 1
 ```

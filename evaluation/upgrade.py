@@ -60,7 +60,8 @@ def check_release(engine):
 def exercise(source, version):
     with TemporaryDirectory() as tmp:
         project = Path(tmp).resolve() / "project with spaces"
-        engine = project / ".x-factor" / "engine"
+        home = project / (".project-z" if version == "current" else ".x-factor")
+        engine = home / "engine"
         if version == "upstream":
             # A real update exercises Git's removal of old tracked modules.
             head = git(ROOT, "rev-parse", "HEAD")
@@ -79,7 +80,7 @@ def exercise(source, version):
         run = project / "research-runs" / "pending"
         initial = invoke(project, cli, "--native", "--run", run, "Investigate a mass balance.")
         saved = run / "state.json"
-        profile = project / ".x-factor" / "preferences.json"
+        profile = home / "preferences.json"
         notes = run / ".learner-practice" / "response.json"
         notes.parent.mkdir(exist_ok=True)
         notes.write_bytes(b'{"draft":"user owned"}')
@@ -99,10 +100,13 @@ def exercise(source, version):
         hosts = ["opencode", "claude-code", "codex"]
         for host in hosts:
             entry = invoke(project, cli, "--setup", "--host", host)
-            require((project / entry["skill"]).resolve() == (engine / ".agents/skills/x-factor").resolve(),
+            require((project / entry["skill"]).resolve() == (engine / ".agents/skills/project-z").resolve(),
                     f"{host} resolved to the wrong checkout")
             require("learning" not in entry and "study" not in json.dumps(entry).lower()
                     and entry["involvement"] == "updates", f"Incorrect settings for {host}")
+        require(not (project/".agents/skills/x-factor").is_symlink(), "Stale skill registration")
+        require(profile.is_file() and not (project / (".x-factor" if version == "current" else ".project-z")
+                                           / "preferences.json").exists(), "Split preferences after upgrade")
         other = invoke(project, cli, "--native", "--run", run.with_name("next"), "Continue the mass balance.")
         require("learning" not in other and digest(notes) == private and digest(saved) == checkpoint,
                 "Private files or prior research changed")

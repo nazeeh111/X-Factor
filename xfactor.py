@@ -1906,7 +1906,7 @@ def show_update(state, *, recheck=None):
                 message += "."
             if waiting:
                 message = (message + " Waiting for your choice.").strip()
-            print(f"X Factor {label} {len(history)} — {message}", file=sys.stderr, flush=True)
+            print(f"Project Z {label} {len(history)} — {message}", file=sys.stderr, flush=True)
         except OSError:
             pass
 

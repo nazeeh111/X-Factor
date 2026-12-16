@@ -10,7 +10,7 @@ If the conclusion turns on how the evidence is interpreted, ask a fresh reader t
 
 ## Package a LaTeX manuscript
 
-From the X Factor checkout, point the builder at the main file and choose a new output directory.
+From the Project Z checkout, point the builder at the main file and choose a new output directory.
 
 ```sh
 python3 integrations/paper.py paper/main.tex --out delivery
