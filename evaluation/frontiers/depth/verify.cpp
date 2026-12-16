@@ -114,6 +114,7 @@ struct Node {
     int price;
     array<int,3> parent;
     array<int,3> payments{};
+    array<int,3> position;
 };
 
 // A nonnegative payment goes from a cell to a coordinate predecessor.
@@ -127,6 +128,9 @@ void validate(const vector<Node>& nodes) {
             int u=nodes[v].parent[i], y=nodes[v].payments[i];
             if (y==0) continue;
             insist(y>0 && u>=0 && size_t(u)<v,"Invalid payment");
+            auto expected=nodes[v].position;
+            if (--expected[i]<0 || nodes[u].position!=expected)
+                throw runtime_error("Payment to a non-predecessor");
             rest[v]+=y;
             rest[u]-=y;
         }
@@ -226,7 +230,7 @@ void certify(const Hull& h, int q) {
             int level=i+min(high,q-i);
             int penalty=min(high,q-i)-min(plain,q-i);
             free &= (3*q-4*level+penalty==3*q-4*(i+j+k));
-            nodes.push_back({3*q-4*level+penalty, {below,earlier,previous}});
+            nodes.push_back({3*q-4*level+penalty, {below,earlier,previous}, {}, {i,j,k}});
         }
     }
     if (free) {++base;return;}

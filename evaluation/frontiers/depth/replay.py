@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 from tempfile import TemporaryDirectory
 
 
@@ -39,7 +40,41 @@ def records():
     return data
 
 
+def original_checker():
+    with gzip.open(HERE/"reviewed.cpp.gz", "rb") as f:
+        source = f.read(100000)
+    require(digest(source) == "ea400d74e1bf7f61ab99cec290fec5260ae6c6bd761c93fc77989bbc88aad018",
+            "Changed historical checker")
+    return source
+
+
+def independent():
+    """Run the sealed audit against the exact revision it challenged."""
+    source = HERE/"review"
+    manifest = (source/"SHA256SUMS").read_bytes()
+    require(digest(manifest) == "c18625043c55e92e1b52df27624bd142d534d7fd98d160140b6c0129624419b3",
+            "Changed review")
+    with TemporaryDirectory() as folder:
+        work = Path(folder).resolve()
+        for line in manifest.decode().splitlines():
+            key, name = line.split("  ", 1)
+            raw = (source/name).read_bytes()
+            require(digest(raw)==key, "Changed review file "+name)
+            (work/name).write_bytes(raw)
+        (work/"verify.cpp").write_bytes(original_checker())
+        (work/"cells.jsonl").write_bytes((HERE/"cells.jsonl").read_bytes())
+        (work/"proofs").mkdir()
+        for r in records():
+            name = f'{r["q"]}.proof.gz'
+            (work/"proofs"/name).write_bytes((HERE/"proofs"/name).read_bytes())
+        subprocess.run([sys.executable,"-IBS",work/"verify.py",work],
+                       cwd=work, check=True, stdin=subprocess.DEVNULL)
+
+
 def costs(data):
+    sources = {"verify":digest(original_checker()), "prove":digest((HERE/"prove.cpp").read_bytes())}
+    require(digest((HERE/"verify.cpp").read_bytes()) == "37a6989886ec13280f14cfb3f47d3eeed6f4da34cf245a6421e6ab7709f52347",
+            "Changed verifier after coordinate checks")
     pilot = (HERE/"pilot.txt").read_text()
     for r in data[:14]:
         q = r["q"]
@@ -55,7 +90,7 @@ def costs(data):
         limit = 480 if task=="prove" else 240
         inner = r["search" if task=="prove" else "verify"]
         require(t["task"]==task and t["q"]==q and t["size"]==r["size"] and t["proof"]==r["sha256"]
-                and t["source"]==digest((HERE/(task+".cpp")).read_bytes()) and t["exit"]==0
+                and t["source"]==sources[task] and t["exit"]==0
                 and 0<t["elapsed"]<float("inf") and inner<=t["cpu"]+.002 and t["cpu"]<=t["cap"]==limit
                 and t["argv"]==["./"+task,str(q),str(q)]+(["1000000"] if task=="prove" else []),
                 "Incomplete or altered timing record")
@@ -131,7 +166,7 @@ def adverse(root, data, sanitize):
     restore(data[1], root)
     run(root,"verify",0,1,error="Bad depth")
     run(root,"verify",1,36,error="Bad depth")
-    print("Rejected five invalid payments, seven broken proofs and two invalid depth ranges.",flush=True)
+    print("Rejected six invalid payments, seven broken proofs and two invalid depth ranges.",flush=True)
 
 
 def main():
@@ -139,7 +174,12 @@ def main():
     parser.add_argument("--through", type=int, help="Check depths starting at 1 and ending here")
     parser.add_argument("--regenerate", action="store_true", help="Also reconstruct every parameter cut")
     parser.add_argument("--sanitize", action="store_true", help="Enable undefined behavior checks in C++")
+    parser.add_argument("--review", action="store_true", help="Reproduce the independent audit of the original verifier")
     args = parser.parse_args()
+    if args.review:
+        if args.regenerate or args.through is not None or args.sanitize:
+            parser.error("--review uses the entire sealed archive and its own compiler flags")
+        return independent()
     all_depths = data = records()
     costs(data)
     if args.through is not None:

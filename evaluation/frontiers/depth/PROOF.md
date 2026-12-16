@@ -58,7 +58,7 @@ $$\sum_{x\in X}(3q-4n)=\sum_{x\in X}\sum_{r:x+e_r\notin X}(x_r+1)(q-n).$$
 
 To see this, subtract incoming from outgoing weights on the three positive coordinate edges. The outgoing sum is $(n+3)(q-n)$ and the incoming sum is $n(q-n+1)$, since every predecessor belongs to the ideal. All boundary terms are nonnegative. If any point of the degree-$q$ simplex is absent, a path from zero to that point has a first missing step, of positive weight. Thus equality requires the full simplex.
 
-**Strict case.** Otherwise decrease the price at the origin by one, obtaining $p'$. Find nonnegative integral weights on edges from triples to their immediate coordinate predecessors. For each vertex require
+**Strict case.** Otherwise decrease the price at the origin by one, obtaining $p'$. Find nonnegative integral weights on edges from triples to their immediate coordinate predecessors. For each positive payment the verifier checks that the recipient has exactly the sender’s coordinates with one subtracted in the indicated direction. An earlier index alone cannot establish this. For each vertex require
 
 $$p'(x)+\sum_{x\to y} f_{xy}-\sum_{y\to x} f_{yx}\ \ge\ 0.$$
 
