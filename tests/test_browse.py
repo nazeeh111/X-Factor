@@ -108,7 +108,7 @@ class Browse(unittest.TestCase):
         self.assertEqual(search()["matches"], 0)
         self.assertEqual(calls, [1, 1])
 
-    def test_irrelevant_records_do_not_trigger_checks_and_match_is_never_sufficient(self):
+    def test_only_selected_references_open_files_and_stale_matches_fail(self):
         self.save()
         calls = []
         def observe(peer, number):
@@ -119,17 +119,17 @@ class Browse(unittest.TestCase):
             return findings.browse(xfactor.peer_records(self.reader, self.state, local_only=True),
                                    observe, **options)
 
-        first = read(query="Cold")["runs"][0]["findings"][0]
-        self.assertEqual(calls, [1])
+        first = self.browse(query="Cold")["runs"][0]["findings"][0]
+        self.assertEqual(calls, [])
         self.assertEqual(read(pick=[first["ref"]])[0]["attempt"], 1)
-        self.assertEqual(calls, [1, 1])
+        self.assertEqual(calls, [1])
         self.data.write_text("recalibrated")
         with self.assertRaises(ValueError):
             read(pick=[first["ref"]])
-        self.assertEqual(calls, [1, 1, 1])
+        self.assertEqual(calls, [1, 1])
         with self.assertRaises(ValueError):
             read(pick=["does-not-match"])
-        self.assertEqual(calls, [1, 1, 1])
+        self.assertEqual(calls, [1, 1])
 
     def test_reordered_proof_or_withdrawal_cannot_substitute_for_current_match(self):
         self.save()
