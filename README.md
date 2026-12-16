@@ -7,8 +7,9 @@
 Open your project in a coding agent that can read files and run commands, such as Codex, OpenCode or Claude Code. Paste this into the chat.
 
 ```text
-Install X Factor in this project.
-https://github.com/nazeeh111/X-Factor
+Install X Factor in this project from https://github.com/nazeeh111/X-Factor.
+While pull request #31 is open, use the codex/project-x-research branch.
+Check that I can start and resume a question without spending a research round.
 ```
 
 Then ask a question in the same chat. For example, attach a paper and ask, “Can you reproduce Figure 2 from the parameters in the caption?” A bounded question can end with an answer and a working checker. For an investigation that spans sessions, ask the agent to **keep a research run**. You can return with new measurements and see how they change the earlier conclusion. [Project setup](docs/connect.md#set-up-x-factor-in-a-project) · [Resume from notes](docs/connect.md#continue-work-already-in-progress) · [Connect a model command](docs/connect.md#run-a-model-command)
@@ -19,7 +20,7 @@ If work stalls, ask the agent to **try a moonshot**. It can test a different exp
 
 **How long can an induced path in a 9-cube be?** The archived investigators improved the supplied upper bound of 255 to 250 at best. A later reading of the literature implied 247. [Lean checks the deduction of 247 and a later argument for 244](evaluation/frontiers/face-limits/README.md) conditional on the published table. A restriction found in a timed trial led to a series of searches. Two searches now support an upper bound of **219 edges**, conditional on the earlier eight-cube forest calculations. The [first search](evaluation/frontiers/cube219/README.md) used a restriction on the endpoints. A [separate implementation](evaluation/frontiers/prefix/README.md) rebuilt all 6,182,936 masks in a [fresh Linux check](https://github.com/nazeeh111/X-Factor/actions/runs/49442522261/job/152195292086). The longest supplied construction has 191 edges. The exact answer and priority remain open. [Reduction and code](evaluation/frontiers/cube221/README.md) · [Second calculation](evaluation/frontiers/cube221/review/REVIEW.md) · [Original trial](evaluation/discovery-and-transfer/README.md)
 
-**When is the Eliahou number nonnegative?** For numerical semigroups with four left primitives $m,m+1,a,b$, a [proof and two exact calculations](evaluation/frontiers/eliahou/adjacent/README.md) establish nonnegativity for every conductor when the smaller residue of $a,b$ modulo $m$ is at most 12. [Lean checks the earlier criterion](evaluation/frontiers/eliahou/README.md), including $a=m+2$ through $m+4$. The unrestricted case and publication priority remain open.
+**When is the Eliahou number nonnegative?** For numerical semigroups with four left primitives $m,m+1,a,b$, a [proof and two exact calculations](evaluation/frontiers/eliahou/adjacent/README.md) establish nonnegativity for every conductor when the smaller residue of $a,b$ modulo $m$ is at most 12. [A separate calculation](evaluation/frontiers/depth/README.md) covers **every residue through depth 24** and characterizes equality. [Lean checks the earlier criterion](evaluation/frontiers/eliahou/README.md), including $a=m+2$ through $m+4$. The unrestricted case and publication priority remain open.
 
 **Does the printed heating example reverse?** The cooling effect reproduces near time 8.4317 in the paper's units. The printed three-state heating parameters give no strict reversal for any continuous convex divergence of the stated form. Across a specified physical rounding region, [the threshold for power divergences](evaluation/frontiers/power/README.md) lies near 208.564336. [Four-page note](evaluation/frontiers/physics/mpemba.pdf) · [Inputs and assumptions](evaluation/frontiers/physics/README.md) · [Rounding proof](evaluation/frontiers/physics/review/ROUNDING.md)
 

@@ -119,6 +119,16 @@ jobs:
           python3 -IBS "$C/report.py"
           python3 -IBS "$C/preflight.py"
           python3 -IBS "$C/referee.py"
+      - name: Verify selection costs, correction schedules and incomplete-result controls
+        run: |
+          python3 -IBS evaluation/recall/selection-cost/report.py
+          (cd evaluation/granularity && sha256sum -c results.sha256)
+          python3 -IBS evaluation/granularity/report.py
+          python3 -IBS evaluation/granularity/adverse.py
+          python3 -IBS evaluation/granularity/guards.py
+          python3 -IBS evaluation/granularity/guards.py --outages
+          python3 -IBS evaluation/on-demand/report.py
+          python3 -IBS evaluation/on-demand/adverse.py
       - name: Regrade 32 investigations and verify both archived technical readings
         run: |
           B=evaluation/frontiers/followups
@@ -213,6 +223,10 @@ jobs:
         run: |
           (cd evaluation/frontiers/ta32 && sha256sum -c SHA256SUMS)
           python3 -IBS evaluation/frontiers/ta32/verify.py --prior --secondary
+      - name: Reconstruct the competing schedule checkers and test interruption recovery
+        run: |
+          python3 -IBS evaluation/frontiers/movement/costs.py
+          python3 -IBS evaluation/frontiers/movement/replay.py controls
       - name: Test the inversion bound and the original schedule
         run: python3 -IBS evaluation/frontiers/inversions/replay.py --sanitize
       - name: Check the scheduling inputs against the three successful runs
@@ -247,6 +261,11 @@ jobs:
           python3 -IBS controls.py
       - name: Compare two integer calculations and replay the independent challenges
         run: python3 -IBS adjacent/replay.py
+      - name: Verify the depth subdivisions and exercise selective withdrawal
+        run: |
+          python3 -IBS ../depth/examples.py
+          python3 -IBS ../depth/replay.py
+          python3 -IBS ../depth/ledger.py --exercise --through 4
       - name: Check the official Lean release and install its binaries
         run: |
           release=lean-4.36.0-linux.tar.zst
