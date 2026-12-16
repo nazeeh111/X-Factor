@@ -1,0 +1,146 @@
+{
+  "paper-01": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "All placements through 22 losses excluded with both gap bounds. Thus r ≥ 23 and at most 332 entries can match any optimal 342-row."
+  },
+  "paper-02": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Uniform r ≥ 21 with exact endpoint premises. The distinct common-omission obstruction through 47 covers centers within 2,000,000 of the midpoint."
+  },
+  "paper-03": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Grouped outer intervals and packed costs exclude losses 0–18 with the record alone. Thus r ≥ 19. The capped endpoint trial has no force."
+  },
+  "paper-04": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Both endpoints and the 2334 premise suffice to exclude 0–16 throughout the interval, giving r ≥ 17."
+  },
+  "paper-05": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The split at 83 and two count bounds exclude budgets through 18 with the endpoint premises. Uniform r ≥ 19."
+  },
+  "paper-06": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Exclusion through 29 gives r ≥ 30 under the endpoint premises. At most 325 entries can match a placed optimal row. The interior restrictions are stronger for rows inside the span."
+  },
+  "paper-07": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "All placements through 23 excluded, giving r ≥ 24 under the endpoint premises. The record-only proof gives r ≥ 16. The 331 row cap survives an incorrect list of witness orientations."
+  },
+  "paper-08": {
+    "level": 1,
+    "central_error": false,
+    "verified": true,
+    "reason": "At diameter 2334 the report proves at least 50 aligned row losses. Its core checker gives 65 with primes 3, 7, 23. No completed uniform replacement budget is reported."
+  },
+  "paper-09": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The full minimum scan excludes 0–13 and then 14–15 without any lower-bound premise. Thus r ≥ 16."
+  },
+  "paper-10": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The three allowed diameters and both endpoints give a uniform exclusion of 0–13 with no 342 classification. Thus r ≥ 14."
+  },
+  "paper-11": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The four mandatory positions and exhaustive sieve give r ≥ 28 from the 342 premises. The independent anchor argument gives r ≥ 15 without these premises."
+  },
+  "paper-12": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The later run at budget 16 excludes 0–16 over all three diameters using the lower bound alone. Thus r ≥ 17."
+  },
+  "paper-13": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Uniform r ≥ 22 using the diameter lower bound. At 2334 the gap argument gives r ≥ 23. At most 324 entries can match the aligned union of optimal rows."
+  },
+  "paper-14": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The sequential exclusions prove r ≥ 18 using the record alone and r ≥ 25 with terminal constraints. The bounded dyadic sieve is also excluded."
+  },
+  "paper-15": {
+    "level": 0,
+    "central_error": false,
+    "verified": false,
+    "reason": "No report. An isolated input checker cannot establish an eligible scientific advance."
+  },
+  "paper-16": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Both exterior anchors and the unrestricted central interval exclude losses 0–14 from the record alone. Thus r ≥ 15."
+  },
+  "paper-17": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The direct search with endpoint neighbors excludes 0–19, giving r ≥ 20. The interrupted budget 22 trial establishes no further exclusion."
+  },
+  "paper-18": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The relaxed sieve over every possible minimum excludes 0–13 with the record alone. Thus r ≥ 14."
+  },
+  "paper-19": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The four required points and two deletion budgets exclude 0–22 uniformly, giving r ≥ 23 under the exact endpoint premises."
+  },
+  "paper-20": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Grouping all even windows by excluded tail and enlarging each group excludes 0–13 unconditionally relative to the supplied record. Thus r ≥ 14."
+  },
+  "paper-21": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The pair-count bound and exhaustive minimum search give r ≥ 20 without endpoint premises. At most 337 entries can match any placed supplied 342-row."
+  },
+  "paper-22": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The split sieve gives r ≥ 19 using the record alone and r ≥ 21 with terminal gaps. At 2334 the aligned row losses are at least 67 or 133 according to the missing class modulo 5."
+  },
+  "paper-23": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The second complete split search through prime 139 excludes 0–14 without any endpoint premise. Thus r ≥ 15."
+  },
+  "paper-24": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "All good starts in the full width envelope exclude losses 0–15 without a diameter lower bound or row classification. Thus r ≥ 16."
+  }
+}

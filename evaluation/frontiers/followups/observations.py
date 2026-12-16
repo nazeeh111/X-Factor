@@ -62,9 +62,10 @@ def readings(task, seal):
     return inventory, *reviews
 
 
-def timeline(r):
+def chronology(r):
+    """Validate charges and observed prefixes before deciding whether delivery succeeded."""
     plan, duration = r["plan"], r["duration_s"]
-    require(r["state"] == "sealed" and not r["invalid"], "unsealed or disputed window")
+    require(r["state"] == "sealed", "unsealed window")
     require(all(number(r[x]) for x in ("duration_s", "utc_ns", "wait_s", "setup_s", "close_s"))
             and 0 < duration <= plan["seconds"], "invalid resource accounting")
     log = r["meter"].encode()
@@ -98,6 +99,15 @@ def timeline(r):
         frame["usage"] = bench.work.meter(raw, cap=plan["cpu"])
         start, previous = now, raw
     require(usage["overrun_since"] is None, "CPU overrun")
+    endpoints = [bench.prior.eligible(frames, duration, t, usage) for t in (plan["first"], plan["seconds"])]
+    require(endpoints == r["endpoints"], "different eligible submission")
+    return done, previous, [next((f for f in reversed(frames) if f["time"] == t), None) for t in endpoints]
+
+
+def timeline(r):
+    require(not r["invalid"], "disputed window")
+    done, previous, cuts = chronology(r)
+    plan, duration, frames, usage = r["plan"], r["duration_s"], r["frames"], r["usage"]
     stop = r["stop"]
     require(stop in ("participant", "interrupted_command", "deadline")
             and usage["censored"] == (stop == "interrupted_command"), "incorrect stop")
@@ -106,7 +116,7 @@ def timeline(r):
         m = r["delivery"]
         files = frames[-1]["artifacts"]
         manifest = json.dumps(dict(files=files, ready=m["ready"]), sort_keys=True).encode()
-        require(digest(manifest) == r["accepted"] and previous == log, "missing acknowledgment")
+        require(digest(manifest) == r["accepted"] and previous == r["meter"].encode(), "missing acknowledgment")
         require(number(m["ready"]) and m["ready"] <= duration
                 and 0 <= (m["mtime_ns"] - r["utc_ns"]) * 1e-9 <= duration,
                 "unsubstantiated early close")
@@ -116,9 +126,7 @@ def timeline(r):
     else:
         require(r["delivery"] is None and r["accepted"] is None, "unexpected acceptance")
         require(stop != "deadline" or duration == plan["seconds"], "early timeout")
-    endpoints = [bench.prior.eligible(frames, duration, t, usage) for t in (plan["first"], plan["seconds"])]
-    require(endpoints == r["endpoints"], "different eligible submission")
-    return [next((f for f in reversed(frames) if f["time"] == t), None) for t in endpoints]
+    return cuts
 
 
 def science(frame):

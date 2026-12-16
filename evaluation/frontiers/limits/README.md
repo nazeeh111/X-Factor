@@ -1,14 +1,59 @@
-# New problems at published limits
+# Thirty-two investigations at published limits
 
-Three open questions replace earlier cases that nearly every investigator could answer. The older tasks remain available for comparisons across releases. Each new question states the starting results and the exact milestones recognized by an independent reviewer.
+**Native use and AutoResearch each reached a verified milestone in six of six assignments. X Factor reached five of six**, as did the original software and the shorter instructions. The task order, checkpoints, methods, arm sizes and milestones were [fixed before assignment](protocol.md). Two blind readers per field agreed on the grade and central-error flag for all 64 observations. The same provider supplied investigators and reviewers. This is evidence from independent contexts and checks, with possible shared model errors.
 
-| Starting point | Question |
-|---|---|
-| [A 343-term admissible tuple](math/question.md) | Can a narrower tuple differ from the supplied example in only a few places? Can either bound on H(343) be improved? |
-| [Thermal reversal in four states](physics/question.md) | Can reversal survive a smaller energy range or a hotter preparation closer to bath temperature when each three-level test fails? |
-| [A three-hop network](engineering/question.md) | Can a larger network meet the same port and path limits? How much of one installation would have to change? |
+## Which results survived review?
 
-[What the specialists ruled out before assignment](review/README.md) · [Protocol](protocol.md) · [Assessment](assessment.md) · [Order, versions and digests](pins.json)
+The links distinguish the original claims from deductions made later. All bounds below require the stated mathematical arguments. Running the checks verifies the computational portions. No search here establishes publication priority.
+
+* **Mathematics.** [Current, paper 06](results/math/paper-06/report.md) showed that a narrower 343-term admissible tuple must replace **at least 30 entries** of the supplied record under every shift and reflection. This uses the reported completeness of the 16 optimal 342-tuples. [MathRSI, paper 21](results/math/paper-21/report.md) obtained **20** without that catalogue assumption. Neither improves the interval $2334\le H(343)\le2340$. The [later review](prior/math/REVIEW.md) derives an additional consequence for each listed row.
+* **Physics.** [Current, paper 08](results/physics/paper-08/report.md) gives a criterion for strict thermal reversal with all triplet margins positive. At fixed hot inverse-temperature ratio $h$ and energy span $L$ there is such a system exactly when $((1-h)L-1)e^{-hL}>3$. This excludes $h\ge0.10$. It does not promise prescribed margins throughout the possible region. [AutoResearch, paper 06](results/physics/paper-06/report.md) separately supports $G<0.0097$ at span at most six and $m\ge0.001$. One decimal inequality after (12) is false. The [post-run check](prior/physics/REVIEW.md) obtains an upper bound of $0.521424p$ in place of $0.52p$, still below the required $0.9835p$. The main exclusion survives and the original text remains unchanged.
+* **Engineering.** [Native, paper 06](results/engineering/paper-06/report.md), [Frozen, paper 15](results/engineering/paper-15/report.md) and [AutoResearch, paper 16](results/engineering/paper-16/report.md) independently excluded 49 and 50 vertices under the [four-port, three-hop model](engineering/question.md). Together with the earlier upper bound of 50 and supplied 41-vertex graph, this supports **41 to 48**. A qualifying upgrade to 42 must lose at least seven original links under every injection. These restrictions do not imply such an upgrade exists. [Later spectral and prior-work challenge](prior/engineering/REVIEW.md)
+
+## What the workflow comparison tells us
+
+| Workflow offered | Success by 900 s | Success at close | Top grade at close | Charged seconds per closing success | Charged child CPU seconds per closing success |
+|---|---:|---:|---:|---:|---:|
+| Current X Factor | 4/6 | 5/6 | 3 | 3,073.66 | 76.14 |
+| Native | 5/6 | 6/6 | 4 | 2,609.23 | 25.98 |
+| Original X Factor | 4/6 | 5/6 | 3 | 3,040.51 | 45.69 |
+| Short instructions | 4/6 | 5/6 | 2 | 3,131.80 | 36.86 |
+| AutoResearch | 5/6 | 6/6 | 4 | 2,572.78 | 26.50 |
+| MathRSI, math only | 2/2 | 2/2 | 0 | 2,615.53 | 47.02 |
+
+The costs include unsuccessful assignments. Current lost one engineering pair to Native and tied the other five. Its interrupted command was charged the full 240 CPU seconds. Restricting credit to signed finishes reverses that comparison. Native had usable saved evidence at two deadlines. The full registered comparison credits it. The results do not isolate model inference costs or justify a general ranking.
+
+Only three trials recorded a ledger. The short skill saved 433 offered tokens per assignment and met the minimum scientific gate, with one fewer top grade. A [separate operating test](../../skill-transfer/protocol.md) checks whether it is usable. Repetition of a common implication counts once in the [secondary analysis](results.md#repeated-findings). At closure 29 of 32 assignments reached level 2 or higher. These public cases now serve as regression tests. Stronger future tests need a fresh question and a fresh seal.
+
+[Every assignment and comparison](results.md) · [Timing, failures and limits](operation.md) · [Pretrial assessment](review/README.md) · [Milestones](assessment.md) · [Order and inputs](pins.json) · [Review seals](release.json)
+
+## Replay or inspect a review
+
+Use Python 3.10 or later from the repository root. The first two commands check the evidence and recompute the scoring without running an investigator's code. The third rebuilds one anonymous packet in a new directory.
+
+```sh
+B=evaluation/frontiers/limits
+python3 -IBS "$B/replay.py"
+python3 -IBS "$B/negative.py"
+work="$(mktemp -d)"
+python3 -IBS "$B/replay.py" --packet physics "$work/packet"
+```
+
+For a fresh technical replay, inspect the selected programs first. Some compile or run submitted code. Use an isolated scratch environment with C++17, ample time, no network and no private data. The reviewers' reports document the exact computations, successful and failed attempts and analytical limits.
+
+| Packet name | First reading | Second reading |
+|---|---|---|
+| `math` | [Coverage and sieve checks](results/first/math/REVIEW.md) | [Different enumeration](results/second/math/REVIEW.md) |
+| `physics` | [Intervals and proofs](results/first/physics/REVIEW.md) | [Independent bounds](results/second/physics/REVIEW.md) |
+| `engineering` | [Graph and spectral tests](results/first/engineering/REVIEW.md) | [Second exclusion checks](results/second/engineering/REVIEW.md) |
+
+```sh
+review="$PWD/$B/results"
+(cd "$work" && python3 -IBS "$review/first/physics/verify.py" "$work/packet")
+(cd "$work" && python3 -IBS "$review/second/physics/verify.py" "$work/packet")
+```
+
+Use a different empty packet directory for each field. To check the two extra calculations from post-run review, use `(cd "$B/math" && python3 -IBS ../prior/math/compare.py)` and `python3 -IBS "$B/prior/physics/check.py"`.
 
 ## Run a control
 

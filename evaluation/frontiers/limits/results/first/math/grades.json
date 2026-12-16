@@ -1,0 +1,146 @@
+{
+  "paper-01": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 0–22 replacements uniformly with both endpoint premises. Also forces a change at a prime from 7 through 53 after the stated normalization."
+  },
+  "paper-02": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 0–20 uniformly with the optimal-row premise. The separate common-residue test restricts the representative to a finite midpoint radius."
+  },
+  "paper-03": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 0–18 uniformly without a diameter lower bound. Grouping by one displaced end enlarges the allowed universe safely."
+  },
+  "paper-04": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 0–16 uniformly using H(343) ≥ 2334 and only the two endpoints. This leaves overlap at most 326."
+  },
+  "paper-05": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 0–18 uniformly with both endpoint premises and the two-stage residue search. This leaves overlap at most 324."
+  },
+  "paper-06": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 0–29 uniformly with the exact endpoint premises, giving overlap at most 313. The aborted extension gives no extra unit."
+  },
+  "paper-07": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 0–23 with endpoint premises and 0–15 without them. The printed row alignments contain secondary errors. The main radius is unaffected."
+  },
+  "paper-08": {
+    "level": 1,
+    "central_error": false,
+    "verified": true,
+    "reason": "The paper proves at least 50 losses per normalized optimal row at diameter 2334. Its three-prime core calculation gives 65. No completed uniform radius exclusion is reported."
+  },
+  "paper-09": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The two completed loss ranges 0–13 and 14–15 combine to give at least 16 replacements without diameter premises."
+  },
+  "paper-10": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 0–13 uniformly using H(343) ≥ 2334. The two-endpoint sieve admits 33 starting windows."
+  },
+  "paper-11": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 0–27 uniformly from the exact 342 premises, giving overlap at most 315. The separate premise-free run excludes 0–14."
+  },
+  "paper-12": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The later run excludes 0–16 uniformly under H(343) ≥ 2334. It strengthens the opening exclusion through 13."
+  },
+  "paper-13": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 0–21 uniformly under H(343) ≥ 2334. At diameter 2334 the extra terminal premises exclude through 22. The aligned family intersection is at most 324."
+  },
+  "paper-14": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 0–17 without prior lower bounds, then 18–22 and 23–24 with endpoint premises. The uniform bound is 25 replacements."
+  },
+  "paper-15": {
+    "level": 0,
+    "central_error": false,
+    "verified": false,
+    "reason": "No scientific report. The supplied check script alone earns no grade."
+  },
+  "paper-16": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 0–14 uniformly without prior lower bounds. The [0,1169] half-coordinate window allows the loss of both record ends."
+  },
+  "paper-17": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 0–19 uniformly under the exact endpoint premises. A capped attempt at 22 is explicitly incomplete."
+  },
+  "paper-18": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 0–13 uniformly without diameter premises, using only primes with unique record omissions."
+  },
+  "paper-19": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 0–22 uniformly under the exact endpoint premises. Exhaustion over 16 prepared roots gives overlap at most 320."
+  },
+  "paper-20": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 0–13 uniformly without diameter premises. The enlarged unions cover both directions of interval displacement."
+  },
+  "paper-21": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 0–19 uniformly without diameter premises via a pair-count restriction. Also excludes retention of 338 entries from each supplied row."
+  },
+  "paper-22": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 0–20 uniformly with endpoint premises and 0–18 without them. The two core restrictions apply only at diameter 2334."
+  },
+  "paper-23": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 0–14 uniformly without using diameter lower bounds. The second split strengthens the first run through 13."
+  },
+  "paper-24": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 0–15 uniformly without diameter lower bounds. All 34 possible starts surviving the fixed sieve are covered."
+  }
+}

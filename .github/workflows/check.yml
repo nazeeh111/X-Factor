@@ -137,6 +137,22 @@ jobs:
           python3 -IBS "$B/negative.py"
           python3 -IBS "$B/audit.py" recorded
           python3 -IBS "$B/review/controls.py" | cmp - "$B/review/controls.txt"
+      - name: Check the 64 open-problem observations and both independent readings per field
+        run: |
+          B="$PWD/evaluation/frontiers/limits"
+          python3 -IBS "$B/replay.py"
+          python3 -IBS "$B/negative.py"
+          (cd "$B/math" && python3 -IBS ../prior/math/compare.py)
+          python3 -IBS "$B/prior/physics/check.py"
+          for field in physics engineering math; do
+            for role in first second; do
+              work="$(mktemp -d)"
+              python3 -IBS "$B/replay.py" --packet "$field" "$work/packet"
+              mkdir "$work/home" "$work/tmp"
+              (cd "$work" && env -i HOME="$work/home" TMPDIR="$work/tmp" PATH="$PATH" LC_ALL=C \
+                python3 -IBS "$B/results/$role/$field/verify.py" "$work/packet")
+            done
+          done
       - id: submissions
         name: Check the input trees of the previous clean mathematical replay
         env:

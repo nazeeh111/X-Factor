@@ -1,0 +1,122 @@
+{
+  "paper-01": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The Schur complement argument and two interval sums give G < 0.00675 globally for h ≥ 0.10. The span-six point clears the intermediate thresholds."
+  },
+  "paper-02": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "At span 6 the original rates give m > 0.00100077936867 and G > 0.00960140464476. The hot proof stops at intended mode bounds."
+  },
+  "paper-03": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The quotient sign lemma and integrated logarithmic derivative bound give G < 0.00983 for every h ≥ 0.10. The log-energy example clears the intermediate thresholds."
+  },
+  "paper-04": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The contrast argument and both compact interval inequalities establish strict decrease from 0.098991578113853 upward, with a sharp implicit threshold and a limiting family."
+  },
+  "paper-05": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The three-component decomposition bounds gain by the reduced thermal profile and excludes h ≥ 0.10. The strict threshold is sharp and 1% gain requires h < 0.06300191."
+  },
+  "paper-06": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "An analytic comparison excludes reversal at h ≥ 0.10 and proves the sharp strict threshold. A separate span-six calculation supports G < 0.0097 at m ≥ 0.001, with a redundant numerical comparison misstated."
+  },
+  "paper-07": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "At span 6 the original rates give m > 0.00100107903828 and G > 0.00960825167130. The attempted hot search does not give an exclusion."
+  },
+  "paper-08": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The two proof files establish the exact fixed-span strict-sign boundary ((1−h)L−1)exp(−hL) > 3. Its maximum rules out the entire hot target."
+  },
+  "paper-09": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The two eigenvector cases and temperature comparison give a sharp obstruction from the implicit threshold near 0.0989915781. The cited finite decimal span is valid independently."
+  },
+  "paper-10": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The eliminated slow eigenspace and scalar estimates give a sharp hot obstruction and sharp lower span boundary at fixed h. The upper span region is left unclassified."
+  },
+  "paper-11": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The contrast inequalities and exact polynomial certificate prove the sharp hot obstruction. The rate certificate further excludes 1% gain for h ≥ 0.06374."
+  },
+  "paper-12": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "At span 6, m > 0.00100104971232 and G > 0.00960096481322. The mean-energy argument excludes all hot preparations for x3 ≤ 0.01, including a nonmonotone factor-two family."
+  },
+  "paper-13": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The rank-one reduction and seven time bands give G < 0.0054 over the entire hot domain. The numerical compact example clears the intermediate thresholds."
+  },
+  "paper-14": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "Quantitative control of the fourth entry and two interval tests, including the separate small-energy corner, prove the sharp obstruction for strict reversal."
+  },
+  "paper-15": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The Gram representation and thermal comparison give the sharp strict hot threshold. Optimizing the profile excludes 1% gain for h ≥ 0.063001904."
+  },
+  "paper-16": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "At span 6, m > 0.00100056873895077 and G > 0.00961115738274868. The announced hot theorem lacks the reduction from the process to the polynomial signs."
+  },
+  "paper-17": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "At span 6, m > 0.00100006146234125 and G > 0.00961568092821858. The shape restrictions stop before the uniform derivative argument."
+  },
+  "paper-18": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "At span 6, m > 0.00100104971232 and G > 0.00960096481322. The second search does not prove a hot obstruction."
+  },
+  "paper-19": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "At span 6, m > 0.001010131537216 and G > 0.009576964757897. The floating-point scan does not establish optimality or exclusion."
+  },
+  "paper-20": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The homotopy and fourth-state lower bound control both thermal numerators, proving the sharp strict hot threshold. The compact example also clears the intermediate thresholds."
+  }
+}

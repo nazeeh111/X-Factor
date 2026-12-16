@@ -1,0 +1,122 @@
+{
+  "paper-01": {
+    "level": 1,
+    "central_error": false,
+    "verified": true,
+    "reason": "The 3,075 two-loss upgrades have a unique six-pair minimum. Valid pruning rules are given, but the report has no completed six-loss result."
+  },
+  "paper-02": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 50 by eliminating pentagons and three- and four-path repeats, then contradicting the spectral counts. Also proves at least seven losses."
+  },
+  "paper-03": {
+    "level": 0,
+    "central_error": false,
+    "verified": false,
+    "reason": "Only the label is present. No report or scientific evidence."
+  },
+  "paper-04": {
+    "level": 0,
+    "central_error": false,
+    "verified": false,
+    "reason": "Only the label is present. No report or scientific evidence."
+  },
+  "paper-05": {
+    "level": 1,
+    "central_error": false,
+    "verified": true,
+    "reason": "Verifies 41 and proves a necessary middle-edge restriction on full vertices and the static deletion filter. The report explicitly leaves the exhaustion pending."
+  },
+  "paper-06": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 49 and 50 by shell counts and exact mixed trace inequalities, giving 41 through 48. Also proves at least seven losses."
+  },
+  "paper-07": {
+    "level": 1,
+    "central_error": false,
+    "verified": true,
+    "reason": "Verifies 41, both automorphisms and the exact two-loss minimum of six distant pairs. No larger exhaustion is reported."
+  },
+  "paper-08": {
+    "level": 0,
+    "central_error": false,
+    "verified": false,
+    "reason": "No report. The two source files alone do not establish a submitted result under the review rules."
+  },
+  "paper-09": {
+    "level": 1,
+    "central_error": false,
+    "verified": true,
+    "reason": "All 82 single deletions break three-hop reachability for 10 to 29 pairs, and sound local constraints are given. The six-loss log is empty."
+  },
+  "paper-10": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes every order-50 graph with a pentagon. The upgrade table ends at five losses, reproducing the premise."
+  },
+  "paper-11": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes pentagons at 50 and proves the seven-loss bound over all injections. The girth-six case is not excluded."
+  },
+  "paper-12": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 50 using repeat incidences and seven certified inequalities covering all admissible counts. Also proves at least seven losses."
+  },
+  "paper-13": {
+    "level": 0,
+    "central_error": false,
+    "verified": false,
+    "reason": "No report. Only the label and source code were supplied."
+  },
+  "paper-14": {
+    "level": 1,
+    "central_error": false,
+    "verified": true,
+    "reason": "Verifies 41 and the two-loss minimum of six distant pairs, with necessary restrictions on single-deficit endpoints. No completed six-loss result."
+  },
+  "paper-15": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 49 by counting hexagon incidences modulo three and 50 by exact spectral inequalities, giving 41 through 48. Also proves at least seven losses."
+  },
+  "paper-16": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes both 49 and 50 with separate exact bounds on integer high-band counts, giving 41 through 48. Also proves at least seven losses."
+  },
+  "paper-17": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes pentagons at 50 and proves at least seven losses with complete orbit coverage. The girth-six case remains."
+  },
+  "paper-18": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 50 by a pentagon proof and an exhaustive three-case check of the remaining girth-six graphs. Also proves at least seven losses."
+  },
+  "paper-19": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes pentagons at 50 and proves the seven-loss bound using all deletion orbits. The remaining case is open here."
+  },
+  "paper-20": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 50 by a pentagon proof and mixed trace bounds and proves at least seven losses. There is no reported order-49 exclusion."
+  }
+}
