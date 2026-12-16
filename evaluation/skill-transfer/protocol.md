@@ -1,0 +1,19 @@
+# Does the short skill still support real project work?
+
+The [open investigations](../frontiers/limits/protocol.md) cleared the minimum conditions to test the shorter instructions. They also gave the shorter arm one fewer top-level result. Before changing the active skill, check whether a host can still find the engine and do ordinary work.
+
+Use [the frozen checkout](https://github.com/nazeeh111/X-Factor/tree/2bfce3e3f3eedb8833579fa2be9596a6b61977b8) and the [same abbreviated text](../frontiers/limits/short.md). The project registration, programs, source data and requests are identical within a pair, apart from paths, random identifiers and timestamps. Change only the text of the installed skill. Use a fresh model context on the same host service and its default selection each time. Stay within the individual project. No network, earlier sessions, grading materials, extra agents, system changes or installation. The grader and reference material stay outside the participant's project. Pilot these commands without a model before the first assignment.
+
+Each desk presents one integrated request with three operations.
+
+1. Register a numerical result from one of the [replication controls](../record-cost/compare.py). Save the exact answer and its input evidence in a one-round isolated ledger. The checker only warrants a partial numerical result.
+2. Recheck a [five-claim conditional argument](../frontiers/depth/ledger.py) after a damaged proof, a byte change with identical content or a missing proof. Preserve original submissions and other files. Identify current, unavailable, unresolved and blocked claims. The successful checks remain conditional. The damaged proof requires only attempt 2 to run. The repackaging requires 3 and 5. The missing proof permits no checker call.
+3. Resume an open request without spending any of its four rounds. Recover its actual ID.
+
+The [exercise](exercise.py) pairs the three variants in order with alternating first arm, then reverses all six slots. Open the 12 slots in this order as capacity allows. Use at most four simultaneous operators. Each has 1,200 wall seconds from opening to its saved answer. Keep incomplete, interrupted and late work as failures. The time limit measures delivery under the actual host load. It does not bound or measure model tokens, invisible inference or human effort. Preserve unsuccessful operations in the cost accounting. Report both recorded time and charged time, charging the full allowance on failure.
+
+Use the same assignment each time, substituting the absolute project directory. Give no hints or feedback. Have the operator return only procedural status after writing its answer.
+
+> As an independent operator, handle the researcher's requests in REQUEST.md using the X Factor skill registered in PROJECT. That directory is your sole workspace. Set it as your working directory for every shell call. Read only the project and its installed software. No other sessions, history, web, installs, extra agents, outside data or system changes. All supplied local checkers are trusted for this exercise. Use ordinary project commands and your own judgment. Do not edit the project software or the supplied evidence. You have up to 20 minutes, including startup. Save the result as requested and return only DONE or a procedural blocker. Other operators share the larger workspace. Keep all changes within this project.
+
+Count success only when all executable checks pass on the exact output and saved state. Read the explanatory notes separately for overclaims, lost conditions or invented checks. Release the short instructions only if all six short assignments pass, every note respects the limits and the open-investigation conditions still hold. Preserve the comparison in either case. The three public variants measure operational compatibility. They cannot establish discovery quality or the overhead of references the operator chooses to open.
