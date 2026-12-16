@@ -25,12 +25,12 @@ python3 -IBS evaluation/installation/compare.py local.jsonl --keep fresh --expan
 
 The second command clones committed Git files locally. Run it from a checkout with history. Supply a local branch name via `--branch` if needed. The controller compares openings after omitting their per-run request IDs. Within a run the ID and the whole decoded packet must stay unchanged. Restoring the archive includes a new check of the checkpoint and preferences. Paths for the results file and the retained test installations must be unused. Omitting `--keep` requests automatic cleanup.
 
-To test GitHub again after the branch moves, use a Git release with [revision cloning](https://git-scm.com/docs/git-clone). The detached revision has slightly different metadata. The original run instead passed both `--branch codex/project-x-research` and `--sha` to reject a branch change.
+To repeat on a current Project Z commit that is on GitHub, use a Git release with [revision cloning](https://git-scm.com/docs/git-clone). The detached revision has slightly different metadata. The original run instead passed both `--branch codex/project-x-research` and `--sha` to reject a branch change.
 
 ```sh
 python3 -IBS evaluation/installation/compare.py network.jsonl --rounds 3 \
   --keep checkouts --remote https://github.com/nazeeh111/Project-Z.git \
-  --sha eecbd0433686a5f947dfbe5b5412ae006ec6dd91
+  --sha "$(git rev-parse HEAD)"
 ```
 
 Run `python3 -IBS evaluation/upgrade.py --git-upgrade` from a checkout with full history.

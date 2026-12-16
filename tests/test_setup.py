@@ -342,6 +342,24 @@ class ProjectSetup(unittest.TestCase):
         self.assertEqual(json.loads(settings.read_bytes())["involvement"], "consult")
         self.assertFalse(self.preferences.parent.exists())
 
+    def test_filesystem_upgrade_preserves_occupied_old_skill_and_retires_empty_one(self):
+        engine = self.project / ".x-factor" / "engine"
+        script = self.stage_checkout(engine)
+        old_source = (engine / setup.SKILL).with_name("x-factor")
+        old_source.mkdir()
+        (old_source / "notes.txt").write_text("user data")
+        link = self.registration.with_name("x-factor")
+        link.parent.mkdir(parents=True)
+        link.symlink_to(old_source)
+        self.cli(script=script)
+        self.assertTrue(link.is_symlink())
+        self.assertEqual((link / "notes.txt").read_text(), "user data")
+        (old_source / "notes.txt").rename(self.project / "kept.txt")
+        self.cli(script=script)
+        self.assertFalse(link.is_symlink())
+        self.assertTrue(old_source.is_dir())
+        self.assertEqual((self.project / "kept.txt").read_text(), "user data")
+
     def test_ambiguous_upgrade_cannot_broaden_knowledge_or_replace_settings(self):
         old = self.project / setup.PREVIOUS
         for path, mode in ((old, "isolated"), (self.preferences, "project")):

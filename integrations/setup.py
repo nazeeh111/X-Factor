@@ -215,6 +215,17 @@ def skill_registered(project, destination, source):
     raise ValueError(f"A different entry already occupies {destination}.")
 
 
+def retire_registration(destination, source):
+    """Drop only the former checkout link, including after a filesystem copy."""
+    link = destination.with_name("x-factor")
+    old = source.with_name("x-factor")
+    if not link.is_symlink() or link.readlink() not in (old, Path(os.path.relpath(old, link.parent))):
+        return
+    # Filesystem copies can leave an empty directory where Git removed the skill.
+    if not old.is_symlink() and (not old.exists() or old.is_dir() and not any(old.iterdir())):
+        link.unlink()
+
+
 def install(project, source, destination, registered, current, chosen):
     settings = settings_path(project, PREFERENCES)
     local_directory(settings.parent, create=True)
@@ -360,14 +371,8 @@ def setup_project(project, *, involvement=None, interactive=False, skills_dir=SK
             if initial.get(key) != current.get(key) and current.get(key) != chosen.get(key):
                 raise ValueError(f"Another setup saved a different {key} choice. Review it before updating.")
         install(project, source, destination, registered, current, chosen)
-        # A Git upgrade moves only our own skill. Clean up the previous
-        # registration after its replacement works, never a local skill.
         if destination is not None:
-            old_link = destination.with_name("x-factor")
-            old_source = source.with_name("x-factor")
-            if (old_link.is_symlink() and not old_source.exists()
-                    and Path(os.path.abspath(old_link.parent / old_link.readlink())) == old_source):
-                old_link.unlink()
+            retire_registration(destination, source)
         if interactive and not current and not customize:
             print("You can also set a round budget, follow-up direction and past projects with --setup --customize.",
                   file=sys.stderr)
