@@ -1,5 +1,7 @@
 # Choosing what belongs in one check
 
+[Replication on three new subjects](../repair-transfer/README.md) covers the same decisions, a mid-run interruption and a complete repeat.
+
 A missing calibration file should withdraw every result that uses it. It should leave unrelated results readable. We tested three ways to register the same 20 quantities in each of [three investigations](../repair/cases/brief.md). The proposer and the checker use [separate calculations](../repair/README.md#what-was-blind). The answers and the graphs were public before this experiment.
 
 **Group results when the same evidence supports them and they can be withdrawn together.** This saved 105 of 159 correction checks compared with checking each quantity separately. It preserved the same 39 unaffected values across nine simultaneous edits and 102 across twelve missing inputs. Every layout recovered the exact final values. If one bad value must leave its neighbors usable, keep separate checks.

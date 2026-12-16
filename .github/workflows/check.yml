@@ -130,6 +130,7 @@ jobs:
           python3 -IBS evaluation/on-demand/report.py
           python3 -IBS evaluation/on-demand/adverse.py
           python3 -IBS evaluation/on-demand/traffic.py
+          python3 -IBS evaluation/repair-transfer/replay.py
       - name: Regrade 32 investigations and verify both archived technical readings
         run: |
           B=evaluation/frontiers/followups

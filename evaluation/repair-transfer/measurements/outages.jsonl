@@ -1,0 +1,9 @@
+{"field": "math", "method": "each", "cost": {"wall_s": 143.198029, "cpu_s": 6.372055}, "missing": [["alpha", 11, 11], ["beta", 9, 9], ["gamma", 9, 9], ["delta", 9, 9], ["host", 18, 18]]}
+{"field": "math", "method": "one", "cost": {"wall_s": 32.60435, "cpu_s": 0.99396}, "missing": [["alpha", 0, 11], ["beta", 0, 9], ["gamma", 0, 9], ["delta", 0, 9], ["host", 0, 18]]}
+{"field": "math", "method": "inputs", "cost": {"wall_s": 82.141464, "cpu_s": 3.359393}, "missing": [["alpha", 11, 11], ["beta", 9, 9], ["gamma", 9, 9], ["delta", 9, 9], ["host", 18, 18]]}
+{"field": "science", "method": "each", "cost": {"wall_s": 95.367582, "cpu_s": 5.061075}, "missing": [["violet", 6, 6], ["amber", 6, 6], ["dark", 11, 11], ["noise", 14, 14], ["transfer", 15, 15], ["split", 10, 10], ["limits", 14, 14], ["run", 16, 16]]}
+{"field": "science", "method": "one", "cost": {"wall_s": 19.390334, "cpu_s": 0.668834}, "missing": [["violet", 0, 6], ["amber", 0, 6], ["dark", 0, 11], ["noise", 0, 14], ["transfer", 0, 15], ["split", 0, 10], ["limits", 0, 14], ["run", 0, 16]]}
+{"field": "science", "method": "inputs", "cost": {"wall_s": 64.522394, "cpu_s": 2.952543}, "missing": [["violet", 6, 6], ["amber", 6, 6], ["dark", 11, 11], ["noise", 14, 14], ["transfer", 15, 15], ["split", 10, 10], ["limits", 14, 14], ["run", 16, 16]]}
+{"field": "engineering", "method": "each", "cost": {"wall_s": 88.699794, "cpu_s": 4.902108}, "missing": [["folio", 9, 9], ["pocket", 9, 9], ["shrink", 7, 7], ["grid", 8, 8], ["fold", 9, 9], ["sheet", 16, 16]]}
+{"field": "engineering", "method": "one", "cost": {"wall_s": 19.601578, "cpu_s": 0.65916}, "missing": [["folio", 0, 9], ["pocket", 0, 9], ["shrink", 0, 7], ["grid", 0, 8], ["fold", 0, 9], ["sheet", 0, 16]]}
+{"field": "engineering", "method": "inputs", "cost": {"wall_s": 45.952919, "cpu_s": 2.293238}, "missing": [["folio", 9, 9], ["pocket", 9, 9], ["shrink", 7, 7], ["grid", 8, 8], ["fold", 9, 9], ["sheet", 16, 16]]}

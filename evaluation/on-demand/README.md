@@ -1,5 +1,7 @@
 # What does it cost to check one result?
 
+[Replication on three new subjects](../repair-transfer/README.md) covers the same decisions, a mid-run interruption and a complete repeat.
+
 **Focusing on one result brought immediate verifier calls down from 342 to 180.** All 72 assignments returned the exact requested statement and every prerequisite. All 72 also recovered the full set afterward. The focused route returned 9.3% fewer bytes than full retesting, below the [25% requirement](protocol.md). This experiment alone failed the rule for keeping the option.
 
 A revised observation can change the justification for an answer without changing its value. We tested that case and simultaneous value corrections using the [same three public investigations](../repair/README.md). In each 20-step investigation we asked about the first finding with a prerequisite, then about the final finding. Each request started from its own copy of the old investigation and an empty solver context. The two orders used different copies. The answers were known in advance.

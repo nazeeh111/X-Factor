@@ -1,0 +1,18 @@
+{"field": "math", "method": "each", "cost": {"wall_s": 32.907582, "cpu_s": 0.687507}, "records": 80, "quantities": 80, "rejected": 772, "correct_siblings_held": 0}
+{"field": "math", "method": "one", "cost": {"wall_s": 35.411764, "cpu_s": 0.752581}, "records": 4, "quantities": 80, "rejected": 412, "correct_siblings_held": 1520}
+{"field": "math", "method": "inputs", "cost": {"wall_s": 34.49927, "cpu_s": 0.687877}, "records": 40, "quantities": 80, "rejected": 580, "correct_siblings_held": 104}
+{"field": "math", "method": "direct", "block": 1, "cost": {"wall_s": 24.328167, "cpu_s": 0.495643}}
+{"field": "math", "method": "direct", "block": 2, "cost": {"wall_s": 26.179979, "cpu_s": 0.507217}}
+{"field": "math", "method": "direct", "block": 3, "cost": {"wall_s": 24.208792, "cpu_s": 0.493776}}
+{"field": "science", "method": "each", "cost": {"wall_s": 4.033546, "cpu_s": 0.088508}, "records": 80, "quantities": 80, "rejected": 772, "correct_siblings_held": 0}
+{"field": "science", "method": "one", "cost": {"wall_s": 5.651631, "cpu_s": 0.094646}, "records": 4, "quantities": 80, "rejected": 412, "correct_siblings_held": 1520}
+{"field": "science", "method": "inputs", "cost": {"wall_s": 5.011026, "cpu_s": 0.080265}, "records": 44, "quantities": 80, "rejected": 604, "correct_siblings_held": 112}
+{"field": "science", "method": "direct", "block": 1, "cost": {"wall_s": 22.723959, "cpu_s": 0.379456}}
+{"field": "science", "method": "direct", "block": 2, "cost": {"wall_s": 20.438242, "cpu_s": 0.371822}}
+{"field": "science", "method": "direct", "block": 3, "cost": {"wall_s": 22.861548, "cpu_s": 0.37452}}
+{"field": "engineering", "method": "each", "cost": {"wall_s": 6.524501, "cpu_s": 0.118888}, "records": 80, "quantities": 80, "rejected": 772, "correct_siblings_held": 0}
+{"field": "engineering", "method": "one", "cost": {"wall_s": 7.009548, "cpu_s": 0.122422}, "records": 4, "quantities": 80, "rejected": 412, "correct_siblings_held": 1520}
+{"field": "engineering", "method": "inputs", "cost": {"wall_s": 6.493576, "cpu_s": 0.117761}, "records": 32, "quantities": 80, "rejected": 544, "correct_siblings_held": 152}
+{"field": "engineering", "method": "direct", "block": 1, "cost": {"wall_s": 8.032857, "cpu_s": 0.142665}}
+{"field": "engineering", "method": "direct", "block": 2, "cost": {"wall_s": 8.458881, "cpu_s": 0.141096}}
+{"field": "engineering", "method": "direct", "block": 3, "cost": {"wall_s": 8.08725, "cpu_s": 0.142938}}

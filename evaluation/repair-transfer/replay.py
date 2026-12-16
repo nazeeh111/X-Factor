@@ -30,7 +30,7 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
-def stage(root, source=HERE):
+def stage(root, source=HERE, *, score_only=False):
     fixed = {}
     def put(name,data):
         file = root/name
@@ -42,7 +42,13 @@ def stage(root, source=HERE):
     for line in body(RUNTIME).decode().splitlines():
         key,name = line.split("  ")
         need(not Path(name).is_absolute() and ".." not in Path(name).parts,name)
+        # Grading needs the sealed inputs, orders and readers only.
+        if score_only and not name.startswith("evaluation/"):
+            continue
         raw = body(ROOT/name)
+        if digest(raw)!=key and not score_only:
+            # Newer installs can repeat the same trial from the pinned Git objects.
+            raw = subprocess.check_output(["git","show","fec5f37567c06e4a7bbaf2a28c9e4ea044df9d08:"+name],cwd=ROOT)
         need(digest(raw)==key, "Use the frozen evaluation revision for "+name)
         put(name,raw)
     for part,files in SETS.items():
@@ -97,21 +103,44 @@ def score(g,w,source):
     run(w/"traffic.py")
 
 
+def interruption(w,source):
+    # Do not allow the partial log to substitute for the full comparison.
+    sys.path.insert(0,str(w))
+    from traffic import validate
+    first = body(source/"interrupted.jsonl")
+    need(digest(first)=="3b729a3efcc8b69bed50be922e9c62175ddb36a809f2e9dbcf3e643e152a4edb",
+         "Changed interrupted run")
+    rows=[json.loads(line) for line in first.splitlines()]
+    repeat=[json.loads(line) for line in body(source/"wire.jsonl").splitlines()]
+    partial = validate(rows,preview=True)
+    need(len(partial)==42 and len(rows)==88 and rows[-1]==repeat[87]
+         and rows[-1]["slot"]==43 and rows[-1]["event"]=="start", "Unmatched restart")
+    for name,data in (("Interrupted",rows),("Repeat",repeat)):
+        setup=[r["result"] for r in data[:3]]
+        finished=[r["cost"] for r in data if r["event"]=="end"]
+        for label,jobs in (("setup",setup),("finished",finished)):
+            print(name,label,len(jobs),"CPU, elapsed",
+                  *(round(sum(a[k] for a in jobs),5) for k in ("cpu_s","wall_s")))
+    print("First attempt at slot 43 has no end record. Cost unknown.")
+
+
 def main():
     cli=ArgumentParser(description=__doc__)
     cli.add_argument("--measure",type=Path,metavar="NEW_DIR")
     args=cli.parse_args()
     with TemporaryDirectory() as tmp:
-        g,w=stage(Path(tmp).resolve())
+        g,w=stage(Path(tmp).resolve(),score_only=not args.measure)
         if args.measure:
             location=args.measure.resolve()
             location.mkdir()
             measure(g,w,location)
         else:
             location=HERE/"measurements"
-            actual = "".join(f"{digest(body(location/name))}  {name}\n" for name in LOGS)
+            actual = "".join(f"{digest(body(location/name))}  {name}\n" for name in (*LOGS,"interrupted.jsonl"))
             need(body(location/"SHA256SUMS")==actual.encode(),"Changed measurements")
         score(g,w,location)
+        if not args.measure:
+            interruption(w,location)
 
 
 if __name__=="__main__":

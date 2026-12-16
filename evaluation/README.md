@@ -26,6 +26,7 @@ python3 -B -S evaluation/constructive-search/check_ceiling.py
 | Can a small change reverse an engineering decision? | [Image residual assignments](into-the-unknown/contacts/README.md) test actual weights, minimum support and the effect of counting reflected frequencies on a capacity decision. |
 | What if two premises change together? | [Three interacting corrections](repair/README.md) track 60 findings across four input versions, with independent calculations, a missing file and an interrupted verifier. |
 | How much belongs in one certificate? | [Three layouts and 54 corrections](granularity/README.md) compare check costs and quantify unrelated results withheld by one wrong value. |
+| Does cheaper verification generalize? | [Three new calculations](repair-transfer/README.md) agreed on 240 values. Grouping by common inputs saved 93 of 174 checks. Single-result rechecks missed the byte target again. |
 | What if we only need one answer today? | [72 rechecks](on-demand/README.md) reduced immediate checks and missed the output target. The reconciliation counts work left for later. |
 | Is selective reuse worth its cost? | [Paired correction replay](retest/README.md) compares selective checks, complete rechecks and a fresh reconstruction. |
 | What survives an interruption? | [X-HarnessBench version 1](replication/README.md) uses new investigators, changed scientific inputs and a separately registered fresh-start condition. |
