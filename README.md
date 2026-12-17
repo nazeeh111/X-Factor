@@ -27,6 +27,11 @@ We tested the framework under its earlier name, X Factor. In [32 timed investiga
 
 These are findings across several workflows. Publication priority remains unverified. The [research archive](evaluation/README.md) separates trial results, earlier implications and later work.
 
+### What we found after the trials
+
+- At hot and cold inverse-temperature ratios 0.10 and 0.15, a [five-level thermal system](evaluation/frontiers/thermal-limits/README.md) achieves a **1.47% gain** in slow-mode amplitude under strict triplet failure. The four-level argument excludes positive gain at that hot ratio. The exact witness can be checked, registered and exported offline.
+- If a [48-node network](evaluation/frontiers/network48/README.md) exists, each vertex belongs to **five to seven six-cycles**. No pair can have four three-hop paths. A reviewer found and repaired a gap in the endpoint argument.
+
 ### Earlier results and follow-up proofs
 
 - **Paths in a 9-cube.** The best timed proof improved 255 to 250. A [prior table already implies 247](evaluation/prior-credit/README.md), so this earned no discovery credit. [Lean checks the 247 deduction and a later 244 argument](evaluation/frontiers/face-limits/README.md). Two later searches support **at most 219 edges** under the earlier forest bounds. They share lower-dimensional code. [First search](evaluation/frontiers/cube219/README.md) · [Second implementation](evaluation/frontiers/prefix/README.md) · [Fresh Linux replay](https://github.com/nazeeh111/Project-Z/actions/runs/49442522261/job/152195292086)
@@ -36,6 +41,8 @@ These are findings across several workflows. Publication priority remains unveri
 - **A negative result.** [Reducing information sharing between color channels](evaluation/into-the-unknown/README.md) cost 8.5–25.1 times the training CPU of ordinary consensus, including diagnostic work. The two unused draws split on training and test losses.
 
 ## Continue after a correction
+
+These commands use a standalone checkout. From an installed project, run `./.project-z/engine/research` in place of `./research`.
 
 ```sh
 ./research --progress

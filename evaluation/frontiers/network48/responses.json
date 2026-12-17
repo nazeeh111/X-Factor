@@ -1,0 +1,29 @@
+[
+  {
+    "strategy": "Use the surplus in a depth-three breadth-first expansion and compare the two opposite matchings.",
+    "claim": "The graph has no triangles or squares.",
+    "certificate": {
+      "evidence_group": "square"
+    },
+    "sources": [
+      "square.md",
+      "adversary/REVIEW.md",
+      "adversary/check.py"
+    ]
+  },
+  {
+    "strategy": "Count unused degrees from the five roots and the last layer. Rule out the forced attachment intersections.",
+    "claim": "The graph has girth six and every vertex is on a six-cycle.",
+    "certificate": {
+      "evidence_group": "pentagon"
+    },
+    "depends_on": [
+      1
+    ],
+    "sources": [
+      "pent.md",
+      "adversary/REVIEW.md",
+      "adversary/check.py"
+    ]
+  }
+]

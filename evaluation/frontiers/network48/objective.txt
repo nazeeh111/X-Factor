@@ -1,0 +1,1 @@
+Let G be a simple undirected graph on 48 vertices with maximum degree four and diameter at most three. Must its girth be at least six? Prove or refute this. As partial progress, exclude a cycle length or reduce all remaining cases with explicit assumptions and a replayable check. Separate work after the trial from prior results and from the original reports.

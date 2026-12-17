@@ -28,6 +28,18 @@ The 32 windows reserved 86,400 seconds in total with at most four investigators 
 
 Only one of six Current investigators and two of six Short investigators saved a matching ledger. None of six Frozen investigators did. The recorded engine calls occurred in precisely these three trials. Each of six AutoResearch desks recorded Git activity, with 29 steps in total. Recorded file checks, calls and Git activity are imperfect proxies. In particular, a score difference between two workflows offered to the model does not identify the effect of executing an engine.
 
+### Checking the readers' calculations again
+
+All six checking programs finished on a separate local replay. Each used a fresh copy of its assigned papers, a private working directory and the checked review sources. The input inventories stayed identical. Time includes child programs. These are repeat verification costs in seconds, additional to the investigation budgets.
+
+| Field | First CPU | First elapsed | Second CPU | Second elapsed |
+|---|---:|---:|---:|---:|
+| Math | 266.61 | 12703.30 | 180.45 | 8856.35 |
+| Physics | 18.06 | 556.91 | 41.72 | 1627.55 |
+| Engineering | 23.52 | 1016.52 | 36.44 | 1651.01 |
+
+Summed CPU was 566.79 seconds. The wall intervals overlap and the Mac was under competing load. [Linux replay at 7239c63](https://github.com/nazeeh111/Project-Z/actions/runs/49846414122/job/153593524490) and [another after the rename](https://github.com/nazeeh111/Project-Z/actions/runs/49864253149/job/153657027450) passed the six programs. Their complete 64-observation steps took 258 and 197 elapsed seconds, including other controls. Re-executing a reader's program does not constitute another independent scientific review.
+
 ### Visible instruction cost
 
 The following counts use `o200k_base` with tiktoken 0.14.0. Count each file independently using `len(encoding.encode_ordinary(path.read_bytes().decode("utf-8")))`. The first column counts `METHOD.md`. Add the skill files named directly in that method for the combined counts. The staged method is constant across questions for a given arm. All 32 desk inputs matched the registered hashes.

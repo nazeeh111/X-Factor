@@ -155,6 +155,16 @@ jobs:
                 python3 -IBS "$B/results/$role/$field/verify.py" "$work/packet")
             done
           done
+      - name: Test post-trial graph reductions and exact thermal witnesses
+        run: |
+          python3 -IBS evaluation/frontiers/network48/replay.py
+          python3 -IBS evaluation/frontiers/network48/paths/check.py
+          D=evaluation/frontiers/thermal-limits
+          python3 -IBS "$D/check.py"
+          python3 -IBS "$D/referee/verify.py"
+          out="$(mktemp -d)"
+          ./research --record "$D/answer.json" --goal-file "$D/objective.txt" --config "$D/project.json" --run "$out/run"
+          ./research --export "$out/run" --attempt 1 --test-replay --out "$out/chain.zip"
       - id: submissions
         name: Check the input trees of the previous clean mathematical replay
         env:

@@ -1,5 +1,7 @@
 # X-DiscoveryBench | Reproducible investigations
 
+For the newer open problems, see the [32 timed investigations](limits/README.md), then the independently checked [thermal families](thermal-limits/README.md) and [network constraints](network48/README.md). These follow-ups are separate from the trial scores.
+
 The three investigations below began from the public X Factor research archive. The authors knew the selected problems. Separate computational reviewers received scoped source packets and challenged the proofs, assumptions, prior results and negative controls. Each reviewer used a fresh context from the same model family. These are open research records and regression cases. No blind solve rate, human peer review or claim of priority follows.
 
 | Problem | Starting evidence | Result checked here | Still unresolved |

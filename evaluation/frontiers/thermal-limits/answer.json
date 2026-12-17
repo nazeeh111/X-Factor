@@ -1,0 +1,24 @@
+{
+  "strategy": "Set the slow mode and solve for the two unknown conductances. Supply twentieth roots of the bath weights and the mode parameters from construction.md.",
+  "claim": "A five-level chain at h=0.10 and c=0.15 has m > 0.00119 and G > 0.014.",
+  "certificate": {
+    "roots": [
+      "1",
+      "0.999995",
+      "0.988",
+      "0.650",
+      "0.649"
+    ],
+    "a": "0.3767",
+    "b": "0.00161",
+    "E": "1.0013",
+    "F": "1.006"
+  },
+  "sources": [
+    "construction.md",
+    "referee/REVIEW.md"
+  ],
+  "research_check": {
+    "local_calculation": "Check this proposed finite chain against the two thresholds with exact arithmetic. This does not decide priority."
+  }
+}

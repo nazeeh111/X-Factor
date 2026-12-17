@@ -61,5 +61,23 @@ def report():
               *(round(sum(r["total_s"][i] for r in group), 3) for i in range(2)))
 
 
+def renamed():
+    rows = [json.loads(line) for line in (HERE / "project-z.jsonl").read_text().splitlines()]
+    require(len(rows) == 6, "Both install sequences are required")
+    for i, row in enumerate(rows):
+        require(row["head"] == "1eaefc8f1a4b2f91a785908dcee89bfc7c83d82d"
+                and row["remote"] == "https://github.com/nazeeh111/Project-Z.git"
+                and row["branch"] is None and row["opening"] == OPENING, "Different installation")
+        require(row["kind"] == CASES[i % 3] and row["position"] == i % 3
+                and row["success"] is (i != 2) and ("expand_s" in row) == (i == 5)
+                and row.get("error") == ("CalledProcessError" if i == 2 else None), "Different outcome")
+        for unit, total in enumerate(row["total_s"]):
+            used = sum(row[k][unit] for k in ("clone_s", "exercise_s", "expand_s") if k in row)
+            require(math.isfinite(total) and 0 < used <= total + .00001, "Uncharged installation")
+    print("Project Z, 5/6 complete, including failure, elapsed and child CPU seconds",
+          *(round(sum(r["total_s"][i] for r in rows), 3) for i in range(2)))
+
+
 if __name__ == "__main__":
     report()
+    renamed()

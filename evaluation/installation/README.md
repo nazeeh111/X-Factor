@@ -1,5 +1,21 @@
 # What does a working checkout cost?
 
+## Project Z after the rename
+
+The first [six measurements](project-z.jsonl) at [1eaefc8](https://github.com/nazeeh111/Project-Z/commit/1eaefc8f1a4b2f91a785908dcee89bfc7c83d82d) registered the new skill and reproduced the same first packet as the earlier series. The three installations were repeated in the same order. All six opened and resumed. **Five completed every requested step.** A proxy refused the first sparse history fetch with HTTP 403 after setup. The second sparse checkout restored the archive and passed the example, preserving the saved state. Sizes include Git metadata before expansion.
+
+| Checkout | Files | Bytes in the complete repeat | First elapsed s | Repeat elapsed s |
+|---|---:|---:|---:|---:|
+| complete | 4,560 | 86,885,083 | 178.70 | 192.36 |
+| shallow | 4,560 | 84,230,525 | 105.58 | 119.68 |
+| sparse | 88 | 2,128,062 | 146.34 | 271.14 |
+
+Across all six attempts the setup and test driver measured 1013.80 elapsed seconds and 44.02 child CPU seconds. The repeat's 271.14 seconds for sparse includes 231.27 for optional expansion. These are single timings under shared load.
+
+A separate upgrade found that a filesystem copy could leave an empty old skill directory and an obsolete link. [The fix](../../integrations/setup.py) recognizes that empty directory. It never removes unrelated registrations or a former directory holding user files. Both older copied checkouts then passed. The [tests](../../tests/test_setup.py) also cover conflicting profiles and permissions.
+
+## Earlier installation comparison
+
 The [sparse installation](../../docs/connect.md#set-up-project-z-in-a-project) kept **87 working files and 1.90 MB** including Git metadata. The complete checkout kept 2,490 files and 37.50 MB. All nine GitHub trials registered Codex, OpenCode and Claude Code in a project path with spaces. Each opened the same bounded question and returned its pending request unchanged on resume. This checks registration and the first native packet. It uses no model calls and makes no claim about an application's skill picker.
 
 ## Three rotating orders

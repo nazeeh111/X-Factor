@@ -1,0 +1,1 @@
+Exhibit a reversible five-level chain in the stated original-rate model at h=0.10 and c=0.15 with m > 0.00119 and G > 0.014.

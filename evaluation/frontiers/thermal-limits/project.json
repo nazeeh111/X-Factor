@@ -1,0 +1,19 @@
+{
+  "verifier": [
+    "python3",
+    "witness.py"
+  ],
+  "evidence_files": [
+    "objective.txt",
+    "witness.py",
+    "referee/verify.py",
+    "question.md",
+    "construction.md",
+    "referee/REVIEW.md",
+    "controls.json"
+  ],
+  "verifier_controls": "controls.json",
+  "timeout": 300,
+  "knowledge": "isolated",
+  "memory": false
+}
