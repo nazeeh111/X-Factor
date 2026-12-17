@@ -1,8 +1,8 @@
 # What does a working checkout cost?
 
-## Project Z after the rename
+## Measurements during the Project Z transition
 
-The first [six measurements](project-z.jsonl) at [1eaefc8](https://github.com/nazeeh111/Project-Z/commit/1eaefc8f1a4b2f91a785908dcee89bfc7c83d82d) registered the new skill and reproduced the same first packet as the earlier series. The three installations were repeated in the same order. All six opened and resumed. **Five completed every requested step.** A proxy refused the first sparse history fetch with HTTP 403 after setup. The second sparse checkout restored the archive and passed the example, preserving the saved state. Sizes include Git metadata before expansion.
+The first [six measurements](project-z.jsonl) at [1eaefc8](https://github.com/nazeeh111/Z-Factor/commit/1eaefc8f1a4b2f91a785908dcee89bfc7c83d82d) registered the new skill and reproduced the same first packet as the earlier series. The three installations were repeated in the same order. All six opened and resumed. **Five completed every requested step.** A proxy refused the first sparse history fetch with HTTP 403 after setup. The second sparse checkout restored the archive and passed the example, preserving the saved state. Sizes include Git metadata before expansion.
 
 | Checkout | Files | Bytes in the complete repeat | First elapsed s | Repeat elapsed s |
 |---|---:|---:|---:|---:|
@@ -16,11 +16,11 @@ A separate upgrade found that a filesystem copy could leave an empty old skill d
 
 ## Earlier installation comparison
 
-The [sparse installation](../../docs/connect.md#set-up-project-z-in-a-project) kept **87 working files and 1.90 MB** including Git metadata. The complete checkout kept 2,490 files and 37.50 MB. All nine GitHub trials registered Codex, OpenCode and Claude Code in a project path with spaces. Each opened the same bounded question and returned its pending request unchanged on resume. This checks registration and the first native packet. It uses no model calls and makes no claim about an application's skill picker.
+The [sparse installation](../../docs/connect.md#set-up-z-factor-in-a-project) kept **87 working files and 1.90 MB** including Git metadata. The complete checkout kept 2,490 files and 37.50 MB. All nine GitHub trials registered Codex, OpenCode and Claude Code in a project path with spaces. Each opened the same bounded question and returned its pending request unchanged on resume. This checks registration and the first native packet. It uses no model calls and makes no claim about an application's skill picker.
 
 ## Three rotating orders
 
-These are per-method medians of the [nine branch checkouts](network.jsonl) of [the same commit](https://github.com/nazeeh111/Project-Z/tree/eecbd0433686a5f947dfbe5b5412ae006ec6dd91). Time is in seconds. The sparse time includes selecting the five folders. **Total** also includes counting all the files, checking the exact revision and initializing the destination. It should not be read as user wait time. Pack sizes count bytes in local pack files. Wire traffic, server CPU, filesystem blocks and host-model usage are unmeasured.
+These are per-method medians of the [nine branch checkouts](network.jsonl) of [the same commit](https://github.com/nazeeh111/Z-Factor/tree/eecbd0433686a5f947dfbe5b5412ae006ec6dd91). Time is in seconds. The sparse time includes selecting the five folders. **Total** also includes counting all the files, checking the exact revision and initializing the destination. It should not be read as user wait time. Pack sizes count bytes in local pack files. Wire traffic, server CPU, filesystem blocks and host-model usage are unmeasured.
 
 | Checkout | Files | Bytes with Git | Pack bytes | Clone wall | Clone child CPU | Exercise wall | Total wall |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -41,13 +41,13 @@ python3 -IBS evaluation/installation/compare.py local.jsonl --keep fresh --expan
 
 The second command clones committed Git files locally. Run it from a checkout with history. Supply a local branch name via `--branch` if needed. The controller compares openings after omitting their per-run request IDs. Within a run the ID and the whole decoded packet must stay unchanged. Restoring the archive includes a new check of the checkpoint and preferences. Paths for the results file and the retained test installations must be unused. Omitting `--keep` requests automatic cleanup.
 
-To repeat on a current Project Z commit that is on GitHub, use a Git release with [revision cloning](https://git-scm.com/docs/git-clone). The detached revision has slightly different metadata. The original run instead passed both `--branch codex/project-x-research` and `--sha` to reject a branch change.
+To repeat on a current Z Factor commit that is on GitHub, use a Git release with [revision cloning](https://git-scm.com/docs/git-clone). The detached revision has slightly different metadata. The original run instead passed both `--branch codex/project-x-research` and `--sha` to reject a branch change.
 
 ```sh
 python3 -IBS evaluation/installation/compare.py network.jsonl --rounds 3 \
-  --keep checkouts --remote https://github.com/nazeeh111/Project-Z.git \
+  --keep checkouts --remote https://github.com/nazeeh111/Z-Factor.git \
   --sha "$(git rev-parse HEAD)"
 ```
 
 Run `python3 -IBS evaluation/upgrade.py --git-upgrade` from a checkout with full history.
-The [upgrade exercise](../upgrade.py) checks a clean project and fast-forwards a disposable clone from [636c0d3](https://github.com/nazeeh111/Project-Z/tree/636c0d3d2488a4503b1fb4fd22ef1e138489ad9f) to your committed HEAD under a pending request. It compares the first response, settings, private files and research checkpoint, then registers each host. CI also tests replacing two earlier installations.
+The [upgrade exercise](../upgrade.py) checks a clean project and fast-forwards a disposable clone from [636c0d3](https://github.com/nazeeh111/Z-Factor/tree/636c0d3d2488a4503b1fb4fd22ef1e138489ad9f) to your committed HEAD under a pending request. It compares the first response, settings, private files and research checkpoint, then registers each host. CI also tests replacing two earlier installations.

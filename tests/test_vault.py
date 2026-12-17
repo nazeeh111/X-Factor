@@ -52,7 +52,7 @@ class ProjectVault(unittest.TestCase):
         self.assertEqual(self.setup("--vault", renamed)["vault"], str(renamed))
         self.assertEqual(self.setup("--no-vault")["vault"], None)
         self.assertEqual((renamed / personal.name).read_text(), "Private existing notes.")
-        self.assertEqual(json.loads((self.project / ".project-z/preferences.json").read_bytes()),
+        self.assertEqual(json.loads((self.project / ".z-factor/preferences.json").read_bytes()),
                          {"version": 3, "involvement": "autonomous"})
 
     def test_deferred_cancel_and_failed_publication(self):

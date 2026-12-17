@@ -1,6 +1,6 @@
 # Research archive
 
-Project Z was called X Factor during the archived trials. We keep the names, evidence and costs from each version. The records below include the original questions, inputs, submitted results and independent checks. To reproduce one result from this checkout, run the exact experimental-design checker with Python 3.10 or later.
+Z Factor was called X Factor during the archived trials. We keep the names, evidence and costs from each version. The records below include the original questions, inputs, submitted results and independent checks. To reproduce one result from this checkout, run the exact experimental-design checker with Python 3.10 or later.
 
 ```sh
 python3 -B -S evaluation/constructive-search/check_ceiling.py
@@ -11,7 +11,7 @@ python3 -B -S evaluation/constructive-search/check_ceiling.py
 | Question | How to check it |
 | --- | --- |
 | What follows from earlier work? | [Replay the six 9-cube scores in a closed run](prior-credit/README.md) against both 255 and 247. [Read the later 244 deduction](frontiers/cube/review/literature-244.md) and [reproduce two searches for the 221 bound](frontiers/cube221/README.md). Recheck the independent [equal-layer calculation](frontiers/equal/review/REVIEW.md) for 220 and [unequal-layer calculation](frontiers/prefix/README.md) for 219. Both depend on earlier finite exclusions. |
-| Can Project Z detect a changed theorem? | [Eliahou criterion](frontiers/eliahou/README.md) proves an unbounded family in Lean, tries a stronger statement, changes the source and checks the effect on an existing run. An [extension with two integer calculations](frontiers/eliahou/adjacent/README.md) reaches a residue cutoff of 12. [A separate subdivision](frontiers/depth/README.md) covers every residue through depth 24. |
+| Can Z Factor detect a changed theorem? | [Eliahou criterion](frontiers/eliahou/README.md) proves an unbounded family in Lean, tries a stronger statement, changes the source and checks the effect on an existing run. An [extension with two integer calculations](frontiers/eliahou/adjacent/README.md) reaches a residue cutoff of 12. [A separate subdivision](frontiers/depth/README.md) covers every residue through depth 24. |
 | Which open problems advanced? | [X-DiscoveryBench investigations](frontiers/README.md) include separate programs for the 9-cube and Ta32, and an independent thermodynamics calculation. |
 | Does sharing less residual information improve image training? | [Five training comparisons and 48 sensitivity panels](into-the-unknown/README.md) separate a single-step guarantee from training loss, held-out reconstruction and CPU cost. |
 | What did the harder open questions show? | [32 further investigations](frontiers/limits/README.md) produced a 30-replacement constraint, a sharp thermal-reversal criterion and a network upper bound. The experimental X Factor build qualified in 5/6, Native and AutoResearch in 6/6. Each field has two blind readings and a later challenge. |

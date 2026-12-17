@@ -38,7 +38,7 @@ All six checking programs finished on a separate local replay. Each used a fresh
 | Physics | 18.06 | 556.91 | 41.72 | 1627.55 |
 | Engineering | 23.52 | 1016.52 | 36.44 | 1651.01 |
 
-Summed CPU was 566.79 seconds. The wall intervals overlap and the Mac was under competing load. [Linux replay at 7239c63](https://github.com/nazeeh111/Project-Z/actions/runs/49846414122/job/153593524490) and [another after the rename](https://github.com/nazeeh111/Project-Z/actions/runs/49864253149/job/153657027450) passed the six programs. Their complete 64-observation steps took 258 and 197 elapsed seconds, including other controls. Re-executing a reader's program does not constitute another independent scientific review.
+Summed CPU was 566.79 seconds. The wall intervals overlap and the Mac was under competing load. [Linux replay at 7239c63](https://github.com/nazeeh111/Z-Factor/actions/runs/49846414122/job/153593524490) and [another after the rename](https://github.com/nazeeh111/Z-Factor/actions/runs/49864253149/job/153657027450) passed the six programs. Their complete 64-observation steps took 258 and 197 elapsed seconds, including other controls. Re-executing a reader's program does not constitute another independent scientific review.
 
 ### Visible instruction cost
 

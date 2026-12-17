@@ -1,19 +1,21 @@
-# <img src="docs/media/masthead.svg" width="860" alt="Project Z">
+# <img src="docs/media/masthead.svg" width="960" alt="Z Factor">
 
-**Project Z helps coding agents investigate open questions and check their answers.** Use your current model and tools. For research that spans sessions, keep the original question, remaining budget, evidence and failed attempts in a local run. If an input changes, retest the conclusions that used it.
+**Z Factor is a research harness for coding agents.** Bring an open question and use your own model and tools. Keep the evidence, failed attempts, and remaining budget in a local run. When an input changes, recheck the conclusions that depended on it.
 
 ## Start in your project
 
 Open your project in a coding agent that can read files and run commands, such as Codex, OpenCode or Claude Code. Paste this into the chat.
 
 ```text
-Install Project Z in this project from https://github.com/nazeeh111/Project-Z.
+Install Z Factor in this project from https://github.com/nazeeh111/Z-Factor.
 Check that I can start and resume a question without spending a research round.
 ```
 
-Then ask a question in the same chat. For example, attach a paper and ask, “Can you reproduce Figure 2 from the parameters in the caption?” A bounded question can end with an answer and a working checker. For an investigation that spans sessions, ask the agent to **keep a research run**. You can return with new measurements and see how they change the earlier conclusion. [Project setup](docs/connect.md#set-up-project-z-in-a-project) · [Resume from notes](docs/connect.md#continue-work-already-in-progress) · [Connect a model command](docs/connect.md#run-a-model-command)
+Attach a paper and ask, “Can you reproduce Figure 2 from the parameters in the caption?” For a longer investigation, ask the agent to **keep a research run**. Return with new measurements to see which conclusions change.
 
-If work stalls, ask the agent to **try a moonshot**. It can test a different explanation or representation against a small case, then return to focused work within the same budget. Ask “Where did we leave off?” to recover the current evidence and next test. [Research controls](CLI.md)
+[Project setup](docs/connect.md#set-up-z-factor-in-a-project) · [Resume from notes](docs/connect.md#continue-work-already-in-progress) · [Connect a model command](docs/connect.md#run-a-model-command)
+
+For a quick offline check, [replay a proof](#replay-a-checked-result) in two rounds or [reproduce the five-level thermal result](evaluation/frontiers/thermal-limits/README.md#reproduce).
 
 ## What has been checked?
 
@@ -34,7 +36,7 @@ These are findings across several workflows. Publication priority remains unveri
 
 ### Earlier results and follow-up proofs
 
-- **Paths in a 9-cube.** The best timed proof improved 255 to 250. A [prior table already implies 247](evaluation/prior-credit/README.md), so this earned no discovery credit. [Lean checks the 247 deduction and a later 244 argument](evaluation/frontiers/face-limits/README.md). Two later searches support **at most 219 edges** under the earlier forest bounds. They share lower-dimensional code. [First search](evaluation/frontiers/cube219/README.md) · [Second implementation](evaluation/frontiers/prefix/README.md) · [Fresh Linux replay](https://github.com/nazeeh111/Project-Z/actions/runs/49442522261/job/152195292086)
+- **Paths in a 9-cube.** The best timed proof improved 255 to 250. A [prior table already implies 247](evaluation/prior-credit/README.md), so this earned no discovery credit. [Lean checks the 247 deduction and a later 244 argument](evaluation/frontiers/face-limits/README.md). Two later searches support **at most 219 edges** under the earlier forest bounds. They share lower-dimensional code. [First search](evaluation/frontiers/cube219/README.md) · [Second implementation](evaluation/frontiers/prefix/README.md) · [Fresh Linux replay](https://github.com/nazeeh111/Z-Factor/actions/runs/49442522261/job/152195292086)
 - **Numerical semigroups.** With four left primitives $m,m+1,a,b$, the Eliahou number is nonnegative for [every residue through depth 24](evaluation/frontiers/depth/README.md). The proof characterizes equality. A [separate criterion at any depth](evaluation/frontiers/depth/review/PATHS.md) needs an additional hypothesis. The unrestricted case remains open.
 - **Ta32 scheduling.** A shorter schedule must change [at least 14 machine orders](evaluation/frontiers/ta32/README.md) and [reverse at least 38 pairs](evaluation/frontiers/movement/37.md). The optimal length remains between 1774 and 1783.
 - **Reproducing a paper.** The [three-state cooling example](evaluation/frontiers/physics/README.md) reproduces near time 8.4317. Its printed heating parameters give no strict reversal under the specified divergences. [Four-page note](evaluation/frontiers/physics/mpemba.pdf) · [Rounding analysis](evaluation/frontiers/power/README.md)
@@ -42,7 +44,7 @@ These are findings across several workflows. Publication priority remains unveri
 
 ## Continue after a correction
 
-These commands use a standalone checkout. From an installed project, run `./.project-z/engine/research` in place of `./research`.
+These commands use a standalone checkout. From an installed project, run `./.z-factor/engine/research` in place of `./research`.
 
 ```sh
 ./research --progress

@@ -13,7 +13,7 @@ import stat
 import sys
 from tempfile import NamedTemporaryFile
 
-RECORD = Path(".project-z/vault.json")
+RECORD = Path(".z-factor/vault.json")
 
 
 def read_choice(project):

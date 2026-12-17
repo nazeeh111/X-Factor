@@ -44,8 +44,8 @@ class StackOnboarding(unittest.TestCase):
             self.assertEqual(report["stack_tools"], [])
             self.assertEqual(self.marker.exists(), answered)
         self.assertFalse(calls.exists())
-        self.assertEqual([p.name for p in self.skills.iterdir()], ["project-z"])
-        self.assertTrue((self.skills / "project-z" / "SKILL.md").is_file())
+        self.assertEqual([p.name for p in self.skills.iterdir()], ["z-factor"])
+        self.assertTrue((self.skills / "z-factor" / "SKILL.md").is_file())
 
     def test_selection_names_and_numbers_reprompt_on_invalid_answer(self):
         with patch("builtins.input", side_effect=["missing", "1,3,1"]), contextlib.redirect_stderr(io.StringIO()):
@@ -93,8 +93,8 @@ class StackOnboarding(unittest.TestCase):
                     with self.assertRaises(SystemExit):
                         self.invoke_setup(*flags)
                 self.assertFalse(self.marker.exists())
-                self.assertTrue((self.skills / "project-z" / "SKILL.md").is_file())
-                self.assertEqual(sorted(p.name for p in self.skills.iterdir()), ["existing", "project-z"])
+                self.assertTrue((self.skills / "z-factor" / "SKILL.md").is_file())
+                self.assertEqual(sorted(p.name for p in self.skills.iterdir()), ["existing", "z-factor"])
 
                 with patch.object(stack_tools, "TREES", trees):
                     result = self.invoke_setup(*flags)

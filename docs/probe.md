@@ -14,7 +14,7 @@ Add a capability to the trusted run configuration. In this example the configura
     "probe_candidates": {
       "bind_verifier": true,
       "description": "Check 1 to 16 candidates. Input contains candidates, each with a distinct id and a certificate. Inspect the best candidate in each comparable group. Submit the selected witness separately.",
-      "argv": ["python3", "/path/to/Project-Z/integrations/probe.py", "--config", "project.json", "--goal-file", "objective.txt"]
+      "argv": ["python3", "/path/to/Z-Factor/integrations/probe.py", "--config", "project.json", "--goal-file", "objective.txt"]
     }
   }
 }

@@ -2,7 +2,7 @@
 
 **Checking quantities together when they share all the same inputs passed on a second set of subjects.** Restrict that choice to results that can be withdrawn together. **Checking a single requested conclusion missed its output target again.** Keep full rechecking as the default.
 
-The [protocol](protocol.md), [task requirements](author.md), scoring code and schedules were fixed in [9b2f85a](https://github.com/nazeeh111/Project-Z/commit/9b2f85a035d5a902a383906ae312ebf76a3a2f19) before the tasks were written. We [sealed the author's submission](https://github.com/nazeeh111/Project-Z/commit/e9ffecf4870c19a99abf26266404c9d072630459) before comparing it with a fresh reader who received only the [brief](cases/brief.md), [inputs](cases/inputs.json) and replication instructions. Their [first calculation](cases/review.md) and [independent solution](replication/review.md) agreed on **240/240 exact answers**. Each method runs on constructed data. The comparisons measure the cost of keeping results usable when evidence changes. No model generated answers during timing.
+The [protocol](protocol.md), [task requirements](author.md), scoring code and schedules were fixed in [9b2f85a](https://github.com/nazeeh111/Z-Factor/commit/9b2f85a035d5a902a383906ae312ebf76a3a2f19) before the tasks were written. We [sealed the author's submission](https://github.com/nazeeh111/Z-Factor/commit/e9ffecf4870c19a99abf26266404c9d072630459) before comparing it with a fresh reader who received only the [brief](cases/brief.md), [inputs](cases/inputs.json) and replication instructions. Their [first calculation](cases/review.md) and [independent solution](replication/review.md) agreed on **240/240 exact answers**. Each method runs on constructed data. The comparisons measure the cost of keeping results usable when evidence changes. No model generated answers during timing.
 
 The questions cover spanning trees, an optical detector schedule and cutting book jackets. Correcting two inputs together changed 11, 15 and 9 of the 20 answers respectively. Unchanged answers can still need a new justification. All routes keep the old history. Fresh builds a second run. The prior [development cases](../repair/README.md) stay separate.
 
@@ -55,7 +55,7 @@ The [regression](../../tests/test_lineage.py) now restores the original status t
 
 ## Replay
 
-Run the archive checks from the repository root with Python 3.11 or later. They use the original graders and seals. They do not execute either solver. The last command optionally repeats the actual measurements in a new directory using the [frozen runtime](runtime.sha256). It needs the Git history through [fec5f37](https://github.com/nazeeh111/Project-Z/commit/fec5f37567c06e4a7bbaf2a28c9e4ea044df9d08).
+Run the archive checks from the repository root with Python 3.11 or later. They use the original graders and seals. They do not execute either solver. The last command optionally repeats the actual measurements in a new directory using the [frozen runtime](runtime.sha256). It needs the Git history through [fec5f37](https://github.com/nazeeh111/Z-Factor/commit/fec5f37567c06e4a7bbaf2a28c9e4ea044df9d08).
 
 ```sh
 python3 -IBS evaluation/repair-transfer/replay.py

@@ -1,9 +1,9 @@
 ---
-name: project-z
+name: z-factor
 description: Investigate an open question, reproduce evidence or resume a research run.
 ---
 
-# Project Z
+# Z Factor
 
 Choose your tools and approach. Check what prior results already imply under the exact assumptions. Preserve the earliest useful witness and test the most plausible error. Separate reproduction, new findings and later review. Give a replayable result with its limits.
 

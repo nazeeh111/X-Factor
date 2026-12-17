@@ -50,7 +50,7 @@ def size(path):
 
 def measure(kind, branch, sha, url, target, item, expand):
     work=target/"project with spaces"
-    engine=work/".project-z/engine"
+    engine=work/".z-factor/engine"
     engine.parent.mkdir(parents=True)
     args=(["clone","--single-branch","--branch",branch] if branch
           else ["clone","--revision="+sha])
@@ -77,11 +77,11 @@ def measure(kind, branch, sha, url, target, item, expand):
     for host in ("codex","opencode","claude-code"):
         setup=launch("--setup","--project",".","--host",host,"--involvement","autonomous",
                      "--knowledge","isolated","--no-vault","--stack-tool","none")
-        require((work/setup["skill"]).samefile(engine/".agents/skills/project-z"),"Wrong registration")
+        require((work/setup["skill"]).samefile(engine/".agents/skills/z-factor"),"Wrong registration")
         require(not {"study","learning","study_open"}&setup.keys(),"Obsolete setup keys")
     run=work/"research-runs"/"pending"
     packet=launch("--native","--run",run,QUESTION)
-    paths=[run/"state.json",run/"runtime.json",work/".project-z"/"preferences.json"]
+    paths=[run/"state.json",run/"runtime.json",work/".z-factor"/"preferences.json"]
     saved=[p.read_bytes() for p in paths]
     require(packet==launch("--resume",run/"state.json") and saved==[p.read_bytes() for p in paths],
             "First response or checkpoint changed")

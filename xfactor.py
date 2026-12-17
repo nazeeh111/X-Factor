@@ -1906,7 +1906,7 @@ def show_update(state, *, recheck=None):
                 message += "."
             if waiting:
                 message = (message + " Waiting for your choice.").strip()
-            print(f"Project Z {label} {len(history)} — {message}", file=sys.stderr, flush=True)
+            print(f"Z Factor {label} {len(history)} — {message}", file=sys.stderr, flush=True)
         except OSError:
             pass
 
@@ -2299,7 +2299,7 @@ def recheck_attempt(root, state, number, candidate):
 
 
 def main(argv=None, *, return_external_decision=False):
-    parser = argparse.ArgumentParser(prog="xfactor.py", description=__doc__)
+    parser = argparse.ArgumentParser(prog="zfactor.py", description=__doc__)
     sub = parser.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("start")
     p.add_argument("objective", nargs="?")
@@ -2741,11 +2741,15 @@ def run_command(args, *, return_external_decision=False):
             print(json.dumps(result, indent=2, ensure_ascii=False))
 
 
-if __name__ == "__main__":
-    sys.modules.setdefault("xfactor", sys.modules[__name__])
+def cli():
     try:
         main()
     except KeyboardInterrupt:
         sys.exit(130)
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
         sys.exit(str(exc))
+
+
+if __name__ == "__main__":
+    sys.modules.setdefault("xfactor", sys.modules[__name__])
+    cli()

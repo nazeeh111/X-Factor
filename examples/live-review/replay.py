@@ -1,4 +1,4 @@
-"""Replay the recorded native submissions through a fresh Project Z session."""
+"""Replay the recorded native submissions through a fresh Z Factor session."""
 import json
 from pathlib import Path
 import subprocess

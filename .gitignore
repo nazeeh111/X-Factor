@@ -8,5 +8,6 @@ tests/.runs/
 .passes-replay-*/
 .passes-test-*/
 .learner-practice/
+.z-factor/
 .project-z/
 .x-factor/

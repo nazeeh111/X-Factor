@@ -9,6 +9,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
+TRANSITION = "2b3de64b8bcefe8d629858cd8f8574e2a42494fc"
 UPSTREAM = "636c0d3d2488a4503b1fb4fd22ef1e138489ad9f"
 FILES = ("research", "xfactor.py", "research_policy.py", ".agents", "integrations",
          "docs", "examples", "catalog", "CLI.md", "AGENTS.md")
@@ -16,7 +17,8 @@ FILES = ("research", "xfactor.py", "research_policy.py", ".agents", "integration
 
 def install(source, target):
     target.mkdir(parents=True)
-    for name in FILES:
+    files = FILES + (("zfactor.py",) if (source / "zfactor.py").is_file() else ())
+    for name in files:
         member = source / name
         if member.is_dir():
             shutil.copytree(member, target / name, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
@@ -60,19 +62,22 @@ def check_release(engine):
 def exercise(source, version):
     with TemporaryDirectory() as tmp:
         project = Path(tmp).resolve() / "project with spaces"
-        home = project / (".project-z" if version == "current" else ".x-factor")
+        home = project / {"current": ".z-factor", "transition": ".project-z"}.get(version, ".x-factor")
         engine = home / "engine"
-        if version == "upstream":
+        if version in {"upstream", "transition"}:
             # A real update exercises Git's removal of old tracked modules.
             head = git(ROOT, "rev-parse", "HEAD")
             git(ROOT, "clone", "--no-checkout", "--no-hardlinks", str(ROOT), str(engine))
-            git(engine, "checkout", "-q", "--detach", UPSTREAM)
-            require((engine / "integrations/study.py").is_file(), "Wrong update fixture")
+            base = UPSTREAM if version == "upstream" else TRANSITION
+            git(engine, "checkout", "-q", "--detach", base)
+            require((engine / "integrations/study.py").is_file() == (base == UPSTREAM), "Wrong update fixture")
         else:
             install(source, engine)
         cli = engine / "research"
         setup = ["--setup", "--project", project, "--involvement", "updates"]
-        if version != "current":
+        if version == "transition":
+            setup += ["--knowledge", "isolated", "--stack-tool", "none", "--no-vault"]
+        elif version != "current":
             setup += ["--learning", "throughout"]  # Only the prior checkout receives this retired flag.
         if version in {"previous", "upstream"}:
             setup += ["--study-open", "manual", "--knowledge", "isolated"]
@@ -85,7 +90,7 @@ def exercise(source, version):
         notes.parent.mkdir(exist_ok=True)
         notes.write_bytes(b'{"draft":"user owned"}')
         checkpoint, settings, private = map(digest, (saved, profile, notes))
-        if version == "upstream":
+        if version in {"upstream", "transition"}:
             git(engine, "merge", "--quiet", "--ff-only", head)
             require(git(engine, "rev-parse", "HEAD") == head, "Incorrect upgrade revision")
         elif version != "current":
@@ -100,17 +105,19 @@ def exercise(source, version):
         hosts = ["opencode", "claude-code", "codex"]
         for host in hosts:
             entry = invoke(project, cli, "--setup", "--host", host)
-            require((project / entry["skill"]).resolve() == (engine / ".agents/skills/project-z").resolve(),
+            require((project / entry["skill"]).resolve() == (engine / ".agents/skills/z-factor").resolve(),
                     f"{host} resolved to the wrong checkout")
             require("learning" not in entry and "study" not in json.dumps(entry).lower()
                     and entry["involvement"] == "updates", f"Incorrect settings for {host}")
-        require(not (project/".agents/skills/x-factor").is_symlink(), "Stale skill registration")
-        require(profile.is_file() and not (project / (".x-factor" if version == "current" else ".project-z")
-                                           / "preferences.json").exists(), "Split preferences after upgrade")
+        require(all(not (project / ".agents/skills" / old).is_symlink() for old in ("x-factor", "project-z")),
+                "Stale skill registration")
+        require(profile.is_file() and list(project.glob(".*/preferences.json")) == [profile],
+                "Split preferences after upgrade")
+        require(invoke(project, engine / "zfactor.py", "next", run) == restored, "New CLI changed first response")
         other = invoke(project, cli, "--native", "--run", run.with_name("next"), "Continue the mass balance.")
         require("learning" not in other and digest(notes) == private and digest(saved) == checkpoint,
                 "Private files or prior research changed")
-        if version in {"previous", "upstream"}:
+        if version in {"previous", "upstream", "transition"}:
             current = json.loads((run.with_name("next") / "state.json").read_bytes())
             require(current["config"].get("knowledge") == "isolated", "The upgrade broadened access")
         return dict(base=version, hosts=hosts, same_request=True, remaining=restored["remaining"],
@@ -123,10 +130,11 @@ def main():
     parser.add_argument("--previous", type=Path, help="Trusted local checkout at 45fef7e")
     parser.add_argument("--older", type=Path, help="Trusted local checkout at 2d34193")
     parser.add_argument("--git-upgrade", action="store_true",
-                        help="Fast-forward a disposable clone from 636c0d3 to the committed HEAD")
+                        help="Fast-forward disposable X Factor and Project Z clones to the committed HEAD")
     args = parser.parse_args()
     if args.git_upgrade:
-        print(json.dumps(exercise(ROOT, "upstream")), flush=True)
+        for base in ("upstream", "transition"):
+            print(json.dumps(exercise(ROOT, base)), flush=True)
     for name, tree in (("current", ROOT), ("previous", args.previous), ("older", args.older)):
         if tree is not None:
             print(json.dumps(exercise(tree.resolve(strict=True), name)), flush=True)
