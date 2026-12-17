@@ -367,6 +367,42 @@ class Lineage(unittest.TestCase):
         self.assertEqual(result["assumptions"],["dry day"])
         self.call(CLI,"--export",self.run,"--attempt","4","--out","dry.zip","--test-replay")
 
+    def test_identical_restoration_reuses_verified_objective_without_another_round(self):
+        self.submit("a")
+        self.submit("b", [1])
+        self.submit("c", [2], certificate={"status": "verified"})
+        original = json.loads(self.path.read_bytes())["history"]
+        source = self.d / "a.txt"
+        source.write_text("7")
+        self.assertEqual(self.call(CLI, "--retest", self.run)["rechecked"], [1])
+        self.assertEqual(self.call(CLI, "--resume", self.run)["remaining"], 5)
+        source.write_text("250")
+        report = self.call(CLI, "--retest", self.run, "--claims")
+        self.assertEqual(report["rechecked"], [1])
+        self.assertEqual(report["counts"], {"current": 3})
+        self.assertEqual(self.call(CLI, "--resume", self.run)["status"], "verified")
+        self.assertEqual(self.call(CLI, "--progress", self.run)["status"], "verified")
+        state = json.loads(self.path.read_bytes())
+        self.assertIsNone(state["pending"])
+        self.assertEqual(state["history"], original)
+        self.assertEqual(self.calls.read_text().split(), list("abcaa"))
+
+    def test_restored_premise_does_not_close_a_disputed_or_different_result(self):
+        self.submit("a")
+        self.submit("b", [1], certificate={"status":"verified"})
+        a, b = self.d / "a.txt", self.d / "b.txt"
+        a.write_text("7")
+        self.call(ENGINE, "recheck", self.run, "--attempt", "1")
+        b.write_text("9")
+        a.write_text("250")
+        self.call(ENGINE, "recheck", self.run, "--attempt", "1")
+        self.assertEqual(self.call(CLI, "--resume", self.run)["remaining"], 6)
+        b.write_text("250")
+        self.call(ENGINE, "context", self.run, "--attempt", "2", "Wrong sensor identity.")
+        self.call(CLI, "--retest", self.run)
+        self.assertEqual(self.call(CLI, "--resume", self.run)["remaining"], 6)
+        self.assertEqual(self.calls.read_text().split(), list("abaa"))
+
     def test_correction_of_upstream_premise_reopens_verified_objective(self):
         self.submit("a")
         self.submit("b",[1],certificate=dict(status="verified"))

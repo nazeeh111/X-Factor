@@ -47,6 +47,12 @@ Against Fresh, Target used less immediate CPU on 20 pairs but took longer on 14 
 
 The [54 grouping trials](measurements/trials.jsonl) used 269.85 CPU seconds in total, plus 5.80 for controls including direct calculations and 27.26 for outages. These and the request timings come from a busy shared Mac. Repeats share the same three graphs and wall times are variable. No inference charges were incurred in the timed calculations. Task creation, blind replication, design, human effort and provider costs are outside these measurements. No token estimates are inferred from JSON bytes.
 
+## What happens when the exact input returns?
+
+A separate reviewer changed a sensor calibration from 4 to 6 mV against a raw signal of 41 mV. The old value of 37 mV disappeared from the current findings. After restoring 4 mV, both claims became current again but the run still offered the investigator another research round. Only a full audit restored completion.
+
+The [regression](../../tests/test_lineage.py) now restores the original status through a three-claim chain with **one verifier call**, preserving all three submissions and the remaining budget. The sensor replay agreed across all nine stages after the fix. A replacement premise carrying an illumination condition kept the answer conditional. A later dispute blocked it. This fixes a recovery error separately from the cost comparisons above.
+
 ## Replay
 
 Run the archive checks from the repository root with Python 3.11 or later. They use the original graders and seals. They do not execute either solver. The last command optionally repeats the actual measurements in a new directory using the [frozen runtime](runtime.sha256). It needs the Git history through [fec5f37](https://github.com/nazeeh111/Project-Z/commit/fec5f37567c06e4a7bbaf2a28c9e4ea044df9d08).

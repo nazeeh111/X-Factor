@@ -2251,6 +2251,33 @@ def handoff_note(root, state):
     return "\n\n".join(parts)
 
 
+def finish_recheck(root, state, result):
+    state["status"] = after_check(state, result)
+    if state["status"] == "verified" and state["config"].get("live_research") is True:
+        _, intake, pending_review, _ = research_policy.current(state)
+        if research_policy.required(state, intake, pending_review) and not state["config"].get("established"):
+            state["status"] = "active" if len(state["history"]) < state["steps"] else "exhausted"
+    if state["status"] != "active":
+        state["pending"] = None
+        state.pop("pending_decision", None)
+    expire_decision(root, state, result)
+
+
+def restore_completion(root, state, selected):
+    """An exact repair can make the terminal receipt current without rerunning its verifier."""
+    if state["status"] not in {"active", "exhausted"} or not state["history"]:
+        return
+    last = state["history"][-1]["response"]
+    if not last.get("depends_on") or packet_scope(state) or recorded_check(state)["status"] != "verified":
+        return
+    if selected not in (None, len(state["history"])) and selected not in lineage.ancestors(state, last):
+        return
+    current = latest_check(state)
+    if after_check(state, current) == "verified":
+        finish_recheck(root, state, current)
+        save(root / "state.json", state)
+
+
 def recheck_attempt(root, state, number, candidate):
     previous = latest_check(state) if number == len(state["history"]) else None
     result = verify(state, candidate)
@@ -2261,15 +2288,7 @@ def recheck_attempt(root, state, number, candidate):
         result = dict(result, later_researcher_context=True)
     # Only the latest scientific submission controls run completion.
     if number == len(state["history"]):
-        state["status"] = after_check(state, result)
-        if state["status"] == "verified" and state["config"].get("live_research") is True:
-            _, intake, pending_review, _ = research_policy.current(state)
-            if research_policy.required(state, intake, pending_review) and not state["config"].get("established"):
-                state["status"] = "active" if len(state["history"]) < state["steps"] else "exhausted"
-        if state["status"] != "active":
-            state["pending"] = None
-            state.pop("pending_decision", None)
-        expire_decision(root, state, result)
+        finish_recheck(root, state, result)
     elif (state["status"] == "verified" and number in lineage.ancestors(state, state["history"][-1]["response"])
           and latest_check(state).get("needs_recheck")):
         state["status"] = "active" if len(state["history"]) < state["steps"] else "exhausted"
@@ -2465,6 +2484,7 @@ def run_command(args, *, return_external_decision=False):
                 checkpoint.unlink()
         if args.cmd == "retest":
             trace = lineage.retest(root, state, fresh=args.all, compact=args.impact, attempt=args.attempt)
+            restore_completion(root, state, args.attempt)
             print(json.dumps(lineage.claims(trace) if args.claims else trace, indent=2, ensure_ascii=False))
             return
         result = None
@@ -2664,6 +2684,7 @@ def run_command(args, *, return_external_decision=False):
                 state["status"] = "verified"  # Input drift is derived from live bytes on each read.
             result = recheck_attempt(root, state, number, candidate)
             if number != len(state["history"]):
+                restore_completion(root, state, number)
                 print(json.dumps(result, indent=2, ensure_ascii=False))
                 return
         elif args.cmd == "extend":
