@@ -13,13 +13,13 @@ import stat
 import sys
 from tempfile import NamedTemporaryFile
 
-RECORD = Path(".x-factor/vault.json")
+RECORD = Path(".z-factor/vault.json")
 
 
 def read_choice(project):
-    from integrations.setup import local_directory, unique_object
+    from integrations.setup import local_directory, settings_path, unique_object
 
-    path = project / RECORD
+    path = settings_path(project, RECORD)
     local_directory(path.parent)
     try:
         fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
@@ -111,7 +111,8 @@ def configure(project, mode, folder, interactive):
                     if mode == "create" and saved and saved["vault"] == str(path) and chosen != saved:
                         raise ValueError("The vault folder was replaced. Select it with --vault DIR to reconnect.")
                 if chosen != saved:
-                    write_choice(project / RECORD, chosen)
+                    from integrations.setup import settings_path
+                    write_choice(settings_path(project, RECORD), chosen)
                 saved = chosen
             return {"vault_offer_answered": saved is not None, "vault": saved["vault"] if saved else None}
         except BaseException:

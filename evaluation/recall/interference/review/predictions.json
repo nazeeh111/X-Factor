@@ -1,0 +1,530 @@
+{
+  "Q01": {
+    "answer": "18",
+    "targets": [
+      "R27"
+    ],
+    "reason": "Undoing the reflection gives an 11-unit foot, 5-unit cap and offset −3. Of its 22 boundary sites, four are corners.",
+    "ambiguity": null
+  },
+  "Q02": {
+    "answer": "665/32",
+    "targets": [
+      "R25",
+      "R39"
+    ],
+    "reason": "The absolute difference at 3 mm is |137/4 − 431/32| mW.",
+    "ambiguity": null
+  },
+  "Q03": {
+    "answer": null,
+    "targets": [],
+    "reason": "No neck count or sign sequence is supplied for the two doublets CV and VC. Each reported neck test allows a triplet and only one doublet.",
+    "ambiguity": null
+  },
+  "Q04": {
+    "answer": "3649/64",
+    "targets": [
+      "R06",
+      "R29",
+      "R26"
+    ],
+    "reason": "At 2 mm the powers add to 227/8 + 183/16 + 1101/64 mW with the tungsten value for amber then cyan.",
+    "ambiguity": null
+  },
+  "Q05": {
+    "answer": "32",
+    "targets": [
+      "R62",
+      "R79",
+      "R70"
+    ],
+    "reason": "The three labeled alternatives contribute 12, 10 and 10 readings, using the vowel condition on VC with CVC.",
+    "ambiguity": null
+  },
+  "Q06": {
+    "answer": "90",
+    "targets": [
+      "R70"
+    ],
+    "reason": "There are 10 choices for the first reading and 9 different choices for the second.",
+    "ambiguity": null
+  },
+  "Q07": {
+    "answer": "4",
+    "targets": [
+      "R15",
+      "R11",
+      "R52"
+    ],
+    "reason": "The winning corners (4,1), (1,1) and (2,1) require 3, 0 and 1 steps from (1,1).",
+    "ambiguity": null
+  },
+  "Q08": {
+    "answer": null,
+    "targets": [],
+    "reason": "The 40 µm grade lacks the peak for the 3-row by 2-column stencil. The other orientation gives no such value without a symmetry assumption.",
+    "ambiguity": null
+  },
+  "Q09": {
+    "answer": "2879",
+    "targets": [
+      "R49",
+      "R30",
+      "R58"
+    ],
+    "reason": "The three independent counts give 16 × 18 × 10 combinations. Exactly one uses only singles throughout.",
+    "ambiguity": null
+  },
+  "Q10": {
+    "answer": "19",
+    "targets": [
+      "R40",
+      "R08"
+    ],
+    "reason": "Mandatory breaks make the minimum additive, with 11 groups and 8 groups for the two rim texts.",
+    "ambiguity": null
+  },
+  "Q11": {
+    "answer": "28",
+    "targets": [
+      "R04",
+      "R54",
+      "R73"
+    ],
+    "reason": "The vowel and consonant belly readings need 8 and 11 groups. The separate neck reading needs 9 more.",
+    "ambiguity": null
+  },
+  "Q12": {
+    "answer": "892/2387",
+    "targets": [
+      "R41",
+      "R32",
+      "R19"
+    ],
+    "reason": "In units of 1/32 mW the three outputs are 892, 1084 and 411. The amber contribution is 892 divided by their sum.",
+    "ambiguity": null
+  },
+  "Q13": {
+    "answer": "1125",
+    "targets": [
+      "R21",
+      "R14"
+    ],
+    "reason": "Each of the 75 readings of the first strip pairs with any of the 15 readings of the second.",
+    "ambiguity": null
+  },
+  "Q14": {
+    "answer": "247",
+    "targets": [
+      "R80",
+      "R13",
+      "R03"
+    ],
+    "reason": "Add interior and rim on each tile, then remove four corners per tile. This gives (55 + 18) + (48 + 18) + (98 + 22) − 12.",
+    "ambiguity": null
+  },
+  "Q15": {
+    "answer": "11/6",
+    "targets": [
+      "R15",
+      "R11"
+    ],
+    "reason": "The two 25 µm peaks differ by |28 − 157/6| µm.",
+    "ambiguity": null
+  },
+  "Q16": {
+    "answer": "6",
+    "targets": [
+      "R16",
+      "R46"
+    ],
+    "reason": "The first proposal is 2 sites high and the second is 4 sites low. Their absolute errors add.",
+    "ambiguity": null
+  },
+  "Q17": {
+    "answer": "483/16",
+    "targets": [
+      "R61"
+    ],
+    "reason": "The neutral cover transmits 3/4 of the cyan-only 4 mm power of 161/4 mW.",
+    "ambiguity": null
+  },
+  "Q18": {
+    "answer": "100",
+    "targets": [
+      "R79",
+      "R70"
+    ],
+    "reason": "The two strips have 10 readings each, and the boundary makes the choices independent.",
+    "ambiguity": null
+  },
+  "Q19": {
+    "answer": null,
+    "targets": [],
+    "reason": "The belly test with CV and VCV reports only a minimum-length error. The total needed to subtract the single all-singles reading is unknown.",
+    "ambiguity": null
+  },
+  "Q20": {
+    "answer": "728/23",
+    "targets": [
+      "R60",
+      "R33",
+      "R02"
+    ],
+    "reason": "The best placements contribute 200, 281 and 247 µm summed over 6, 9 and 8 active cells. Divide the sum by 23.",
+    "ambiguity": null
+  },
+  "Q21": {
+    "answer": "362/9",
+    "targets": [
+      "R47"
+    ],
+    "reason": "Uniform removal lowers every placement mean by 3 µm, including the maximum of 389/9 µm.",
+    "ambiguity": null
+  },
+  "Q22": {
+    "answer": "1457/8",
+    "targets": [
+      "R37"
+    ],
+    "reason": "Per-line scalar multiplication commutes, so the reversed stack still delivers 1457/64 mW for 8 seconds.",
+    "ambiguity": null
+  },
+  "Q23": {
+    "answer": "147/4",
+    "targets": [
+      "R77"
+    ],
+    "reason": "The 4 mm tungsten amber scan gives 49 mW before the neutral cover transmits 3/4.",
+    "ambiguity": null
+  },
+  "Q24": {
+    "answer": "411",
+    "targets": [
+      "R03"
+    ],
+    "reason": "The original area is 98 + 22/2 − 1 = 108. Doubling gives area 432 and boundary 44, so the interior count is 432 − 22 + 1.",
+    "ambiguity": null
+  },
+  "Q25": {
+    "answer": "44",
+    "targets": [
+      "R69"
+    ],
+    "reason": "The lower ruling gives 28 interior and 16 boundary points, both counted.",
+    "ambiguity": null
+  },
+  "Q26": {
+    "answer": "149",
+    "targets": [
+      "R27",
+      "R22"
+    ],
+    "reason": "The offset −3 tiles contribute 86 and 63 interior sites separately.",
+    "ambiguity": null
+  },
+  "Q27": {
+    "answer": null,
+    "targets": [],
+    "reason": "The 5 mm cyan diagnostic supplies only a wavelength error. Scaling the power by 3/4 requires the missing transmitted total.",
+    "ambiguity": null
+  },
+  "Q28": {
+    "answer": "100",
+    "targets": [
+      "R55",
+      "R75"
+    ],
+    "reason": "Each proposed peak is 50 nm low. The two absolute errors add to 100 nm.",
+    "ambiguity": null
+  },
+  "Q29": {
+    "answer": "7/25",
+    "targets": [
+      "R78"
+    ],
+    "reason": "Undoing the joint turn gives 2 rows and 3 columns. The volume is (70/3) × 6 × 2/1000 mm³.",
+    "ambiguity": null
+  },
+  "Q30": {
+    "answer": "79",
+    "targets": [
+      "R45"
+    ],
+    "reason": "At offset −3 the closed count is 63 interior plus 16 boundary sites.",
+    "ambiguity": null
+  },
+  "Q31": {
+    "answer": null,
+    "targets": [],
+    "reason": "No peak for a 25 µm solid 2 by 2 is given. The larger stencils do not determine that peak before polishing.",
+    "ambiguity": null
+  },
+  "Q32": {
+    "answer": "431/4",
+    "targets": [
+      "R39"
+    ],
+    "reason": "Swapping the scalar filters preserves the 3 mm power of 431/32 mW. Multiply by 8 seconds.",
+    "ambiguity": null
+  },
+  "Q33": {
+    "answer": "1595/24",
+    "targets": [
+      "R78",
+      "R48",
+      "R18"
+    ],
+    "reason": "Leveling each layer to its own peak gives a total of 70/3 + 45/2 + 165/8 µm.",
+    "ambiguity": null
+  },
+  "Q34": {
+    "answer": "27/100",
+    "targets": [
+      "R48"
+    ],
+    "reason": "The filed glossy peak is 45/2 µm over six cells. The volume is (45/2) × 6 × 2/1000 mm³.",
+    "ambiguity": null
+  },
+  "Q35": {
+    "answer": "4151/192",
+    "targets": [
+      "R17",
+      "R39",
+      "R31"
+    ],
+    "reason": "The equally weighted mean is (309/8 + 431/32 + 817/64)/3 mW.",
+    "ambiguity": "I read the list as three scans of cyan alone, amber then cyan, and cyan then rose. No three-sheet path is specified separately."
+  },
+  "Q36": {
+    "answer": "2",
+    "targets": [
+      "R67",
+      "R36"
+    ],
+    "reason": "Each reported minimum exceeds the true minimum by one group. The two magnitudes sum to two.",
+    "ambiguity": null
+  },
+  "Q37": {
+    "answer": "14",
+    "targets": [
+      "R56"
+    ],
+    "reason": "Of 15 vowel-interpretation segmentations, exactly one consists entirely of single signs.",
+    "ambiguity": null
+  },
+  "Q38": {
+    "answer": "267/8",
+    "targets": [
+      "R09"
+    ],
+    "reason": "The glossy frame peak is 291/8 µm. Every mean falls by 3 µm, so the same placement wins.",
+    "ambiguity": null
+  },
+  "Q39": {
+    "answer": null,
+    "targets": [],
+    "reason": "The 2 mm amber then cyan power is conditional on tungsten. The daylight value required for the sum is absent.",
+    "ambiguity": null
+  },
+  "Q40": {
+    "answer": null,
+    "targets": [],
+    "reason": "The border error alone leaves the height unknown. Heights 8 and 9 both give 26 border points for these widths and offset, but their closed counts are 78 and 86.",
+    "ambiguity": null
+  },
+  "Q41": {
+    "answer": "19684",
+    "targets": [
+      "R35",
+      "R14",
+      "R21"
+    ],
+    "reason": "Remove the single all-singles reading from each count independently. The product is (20 − 1)(15 − 1)(75 − 1).",
+    "ambiguity": null
+  },
+  "Q42": {
+    "answer": "4",
+    "targets": [
+      "R76",
+      "R59"
+    ],
+    "reason": "The two diagnostics give corner errors of 3 and 1 grid steps, each already summed over the axes.",
+    "ambiguity": null
+  },
+  "Q43": {
+    "answer": null,
+    "targets": [],
+    "reason": "Exchanging the two filters preserves their product, but no 2 mm amber and rose scan or sufficient per-line multipliers are supplied.",
+    "ambiguity": null
+  },
+  "Q44": {
+    "answer": "161",
+    "targets": [
+      "R65",
+      "R10"
+    ],
+    "reason": "At offset +2 the respective interior counts are 71 and 90.",
+    "ambiguity": null
+  },
+  "Q45": {
+    "answer": null,
+    "targets": [],
+    "reason": "The 5 mm amber-only total is missing. The amber then cyan measurement does not isolate the amber contribution.",
+    "ambiguity": null
+  },
+  "Q46": {
+    "answer": "11",
+    "targets": [
+      "R04"
+    ],
+    "reason": "The vowel reading has 12 segmentations. Exactly one lacks any longer group.",
+    "ambiguity": null
+  },
+  "Q47": {
+    "answer": null,
+    "targets": [],
+    "reason": "For the 11 by 5 widths at offset +3 only the lower ruling is supplied. The higher ruling at offset −2 concerns a different tile.",
+    "ambiguity": "No common higher elevation across offsets is stipulated. Elevations 11 and 12 are both above 9 and give different interior counts at +3."
+  },
+  "Q48": {
+    "answer": "671/2",
+    "targets": [
+      "R53",
+      "R71"
+    ],
+    "reason": "The daylight and tungsten exposures deliver 4 × 243/16 + 7 × 157/4 mJ together.",
+    "ambiguity": null
+  },
+  "Q49": {
+    "answer": "162",
+    "targets": [
+      "R43",
+      "R23"
+    ],
+    "reason": "The closed counts are 49 + 16 and 87 + 20. Subtract the 10 sites of the shared foot once.",
+    "ambiguity": null
+  },
+  "Q50": {
+    "answer": null,
+    "targets": [],
+    "reason": "The 25 µm full-square result requires a glossy face. A matte square peak is needed to compute the pooled mean.",
+    "ambiguity": null
+  },
+  "Q51": {
+    "answer": "906/23",
+    "targets": [
+      "R44",
+      "R47",
+      "R09"
+    ],
+    "reason": "The sums over the active cells are 226, 389 and 291 µm. Divide their total by 6 + 9 + 8 cells.",
+    "ambiguity": null
+  },
+  "Q52": {
+    "answer": null,
+    "targets": [],
+    "reason": "There is no entry for an 11-unit foot with a 9-unit cap at offset −1, and the height needed to calculate the count is unspecified.",
+    "ambiguity": null
+  },
+  "Q53": {
+    "answer": null,
+    "targets": [],
+    "reason": "The 11-unit foot and 7-unit cap at offset −2 lack both an interior count and a specified height. Results at other offsets leave that term undetermined.",
+    "ambiguity": null
+  },
+  "Q54": {
+    "answer": null,
+    "targets": [],
+    "reason": "No count is supplied for the base strip with CV and VCV, and the sign sequence is unavailable. Reversal would also require reversing that sequence.",
+    "ambiguity": null
+  },
+  "Q55": {
+    "answer": null,
+    "targets": [],
+    "reason": "The 35 µm placement error gives no peak mean. The 3-row by 2-column result is for the other orientation, with no joint rotation here.",
+    "ambiguity": null
+  },
+  "Q56": {
+    "answer": "139/3",
+    "targets": [
+      "R51",
+      "R42"
+    ],
+    "reason": "The six rectangular cells sum to 6 × 46 µm and the nine square cells to 419 µm. Divide by 15 cells.",
+    "ambiguity": null
+  },
+  "Q57": {
+    "answer": null,
+    "targets": [],
+    "reason": "The VC and CVC belly count requires a consonant interpretation. No corresponding vowel count or original sequence is given.",
+    "ambiguity": null
+  },
+  "Q58": {
+    "answer": "238",
+    "targets": [
+      "R45",
+      "R27",
+      "R22"
+    ],
+    "reason": "Interior plus half the rim minus one gives areas 63 + 8 − 1, 86 + 11 − 1 and 63 + 10 − 1. The three areas add.",
+    "ambiguity": null
+  },
+  "Q59": {
+    "answer": "221",
+    "targets": [
+      "R69",
+      "R07",
+      "R50"
+    ],
+    "reason": "The closed counts are 28 + 16, 71 + 20 and 80 + 18. Subtract four corners on each of three tiles.",
+    "ambiguity": null
+  },
+  "Q60": {
+    "answer": "63/215",
+    "targets": [
+      "R63",
+      "R68",
+      "R20"
+    ],
+    "reason": "The 9-unit foot contributes 63 of the 63 + 62 + 90 pooled interior sites.",
+    "ambiguity": null
+  },
+  "Q61": {
+    "answer": "5550",
+    "targets": [
+      "R21"
+    ],
+    "reason": "Reversing CV and CVC gives VC and CVC in the filed shoulder text. Its 75 readings yield 75 × 74 ordered distinct pairs.",
+    "ambiguity": null
+  },
+  "Q62": {
+    "answer": "3024840/5581",
+    "targets": [
+      "R77",
+      "R05",
+      "R37"
+    ],
+    "reason": "In units of 1/64 mW the weights are 3136, 988 and 1457 for peaks at 590, 540 and 440 nm. Divide the weighted sum by 5581.",
+    "ambiguity": "The 5 mm amber then cyan record has no preset condition, so extending tungsten to the second scan leaves the calculation unchanged."
+  },
+  "Q63": {
+    "answer": "81/2",
+    "targets": [
+      "R41",
+      "R01"
+    ],
+    "reason": "At 1 mm the daylight amber output and tungsten cyan then rose output sum to 223/8 + 101/8 mW.",
+    "ambiguity": null
+  },
+  "Q64": {
+    "answer": "151/72",
+    "targets": [
+      "R47",
+      "R24"
+    ],
+    "reason": "The full and matte open-center peaks differ by |389/9 − 329/8| µm.",
+    "ambiguity": null
+  }
+}

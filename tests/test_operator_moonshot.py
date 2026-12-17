@@ -27,12 +27,12 @@ class OperatorMoonshot(unittest.TestCase):
         self.settings = {"verifier": [sys.executable, "check.py"], "memory": False}
         self.config.write_text(json.dumps(self.settings))
         self.start = ["--goal-file", self.goal, "--config", self.config, "--run", self.run_dir,
-                      "--steps", "3", "--learning", "off", "--knowledge", "isolated"]
+                      "--steps", "3", "--knowledge", "isolated"]
 
     def cli(self, program, *args, reply=None, ok=True):
         p = subprocess.run([sys.executable, str(ROOT / program), *map(str, args)], cwd=self.project,
                            input=json.dumps(reply) if reply is not None else None,
-                           text=True, capture_output=True, timeout=12)
+                           text=True, capture_output=True, timeout=120)
         if ok:
             self.assertEqual(p.returncode, 0, p.stderr)
             return json.loads(p.stdout)

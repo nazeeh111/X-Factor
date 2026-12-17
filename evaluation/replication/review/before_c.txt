@@ -1,0 +1,19 @@
+eligible 92680
+lane 0 point 2250 stock 3002
+count <=4500 27 count <=6000 64 leaders [(2366, (14, 10, 2, -2, -1)), (2688, (12, 9, 3, -1, -1)), (3002, (12, 9, 4, -1, -2)), (3563, (14, 9, 2, -1, -1)), (4000, (10, 9, 4, 0, -2))]
+lane 1 point 5750 stock 6199
+count <=4500 2 count <=6000 4 leaders [(4227, (12, 9, 3, -1, -1)), (4423, (14, 10, 2, -2, -1)), (5416, (14, 10, 3, -2, -2)), (5628, (12, 9, 2, -1, 0))]
+stress (4227, -917, -1)
+21 post first three
+q -923 remaining 1
+q -789 remaining 0
+probes [-250, 750, -923, -789]
+candidate threshold exact stress possible 4
+lane 2 point 4000 stock 6750
+count <=4500 2 count <=6000 10 leaders [(4271, (14, 9, 3, -2, -1)), (4438, (12, 9, 3, -1, -1)), (4813, (12, 10, 2, -1, -1)), (5438, (14, 10, 2, -2, -1)), (5497, (12, 9, 3, 0, -2))]
+stress (4271, -409, 1)
+13 post first three
+q -790 remaining 1
+q -414 remaining 0
+probes [-250, 750, -790, -414]
+candidate threshold exact stress possible 10

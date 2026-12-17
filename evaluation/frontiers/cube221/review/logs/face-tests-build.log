@@ -1,0 +1,1 @@
+{"start": "2026-12-14T08:35:48.451864+00:00", "command": ["c++", "-O3", "-std=c++17", "-I../candidate4", "-I../candidate4/more", "../release/face_controls.cpp", "-o", "face-check"], "exit": 0, "log": "face-tests-build.log", "cpu": 3.294, "rss": 113967104, "wall": 29.922}

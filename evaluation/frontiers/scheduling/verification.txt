@@ -1,0 +1,20 @@
+0.811 Ta32 verified. Machine 9 load 1774, incumbent finish 1783.
+26.293 Disjoint swaps. 444,299,227,924,285,440 ties, 15,360 at distance 60.
+26.293 13 passes, 81 possible swaps, 32310866109186950823936 block choices, 66280 states visited, peak 1504.
+26.293 Forward and reverse diagrams created 15244 and 10915 internal nodes.
+26.293 One swap, two disjoint, two overlapping (51, 1280, 20).
+26.294 The sixty-swap witness changes 14 orders. Every tie in this family keeps machine 10.
+26.294 Rejected an overlapping pair in the witness.
+293.071 H=1782 roots=265 splits=1679 contradictions=1944 witness_paths=0
+412.648 H=1783 roots=265 splits=607 contradictions=0 witness_paths=265
+412.696 Rejected unsupported leaf, cross-machine split and truncated tree.
+413.538 Width  0 checked 455 sets of size 3. Lower bound 13.
+413.539 Unexcluded masks by number of changed orders [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, 15, 1]
+414.466 Width -1 checked 1365 sets of size 4. Lower bound 12.
+415.241 Width  1 checked 6435 sets of size 8. Lower bound 8.
+415.342 Width  2 checked 105 sets of size 13. Lower bound 3.
+415.373 Width  3 checked 1 sets of size 15. Lower bound 1.
+416.316 Removing the proof for {5, 12, 13} loses twelve-change coverage.
+416.316 Kendall distance lower bound from the posted orders 25
+416.316 Elapsed 415.81 s
+status wall user system maxRSS 0 417.107 25.665489 0.837225 111706112

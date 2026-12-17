@@ -1,0 +1,15 @@
+Other E=49..49 interval [0,899) of 899 step=1
+e=49 at=0 cost=0.018083 a=56 index=1 layers=1 widths=11 visits=256 stored=256 pairs=6091 joins=5926 residual=4879 branches=255168 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.038717
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=0.038802
+e=49 at=1 cost=0.023657 a=56 index=2 layers=2 widths=22 visits=506 stored=494 pairs=9115 joins=8677 residual=7504 branches=673588 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.062505
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=0.062565
+e=49 at=2 cost=0.017285 a=56 index=3 layers=3 widths=34 visits=762 stored=750 pairs=16808 joins=16194 residual=13709 branches=941285 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.079883
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=0.079943
+e=49 at=3 cost=0.018429 a=56 index=4 layers=4 widths=46 visits=1018 stored=1002 pairs=21596 joins=20817 residual=17823 branches=1253676 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.098402
+Complete degrees=0 direct=0 forests=0 further109=0 further110=0 further111=0 first=-1 top=-1 cpu=0.098443
+e=49 at=499 cost=0.023851 a=56 index=500 layers=500 widths=6258 visits=142479 stored=136972 pairs=1152740 joins=1026723 residual=962354 branches=204808214 degreeOK=61063 fills=27022 attempts=75400 complete=56186 graphs=3 cpu=11.6389
+Complete degrees=30196 direct=3 forests=0 further109=0 further110=0 further111=0 first=101 top=101 cpu=11.639
+a=56 index=899 layers=899 widths=11256 visits=248625 stored=239473 pairs=2045546 joins=1805905 residual=1698857 branches=377097949 degreeOK=152148 fills=82632 attempts=235182 complete=168371 graphs=10 cpu=21.8101
+Other E=49..49 completed [0,899) of 899 step=1 visited=899 records=more/other-49-49-0-899-1.bin
+Complete degrees=100644 direct=10 forests=0 further109=0 further110=0 further111=0 first=103 top=103 cpu=21.8103
+{"start": "2026-12-14T08:29:40.109116+00:00", "command": ["./remaining", "49", "49"], "exit": 0, "log": "high49.log", "cpu": 21.81058, "rss": 6602752, "wall": 166.483}

@@ -1,0 +1,17 @@
+size 56 input batch/y48.bin records=23675 from=22500 to=23675 stride=1
+Priority threshold=48 E=0..55
+a=56 index=22501 layers=1 widths=9 visits=1490 stored=843 pairs=1294 joins=1264 residual=1150 branches=9362 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.018111
+seen=1 candidates=0 checked=0 best=-1 last=0.002831
+a=56 index=22502 layers=2 widths=18 visits=1970 stored=1234 pairs=3663 joins=2546 residual=2300 branches=14774 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.018881
+seen=2 candidates=0 checked=0 best=-1 last=0.000658
+a=56 index=22503 layers=3 widths=29 visits=2219 stored=1462 pairs=5460 joins=2567 residual=2318 branches=14810 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.019261
+seen=3 candidates=0 checked=0 best=-1 last=0.000283
+a=56 index=22504 layers=4 widths=40 visits=2469 stored=1683 pairs=7323 joins=2574 residual=2323 branches=14815 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.019374
+seen=4 candidates=0 checked=0 best=-1 last=5.7e-05
+a=56 index=23000 layers=500 widths=4440 visits=733669 stored=493538 pairs=3508631 joins=2078542 residual=1757710 branches=55829831 degreeOK=8794 fills=87 attempts=87 complete=18 graphs=0 cpu=3.36347
+seen=500 candidates=0 checked=0 best=-1 last=0.004061
+a=56 index=23500 layers=1000 widths=9003 visits=1556453 stored=977551 pairs=6324108 joins=3470847 residual=2921558 branches=90237256 degreeOK=15975 fills=114 attempts=114 complete=27 graphs=0 cpu=5.41933
+seen=1000 candidates=0 checked=0 best=-1 last=0.000322
+a=56 index=23675 layers=1175 widths=10657 visits=1682722 stored=1068968 pairs=6957440 joins=3760640 residual=3182713 branches=96864309 degreeOK=16164 fills=114 attempts=114 complete=27 graphs=0 cpu=5.82136
+Closed batch/y48.bin [22500,23675) of 23675 stride=1 cumulative=1175 candidates=0 direct=0 best=-1
+{"start": "2026-12-14T11:49:26.091083+00:00", "command": ["./rank", "56", "batch/y48.bin", "48", "22500", "23675", "1"], "log": "low-y48-22500.log", "exit": 0, "cpu": 5.82159, "rss": 7733248, "wall": 17.494, "limit": 180}

@@ -17,7 +17,7 @@ Discovery output distinguishes the submitted path length from the strongest fixe
 
 For discovery, copy `discovery/packet/` to a new directory and add a copy of `budget.py`. The source table, construction paper and limits of the literature check are linked in the [case notes](discovery/status.md). The published transition sequence is mathematical data from the cited construction.
 
-For spectroscopy, the initializer uses the study package and a local X Factor checkout. It drives the native engine on the preliminary input, saves both checked scientific receipts, then introduces the corrected observations. All arms of a new comparison should receive copies of the same rebuilt `packet/` and retain access to the corresponding read-only `common/` directory. Instance IDs, timestamps and configuration paths are local. The [original freeze manifest](transfer/freeze.json) records the digests from the study host.
+For spectroscopy, use the current initializer and a local X Factor checkout. The [original preparation source](transfer/preparation-source.txt) is stored as data and verified under its original digest. It drives the native engine on the preliminary input, saves both checked scientific receipts, then introduces the corrected observations. All arms of a new comparison should receive copies of the same rebuilt `packet/` and retain access to the corresponding read-only `common/` directory. Instance IDs, timestamps and configuration paths are local. The [original freeze manifest](transfer/freeze.json) records the digests from the study host.
 
 ```sh
 python3 -B transfer/prepare.py transfer/packet /tmp/xf-spectroscopy ../../xfactor.py

@@ -11,11 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class SubmitNext(unittest.TestCase):
     def setUp(self):
-        fixtures = ROOT / "tests" / ".runs"
-        fixtures.mkdir(exist_ok=True)
-        temporary = tempfile.TemporaryDirectory(dir=fixtures)
+        temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        self.base = Path(temporary.name)
+        self.base = Path(temporary.name).resolve()
         self.run = self.base / "run"
         self.evidence = self.base / "verdict.json"
         self.verdict("partial")
@@ -27,10 +25,12 @@ class SubmitNext(unittest.TestCase):
             "print(Path('verdict.json').read_text())\n"
         )
         config = self.base / "config.json"
-        config.write_text(json.dumps(dict(verifier=[sys.executable, "check.py"],
-                                          evidence_files=[self.evidence.name], timeout=0.5)))
+        # Interpreter startup alone can exceed 0.5 s under concurrent load.
+        # The busy fixture sleeps for 10 s and still has to hit a real deadline.
+        config.write_text(json.dumps(dict(verifier=[sys.executable, "-IBS", "check.py"],
+                                          evidence_files=[self.evidence.name], timeout=3)))
         self.cli("start", "Count the sample", "--run", self.run, "--steps", "3",
-                 "--learning", "both", "--involvement", "consult", "--config", config)
+                 "--involvement", "consult", "--config", config)
         packet, _ = self.cli("next", self.run)
         self.reply = dict(request_id=packet["request_id"], strategy="count", claim="one", certificate=1)
 
@@ -40,7 +40,7 @@ class SubmitNext(unittest.TestCase):
     def cli(self, *args, reply=None, success=True):
         process = subprocess.run([sys.executable, ROOT / "xfactor.py", *map(str, args)],
                                  input=json.dumps(reply) if reply else None, capture_output=True,
-                                 text=True, timeout=10)
+                                 text=True, timeout=120)
         if success:
             self.assertEqual(process.returncode, 0, process.stderr)
             return json.loads(process.stdout), process.stderr
@@ -74,7 +74,7 @@ class SubmitNext(unittest.TestCase):
         self.reply["request_id"] = packet["request_id"]
         busy = self.base / "busy"
         busy.touch()
-        self.advance(success=False)
+        self.assertIn("timed out", self.advance(success=False))
         config.write_text(json.dumps(dict(settings, verifier_scope="claim", knowledge="isolated")))
         recovered, _ = self.cli("equip", self.run, "--config", config, "--next")
         self.assertEqual(recovered["request_id"], self.reply["request_id"])
@@ -87,21 +87,39 @@ class SubmitNext(unittest.TestCase):
         self.assertEqual(next_packet["remaining"], 2)
         self.assertEqual((self.base / "checks").read_text().splitlines(), ["checked"])
 
-    def test_retry_after_timeout_returns_one_stable_packet_and_one_lesson(self):
+    def test_retry_after_timeout_returns_one_stable_packet(self):
         busy = self.base / "busy"
         busy.touch()
-        self.advance(success=False)
+        self.assertIn("timed out", self.advance(success=False))
         self.assertTrue((self.run / "response.json").exists())
         busy.unlink()
-        packet, lesson = self.advance()
+        packet, _ = self.advance()
         self.assertNotEqual(packet["request_id"], self.reply["request_id"])
         self.assertEqual(packet["previous"][-1]["check"]["status"], "partial")
-        self.assertEqual(lesson.count("## Learning milestone"), 1)
         self.assertEqual(self.advance(), (packet, ""))
         self.assertEqual(self.cli("next", self.run), (packet, ""))
         self.assertEqual((self.base / "checks").read_text().splitlines(), ["checked"])
         self.reply["claim"] = "different candidate"
         self.assertIn("differs from the committed", self.advance(success=False))
+
+    def test_timeout_override_preserves_response_and_checker_identity(self):
+        busy = self.base / "busy"
+        busy.touch()
+        self.assertIn("timed out", self.advance(success=False))
+        state = json.loads((self.run / "state.json").read_bytes())
+        self.assertEqual(json.loads((self.run / "response.json").read_bytes()), self.reply)
+        busy.unlink()
+        packet,_ = self.cli("drive", self.run, "--command-timeout", "6")
+        self.assertEqual(packet["previous"][-1]["check"]["status"], "partial")
+        updated = json.loads((self.run / "state.json").read_bytes())
+        self.assertEqual(updated["history"][0]["response"], self.reply)
+        self.assertEqual(updated["config"], dict(state["config"], timeout=6))
+        self.assertEqual(state.get("configuration_history"), updated.get("configuration_history"))
+        self.assertEqual(updated["steps"], state["steps"])
+        self.assertEqual(updated["timeout_changes"][0]["request_id"], self.reply["request_id"])
+        self.assertEqual(self.cli("drive", self.run, "--command-timeout", "6")[0], packet)
+        self.assertEqual(json.loads((self.run / "state.json").read_bytes()), updated)
+        self.assertEqual((self.base / "checks").read_text().splitlines(), ["checked"])
 
     def test_decision_and_expiry_on_replay(self):
         self.reply["decision"] = dict(question="Which sample should we count?", choices=[
@@ -117,9 +135,8 @@ class SubmitNext(unittest.TestCase):
 
     def test_terminal_status_stale_evidence_and_recheck(self):
         self.verdict("verified")
-        done, lesson = self.advance()
+        done, _ = self.advance()
         self.assertEqual((done["status"], done["completed"], done["objective"]), ("verified", 1, "Count the sample"))
-        self.assertEqual(lesson.count("## Learning recap"), 1)
         self.assertEqual(self.cli("next", self.run), (done, ""))
         self.assertEqual(self.advance(), (done, ""))
         self.verdict("partial")

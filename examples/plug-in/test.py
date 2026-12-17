@@ -8,7 +8,8 @@ import tempfile
 from pathlib import Path
 
 EXAMPLE = Path(__file__).resolve().parent
-ROOT = Path(os.environ.get("X_FACTOR_ROOT", EXAMPLE.parents[1])).resolve()
+ROOT = Path(os.environ.get("Z_FACTOR_ROOT") or os.environ.get("PROJECT_Z_ROOT")
+            or os.environ.get("X_FACTOR_ROOT", EXAMPLE.parents[1])).resolve()
 
 
 def run(program, *args, payload=None):
@@ -25,7 +26,7 @@ def run(program, *args, payload=None):
 
 def main():
     if not (ROOT / "research").is_file():
-        sys.exit("Set X_FACTOR_ROOT to the X Factor checkout to test this copied plug-in.")
+        sys.exit("Set Z_FACTOR_ROOT to the Z Factor checkout to test this copied plug-in.")
     with tempfile.TemporaryDirectory(prefix="xf-route-") as temp:
         directory = Path(temp)
         config = EXAMPLE / "config.json"
@@ -35,16 +36,6 @@ def main():
         assert (summary["status"], summary["completed"]) == ("verified", 2), summary
         state = json.loads((replay / "state.json").read_text())
         candidate = state["history"][-1]["response"]
-        state_path = replay / "state.json"
-        committed = state_path.read_bytes()
-        changed = dict(candidate["certificate"], cost=candidate["certificate"]["cost"] + 1)
-        trial_path = directory / "alternative.json"
-        trial_path.write_text(json.dumps(changed))
-        explanation = subprocess.check_output(
-            [sys.executable, str(ROOT / "integrations/passes.py"), "lesson", str(replay),
-             "--try-certificate", str(trial_path)], text=True)
-        assert "Alternative certificate** — unresolved" in explanation
-        assert state_path.read_bytes() == committed
         assert state["history"][0]["check"]["observation"] == candidate["certificate"]
         assert summary["latest"]["verified_claim"] == "The minimum total route cost from S to T is 7."
 

@@ -1,0 +1,3 @@
+Face masks=14911 anchors=105 sampled maxima=5250 ties=3505 below cardinality=4818
+Placement controls=40 stricter negatives=80 additional vacancy exclusions=0
+{"start": "2026-12-14T12:27:46.487349+00:00", "command": ["./boundaries"], "log": "boundaries.log", "exit": 0, "cpu": 0.45178, "rss": 12861440, "wall": 1.031, "limit": 30}

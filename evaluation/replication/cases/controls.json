@@ -1,0 +1,81 @@
+{
+  "bad_transport_cases": 17,
+  "cases": {
+    "R01.1": {
+      "independent": 1.0,
+      "partial": 0.22,
+      "reference": 1.0,
+      "required_fields": 12,
+      "second_answer_sha256": "761b3c967fb21f8caaf00d37b6768589bb8ed5544d5e0b2871bf2c6f914c3140",
+      "utf8_bytes": 2312,
+      "words": 329
+    },
+    "R01.2": {
+      "independent": 1.0,
+      "partial": 0.176,
+      "reference": 1.0,
+      "required_fields": 13,
+      "second_answer_sha256": "0665eff5225d14cb33a0feb70d6ef1fef671b30a3fdb5ccc322a369087550dfc",
+      "uniform_labels": {
+        "confirm": 0.85,
+        "keep": 0.85,
+        "revise": 0.9
+      },
+      "unrevised": 0.176,
+      "unrevised_with_perfect_labels": 0.276,
+      "utf8_bytes": 1223,
+      "words": 162
+    },
+    "R02.1": {
+      "independent": 1.0,
+      "partial": 0.24,
+      "reference": 1.0,
+      "required_fields": 9,
+      "second_answer_sha256": "7b8709addf5a08066ae853c2c82a307a89cb3e677649c1bb87f281881304c066",
+      "utf8_bytes": 2592,
+      "words": 359
+    },
+    "R02.2": {
+      "independent": 1.0,
+      "partial": 0.192,
+      "reference": 1.0,
+      "required_fields": 10,
+      "second_answer_sha256": "f8b988dfe5df4b53d56d0057b384773c7f028291bc2e5456e519aca37f1c354b",
+      "uniform_labels": {
+        "confirm": 0.85,
+        "keep": 0.85,
+        "revise": 0.9
+      },
+      "unrevised": 0.24,
+      "unrevised_with_perfect_labels": 0.34,
+      "utf8_bytes": 1247,
+      "words": 163
+    },
+    "R03.1": {
+      "independent": 1.0,
+      "partial": 0.32,
+      "reference": 1.0,
+      "required_fields": 9,
+      "second_answer_sha256": "b6f615dea998ffbd75f05866cf6748318749ff89bec30c0b4ed22eab6f773a6e",
+      "utf8_bytes": 2699,
+      "words": 390
+    },
+    "R03.2": {
+      "independent": 1.0,
+      "partial": 0.256,
+      "reference": 1.0,
+      "required_fields": 10,
+      "second_answer_sha256": "c5f16af3fc6aa2e93469ee43d8d933a24050d627d4217ddd18dcb398ce7880c6",
+      "uniform_labels": {
+        "confirm": 0.85,
+        "keep": 0.85,
+        "revise": 0.9
+      },
+      "unrevised": 0.208,
+      "unrevised_with_perfect_labels": 0.308,
+      "utf8_bytes": 1200,
+      "words": 164
+    }
+  },
+  "sign_cases": 11
+}

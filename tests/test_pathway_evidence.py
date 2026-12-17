@@ -35,6 +35,7 @@ class PathwayEvidence(unittest.TestCase):
     def test_scoped_notes_after_decision_and_assessed_source(self):
         self.submit(certificate=1, research_check=protocol.assessment())
         self.note(1)
+        self.assertTrue(self.fixture.packet()["research_check"]["latest_intake"]["later_researcher_context"])
         self.submit(certificate=2)
         original = self.switch([protocol.SOURCE])
         self.assertNotIn("needs_review", original["pathway"])

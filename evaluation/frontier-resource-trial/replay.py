@@ -98,8 +98,7 @@ def native_smoke():
     with tempfile.TemporaryDirectory(prefix="frontier-native-replay-") as temp:
         desk = Path(temp)
         stage(desk, candidate=False)
-        subprocess.run([sys.executable, "-B", str(HERE / "restore_runtime.py"),
-                        "--out", str(desk / "engine")], check=True)
+        (desk / "engine").symlink_to(HERE.parents[1], target_is_directory=True)
         checkpoints = (HERE / "records/N74/checkpoints").glob("*/receipt.json")
         best = max(checkpoints, key=lambda path: load(path)["score"])
         shutil.copy2(best.parent / "answer.json", desk / "incumbent.json")
@@ -108,7 +107,7 @@ def native_smoke():
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--native-smoke", action="store_true", help="Also replay the clean adapter with the packaged runtime")
+    cli.add_argument("--native-smoke", action="store_true", help="Also replay the clean adapter with this checkout")
     args = cli.parse_args()
     observed = json.loads(json.dumps(summarize()))
     assert observed == load(HERE / "results.json")

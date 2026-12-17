@@ -1,0 +1,19 @@
+size 56 input batch/r48.bin records=30909 from=30000 to=30909 stride=1
+Priority threshold=48 E=0..55
+a=56 index=30001 layers=1 widths=6 visits=930 stored=552 pairs=12494 joins=10978 residual=8110 branches=145279 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.024844
+seen=1 candidates=0 checked=0 best=-1 last=0.009915
+a=56 index=30002 layers=2 widths=11 visits=1757 stored=1123 pairs=23654 joins=20960 residual=15222 branches=428099 degreeOK=3 fills=0 attempts=0 complete=0 graphs=0 cpu=0.039169
+seen=2 candidates=0 checked=0 best=-1 last=0.014262
+a=56 index=30003 layers=3 widths=16 visits=2599 stored=1712 pairs=34848 joins=30934 residual=21656 branches=619258 degreeOK=4 fills=0 attempts=0 complete=0 graphs=0 cpu=0.05054
+seen=3 candidates=0 checked=0 best=-1 last=0.011305
+a=56 index=30004 layers=4 widths=22 visits=3311 stored=2248 pairs=42581 joins=36616 residual=25809 branches=698819 degreeOK=4 fills=0 attempts=0 complete=0 graphs=0 cpu=0.055448
+seen=4 candidates=0 checked=0 best=-1 last=0.004787
+a=56 index=30500 layers=500 widths=2897 visits=2025672 stored=1034314 pairs=4164240 joins=3902624 residual=2282869 branches=104598093 degreeOK=37641 fills=0 attempts=0 complete=0 graphs=0 cpu=5.21214
+seen=500 candidates=0 checked=0 best=-1 last=0.003873
+a=56 index=30652 layers=652 widths=3774 visits=2655498 stored=1393990 pairs=5544518 joins=5057159 residual=2994350 branches=155710050 degreeOK=39732 fills=0 attempts=0 complete=0 graphs=0 cpu=8.02495
+seen=652 candidates=0 checked=0 best=-1 last=0.509892
+a=56 index=30661 layers=661 widths=3828 visits=2701127 stored=1427136 pairs=5618599 joins=5111413 residual=3030811 branches=163528149 degreeOK=39732 fills=0 attempts=0 complete=0 graphs=0 cpu=8.48375
+seen=661 candidates=0 checked=0 best=-1 last=0.44022
+a=56 index=30909 layers=909 widths=5181 visits=3428819 stored=1852099 pairs=8107510 joins=7274439 residual=4551191 branches=248015331 degreeOK=56636 fills=0 attempts=0 complete=0 graphs=0 cpu=13.2352
+Closed batch/r48.bin [30000,30909) of 30909 stride=1 cumulative=909 candidates=0 direct=0 best=-1
+{"start": "2026-12-14T12:02:18.896521+00:00", "command": ["./rank", "56", "batch/r48.bin", "48", "30000", "30909", "1"], "log": "low-r48-30000.log", "exit": 0, "cpu": 13.23533, "rss": 13697024, "wall": 41.472, "limit": 180}

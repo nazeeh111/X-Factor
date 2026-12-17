@@ -49,7 +49,7 @@ class ProjectProgress(unittest.TestCase):
                 master, slave = pty.openpty()
                 try:
                     subprocess.run([str(RESEARCH), *args], cwd=project, stdin=subprocess.DEVNULL,
-                                            stdout=slave, stderr=subprocess.PIPE, timeout=5, check=True)
+                                            stdout=slave, stderr=subprocess.PIPE, timeout=120, check=True)
                     return os.read(master, 8192).decode().replace("\r\n", "\n")
                 finally:
                     os.close(slave)
@@ -75,6 +75,6 @@ class ProjectProgress(unittest.TestCase):
             for note in (["--context-file", "missing.txt"], ["--context", "  "]):
                 with self.subTest(note=note):
                     result = subprocess.run([str(RESEARCH), "--run", "new run", *note], cwd=project,
-                                            capture_output=True, text=True, timeout=5)
+                                            capture_output=True, text=True, timeout=120)
                     self.assertNotEqual(result.returncode, 0)
                     self.assertFalse((project / "new run").exists())

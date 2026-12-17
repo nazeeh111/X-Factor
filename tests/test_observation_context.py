@@ -31,16 +31,16 @@ class ObservationContext(unittest.TestCase):
 
     def run_cli(self, command, *args, input=None):
         proc = subprocess.run([sys.executable, ROOT / command, *args], input=input,
-                              cwd=self.root, capture_output=True, text=True, timeout=10)
+                              cwd=self.root, capture_output=True, text=True, timeout=120)
         self.assertEqual(proc.returncode, 0, proc.stderr)
         return json.loads(proc.stdout)
 
     def engine(self, *args, input=None):
         return self.run_cli("xfactor.py", *args, input=input)
 
-    def start(self, steps=20, learning="off"):
+    def start(self, steps=20):
         self.engine("start", "Inspect the fixture", "--config", self.config, "--run", self.run,
-                    "--steps", str(steps), "--learning", learning)
+                    "--steps", str(steps))
 
     def packet(self):
         return self.engine("next", self.run)

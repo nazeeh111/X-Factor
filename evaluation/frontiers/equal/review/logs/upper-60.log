@@ -1,0 +1,12 @@
+size 60 input q7-60.bin records=619 from=0 to=619 stride=1
+a=60 index=1 layers=1 widths=1 visits=4 stored=0 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.016657
+seen=1 candidates=0 checked=0 best=-1 last=0.000807
+a=60 index=2 layers=1 widths=1 visits=4 stored=0 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.016982
+seen=2 candidates=0 checked=0 best=-1 last=0.000276
+a=60 index=3 layers=1 widths=1 visits=4 stored=0 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.017567
+seen=3 candidates=0 checked=0 best=-1 last=0.000557
+a=60 index=4 layers=1 widths=1 visits=4 stored=0 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.018303
+seen=4 candidates=0 checked=0 best=-1 last=0.000712
+a=60 index=619 layers=59 widths=65 visits=3130 stored=419 pairs=2061 joins=285 residual=18 branches=18 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.043012
+Closed q7-60.bin [0,619) of 619 stride=1 cumulative=619 candidates=0 direct=0 best=-1
+{"start": "2026-12-14T10:55:45.408010+00:00", "command": ["./primary", "60", "q7-60.bin"], "log": "upper-60.log", "exit": 0, "cpu": 0.04314, "rss": 4702208, "wall": 0.073, "limit": 100}

@@ -1,0 +1,98 @@
+Q5  v=13  labelled=3337120
+Q5  v=14  labelled=637440
+Q5  v=15  labelled=52832
+Q5  v=16  labelled=1772
+Q6  v=29  joins=164511  orbits=1939  max edges=24
+Q6  v=30  joins=20757  orbits=198  max edges=24
+Q6  v=31  joins=1632  orbits=18  max edges=24
+Q6  v=32  joins=102  orbits=6  max edges=24
+Q6 v=28 e>=19 direct classes=9615 maxe=26 cpu=4.95159
+Q5 all forests=64233113 weighted entries=1679616 cpu=14.6237
+Controls Q6 to Q8 passed. Product recovered at 104, rejected at 105. Exterior relaxation passes at 204 and fails at 220.
+Checkpoint section=large next=100000 a=57 layers=100000 cpu=34.8643 stages 92960 140691393 34649641 343546093 80625934 71308243 55485011 3786209 3786209 8101444 676 30 1581 3 refined=35101468 fewer contacts=717746 fewer free edges=753373 axis rejected=3763803
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=200000 a=57 layers=200000 cpu=42.6588 stages 188085 284215525 69869261 739705927 179952200 158655534 123205532 7709380 7709380 17537173 1260 52 3089 27 refined=70805577 fewer contacts=1494069 fewer free edges=1563132 axis rejected=7901332
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=300000 a=57 layers=300000 cpu=51.8451 stages 282775 440177471 108609286 1121992105 306373704 277598780 215980002 12985172 12985172 34063495 5583 607 18649 324 refined=110099493 fewer contacts=2348484 fewer free edges=2455270 axis rejected=12602594
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=400000 a=57 layers=400000 cpu=57.0623 stages 379646 550978492 135719132 1368713165 358311386 325587817 252933308 14699397 14699397 37539878 5604 607 18649 324 refined=137501221 fewer contacts=2813501 fewer free edges=2942294 axis rejected=14783733
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=500000 a=57 layers=500000 cpu=65.6875 stages 476112 665127662 164748085 1772741617 535231302 497333945 390581480 21423696 21423696 53638379 7709 1230 52801 797 refined=166896362 fewer contacts=3420637 fewer free edges=3574853 axis rejected=17425771
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=600000 a=57 layers=600000 cpu=75.9116 stages 572322 861103106 215032238 2222440740 628678571 577033787 450218794 25015368 25015368 63654240 7951 1268 54094 841 refined=218145606 fewer contacts=4893218 fewer free edges=5099604 axis rejected=26446000
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=700000 a=57 layers=700000 cpu=89.7099 stages 667598 1078184862 269978765 2797966672 760414908 689282391 538859905 31634954 31634954 87129412 12241 2689 127953 3087 refined=274124709 fewer contacts=6461755 fewer free edges=6723230 axis rejected=36592137
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=800000 a=57 layers=800000 cpu=96.2149 stages 764453 1188571890 297263206 3098922905 821065383 745256819 583771648 34361393 34361393 95170274 16596 7040 248470 13393 refined=301693632 fewer contacts=6922345 fewer free edges=7205957 axis rejected=39261791
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=900000 a=57 layers=900000 cpu=107.969 stages 859301 1385684771 344892064 3538633635 957437051 871604405 682907134 40263800 40263800 111318846 17166 7136 252677 13422 refined=350204393 fewer contacts=8279254 fewer free edges=8613932 axis rejected=46905292
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=1000000 a=57 layers=1000000 cpu=116.01 stages 953079 1520294902 378602750 3855808756 1041870823 947508155 741812543 44109094 44109094 122563660 38533 13487 508927 21396 refined=384376256 fewer contacts=9005379 fewer free edges=9372320 axis rejected=52211764
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=1100000 a=57 layers=1100000 cpu=126.67 stages 1048694 1705285774 425151916 4198801847 1123252578 1017740050 796128561 48446367 48446367 143523306 43491 14953 560560 23264 refined=431729892 fewer contacts=10216057 fewer free edges=10632453 axis rejected=61162674
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=1200000 a=57 layers=1200000 cpu=133.185 stages 1144733 1839266532 457981119 4503930665 1169291545 1057865950 825901409 50278922 50278922 147458901 43785 15015 563500 23415 refined=465031632 fewer contacts=10962499 fewer free edges=11402990 axis rejected=64746632
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=1300000 a=57 layers=1300000 cpu=147.575 stages 1239354 2058659804 511180129 5096483179 1330801647 1203812058 939767311 57745411 57745411 171126046 52281 16326 601224 24632 refined=519278494 fewer contacts=12576705 fewer free edges=13062536 axis rejected=72536832
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=1400000 a=57 layers=1400000 cpu=162.834 stages 1337499 2275992693 563796902 5644847636 1525180560 1383799120 1074434239 66765443 66765443 203187323 54018 16334 601358 24632 refined=573074805 fewer contacts=14427623 fewer free edges=14976819 axis rejected=81115268
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=1500000 a=57 layers=1500000 cpu=169.106 stages 1434589 2402284164 595578664 5934364213 1572156153 1424610383 1105495755 68039325 68039325 206094171 54063 16338 601492 24644 refined=605318417 fewer contacts=15157448 fewer free edges=15736325 axis rejected=85191401
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=1600000 a=57 layers=1600000 cpu=177.522 stages 1524466 2567444603 637020930 6264913897 1636889536 1480088279 1145450399 70660271 70660271 213809589 54438 16375 602597 24650 refined=647580262 fewer contacts=16391509 fewer free edges=17019674 axis rejected=92889170
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Batch [0,1601294) a=57 layers=1601294 cpu=177.58 stages 1525732 2568974389 637450366 6266254510 1636964187 1480135205 1145477564 70660471 70660471 213809841 54438 16375 602597 24650 refined=648014780 fewer contacts=16398696 fewer free edges=17027076 axis rejected=92994824
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Q6 v=29 scanned=1000 current=650672 cpu=181.987
+Q7 a=57 floor=38 root calls=8578581 free=13238726 joins=302558 trim=106186375 emitted=74317876 before orientation=6588514 cpu=189.34
+Checkpoint section=large next=1700000 a=57 layers=98706 cpu=200.915 stages 92723 161149372 39646309 513317551 143225617 123135626 92347899 6421013 6421013 20023087 10733 3247 91212 16511 refined=40236971 fewer contacts=947266 fewer free edges=984728 axis rejected=4808785
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=1800000 a=57 layers=198706 cpu=212.995 stages 185043 326860716 81401041 984740002 265184225 225780219 170292231 12600012 12600012 47121434 11661 3418 96736 17143 refined=82724791 fewer contacts=2114341 fewer free edges=2190883 axis rejected=10220253
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=1900000 a=57 layers=298706 cpu=225.524 stages 281545 477736492 118787365 1391824093 411554673 363167234 273257923 20015207 20015207 86378810 97427 18352 917318 70774 refined=120770303 fewer contacts=3251805 fewer free edges=3366788 axis rejected=14405032
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=2000000 a=57 layers=398706 cpu=235.318 stages 376939 656118766 164205518 1792878846 493693960 431068555 321782246 22925071 22925071 97737792 149751 20242 962399 79161 refined=167081535 fewer contacts=4647068 fewer free edges=4804339 axis rejected=22646355
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=2100000 a=57 layers=498706 cpu=251.102 stages 473282 894891347 225045953 2466317667 642701925 554508170 416432022 30190113 30190113 123639264 159521 22203 1089705 81692 refined=229143477 fewer contacts=6525729 fewer free edges=6745943 axis rejected=34167124
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=2200000 a=57 layers=598706 cpu=259.997 stages 568538 1024789072 257055061 2814339502 714423428 616891545 466079644 34374400 34374400 143973148 167787 27569 1244074 94244 refined=261616057 fewer contacts=7277506 fewer free edges=7523730 axis rejected=38015165
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=2300000 a=57 layers=698706 cpu=272.149 stages 663437 1229737858 306906858 3275238950 832342524 722697968 546028953 39111893 39111893 158301014 174538 28943 1330552 95847 refined=312450108 fewer contacts=8785458 fewer free edges=9089644 axis rejected=46550365
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=2400000 a=57 layers=798706 cpu=283.761 stages 756236 1385515649 346407018 3704384342 943665803 814379468 615499527 44367856 44367856 185713812 278128 91880 3601737 214158 refined=352650337 fewer contacts=9901051 fewer free edges=10242239 axis rejected=54158767
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=2500000 a=57 layers=898706 cpu=301.07 stages 852135 1609375844 402983387 4230233095 1069805369 914883450 692699651 52755316 52755316 238654520 495947 210607 7087273 575697 refined=410397188 fewer contacts=11765193 fewer free edges=12162663 axis rejected=65447135
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=2600000 a=57 layers=998706 cpu=310.616 stages 947306 1775052889 444486188 4614687930 1138013161 968193859 729020683 55646148 55646148 254882406 592092 226762 7652356 634765 refined=452704472 fewer contacts=13054519 fewer free edges=13486236 axis rejected=71782550
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=2700000 a=57 layers=1098706 cpu=326.314 stages 1044188 1976914798 493708197 5124708304 1289702456 1102386051 829279561 64622857 64622857 301747432 717626 322581 11259385 991194 refined=502951272 fewer contacts=14666048 fewer free edges=15143752 axis rejected=80256086
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=2800000 a=57 layers=1198706 cpu=344.98 stages 1141426 2201207026 549696408 5760662594 1471317135 1254445650 938569589 74767263 74767263 357806301 719165 322705 11261568 991612 refined=560219974 fewer contacts=16662984 fewer free edges=17197029 axis rejected=89784073
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=2900000 a=57 layers=1298706 cpu=357.432 stages 1236551 2393617512 598055152 6272066560 1572599520 1335015704 997286978 78918471 78918471 383380765 773171 348837 12090919 1023242 refined=609546231 fewer contacts=18196960 fewer free edges=18777296 axis rejected=97484432
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Batch [1601294,2954386) a=57 layers=1353092 cpu=361.793 stages 1285646 2477831247 619736489 6438164112 1600902869 1357686567 1012237579 79921461 79921461 387742598 773576 348931 12093188 1023310 refined=631726278 fewer contacts=18966588 fewer free edges=19571656 axis rejected=102541792
+Outer v=111 a=57 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Q6 v=29 scanned=1000 current=157369 cpu=365.226
+Q7 a=58 floor=39 root calls=6645466 free=5918266 joins=91082 trim=19227581 emitted=14193272 before orientation=845454 cpu=366.327
+Checkpoint section=large next=3000000 a=58 layers=45614 cpu=368.176 stages 42528 31385998 7454568 79254029 23213679 21339780 17331132 708679 708679 1548136 15 0 0 0 refined=7496251 fewer contacts=79444 fewer free edges=84543 axis rejected=648940
+Outer v=111 a=58 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Checkpoint section=large next=3100000 a=58 layers=145614 cpu=372.742 stages 137381 119440165 29057347 263153764 61720078 55080638 43894737 1946822 1946822 5024115 68 0 0 0 refined=29257073 fewer contacts=339119 fewer free edges=358914 axis rejected=3807490
+Outer v=111 a=58 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Batch [2954386,3116409) a=58 layers=162023 cpu=373.325 stages 152996 131058359 31915905 286491762 65643199 58794661 46820198 2071278 2071278 5600774 217 6 260 0 refined=32130429 fewer contacts=366744 fewer free edges=387893 axis rejected=4197968
+Outer v=111 a=58 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Q7 a=59 floor=40 root calls=129032 free=74453 joins=3722 trim=1292831 emitted=1079926 before orientation=36560 cpu=373.493
+Batch [3116409,3123272) a=59 layers=6863 cpu=373.612 stages 6247 2828421 638215 4266626 749630 744983 669035 15338 15338 10176 0 0 0 0 refined=636467 fewer contacts=815 fewer free edges=1080 axis rejected=28431
+Outer v=111 a=59 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Q7 a=60 floor=41 root calls=95633 free=18076 joins=766 trim=186079 emitted=160663 before orientation=1800 cpu=373.633
+Batch [3123272,3123510) a=60 layers=238 cpu=373.635 stages 218 48260 11517 102362 7852 7839 7762 260 260 260 0 0 0 0 refined=11393 fewer contacts=0 fewer free edges=0 axis rejected=5
+Outer v=111 a=60 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Q7 a=61 floor=42 root calls=613 free=232 joins=15 trim=14914 emitted=13610 before orientation=10 cpu=373.636
+Batch [3123510,3123513) a=61 layers=3 cpu=373.636 stages 2 350 132 606 18 18 18 0 0 0 0 0 0 0 refined=130 fewer contacts=0 fewer free edges=0 axis rejected=0
+Outer v=111 a=61 local=0 by size 0 0 by edges aggregate checks=0 basic=0 refined=0 profiles=0 pairs=0 free=0 survivors 220..222 0 0 0
+Q7 a=62 floor=43 root calls=491 free=49 joins=9 trim=1375 emitted=1276 before orientation=0 cpu=373.636
+Q7 a=63 floor=44 root calls=3 free=3 joins=2 trim=66 emitted=64 before orientation=0 cpu=373.636
+Q7 a=64 floor=45 root calls=2 free=2 joins=2 trim=2 emitted=2 before orientation=0 cpu=373.636
+FULL section=large range=[0,3123513) total=3123513 entered=2980136 cpu=373.636
+v=111 exterior=0 survivors 220..222 0 0 0
+v=112 exterior=0 survivors 220..222 0 0 0

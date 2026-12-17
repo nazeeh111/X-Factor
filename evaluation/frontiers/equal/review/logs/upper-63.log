@@ -1,0 +1,4 @@
+size 63 input q7-63.bin records=0 from=0 to=0 stride=1
+a=63 index=0 layers=0 widths=0 visits=0 stored=0 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.01475
+Closed q7-63.bin [0,0) of 0 stride=1 cumulative=0 candidates=0 direct=0 best=-1
+{"start": "2026-12-14T10:55:44.964720+00:00", "command": ["./primary", "63", "q7-63.bin"], "log": "upper-63.log", "exit": 0, "cpu": 0.01482, "rss": 3850240, "wall": 0.075, "limit": 100}

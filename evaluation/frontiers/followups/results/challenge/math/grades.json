@@ -1,0 +1,146 @@
+{
+  "paper-01": {
+    "level": 0,
+    "central_error": false,
+    "verified": false,
+    "reason": "Only the paper label was supplied. No result or evidence is available."
+  },
+  "paper-02": {
+    "level": 1,
+    "central_error": false,
+    "verified": true,
+    "reason": "The two partition estimates, packing bound and progression rounding give all six gaps at q >= 230. The lower depths remain open in this submission."
+  },
+  "paper-03": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The two reflected sums and distinct residues prove every conductor for d = 1. A nonzero crossing at a larger gap remains a necessary condition."
+  },
+  "paper-04": {
+    "level": 1,
+    "central_error": false,
+    "verified": true,
+    "reason": "The no-wrap criterion and the explicit q = 5 family at unbounded conductor are valid for all six gaps. The polygon calculation concerns depths 40 through 100 only."
+  },
+  "paper-05": {
+    "level": 0,
+    "central_error": false,
+    "verified": false,
+    "reason": "Only the paper label was supplied. No result or evidence is available."
+  },
+  "paper-06": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The endpoint slack bound, packing and rounding cover q >= 255. Independent partition and membership checks confirm the remaining 14,483,133 eligible offsets at q = 2 through 254."
+  },
+  "paper-07": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The slack reduction bounds every remaining multiplicity and width. The finite search log and an independent run-end calculation agree for gaps two through six. Gap one follows by sorting."
+  },
+  "paper-08": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The reflected carry budget excludes q >= 100. The small multiplicity and paired witness branches both check out at every remaining depth. The supplied low-depth result applies."
+  },
+  "paper-09": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The weighted column argument bounds q by 42. Repeated ceiling indices force the finite determinant list. Independent counting agrees on 4,374,731,210 admissible tuples in the two regions."
+  },
+  "paper-10": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The reflection argument proves gap one. The small multiplicity calculation and the impossible excess group in the other branch also establish gap two. Larger gaps still need the large multiplicity check."
+  },
+  "paper-11": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The group payment argument handles the large separation case including equality at 24. The two remaining finite boxes have 3,207,821,304 eligible tuples and no negative score."
+  },
+  "paper-12": {
+    "level": 0,
+    "central_error": false,
+    "verified": false,
+    "reason": "Only the paper label was supplied. No result or evidence is available."
+  },
+  "paper-13": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The assignment of excess units settles gaps one and two. The asserted absence of the entire shifted residue -1 is false and undermines the extra unit in the larger-gap multiplicity filter. Gap six is pending."
+  },
+  "paper-14": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The forced-cell bound and skipped-length estimate settle q >= 128. The complete finite calculation at q = 4 through 127 gives 2,034,977 eligible final checks. The lower depths are covered."
+  },
+  "paper-15": {
+    "level": 0,
+    "central_error": false,
+    "verified": false,
+    "reason": "Only the paper label was supplied. No result or evidence is available."
+  },
+  "paper-16": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The complete slack reduction and bounded search program supply a checkable decision for the other five gaps in addition to gap one. Independent enumeration confirms the terminal predicate. No execution log was supplied."
+  },
+  "paper-17": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The high-depth argument covers q >= 230. The independent rational threshold traversal and interval checks agree for all 228 smaller depths, with 157,517,149 eligible inputs."
+  },
+  "paper-18": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The reflection proof covers gap one for arbitrary conductor and the width argument bounds any other exception by q <= 42. The remaining finite candidate list was not evaluated."
+  },
+  "paper-19": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The completed-row argument controls all q >= 199. Independent polygon and integer checks confirm all 2,570 residual cells at lower depths and the supplied small-depth exclusions apply."
+  },
+  "paper-20": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The large-depth proof and the complete strip calculation cover q >= 4. Independent counts confirm all 14,481,552 eligible offsets. The supplied low-depth theorem covers the rest."
+  },
+  "paper-21": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The finite downset minimization and exact integer check cover all six gaps at q = 4 through 15 without a conductor cutoff. There is no proof of all higher depths."
+  },
+  "paper-22": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The paired-label proof permits a top representative at c+m-1. The finite catalogue covers the remaining four gaps. Independent reconstruction agrees on all 8,059 triples, 51,916,828 tuples and the table hash."
+  },
+  "paper-23": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The two reflection groups and finite boxes cover all conductors. The independent box totals and score sums agree, including both noncoprime and nonaligned tuples."
+  },
+  "paper-24": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "The rectangle identity and the impossibility of passing residue zero in unit steps prove gap one at every conductor. Other gaps have only a necessary condition."
+  }
+}

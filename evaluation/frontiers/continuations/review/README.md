@@ -1,0 +1,11 @@
+# Changes made before assignment
+
+Three independent field reviewers and a separate controller reviewer examined prospective questions before any investigator opened them. Each had only a scoped packet. They used the same model family. The reviews below refer to preliminary questions, and the [registered schedule](../pins.json) fixes the corrected versions.
+
+- **[C1](cube.md)**. A previously excluded layer size and a repeated relaxation could masquerade as progress. We narrowed the first milestone to sizes 58–60, required a live instance surviving the adapted old screens, and defined every higher exclusion over all eligible orientations.
+- **[P1](physics.md)**. The earlier hinge witness already implies an upper bound on the power threshold. [Interval evaluation](../prior_powers.py) gives a negative gap at order 575. We made that result public and require a substantially lower order or a proof of uniform validity. Isolated and continuous ranges receive separate credit.
+- **[E1](scheduling.md)**. Deduplicate machine pairs by implication under every supplied mask. Score a valid subset of mixed claims, retain the overstatement and report the unrestricted improvement separately.
+
+The first clock instrument missed valid seals between polls and undercounted interrupted subprocess work. Packet `1b16ebaa93d92ee4318462850524db780e793cad18b2006554b68d1fef6b07f0` was challenged with synthetic boundary cases. The controller now reconciles command costs after closure, checks the on-disk finish manifest and acknowledges its digest, checks whole-file-set stability, and refuses to restart an opened question. A forced stop loses eligibility from its launch. Aggregate CPU for an unreaped process tree remains uncertain, with the nominal cap charged in the conservative analysis. [Boundary tests](../../../../tests/test_windows.py) exercise both polling gaps, a cross-file rewrite, a forced stop, normal status 124, and recovery.
+
+The public packaging score is a weak proxy for a scientific finding. A sentence containing “unchecked” repeated to 120 characters can saturate it. The independent method and verification gates determine credit. A foreground command category by itself is insufficient evidence of procedural compliance.

@@ -1,0 +1,45 @@
+Started 2026-12-14 12:11:09 UTC
+lean-toolchain: OK
+Cube244.lean: OK
+Accept244.lean: OK
+lean-toolchain: OK
+Cube244.lean: OK
+Accept244.lean: OK
+FourFace.lean: OK
+AcceptSeven.lean: OK
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+'Cube244.edge_ceiling' depends on axioms: [propext, Quot.sound]
+'Check244.accepted' depends on axioms: [propext, Quot.sound]
+'Check244.bend_ok' depends on axioms: [propext, Quot.sound]
+'Check244.separated_runs' depends on axioms: [propext, Quot.sound]
+'Check244.endpoint_controls' depends on axioms: [propext, Quot.sound]
+'Check244.repeated_rejected' depends on axioms: [propext, Quot.sound]
+'Check244.chord_rejected' depends on axioms: [propext, Quot.sound]
+'Check244.repeated_pin_rejected' depends on axioms: [propext]
+'Cube244.four_face' depends on axioms: [propext, Quot.sound]
+'Cube244.edge_ceiling_seven' depends on axioms: [propext, Quot.sound]
+Cube244.edge_ceiling_seven (h7 : SevenFace) (p : List Vertex) (hp : Induced p) : p.length - 1 ≤ 244
+CheckSeven.accepted
+  (table :
+    ∀ (q : List V),
+      path q → ∀ (i j : Fin 9), i ≠ j → ∀ (x y : Bool), 57 ≤ visits q [(i, x), (j, y)] → links q [(i, x), (j, y)] ≤ 48)
+  (p : List V) (hp : path p) : p.length - 1 ≤ 244
+'Cube244.four_face' depends on axioms: [propext, Quot.sound]
+'Cube244.edge_ceiling_seven' depends on axioms: [propext, Quot.sound]
+'CheckSeven.seven_iff' depends on axioms: [propext, Quot.sound]
+'CheckSeven.cap_from_path' depends on axioms: [propext, Quot.sound]
+'CheckSeven.accepted' depends on axioms: [propext, Quot.sound]
+'CheckSeven.accepted_links' depends on axioms: [propext, Quot.sound]
+'CheckSeven.sharp' depends on axioms: [propext, Quot.sound]
+'CheckSeven.chord_matters' depends on axioms: [propext, Quot.sound]
+lean-toolchain: OK
+Cube244.lean: OK
+Accept244.lean: OK
+FourFace.lean: OK
+AcceptSeven.lean: OK
+Finished 2026-12-14 12:11:38 UTC
+2026-12-14T12:11:10+00:00	0.418	0.250	0	--version
+2026-12-14T12:11:20+00:00	10.727	7.212	0	-DwarningAsError=true -o Cube244.olean Cube244.lean
+2026-12-14T12:11:24+00:00	3.527	2.375	0	-DwarningAsError=true -o Accept244.olean Accept244.lean
+2026-12-14T12:11:30+00:00	6.177	4.904	0	-DwarningAsError=true -o FourFace.olean FourFace.lean
+2026-12-14T12:11:38+00:00	8.004	4.246	0	-DwarningAsError=true AcceptSeven.lean

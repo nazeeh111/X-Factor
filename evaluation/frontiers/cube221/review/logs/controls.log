@@ -1,0 +1,4 @@
+Q4 partner queries=1557 empty=777 masks=5361 actual path cuts=2264 tight=816 lost under false no-endpoint rule=992
+Q8 positive v=112 e=104 path components=8 of size 14. Independent crossing choices=129 opposite bounds by endpoints=83,87,91
+191-edge construction actual crossing cuts=18 in folded scope=10
+{"start": "2026-12-14T06:17:58.098989+00:00", "command": ["./controls"], "exit": 0, "log": "controls.log", "cpu": 0.10944, "rss": 2162688, "wall": 0.347}

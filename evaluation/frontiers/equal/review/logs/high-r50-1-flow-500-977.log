@@ -1,0 +1,8 @@
+i=500 e=50 cases=20 last=0.167959 nodes=589689 leaves=4117 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.187633 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=501 e=50 cases=20 last=0.050196 nodes=992350 leaves=10163 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.237982 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=502 e=50 cases=20 last=0.038484 nodes=1434290 leaves=16870 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.276585 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=503 e=50 cases=20 last=0.035067 nodes=1869208 leaves=24679 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.311755 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=749 e=50 cases=20 last=0.071788 nodes=173321366 leaves=2264311 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=14.0796 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Covered [500,977) of 977 step=1 count=477
+nodes=321332555 leaves=3604800 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=25.9638 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+{"start": "2026-12-14T12:31:07.511053+00:00", "command": ["./flow", "bands/r50-1.bin", "500", "977", "1", "high-r50-1-flow-500-977"], "log": "high-r50-1-flow-500-977.log", "exit": 0, "cpu": 25.96648, "rss": 45514752, "wall": 53.77, "limit": 140}

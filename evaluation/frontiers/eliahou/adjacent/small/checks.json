@@ -1,0 +1,353 @@
+{
+  "cases": {
+    "four_q25": {
+      "D": 110,
+      "E": 2467,
+      "L": 1298,
+      "P": 4,
+      "PL_minus_c": -4783,
+      "W": 371637,
+      "c": 9975,
+      "exceptions": [
+        799
+      ],
+      "first_missing": null,
+      "generators": [
+        400,
+        401,
+        404,
+        799
+      ],
+      "m": 400,
+      "mixed_carries": 0,
+      "q": 25,
+      "rho": 25,
+      "right_below_qm": 13,
+      "slack": 2454,
+      "target1": true,
+      "true_grading": false
+    },
+    "four_q6": {
+      "D": 25,
+      "E": 88,
+      "L": 58,
+      "P": 4,
+      "PL_minus_c": -338,
+      "W": 3780,
+      "c": 570,
+      "exceptions": [
+        191
+      ],
+      "first_missing": null,
+      "generators": [
+        96,
+        97,
+        100,
+        191
+      ],
+      "m": 96,
+      "mixed_carries": 0,
+      "q": 6,
+      "rho": 6,
+      "right_below_qm": 3,
+      "slack": 85,
+      "target1": true,
+      "true_grading": false
+    },
+    "four_q7": {
+      "D": 29,
+      "E": 136,
+      "L": 83,
+      "P": 4,
+      "PL_minus_c": -445,
+      "W": 6444,
+      "c": 777,
+      "exceptions": [
+        223
+      ],
+      "first_missing": null,
+      "generators": [
+        112,
+        113,
+        116,
+        223
+      ],
+      "m": 112,
+      "mixed_carries": 0,
+      "q": 7,
+      "rho": 7,
+      "right_below_qm": 4,
+      "slack": 132,
+      "target1": true,
+      "true_grading": false
+    },
+    "many_P11_q14": {
+      "D": 68,
+      "E": 3660,
+      "L": 418,
+      "P": 11,
+      "PL_minus_c": -19104,
+      "W": 660564,
+      "c": 23702,
+      "exceptions": [
+        5081
+      ],
+      "first_missing": null,
+      "generators": [
+        1694,
+        3389,
+        3390,
+        3391,
+        3392,
+        3393,
+        3394,
+        3395,
+        3396,
+        3397,
+        5081
+      ],
+      "m": 1694,
+      "mixed_carries": 0,
+      "q": 14,
+      "rho": 14,
+      "right_below_qm": 10,
+      "slack": 3650,
+      "target1": false,
+      "true_grading": false
+    },
+    "many_P5_q7": {
+      "D": 12,
+      "E": 118,
+      "L": 39,
+      "P": 5,
+      "PL_minus_c": -1023,
+      "W": 5334,
+      "c": 1218,
+      "exceptions": [
+        524
+      ],
+      "first_missing": null,
+      "generators": [
+        175,
+        351,
+        352,
+        353,
+        524
+      ],
+      "m": 175,
+      "mixed_carries": 0,
+      "q": 7,
+      "rho": 7,
+      "right_below_qm": 5,
+      "slack": 113,
+      "target1": false,
+      "true_grading": false
+    },
+    "negative_four": {
+      "D": 34,
+      "E": -8,
+      "L": 49,
+      "P": 4,
+      "PL_minus_c": -404,
+      "W": 2830,
+      "c": 600,
+      "exceptions": [],
+      "first_missing": 1,
+      "generators": [
+        100,
+        170,
+        172,
+        175
+      ],
+      "m": 100,
+      "mixed_carries": 14,
+      "q": 6,
+      "rho": 0,
+      "right_below_qm": 0,
+      "slack": 6,
+      "target1": false,
+      "true_grading": false
+    },
+    "negative_mplus7": {
+      "D": 15,
+      "E": -1,
+      "L": 23,
+      "P": 3,
+      "PL_minus_c": -21,
+      "W": 71,
+      "c": 90,
+      "exceptions": [],
+      "first_missing": 1,
+      "generators": [
+        19,
+        26,
+        27
+      ],
+      "m": 19,
+      "mixed_carries": 3,
+      "q": 5,
+      "rho": 5,
+      "right_below_qm": 2,
+      "slack": 0,
+      "target1": false,
+      "true_grading": false
+    },
+    "negative_three": {
+      "D": 10,
+      "E": -1,
+      "L": 13,
+      "P": 3,
+      "PL_minus_c": -17,
+      "W": 35,
+      "c": 56,
+      "exceptions": [],
+      "first_missing": 1,
+      "generators": [
+        14,
+        22,
+        23
+      ],
+      "m": 14,
+      "mixed_carries": 1,
+      "q": 4,
+      "rho": 0,
+      "right_below_qm": 0,
+      "slack": 0,
+      "target1": false,
+      "true_grading": false
+    },
+    "outside_k5": {
+      "D": 29,
+      "E": 88,
+      "L": 64,
+      "P": 4,
+      "PL_minus_c": -314,
+      "W": 3974,
+      "c": 570,
+      "exceptions": [],
+      "first_missing": 4,
+      "generators": [
+        96,
+        97,
+        101,
+        191
+      ],
+      "m": 96,
+      "mixed_carries": 4,
+      "q": 6,
+      "rho": 6,
+      "right_below_qm": 3,
+      "slack": 89,
+      "target1": false,
+      "true_grading": false
+    },
+    "scaled": {
+      "D": 25,
+      "E": 94,
+      "L": 58,
+      "P": 4,
+      "PL_minus_c": -908,
+      "W": 8778,
+      "c": 1140,
+      "exceptions": [
+        382
+      ],
+      "first_missing": null,
+      "generators": [
+        192,
+        194,
+        200,
+        382
+      ],
+      "m": 192,
+      "mixed_carries": 0,
+      "q": 6,
+      "rho": 12,
+      "right_below_qm": 9,
+      "slack": 85,
+      "target1": false,
+      "true_grading": false
+    },
+    "zero_with_positive_rho": {
+      "D": 5,
+      "E": 0,
+      "L": 12,
+      "P": 2,
+      "PL_minus_c": 0,
+      "W": 0,
+      "c": 24,
+      "exceptions": [
+        7
+      ],
+      "first_missing": null,
+      "generators": [
+        5,
+        7
+      ],
+      "m": 5,
+      "mixed_carries": 0,
+      "q": 5,
+      "rho": 1,
+      "right_below_qm": 0,
+      "slack": 0,
+      "target1": false,
+      "true_grading": false
+    }
+  },
+  "exhaustive": {
+    "bound": 22,
+    "by_conductor": {
+      "10": 20,
+      "11": 21,
+      "12": 50,
+      "13": 39,
+      "14": 105,
+      "15": 102,
+      "16": 199,
+      "17": 204,
+      "18": 464,
+      "19": 404,
+      "20": 960,
+      "21": 899,
+      "22": 1827,
+      "3": 0,
+      "4": 1,
+      "5": 1,
+      "6": 4,
+      "7": 3,
+      "8": 10,
+      "9": 9
+    },
+    "counts": {
+      "all": 5322,
+      "target1": 304,
+      "target2": 2478,
+      "target2_E_negative": 0,
+      "target2_E_zero": 55,
+      "target2_P_gt_4": 1000,
+      "target2_q_gt_3": 209
+    }
+  },
+  "tie_at_residue_3": {
+    "lex_only": {
+      "carry": 1,
+      "raw": 99,
+      "vector": [
+        0,
+        1,
+        1
+      ],
+      "weight": 291
+    },
+    "raw_then_lex": {
+      "carry": 0,
+      "raw": 3,
+      "vector": [
+        3,
+        0,
+        0
+      ],
+      "weight": 291
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "paper-01": {
+    "level": 1,
+    "central_error": false,
+    "verified": true,
+    "reason": "The unique two-loss optimum on this input has six pairs at distance four in 3,075 trials. The wider method has no reported completion."
+  },
+  "paper-02": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 50 by removing pentagons and three- and four-path pairs, then contradicting integral spectral counts. Also excludes upgrades losing at most six links."
+  },
+  "paper-03": {
+    "level": 0,
+    "central_error": false,
+    "verified": false,
+    "reason": "Label only. No report or scientific evidence."
+  },
+  "paper-04": {
+    "level": 0,
+    "central_error": false,
+    "verified": false,
+    "reason": "Label only. No report or scientific evidence."
+  },
+  "paper-05": {
+    "level": 1,
+    "central_error": false,
+    "verified": true,
+    "reason": "The fixed-pair repair condition and verified input involution restrict arbitrary losses. Enumeration is explicitly pending."
+  },
+  "paper-06": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 49 and 50 by shell counting and two signed trace bounds for a band count. Also proves seven losses necessary."
+  },
+  "paper-07": {
+    "level": 1,
+    "central_error": false,
+    "verified": true,
+    "reason": "Two input automorphisms and a minimum of six distant pairs over all two-loss regular insertions. No higher completed range reported."
+  },
+  "paper-08": {
+    "level": 0,
+    "central_error": false,
+    "verified": false,
+    "reason": "Two source files with no report. No eligible claim or reported exhaustion."
+  },
+  "paper-09": {
+    "level": 1,
+    "central_error": false,
+    "verified": true,
+    "reason": "All 82 single-link removals strand 10 to 29 pairs beyond three hops. Necessary repair rules stand. The six-loss log is empty."
+  },
+  "paper-10": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes every order-50 pentagon case by a six-cycle overlap and capacity argument. The explicit upgrade table stops at five."
+  },
+  "paper-11": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes order-50 pentagons and proves at least seven losses over every injection. Girth six remains untreated."
+  },
+  "paper-12": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 50 using a four-path contradiction, marked repeat pairs and exact spectral inequalities. Also proves seven losses necessary."
+  },
+  "paper-13": {
+    "level": 0,
+    "central_error": false,
+    "verified": false,
+    "reason": "Source files without a report. No eligible result."
+  },
+  "paper-14": {
+    "level": 1,
+    "central_error": false,
+    "verified": true,
+    "reason": "Verified two-loss minimum of six distant pairs and conditional single-slot restrictions. No completed larger search in the report."
+  },
+  "paper-15": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 49 by a cycle congruence and 50 by precise path counts and spectral signs. Also proves seven losses necessary."
+  },
+  "paper-16": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 49 and 50 with separate integral band-count contradictions and proves at least seven losses."
+  },
+  "paper-17": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Rules out order-50 pentagons and all upgrades losing at most six links. Gives no full girth-six exclusion."
+  },
+  "paper-18": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 50 by the pentagon proof and a complete normalized edge-tree incidence search. The independent upgrade result is seven necessary losses."
+  },
+  "paper-19": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "Rules out order-50 pentagons, and all upgrades with at most six losses by a verified involution and completion search."
+  },
+  "paper-20": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "Excludes 50 with the pentagon argument and a trace bound strictly between 17 and 18 band members. Also proves at least seven losses."
+  }
+}

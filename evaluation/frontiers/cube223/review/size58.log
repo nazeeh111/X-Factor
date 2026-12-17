@@ -1,0 +1,7 @@
+Input size 58 count=281937 from=0 to=281937
+a=58 index=100000 layers=100000 widths=423108 visits=269371323 stored=76313169 pairs=515823722 joins=121159343 residual=48401605 branches=79850715 degreeOK=22629 fills=175 attempts=4359 complete=108 graphs=0 cpu=11.379
+a=58 index=200000 layers=200000 widths=828260 visits=519371354 stored=146137646 pairs=985383997 joins=244157942 residual=83603807 branches=125748649 degreeOK=46178 fills=309 attempts=6635 complete=192 graphs=0 cpu=21.8671
+a=58 index=281937 layers=281937 widths=1157349 visits=755160170 stored=212316950 pairs=1536769401 joins=378959802 residual=113175284 branches=169586877 degreeOK=53657 fills=504 attempts=10436 complete=264 graphs=0 cpu=33.1577
+Completed size 58 [0,281937) of 281937
+No realization in the specified catalogue interval.
+{"start": "2026-12-12T20:56:31.910863+00:00", "command": ["./check", "58"], "exit": 0, "log": "size58.log", "cpu": 33.16011, "rss": 6799360, "wall": 1245.279}

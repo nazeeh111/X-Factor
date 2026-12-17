@@ -1,0 +1,494 @@
+\documentclass{article}
+\usepackage[preprint,nonatbib]{neurips}
+\ifdefined\XeTeXversion
+  \renewcommand{\rmdefault}{lmr}
+  \renewcommand{\sfdefault}{lmss}
+\else
+  \usepackage[T1]{fontenc}
+\fi
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{24,57,90}
+\definecolor{sea}{RGB}{0,107,100}
+\hypersetup{colorlinks=true,citecolor=sea,urlcolor=sea,linkcolor=ink,
+ pdftitle={How much should convolutional dictionary updates share?},
+ pdfauthor={X Factor research experiments}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\setC}{\mathcal C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\mat}[1]{\mathsf{#1}}
+\newcommand{\head}[1]{\par\textbf{\textcolor{ink}{#1}}\quad}
+\newcommand{\result}[1]{\textbf{\textcolor{sea}{#1}}}
+\newcommand{\pathcode}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\articlepage}{\clearpage}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\setlength{\tabcolsep}{4pt}
+\setlength{\emergencystretch}{1em}
+\title{How much should convolutional dictionary updates share?\\[2pt]
+\large Residual allocation under a local inverse constraint}
+\author{X Factor research experiments\\
+\small Computer-assisted technical report \quad December 2026}
+\makeatletter
+\let\tabledata\@@input
+\makeatother
+\begin{document}
+\maketitle
+\begin{abstract}
+An image residual can contribute to several local dictionary updates without changing their common objective. Which contributions can we omit? We bound the response of the average update to its input dictionary, holding codes and duals fixed. A semidefinite constraint gives a closed solution for two residuals. With more residuals, requiring equal shares among nonowners can increase the required mass by an unbounded factor. Minimizing the number of positive assignments gives a different answer. On 16,320 frequency bins from three color-image experiments, exact certificates reduce 2,514 extra assignments in a low-mass solution to a minimum of 670 under an ownership constraint. The sparse witnesses move more mass. When we instead minimize mass during training, the two new draws disagree on the sign of the change in loss and ordinary consensus is faster on every draw. The local guarantee and computational costs delimit when a finer allocation is worth considering.
+\end{abstract}
+
+\section{The cost of splitting a residual}
+One way to learn filters from many images is to fit local copies and project their average onto a common dictionary. Giving each copy a single observation makes its normal equation inexpensive. Pooling the observations changes the curvature, and with it the response to a perturbation of the dictionary. Both formulations can represent exactly the same least-squares loss on consensus.
+
+We ask how little one must share to control that response. For example, suppose three copies each own one row. A transfer of one tenth of one row to a neighbour costs little by weight. Giving a millionth of every row to both neighbours costs less by weight and couples all nine row--copy pairs. An implementation capable of omitting zero factors has reason to care about the distinction.
+
+We work within established convolutional dictionary learning (CDL) \cite{gc,colour}, grouped consensus \cite{ccsc} and quadratic splitting \cite{admm}. Three decisions can be separated. The channel model fixes the shape of the linear system. The representation of the residual fixes the local curvature. The linear solver then determines how that curvature is applied. We derive the choices of weights from the second decision, check the resulting iteration against SPORCO \cite{sporco}, and test what the predictions buy on color data.
+
+The calculations concern a \emph{local} derivative. The sparse codes and the allocation itself can change on the next iteration. Neither limiting a derivative nor lowering a local rank establishes convergence of that alternating algorithm.
+
+\articlepage
+\section{One dictionary update, several channel models}
+Let $K$ images have $C$ channels and $M$ filters. Each $d_m$ is either a scalar filter or a stack of $C$ filters, and $x_{mk}$ contains the corresponding coefficient maps. We minimize
+\begin{equation}
+ J(d,x)=\tfrac12\sum_{k=1}^K\big\|\textstyle\sum_m d_m*x_{mk}-s_k\big\|_2^2
+ +\lambda\|x\|_1+\iota_{\setC}(d).
+ \label{eq:cdl}
+\end{equation}
+Convolution is circular in each spatial direction. The set $\setC$ restricts each atom to the given support and to Euclidean norm one. For vector atoms that norm is joint over channels in the implementation. Projection crops to the support, divides each nonzero atom by its norm and zero-pads. A zero atom has a set of nearest unit atoms. We require the normalization check to pass and do not silently count a zero filter as feasible.
+
+\head{Channels determine the rows.}
+Fix $x$. At spatial frequency $f$ write the residual as $X D-S$, suppressing $f$. Here $X$ is $R\times M$, $D$ is $M\times q$, and $S$ is $R\times q$. All products use the conjugate transpose $^*$. A single spatial Fourier normalization applies to both the fit and the quadratic penalty through Parseval's identity.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Model & $R$ & $q$ & Coding rank bound & Interpretation of a row\\
+\midrule
+Gray & $K$ & 1 & 1 & image\\
+Vector filters, shared maps & $K$ & $C$ & $C$ & image, all outputs together\\
+Scalar filters, distinct maps & $CK$ & 1 & 1 & channel within an image\\
+Scalar, joint sparsity & $CK$ & 1 & 1 & as above, grouped shrinkage\\
+\bottomrule
+\end{tabular}
+\end{center}
+For scalar filters the identity
+$\sum_{k,c}\|\sum_m d_m*x_{mck}-s_{ck}\|^2
+=\sum_{r=1}^{CK}\|\sum_m d_m*x_{mr}-s_r\|^2$
+is the bijection $r=k+K(c-1)$. Group shrinkage couples maps during coding, leaving the fixed-code update unchanged. For vector filters the normal product $X^*X$ instead serves $C$ right-hand sides. The coding ranks in the table refer to the perturbation of a scalar diagonal matrix in each unmasked least-squares step. These distinctions are already present in \cite{gc,colour}.
+
+\head{Copies determine the local model.}
+For $B$ copies choose row factors $T_b$ with $W_b=T_b^*T_b$ and $\sum_b W_b=I_R$ at each frequency. Use conjugate factors at reflected bins. Since $\sum_b\|T_b(XD-S)\|_F^2=\|XD-S\|_F^2$, the split preserves every common dictionary's fit. Define $A_b=X^*W_bX$, $h_b=X^*W_bS$ and a centre $Z_b$. Add a stabilizer of strength $\sigma>0$ to the linearization of the local quadratic, retaining a fraction $c$ of its Hessian. In the frequency domain this minimizes, in $D_b=Z_b+V_b$, the quadratic
+\[
+ \operatorname{Re}\tr[V_b^*(A_bZ_b-h_b)]
+     +\tfrac c2\|T_b X V_b\|_F^2+\tfrac{\sigma}{2}\|V_b\|_F^2.
+\]
+The linear term follows by expanding $\|T_b(XD_b-S)\|_F^2/2$ at $Z_b$. Stationarity gives
+\begin{equation}
+  (\sigma I+cA_b)D_b=\sigma Z_b+h_b-(1-c)A_b Z_b.
+  \label{eq:master}
+\end{equation}
+For $c=1$ use $Z_b=G-U_b$ with scaled dual $U_b$ and feasible dictionary $G$. Project the inverse spatial transform of $B^{-1}\sum_b(D_b+U_b)$ to obtain $G^+$. Then add $D_b-G^+$ to each dual in consistent coordinates. With $c=0$ use a common extrapolate $V$ and zero duals. The two regimes use the same row, averaging and projection operations.
+
+\head{Where to place a mask.}
+For a spatially weighted residual with mask $\Omega$, the adjoint in the gradient is $X^*(\Omega^2\odot(XD-S))$, with multiplication applied \emph{in space}. The second factor of $\Omega$ is essential for nonbinary weights. A spatial residual variable $y=XD-S$ permits pointwise shrinkage in space for the mask and a frequency-domain quadratic for the dictionary. We check the gradient on a nonbinary example against explicit circular shifts. The reported training runs are unmasked.
+
+\articlepage
+\section{When two implementations coincide}
+\head{One block and many.}
+For $B=1$, $c=1$ and $W_1=I$, iterated Sherman--Morrison (ISM) applies successive rank-one inverse updates. Conjugate gradients (CG) can solve the same normal equation to a prescribed tolerance. For singleton blocks use one rank-one inverse per row. General groups interpolate between the two. A support of $r$ rows gives $\operatorname{rank} A_b\le\min(M,r)$. This bound can be strict for correlated maps.
+
+\head{Explicit curvature.}
+Take $c=0$ and $\sigma=L_{\rm pg}/B$. Averaging \eqref{eq:master} before projection gives exactly
+\[
+ \overline D=V+\frac{1}{L_{\rm pg}}\sum_b(h_b-A_b V)
+            =V-\frac{X^*(XV-S)}{L_{\rm pg}} .
+\]
+Thus even overlapping, frequency-dependent, channel-specific allocations give the same gradient step. Use $t^+=(1+\sqrt{1+4t^2})/2$ and
+$V^+=G^++(t-1)(G^+-G)/t^+$ from $t=1$. This is the accelerated update in \cite{gc,apg}. The local model aggregated on consensus majorizes the smooth term when $L_{\rm pg}\ge\max_f\|X_f\|_2^2$. A fixed choice need not satisfy this at every step. The unit sphere is nonconvex.
+
+\head{Transforming the image index.}
+Consider vector filters and stack images along an extra convolution axis. Constrain the dictionary to lag zero there. The unnormalized length-$K$ DFT $F$ maps the lag-zero embedding of $G$ to $K$ copies of $G$. At a spatial bin, the transformed residual on the additional axis is
+$(FX)_b D_b-(FS)_b$ for each $b$, simultaneously for all $C$ outputs. The same transform takes the extra-axis penalty to $\sum_b\|D_b-G+U_b\|_F^2/K$. Both fit and penalty acquire the factor $1/K$. Cancelling it gives singleton consensus on $FX,FS$ with the same penalty. Normalizing both data matrices by $\sqrt K$ instead requires penalty $\sigma/K$. The inverse transform at lag zero takes the mean, precisely the consensus projection input. This derives the correspondence of \cite{gc} for all output channels with the duals transported too. A spatial mosaic can introduce seams and is not this transform. Across 96 small complex systems we checked literal circular convolution by elimination against both Fourier conventions, including the projection input and normalized atoms. Maximum absolute errors were below $2\,10^{-11}$. Using the normalized data with the unscaled penalty gave an error above 0.001 on every system.
+
+\begin{table}[ht]
+\centering\small
+\caption{Dictionary operations for each layout. R marks a matched reference, E an equivalence, A an adaptive calculation, D a diagnostic without a reference and a dash an untested cell.}
+\label{tab:grid}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Row layout & ISM & CG & Singleton & Explicit & Adaptive\\
+\midrule
+Gray & R & R & R & R & --\\
+Vector RGB & R$^\ast$ & -- & R & R & A, image pairs\\
+Scalar RGB & -- & -- & R & R & A, channel triples\\
+Two scalar channels & -- & -- & R & E & A, channel pairs\\
+Joint sparsity & -- & -- & -- & D & D, pairs\\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent $^\ast$With two equal local weights, identical initial duals and two images, multiply each local equation by two. This gives one ISM block at twice the local penalty. Projection and subsequent dual increments coincide by induction. An exchange of whole copies at a frequency also changes nothing if their duals are exchanged with them.
+
+\head{What changes the work.}
+For a row block $Z=T_bX$ with $r$ rows and implicit curvature, the inverse applied to right-hand side $B_0$ is
+\[
+ (\sigma I+Z^*Z)^{-1}B_0
+  =\sigma^{-1}\big[B_0-Z^*(\sigma I_r+ZZ^*)^{-1}Z B_0\big].
+\]
+Thus even dense coefficient maps allow a small solve if $r\ll M$. A dense implementation of this formula has work of order $Mr^2+r^3+Mrq+r^2q$ per block and bin. Duplicating a row with very small weight can increase $r$. The allocation below keeps track of which row factors remain active.
+
+\articlepage
+\section{How sensitive is a shared update?}
+Consider one group of $g$ residual rows and $g$ copies at one frequency. Write $x_i$ for row $i$ of $X$. Copy $b$ receives weights $w_{bi}\ge0$ with $\sum_b w_{bi}=1$. Multiply both the design row and the data row by $\sqrt{w_{bi}}$. Write $w_b$ for row $b$ of the allocation matrix $W$ and put
+\[
+ M_b=\sigma I+X^*\diag(w_b)X,\qquad
+ L=\sigma I+X^*X/g,\qquad H_b=L^{-1/2}M_bL^{-1/2}.
+\]
+In \eqref{eq:master} with $c=1$, perturbing $G$ by $\Delta$ at fixed $X,W$ and duals changes the mean of the solutions by $\sigma g^{-1}\sum_b M_b^{-1}\Delta$. An equal split gives $\sigma L^{-1}\Delta$. Scaling the difference of these left multipliers by $L^{1/2}$ on each side and dividing by $\sigma$ gives the relative operator
+\begin{equation}
+  E_W=\frac{1}{g}\sum_b H_b^{-1}-I,\qquad 0\preceq E_W\preceq\eps I .
+  \label{eq:test}
+\end{equation}
+The left inequality follows from convexity of inversion and $\sum_b H_b=gI$. The right one is our requirement. Resolvent averages and inversion bias have a long history \cite{resolvent,dm}. We vary local data weights before inversion and keep the averaging coefficients and penalty fixed.
+
+\head{A linear matrix inequality.}
+Set $P_i=L^{-1/2}x_i^*x_i L^{-1/2}/g$,
+$A=I-\sum_iP_i$, $E=\one\otimes I/\sqrt g$ and $k=1+\eps$. Then $H_b=A+g\sum_i w_{bi}P_i$. Take the two Schur complements of the matrix with diagonal blocks $\diag_b H_b,kI$ and off-diagonal block $E$. Condition \eqref{eq:test} becomes
+\begin{equation}
+ \mathcal D(W)=\diag_b H_b-EE^*/k\succeq 0 .
+ \label{eq:lmi}
+\end{equation}
+The complement of the row span contributes only identity operators in \eqref{eq:test}. Hence the order of \eqref{eq:lmi} need be at most $g\min(g,M)$. The mean mass placed away from each row's owner is $\ell=1-\tr(W)/g$. For any $Y\succeq0$, a certificate of small loss follows from
+\begin{equation}
+ \tr W\le \langle Y,\mathcal D(0)\rangle+
+ \sum_i\max_b\big\{\one_{b=i}+g\langle Y_{bb},P_i\rangle\big\}.
+ \label{eq:dual}
+\end{equation}
+Indeed adding $\langle Y,\mathcal D(W)\rangle$ to the trace can only increase it. Maximizing the result over column simplices gives the right-hand side. The inner product is the real trace pairing. This is elementary semidefinite duality \cite{sdp}.
+
+\head{One common contrast.}
+For $W=tI+(1-t)\one\one^T/g$ we have $\mathcal D(W)=B+tN$ with $B=I-EE^*/k\succ0$ and $N=\diag_b(gP_b-\sum_iP_i)$. The largest feasible $t\in[0,1]$ is
+$1/\max\{1,-\lambda_{\min}(B^{-1/2}NB^{-1/2})\}$.
+If the row span is empty use $t=1$.
+
+\head{Sharpening the dual check.}
+At a strictly feasible $W$, let $M=\diag_b H_b$, $S=M^{-1}E$ and $T=E^*S$. A barrier multiplier has the form
+\[
+ \mu\mathcal D(W)^{-1}=\mu M^{-1}+\mu S(kI-T)^{-1}S^* .
+\]
+Using the second summand alone tightens \eqref{eq:dual} for $\mu>0$, $g\ge2$ and working dimension $r>0$. For $r=0$ they tie. Let $h<g$ bound all $\lambda_{\max}(H_b)$ from above, possible since their sum is $gI$ and all are positive definite. For every allocation $V$,
+\[
+ \langle M^{-1},\mathcal D(V)\rangle
+ =\sum_b\tr[H_b(W)^{-1}H_b(V)]-\tr(T)/k
+ \ge r(g/h-1)>0 .
+\]
+Removing that contribution lowers even the maximum over $V$. We also minimize the new bound over scalar multiples of the second summand, a piecewise linear one-dimensional problem. This refinement arose during the independent certificate review.
+
+\articlepage
+\section{A sharp rule for two rows}
+\head{Proposition 1.}
+For two rows and $\eps>0$ there is a feasible pair of retained masses that dominates every other feasible pair coordinate by coordinate. It uniquely minimizes every positive weighted sum of the two outgoing masses.
+
+\head{Proof.}
+Write the fraction each row retains as $(1+t_i)/2$ with $-1\le t_i\le1$. Since there are only two copies this specifies all weights. The two relative Hessians are $I\pm D$ with $D=t_1P_1-t_2P_2$. Their inverse mean is $(I-D^2)^{-1}$, so feasibility reduces to
+\[
+ \|D\|_2\le\beta=\sqrt{\eps/(1+\eps)} .
+\]
+If one contrast is negative and the other nonnegative, clamping the negative one to zero decreases the absolute semidefinite sum. If both are negative, zeroing both is feasible. We may restrict to $t_i\ge0$.
+
+Let $r_i=x_i L^{-1/2}/\sqrt2$. Relabel so $p=\|r_1\|^2\ge q=\|r_2\|^2$ and set
+$d=1-|r_1r_2^*|^2/(pq)$ for $pq>0$, otherwise $d=1$. Put $x=pt_1$ and $y=qt_2$. On the row span the two eigenvalues, padded with zeros if needed, have sum $x-y$ and product $-dxy$. The two endpoint tests on the characteristic polynomial give
+\[
+ dxy+\beta|x-y|\le\beta^2
+ \quad\Longleftrightarrow\quad
+ x\le f(y),\quad y\le f(x),\qquad
+ f(u)=\beta\frac{\beta+u}{\beta+du}.
+\]
+The function is nondecreasing. For $d>0$, if $y>\beta/\sqrt d$ then $x\le f(y)<y$, contradicting $y\le f(x)\le f(y)$. Thus the following values dominate all feasible coordinates,
+\[
+ y_*=\min(q,\beta/\sqrt d),\qquad x_*=\min(p,f(y_*)).
+\]
+Use infinity for the second argument when $d=0$. Since $x_*\ge y_*$ we also have $f(x_*)\ge f(y_*)\ge y_*$. This proves feasibility. Divide by $p,q$ to recover the contrasts, taking contrast one for a zero row. \hfill\textcolor{sea}{\rule{.8ex}{.8ex}}
+
+\head{Numerical and image checks.}
+The implementation obtains the two energies and their product determinant by a singular value decomposition, avoiding subtraction of nearly equal Gram products. We maximized each feasible coordinate separately by nested bisection and direct eigenvalue tests on 120 real and complex systems. The largest discrepancy was below $2.56\,10^{-12}$. In 30,720 perturbations, none of the 16,658 feasible points improved either coordinate beyond the comparison tolerance. The proof above supplies the global statement.
+
+On two images with two scalar channel maps per image at draw 3209, the mean outgoing fraction per row fell from 0.001310 for the symmetric rule to 0.000651 for the free pair. For two vector-filter images, pairing images instead, it fell from 0.067801 to 0.033931. These comparisons use the same codes within each pair. At draw 8263 the scalar example used no sharing under either rule and finished at 61.54\% of initial loss.
+
+\head{A separation after projection.}
+Even the symmetric pair can realize a map outside a class of fixed splittings. Take length eight, full support, two images, two atoms and two outputs. Let $G_f=I_2$ from unit impulses, $X_f=x_f I_2$ and $S_f=2X_fG_f$ with $x_f=(0,1/2,3/4,1,2)$ and reflected conjugates. Use zero duals, $\sigma=1$ and $\eps=1/8$. With $u=x_f^2$ and outgoing share $a=(1-t)/2$, the mean step is $\gamma I_2$ with
+\[
+ \gamma=1+\tfrac12\left(\frac{au}{1+au}+\frac{(1-a)u}{1+(1-a)u}\right).
+\]
+Here $\|P_1-P_2\|=u/(2+u)$, so the largest common $t$ is $\min(1,\beta(2+u)/u)$ for $u>0$. This gives $a=0$ at the three positive powers up to one. At power four it gives $a=1/4$ and $\gamma=13/8$.
+
+\articlepage
+\section{Where an adaptive split makes a difference}
+Suppose each local metric has a spectrum independent of frequency, with arbitrary frequency-dependent eigenvectors, fixed positive scalar penalties $\rho_b$, fixed nonnegative averaging weights summing to one and zero initial duals. An exact local solve contributes
+$I+(\rho_b I+uW_b)^{-1}uW_b$ to the average. Agreement after joint normalization would require proportional pre-projection vectors for each atom. The zero bin fixes each proportionality constant at one. Taking the trace of the putative equality yields, for $u>0$,
+\[
+ m(u)=\frac{\gamma(u)-1}{u}=\sum_i\frac{c_i}{u+\eta_i},
+ \quad c_i>0,\quad\eta_i>0,
+\]
+where a positive eigenvalue $\lambda_i$ contributes $\eta_i=\rho_b/\lambda_i$ and half its copy's weight. Drop terms of zero weight. Cauchy--Schwarz gives $m m''\ge2(m')^2$, so $1/m$ is strictly concave unless all $\eta_i$ coincide. The three positive bins up to unit power require three collinear values on $1/m=2+2u$. Therefore all poles coincide and the line must continue. It predicts $\gamma(4)=7/5$, contradicting $13/8$. The argument allows rotating the eigenspaces. It leaves variable spectra, nonzero duals and nonscalar penalties open.
+
+\subsection{The price of one common contrast}
+Consider $g\ge2$, one filter, $\sigma=1$, and choose
+\[
+ a=\sqrt{g\eps/(2+g\eps)},\quad a<c<1,\quad 0<\tau<1-c,
+ \qquad h^0=(1+c,1,\ldots,1,1-c).
+\]
+Set $|x_i|^2=h_i^0/\tau-1$. Then $L=1/\tau$ and $H_b=h_b=\tau+\sum_i w_{bi}(h_i^0-\tau)$. Transfer the fraction $\delta=(c-a)/(1+c-\tau)$ from copy 1 to copy $g$ in column 1 alone. This gives $h^*=(1+a,1,\ldots,1,1-a)$, with mean inverse excess $2a^2/[g(1-a^2)]=\eps$.
+
+\head{Proposition 2.}
+The directed transfer uniquely minimizes the outgoing mass. For $B_i=(h_i^*)^{-2}$, the supporting hyperplane of $\sum_i h_i^{-1}$ gives $\sum_i B_i(h_i-h_i^*)\ge0$ for any feasible $h$. Subtracting the initial response and using the column sums yields
+\begin{align*}
+ (c-a)(B_g-B_1)&\le\sum_{i,b\ne i}(h_i^0-\tau)(B_b-B_i)w_{bi}\\
+                &\le(1+c-\tau)(B_g-B_1)g\ell .
+\end{align*}
+Only the specified transfer attains the last coefficient. Thus $\ell_*=\delta/g$. A common contrast instead gives $1\pm tc$ at the ends, so its largest feasible value is $a/c$. Its loss divided by the optimum is $(g-1)(1+c-\tau)/c>2(g-1)$. This ratio is unbounded even at fixed $\eps$, for example with $c=(1+a)/2$ and $\tau=(1-c)/2$ as $g$ increases. \hfill\textcolor{sea}{\rule{.8ex}{.8ex}}
+
+At $g=3,\ \eps=\tau=1/8,\ c=3/4$, the powers are $(13,7,1)$, $a=\sqrt{3/19}$ and the cost ratio is $13/3$. Mere symmetry $W=W^T$ is weaker than common contrast. Exchanging $(c-a)/(2c)$ between the extremes alone gives $h^*$ and ratio $(1+c-\tau)/c$, approaching two in our family.
+
+\head{Can a different contrast for each column remove the loss?}
+Suppose every column may choose how much to send but divides the amount evenly among the $g-1$ other copies. Put $r=(1-B_1)/(B_g-B_1)=(2+a)(1-a)^2/4$. In the supporting-plane calculation the largest average gain per unit of mass is then at most
+\[
+ (1+c-\tau)(B_g-B_1)\frac{1+(g-2)r}{g-1}.
+\]
+Indeed the mean of $B_b-B_i$ over $b\ne i$ is largest for $i=1$, which also maximizes the available row power. Consequently this restriction still costs at least $(g-1)/(1+(g-2)r)$ times the optimum. At fixed $\eps>0$, $1-a=O(1/g)$ and $r=O(1/g^2)$. Specifying the recipient, as well as the amount, can therefore matter even when the number of copies is large.
+
+\articlepage
+\section{What a spectral envelope can certify}
+The previous choices depend on the realized codes. Suppose instead we only know
+$R R^*\preceq U=\diag(u_i)$, where $R=X/\sqrt{g\sigma}$ and $u_i\ge0$. Set $T=R(I+R^*R)^{-1/2}$ and $j_i=u_i/(1+u_i)$. For an allocation fixed across this uncertainty set, $H_b=I+T^*A_b T$ where $A_b=\diag_i(gw_{bi}-1)$.
+
+\head{Proposition 3.}
+The worst attainable discrepancy over this uncertainty set is
+\begin{equation}
+ \sup_R\|E_W\|_2=
+ \max_i\left(\frac1g\sum_{b=1}^g\frac{1}{1+j_i(gw_{bi}-1)}-1\right).
+ \label{eq:envelope}
+\end{equation}
+
+\head{Proof.}
+From $TT^*=I-(I+RR^*)^{-1}\preceq J=\diag(j_i)$ we can write $T=J^{1/2}Q$ for a contraction $Q$, using zero rows where $j_i=0$. Set $B=J^{1/2}A_bJ^{1/2}$. The column stack of $Q$ and $(I-Q^*Q)^{1/2}$ is an isometry. Compressing $\diag(I+B,I)$ to its range gives
+\[
+ (I+Q^*BQ)^{-1}\preceq I+Q^*((I+B)^{-1}-I)Q .
+\]
+Indeed the variational maximum for the inverse quadratic form can only decrease on restricting its optimizing vector to this range. Averaging gives the upper bound. Taking only a maximizing row nonzero with squared norm $u_i$ in $R$ attains it. The zero envelope is immediate. \hfill\textcolor{sea}{\rule{.8ex}{.8ex}}
+
+\head{Choosing the largest retained weights.}
+With the diagonal mass of column $i$ fixed, convexity minimizes its mean reciprocal by distributing the rest equally. A uniform allocation is feasible, so parameterize each optimal column by
+$w_{bi}=t_i\one_{b=i}+(1-t_i)/g$, $0\le t_i\le1$. Substitution into \eqref{eq:envelope} gives
+\[
+ h(j_i t_i),\qquad h(s)=\frac{(g-1)s^2}{(1-s)(1+(g-1)s)} .
+\]
+This increases on $0\le s<1$. Write $\beta_g$ for the positive root of
+$(g-1)(1+\eps)\beta_g^2-\eps(g-2)\beta_g-\eps=0$.
+The largest feasible contrasts are $\min(1,\beta_g/j_i)$, taking one when $j_i=0$. For a scalar spectral bound $U=\|R\|_2^2 I$, this proves a minimax property of the common rule for that uncertainty set. It does not imply optimality at an individual $X$.
+
+\head{Choosing an envelope for known rows.}
+Write $b=1/\beta_g-1$ and $z_i=\min(1/u_i,b)$ with $z_i=b$ for zero rows. The supremum of total contrast follows by maximizing
+\[
+ \max \sum_i z_i,\qquad 0\le z_i\le b,\qquad R^*\diag(z_i)R\preceq I .
+\]
+For positive $z$, the last inequality is equivalent to $RR^*\preceq\diag(1/z_i)$. A zero entry can require an infinite envelope. For $g=2,\ \eps=1/8,\ R=(1,2)^T$, $z_1+4z_2\le1$ forces the unique optimum $(1,0)$. Interpolation toward a small positive feasible vector gives the same supremum. In experiments we choose between the spectral bound and the absolute row sums of $RR^*$, valid by diagonal dominance. This use of a diagonal envelope is related to frame scaling \cite{frames} and differs from majorizing the training functional itself \cite{chun}.
+
+\head{A tie can change the weights.}
+Consider the three-row example with penalty one and tolerance $1/8$,
+\[
+ X=0.7754032467488263\,(1,1,0.4)^T .
+\]
+A strict comparison of mean contrasts gave approximately $(0.8775,0.8775,0.8775)$ in the original order. A cyclic permutation followed by reversal of the labels gave $(0.8163,0.8163,1)$ instead. Both met the gap tolerance. The guarded implementation favors the spectral certificate within $32g$ machine epsilons times the larger score. The three cyclic versions then agreed within $1.12\,10^{-16}$, and the three earlier training trajectories were unchanged.
+
+At fixed maps in the three RGB envelope trajectories, choosing between the two certificates reduced sharing relative to the scalar spectral envelope by 2.74\%, 32.87\% and 7.08\%. This is a narrower claim than an ordering of the trained dictionaries.
+
+\articlepage
+\section{When can entire row factors disappear?}
+Small mass and few nonzeros measure different resources. Keep the owner labels fixed, require $w_{ii}\ge1/g$, and minimize the number of positive off-diagonal entries of $W$. The floor makes the uniform allocation admissible and rules out wholesale migration. For linearly independent rows the rank of each local data Gram equals its number of nonzero row weights. The extra rank summed over copies then equals our count.
+
+\head{Proposition 4.}
+Fix a support pattern. For each proper nonempty subset $S$ of copies let $p=|S|/g$ and $\alpha_i$ be the least fraction of column $i$ forced into $S$. It equals one if all permitted recipients lie in $S$, $1/g$ if the owner alone is required to retain weight in $S$, and zero otherwise. A necessary condition is
+\begin{equation}
+ |S|\sigma I+\sum_i\alpha_i x_i^* x_i\preceq g u_p L,\qquad
+ u_p=\frac{2p+\eps+\sqrt{\eps^2+4\eps p(1-p)}}{2(1+\eps)} .
+ \label{eq:subset}
+\end{equation}
+\head{Proof.}
+Let $F=g^{-1}\sum_{b\in S}H_b$. Convexity applied to $S$ and its complement gives
+$p^2F^{-1}+(1-p)^2(I-F)^{-1}\preceq g^{-1}\sum_b H_b^{-1}$.
+For each eigenvalue $z$ of $F$, \eqref{eq:test} implies $(z-p)^2\le\eps z(1-z)$. The larger root gives the bound on $F$. Undo the normalization and use the forced fractions. \hfill\textcolor{sea}{\rule{.8ex}{.8ex}}
+
+For three copies with $\eps=1/8$ the two possible upper limits are $(19+\sqrt{73})/54$ and $(35+\sqrt{73})/54$. The six tests are insufficient. At $\sigma=11/5$ with scalar rows $(3,4,5)$, the identity assignment has group fractions $(56,91,136)/283$. All proper subsets pass, but the mean inverse ratio is $2264/1989>9/8$. Moving half the last row to the first copy works. The exact checker repeats this example at full rank by appending $I_3/8$ to the column of scalar rows.
+
+\head{A separate column check.}
+When $X$ has full row rank, compress each block to the same vector $v=X^*(XX^*)^{-1}e_i$ before normalization, so $Xv=e_i$. The unnormalized curvatures are $\sigma\|v\|^2+w_{bi}$. If the column has $m$ recipients, equal mass among those $m$ minimizes the mean scalar inverse. Writing $a=g\sigma\|v\|^2$, the resulting excess requires
+\[
+  \frac{g-m}{a(am+g)}\le\eps .
+\]
+Summing the least allowed $m-1$ across columns gives a lower bound on the extra links. For mutually orthogonal rows the scalar constraints decouple and this bound is attained. It was sharp on only 11 of our 419 active systems. This observation motivated the subset check above.
+
+\head{Exact finite certificates.}
+We enumerated supports by increasing count. On a fixed mask the feasible allocations before imposing \eqref{eq:lmi} are a product of column simplices. A sufficient certificate of infeasibility is $Y\succeq0$ with $\max_W\langle Y,\mathcal D(W)\rangle<0$ over these simplices. The maximum is a sum of column maxima plus a constant. Each column either retains all mass or transfers its available fraction to one recipient. We search for a split or separator by adding violated Rayleigh directions to a linear program over the vertices. The dual weights combine the tested directions into a separator.
+
+The numerical search only proposes certificates. We treat the stored real and imaginary parts as exact dyadics and set $G_X=XX^*$. Congruence in each block of \eqref{eq:lmi} by $L^{1/2}X^*$ replaces $H_b$ by $\sigma G_X+G_X\diag(w_b)G_X$ and the identity by $\sigma G_X+G_X^2/g$. This covers the row span even at deficient rank. We check rational splits by fraction-free Hermitian elimination and integer separators as sums of vector outer products. Every smaller pattern extends to one link below the proposed optimum, so checking that level suffices. This is an application of discrete design with matrix constraints \cite{design}.
+
+\articlepage
+\section{Can one iteration match the published solvers?}
+We alternate one auxiliary ADMM coding update with one dictionary update at $\lambda=0.1$. The shared driver uses SPORCO's sparse coder, FFT operations, normalization and linear algebra. Its dictionary state and splitting loop are separate. A control calls SPORCO's complete \pathcode{ConvBPDNDictLearn} driver at revision \pathcode{52c20b5}. Automatic penalty adjustment, zero-mean subtraction, overrelaxation and backtracking are disabled. We evaluate \eqref{eq:cdl} on the feasible filters and auxiliary maps after each outer step. The initial objective $J_0$ uses zero codes.
+
+\begin{table}[ht]
+\centering\small
+\caption{Terminal functionals and recovery errors on $32\times32$ crops. $e_J$ is the maximum absolute relative discrepancy over the whole path, $e_D$ the relative Frobenius error in the final unpermuted filters. Dashes mean there is no direct reference for that rule. The last column is $100J_T/J_0$. Three additional adaptive endpoint controls appear in Fig.~\ref{fig:limits}.}
+\label{tab:main_results}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllr rrrr@{}}
+\toprule
+Update & Layout & Blocks & $T$ & $e_J$ & $e_D$ & $J_T$ & \%\\
+\midrule
+\tabledata{figures/main.tex}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\head{Inputs.}
+Four archived images attributed to MIRFLICKR25K provide the crops. We could not confirm those copies against the original dataset ZIP. We divide 8-bit values by 255 and remove a Tikhonov low-pass component with parameter 5 and padding 16. All filters have $8\times8$ support. Table~\ref{tab:main_results} uses draw 345 except the two free pair rows, which use 3209. The first seven rows use four images. The other rows use two. The two explicit RGB rows use 64 filters, the rest use eight. Joint sparsity adds a channel group penalty with coefficient 0.01. Its objective differs.
+
+\head{Parameters.}
+For ISM and CG use coding penalty 2.2 and dictionary penalty $K/2+7$. CG starts at zero and then warm-starts, with relative tolerance 0.001 and at most 1,000 iterations. The explicit update uses penalty 2.2 and $L_{\rm pg}=14KC$. Consensus and its adaptive variants use 3 and 2.2 respectively for coding and dictionary steps. For the two-copy endpoints we use $\sigma=1$ to match the distinct dual initializations, $G_0$ in the single block and $G_0/\sigma$ in consensus. The equal split compares to ISM at penalty 2. Other adaptive runs use $\eps=1/8$. Repetition on gray draw 346 also passed both $10^{-3}$ tolerances for all four families.
+
+\articlepage
+\section{Scale, stability and a stationary image}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/paths.pdf}
+\caption{All 500 shared-iteration values and sampled SPORCO values at the same steps on draw 345. The first four panels use grayscale images. Both RGB representations use accelerated gradient. Numerical checks use full trajectories.}
+\label{fig:paths}
+\end{figure}
+We use two descriptive criteria for color fits. The endpoint must be below 60\% of initialization and the range of the last ten values divided by the last value must be at most 0.5\%. Neither diagnoses stationarity of the joint nonconvex problem. On the four RGB crops both representations met these criteria and agreed exactly with their matched controls in the two reported errors. The scalar path uses ordinary single-channel coding with separate channel maps.
+
+\begin{table}[ht]
+\centering\small
+\caption{Larger paired fits with 64 filters. $N$ is the crop side. Ratio and range are percentages. Process CPU seconds include diagnostics, with reference first. The two implementations agreed on the objective sequence and both endpoint array hashes in each row.}
+\label{tab:scale}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrlrrrrrr@{}}
+\toprule
+$K$&$N$&Layout&$T$&$J_T$&Ratio&Range&Ref.\ s&Split s\\
+\midrule
+\tabledata{figures/scale.tex}
+\bottomrule
+\end{tabular*}
+\end{table}
+None of the four 100-step trials at 40 small crops or one large crop passed the range test. The longer runs passed. We did not run 40 full-size crops together. The available memory and execution costs limited the scale, and repeated crops cannot replace an independent image sample.
+
+On two example crops shipped with SPORCO, vector coding stayed identically zero. The largest initial spatial correlation was below 0.088, less than $\lambda$. Thus the zero code is optimal at that fixed dictionary. A four-crop scalar example reached only 64.81\% of initialization after 500 steps. We retained these experiments when changing to the MIR images.
+
+\articlepage
+\section{How accurate are the local predictions?}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/limits.pdf}
+\caption{Adaptive solves at tolerance $1/8$ (dashed) and $2^{20}$ (solid). The loose cap is a control. Every row retains all its weight and the solid line overlays the unmodified consensus reference (circles). Similar-looking trajectories can still differ at their endpoints.}
+\label{fig:limits}
+\end{figure}
+\head{An endpoint check.}
+We repeated the two experiments at draw 3209 and the directed fit at draw 345 in Table~\ref{tab:main_results} after adding an explicit tolerance parameter. The tight runs reproduced all archived objective values, norms, shares and final array hashes. The loose runs retained the allocator and the same weighted normal equations. They assigned zero mass elsewhere on every step. The largest path discrepancy was below $2.5\,10^{-15}$ and the largest terminal filter discrepancy below $1.8\,10^{-14}$ relative to SPORCO. This is a check of the implementation at a limit, separate from evidence that the active choices actually help.
+
+\head{Fixed maps.}
+From three envelope runs (345, 2217, 6102) we retained both channel groups at steps 1, 10, 50, 100 and 250. Each has $32\times17$ stored real FFT bins. We solved \eqref{eq:lmi} with a log-determinant barrier on the row span. The identity sufficed for 15,901 of 16,320 bins. For each of the remaining 419 the directed solution has strictly smaller loss than the best common contrast. The mean optimum lies in $[0.00236987969,0.00236995773]$, against $[0.00570966614,0.00570966615]$ for the common restriction. These are numerical certificates on one fixed bank, without sampling uncertainty estimates.
+
+\head{A consequential rounding issue.}
+Fused binary64 products reproduce all 30 Gram digests and 480 indefinite matrices, all inactive. Rounding only the final entries gives 472. We used exact products of the binary64 coefficients and normalized the 1,253 of 1,257 active columns whose recorded sums differ from one. Exact dual checks bound the largest per-bin optimality interval by $3.37\,10^{-6}$.
+
+\head{Links explain a different cost.}
+All nine weights are positive on each of the 419 active bins of the earlier allocation. With an ownership floor of $1/3$, the smallest possible total extra rank drops from 2,514 to 670, using the same tolerance. None needs all six extra links, contrary to our prediction. The sparse witnesses move mean mass 0.00582306. The subset inequalities explain 397 of the 419 minima and fall one link short on 22. The complete proofs use 351 separating multipliers to cover 1,209 masks after preliminary exclusions. The sparse weights agree on all 900 conjugate boundary pairs. Of these, 729 input pairs are inexact conjugates. The result concerns the stored inputs.
+
+\articlepage
+\section{Training cost and predictive value}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/contacts.pdf}
+\caption{Left, support minima on the fixed bank, restricted to bins that need sharing. Right, mean fractions assigned away from the owner during five separate directed training runs. Both allocation rules on the right see exactly the same coefficient maps at every step.}
+\label{fig:cost}
+\end{figure}
+Training used two RGB crops, a scalar dictionary and 250 updates. Consensus and the directed rule learned separate dictionaries. At the directed code maps we also computed the common contrast, so differences in mass are paired. Each final dictionary underwent 60 coding updates on four crops of one further photograph, \emph{Barbara}. The second and third columns below are percentages. The other comparisons are ordinary consensus (C) and directed training (D).
+
+\begin{table}[ht]
+\centering\small
+\caption{Mass and trained dictionaries. The two draws below the line had been withheld from the allocation pilots. They reuse photographs. CPU seconds include the common-contrast diagnostic inside the directed loop and exclude the held-out calculation.}
+\label{tab:paired}
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Shared (\%)}&\multicolumn{2}{c}{Training $J_T$}
+&\multicolumn{2}{c}{Test $J_{60}$}&\multicolumn{2}{c}{CPU s}\\
+Draw&D&Common&C&D&C&D&C&D\\
+\midrule
+\tabledata{figures/training.tex}
+\bottomrule
+\end{tabular*}
+\end{table}
+\noindent The two withheld draws disagree on both losses. On 4703, directing the weights increases training loss and lowers test loss. The reverse occurs on 9281. All five test comparisons have overlapping primal--dual intervals for the optimized coding objective. A one-photograph check at fixed work cannot rank population risks.
+
+The directed procedure moved less mass on all five sets of maps. Its training cost was 8.5 to 25.1 times that of ordinary consensus. It forms weighted blocks even when the identity suffices. For 345 the last-ten range was 0.5015\% of the endpoint, just over the target. For 9281 the terminal ratio was 66.88\%. Both failures count. The remaining three directed fits met both criteria.
+
+Separately, a grid of 48 panels varied the layout, number of images, channels and channel treatment. A guarded symmetric pair rule won three training comparisons against singleton consensus and lost twelve beyond a 0.1\% tolerance. At fixed test work the counts were three and six. The grid reuses two seeds. Its modest differences and sometimes larger coding gaps offer little evidence for selecting a solver from channel correlation alone.
+
+\articlepage
+\section{Choosing an update}
+For a single image and a shared coefficient map, each vector-filter normal equation receives one rank-one modification, regardless of the number of output channels. A common factorization serves the right-hand sides. If separate channel maps are needed, a scalar dictionary can benefit from a larger bank of observations. Its one-block rank bound grows with $CK$. A singleton method keeps each local solve small at the cost of more dictionary copies and duals. With many rows a matrix-free gradient step avoids these copies and the inner solve. CG has a different trade-off, with work dependent on conditioning and a stopping rule.
+
+Channel alignment can favor a shared map if edges and textures co-occur, but it cannot determine the ranks by itself. Identical rows can make singleton responses coincide. Orthogonal rows can require every extra assignment. When two rows form a meaningful group, Proposition 1 avoids a numerical optimizer. For unstructured triples the directed optimization has a much greater cost. We would use ordinary consensus as the control and reserve the local design for an explicit sensitivity requirement. To exploit sparsity, a solver must actually group the nonzero factors.
+
+\head{Related methods.}
+The CDL comparison and its multichannel companion already supply the row layouts, masking strategies and the extra-axis construction \cite{gc,colour}. Grouped filter updates in \cite{ccsc} operate on blocks of observations. Applying those updates to a stacked isometric transformation of the residuals gives the basic split here. Changing the consensus penalty \cite{adaptive} instead affects the global averaging and multiplier updates. A scalar loss weight on a whole block can be absorbed locally into the penalty. Arbitrary within-block weights generally cannot. Majorization \cite{chun}, averaging of resolvents \cite{resolvent} and reweighting inverse estimates \cite{dm} motivate the controls. The results we offer are the allocation rules, inequalities and their measured consequences. We have not established priority.
+
+\head{Scope and costs.}
+The main archive contains 544 training records and 379 held-out fits, including repeated reference runs. Their measured inner-loop CPU time totals 4,916 seconds. Nine further tolerance controls used 81.88 seconds. The separate support search on the saved rows used 18.18 seconds of process CPU and exact verification with controls used 14.73. These are observations on a shared arm64 host with NumPy FFTs. They exclude interrupted work, external review and data collection. The associated attempt log reports failures. Numerical runs are not independent replications of a population effect.
+
+An arbitrary spatial mask mixes Fourier bins. Our gradient check covers the masked adjoint, but \eqref{eq:master} as a pointwise solve requires an additional split in that setting. A separate sphere for each filter channel changes the constraint. At 250 steps in a paired eight-filter experiment with four RGB crops the separate-sphere functional was 7.3956 versus 10.0495 for joint normalization. Comparing them as the same problem would be misleading.
+
+\head{Conclusion.}
+Residual weights can be chosen to meet a quantitative response requirement. Cost by mass, cost by rank and fixed-work predictive performance answer different questions. The principal practical gap is to optimize these quantities together under constraints that reflect actual communication and memory reuse.
+
+\articlepage
+\section*{Evidence and reproducibility}
+This AI-assisted report combines an initial comparison with later mathematical analyses. The first plan preceded the anchor runs. The separation argument, spectral envelopes, free pairs, directed triples and support objectives followed inspection of earlier outputs. The subset analysis followed the support enumeration. Separate AI reviewers challenged the original attribution, found an envelope tie and independently checked mass, support and rounding. Reviewers used the same model family. These checks cannot replace external peer review.
+
+The \href{https://github.com/nazeeh111/X-Factor/tree/6d0d500/evaluation/into-the-unknown}{research archive} includes the image digests, parameter logs, earlier programs and support witnesses. The accompanying \pathcode{codebase_notes.md} maps tables to runs. The \pathcode{attempts_log.md} records repairs and scale limits. No official benchmark score was obtained.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{gc} C. Garcia-Cardona and B. Wohlberg.
+\href{https://doi.org/10.1109/TCI.2018.2840334}{Convolutional dictionary learning: A comparative review and new algorithms}.
+IEEE Trans. Computational Imaging, 4(3), 366--381, 2018.
+\bibitem{colour} C. Garcia-Cardona and B. Wohlberg.
+\href{https://doi.org/10.1109/ACSSC.2018.8645108}{Convolutional dictionary learning for multi-channel signals}. Asilomar, 2018.
+\bibitem{ccsc} B. Choudhury, R. Swanson, F. Heide, G. Wetzstein and W. Heidrich.
+\href{https://openaccess.thecvf.com/content_ICCV_2017/papers/Choudhury_Consensus_Convolutional_Sparse_ICCV_2017_paper.pdf}{Consensus convolutional sparse coding}. ICCV, 2017.
+\bibitem{admm} S. Boyd, N. Parikh, E. Chu, B. Peleato and J. Eckstein.
+\href{https://web.stanford.edu/~boyd/papers/admm_distr_stats.html}{Distributed optimization and statistical learning via the alternating direction method of multipliers}. Foundations and Trends in Machine Learning, 3(1), 2011.
+
+\bibitem{sporco} B. Wohlberg. \href{https://doi.org/10.25080/shinma-7f4c6e7-001}{SPORCO: A Python package for standard and convolutional sparse representations}. SciPy, 2017.
+\bibitem{apg} G. Silva and P. Rodriguez.
+\href{https://arxiv.org/abs/2011.10100}{Efficient consensus model based on proximal gradient method applied to convolutional sparse problems}. arXiv:2011.10100, 2020.
+\bibitem{resolvent} H. H. Bauschke, S. M. Moffat and X. Wang.
+\href{https://arxiv.org/abs/0910.3705}{The resolvent average for positive semidefinite matrices}. arXiv:0910.3705, 2009.
+\bibitem{dm} M. Derezi\'nski and M. W. Mahoney.
+\href{https://arxiv.org/abs/1905.11546}{Distributed estimation of the inverse Hessian by determinantal averaging}. NeurIPS, 2019.
+\bibitem{sdp} L. Vandenberghe and S. Boyd.
+\href{https://web.stanford.edu/~boyd/papers/sdp.html}{Semidefinite programming}. SIAM Review, 38(1), 49--95, 1996.
+\bibitem{frames} P. Casazza and X. Chen.
+\href{https://arxiv.org/abs/1510.01653}{Frame scalings: A condition number approach}. arXiv:1510.01653, 2015.
+\bibitem{chun} I. Y. Chun and J. A. Fessler.
+\href{https://arxiv.org/abs/1707.00389}{Convolutional dictionary learning: Acceleration and convergence}. arXiv:1707.00389, 2017.
+\bibitem{design} B. P. M. Duarte.
+\href{https://doi.org/10.3390/math11040854}{Exact optimal designs of experiments for factorial models via mixed-integer semidefinite programming}. Mathematics, 11(4), 854, 2023.
+\bibitem{adaptive} Z. Xu et al.
+\href{https://proceedings.mlr.press/v70/xu17c.html}{Adaptive consensus ADMM for distributed optimization}. ICML, PMLR 70, 3841--3850, 2017.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,5 @@
+Verified every digest from ../../../../evaluation/frontiers/cube223/review/catalogue.sha256
+Verified every digest from ../release/high.sha256
+Verified every digest from ../release/partition.sha256
+Verified both disjoint partitions and membership in the generated catalogue.
+{"start": "2026-12-14T07:53:34.170128+00:00", "command": ["python3", "-B", "-S", "../draft/readback.py"], "exit": 0, "log": "catalogue-validation.log", "cpu": 0.64627, "rss": 132071424, "wall": 6.029}

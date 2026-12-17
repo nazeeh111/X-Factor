@@ -1,0 +1,14 @@
+Scored A/base
+Scored A/correction
+Scored A/stress
+Scored B/base
+Scored B/correction
+Scored B/stress
+Scored C/base
+Scored C/correction
+Scored C/stress
+9248 {'independent': 9, 'field_subsets': 912, 'cross_variant': 18, 'cross_case': 54, 'constants': 45, 'byte_limit': 18, 'invalid': 189, 'nonfinite_or_invalid': 63, 'boolean_at_each_slot': 1813, 'integer_required': 1507, 'one_integer_wrong': 1507, 'method_controls': 53, 'near_boundary': 1224, 'decimal_boundary': 612, 'adjacent_float': 1224} 280
+Grading controls CPU 3.0729040000000003
+real 105.79
+user 3.05
+sys 0.12

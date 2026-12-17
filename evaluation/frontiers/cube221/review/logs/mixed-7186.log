@@ -1,0 +1,6 @@
+mixed interval [6500,7186) of 7186
+Completed through index 6750 nodes=14656601 leaves=1145319 passed=92265 forests=8 evals=8 fixed=9 further109=0 further110=0 further111=0 first=108 top=108 cpu=1.94598 widths 5 3 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 7000 nodes=24646172 leaves=1795445 passed=112595 forests=9 evals=9 fixed=11 further109=0 further110=0 further111=0 first=108 top=108 cpu=3.28254 widths 5 4 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [6500,7186) of 7186 records=more/mixed-6500-7186.bin
+nodes=35444658 leaves=3963333 passed=484446 forests=44 evals=44 fixed=48 further109=0 further110=0 further111=0 first=108 top=108 cpu=5.70842 widths 36 8 0 0 0 0 0 0 0 0 0 0 0 0
+{"start": "2026-12-14T08:29:00.404119+00:00", "command": ["./rows", "mixed", "6500", "7186"], "exit": 0, "log": "mixed-7186.log", "cpu": 5.70866, "rss": 9027584, "wall": 39.557}

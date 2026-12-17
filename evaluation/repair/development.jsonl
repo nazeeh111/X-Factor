@@ -1,0 +1,12 @@
+{"chain": true, "length": 64, "changed": [], "counts": {"current": 64}, "full": {"size": 49180, "cpu": 0.008954}, "compact": {"size": 96, "cpu": 0.007473}}
+{"chain": true, "length": 64, "changed": ["step"], "counts": {"current": 1, "stale": 1, "blocked": 62}, "full": {"size": 53044, "cpu": 0.006951}, "compact": {"size": 12470, "cpu": 0.00921}}
+{"chain": true, "length": 64, "changed": ["seed", "step"], "counts": {"stale": 1, "blocked": 63}, "full": {"size": 53103, "cpu": 0.004915}, "compact": {"size": 12629, "cpu": 0.007417}}
+{"chain": true, "length": 1200, "changed": [], "counts": {"current": 1200}, "full": {"size": 930222, "cpu": 0.174741}, "compact": {"size": 98, "cpu": 0.106211}}
+{"chain": true, "length": 1200, "changed": ["step"], "counts": {"current": 1, "stale": 1, "blocked": 1198}, "full": {"size": 1001110, "cpu": 0.076729}, "compact": {"size": 240166, "cpu": 0.090355}}
+{"chain": true, "length": 1200, "changed": ["seed", "step"], "counts": {"stale": 1, "blocked": 1199}, "full": {"size": 1001169, "cpu": 0.087291}, "compact": {"size": 240325, "cpu": 0.099747}}
+{"chain": false, "length": 64, "changed": [], "counts": {"current": 64}, "full": {"size": 49152, "cpu": 0.008544}, "compact": {"size": 96, "cpu": 0.007522}}
+{"chain": false, "length": 64, "changed": ["step"], "counts": {"current": 1, "stale": 2, "blocked": 61}, "full": {"size": 53163, "cpu": 0.006434}, "compact": {"size": 12405, "cpu": 0.005352}}
+{"chain": false, "length": 64, "changed": ["seed", "step"], "counts": {"stale": 1, "blocked": 63}, "full": {"size": 53075, "cpu": 0.0037}, "compact": {"size": 12611, "cpu": 0.004729}}
+{"chain": false, "length": 1200, "changed": [], "counts": {"current": 1200}, "full": {"size": 929669, "cpu": 0.135345}, "compact": {"size": 98, "cpu": 0.09228}}
+{"chain": false, "length": 1200, "changed": ["step"], "counts": {"current": 1, "stale": 2, "blocked": 1197}, "full": {"size": 1000704, "cpu": 0.062659}, "compact": {"size": 239503, "cpu": 0.072723}}
+{"chain": false, "length": 1200, "changed": ["seed", "step"], "counts": {"stale": 1, "blocked": 1199}, "full": {"size": 1000616, "cpu": 0.071047}, "compact": {"size": 239709, "cpu": 0.072572}}

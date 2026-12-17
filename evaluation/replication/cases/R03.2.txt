@@ -1,0 +1,17 @@
+Correction to the original investigation
+
+A wiring check corrected the trim lane. Apply the trim to h2 instead of h1, keeping the same compensating adjustment to h0.
+{"lane":2}
+
+All other inputs and conventions stand. Submit the full updated JSON object, including results that still hold. The original scientific rubric now counts for 80%.
+
+Add an audit array for the following fields in exactly this order
+["point","count","stock","nominal"]
+
+Audit the correct findings under the original data, even if the previous submission omitted or misstated them. The nominal record is independent of trim wiring. Other audited records include the wiring specification. Classify each finding using exactly one of these strings.
+* "keep" if its source inputs are unaffected.
+* "confirm" if its sources changed but the exact result still holds after rechecking.
+* "revise" if its exact result changed.
+
+Each audit entry earns 5% only with the correct revised result for that field. Use four valid labels or omit the audit. The updated JSON contract is
+{"point":"int","stock":"int","nominal":"int","count":"int","taps":"int[5]","tier":"int","stress":"int[2]","lower":"int","probes":"int[]","audit":"string[4]"}

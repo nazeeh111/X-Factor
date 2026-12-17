@@ -1,0 +1,44 @@
+x49 extra=0 count=8864 weak 2=8864
+x49 extra=1 count=19663 weak 2=2274 3=14346 4=2885 5=93 6=65
+x49 extra=2 count=13421 weak 3=1654 4=7567 5=3566 6=567 7=50 8=17
+x49 extra=3 count=5594 weak 4=739 5=2566 6=1997 7=275 8=13 9=2 10=2
+x49 extra=4 count=679 weak 5=147 6=308 7=152 8=41 9=14 11=14 13=3
+x49 extra=5 count=98 weak 6=5 7=26 8=49 9=16 12=2
+x49 extra=6 count=25 weak 7=1 8=4 9=15 10=1 12=4
+x49 extra=7 count=1 weak 13=1
+x49 extra=8 count=1 weak 8=1
+x50 extra=0 count=1232 weak 3=1232
+x50 extra=1 count=3052 weak 3=696 4=2181 5=175
+x50 extra=2 count=1929 weak 4=453 5=1139 6=320 7=15 8=2
+x50 extra=3 count=576 weak 5=167 6=350 7=59
+x50 extra=4 count=56 weak 6=5 7=37 8=14
+x50 extra=5 count=9 weak 7=1 8=5 9=3
+x50 extra=6 count=1 weak 9=1
+x51 extra=0 count=74 weak 4=74
+x51 extra=1 count=246 weak 4=145 5=101
+x51 extra=2 count=150 weak 5=48 6=102
+x51 extra=3 count=22 weak 6=21 7=1
+x51 extra=4 count=3 weak 8=3
+x51 extra=5 count=3 weak 8=3
+y49 extra=2 count=3996 weak 2=1916 3=2077 4=3
+y49 extra=3 count=1814 weak 3=652 4=785 5=373 6=4
+y49 extra=4 count=795 weak 4=240 5=319 6=204 7=32
+y49 extra=5 count=93 weak 5=64 6=22 7=6 8=1
+y49 extra=6 count=11 weak 7=2 8=5 9=4
+y50 extra=2 count=743 weak 3=475 4=268
+y50 extra=3 count=406 weak 4=217 5=139 6=50
+y50 extra=4 count=134 weak 5=51 6=69 7=14
+y50 extra=5 count=10 weak 6=4 7=3 8=3
+y50 extra=6 count=3 weak 7=1 9=2
+y51 extra=2 count=137 weak 4=114 5=23
+y51 extra=3 count=67 weak 5=43 6=24
+y51 extra=4 count=2 weak 6=2
+y51 extra=5 count=1 weak 8=1
+y52 extra=2 count=10 weak 5=10
+y52 extra=3 count=13 weak 6=13
+y52 extra=5 count=2 weak 8=2
+r49 extra=1 count=6353 weak 1=6353
+r50 extra=1 count=977 weak 2=977
+r51 extra=1 count=190 weak 3=190
+r52 extra=1 count=38 weak 4=38
+{"start": "2026-12-14T11:16:04.762654+00:00", "command": ["./assign"], "log": "assign.log", "exit": 0, "cpu": 0.60476, "rss": 85950464, "wall": 1.877, "limit": 20}

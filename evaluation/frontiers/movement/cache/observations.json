@@ -1,0 +1,157 @@
+{
+  "controls37": [
+    "600 local order comparisons passed (359 feasible).",
+    "10000 admissible profiles preserved.",
+    "Fixed-order, equal-neighbor, horizon and reversal checks passed."
+  ],
+  "g30-0-0": [
+    "H 1782 budget 30 cap 8 nodes 13895 calls 814197 closed 6948 open 0 timing 0 depth 29",
+    "Split counts by threshold 2529 2042 2373 3 0 0 0 0",
+    "CPU seconds 14.9785"
+  ],
+  "g30-1-1": [
+    "H 1782 budget 30 cap 8 nodes 13895 calls 814197 closed 6948 open 0 timing 0 depth 29",
+    "Split counts by threshold 2529 2042 2373 3 0 0 0 0",
+    "CPU seconds 16.7612",
+    "Hits 7825 bytes 32768000"
+  ],
+  "g30-2-1": [
+    "H 1782 budget 30 cap 8 nodes 13895 calls 814197 closed 6948 open 0 timing 0 depth 29",
+    "Split counts by threshold 2529 2042 2373 3 0 0 0 0",
+    "CPU seconds 15.6212",
+    "Hits 7825 bytes 32768000"
+  ],
+  "g30-3-0": [
+    "H 1782 budget 30 cap 8 nodes 13895 calls 814197 closed 6948 open 0 timing 0 depth 29",
+    "Split counts by threshold 2529 2042 2373 3 0 0 0 0",
+    "CPU seconds 15.4267"
+  ],
+  "g32-0-1": [
+    "Time cut 294 1356 profile 3 4 1 3 2 0 4 2 2 2 1 4 2 1 1",
+    "Time cut 59 1701 profile 3 4 1 3 2 0 4 2 2 2 1 4 2 1 1",
+    "Time cut 294 1356 profile 3 3 1 3 2 0 4 3 2 2 1 4 2 1 1",
+    "Time cut 136 1036 profile 3 3 1 3 2 0 4 3 2 2 1 4 2 1 1",
+    "Time cut 294 1354 profile 3 3 1 3 2 1 4 2 2 2 1 4 2 1 1",
+    "Time cut 136 1036 profile 3 3 1 3 2 1 4 2 2 2 1 4 2 1 1",
+    "Time cut 136 1010 profile 2 3 1 4 2 1 4 2 2 3 1 4 1 0 2",
+    "Time cut 136 1010 profile 3 3 1 3 2 1 4 2 2 3 1 4 1 0 2",
+    "Time cut 136 1010 profile 2 2 1 4 2 1 4 2 2 3 1 4 1 1 2",
+    "Time cut 136 1010 profile 3 2 1 3 2 1 4 2 2 3 1 4 1 1 2",
+    "25000 nodes 42.2628 seconds",
+    "50000 nodes 75.6819 seconds",
+    "H 1782 budget 32 cap 10 nodes 64867 calls 3890132 closed 32434 open 0 timing 22 depth 36",
+    "Split counts by threshold 5351 2645 23763 652 0 0 0 0 0 0",
+    "CPU seconds 91.0155",
+    "Hits 61650 bytes 32768000"
+  ],
+  "g32-1-0": [
+    "Time cut 294 1356 profile 3 4 1 3 2 0 4 2 2 2 1 4 2 1 1",
+    "Time cut 59 1701 profile 3 4 1 3 2 0 4 2 2 2 1 4 2 1 1",
+    "Time cut 294 1356 profile 3 3 1 3 2 0 4 3 2 2 1 4 2 1 1",
+    "Time cut 136 1036 profile 3 3 1 3 2 0 4 3 2 2 1 4 2 1 1",
+    "Time cut 294 1354 profile 3 3 1 3 2 1 4 2 2 2 1 4 2 1 1",
+    "Time cut 136 1036 profile 3 3 1 3 2 1 4 2 2 2 1 4 2 1 1",
+    "Time cut 136 1010 profile 2 3 1 4 2 1 4 2 2 3 1 4 1 0 2",
+    "Time cut 136 1010 profile 3 3 1 3 2 1 4 2 2 3 1 4 1 0 2",
+    "Time cut 136 1010 profile 2 2 1 4 2 1 4 2 2 3 1 4 1 1 2",
+    "Time cut 136 1010 profile 3 2 1 3 2 1 4 2 2 3 1 4 1 1 2",
+    "25000 nodes 45.6715 seconds",
+    "50000 nodes 79.2747 seconds",
+    "H 1782 budget 32 cap 10 nodes 64867 calls 3890132 closed 32434 open 0 timing 22 depth 36",
+    "Split counts by threshold 5351 2645 23763 652 0 0 0 0 0 0",
+    "CPU seconds 95.4422"
+  ],
+  "g32-2-0": [
+    "Time cut 294 1356 profile 3 4 1 3 2 0 4 2 2 2 1 4 2 1 1",
+    "Time cut 59 1701 profile 3 4 1 3 2 0 4 2 2 2 1 4 2 1 1",
+    "Time cut 294 1356 profile 3 3 1 3 2 0 4 3 2 2 1 4 2 1 1",
+    "Time cut 136 1036 profile 3 3 1 3 2 0 4 3 2 2 1 4 2 1 1",
+    "Time cut 294 1354 profile 3 3 1 3 2 1 4 2 2 2 1 4 2 1 1",
+    "Time cut 136 1036 profile 3 3 1 3 2 1 4 2 2 2 1 4 2 1 1",
+    "Time cut 136 1010 profile 2 3 1 4 2 1 4 2 2 3 1 4 1 0 2",
+    "Time cut 136 1010 profile 3 3 1 3 2 1 4 2 2 3 1 4 1 0 2",
+    "Time cut 136 1010 profile 2 2 1 4 2 1 4 2 2 3 1 4 1 1 2",
+    "Time cut 136 1010 profile 3 2 1 3 2 1 4 2 2 3 1 4 1 1 2",
+    "25000 nodes 42.6258 seconds",
+    "50000 nodes 78.8245 seconds",
+    "H 1782 budget 32 cap 10 nodes 64867 calls 3890132 closed 32434 open 0 timing 22 depth 36",
+    "Split counts by threshold 5351 2645 23763 652 0 0 0 0 0 0",
+    "CPU seconds 95.8825"
+  ],
+  "g32-3-1": [
+    "Time cut 294 1356 profile 3 4 1 3 2 0 4 2 2 2 1 4 2 1 1",
+    "Time cut 59 1701 profile 3 4 1 3 2 0 4 2 2 2 1 4 2 1 1",
+    "Time cut 294 1356 profile 3 3 1 3 2 0 4 3 2 2 1 4 2 1 1",
+    "Time cut 136 1036 profile 3 3 1 3 2 0 4 3 2 2 1 4 2 1 1",
+    "Time cut 294 1354 profile 3 3 1 3 2 1 4 2 2 2 1 4 2 1 1",
+    "Time cut 136 1036 profile 3 3 1 3 2 1 4 2 2 2 1 4 2 1 1",
+    "Time cut 136 1010 profile 2 3 1 4 2 1 4 2 2 3 1 4 1 0 2",
+    "Time cut 136 1010 profile 3 3 1 3 2 1 4 2 2 3 1 4 1 0 2",
+    "Time cut 136 1010 profile 2 2 1 4 2 1 4 2 2 3 1 4 1 1 2",
+    "Time cut 136 1010 profile 3 2 1 3 2 1 4 2 2 3 1 4 1 1 2",
+    "25000 nodes 54.2802 seconds",
+    "50000 nodes 99.6956 seconds",
+    "H 1782 budget 32 cap 10 nodes 64867 calls 3890132 closed 32434 open 0 timing 22 depth 36",
+    "Split counts by threshold 5351 2645 23763 652 0 0 0 0 0 0",
+    "CPU seconds 119.003",
+    "Hits 61650 bytes 32768000"
+  ],
+  "gen37-0": [
+    "Time cut 294 1354 profile 3 4 1 4 2 1 1 2 2 3 3 6 3 1 1",
+    "Time cut 98 509 profile 3 4 1 4 2 1 1 2 2 3 3 6 3 1 1",
+    "Time cut 136 1011 profile 3 4 1 4 2 1 1 2 2 3 3 6 3 1 1",
+    "Time cut 294 1354 profile 4 3 1 3 7 1 1 2 2 2 1 4 1 3 2",
+    "Time cut 39 509 profile 4 3 1 3 7 1 1 2 2 2 1 4 1 3 2",
+    "Time cut 294 1354 profile 2 4 1 4 7 1 1 2 2 3 1 4 1 2 2",
+    "Time cut 39 509 profile 2 4 1 4 7 1 1 2 2 3 1 4 1 2 2",
+    "Time cut 294 1354 profile 3 4 1 3 7 1 1 2 2 3 1 4 1 2 2",
+    "Time cut 39 509 profile 3 4 1 3 7 1 1 2 2 3 1 4 1 2 2",
+    "Time cut 294 1354 profile 3 5 1 4 2 1 1 2 2 3 2 5 1 3 2",
+    "25000 nodes 40.3859 seconds",
+    "50000 nodes 79.3511 seconds",
+    "75000 nodes 104.476 seconds",
+    "100000 nodes 203.228 seconds",
+    "125000 nodes 295.423 seconds",
+    "150000 nodes 391.885 seconds",
+    "175000 nodes 453.575 seconds",
+    "200000 nodes 502.605 seconds",
+    "225000 nodes 539.697 seconds"
+  ],
+  "v30-0-0": [
+    "Verified H 1782 budget 30 nodes 13895 rejections 6948 redundant 0 calls 761391",
+    "CPU seconds 13.1477"
+  ],
+  "v30-1-1": [
+    "Verified H 1782 budget 30 nodes 13895 rejections 6948 redundant 0 calls 761391",
+    "CPU seconds 13.9555",
+    "Hits 13124 bytes 32505856"
+  ],
+  "v30-2-1": [
+    "Verified H 1782 budget 30 nodes 13895 rejections 6948 redundant 0 calls 761391",
+    "CPU seconds 13.5404",
+    "Hits 13124 bytes 32505856"
+  ],
+  "v30-3-0": [
+    "Verified H 1782 budget 30 nodes 13895 rejections 6948 redundant 0 calls 761391",
+    "CPU seconds 13.476"
+  ],
+  "v32-0-1": [
+    "Verified H 1782 budget 32 nodes 64867 rejections 32434 redundant 0 calls 3605464",
+    "CPU seconds 78.2965",
+    "Hits 96539 bytes 32505856"
+  ],
+  "v32-1-0": [
+    "Verified H 1782 budget 32 nodes 64867 rejections 32434 redundant 0 calls 3605464",
+    "CPU seconds 86.4108"
+  ],
+  "v32-2-0": [
+    "Verified H 1782 budget 32 nodes 64867 rejections 32434 redundant 0 calls 3605464",
+    "CPU seconds 87.7488"
+  ],
+  "v32-3-1": [],
+  "v32-3-1-replay": [
+    "Verified H 1782 budget 32 nodes 64867 rejections 32434 redundant 0 calls 3605464",
+    "CPU seconds 81.487",
+    "Hits 96539 bytes 32505856"
+  ]
+}

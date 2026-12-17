@@ -1,18 +1,16 @@
 """Replay the exact reference, archive grades and retained scientific sources."""
 
 import argparse
-import hashlib
 import json
 import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from zipfile import ZipFile
 
 import oracle
 from collect import grade_archive, verify_publication
-from stage import HERE, runtime
+from stage import HERE
 
 PHASE_ONE = {
     "B79": ("solve.py", "checks.py"),
@@ -43,16 +41,11 @@ def replay_record(label, phase, commands, controls):
         grade = oracle.grade(oracle.load(desk / "answer.json"), phase)
         assert grade == oracle.grade(oracle.load(source / "answer.json"), phase), (label, phase, grade)
         if controls and label == "S24":
-            engine = desk / "engine"
-            stamp = oracle.load(source / "runtime.json")
-            assert stamp["revision"] == oracle.load(HERE / "assignment.json")["candidate"]
-            with ZipFile(HERE / "candidate-runtime.zip") as archive:
-                archive.extractall(engine)
-            hashes = runtime.digest_tree(engine)
-            assert hashlib.sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest() == stamp["sha256"]
+            # Keep all sealed grades. Exercise the installed source against the same controls.
+            engine = HERE.parents[1]
             prefix = "audit" if phase == 1 else "revised"
             goal = "BRIEF.md" if phase == 1 else "REVISED-BRIEF.md"
-            check = run(desk, "engine/integrations/check_controls.py", "--config", f"{prefix}-config.json",
+            check = run(desk, engine / "integrations/check_controls.py", "--config", f"{prefix}-config.json",
                         "--goal-file", goal, "--controls", f"{prefix}-controls.json")
             result = json.loads(check.stdout)
             assert result["passed"], result

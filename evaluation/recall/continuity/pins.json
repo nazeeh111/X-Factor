@@ -1,0 +1,28 @@
+{
+  "host": "8be4849155158f618192f7ff00a3ad61d43719b01ebbb76ef9f9d3bd2e6ca928",
+  "manual": "8c4780381e16d9a6b851ac56a0c52327711c719e2482d39bb78159006e771d33",
+  "methods": {
+    "lexical": "95a4d543acf8e8062f0f16dab8d7f82b4efbac43e7e0394b6da16d4a8737b77c",
+    "previous": "fe386d98931eff8ba1bbff5509c3bebe431b8930089b122484ebed018c7269fe",
+    "qualified": "6ab43f91c6f7a79ec7582f7194e81cd8072ca364c5dd841bf9c46477f512a79a",
+    "revision": "bb84c9191435145554f9096c57fda2f72b02ca96d0c595a629a4ef926c64b88c"
+  },
+  "revision": "f1801333d14b6131206203b9fbe180c6029c36e6",
+  "sources": {
+    "build.py": "b70a9e2eda29cc29a33833fb099984da0f81a5280e73783872b3e1801cad8c88",
+    "compare.py": "e821beaaa34250d4986741b72b7d8f82a4e4b5c123c0611bcefc73ea0367710c",
+    "confirm-pins.json": "65f34739818d7d76c1ab2923ee8304ddd5f402b1bb80e413718ce2f36ce9e0d1",
+    "confirm.py": "06968a62073bf6d6d3e04af119aa10e90e9906902fb3a572579d2dfe649f9d09",
+    "continuity/author.md": "62aab8a2773c7abfc13ed6f939ee80c36907cd79532a66a36a6e86bf5b1f8c42",
+    "continuity/protocol.md": "d67701bd28e1a2801d7e75f34858d9987b0c5ec34868b972e553ccd665e950d9",
+    "continuity/qualify.py": "066e3df4de08f1aa7c2d9d451074a46c5f1da2db0246029362f36be3c1b7ca9b",
+    "continuity/trial.py": "60a49be7deeba20aaac756e80590a3059b23cb004418ab88f5db9ea557dd0fe9",
+    "lookup.py": "7f8193d90006c6cb4b2c22b28ea51969b2de43b3e6314b7b389bfb916f6bf3e2",
+    "native_verifier.py": "23da45fbd26802ac1a1c09cd4dc91d42520f5a293f5afc14692e756bdc93b402",
+    "pins.json": "f26d8b756a1afdcd0b47e784eb2abb3a8138a14e6942ca5b4d3733124fb6c150",
+    "transfer/grade.py": "a06b8e1414e1090d70a3ca69ed1eb2952990c79010b847f63a6c77d7c4100ca4",
+    "transfer/lexical.py": "fce374df243566448baddf534f3b561d13b25d388c1f46e0df3be5605f9d245b",
+    "transfer/pins.json": "4b2a9955d6509ff138294664b7032a0c747382ab442a21847f3a8186aa80d94b",
+    "transfer/run.py": "905226e2f790b2e6bfe52a613e99d84fa691f3661ed365bdcfa947d14768b35f"
+  }
+}

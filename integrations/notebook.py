@@ -14,7 +14,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import research_policy
 import xfactor
-from integrations import learning, user_context
+from integrations import user_context
 
 CERTIFICATE_BYTES = 2048
 
@@ -221,42 +221,7 @@ def check_html(check):
     return summary
 
 
-def lesson_html(objective, check, response, label, teaching=None):
-    intuition, prompt, test, answer = learning.exercise(objective, check, response)
-    suggestions = learning.note(teaching)
-    extra = (
-        field("Model suggestion for intuition", suggestions.get("intuition"))
-        + field("Model suggestion for practice", suggestions.get("self_explanation"))
-        + field("Model suggestion for a test", suggestions.get("next_test"))
-    )
-    return (
-        f"<details><summary>{e(label)}</summary><dl>"
-        + field("Intuition", intuition)
-        + field("Explain it yourself", prompt)
-        + field("Next test", test)
-        + extra
-        + f"</dl><details><summary>Reveal worked guidance</summary><p>{e(answer)}</p>"
-        + f"<dl>{field('Model suggestion for an answer', suggestions.get('answer'))}</dl>"
-        + "</details></details>"
-    )
-
-
-def correction_html(comparison):
-    title, question, answer = learning.correction_exercise(comparison)
-    before, after = (comparison[side]["locator"] for side in ("before", "after"))
-    previous_anchor = (f'recheck-{before["recheck"]}' if "recheck" in before
-                       else f'attempt-{before["attempt"]}')
-    return (
-        f'<details id="assessment-change"><summary>{e(title)}</summary>'
-        '<p>These records assessed the same saved candidate.</p>'
-        f'<p><a href="#{previous_anchor}">Earlier assessment</a> · '
-        f'<a href="#recheck-{after["recheck"]}">Latest recheck</a></p>'
-        f'<p>{e(question)}</p><details><summary>Reveal worked guidance</summary>'
-        f'<p>{e(answer)}</p></details></details>'
-    )
-
-
-def decision_html(change, number, history, assessed_sources, practice):
+def decision_html(change, number, history, assessed_sources):
     evidence = []
     for ref in change["evidence"]:
         if type(ref) is int and 1 <= ref < number:
@@ -270,7 +235,7 @@ def decision_html(change, number, history, assessed_sources, practice):
             context = f"Model-reported source observation · {observation}" if observation else ""
         else:
             continue
-        detail = f"<p>{e(learning.excerpt(context, 500))}</p>" if practice and context else ""
+        detail = f"<p>{e(context[:500])}</p>" if context else ""
         evidence.append(f'<li><a href="#{anchor}">{e(title)}</a>{detail}</li>')
     references = "<ul>" + "".join(evidence) + "</ul>" if evidence else ""
     record = (
@@ -281,18 +246,7 @@ def decision_html(change, number, history, assessed_sources, practice):
         + "</dl>"
     )
     heading = f'<h3 id="decision-{number}" tabindex="-1">Change of approach</h3>'
-    if not practice or not references:
-        return heading + record + references
-    if change["previous"] == "focused":
-        question = "Which assumption or method would you change given the cited evidence?"
-    else:
-        question = "Which precise claim or special case would you test given the cited evidence?"
-    return (
-        heading + "<p>Read what this decision cited.</p>" + references
-        + f"<p>{question} What result would distinguish your proposal from the previous approach?</p>"
-        + "<details><summary>Compare with the recorded research decision</summary>"
-        + record + "</details>"
-    )
+    return '<section aria-labelledby="decision-' + str(number) + '">' + heading + record + references + "</section>"
 
 
 def certificate_html(certificate, number, include):
@@ -307,7 +261,7 @@ def certificate_html(certificate, number, include):
             summary = field("Submitted certificate", "The full certificate exceeds the 2 KiB inline limit.")
     return (summary + '<dt>Full certificate and current assessment</dt><dd>'
             f'<code>python3 xfactor.py status RUN --attempt {number}</code><br>'
-            'From the X Factor checkout, replace RUN with the original run directory.</dd>')
+            'From the Z Factor checkout, replace RUN with the original run directory.</dd>')
 
 
 def render(state, check, exported_at, include_certificates=()):
@@ -320,9 +274,6 @@ def render(state, check, exported_at, include_certificates=()):
     scope = state.get("config", {}).get("brief") or state.get("model_brief") or {}
     status = "Needs recheck" if (check or {}).get("needs_recheck") else state["status"].capitalize()
     latest_affected = user_context.affects(state, count)
-    recap = (learning.at_end(state) and status in {"Verified", "Exhausted", "Needs recheck"}
-             and check and not latest_affected)
-    comparison = learning.correction(state, count, check) if learning.during(state) or recap else None
     recorded = xfactor.recorded_check(state)
     rechecks = {}
     latest_recheck = None
@@ -333,8 +284,6 @@ def render(state, check, exported_at, include_certificates=()):
     navigation = ['<li><a href="#question">Question</a></li>', '<li><a href="#finding">Assessment</a></li>']
     if count:
         navigation.append('<li><a href="#history">Attempt history</a></li>')
-    if recap:
-        navigation.append('<li><a href="#recap">Learning recap</a></li>')
 
     body = [
         '<a class="skip" href="#question">Skip to the research question</a><header>',
@@ -398,7 +347,6 @@ def render(state, check, exported_at, include_certificates=()):
         body.append('<section aria-labelledby="history"><h2 id="history">Attempt history</h2>')
         body.append("<p>Each entry preserves the assessment recorded at the time.</p>")
     assessed_sources = {}
-    practice_decisions = learning.during(state) or bool(recap)
     for number, entry in enumerate(history, 1):
         response, original = entry["response"], entry["check"]
         body += [
@@ -412,7 +360,7 @@ def render(state, check, exported_at, include_certificates=()):
             for index, source in enumerate(assessment["sources"], 1):
                 assessed_sources[source["url"]] = (f"source-{number}-{index}", source)
         if change := research.get("pathway"):
-            body.append(decision_html(change, number, history, assessed_sources, practice_decisions))
+            body.append(decision_html(change, number, history, assessed_sources))
 
         body += [
             "<details><summary>Submitted strategy and candidate</summary><dl>",
@@ -429,37 +377,13 @@ def render(state, check, exported_at, include_certificates=()):
         affected = user_context.affects(state, number)
         if affected:
             body.append(f"<p>{e(user_context.PENDING_REVIEW)}</p>")
-        if learning.during(state) and not affected:
-            label = "Learning milestone"
-            teaching = entry.get("teaching")
-            if number < count or original is not check:
-                label += " · historical checkpoint"
-            if number == count and original is not check:
-                teaching = None
-            body.append(lesson_html(
-                state["objective"], original, response, label, teaching
-            ))
         for index, recheck in rechecks.get(number, []):
             body.append(
                 f'<aside aria-labelledby="recheck-{index}"><h3 id="recheck-{index}" tabindex="-1">'
                 f'Independent recheck</h3>{check_html(recheck)}</aside>'
             )
-            if learning.during(state) and not affected and comparison and index == latest_recheck:
-                body.append(correction_html(comparison))
         body.append("</article>")
     if count:
-        body.append("</section>")
-    if recap:
-        body.append('<section aria-labelledby="recap"><h2 id="recap">Learning recap</h2>')
-        if comparison:
-            if learning.during(state):
-                body.append('<p><a href="#assessment-change">Practice explaining the recheck</a></p>')
-            else:
-                body.append(correction_html(comparison))
-        else:
-            body.append(lesson_html(
-                state["objective"], check, history[-1]["response"], "Practice with the latest checkpoint"
-            ))
         body.append("</section>")
     body.append("</main>")
     return (

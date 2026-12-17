@@ -173,6 +173,18 @@ class ProbeTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "infeasible"):
             probe.summarize(items[:1], [check(feasible=False)])
 
+    def test_qualifications_and_integer_domain_survive_candidate_probe(self):
+        def row(value, detail="grid", **fields):
+            return dict(status="conditional", assumptions={"grid": 1}, detail=detail,
+                        progress_metric=dict(name="count", direction="min", scope="all", value=value, **fields))
+        fraction = {"numerator": 401, "denominator": 2}
+        checks = [row(fraction, integer_bound="upper"), row(200, integer_bound="upper"),
+                  row(200), row(199, "subgrid")]
+        result = probe.summarize([dict(id=str(i)) for i in range(len(checks))], checks)
+        self.assertEqual([g["best_id"] for g in result["groups"]], ["0", "2", "3"])
+        self.assertEqual(result["groups"][0]["best_value"], fraction)
+        self.assertEqual(result["groups"][0]["effective_value"], 200)
+
     def test_only_registered_inputs_and_opted_in_tools_get_a_freshness_check(self):
         state = dict(id="binding", cwd=str(self.work), objective=GOAL, config=self.cfg)
         binding = xfactor.verifier_identity_sha256(state)
@@ -268,6 +280,8 @@ class ProbeTest(unittest.TestCase):
         for mode, turns in (("serial", 6), ("project", 2), ("portable", 2)):
             with self.subTest(mode=mode):
                 cfg = self.cfg.copy()
+                # A tool turn may launch five separately limited checker processes.
+                cfg["timeout"] = 120
                 if mode != "serial":
                     argv = [sys.executable, "project.py"] if mode == "project" else [
                         sys.executable, str(ROOT / "integrations/probe.py"), "--config", str(self.config), "--goal-file", str(self.goal)]
@@ -280,7 +294,7 @@ class ProbeTest(unittest.TestCase):
                 before = self.count()
                 model_before = self.count("model-calls")
                 subprocess.run([sys.executable, str(ROOT / "research"), "--config", str(config), "--steps", "6",
-                                "--goal-file", str(self.goal), "--learning", "off", "--involvement", "autonomous",
+                                "--goal-file", str(self.goal), "--involvement", "autonomous",
                                 "--run", str(run), "--model", sys.executable, "command.py", mode], cwd=self.work,
                                capture_output=True, check=True)
                 state = json.loads((run / "state.json").read_text())

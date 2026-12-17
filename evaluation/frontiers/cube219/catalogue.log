@@ -1,0 +1,57 @@
+Q5  v=13  labelled=3337120
+Q5  v=14  labelled=637440
+Q5  v=15  labelled=52832
+Q5  v=16  labelled=1772
+Q6  v=29  joins=164511  orbits=1939  max edges=24
+Q6  v=30  joins=20757  orbits=198  max edges=24
+Q6  v=31  joins=1632  orbits=18  max edges=24
+Q6  v=32  joins=102  orbits=6  max edges=24
+Q6 v=28 e>=16 direct classes=19774 maxe=26 cpu=5.77032
+a=56 L=32 scanned=6 masks=42 cpu=5.82242
+a=56 L=31 scanned=18 masks=6280 cpu=5.91718
+a=56 L=30 scanned=198 masks=62762 cpu=6.75425
+a=56 L=29 scanned=1939 masks=394184 cpu=17.3046
+a=56 L=28 visited=2000 collected=488400 cpu=20.9088
+a=56 L=28 visited=4000 collected=556996 cpu=23.7888
+a=56 L=28 visited=6000 collected=612656 cpu=26.6775
+a=56 L=28 visited=8000 collected=652981 cpu=29.4551
+a=56 L=28 visited=10000 collected=699907 cpu=32.1638
+a=56 L=28 visited=12000 collected=749243 cpu=34.7756
+a=56 L=28 visited=14000 collected=767197 cpu=36.3653
+a=56 L=28 visited=16000 collected=774582 cpu=37.6134
+a=56 L=28 visited=18000 collected=798275 cpu=39.8641
+a=56 L=28 scanned=19774 masks=826640 cpu=42.5803
+Q7 a=56 e=41 masks=226546
+Q7 a=56 e=42 masks=255321
+Q7 a=56 e=43 masks=117801
+Q7 a=56 e=44 masks=49345
+Q7 a=56 e=45 masks=18907
+Q7 a=56 e=46 masks=15626
+Q7 a=56 e=47 masks=18209
+Q7 a=56 e=48 masks=54584
+Q7 a=56 e=49 masks=13062
+Q7 a=56 e=50 masks=2273
+Q7 a=56 e=51 masks=397
+Q7 a=56 e=52 masks=63
+Completed size=56 final=772134 before orientation=1786964 cpu=45.47
+a=55 L=32 scanned=6 masks=0 cpu=45.4701
+a=55 L=31 scanned=18 masks=2 cpu=45.4702
+a=55 L=30 scanned=198 masks=44 cpu=45.511
+a=55 L=29 scanned=1939 masks=815 cpu=47.2933
+a=55 L=28 visited=2000 collected=335828 cpu=55.1524
+a=55 L=28 visited=4000 collected=836525 cpu=64.2272
+a=55 L=28 visited=6000 collected=1009014 cpu=69.5999
+a=55 L=28 visited=8000 collected=1081902 cpu=73.6445
+a=55 L=28 visited=10000 collected=1341535 cpu=79.4698
+a=55 L=28 visited=12000 collected=1839064 cpu=89.4217
+a=55 L=28 visited=14000 collected=1842097 cpu=91.8688
+a=55 L=28 visited=16000 collected=1859798 cpu=94.9241
+a=55 L=28 visited=18000 collected=1984488 cpu=100.584
+a=55 L=28 scanned=19774 masks=2308807 cpu=111.481
+Q7 a=55 e=46 masks=1002011
+Q7 a=55 e=47 masks=992033
+Q7 a=55 e=48 masks=258961
+Q7 a=55 e=49 masks=48346
+Q7 a=55 e=50 masks=6855
+Q7 a=55 e=51 masks=498
+Completed size=55 final=2308704 before orientation=5302718 cpu=114.319

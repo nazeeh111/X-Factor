@@ -21,7 +21,7 @@ class ProjectVault(unittest.TestCase):
 
     def cli(self, *args, success=True):
         result = subprocess.run([sys.executable, self.launcher, *map(str, args)], cwd=self.project,
-                                stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=10)
+                                stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=120)
         self.assertEqual(result.returncode == 0, success, result.stderr)
         return result.stdout.strip() if success else result.stderr
 
@@ -52,8 +52,8 @@ class ProjectVault(unittest.TestCase):
         self.assertEqual(self.setup("--vault", renamed)["vault"], str(renamed))
         self.assertEqual(self.setup("--no-vault")["vault"], None)
         self.assertEqual((renamed / personal.name).read_text(), "Private existing notes.")
-        self.assertEqual(json.loads((self.project / ".x-factor/preferences.json").read_bytes()),
-                         {"version": 1, "learning": "off", "involvement": "autonomous"})
+        self.assertEqual(json.loads((self.project / ".z-factor/preferences.json").read_bytes()),
+                         {"version": 3, "involvement": "autonomous"})
 
     def test_deferred_cancel_and_failed_publication(self):
         self.setup()

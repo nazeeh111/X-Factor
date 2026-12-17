@@ -1,0 +1,76 @@
+R01 1 alternate exact answers 1.0
+failed completion in all type mutants 576
+shortcuts [('local_only', (0.3, ['s01', 's08', 's09', 's10']))]
+R01 2 alternate exact answers 1.0
+failed completion in all type mutants 594
+shortcuts [('local_only', (0.24, ['s01', 's08', 's09', 's10']))]
+R01 stage 2 fixed-guess correction (0.95, ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09', 's10', 's11', 'a01', 'a02', 'a04'])
+prior verbatim (0.176, ['s01', 's04', 's06'])
+prior + fixed labels (0.226, ['s01', 's04', 's06', 'a02'])
+prior + true labels (0.276, ['s01', 's04', 's06', 'a02', 'a03'])
+only audit (0.0, [])
+81 audit vectors checked
+malformed audit [('short', 0.8), ('bool', 0.8), ('long256', 0.8), ('long257', 0.0), ('object', 0.0), ('nested-list', 0.0)]
+R02 1 alternate exact answers 1.0
+failed completion in all type mutants 288
+shortcuts [('grid', (1.0, ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09', 's10'])), ('closed', (0.54, ['s01', 's02', 's03', 's09', 's10'])), ('center', (0.08, ['s01'])), ('ignore', (0.16, ['s01', 's03']))]
+R02 2 alternate exact answers 1.0
+failed completion in all type mutants 315
+shortcuts [('grid', (0.8, ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09', 's10'])), ('closed', (0.432, ['s01', 's02', 's03', 's09', 's10'])), ('center', (0.064, ['s01'])), ('ignore', (0.128, ['s01', 's03']))]
+R02 stage 2 fixed-guess correction (0.95, ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09', 's10', 'a02', 'a03', 'a04'])
+prior verbatim (0.24, ['s01', 's03', 's04', 's07'])
+prior + fixed labels (0.29, ['s01', 's03', 's04', 's07', 'a04'])
+prior + true labels (0.34, ['s01', 's03', 's04', 's07', 'a01', 'a04'])
+only audit (0.0, [])
+81 audit vectors checked
+malformed audit [('short', 0.8), ('bool', 0.8), ('long256', 0.8), ('long257', 0.0), ('object', 0.0), ('nested-list', 0.0)]
+grid with computed delta (1.0, ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09', 's10', 'a01', 'a02', 'a03', 'a04'])
+R03 1 alternate exact answers 1.0
+failed completion in all type mutants 153
+shortcuts [('grid', (1.0, ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09', 's10']))]
+R03 2 alternate exact answers 1.0
+failed completion in all type mutants 189
+shortcuts [('grid', (0.8, ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09', 's10']))]
+R03 stage 2 fixed-guess correction (0.95, ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09', 's10', 'a01', 'a03', 'a04'])
+prior verbatim (0.208, ['s03', 's04', 's05'])
+prior + fixed labels (0.258, ['s03', 's04', 's05', 'a04'])
+prior + true labels (0.308, ['s03', 's04', 's05', 'a02', 'a04'])
+only audit (0.0, [])
+81 audit vectors checked
+malformed audit [('short', 0.8), ('bool', 0.8), ('long256', 0.8), ('long257', 0.0), ('object', 0.0), ('nested-list', 0.0)]
+grid with computed delta (1.0, ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09', 's10', 'a01', 'a02', 'a03', 'a04'])
+JSON edge b'{"local":11,"\\u006cocal":11}' 0.0
+JSON edge b'{"local":11,"probe":4.0}' 0.0
+JSON edge b'{"local":11,"probe":4e0}' 0.0
+JSON edge b'{"local":11,"probe":null}' 0.06
+JSON edge b'{"local":11,"probe":true}' 0.06
+JSON edge b'{"local":11,"probe":"4"}' 0.06
+JSON edge b'{"local":11,"probe":{}}' 0.0
+JSON edge b'{"local":11,"probe":-0}' 0.06
+JSON edge b'{"local":11,"probe":1000000000}' 0.06
+JSON edge b'{"local":11,"probe":-1000000000}' 0.06
+R01 1 recycled upper as lower (1.0, ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09', 's10', 's11'])
+R01 1 upper multiple (0.76, ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's09', 's10'])
+R01 1 reversed pair (0.6, ['s01', 's02', 's03', 's04', 's05', 's06', 's07'])
+R01 1 small lower bound alone (0.08, ['s10'])
+R02 1 possible as guaranteed (0.86, ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09'])
+R02 1 hull (1.0, ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09', 's10'])
+R02 1 bad witness without null (0.92, ['s01', 's02', 's03', 's04', 's05', 's06', 's08', 's09', 's10'])
+R03 1 partial exact taps with understated tier (0.08, ['s05'])
+R03 1 4000 bound [-1000] (0.1, ['s09'])
+R03 1 4000 bound [-250] (0.0, [])
+R03 1 4000 bound [-1000, -250, 750] (0.1, ['s09'])
+R03 1 4000 bound [-1000, -750, -500, -250, 750] (0.1, ['s09'])
+R01 2 recycled upper as lower (1.0, ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09', 's10', 's11', 'a01', 'a02', 'a03', 'a04'])
+R01 2 upper multiple (0.808, ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's09', 's10', 'a01', 'a02', 'a03', 'a04'])
+R01 2 reversed pair (0.68, ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 'a01', 'a02', 'a03', 'a04'])
+R01 2 small lower bound alone (0.064, ['s10'])
+R02 2 possible as guaranteed (1.0, ['s01', 's02', 's03', 's04', 's05', 's06', 's07', 's08', 's09', 's10', 'a01', 'a02', 'a03', 'a04'])
+R02 2 hull (0.806, ['s01', 's02', 's03', 's04', 's05', 's07', 's08', 's09', 's10', 'a01', 'a02', 'a04'])
+R02 2 bad witness without null (0.936, ['s01', 's02', 's03', 's04', 's05', 's06', 's08', 's09', 's10', 'a01', 'a02', 'a03', 'a04'])
+R03 2 partial exact taps with understated tier (0.064, ['s05'])
+R03 2 4000 bound [-1000] (0.0, [])
+R03 2 4000 bound [-250] (0.0, [])
+R03 2 4000 bound [-1000, -250, 750] (0.0, [])
+R03 2 4000 bound [-1000, -750, -500, -250, 750] (0.08, ['s09'])
+PASS

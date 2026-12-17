@@ -1,10 +1,40 @@
 # Research archive
 
-The records below include the original questions, inputs, submitted results and independent checks. To reproduce one result from this checkout, run the exact experimental-design checker with Python 3.10 or later.
+Z Factor was called X Factor during the archived trials. We keep the names, evidence and costs from each version. The records below include the original questions, inputs, submitted results and independent checks. To reproduce one result from this checkout, run the exact experimental-design checker with Python 3.10 or later.
 
 ```sh
 python3 -B -S evaluation/constructive-search/check_ceiling.py
 ```
+
+## Current evidence
+
+| Question | How to check it |
+| --- | --- |
+| What follows from earlier work? | [Replay the six 9-cube scores in a closed run](prior-credit/README.md) against both 255 and 247. [Read the later 244 deduction](frontiers/cube/review/literature-244.md) and [reproduce two searches for the 221 bound](frontiers/cube221/README.md). Recheck the independent [equal-layer calculation](frontiers/equal/review/REVIEW.md) for 220 and [unequal-layer calculation](frontiers/prefix/README.md) for 219. Both depend on earlier finite exclusions. |
+| Can Z Factor detect a changed theorem? | [Eliahou criterion](frontiers/eliahou/README.md) proves an unbounded family in Lean, tries a stronger statement, changes the source and checks the effect on an existing run. An [extension with two integer calculations](frontiers/eliahou/adjacent/README.md) reaches a residue cutoff of 12. [A separate subdivision](frontiers/depth/README.md) covers every residue through depth 24. |
+| Which open problems advanced? | [X-DiscoveryBench investigations](frontiers/README.md) include separate programs for the 9-cube and Ta32, and an independent thermodynamics calculation. |
+| Does sharing less residual information improve image training? | [Five training comparisons and 48 sensitivity panels](into-the-unknown/README.md) separate a single-step guarantee from training loss, held-out reconstruction and CPU cost. |
+| What did the harder open questions show? | [32 further investigations](frontiers/limits/README.md) produced a 30-replacement constraint, a sharp thermal-reversal criterion and a network upper bound. The experimental X Factor build qualified in 5/6, Native and AutoResearch in 6/6. Each field has two blind readings and a later challenge. |
+| What came after those trials? | A [five-level thermal witness](frontiers/thermal-limits/README.md) meets both margins at a ratio excluded for four. Two searches support [an upper bound of 47 nodes](frontiers/network48/README.md) with four ports and three hops, conditional on the graph reductions. Both examples include independent checks and failures. |
+| Did longer investigations yield more progress? | [The first 26 open investigations](frontiers/continuations/README.md) include a 10-minute cutoff and a 30-minute cutoff, blinded technical grading and executable checks. [32 follow-ups](frontiers/followups/README.md) add new questions in three disciplines, two blind assessments and a check against prior mathematics. |
+| Did optimizing a training score help? | [30 trials with five methods](policies/README.md) compare three selection cutoffs against 48 unseen panels. [A separate audit](policies/review/POLICY_AUDIT.md) tests scoring errors, shared shortcuts and ranking instability. |
+| Does a long chain still check? | [The 1,200-claim failure and four paired replays](lineage-cost/README.md) test stack depth, blocked descendants and the cost of unchanged evidence. |
+| Can we find the right prior evidence? | [The first 105 questions](recall/README.md) exercise scope and privacy. [64 further questions](recall/transfer/README.md) reveal a loss against lexical ranking. A [development revision](recall/ranking/README.md) recovered more complete sets at a higher output cost. On [100 new questions](recall/continuity/README.md) it recovered 59 of 75 complete sets but returned unrelated records for every negative query. [Later development](recall/selection/README.md) recovered 14 of those 25 abstentions. On [120 fresh questions](recall/continuation/README.md), the new reader got just 4 exact sets and abstained correctly on 1 of 30 negatives. The [optional browser](recall/browse/README.md) let a reader inspect more alternatives under a measured token limit. |
+| Does the investigator use the evidence correctly? | [96 timed sessions](recall/application/README.md) test 64 new questions in two orders. Five of six conditions got every answer and source set right. The one extra success with ranked access came at higher evidence cost than automatic suggestions. |
+| Does literal search help when similar records compete? | [96 further investigations](recall/interference/README.md) compare identical rankings with and without word search, direct access and three earlier or external readers. [Opening a reference](recall/selection-cost/README.md) tests the cost of validating a selected record. |
+| How much does a checkpoint cost? | [Four writers on 64 archived checkpoints and a long chain](checkpoint-cost/README.md) test size, CPU, memory and interruption behavior. |
+| Does a host need the whole history again? | [Rebuild all 79 prompts from the design comparison](update-cost/README.md) and measure bytes, tokens and CPU. |
+| Can a small change reverse an engineering decision? | [Image residual assignments](into-the-unknown/contacts/README.md) test actual weights, minimum support and the effect of counting reflected frequencies on a capacity decision. |
+| What if two premises change together? | [Three interacting corrections](repair/README.md) track 60 findings across four input versions, with independent calculations, a missing file and an interrupted verifier. |
+| How much belongs in one certificate? | [Three layouts and 54 corrections](granularity/README.md) compare check costs and quantify unrelated results withheld by one wrong value. |
+| Does cheaper verification generalize? | [Three new calculations](repair-transfer/README.md) agreed on 240 values. Grouping by common inputs saved 93 of 174 checks. Single-result rechecks missed the byte target again. |
+| What if we only need one answer today? | [72 rechecks](on-demand/README.md) reduced immediate checks and missed the output target. The reconciliation counts work left for later. |
+| Is selective reuse worth its cost? | [Paired correction replay](retest/README.md) compares selective checks, complete rechecks and a fresh reconstruction. |
+| What survives an interruption? | [X-HarnessBench version 1](replication/README.md) uses new investigators, changed scientific inputs and a separately registered fresh-start condition. |
+| Does the faster registration improve research? | [X-HarnessBench confirmation](confirmation/README.md) reruns all 36 submitted solvers. The second study reached saturation. |
+| Can a published method survive new inputs? | [All six matched workflows](paper-transfer/README.md) transferred six of six results on the original platform and four of six on Linux under exact replay. Native was fastest on average. |
+| What does a ledger entry cost? | [Nine matched triples, twice](record-cost/README.md) compare a direct checker, one-command record and request plus submit. |
+| Can a longer prompt substitute for exact comparison? | [Local inference ablation](decision-cost/README.md) reports 108 decisions, token counts and the first-option failure. A [further 288 choices](recall/transfer/decisions.md) include each option at every position. |
 
 ## Investigations to reproduce
 
@@ -16,7 +46,7 @@ python3 -B -S evaluation/constructive-search/check_ceiling.py
 | Which structure fits the instrument after an orientation correction? | The original and corrected solution sets, unresolved possibilities and a [measurement that distinguishes them](identifiability-audit/README.md#scientific-result). |
 | How far must the Erdős–Straus search go on a finite prime domain? | Generators and an independent checker for the sharp shift of 107 on 179,468 primes in six residue classes below 100 million. [Finite-domain investigation](../examples/erdos-straus/README.md) |
 
-## Study records
+## Comparisons
 
 Each comparison documents its tasks, methods and observed outcomes. Timing, scientific correctness and recovery after an interruption are distinct measurements.
 
@@ -24,6 +54,6 @@ Each comparison documents its tasks, methods and observed outcomes. Timing, scie
 - **Bounds and witnesses.** [Words and packing](discovery-and-transfer/word-and-packing/README.md) · [Constant-weight codes](discovery-and-transfer/constant-weight/README.md) · [No-three-in-line](discovery-and-transfer/grid-75/README.md)
 - **Correction and transfer.** [Changed signoff](amended-investigation/README.md) · [Two corrected models](new-field-trial/README.md) · [Conditional history](conditional-history/README.md) · [Diagnostic retrieval](research-followup/README.md) · [Inverse problems](discovery-and-transfer/inverse-problems/README.md)
 - **Handoffs.** [Interrupted research](discovery-and-transfer/README.md#x-harnessbench) · [Calibration restart](restart-benchmark/README.md) · [Scheduling study](release-field/README.md) · [Matched release study](release-study/README.md)
-- **Using the framework.** [Direct and recorded workflows](native-efficiency/README.md) · [Learning and practice](learning-practice/README.md) · [Runtime measurements](performance/README.md) · [Context-size replay](journeys/observation_size.py)
+- **Using the framework.** [Direct and recorded workflows](native-efficiency/README.md) · [Runtime measurements](performance/README.md) · [Context-size replay](journeys/observation_size.py)
 
 [Evaluation criteria](../docs/research-criteria.md) · [Field investigations](field-research/README.md) · [Earlier studies and measurements](earlier-studies.md)

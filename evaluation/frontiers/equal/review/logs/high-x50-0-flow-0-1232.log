@@ -1,0 +1,11 @@
+i=0 e=50 cases=2 last=0.034776 nodes=1367 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.05481 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=1 e=50 cases=2 last=0.001461 nodes=2816 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.056412 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=2 e=50 cases=2 last=0.001069 nodes=3825 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.057555 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=3 e=50 cases=2 last=0.001763 nodes=14255 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.059386 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=249 e=50 cases=2 last=0.000849 nodes=1104196 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.281335 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=499 e=50 cases=1 last=0.000646 nodes=2267968 leaves=4 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.465947 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=749 e=50 cases=2 last=0.001622 nodes=3305849 leaves=5 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.640185 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=999 e=50 cases=1 last=0.000425 nodes=4000741 leaves=9 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.77905 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Covered [0,1232) of 1232 step=1 count=1232
+nodes=4837418 leaves=76 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.929579 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+{"start": "2026-12-14T12:14:46.386379+00:00", "command": ["./flow", "bands/x50-0.bin", "0", "1232", "1", "high-x50-0-flow-0-1232"], "log": "high-x50-0-flow-0-1232.log", "exit": 0, "cpu": 0.93274, "rss": 30932992, "wall": 2.905, "limit": 90}

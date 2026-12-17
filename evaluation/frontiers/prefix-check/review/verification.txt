@@ -1,0 +1,2 @@
+{"ancestors": 0, "id": "a9a7caa38b934587f04a4bbf8d6f1fea46a129af8324f945e4146a2d6ea34563", "integrity": "verified", "stale": {}}
+stack+ review verify --current   0.29s user 0.16s system 2% cpu 21.617 total

@@ -2,7 +2,7 @@
 import hashlib
 import os
 import stat
-import unicodedata
+import re
 
 from integrations.observations import PAGE_CHARS, positive_int
 
@@ -13,6 +13,8 @@ INLINE_BYTES = 8 * 1024
 INLINE_TOTAL = 16 * 1024
 PREVIEW_CHARS = 256
 MAX_NOTES = 16
+# Unicode category Cc, except tab, carriage return and newline.
+CONTROL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]")
 
 
 def from_file(path):
@@ -32,7 +34,7 @@ def validate(text):
     raw = text.encode("utf-8")
     if len(raw) > NOTE_BYTES:
         raise ValueError("One context note can contain at most 256 KiB of UTF-8 text.")
-    if not text.strip() or any(unicodedata.category(c) == "Cc" and c not in "\r\n\t" for c in text):
+    if not text or text.isspace() or CONTROL.search(text):
         raise ValueError("Supply nonempty context as readable UTF-8 text.")
     return raw
 

@@ -1,0 +1,14 @@
+Q6 max odd degree=0 cumulative even nodes=10862
+Q6 max odd degree=1 cumulative even nodes=939029
+Q6 max odd degree=2 cumulative even nodes=33461116
+Q6 size=28 rooted=7448146 orbits=22165 maxe=26
+Q6 size=29 rooted=468197 orbits=1939 maxe=24
+Q6 size=30 rooted=36600 orbits=198 maxe=24
+Q6 size=31 rooted=1328 orbits=18 maxe=24
+Q6 size=32 rooted=79 orbits=6 maxe=24
+Q6 compared n=28 members=21436 dense=9615
+Q6 compared n=29 members=1939 dense=1228
+Q6 compared n=30 members=198 dense=132
+Q6 compared n=31 members=18 dense=11
+Q6 compared n=32 members=6 dense=3
+{"start": "2026-12-14T11:13:04.563265+00:00", "command": ["./parity_check"], "log": "parity.log", "exit": 0, "cpu": 26.53002, "rss": 2850816, "wall": 90.688, "limit": 110}

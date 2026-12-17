@@ -1,0 +1,1 @@
+{"start": "2026-12-14T07:09:15.180209+00:00", "command": ["c++", "-O3", "-std=c++17", "-Wall", "-Wextra", "-I../candidate4", "../candidate4/more/blocks.cpp", "-o", "rows"], "exit": 0, "log": "rows-build.log", "cpu": 5.61095, "rss": 116637696, "wall": 60.313}

@@ -1,0 +1,31 @@
+{
+  "body": "Size 56 input m56-50.bin records=2273 from=480 to=640 stride=1\nSeen 480 slack=2 last=0.625437 nodes=984778 leaves=0 passed=0 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=-1 top=-1 cpu=0.64861 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 481 slack=2 last=0.108328 nodes=1941830 leaves=0 passed=0 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=-1 top=-1 cpu=0.757031 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 482 slack=1 last=0.174045 nodes=4005019 leaves=0 passed=0 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=-1 top=-1 cpu=0.931178 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 550 slack=3 last=0.530834 nodes=53272850 leaves=395 passed=0 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=-1 top=-1 cpu=8.10479 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 598 slack=3 last=0.609121 nodes=129479428 leaves=55673 passed=2216 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=101 top=101 cpu=15.9856 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 617 slack=3 last=0.686276 nodes=149375013 leaves=65993 passed=2220 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=101 top=101 cpu=18.7392 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 618 slack=3 last=0.794446 nodes=149375013 leaves=65993 passed=2220 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=101 top=101 cpu=19.5339 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 634 slack=3 last=0.754857 nodes=170921907 leaves=73233 passed=2220 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=101 top=101 cpu=22.2392 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nRows=149 empty=0 direct=11 maxloss=2\nnodes=175503541 leaves=75141 passed=2220 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=101 top=101 cpu=22.7345 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\na=56 index=640 layers=11 widths=143 visits=1538 stored=1502 pairs=15584 joins=14353 residual=14191 branches=43613404 degreeOK=12190373 fills=19108 attempts=51458 complete=8722174 graphs=81 cpu=22.7346\nClosed m56-50.bin [480,640) of 2273 stride=1 cumulative=160 candidates=8507746 direct=56 best=109 remaining=0\n",
+  "job": {
+    "file": "m56-50.bin",
+    "name": "run-fastrow-m56-50-480-640",
+    "order": 56,
+    "solver": "fastrow",
+    "start": 480,
+    "stop": 640
+  },
+  "proof_id": "6ffb250c54a29986af01eb8003880d6f23d47226e4e1e0843e10f54606a30d0f",
+  "receipt": {
+    "cmd": [
+      "./fastrow",
+      "56",
+      "m56-50.bin",
+      "480",
+      "640",
+      "1"
+    ],
+    "cpu": 22.74234,
+    "cwd": "src",
+    "exit": 0,
+    "maxCPU": 175,
+    "name": "run-fastrow-m56-50-480-640",
+    "rss": 79904768,
+    "sha256": "5a258dda7f9a7f442b5d7f0e1a8d9bbc8d638dbe37157caa0dc65bc89afb6e7b",
+    "start": "2026-12-14T22:25:34.483546+00:00",
+    "wall": 89.281535
+  }
+}

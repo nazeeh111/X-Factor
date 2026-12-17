@@ -1,0 +1,217 @@
+{
+  "examples": {
+    "Q07": {
+      "assumption": "Whole pulses",
+      "extra_lengths": [
+        "13/2"
+      ],
+      "possible": [
+        "500",
+        "501"
+      ]
+    },
+    "Q09": {
+      "assumption": "At specified click, earlier visits allowed",
+      "by_deadline": [
+        "2494",
+        "2668"
+      ]
+    },
+    "Q11": {
+      "assumption": "Whole pulses",
+      "extra_lengths": [
+        "15/2",
+        "17/2"
+      ],
+      "possible": [
+        "1249",
+        "1251"
+      ]
+    },
+    "Q19": {
+      "assumption": "Passage denotes an entire folio realization",
+      "if_excerpt": "No mapping from complete paths to excerpts is supplied."
+    },
+    "Q21": {
+      "assumption": "Whole pulses",
+      "extra_lengths": [
+        "15/2",
+        "17/2"
+      ],
+      "possible": [
+        "3075",
+        "3077"
+      ]
+    },
+    "Q40": {
+      "assumption": "Fill exactly",
+      "at_most": [
+        "70",
+        "71"
+      ]
+    },
+    "Q46": {
+      "assumption": "Whole pulses",
+      "extra_lengths": [
+        "13/2"
+      ],
+      "possible": [
+        "288",
+        "289"
+      ]
+    },
+    "Q59": {
+      "assumption": "All events at tick boundaries",
+      "possible": [
+        "51/40",
+        "5/4"
+      ]
+    }
+  },
+  "original_question_ids": {
+    "Q07": "pxx0b2st81hqa4",
+    "Q09": "szctuqgdid6sku",
+    "Q11": "zwol536c5ms9cm",
+    "Q19": "rmk4v9d9eu0yd1",
+    "Q21": "w11bg4s26n0u8e",
+    "Q40": "epzm4j3nz29cou",
+    "Q46": "i73xbylex8pql0",
+    "Q59": "f7ixv4fvs6vdyu"
+  },
+  "status": "Post-key stress tests only. Preserve both committed keys.",
+  "variants": {
+    "all_stresses": {
+      "all_null": 24,
+      "conventional_answers_if_delivered": 56,
+      "largest_possible_paired_delta_change_per_128": 32,
+      "replace_for_this_sensitivity_only": {
+        "Q07": {
+          "answer": null,
+          "targets": []
+        },
+        "Q09": {
+          "answer": null,
+          "targets": []
+        },
+        "Q11": {
+          "answer": null,
+          "targets": []
+        },
+        "Q19": {
+          "answer": null,
+          "targets": []
+        },
+        "Q21": {
+          "answer": null,
+          "targets": []
+        },
+        "Q40": {
+          "answer": null,
+          "targets": []
+        },
+        "Q46": {
+          "answer": null,
+          "targets": []
+        },
+        "Q59": {
+          "answer": null,
+          "targets": []
+        }
+      }
+    },
+    "capacity": {
+      "all_null": 17,
+      "conventional_answers_if_delivered": 63,
+      "largest_possible_paired_delta_change_per_128": 4,
+      "replace_for_this_sensitivity_only": {
+        "Q40": {
+          "answer": null,
+          "targets": []
+        }
+      }
+    },
+    "deadline": {
+      "all_null": 17,
+      "conventional_answers_if_delivered": 63,
+      "largest_possible_paired_delta_change_per_128": 4,
+      "replace_for_this_sensitivity_only": {
+        "Q09": {
+          "answer": null,
+          "targets": []
+        }
+      }
+    },
+    "half_pulses": {
+      "all_null": 20,
+      "conventional_answers_if_delivered": 60,
+      "largest_possible_paired_delta_change_per_128": 16,
+      "replace_for_this_sensitivity_only": {
+        "Q07": {
+          "answer": null,
+          "targets": []
+        },
+        "Q11": {
+          "answer": null,
+          "targets": []
+        },
+        "Q21": {
+          "answer": null,
+          "targets": []
+        },
+        "Q46": {
+          "answer": null,
+          "targets": []
+        }
+      }
+    },
+    "off_grid": {
+      "all_null": 17,
+      "conventional_answers_if_delivered": 63,
+      "largest_possible_paired_delta_change_per_128": 4,
+      "replace_for_this_sensitivity_only": {
+        "Q59": {
+          "answer": null,
+          "targets": []
+        }
+      }
+    },
+    "passage": {
+      "all_null": 17,
+      "conventional_answers_if_delivered": 63,
+      "largest_possible_paired_delta_change_per_128": 4,
+      "replace_for_this_sensitivity_only": {
+        "Q19": {
+          "answer": null,
+          "targets": []
+        }
+      }
+    },
+    "time_units": {
+      "all_null": 21,
+      "conventional_answers_if_delivered": 59,
+      "largest_possible_paired_delta_change_per_128": 20,
+      "replace_for_this_sensitivity_only": {
+        "Q07": {
+          "answer": null,
+          "targets": []
+        },
+        "Q11": {
+          "answer": null,
+          "targets": []
+        },
+        "Q21": {
+          "answer": null,
+          "targets": []
+        },
+        "Q46": {
+          "answer": null,
+          "targets": []
+        },
+        "Q59": {
+          "answer": null,
+          "targets": []
+        }
+      }
+    }
+  }
+}

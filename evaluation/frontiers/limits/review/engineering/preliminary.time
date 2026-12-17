@@ -1,0 +1,4 @@
+Static-only preliminary filter exhausted the 25 CPU-second cap before finishing k=5 (SIGXCPU). Personal traceback paths omitted.
+real 727.94
+user 25.39
+sys 1.36

@@ -1,0 +1,530 @@
+{
+  "Q01": {
+    "answer": null,
+    "targets": [],
+    "reason": "The total, moments and parity sums leave the count at exactly two free.",
+    "ambiguity": "Counts at j = 0 through 5 can be (27,22,3,2,18,16) or (28,21,1,4,19,15), zero elsewhere. Both fit, giving 3/88 or 1/88."
+  },
+  "Q02": {
+    "answer": "45/2",
+    "targets": [
+      "R68"
+    ],
+    "reason": "Reversal preserves the 36-tick span. Each tick takes 5/8 millisecond.",
+    "ambiguity": null
+  },
+  "Q03": {
+    "answer": "56",
+    "targets": [
+      "R22"
+    ],
+    "reason": "Each of the seven eligible readings has eight positions for the cue.",
+    "ambiguity": null
+  },
+  "Q04": {
+    "answer": "6284",
+    "targets": [
+      "R19",
+      "R50",
+      "R77"
+    ],
+    "reason": "Of 71 times 89 ordered pairs, the equal-mark pairs correspond to returns on both turns. Their periods divide gcd(6,9) = 3, so subtract 35.",
+    "ambiguity": null
+  },
+  "Q05": {
+    "answer": null,
+    "targets": [],
+    "reason": "Both orders of 8 and 10 are possible as well as 9 and 9. The ten-pulse count is unverified, and spellings in one cell do not determine it.",
+    "ambiguity": "If the ten-pulse count is n, the requested count is 14n + 256."
+  },
+  "Q06": {
+    "answer": "51",
+    "targets": [
+      "R37"
+    ],
+    "reason": "The 17 waiting job-ticks each earn three points.",
+    "ambiguity": null
+  },
+  "Q07": {
+    "answer": "500",
+    "targets": [
+      "R51",
+      "R75"
+    ],
+    "reason": "Only lengths 6 and 7 fit. Their 10 and 25 choices can occur in either order.",
+    "ambiguity": null
+  },
+  "Q08": {
+    "answer": "53/11",
+    "targets": [
+      "R47",
+      "R59",
+      "R79"
+    ],
+    "reason": "Sum 21 waiting and 32 service job-ticks, then divide by 11 completed jobs.",
+    "ambiguity": null
+  },
+  "Q09": {
+    "answer": "1392",
+    "targets": [
+      "R45",
+      "R71"
+    ],
+    "reason": "All 29 weft returns after two turns can pair with all 48 inward-heel returns after five.",
+    "ambiguity": null
+  },
+  "Q10": {
+    "answer": null,
+    "targets": [],
+    "reason": "The nine-pulse census covers the folio. No notebook census or equivalence between the copies is supplied.",
+    "ambiguity": null
+  },
+  "Q11": {
+    "answer": "1249",
+    "targets": [
+      "R01",
+      "R20",
+      "R66"
+    ],
+    "reason": "The 7 and 9 lengths in either order contribute 2 × 18 × 20, and two independent eights contribute 23².",
+    "ambiguity": null
+  },
+  "Q12": {
+    "answer": null,
+    "targets": [],
+    "reason": "The even weight failed verification. The remaining moments leave it undetermined even if the measured count at eight applies.",
+    "ambiguity": "Counts at j = 0 through 8 of (92,119,68,15,4,5,1,2,1) or (76,151,28,39,3,1,2,2,1), zero elsewhere, fit the sums but give even weights 748 or 620."
+  },
+  "Q13": {
+    "answer": "6422",
+    "targets": [
+      "R44"
+    ],
+    "reason": "A state with j guests produces j marked copies of the same weight, exactly the first weighted sum.",
+    "ambiguity": null
+  },
+  "Q14": {
+    "answer": null,
+    "targets": [],
+    "reason": "The 17 waiting job-ticks are known, but the failed census leaves the number of positive waits open.",
+    "ambiguity": "Take service lengths 5, five 3s and seven 2s, with six idle ticks before the last job. Positive waits beginning at job two can be (4,4,4,4,1) or (4,4,4,3,1,1), zero elsewhere."
+  },
+  "Q15": {
+    "answer": "8",
+    "targets": [
+      "R48"
+    ],
+    "reason": "The adjoining turn was the tenth. Its observation and forecast differ by |78 − 70| marks.",
+    "ambiguity": null
+  },
+  "Q16": {
+    "answer": null,
+    "targets": [],
+    "reason": "The folio has 46 ten-pulse readings. The eleven-pulse total is unverified, and the spot check only counts spellings in one cell.",
+    "ambiguity": "If there are n eleven-pulse readings, the probability is n/(46 + n)."
+  },
+  "Q17": {
+    "answer": "5/4",
+    "targets": [
+      "R21"
+    ],
+    "reason": "The spot check measured five service ticks against four forecast, so the ratio is 5/4.",
+    "ambiguity": null
+  },
+  "Q18": {
+    "answer": "53",
+    "targets": [
+      "R19",
+      "R45",
+      "R46"
+    ],
+    "reason": "Add 29 and 35 and subtract the 11 fixed marks. Only period one divides both 2 and 3.",
+    "ambiguity": null
+  },
+  "Q19": {
+    "answer": "59",
+    "targets": [
+      "R26"
+    ],
+    "reason": "The repeated passage lasts (21 − 3)/2 = 9 pulses. Its 59 realizations each determine both passes.",
+    "ambiguity": null
+  },
+  "Q20": {
+    "answer": "30944/7225",
+    "targets": [
+      "R09",
+      "R23",
+      "R70"
+    ],
+    "reason": "The population variance is the second moment minus the squared mean, 981/85 − (229/85)².",
+    "ambiguity": null
+  },
+  "Q21": {
+    "answer": "3075",
+    "targets": [
+      "R04",
+      "R12",
+      "R75"
+    ],
+    "reason": "Lengths 7 and 9 in either order contribute 2 × 25 × 37. Two independent eights add 35².",
+    "ambiguity": null
+  },
+  "Q22": {
+    "answer": "17/13",
+    "targets": [
+      "R37",
+      "R38"
+    ],
+    "reason": "Divide the 17 pre-service job-ticks by all 13 completed jobs, including immediate starts.",
+    "ambiguity": null
+  },
+  "Q23": {
+    "answer": "27/22",
+    "targets": [
+      "R24",
+      "R35",
+      "R36"
+    ],
+    "reason": "Subtract the even contribution of 78 from the total guest sum of 186 and divide by all 88 states.",
+    "ambiguity": null
+  },
+  "Q24": {
+    "answer": null,
+    "targets": [],
+    "reason": "With at least ten pulses per reading, the successive lengths must be 10 and 11 in either order. The square text has no supplied eleven-pulse count.",
+    "ambiguity": null
+  },
+  "Q25": {
+    "answer": "153",
+    "targets": [
+      "R66"
+    ],
+    "reason": "Choose two distinct readings from 18. Unlabelled stands give 18 × 17 / 2 selections.",
+    "ambiguity": null
+  },
+  "Q26": {
+    "answer": "8/31",
+    "targets": [
+      "R15",
+      "R57",
+      "R64"
+    ],
+    "reason": "Exactly 61 − 37 marks have least period eight, since all proper divisors of eight divide four. All these marks return among the 93 on turn sixteen.",
+    "ambiguity": null
+  },
+  "Q27": {
+    "answer": "14/5",
+    "targets": [
+      "R25",
+      "R72"
+    ],
+    "reason": "The single press serves one job at a time, so the mean service duration is 28 busy ticks divided by 10 jobs.",
+    "ambiguity": null
+  },
+  "Q28": {
+    "answer": "38",
+    "targets": [
+      "R05",
+      "R52",
+      "R54"
+    ],
+    "reason": "Periods dividing both 2 and 3 are exactly period one. Subtract the seven fixed marks once from 23 + 22.",
+    "ambiguity": null
+  },
+  "Q29": {
+    "answer": "106056",
+    "targets": [
+      "R44",
+      "R63",
+      "R80"
+    ],
+    "reason": "Each weight doubles and (j + 1)² = j² + 2j + 1, giving 2 × (38662 + 2 × 6422 + 1522).",
+    "ambiguity": null
+  },
+  "Q30": {
+    "answer": "5/38",
+    "targets": [
+      "R31",
+      "R69"
+    ],
+    "reason": "Of 38 ticks, 33 were busy. The idle fraction is (38 − 33)/38.",
+    "ambiguity": null
+  },
+  "Q31": {
+    "answer": "198",
+    "targets": [
+      "R32",
+      "R60"
+    ],
+    "reason": "Each of nine folio openings permits any of 22 Dapple continuations with marginal ties retained.",
+    "ambiguity": null
+  },
+  "Q32": {
+    "answer": "13/8",
+    "targets": [
+      "R36",
+      "R62"
+    ],
+    "reason": "Use the even-only guest sum of 78 and normalize by the even weight of 48.",
+    "ambiguity": null
+  },
+  "Q33": {
+    "answer": "59/92",
+    "targets": [
+      "R11",
+      "R26"
+    ],
+    "reason": "Of 33 + 59 eligible readings, 59 have nine pulses.",
+    "ambiguity": null
+  },
+  "Q34": {
+    "answer": "25488734/4149369",
+    "targets": [
+      "R07",
+      "R55",
+      "R61"
+    ],
+    "reason": "Normalize the first and second moments by total weight. The variance is 59834/2037 − (9818/2037)².",
+    "ambiguity": null
+  },
+  "Q35": {
+    "answer": "5",
+    "targets": [
+      "R18"
+    ],
+    "reason": "Identical timestamps mean immediate service. The latched card log records five such starts.",
+    "ambiguity": null
+  },
+  "Q36": {
+    "answer": "68",
+    "targets": [
+      "R67"
+    ],
+    "reason": "A permutation and its inverse have the same fixed marks. The forward sixth power fixes 68.",
+    "ambiguity": null
+  },
+  "Q37": {
+    "answer": null,
+    "targets": [],
+    "reason": "The even-only guest sum is unverified. The overall moments, parity counts and measurement at seven still permit different displays.",
+    "ambiguity": "Counts at j = 0 through 7 of (18,15,5,13,14,14,3,3) or (19,13,5,15,13,14,3,3), zero elsewhere, give even sums of 84 or 80."
+  },
+  "Q38": {
+    "answer": null,
+    "targets": [],
+    "reason": "The check was on turn thirteen. Neither it nor the observed powers of two detects cycles of length three, six or twelve.",
+    "ambiguity": "A cycle of length 23 or two cycles of lengths 11 and 12 leave all measured counts unchanged but differ by twelve returns on turn twelve."
+  },
+  "Q39": {
+    "answer": "47/12",
+    "targets": [
+      "R06",
+      "R10",
+      "R31"
+    ],
+    "reason": "The 12 jobs spend 33 ticks in service and 14 waiting in total. Average their combined time.",
+    "ambiguity": null
+  },
+  "Q40": {
+    "answer": "35",
+    "targets": [
+      "R12"
+    ],
+    "reason": "Reversal preserves duration. The source lasts (17 − 1)/2 = 8 pulses, giving 35 readings.",
+    "ambiguity": null
+  },
+  "Q41": {
+    "answer": null,
+    "targets": [],
+    "reason": "Only the pinned permutation was measured. No relation supplies the loose version's fourth-turn count.",
+    "ambiguity": null
+  },
+  "Q42": {
+    "answer": "9818/2037",
+    "targets": [
+      "R55",
+      "R61"
+    ],
+    "reason": "Normalize the first weighted sum 9818 by the total weight 2037.",
+    "ambiguity": null
+  },
+  "Q43": {
+    "answer": "5",
+    "targets": [
+      "R15",
+      "R49"
+    ],
+    "reason": "The 37 returns at four include all 17 at two. The remaining 20 marks belong to four-cycles, four marks per cycle.",
+    "ambiguity": null
+  },
+  "Q44": {
+    "answer": "71",
+    "targets": [
+      "R77"
+    ],
+    "reason": "The inverse sixth power fixes precisely the same 71 marks as the forward sixth power.",
+    "ambiguity": null
+  },
+  "Q45": {
+    "answer": "229/85",
+    "targets": [
+      "R09",
+      "R70"
+    ],
+    "reason": "The mean is the first guest sum 229 divided by total weight 85.",
+    "ambiguity": null
+  },
+  "Q46": {
+    "answer": "288",
+    "targets": [
+      "R65",
+      "R66"
+    ],
+    "reason": "Only lengths 6 and 7 fit. There are 8 × 18 choices for each of the two orders.",
+    "ambiguity": null
+  },
+  "Q47": {
+    "answer": "442/45",
+    "targets": [
+      "R03",
+      "R22",
+      "R32"
+    ],
+    "reason": "Weight durations 8, 9 and 11 by their counts 7, 16 and 22. Divide 442 pulses by 45 readings.",
+    "ambiguity": null
+  },
+  "Q48": {
+    "answer": "7656",
+    "targets": [
+      "R24"
+    ],
+    "reason": "Unit weight makes 88 configurations. There are 88 first choices and 87 different second choices.",
+    "ambiguity": null
+  },
+  "Q49": {
+    "answer": null,
+    "targets": [],
+    "reason": "Six jobs waited a total of 14 ticks. This does not specify how their waiting intervals overlap.",
+    "ambiguity": "Take nine 3-tick jobs followed by three 2-tick jobs and put five idle ticks before the last. Waits for jobs 2 through 7 of (2,2,2,2,3,3) or (2,4,2,2,2,2), zero elsewhere, give peaks one or two."
+  },
+  "Q50": {
+    "answer": null,
+    "targets": [],
+    "reason": "The waiting total failed verification. Knowing that five jobs waited and how long the press ran leaves their release times free.",
+    "ambiguity": "With eight 3-tick jobs then two 2-tick jobs, put three idle ticks before the last. Let jobs 2 through 6 each wait one or two ticks and all others start at release. Totals of five or ten both fit."
+  },
+  "Q51": {
+    "answer": "11/34",
+    "targets": [
+      "R05",
+      "R67"
+    ],
+    "reason": "Every period dividing three divides six. All 22 third-click returns belong to the 68 sixth-click returns.",
+    "ambiguity": null
+  },
+  "Q52": {
+    "answer": "6",
+    "targets": [
+      "R19",
+      "R50"
+    ],
+    "reason": "All proper divisors of nine divide three. The 89 − 35 marks of period nine give nine marks per orbit.",
+    "ambiguity": null
+  },
+  "Q53": {
+    "answer": null,
+    "targets": [],
+    "reason": "The busy time on card stock does not supply a busy time for the proof-sheet log.",
+    "ambiguity": null
+  },
+  "Q54": {
+    "answer": "4074",
+    "targets": [
+      "R55"
+    ],
+    "reason": "Increasing the exponent by one doubles the weight of each state and hence the total of 2037.",
+    "ambiguity": null
+  },
+  "Q55": {
+    "answer": "1357",
+    "targets": [
+      "R14",
+      "R26",
+      "R76"
+    ],
+    "reason": "Each of 59 openings admits 12 square continuations with a fixed rest or 11 Dapple continuations. The sources count separately.",
+    "ambiguity": null
+  },
+  "Q56": {
+    "answer": "7/3",
+    "targets": [
+      "R06",
+      "R10",
+      "R73"
+    ],
+    "reason": "Discarding six immediate starts from 12 jobs leaves six jobs sharing all 14 waiting ticks.",
+    "ambiguity": null
+  },
+  "Q57": {
+    "answer": "4371",
+    "targets": [
+      "R28"
+    ],
+    "reason": "The 94 returns give 94 × 93 / 2 unordered pairs of distinct marks.",
+    "ambiguity": null
+  },
+  "Q58": {
+    "answer": null,
+    "targets": [],
+    "reason": "Of the 94 tenth-turn returns, removing the 48 fifth-turn returns leaves both periods two and ten. The exact period-two count is undetermined.",
+    "ambiguity": "At periods (1,2,4,5,6,8,10), mark counts (3,16,20,45,30,32,30) and (13,6,20,35,30,32,40), zero elsewhere, fit all turns and yield 30 or 40 first returns."
+  },
+  "Q59": {
+    "answer": "51/40",
+    "targets": [
+      "R16",
+      "R37",
+      "R58"
+    ],
+    "reason": "Every released, unfinished job contributes on its waiting and service ticks. Divide 17 + 34 job-ticks by the 40-tick span.",
+    "ambiguity": null
+  },
+  "Q60": {
+    "answer": "1/9",
+    "targets": [
+      "R68",
+      "R79"
+    ],
+    "reason": "The press was idle for 36 − 32 ticks out of 36.",
+    "ambiguity": null
+  },
+  "Q61": {
+    "answer": "16120",
+    "targets": [
+      "R44",
+      "R80"
+    ],
+    "reason": "A configuration contributes j(j − 1)/2 pairs at full weight. Sum to obtain (38662 − 6422)/2.",
+    "ambiguity": null
+  },
+  "Q62": {
+    "answer": "40",
+    "targets": [
+      "R43"
+    ],
+    "reason": "Adding one guest flips parity while preserving each unit weight. The original even weight of 40 becomes the odd weight.",
+    "ambiguity": null
+  },
+  "Q63": {
+    "answer": null,
+    "targets": [],
+    "reason": "The Fawn sums concern glazed states at activity two. The bare surface can change the admitted states, and no bare census is given.",
+    "ambiguity": null
+  },
+  "Q64": {
+    "answer": null,
+    "targets": [],
+    "reason": "The ninth-turn count is open. A tenth-turn observation cannot determine the number of marks on nine-cycles.",
+    "ambiguity": "A cycle of length 20 or two cycles of lengths 9 and 11 leave every measured count unchanged but differ by nine marks of period nine."
+  }
+}

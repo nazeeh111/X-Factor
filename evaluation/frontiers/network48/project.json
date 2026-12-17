@@ -1,0 +1,24 @@
+{
+  "verifier": [
+    "python3",
+    "-IBS",
+    "check.py"
+  ],
+  "memory": false,
+  "knowledge": "isolated",
+  "timeout": 300,
+  "evidence_files": [
+    "check.py",
+    "objective.txt",
+    "adversary/check.py",
+    "adversary/REVIEW.md"
+  ],
+  "evidence_groups": {
+    "square": [
+      "square.md"
+    ],
+    "pentagon": [
+      "pent.md"
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "files": [
+    {
+      "path": ".validation/confirm-review.md",
+      "roles": [
+        "requirements"
+      ],
+      "sha256": "23448e5e502016eb6b54195a869b0b74764d986cd55c098c34fa89f4571694c8"
+    },
+    {
+      "path": "evaluation/recall/confirm-holdout.sha256",
+      "roles": [
+        "evidence"
+      ],
+      "sha256": "5c29a23a232f364d0b6b2a9096ab02be098ad219946bc26f244e8c57527fa250"
+    },
+    {
+      "path": "evaluation/recall/confirmation-protocol.md",
+      "roles": [
+        "requirements"
+      ],
+      "sha256": "29f34d54a87fffd5655fe13738b7f44cd1fff61f4e0275c1793c289264d4fb2a"
+    },
+    {
+      "path": "evaluation/recall/confirmation.md",
+      "roles": [
+        "requirements"
+      ],
+      "sha256": "bfdfb6f26d396a7b385fed0689ecb482ec79b115d6feaa55a996db859bf2f75a"
+    },
+    {
+      "path": "evaluation/recall/confirmation/README.md",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "97254c8a7bdf7a04b78fe9e890e89077ab85c9c1655a04492f1ac0be2431ef67"
+    },
+    {
+      "path": "evaluation/recall/confirmation/SHA256SUMS",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "819461db11d9be3a6aec70ef9f5e10f42757b7a981054352d6714e8273a53fd7"
+    },
+    {
+      "path": "evaluation/recall/confirmation/catalogue.json",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "cc6be1d2e9b4b801066c49f06549c0f7d1af4f7da23518ad02d67471f54b28ac"
+    },
+    {
+      "path": "evaluation/recall/confirmation/controls.py",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "166fa8bd72adcc41f797e5cdbb01e53a6e592664c9dfab8e9d756f61734726de"
+    },
+    {
+      "path": "evaluation/recall/confirmation/oracle.py",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "947ffaa8dbde5902da6b8df9d13ef741f8f1082cdac5375fd18cddbaa8bb35b0"
+    }
+  ],
+  "format": "stackplus-review-v1",
+  "parent": null
+}

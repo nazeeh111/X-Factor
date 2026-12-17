@@ -1,0 +1,31 @@
+{
+  "body": "Size 59 input q7-59.bin records=16315 from=0 to=16315 stride=1\na=59 index=1 layers=0 widths=0 visits=0 stored=0 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.017681\nseen=1 candidates=0 checked=0 best=-1 last=0.001373\na=59 index=2 layers=0 widths=0 visits=0 stored=0 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.018474\nseen=2 candidates=0 checked=0 best=-1 last=0.000747\na=59 index=3 layers=1 widths=3 visits=346 stored=54 pairs=272 joins=238 residual=238 branches=628 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.018908\nseen=3 candidates=0 checked=0 best=-1 last=0.000391\na=59 index=10000 layers=5514 widths=8466 visits=2007586 stored=278249 pairs=1714735 joins=172189 residual=21307 branches=99124 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.476911\nseen=10000 candidates=0 checked=0 best=-1 last=5e-06\na=59 index=16315 layers=8558 widths=13330 visits=3643434 stored=510128 pairs=2863892 joins=302048 residual=26947 branches=106923 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.703034\nClosed q7-59.bin [0,16315) of 16315 stride=1 cumulative=16315 candidates=0 direct=0 best=-1 remaining=0\n",
+  "job": {
+    "file": "q7-59.bin",
+    "name": "run-direct1-q7-59-0-16315",
+    "order": 59,
+    "solver": "direct1",
+    "start": 0,
+    "stop": 16315
+  },
+  "proof_id": "6ffb250c54a29986af01eb8003880d6f23d47226e4e1e0843e10f54606a30d0f",
+  "receipt": {
+    "cmd": [
+      "./direct1",
+      "59",
+      "q7-59.bin",
+      "0",
+      "16315",
+      "1"
+    ],
+    "cpu": 0.704584,
+    "cwd": "src",
+    "exit": 0,
+    "maxCPU": 180,
+    "name": "run-direct1-q7-59-0-16315",
+    "rss": 25444352,
+    "sha256": "d6be4530b3c568a58b7f07f7a0f70ae82b6c40bfdc45e4a9c9ee72c38f1c575d",
+    "start": "2026-12-14T21:36:19.689303+00:00",
+    "wall": 3.13764
+  }
+}

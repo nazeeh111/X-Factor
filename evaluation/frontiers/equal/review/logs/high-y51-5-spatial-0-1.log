@@ -1,0 +1,7 @@
+size 56 input bands/y51-5.bin records=1 from=0 to=1 stride=1
+Priority threshold=48 E=0..55
+a=56 index=1 layers=1 widths=10 visits=48 stored=48 pairs=426 joins=417 residual=417 branches=487111 degreeOK=8108 fills=0 attempts=0 complete=7796 graphs=0 cpu=0.075543
+seen=1 candidates=7796 checked=0 best=105 last=0.059879
+a=56 index=1 layers=1 widths=10 visits=48 stored=48 pairs=426 joins=417 residual=417 branches=487111 degreeOK=8108 fills=0 attempts=0 complete=7796 graphs=0 cpu=0.075656
+Closed bands/y51-5.bin [0,1) of 1 stride=1 cumulative=1 candidates=7796 direct=0 best=105
+{"start": "2026-12-14T12:44:35.268578+00:00", "command": ["./spatial", "56", "bands/y51-5.bin", "48", "0", "1", "1"], "log": "high-y51-5-spatial-0-1.log", "exit": 0, "cpu": 0.07636, "rss": 7716864, "wall": 0.132, "limit": 145}

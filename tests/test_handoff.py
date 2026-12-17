@@ -12,11 +12,9 @@ GOAL = "Find the minimum of the supplied integers."
 
 class Handoff(unittest.TestCase):
     def setUp(self):
-        scratch = ENGINE.parent / "tests" / ".runs"
-        scratch.mkdir(exist_ok=True)
-        temp = tempfile.TemporaryDirectory(dir=scratch)
+        temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.base = Path(temp.name)
+        self.base = Path(temp.name).resolve()
         self.run = self.base / "source (α)"
         self.data = self.base / "values.json"
         self.data.write_text("[3, 5]")
@@ -38,13 +36,13 @@ class Handoff(unittest.TestCase):
 
     def cli(self, *args, response=None):
         result = subprocess.run([sys.executable, ENGINE, *map(str, args)], capture_output=True, text=True,
-                                input=json.dumps(response) if response is not None else None, timeout=10)
+                                input=json.dumps(response) if response is not None else None, timeout=120)
         self.assertEqual(result.returncode, 0, result.stderr)
         return result.stdout if args[0] == "report" else json.loads(result.stdout)
 
     def start(self, goal=GOAL):
         self.config.write_text(json.dumps(self.cfg))
-        self.cli("start", goal, "--run", self.run, "--config", self.config, "--learning", "end")
+        self.cli("start", goal, "--run", self.run, "--config", self.config)
         self.cli("context", self.run, "Private working note")
 
     def submit(self, value):

@@ -1,0 +1,1 @@
+{"start": "2026-12-14T13:08:55.109032+00:00", "command": ["c++", "-O3", "-std=c++17", "-I../candidate4", "-I../candidate4/more", "-I../frontier", "-I../frontier/more", "src/relabel.cpp", "-o", "images"], "log": "imagesbuild.log", "exit": 0, "cpu": 4.98609, "rss": 139378688, "wall": 17.013, "limit": 20}

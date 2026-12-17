@@ -1,0 +1,2 @@
+Table, endpoint gaps, all three strict margins and grade records verified for 20 labels.
+CPU 0.061997 elapsed after imports 0.003128040989395231

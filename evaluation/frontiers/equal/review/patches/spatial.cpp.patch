@@ -1,0 +1,16 @@
+--- rank.cpp
++++ spatial.cpp
+@@ -4,5 +4,5 @@
+ #define COMPARE_ONLY
+ #include "parity.cpp"
+-#include "more/ranked.hpp"
++#include "more/spatial.hpp"
+ #include "more/extension.hpp"
+ #include "more/bit_extension.hpp"
+@@ -76,5 +76,5 @@
+ int main(int argc,char** argv){
+     using namespace minimum;
+-    ind::setup();ind::initializeAxes();envelope::initialize();ind::local::setup();projected::setup();filter::init();
++    ind::setup();ind::initializeAxes();envelope::initialize();ind::local::setup();ind::occupancy::init();projected::setup();filter::init();
+     ensure(argc>=4,"order, file, tier split, optional interval, stride, edge range");
+     check(stoi(argv[1]),argv[2],argc>4?stoull(argv[4]):0,argc>5?stoull(argv[5]):~Word(0),

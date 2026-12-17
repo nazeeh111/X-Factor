@@ -1,0 +1,31 @@
+{
+  "body": "Size 60 input q7-60.bin records=619 from=0 to=619 stride=1\na=60 index=1 layers=1 widths=2 visits=67 stored=15 pairs=54 joins=54 residual=54 branches=672 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.023667\nseen=1 candidates=0 checked=0 best=-1 last=0.006845\na=60 index=2 layers=2 widths=3 visits=140 stored=17 pairs=54 joins=54 residual=54 branches=672 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.024421\nseen=2 candidates=0 checked=0 best=-1 last=0.000613\na=60 index=3 layers=2 widths=3 visits=140 stored=17 pairs=54 joins=54 residual=54 branches=672 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.024983\nseen=3 candidates=0 checked=0 best=-1 last=0.000471\na=60 index=619 layers=384 widths=450 visits=48995 stored=6293 pairs=46150 joins=4048 residual=598 branches=3718 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.081808\nClosed q7-60.bin [0,619) of 619 stride=1 cumulative=619 candidates=0 direct=0 best=-1 remaining=0\n",
+  "job": {
+    "file": "q7-60.bin",
+    "name": "run-direct1-q7-60-0-619",
+    "order": 60,
+    "solver": "direct1",
+    "start": 0,
+    "stop": 619
+  },
+  "proof_id": "6ffb250c54a29986af01eb8003880d6f23d47226e4e1e0843e10f54606a30d0f",
+  "receipt": {
+    "cmd": [
+      "./direct1",
+      "60",
+      "q7-60.bin",
+      "0",
+      "619",
+      "1"
+    ],
+    "cpu": 0.081968,
+    "cwd": "src",
+    "exit": 0,
+    "maxCPU": 180,
+    "name": "run-direct1-q7-60-0-619",
+    "rss": 9781248,
+    "sha256": "ca015e745367da801b4ff4a9e7ea3037c5fbe36f7c73c03b4a14766205011ca6",
+    "start": "2026-12-14T21:36:19.424650+00:00",
+    "wall": 0.156764
+  }
+}

@@ -1,0 +1,9 @@
+control m=200 u=306 a=307 b=310 c=800 L=19 D=20 E=-4
+control m=13 u=14 a=17 b=19 c=26 L=5 D=10 E=0
+control m=16 u=17 a=22 b=30 c=59 L=21 D=15 E=29
+k=5 pairs=56 tail=1 events=826 maximum_m=62 cells=21252 minimum_sample=(18,35,53,3,11,13,6) cpu=0.0001
+k=6 pairs=448 tail=5 events=13999 maximum_m=159 cells=377975 minimum_sample=(21,40,61,3,11,14,4) cpu=0.0010
+k=7 pairs=1796 tail=13 events=100790 maximum_m=313 cells=2954301 minimum_sample=(24,46,70,3,11,14,4) cpu=0.0081
+k=8 pairs=5697 tail=30 events=503785 maximum_m=534 cells=16338225 minimum_sample=(27,52,79,3,11,14,4) cpu=0.0446
+k=9 pairs=14245 tail=55 events=1884592 maximum_m=836 cells=67192323 minimum_sample=(14,25,37,3,8,11,4) cpu=0.1890
+k=10 pairs=32068 tail=98 events=5931834 maximum_m=1231 cells=231140193 minimum_sample=(15,27,40,3,8,11,4) cpu=0.6564

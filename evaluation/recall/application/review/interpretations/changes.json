@@ -1,0 +1,114 @@
+{
+  "R24": [
+    {
+      "control": 2,
+      "forecast": 2,
+      "statistic": 84,
+      "status": "partial"
+    },
+    {
+      "control": 2,
+      "forecast": 2,
+      "statistic": 88,
+      "status": "partial"
+    }
+  ],
+  "R26": [
+    {
+      "control": 5,
+      "forecast": 5,
+      "statistic": 56,
+      "status": "partial"
+    },
+    {
+      "control": 5,
+      "forecast": 5,
+      "statistic": 59,
+      "status": "partial"
+    }
+  ],
+  "R28": [
+    {
+      "control": 35,
+      "forecast": 35,
+      "statistic": 74,
+      "status": "conditional"
+    },
+    {
+      "control": 35,
+      "forecast": 35,
+      "statistic": 94,
+      "status": "conditional"
+    }
+  ],
+  "R37": [
+    {
+      "control": 5,
+      "forecast": 5,
+      "statistic": 16,
+      "status": "partial"
+    },
+    {
+      "control": 5,
+      "forecast": 5,
+      "statistic": 17,
+      "status": "partial"
+    }
+  ],
+  "R39": [
+    {
+      "control": 3,
+      "forecast": 3,
+      "statistic": 1260,
+      "status": "conditional"
+    },
+    {
+      "control": 1,
+      "forecast": 3,
+      "statistic": 748,
+      "status": "unresolved"
+    }
+  ],
+  "R42": [
+    {
+      "control": 5,
+      "forecast": 5,
+      "statistic": 30,
+      "status": "conditional"
+    },
+    {
+      "control": 4,
+      "forecast": 5,
+      "statistic": 26,
+      "status": "unresolved"
+    }
+  ],
+  "R53": [
+    {
+      "control": 4,
+      "forecast": 4,
+      "statistic": 12,
+      "status": "conditional"
+    },
+    {
+      "control": 3,
+      "forecast": 4,
+      "statistic": 9,
+      "status": "unresolved"
+    }
+  ],
+  "R78": [
+    {
+      "control": 44,
+      "forecast": 44,
+      "statistic": 97,
+      "status": "partial"
+    },
+    {
+      "control": 31,
+      "forecast": 44,
+      "statistic": 103,
+      "status": "unresolved"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+lost [(2, 4), (7, 8), (9, 23), (33, 40)] rewires [(7, 23), (8, 33)] new neighbors [2, 4, 9, 40]
+bad pairs 37 first (1, 7, 4)

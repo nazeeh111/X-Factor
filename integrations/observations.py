@@ -11,6 +11,15 @@ RECORD_PREVIEW = 96
 SEARCH_CHARS = 160
 
 
+def receipt_fields(objective, attempt, response, status, check, recheck):
+    """The shared wire fields. Only the caller can establish their current validity."""
+    data = dict(objective=objective, attempt=attempt, request_id=response["request_id"],
+                certificate=response["certificate"], evidence_status=status, effective_check=check)
+    if recheck is not None:
+        data["recheck"] = recheck
+    return data
+
+
 def original(entry):
     check = entry["check"]
     if "tool_call" in entry["response"] and not check.get("observation_replay"):

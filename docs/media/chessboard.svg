@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title description">
-  <title id="title">X Factor — Why the board cannot be tiled</title>
+  <title id="title">Z Factor — Why the board cannot be tiled</title>
   <desc id="description">An eight-by-eight chessboard with the upper-left and lower-right corners removed has 30 rust squares and 32 cream squares. A domino covers one square of each color. No tiling is possible.</desc>
   <defs>
     <pattern id="squares" x="800" y="101" width="94" height="94" patternUnits="userSpaceOnUse">
@@ -14,7 +14,7 @@
   <path stroke="#607067" d="M72 77.5h1136M72 545.5h1136M730.5 101v415"/>
 
   <g font-family="Arial, Helvetica, sans-serif">
-    <text x="72" y="56" fill="#FAF1DF" font-size="27" font-weight="bold" letter-spacing="-1">X Factor</text>
+    <text x="72" y="56" fill="#FAF1DF" font-size="27" font-weight="bold" letter-spacing="-1">Z Factor</text>
     <text x="1208" y="55" text-anchor="end" fill="#AFC2B5" font-size="20">A research CLI with independent verifiers</text>
     <text x="72" y="129" fill="#AFC2B5" font-size="20" font-weight="bold" letter-spacing="2">MUTILATED CHESSBOARD</text>
     <text x="72" y="224" fill="#FAF1DF" font-family="Georgia, serif" font-size="69" letter-spacing="-2">Why the board</text>

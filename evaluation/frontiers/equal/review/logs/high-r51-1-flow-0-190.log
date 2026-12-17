@@ -1,0 +1,7 @@
+i=0 e=51 cases=18 last=0.180069 nodes=863625 leaves=503375 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.203813 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=1 e=51 cases=18 last=0.152452 nodes=3141124 leaves=1790730 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.356435 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=2 e=51 cases=18 last=0.082807 nodes=4372536 leaves=2318996 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.439356 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=3 e=51 cases=18 last=0.077948 nodes=5527767 leaves=2771568 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.517376 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Covered [0,190) of 190 step=1 count=190
+nodes=269619765 leaves=145882951 passed=30 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=106 top=106 cpu=17.056 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+{"start": "2026-12-14T12:29:27.671303+00:00", "command": ["./flow", "bands/r51-1.bin", "0", "190", "1", "high-r51-1-flow-0-190"], "log": "high-r51-1-flow-0-190.log", "exit": 0, "cpu": 17.05796, "rss": 35815424, "wall": 44.175, "limit": 60}

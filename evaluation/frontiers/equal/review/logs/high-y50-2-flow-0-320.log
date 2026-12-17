@@ -1,0 +1,8 @@
+i=0 e=50 cases=154 last=0.683623 nodes=95056 leaves=125 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.703144 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=1 e=50 cases=154 last=0.099551 nodes=610768 leaves=1326 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.802811 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=2 e=50 cases=154 last=0.05079 nodes=897797 leaves=1964 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.853691 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=3 e=50 cases=154 last=0.069143 nodes=1426694 leaves=3105 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.922928 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=249 e=50 cases=154 last=0.071036 nodes=75780278 leaves=1909414 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=14.034 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Covered [0,320) of 743 step=1 count=320
+nodes=101353020 leaves=2149707 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=17.9921 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+{"start": "2026-12-14T12:39:37.455398+00:00", "command": ["./flow", "bands/y50-2.bin", "0", "320", "1", "high-y50-2-flow-0-320"], "log": "high-y50-2-flow-0-320.log", "exit": 0, "cpu": 17.99614, "rss": 159399936, "wall": 35.541, "limit": 125}

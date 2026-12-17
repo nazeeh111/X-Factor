@@ -5,9 +5,6 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
-
-from integrations import study
 
 ENGINE = Path(__file__).resolve().parents[1]
 RESEARCH = ENGINE / "research"
@@ -50,7 +47,6 @@ class CheckpointPaths(unittest.TestCase):
             (RESEARCH, "--cancel", collection),
             (RESEARCH, "--save-note", collection),
             (RESEARCH, "--amend", collection, "A changed objective"),
-            (RESEARCH, "--study", collection),
             (RESEARCH, "--export", collection, "--attempt", "1", "--out", self.project / "claim.zip"),
             (sys.executable, ENGINE / "xfactor.py", "status", collection),
         ):
@@ -60,9 +56,3 @@ class CheckpointPaths(unittest.TestCase):
                 self.assertIn("--progress", result.stderr)
                 self.assertIn("state.json", result.stderr)
                 self.assertEqual(list(collection.iterdir()), [])
-
-    def test_stopping_study_accepts_a_deleted_run(self):
-        run = self.project / "removed"
-        with patch("integrations.study_launcher.announce", return_value=True) as announce:
-            study.main([str(run), "--stop"])
-        announce.assert_called_once_with(run, "stop")

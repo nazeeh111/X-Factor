@@ -1,0 +1,1 @@
+{"start": "2026-12-12T20:47:42.671258+00:00", "command": ["c++", "-std=c++17", "-O3", "-Wall", "-Wextra", "-I", "../../evaluation/frontiers/cube/review", "generate.cpp", "-o", "generate"], "exit": 0, "log": "gen-build.log", "cpu": 4.83437, "rss": 116146176, "wall": 153.32}

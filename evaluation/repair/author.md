@@ -1,0 +1,28 @@
+# Interacting corrections in a research handoff
+
+Create three independent, exact, finite investigations. One must involve mathematics, another numerical science with meaningful dimensions and units, the last engineering design. Work only from this brief. No engine, prior experiments, external material, network, history, memory or additional agents. Design realistic new questions for which combining corrected results is scientifically necessary. Use your judgment on methods and models of the phenomena. No biological systems, high-stakes decisions, security or weapons topics. Do not claim novelty or field validation. Use original inputs. A separate reader will receive only the plain-language brief and observations for all three variants, including both versions. The reader must be able to reproduce all numbers independently with Python's standard library in under 60 CPU seconds per investigation. Prefer substantial reasoning to large computations. Include exact adversarial boundary cases, dependencies that cross subproblems, and innocuous but consequential changes of setting. Do not use check digits or artificial text riddles. A paper-and-pencil check on a reduced case is welcome.
+
+## Scientific requirements
+
+Each case is an acyclic collection of 15 to 24 exact claims, all important to the problem. Each claim has an opaque identifier and an integer answer (scaled units and counts are fine). State a unique target, any boundary convention and sufficient physical or combinatorial assumptions. Include a nontrivial search, inverse problem or proof of an extremum and at least one independently assessable intermediate result. Some nodes use the same set of observations. Other nodes use earlier numerical values as premises. No circular dependencies. A node must be recheckable using just its stated parents, its own input group if any and the public definitions. No implied dependence on other files. List nodes in a valid computation order. Include a narrow branch and reconvergence at two levels. At least one node must be three or more edges from a raw observation.
+
+Provide two different independent corrections, each changing exactly one distinct input group. Test the four combinations 00, 10, 01, 11. In every investigation:
+* Both revisions are consequential. At least one joint conclusion has two independent, necessary revised premises. Undoing either revision changes its value at 11. The two corrections must not be mere additive offsets of one measurement.
+* At least one stale node retains its correct answer after both corrections. At least one node with a changed numerical ancestor retains the original answer at 11. Include at least three claims unaffected by either revision and at least four affected. Include a branch with an input of its own as well as an ancestor. A correction replaces the input. It cannot overwrite the original history.
+* Provide one final decision that needs a genuinely checked certificate or counterexample in addition to numerical intuition. For the purposes of this experiment encode its exact numerical objective as an integer and explain how the reader can check it. Do not require a submitted witness beyond the numbers.
+
+## Deliverables
+
+Under the assigned submission directory create only the following five files. Use UTF-8 and a final newline. No absolute paths.
+
+1. `brief.md` gives all scientific definitions, questions, units, procedures for updates and notation. No answer, test key, hint from the solved instance or hidden generator. Provide everything needed to solve with `inputs.json` alone.
+2. `inputs.json` is an object containing exactly three keys `math`, `science`, `engineering`. Each value has exactly the following keys.
+   * `objective` is one paragraph stating the complete task.
+   * `original` maps input group labels to small JSON objects with numbers as integers.
+   * `revisions` is a list of two objects. Each has `group` and `replacement` with the latter the complete amended group object.
+   * `nodes` is an ordered list of objects with `id`, `question`, `group` (one label or null), and `parents` (an ordered list of earlier IDs). An empty parent list requires an input group. No more than four parents per node. Each ID and label must match ASCII [a-z][a-z0-9]{1,15}. Each question must specify units and exact target. Use string labels in JSON throughout.
+3. `compute.py` exports pure function `answer(field, node_id, group, parents)` taking field and node ID strings, a group object or None as defined above, and a map of parent IDs to integers. Return the exact int from the supplied arguments. Use no side effects, model, network, dynamic execution, path lookup or disk accesses. No embedded answer table or shortcuts that bypass a premise. Python 3.10 or later with standard library only. Keep each call inexpensive. The evaluator will read this code before any execution.
+4. `answers.json` maps field to version to node ID to integer, with versions "00", "10", "01", "11" in first-then-second amendment order.
+5. `review.md` contains the derivations, cost, attempts, negative controls and scientific limitations. Explain any possible ambiguity. Test your own calculations but do not disclose the key to other workers.
+
+Seal the directory using a file called `SHA256SUMS` with one line per other file, sorted by filename, lowercase hex SHA-256 followed by two spaces and filename. Report only the SHA-256 of this manifest file, the number of cases and nodes per field, effort and procedural blockers. No scientific content, identifiers, examples, answers or side channel hints before the independent reader has finished.

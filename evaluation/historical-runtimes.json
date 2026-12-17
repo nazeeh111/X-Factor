@@ -1,0 +1,8 @@
+{
+  "revision": "45fef7e96c6bfeaa657dfe7e4381d8e22ce9542a",
+  "sha256": {
+    "frontier-resource-trial/candidate-delta.zip": "5ce9aec6769f3c33e78aabc51df7b44a70518ab392c0ba2f1cc59013381124df",
+    "new-field-trial/candidate-runtime.zip": "bcf43048267733301bbeb937e9c85238693f00df44b3681c93ce395abf01ed64",
+    "release-study/runtimes/candidate-delta.zip": "f97f6c084761e2fbe4f1fe3feba068c3e91fa365f03b252c8a73918b3e03fa9e"
+  }
+}

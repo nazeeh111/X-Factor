@@ -1,0 +1,536 @@
+{
+  "child_system_s": 2.646634,
+  "child_user_s": 62.129985,
+  "driver_cpu_s": 0.402228,
+  "elapsed_s": 602.396573749982,
+  "end": "2026-12-14T20:59:12.132505+00:00",
+  "groups": {
+    "10d4849b367c0265c42f6cb7f4835dd2459371e5429411c6331cbcaff421c38e": [
+      "paper-09",
+      "paper-20"
+    ],
+    "205059c5cef93b0e33d55f5231f1a76dfcec75fe53ea92de0f5d72b5061602e3": [
+      "paper-05",
+      "paper-10"
+    ],
+    "39b9e9bcac179557d993be5a0c7b36f5461098bfec78c81eb04a1a8d33c48f6e": [
+      "paper-12",
+      "paper-16"
+    ],
+    "40b1b77918f8350edfaa834fd877aedb5a5d28e161922e5bf2150255e14bf86a": [
+      "paper-02",
+      "paper-17"
+    ],
+    "64420cb5b3ed8ced464847a788e7190712fad839ec15a4ec37f5d36a9521e32b": [
+      "paper-04",
+      "paper-07"
+    ],
+    "6e1ff99f2fdd2b845477ba7a420f8b09fb349a1ec3a5be3bd78d9f2954807d0a": [
+      "paper-08",
+      "paper-14"
+    ],
+    "75edf47f064365fe99e6b5d8551fa0e069c224c7dec0e1de1113dd2b5179202d": [
+      "paper-11",
+      "paper-18"
+    ],
+    "9289dea7d9e91ca4e9b32ab3d1b562f2fa50e58d4e7ca982f66e0ab6555c16ba": [
+      "paper-06",
+      "paper-19"
+    ],
+    "96334ce9da7cea3f1f7d8294eb784cf299399b84bb10c901d6a506e7f7f76f1c": [
+      "paper-01",
+      "paper-15"
+    ],
+    "e03333873306033844a66e6643dd32810f3ef029b0d6ad40ce366747c0d55e2f": [
+      "paper-03",
+      "paper-13"
+    ]
+  },
+  "manifest_sha256": "cab7a9a2dc0736b86f79024b80250ab3b38a7a3f38abb5e198aa4983d3f16ddc",
+  "python": "3.14.7 (v3.14.7:823f0323ee6, Aug  5 2026, 07:07:01) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "runs": [
+    {
+      "label": "paper-01",
+      "sha256": "9a2edce619289b33643ef6548e3b40a960dca71d4fe7550033e61a462d3891fe",
+      "source": "evidence/audit.py",
+      "start": "2026-12-14T20:49:09.766545+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "1033632282409/1000000000000 [] []\n103363228241/100000000000 [13] [13]\n2840425927123/500000000000 [1] [1]\n5680851854247/1000000000000 [1, 18] [1, 18]\n20 [1, 2] [1, 2]\n",
+      "system_s": 0.048820999999999996,
+      "user_s": 1.769563,
+      "wall_s": 9.004594458005158
+    },
+    {
+      "label": "paper-01",
+      "sha256": "18d5632370a16c18ae17adb81e81ccae05c7c6188fe43cb01a87afae6954e213",
+      "source": "evidence/certify.py",
+      "start": "2026-12-14T20:49:18.774991+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "At 10: F00, F01, F11, determinant -35719/1000 -11968357/1260000 -64579/25200 2080360683551/1587600000000\nn=16   s   negative pivots of L   negative pivots of U\n1.033632282409 (14,) ()\n1.033632282410 (13,) (13,)\n5.680851854246 (1, 15) (1,)\n5.680851854247 (1, 15) (1,)\n20 (1, 2) (1, 2)\nn=20   s   negative pivots of L   negative pivots of U\n1.033632282409 () ()\n1.033632282410 (13,) (13,)\n5.680851854246 (1,) (1,)\n5.680851854247 (1, 18) (1, 18)\n20 (1, 2) (1, 2)\n",
+      "system_s": 0.050879,
+      "user_s": 1.104563,
+      "wall_s": 6.265247999981511
+    },
+    {
+      "label": "paper-02",
+      "sha256": "423b6ead5a70c7506237d421a69be180b22d305314894a2712bb8d8f0bd28228",
+      "source": "evidence/crosscheck.py",
+      "start": "2026-12-14T20:49:25.046997+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "n   10^12 times speed   lower and upper counts\n20 1033632282409 0 0\n20 1033632282410 1 1\n20 5680851854246 1 1\n20 5680851854247 2 2\n20 20000000000000 2 2\n24 1033632282409 0 0\n24 1033632282410 1 1\n24 5680851854246 1 1\n24 5680851854247 2 2\n24 20000000000000 2 2\nBoth cutoffs passed.\n",
+      "system_s": 0.059066999999999995,
+      "user_s": 2.0936419999999996,
+      "wall_s": 8.361455957987346
+    },
+    {
+      "label": "paper-02",
+      "sha256": "479c2a1a06bb93d02d1120bef5c2589363a040ba29868646f2932f69ee75523e",
+      "source": "evidence/solve.py",
+      "start": "2026-12-14T20:49:33.414353+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "n   speed            negative pivots in U and L (zero-based)\n10 20 (0, 1) (0, 1, 7, 9)\n20 1.033632282409 () ()\n20 1.033632282410 (12,) (12,)\n20 5.680851854246 (0,) (0,)\n20 5.680851854247 (0, 17) (0, 17)\n20 20 (0, 1) (0, 1)\nAll exact pivot checks passed.\n",
+      "system_s": 0.023964000000000013,
+      "user_s": 0.32235300000000056,
+      "wall_s": 1.011468375014374
+    },
+    {
+      "label": "paper-03",
+      "sha256": "83a21fafffc6d859fecbb7892a429262f320bd3fd8580a40cbc1b0aa9cd7cef7",
+      "source": "evidence/crosscheck.py",
+      "start": "2026-12-14T20:49:34.431155+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "1033632282409 / 1000000000000 trial [] lower []\n1033632282410 / 1000000000000 trial [13] lower [13]\n5680851854246 / 1000000000000 trial [1] lower [1]\n5680851854247 / 1000000000000 trial [1, 18] lower [1, 17]\n20000000000000 / 1000000000000 trial [1, 2] lower [1, 2]\n",
+      "system_s": 0.06489199999999998,
+      "user_s": 2.0516940000000004,
+      "wall_s": 9.562186833994929
+    },
+    {
+      "label": "paper-03",
+      "sha256": "b2551b794befa0072b67dce386402668ea2f194a138202b88606a5e791764a5f",
+      "source": "evidence/solve.py",
+      "start": "2026-12-14T20:49:43.999296+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "N = 20\ntail coefficient = 15057992/260281125\nspeed   trial pivots   lower pivots   crossing count\n1.033632282409 ++++++++++++++++++++ ++++++++++++++++++++ 0\n1.033632282410 ++++++++++++-+++++++ ++++++++++++-+++++++ 1\n5.680851854246 -+++++++++++++++++++ -+++++++++++++++++++ 1\n5.680851854247 -++++++++++++++++-++ -+++++++++++++++-+++ 2\n20 --++++++++++++++++++ --++++++++++++++++++ 2\nN = 14 at 5.680851854247 trial and lower indices 1 2 (inconclusive)\n",
+      "system_s": 0.02920600000000001,
+      "user_s": 0.3728649999999991,
+      "wall_s": 2.331240750005236
+    },
+    {
+      "label": "paper-04",
+      "sha256": "5a6d2bcedd641a9c151d3277786c7c51f01fd43f59996e9bb02b6ea6df28514e",
+      "source": "evidence/crosscheck.py",
+      "start": "2026-12-14T20:49:46.335396+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "Background polynomial example at 11, negative pivots (1, 3)\nBoth rational matrices and all five pivot patterns agree.\nConstant-only lower form at 20, negative pivots (1, 2, 17)\n",
+      "system_s": 0.027229000000000003,
+      "user_s": 0.3707930000000008,
+      "wall_s": 1.7232472079922445
+    },
+    {
+      "label": "paper-04",
+      "sha256": "6a6033fca7587b960e8c37478bf8eccf839425cc00231eb37d86ac5b656bf9f0",
+      "source": "evidence/solve.py",
+      "start": "2026-12-14T20:49:48.065225+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "speed            trial negatives   lower-form negatives (1-based)\n1.033632282409   ()                ()\n1.033632282410   (13,)             (13,)\n5.680851854246   (1,)              (1,)\n5.680851854248   (1, 16)           (1, 16)\n20               (1, 2)            (1, 2)\nAll pivots nonzero. Exact sign checks passed.\n",
+      "system_s": 0.031825999999999965,
+      "user_s": 0.2859020000000001,
+      "wall_s": 1.1981814999890048
+    },
+    {
+      "label": "paper-05",
+      "sha256": "4c228dad41585cb51c6000ff65da093f8e4dab02a6bb75a9064622c60bc2e37f",
+      "source": "evidence/crosscheck.py",
+      "start": "2026-12-14T20:49:49.268598+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "1033632282409018 / 10^15 verified\n1033632282409019 / 10^15 verified\n5680851854246942 / 10^15 verified\n5680851854246943 / 10^15 verified\n20000000000000000 / 10^15 verified\n",
+      "system_s": 0.15810600000000002,
+      "user_s": 4.749345999999999,
+      "wall_s": 24.495169125002576
+    },
+    {
+      "label": "paper-05",
+      "sha256": "de091ba9f62cd4a1bc58dc39654b0163d7a4544dd43f1d269d97793b1eac0029",
+      "source": "evidence/solve.py",
+      "start": "2026-12-14T20:50:13.772310+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "N = 26   m = 23   delta = 1/32   epsilon = 6400/6245001\nNegative pivot indices (1-based). M additionally has pivots 1 through m negative.\n1.033632282409018   R []   M after m []   count 0\n1.033632282409019   R [15]   M after m [38]   count 1\n5.680851854246942   R [1]   M after m [24]   count 1\n5.680851854246943   R [1, 19]   M after m [24, 42]   count 2\n20   R [1, 2]   M after m [24, 25]   count 2\nAll pivots nonzero. All counts certified.\n",
+      "system_s": 0.03368999999999994,
+      "user_s": 0.6329100000000007,
+      "wall_s": 3.70191220799461
+    },
+    {
+      "label": "paper-06",
+      "sha256": "3033ba98822d18012aa7a1336648758c5d2133c43b1eaf1c5fc7a8ccdd6a8dc0",
+      "source": "evidence/crosscheck.py",
+      "start": "2026-12-14T20:50:17.482158+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "16 [(0, 1), (0, 1), (1, 2), (1, 2), (2, 2)]\n24 [(0, 0), (1, 1), (1, 1), (2, 2), (2, 2)]\n",
+      "system_s": 0.04198299999999999,
+      "user_s": 1.1383099999999988,
+      "wall_s": 6.166980916983448
+    },
+    {
+      "label": "paper-06",
+      "sha256": "7735362096a7a2b98c21c20a3652b26bea56c04cb220db31487ff10bb4ee8396",
+      "source": "evidence/solve.py",
+      "start": "2026-12-14T20:50:23.656427+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "n = 24 d = 1399432/22366125\nspeed                F pivots                  B pivots                  count\n1.03363228240901830  ++++++++++++++++++++++++  ++++++++++++++++++++++++  0\n1.03363228240901831  ++++++++++++++++-+++++++  ++++++++++++++++-+++++++  1\n5.68085185424694251  -+++++++++++++++++++++++  -+++++++++++++++++++++++  1\n5.68085185424694252  -+++++++++++++++++++-+++  -+++++++++++++++++++-+++  2\n20                   --++++++++++++++++++++++  --++++++++++++++++++++++  2\n",
+      "system_s": 0.04292400000000007,
+      "user_s": 0.9042310000000011,
+      "wall_s": 5.806278458010638
+    },
+    {
+      "label": "paper-07",
+      "sha256": "5a6d2bcedd641a9c151d3277786c7c51f01fd43f59996e9bb02b6ea6df28514e",
+      "source": "evidence/crosscheck.py",
+      "start": "2026-12-14T20:50:29.466586+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "Background polynomial example at 11, negative pivots (1, 3)\nBoth rational matrices and all five pivot patterns agree.\nConstant-only lower form at 20, negative pivots (1, 2, 17)\n",
+      "system_s": 0.02480899999999997,
+      "user_s": 0.3583610000000004,
+      "wall_s": 1.5885657089820597
+    },
+    {
+      "label": "paper-07",
+      "sha256": "6a6033fca7587b960e8c37478bf8eccf839425cc00231eb37d86ac5b656bf9f0",
+      "source": "evidence/solve.py",
+      "start": "2026-12-14T20:50:31.060241+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "speed            trial negatives   lower-form negatives (1-based)\n1.033632282409   ()                ()\n1.033632282410   (13,)             (13,)\n5.680851854246   (1,)              (1,)\n5.680851854248   (1, 16)           (1, 16)\n20               (1, 2)            (1, 2)\nAll pivots nonzero. Exact sign checks passed.\n",
+      "system_s": 0.023580000000000045,
+      "user_s": 0.28022499999999795,
+      "wall_s": 1.7010816670081113
+    },
+    {
+      "label": "paper-08",
+      "sha256": "5e1643018bb88866e80167842c20c2e6fd9b9a3c15ca4a883e4f06344c22573c",
+      "source": "evidence/audit.py",
+      "start": "2026-12-14T20:50:32.765791+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "1033632282409 / 1000000000000 lower 0 upper 0\n1033632282410 / 1000000000000 lower 1 upper 1\n5680851854246 / 1000000000000 lower 1 upper 1\n5680851854247 / 1000000000000 lower 2 upper 2\n20000000000000 / 1000000000000 lower 2 upper 2\n",
+      "system_s": 0.21336999999999995,
+      "user_s": 5.338052000000001,
+      "wall_s": 42.576543041010154
+    },
+    {
+      "label": "paper-08",
+      "sha256": "960e5f19bf202ba2130d42f67d2af6a6a5c177b9b0c1e00a694b76466621a343",
+      "source": "evidence/solve.py",
+      "start": "2026-12-14T20:51:15.349219+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "speed           Q pivots                   W pivots after first K    lo hi\n1.033632282409  +++++++++++++++++++++++++  +++++++++++++++++++++++++  0  0\n1.033632282410  ++++++++++++-++++++++++++  ++++++++++++-++++++++++++  1  1\n5.680851854246  -++++++++++++++++++++++++  -++++++++++++++++++++++++  1  1\n5.680851854247  -++++++++++++++++-+++++++  -++++++++++++++++-+++++++  2  2\n20              --+++++++++++++++++++++++  --+++++++++++++++++++++++  2  2\nCoarser diagnostic, K=15:\n5.680851854246  -+++++++++++++++++++  -++++++++++++++-++++  1  2\n",
+      "system_s": 0.07425700000000002,
+      "user_s": 1.847208000000002,
+      "wall_s": 18.688225583988242
+    },
+    {
+      "label": "paper-09",
+      "sha256": "e6ce27b9e05d25242c7b780a61e3a1fae0bd0da92e61397689d6160f1d6c3cae",
+      "source": "evidence/crosscheck.py",
+      "start": "2026-12-14T20:51:34.046655+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "1033632282409/1000000000000 | G [] | B []\n103363228241/100000000000 | G [12] | B [12]\n2840425927123/500000000000 | G [0] | B [0]\n5680851854247/1000000000000 | G [0, 17] | B [0, 17]\n20 | G [0, 1] | B [0, 1]\nCoarse constant bound at 20 | B [0, 1, 19]\n",
+      "system_s": 0.032545999999999964,
+      "user_s": 0.3392799999999987,
+      "wall_s": 4.562468207994243
+    },
+    {
+      "label": "paper-09",
+      "sha256": "368f80ae5244987feb23159d34be9ab06e22faa034e5a337f9f7cdaddc5cecf9",
+      "source": "evidence/solve.py",
+      "start": "2026-12-14T20:51:38.615227+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "N = 20 delta = 6400/2082249 alpha = 9/10\nspeed | negative G pivots | negative B pivots (0-based)\n1.033632282409 | [] | []\n1.033632282410 | [12] | [12]\n5.680851854246 | [0] | [0]\n5.680851854247 | [0, 17] | [0, 17]\n20 | [0, 1] | [0, 1]\nAll pivots are nonzero. All five inertia checks passed.\n",
+      "system_s": 0.06051100000000009,
+      "user_s": 0.9756959999999992,
+      "wall_s": 11.857395375001943
+    },
+    {
+      "label": "paper-10",
+      "sha256": "4c228dad41585cb51c6000ff65da093f8e4dab02a6bb75a9064622c60bc2e37f",
+      "source": "evidence/crosscheck.py",
+      "start": "2026-12-14T20:51:50.480694+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "1033632282409018 / 10^15 verified\n1033632282409019 / 10^15 verified\n5680851854246942 / 10^15 verified\n5680851854246943 / 10^15 verified\n20000000000000000 / 10^15 verified\n",
+      "system_s": 0.18803499999999995,
+      "user_s": 4.653687999999999,
+      "wall_s": 63.79952574998606
+    },
+    {
+      "label": "paper-10",
+      "sha256": "de091ba9f62cd4a1bc58dc39654b0163d7a4544dd43f1d269d97793b1eac0029",
+      "source": "evidence/solve.py",
+      "start": "2026-12-14T20:52:54.286122+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "N = 26   m = 23   delta = 1/32   epsilon = 6400/6245001\nNegative pivot indices (1-based). M additionally has pivots 1 through m negative.\n1.033632282409018   R []   M after m []   count 0\n1.033632282409019   R [15]   M after m [38]   count 1\n5.680851854246942   R [1]   M after m [24]   count 1\n5.680851854246943   R [1, 19]   M after m [24, 42]   count 2\n20   R [1, 2]   M after m [24, 25]   count 2\nAll pivots nonzero. All counts certified.\n",
+      "system_s": 0.043908999999999976,
+      "user_s": 0.6284570000000009,
+      "wall_s": 7.192648041003849
+    },
+    {
+      "label": "paper-11",
+      "sha256": "090d084a594b1a413991ce52a34d3ddc0fa228c004a8168bacac5a188895ff1b",
+      "source": "evidence/independent.py",
+      "start": "2026-12-14T20:53:01.490830+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "22 1.033632282409 0 0\n22 1.033632282410 1 1\n22 5.680851854246 1 1\n22 5.680851854247 2 2\n22 20 2 2\n16 5.680851854247 1 2\n",
+      "system_s": 0.05071899999999996,
+      "user_s": 0.8042070000000017,
+      "wall_s": 9.88683937501628
+    },
+    {
+      "label": "paper-11",
+      "sha256": "af515d04ced42e458ee2a2955777a976ed8ef82b3d1dd265539919d592893b76",
+      "source": "evidence/solve.py",
+      "start": "2026-12-14T20:53:11.382436+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "Speed, restriction pivots, lower-bound pivots, count\n1.033632282409 ++++++++++++++++++++++ ++++++++++++++++++++++ 0\n1.033632282410 ++++++++++++-+++++++++ ++++++++++++-+++++++++ 1\n5.680851854246 -+++++++++++++++++++++ -+++++++++++++++++++++ 1\n5.680851854247 -++++++++++++++++-++++ -++++++++++++++++-++++ 2\n20 --++++++++++++++++++++ --++++++++++++++++++++ 2\n",
+      "system_s": 0.021633000000000013,
+      "user_s": 0.20764199999999988,
+      "wall_s": 2.0429474170086905
+    },
+    {
+      "label": "paper-12",
+      "sha256": "37fc90679d8fcbce64fdb54f0fe9e77ae112eca5f4efc1fcde2a6e4867f958ad",
+      "source": "evidence/audit.py",
+      "start": "2026-12-14T20:53:13.430579+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "8 1.0336 both matrices and reverse counts agree\n8 1.0337 both matrices and reverse counts agree\n8 5.6805 both matrices and reverse counts agree\n8 5.6813 both matrices and reverse counts agree\n8 20 both matrices and reverse counts agree\n32 1.033632 both matrices and reverse counts agree\n32 1.033633 both matrices and reverse counts agree\n32 5.680851 both matrices and reverse counts agree\n32 5.680854 both matrices and reverse counts agree\n32 20 both matrices and reverse counts agree\n",
+      "system_s": 0.1298330000000001,
+      "user_s": 3.948135999999998,
+      "wall_s": 31.561449375003576
+    },
+    {
+      "label": "paper-12",
+      "sha256": "1ad2e073ca7d961f3a661100e87084adfd44b7c38f648cc08151f8ba3b09021f",
+      "source": "evidence/check.py",
+      "start": "2026-12-14T20:53:44.999463+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "N   s         negative pivots of H and L (1-based)\n 8  1.0336    []          []        \n 8  1.0337    [16]        [16]      \n 8  5.6805    [14]        [14]      \n 8  5.6813    [14, 16]    [14, 16]  \n 8  20        [9, 15]     [9, 13]   \n32  1.033632  []          []        \n32  1.033633  [64]        [64]      \n32  5.680851  [56]        [56]      \n32  5.680854  [56, 64]    [56, 64]  \n32  20        [40, 63]    [40, 63]  \n",
+      "system_s": 0.09169199999999988,
+      "user_s": 1.9870360000000034,
+      "wall_s": 23.42086566699436
+    },
+    {
+      "label": "paper-13",
+      "sha256": "83a21fafffc6d859fecbb7892a429262f320bd3fd8580a40cbc1b0aa9cd7cef7",
+      "source": "evidence/crosscheck.py",
+      "start": "2026-12-14T20:54:08.428174+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "1033632282409 / 1000000000000 trial [] lower []\n1033632282410 / 1000000000000 trial [13] lower [13]\n5680851854246 / 1000000000000 trial [1] lower [1]\n5680851854247 / 1000000000000 trial [1, 18] lower [1, 17]\n20000000000000 / 1000000000000 trial [1, 2] lower [1, 2]\n",
+      "system_s": 0.10528099999999996,
+      "user_s": 2.0529480000000007,
+      "wall_s": 31.241852917009965
+    },
+    {
+      "label": "paper-13",
+      "sha256": "b2551b794befa0072b67dce386402668ea2f194a138202b88606a5e791764a5f",
+      "source": "evidence/solve.py",
+      "start": "2026-12-14T20:54:39.683215+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "N = 20\ntail coefficient = 15057992/260281125\nspeed   trial pivots   lower pivots   crossing count\n1.033632282409 ++++++++++++++++++++ ++++++++++++++++++++ 0\n1.033632282410 ++++++++++++-+++++++ ++++++++++++-+++++++ 1\n5.680851854246 -+++++++++++++++++++ -+++++++++++++++++++ 1\n5.680851854247 -++++++++++++++++-++ -+++++++++++++++-+++ 2\n20 --++++++++++++++++++ --++++++++++++++++++ 2\nN = 14 at 5.680851854247 trial and lower indices 1 2 (inconclusive)\n",
+      "system_s": 0.035375000000000156,
+      "user_s": 0.37982899999999375,
+      "wall_s": 5.721164457994746
+    },
+    {
+      "label": "paper-14",
+      "sha256": "5e1643018bb88866e80167842c20c2e6fd9b9a3c15ca4a883e4f06344c22573c",
+      "source": "evidence/audit.py",
+      "start": "2026-12-14T20:54:45.824621+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "1033632282409 / 1000000000000 lower 0 upper 0\n1033632282410 / 1000000000000 lower 1 upper 1\n5680851854246 / 1000000000000 lower 1 upper 1\n5680851854247 / 1000000000000 lower 2 upper 2\n20000000000000 / 1000000000000 lower 2 upper 2\n",
+      "system_s": 0.2064999999999999,
+      "user_s": 5.493214000000002,
+      "wall_s": 68.26842170901364
+    },
+    {
+      "label": "paper-14",
+      "sha256": "960e5f19bf202ba2130d42f67d2af6a6a5c177b9b0c1e00a694b76466621a343",
+      "source": "evidence/solve.py",
+      "start": "2026-12-14T20:55:54.102808+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "speed           Q pivots                   W pivots after first K    lo hi\n1.033632282409  +++++++++++++++++++++++++  +++++++++++++++++++++++++  0  0\n1.033632282410  ++++++++++++-++++++++++++  ++++++++++++-++++++++++++  1  1\n5.680851854246  -++++++++++++++++++++++++  -++++++++++++++++++++++++  1  1\n5.680851854247  -++++++++++++++++-+++++++  -++++++++++++++++-+++++++  2  2\n20              --+++++++++++++++++++++++  --+++++++++++++++++++++++  2  2\nCoarser diagnostic, K=15:\n5.680851854246  -+++++++++++++++++++  -++++++++++++++-++++  1  2\n",
+      "system_s": 0.06416500000000003,
+      "user_s": 1.8392430000000033,
+      "wall_s": 22.211092832993018
+    },
+    {
+      "label": "paper-15",
+      "sha256": "9a2edce619289b33643ef6548e3b40a960dca71d4fe7550033e61a462d3891fe",
+      "source": "evidence/audit.py",
+      "start": "2026-12-14T20:56:16.321254+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "1033632282409/1000000000000 [] []\n103363228241/100000000000 [13] [13]\n2840425927123/500000000000 [1] [1]\n5680851854247/1000000000000 [1, 18] [1, 18]\n20 [1, 2] [1, 2]\n",
+      "system_s": 0.05363499999999988,
+      "user_s": 1.7606040000000007,
+      "wall_s": 13.419752124988008
+    },
+    {
+      "label": "paper-15",
+      "sha256": "18d5632370a16c18ae17adb81e81ccae05c7c6188fe43cb01a87afae6954e213",
+      "source": "evidence/certify.py",
+      "start": "2026-12-14T20:56:29.746022+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "At 10: F00, F01, F11, determinant -35719/1000 -11968357/1260000 -64579/25200 2080360683551/1587600000000\nn=16   s   negative pivots of L   negative pivots of U\n1.033632282409 (14,) ()\n1.033632282410 (13,) (13,)\n5.680851854246 (1, 15) (1,)\n5.680851854247 (1, 15) (1,)\n20 (1, 2) (1, 2)\nn=20   s   negative pivots of L   negative pivots of U\n1.033632282409 () ()\n1.033632282410 (13,) (13,)\n5.680851854246 (1,) (1,)\n5.680851854247 (1, 18) (1, 18)\n20 (1, 2) (1, 2)\n",
+      "system_s": 0.037682000000000215,
+      "user_s": 1.0795559999999966,
+      "wall_s": 6.7819239999807905
+    },
+    {
+      "label": "paper-16",
+      "sha256": "37fc90679d8fcbce64fdb54f0fe9e77ae112eca5f4efc1fcde2a6e4867f958ad",
+      "source": "evidence/audit.py",
+      "start": "2026-12-14T20:56:36.536443+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "8 1.0336 both matrices and reverse counts agree\n8 1.0337 both matrices and reverse counts agree\n8 5.6805 both matrices and reverse counts agree\n8 5.6813 both matrices and reverse counts agree\n8 20 both matrices and reverse counts agree\n32 1.033632 both matrices and reverse counts agree\n32 1.033633 both matrices and reverse counts agree\n32 5.680851 both matrices and reverse counts agree\n32 5.680854 both matrices and reverse counts agree\n32 20 both matrices and reverse counts agree\n",
+      "system_s": 0.16628599999999993,
+      "user_s": 4.062252999999998,
+      "wall_s": 51.71423516701907
+    },
+    {
+      "label": "paper-16",
+      "sha256": "1ad2e073ca7d961f3a661100e87084adfd44b7c38f648cc08151f8ba3b09021f",
+      "source": "evidence/check.py",
+      "start": "2026-12-14T20:57:28.256390+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "N   s         negative pivots of H and L (1-based)\n 8  1.0336    []          []        \n 8  1.0337    [16]        [16]      \n 8  5.6805    [14]        [14]      \n 8  5.6813    [14, 16]    [14, 16]  \n 8  20        [9, 15]     [9, 13]   \n32  1.033632  []          []        \n32  1.033633  [64]        [64]      \n32  5.680851  [56]        [56]      \n32  5.680854  [56, 64]    [56, 64]  \n32  20        [40, 63]    [40, 63]  \n",
+      "system_s": 0.07224800000000009,
+      "user_s": 1.895733,
+      "wall_s": 25.69704249998904
+    },
+    {
+      "label": "paper-17",
+      "sha256": "423b6ead5a70c7506237d421a69be180b22d305314894a2712bb8d8f0bd28228",
+      "source": "evidence/crosscheck.py",
+      "start": "2026-12-14T20:57:53.964484+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "n   10^12 times speed   lower and upper counts\n20 1033632282409 0 0\n20 1033632282410 1 1\n20 5680851854246 1 1\n20 5680851854247 2 2\n20 20000000000000 2 2\n24 1033632282409 0 0\n24 1033632282410 1 1\n24 5680851854246 1 1\n24 5680851854247 2 2\n24 20000000000000 2 2\nBoth cutoffs passed.\n",
+      "system_s": 0.06907400000000008,
+      "user_s": 1.909829000000002,
+      "wall_s": 27.46842912500142
+    },
+    {
+      "label": "paper-17",
+      "sha256": "479c2a1a06bb93d02d1120bef5c2589363a040ba29868646f2932f69ee75523e",
+      "source": "evidence/solve.py",
+      "start": "2026-12-14T20:58:21.437864+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "n   speed            negative pivots in U and L (zero-based)\n10 20 (0, 1) (0, 1, 7, 9)\n20 1.033632282409 () ()\n20 1.033632282410 (12,) (12,)\n20 5.680851854246 (0,) (0,)\n20 5.680851854247 (0, 17) (0, 17)\n20 20 (0, 1) (0, 1)\nAll exact pivot checks passed.\n",
+      "system_s": 0.02840599999999993,
+      "user_s": 0.28349899999999906,
+      "wall_s": 3.826619458006462
+    },
+    {
+      "label": "paper-18",
+      "sha256": "090d084a594b1a413991ce52a34d3ddc0fa228c004a8168bacac5a188895ff1b",
+      "source": "evidence/independent.py",
+      "start": "2026-12-14T20:58:25.271028+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "22 1.033632282409 0 0\n22 1.033632282410 1 1\n22 5.680851854246 1 1\n22 5.680851854247 2 2\n22 20 2 2\n16 5.680851854247 1 2\n",
+      "system_s": 0.055765000000000065,
+      "user_s": 0.7930470000000014,
+      "wall_s": 11.176285416993778
+    },
+    {
+      "label": "paper-18",
+      "sha256": "af515d04ced42e458ee2a2955777a976ed8ef82b3d1dd265539919d592893b76",
+      "source": "evidence/solve.py",
+      "start": "2026-12-14T20:58:36.452671+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "Speed, restriction pivots, lower-bound pivots, count\n1.033632282409 ++++++++++++++++++++++ ++++++++++++++++++++++ 0\n1.033632282410 ++++++++++++-+++++++++ ++++++++++++-+++++++++ 1\n5.680851854246 -+++++++++++++++++++++ -+++++++++++++++++++++ 1\n5.680851854247 -++++++++++++++++-++++ -++++++++++++++++-++++ 2\n20 --++++++++++++++++++++ --++++++++++++++++++++ 2\n",
+      "system_s": 0.02244099999999971,
+      "user_s": 0.20348099999999647,
+      "wall_s": 2.171151792019373
+    },
+    {
+      "label": "paper-19",
+      "sha256": "3033ba98822d18012aa7a1336648758c5d2133c43b1eaf1c5fc7a8ccdd6a8dc0",
+      "source": "evidence/crosscheck.py",
+      "start": "2026-12-14T20:58:38.646434+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "16 [(0, 1), (0, 1), (1, 2), (1, 2), (2, 2)]\n24 [(0, 0), (1, 1), (1, 1), (2, 2), (2, 2)]\n",
+      "system_s": 0.04514900000000033,
+      "user_s": 1.0927100000000038,
+      "wall_s": 14.34295191700221
+    },
+    {
+      "label": "paper-19",
+      "sha256": "7735362096a7a2b98c21c20a3652b26bea56c04cb220db31487ff10bb4ee8396",
+      "source": "evidence/solve.py",
+      "start": "2026-12-14T20:58:52.996337+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "n = 24 d = 1399432/22366125\nspeed                F pivots                  B pivots                  count\n1.03363228240901830  ++++++++++++++++++++++++  ++++++++++++++++++++++++  0\n1.03363228240901831  ++++++++++++++++-+++++++  ++++++++++++++++-+++++++  1\n5.68085185424694251  -+++++++++++++++++++++++  -+++++++++++++++++++++++  1\n5.68085185424694252  -+++++++++++++++++++-+++  -+++++++++++++++++++-+++  2\n20                   --++++++++++++++++++++++  --++++++++++++++++++++++  2\n",
+      "system_s": 0.04385699999999959,
+      "user_s": 0.871696,
+      "wall_s": 8.383912707999116
+    },
+    {
+      "label": "paper-20",
+      "sha256": "e6ce27b9e05d25242c7b780a61e3a1fae0bd0da92e61397689d6160f1d6c3cae",
+      "source": "evidence/crosscheck.py",
+      "start": "2026-12-14T20:59:01.386918+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "1033632282409/1000000000000 | G [] | B []\n103363228241/100000000000 | G [12] | B [12]\n2840425927123/500000000000 | G [0] | B [0]\n5680851854247/1000000000000 | G [0, 17] | B [0, 17]\n20 | G [0, 1] | B [0, 1]\nCoarse constant bound at 20 | B [0, 1, 19]\n",
+      "system_s": 0.032866000000000284,
+      "user_s": 0.3313059999999979,
+      "wall_s": 2.2393315829976927
+    },
+    {
+      "label": "paper-20",
+      "sha256": "368f80ae5244987feb23159d34be9ab06e22faa034e5a337f9f7cdaddc5cecf9",
+      "source": "evidence/solve.py",
+      "start": "2026-12-14T20:59:03.629776+00:00",
+      "status": 0,
+      "stderr": "",
+      "stdout": "N = 20 delta = 6400/2082249 alpha = 9/10\nspeed | negative G pivots | negative B pivots (0-based)\n1.033632282409 | [] | []\n1.033632282410 | [12] | [12]\n5.680851854246 | [0] | [0]\n5.680851854247 | [0, 17] | [0, 17]\n20 | [0, 1] | [0, 1]\nAll pivots are nonzero. All five inertia checks passed.\n",
+      "system_s": 0.0404230000000001,
+      "user_s": 0.9168769999999995,
+      "wall_s": 8.500614167016465
+    }
+  ],
+  "safety_sha256": "d6c5d81e156bc92b4771dd016a72e64c2680d6b165d2344564e76b671613b031",
+  "start": "2026-12-14T20:49:09.733083+00:00",
+  "system": "darwin"
+}

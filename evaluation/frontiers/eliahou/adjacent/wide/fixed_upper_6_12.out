@@ -1,0 +1,10 @@
+control m=200 u=306 a=307 b=310 c=800 L=19 D=20 E=-4
+control m=13 u=14 a=17 b=19 c=26 L=5 D=10 E=0
+control m=16 u=17 a=22 b=30 c=59 L=21 D=15 E=29
+upper k=6 pairs=79 tail=1 events=1139 maximum_m=86 cells=48269 minimum_sample=(15,29,36,58,4,15,12,14) cpu=0.0002
+upper k=7 pairs=308 tail=3 events=8525 maximum_m=213 cells=347640 minimum_sample=(19,36,45,74,4,17,14,14) cpu=0.0013
+upper k=8 pairs=1036 tail=7 events=49373 maximum_m=406 cells=2127501 minimum_sample=(20,37,48,77,4,17,15,11) cpu=0.0074
+upper k=9 pairs=2955 tail=16 events=205874 maximum_m=673 cells=9797089 minimum_sample=(22,41,53,85,4,17,15,11) cpu=0.0353
+upper k=10 pairs=6227 tail=26 events=649297 maximum_m=1026 cells=31829385 minimum_sample=(24,45,58,93,4,17,15,11) cpu=0.1152
+upper k=11 pairs=13965 tail=48 events=1962955 maximum_m=1483 cells=107791475 minimum_sample=(26,49,63,101,4,17,15,11) cpu=0.3298
+upper k=12 pairs=25236 tail=72 events=4774863 maximum_m=2052 cells=272853258 minimum_sample=(28,53,68,109,4,17,15,11) cpu=0.8500

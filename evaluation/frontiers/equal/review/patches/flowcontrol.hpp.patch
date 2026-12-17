@@ -1,0 +1,45 @@
+--- flow.cpp
++++ flowcontrol.hpp
+@@ -11,5 +11,5 @@
+ #include <map>
+ #include <ctime>
+-#include "more/quickjoint.hpp"
++#include "more/toggle.hpp"
+ 
+ namespace tile {
+@@ -510,35 +510,2 @@
+ }
+ }
+-int main(int argc,char** argv){
+-    using namespace tile;
+-    init();
+-    ensure(argc>=2,"input and optional low, high and stride");
+-    string mode=argv[1];
+-    ifstream file(mode,ios::binary);Word count;
+-    ensure(bool(file.read((char*)&count,8)),"input");
+-    Word start=argc>2?stoull(argv[2]):0,end=argc>3?min(count,Word(stoull(argv[3]))):count;
+-    Word step=argc>4?stoull(argv[4]):1;
+-    ensure(step && start<end,"interval");
+-    ensure(argc==6,"usage file start end stride tag");
+-    string name="more/flow-"+string(argv[5])+"-"+to_string(start)+"-"+to_string(end)+"-"+to_string(step)+".bin";
+-    ensure(!ifstream(name,ios::binary),"results exist");
+-    additional.open(name,ios::binary);
+-    ensure(bool(additional),"output");
+-    Census stats;
+-    Word done=0;
+-    for(Word i=start;i<end;i+=step){
+-        Mask a;file.seekg(8+16*i);ensure(bool(file.read((char*)&a,16)),"input record");
+-        int sz=size128(a);
+-        ensure((sz==56||sz==55)&&q7.count(a)>=49,"wrong high-tier side");
+-        Split code(stats);double now=double(clock())/CLOCKS_PER_SEC;
+-        ensure(code.categorize(a,0,13,111),"excess occupancy");
+-        ++done;
+-        double elapsed=double(clock())/CLOCKS_PER_SEC-now;
+-        if(done<=4||elapsed>0.3||done%250==0){
+-            cout<<"i="<<i<<" e="<<q7.count(a)<<" cases="<<code.bouts<<" last="<<elapsed<<" ";stats.show();
+-        }
+-    }
+-    additional.close();ensure(bool(additional),"close");
+-    cout<<"Covered ["<<start<<","<<end<<") of "<<count<<" step="<<step<<" count="<<done<<endl;
+-    stats.show();
+-}

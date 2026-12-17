@@ -1,0 +1,174 @@
+stage	operation	CPU_seconds	elapsed_seconds
+Independent inputs	Independent input and placement checks	0.458	19.903
+Independent rows	Independent row unions	0.270	12.045
+Independent search	independent compile verify	3.388	150.971
+Independent search	independent 13 0	0.675	29.610
+Independent search	independent 19 0	22.825	1143.291
+Independent search	independent 21 1	28.061	471.489
+Independent search	independent 29 2	59.670	763.382
+Independent search	independent 19 1	17.719	125.938
+Supplementary	paper-06 interior	0.258	10.630
+Supplementary	paper-21 rows	0.901	35.805
+Supplementary	paper-02 compile center	1.541	31.433
+Supplementary	paper-02 center 47 1 2 -585 1000000 240	2.891	124.633
+Supplementary	paper-14 compile rough	1.458	32.975
+Supplementary	paper-14 rough 53 1000000 240	7.743	478.586
+Supplementary	paper-13 generate	0.145	12.220
+Supplementary	paper-13 compile control	3.347	224.503
+Supplementary	paper-13 control 22 240 1167	2.648	94.034
+Supplementary	paper-13 positive	0.007	0.013
+Initial A	paper-01 compile exclude	2.238	43.877
+Initial A	paper-02 starting	0.110	2.379
+Initial A	paper-02 compile fast	1.851	40.586
+Initial A	paper-03 check	0.155	5.760
+Initial A	paper-03 compile packed	2.313	50.848
+Initial A	paper-03 packed 18	4.669	205.230
+Initial A	paper-04 compile search	2.078	50.509
+Initial A	paper-05 starting	0.220	15.459
+Initial A	paper-06 compile fast	3.861	176.987
+Initial A	paper-06 fast 29 120000000	17.638	286.290
+Initial A	paper-06 rows	0.206	2.587
+Initial A	paper-06 interior	0.260	3.126
+Initial A	paper-06 cross	3.688	66.927
+Initial A	paper-07 compile search	2.100	27.093
+Initial A	paper-07 search 15 50000000 -3000 3000	2.192	37.227
+Initial A	paper-07 compile terminal	2.667	39.958
+Initial A	paper-07 terminal 23 120000000 -3000 3000	10.152	143.906
+Initial A	paper-07 audit	0.826	10.698
+Initial A	paper-09 audit	1.462	17.375
+Initial A	paper-09 compile search	1.726	17.263
+Initial A	paper-09 search 13 0 240	0.718	7.926
+Initial A	paper-09 search 15 14 240	2.325	29.390
+Initial A	paper-10 compile search	1.740	15.208
+Initial A	paper-10 search 13 240	0.913	10.442
+Initial A	paper-17 compile exclude	2.027	17.451
+Initial A	paper-17 exclude 19 15000000	4.001	43.944
+Initial A	paper-19 compile exclude	1.582	16.116
+Initial A	paper-19 exclude 22 70000000	11.014	149.856
+Initial A	paper-20 check	0.158	2.051
+Initial A	paper-20 compile radius	1.743	18.801
+Initial A	paper-20 radius 13	1.574	21.007
+Initial A	paper-24 compile search	1.677	16.439
+Initial A	paper-24 search 15 50000000 -3000 3000	2.159	25.919
+Initial B	paper-11 check	0.383	12.803
+Initial B	paper-11 compile basic	1.214	27.854
+Initial B	paper-11 basic 14 240	1.326	53.699
+Initial B	paper-11 family	0.086	1.811
+Initial B	paper-11 deviations 27 3	0.140	3.951
+Initial B	paper-11 roots 27 evidence/roots27.txt	0.818	30.346
+Initial B	paper-11 compile accelerated	1.656	38.984
+Initial B	paper-12 inputs	0.175	8.309
+Initial B	paper-12 compile replace	2.006	60.479
+Initial B	paper-12 replace 16 240	5.899	252.513
+Initial B	paper-13 inputs	0.114	2.248
+Initial B	paper-13 overlap	0.629	20.693
+Initial B	paper-13 eligibility 21	0.167	4.124
+Initial B	paper-13 compile fast	1.717	37.238
+Initial B	paper-14 audit	2.549	184.312
+Initial B	paper-14 compile search	4.424	290.607
+Initial B	paper-14 search 13 0 240	0.777	24.154
+Initial B	paper-14 search 15 14 240	2.339	43.493
+Initial B	paper-14 search 17 16 240	7.050	114.355
+Initial B	paper-14 roots	0.072	0.137
+Initial B	paper-14 compile endpoints	1.650	18.321
+Initial B	paper-14 endpoints 22 18 240	6.330	97.659
+Initial B	paper-14 endpoints 24 23 240	10.524	186.111
+Initial B	paper-14 compile rough	1.329	14.409
+Initial B	paper-14 rough 53 1000000 240	6.138	86.703
+Initial B	paper-16 check	0.283	3.294
+Initial B	paper-16 compile basic	1.147	8.669
+Initial B	paper-16 basic 14 240	1.487	18.475
+Initial B	paper-18 compile basic	1.627	21.666
+Initial B	paper-18 basic 13 5000000	1.216	15.538
+Initial B	paper-21 compile pairs	1.633	14.100
+Initial B	paper-21 pairs 19 32000000	8.909	103.470
+Initial B	paper-21 rows 4	0.921	9.500
+Initial B	paper-22 inputs	0.273	2.815
+Initial B	paper-22 windows	0.097	1.013
+Initial B	paper-22 cores	0.292	3.321
+Initial B	paper-22 relaxation	0.056	0.470
+Initial B	paper-22 compile wide	1.991	19.517
+Initial B	paper-22 wide 18 79 139 240	7.987	100.128
+Initial B	paper-22 compile ends	2.292	28.349
+Initial B	paper-22 ends 20 79 139 240 0	7.889	108.270
+Initial B	paper-22 ends 7 47 47 240 0	0.008	0.010
+Initial B	paper-23 inputs	0.267	3.175
+Initial B	paper-23 compile overlap	2.202	24.468
+Initial B	paper-23 overlap 14 79 139 240	4.109	55.256
+Retry	paper-01 compile exclude	1.804	21.257
+Retry	paper-01 exclude 22 70000000	11.283	177.558
+Retry	paper-01 rows	0.063	0.458
+Retry	paper-01 audit 13	40.870	562.005
+Retry	paper-02 starting	0.103	1.016
+Retry	paper-02 compile fast	1.529	20.167
+Retry	paper-02 fast 20 83 240	10.466	145.370
+Retry	paper-02 centers	0.075	0.487
+Retry	paper-02 compile center	1.162	12.731
+Retry	paper-02 center 47 1 2 -585 1000000 240	3.154	42.389
+Retry	paper-02 fast 0 83 240 1170 1170	0.008	0.016
+Retry	paper-04 compile search	1.815	18.526
+Retry	paper-04 search 16 240	6.025	81.625
+Retry	paper-05 starting	0.105	0.872
+Retry	paper-05 compile fast	1.474	14.566
+Retry	paper-05 fast 18 83 240	3.705	37.119
+Retry	paper-05 fast 0 83 240 1170 1170	0.010	0.018
+Retry	paper-11 check	0.384	2.921
+Retry	paper-11 compile basic	0.975	7.230
+Retry	paper-11 basic 14 240	1.466	11.858
+Retry	paper-11 family	0.073	0.327
+Retry	paper-11 deviations 27 3	0.117	0.617
+Retry	paper-11 roots 27 evidence/roots27.txt	0.846	7.495
+Retry	paper-11 compile accelerated	1.280	8.668
+Retry	paper-11 accelerated 27 240	18.193	116.486
+Retry	paper-13 inputs	0.097	0.299
+Retry	paper-13 overlap	0.629	3.473
+Retry	paper-13 eligibility 21	0.152	0.574
+Retry	paper-13 compile fast	1.256	7.987
+Retry	paper-13 fast 21 240	8.398	54.076
+Retry	paper-13 compile family	1.264	7.659
+Retry	paper-13 family 18 240	4.985	37.407
+Retry	paper-13 control	0.059	0.094
+Retry	paper-13 compile control	1.249	7.292
+Retry	paper-13 control 0 240 1170	0.008	0.083
+Retry	paper-13 control check	0.105	0.414
+Retry	paper-13 control 22 240 1167	1.966	12.797
+Row correction	paper-08 core	0.373	9.425
+Interface	paper-08 core	0.314	4.345
+Relocation	paper-08 core	0.316	3.986
+Follow-up	paper-02 starting	0.102	1.027
+Follow-up	paper-02 compile fast	1.566	16.778
+Follow-up	paper-02 fast 20 83 240	10.462	119.118
+Follow-up	paper-02 centers	0.084	0.335
+Follow-up	paper-02 compile center	1.185	7.974
+Follow-up	paper-02 center 47 1 2 -585 1000000 240	3.119	25.822
+Follow-up	paper-02 fast 0 83 240 1170 1170	0.008	0.014
+Follow-up	paper-05 starting	0.097	0.467
+Follow-up	paper-05 compile fast	1.325	9.344
+Follow-up	paper-05 fast 18 83 240	3.688	25.034
+Follow-up	paper-05 compile radius	1.365	8.561
+Follow-up	paper-05 radius 0 83 240 1170 1170	0.009	0.075
+Published entry	Independent input and placement checks	0.495	6.157
+Published entry	Independent row unions	0.306	3.861
+Published entry	paper-02 centers	0.077	0.587
+Published entry	paper-02 compile center	1.238	12.510
+Published entry	paper-02 center 47 1 2 -585 1000000 240	3.149	36.420
+Published entry	paper-06 interior	0.270	2.737
+Published entry	paper-08 core	0.316	2.960
+Published entry	paper-11 deviations 27 3	0.128	0.990
+Published entry	paper-13 control	0.065	0.486
+Published entry	paper-13 compile control	1.289	10.143
+Published entry	paper-13 control 0 240 1170	0.008	0.097
+Published entry	paper-13 control check	0.112	0.824
+Published entry	paper-13 control 22 240 1167	2.006	22.251
+Published entry	paper-14 compile rough	1.121	11.322
+Published entry	paper-14 rough 53 1000000 240	5.923	71.632
+Published entry	paper-21 rows 4	0.896	10.170
+Published entry	paper-22 windows	0.092	0.679
+Published entry	paper-22 cores	0.292	3.121
+Published entry	paper-22 relaxation	0.055	0.376
+Published entry	independent compile verify	1.472	17.184
+Published entry	independent loss 13 mode 0	0.744	10.597
+Published entry	independent loss 19 mode 0	19.196	266.336
+Published entry	independent loss 21 mode 1	26.350	225.721
+Published entry	independent loss 29 mode 2	57.645	413.063
+Published entry	independent loss 19 mode 1	17.825	132.093

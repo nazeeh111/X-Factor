@@ -1,0 +1,22 @@
+R01 1 all orders match, maximizers with copied fire 8 of 8
+R03 1 all qualifying candidates match 4
+R03 1 (30, -8, -4, 9, 4) grid tier 61274 continuous 61275
+counterpoint q -3527/10 delta -1 scaled error 9574062835534691/156250000000
+R03 1 single probe floor -1000 4000
+R03 1 single probe floor -750 3563
+R03 1 single probe floor -500 4000
+R03 1 single probe floor -250 2625
+R03 1 single probe floor 750 500
+R03 1 single probe floor 1000 0
+R03 1 simple witnesses for 4000 [(-1000,), (-500,)]
+R01 2 all orders match, maximizers with copied fire 8 of 8
+R03 2 all qualifying candidates match 10
+R03 2 (30, -8, 4, 6, -1) grid tier 53818 continuous 53819
+counterpoint q -6947/10 delta -1 scaled error 33636250685975519/625000000000
+R03 2 single probe floor -1000 0
+R03 2 single probe floor -750 1813
+R03 2 single probe floor -500 4000
+R03 2 single probe floor -250 3875
+R03 2 single probe floor 750 1750
+R03 2 single probe floor 1000 0
+R03 2 simple witnesses for 4000 [(-500,)]

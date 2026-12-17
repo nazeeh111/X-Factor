@@ -1,0 +1,20 @@
+slack 0 nodes 571 arcs 836
+slack 1 nodes 1378 arcs 2542
+Posted order rejected at 1782 and retained at 1783.
+extra_machine=-1 branches=29 contradictions=15 row_scans=2284
+extra_machine=0 branches=29 contradictions=15 row_scans=2748
+extra_machine=1 branches=29 contradictions=15 row_scans=2427
+extra_machine=2 branches=29 contradictions=15 row_scans=2385
+extra_machine=3 branches=55 contradictions=28 row_scans=4971
+extra_machine=4 branches=69 contradictions=35 row_scans=5163
+extra_machine=5 branches=29 contradictions=15 row_scans=2322
+extra_machine=6 branches=29 contradictions=15 row_scans=2649
+extra_machine=7 branches=59 contradictions=30 row_scans=4606
+extra_machine=8 branches=29 contradictions=15 row_scans=2345
+extra_machine=9 branches=31 contradictions=16 row_scans=2749
+extra_machine=10 branches=33 contradictions=17 row_scans=2805
+extra_machine=11 branches=31 contradictions=16 row_scans=2850
+extra_machine=12 branches=49 contradictions=25 row_scans=3855
+extra_machine=13 branches=29 contradictions=15 row_scans=2435
+extra_machine=14 branches=55 contradictions=28 row_scans=4892
+Build and replay 55.832 wall s, 3.070 child CPU s

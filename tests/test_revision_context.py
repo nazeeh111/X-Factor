@@ -1,4 +1,4 @@
-"""Research packets keep a corrected assessment and the user's current lesson preference."""
+"""Research packets keep a corrected assessment across restarts."""
 from pathlib import Path
 import json
 import subprocess
@@ -10,25 +10,6 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class RevisionContext(unittest.TestCase):
-    def test_resume_switches_teaching_without_spending_or_replacing_research_request(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            cfg = root / "config.json"
-            cfg.write_text("{}")
-            run = root / "run"
-
-            def call(*args):
-                raw = subprocess.check_output([sys.executable, str(ROOT / "research"), *map(str, args)],
-                                              stderr=subprocess.DEVNULL)
-                return json.loads(raw)
-
-            original = call("Research this question", "--run", run, "--config", cfg, "--learning", "both")
-            off = call("--resume", run, "--learning", "off")
-            self.assertIn("learning", original)
-            self.assertEqual(off, {k: v for k, v in original.items() if k != "learning"})
-            self.assertNotIn("learning", json.loads((run / "state.json").read_text())["pending"])
-            self.assertEqual(call("--resume", run, "--learning", "both"), original)
-
     def test_model_receives_previous_and_effective_finding_after_a_correction(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -1,0 +1,4 @@
+size 64 input q7-64.bin records=0 from=0 to=0 stride=1
+a=64 index=0 layers=0 widths=0 visits=0 stored=0 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.015861
+Closed q7-64.bin [0,0) of 0 stride=1 cumulative=0 candidates=0 direct=0 best=-1
+{"start": "2026-12-14T10:55:44.705549+00:00", "command": ["./primary", "64", "q7-64.bin"], "log": "upper-64.log", "exit": 0, "cpu": 0.01594, "rss": 3817472, "wall": 0.18, "limit": 100}

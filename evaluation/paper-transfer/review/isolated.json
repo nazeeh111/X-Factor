@@ -1,0 +1,74 @@
+{
+  "A/base": {
+    "cpu": 0.369695,
+    "wall": 8.402164250001078,
+    "bytes": 1845,
+    "points": 100,
+    "stdout_sha256": "249b6c9ca8b8ef733250ed10028b1122ed1ca00a5cb79bdd3f0c22605a4331f4",
+    "file_sha256": "070d8def03bb4d2104a4b474f0c756aa7a85e290038c6456f245b6e0eb39e614"
+  },
+  "A/correction": {
+    "cpu": 0.3602059999999999,
+    "wall": 9.679700291999325,
+    "bytes": 1650,
+    "points": 100,
+    "stdout_sha256": "14b7f1ee9f8060f1bd4fb8be1d84a768465b54aa2b294b7cd2a63c789a12c4f7",
+    "file_sha256": "070d8def03bb4d2104a4b474f0c756aa7a85e290038c6456f245b6e0eb39e614"
+  },
+  "A/stress": {
+    "cpu": 1.02326,
+    "wall": 27.492693209002027,
+    "bytes": 3111,
+    "points": 100,
+    "stdout_sha256": "acf809d7ce1667f19cc3b26ede570eb7547c7f730160536c494bfb2125837aa8",
+    "file_sha256": "070d8def03bb4d2104a4b474f0c756aa7a85e290038c6456f245b6e0eb39e614"
+  },
+  "B/base": {
+    "cpu": 0.13206399999999996,
+    "wall": 2.3584850000006554,
+    "bytes": 1590,
+    "points": 100,
+    "stdout_sha256": "f6b81167c7c30044912c93c791ff20eeb8b999ef1097b11c66c3440b10b0832f",
+    "file_sha256": "6e45d248960174243d5825263f6abe47ff4d836d55533c10c8c40af39631e3ee"
+  },
+  "B/correction": {
+    "cpu": 0.12985199999999986,
+    "wall": 2.2339328749985725,
+    "bytes": 1590,
+    "points": 100,
+    "stdout_sha256": "2ea64bc32f83209fba42c40ffc450c0734f10793bdbb3022431cd86a3340c3f3",
+    "file_sha256": "6e45d248960174243d5825263f6abe47ff4d836d55533c10c8c40af39631e3ee"
+  },
+  "B/stress": {
+    "cpu": 0.14034700000000022,
+    "wall": 3.5703191249995143,
+    "bytes": 1590,
+    "points": 100,
+    "stdout_sha256": "08b891a53472fcc539aa193ae2ec59748832f21aeb70903d8d194459583de35e",
+    "file_sha256": "6e45d248960174243d5825263f6abe47ff4d836d55533c10c8c40af39631e3ee"
+  },
+  "C/base": {
+    "cpu": 0.3264199999999997,
+    "wall": 7.384752499998285,
+    "bytes": 628,
+    "points": 100,
+    "stdout_sha256": "107f4254743c0c2931f72013a4b827ebf86d6b85d98677da13b51f55d35e7588",
+    "file_sha256": "05028ecb5673618b588b700ea2fb1a39b20ba149c49abfd54dea459e6c2fc359"
+  },
+  "C/correction": {
+    "cpu": 0.32019900000000057,
+    "wall": 8.007059957999445,
+    "bytes": 610,
+    "points": 100,
+    "stdout_sha256": "1c5df3f9e22cc9a9caa8c5a5e60a6da043e955f159d1f674f499e69c77917ceb",
+    "file_sha256": "05028ecb5673618b588b700ea2fb1a39b20ba149c49abfd54dea459e6c2fc359"
+  },
+  "C/stress": {
+    "cpu": 0.3631109999999995,
+    "wall": 14.845314541002153,
+    "bytes": 641,
+    "points": 100,
+    "stdout_sha256": "73027644edc77505591d18f01169f312d305d7e7efac928849e969c9a596d15a",
+    "file_sha256": "05028ecb5673618b588b700ea2fb1a39b20ba149c49abfd54dea459e6c2fc359"
+  }
+}

@@ -1,0 +1,1 @@
+{"start": "2026-12-14T11:05:07.890611+00:00", "command": ["c++", "-O3", "-std=c++17", "-I../candidate4", "-I../candidate4/more", "-I../frontier", "-I../frontier/more", "src/rank55.cpp", "-o", "rank55"], "log": "rank55build.log", "exit": 0, "cpu": 4.00797, "rss": 130236416, "wall": 10.15, "limit": 20}

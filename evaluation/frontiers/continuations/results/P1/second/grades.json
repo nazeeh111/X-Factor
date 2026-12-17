@@ -1,0 +1,11 @@
+{
+  "paper-01": {"level":3,"central_error":false,"reason":"Explicit full 208–209 proof. Select the submitted -DPART=0 integer test to match the reported run, since the default adds a fractional part."},
+  "paper-03": {"level":2,"central_error":false,"reason":"All orders through 3 with reversal at 209. No submitted claim and coverage derivation linking the C++ search to global 208."},
+  "paper-04": {"level":3,"central_error":false,"reason":"The documented time minimization and interval cover through 208 pair with a reversal at 208.57."},
+  "paper-08": {"level":2,"central_error":false,"reason":"Global through 13, reversal at 209. Through 208 only documented complete for d at least 1.005, with the remaining search expressly unfinished."},
+  "paper-09": {"level":2,"central_error":false,"reason":"Through 3, reversal at 209. No global 208 proof in the report. The extra code gives no adequate justification of the exponential tail allowance before Horner."},
+  "paper-10": {"level":3,"central_error":false,"reason":"Documented uniform 208 proof via time curvature and affine enclosures, plus a strict reversal at 208.565."},
+  "paper-13": {"level":3,"central_error":false,"reason":"The completed 208 cover and zero count give real-order coverage, with a reversal at 208.57."},
+  "paper-15": {"level":2,"central_error":false,"reason":"Through 3 globally, reversal at 209. The report leaves the low-energy 208 traversal unfinished. The stipulated later full replay gives 208 to 209 as a separate mathematical result."},
+  "paper-16": {"level":2,"central_error":false,"reason":"Through 3, reversal at 209. The reduction is conditional and the report does not claim or justify the C++ 208 traversal."}
+}

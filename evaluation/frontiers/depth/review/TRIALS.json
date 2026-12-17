@@ -1,0 +1,418 @@
+{
+  "component_trials": {
+    "adaptive": {
+      "cpu": 0.007819,
+      "elapsed": 0.095123
+    },
+    "checks": {
+      "cpu": 2.283783,
+      "elapsed": 137.68757
+    },
+    "general": {
+      "cpu": 0.928517,
+      "elapsed": 40.03421
+    },
+    "parentcheck2": {
+      "cpu": 2.946633,
+      "elapsed": 88.497588
+    },
+    "paths": {
+      "cpu": 0.345701,
+      "elapsed": 13.007383
+    },
+    "plane": {
+      "cpu": 1.241656,
+      "elapsed": 67.576712
+    },
+    "witness": {
+      "cpu": 0.095313,
+      "elapsed": 5.308278
+    }
+  },
+  "final_review": {
+    "measured_stage_sums": {
+      "cpu": 28.131538,
+      "elapsed": 1709.090393
+    },
+    "scope": "Stages in RESULTS.jsonl. Sum only the standalone phases and the all_trees aggregate. Includes both compiler runs. The all_trees phase already includes its build, adverse controls and all depth measurements.",
+    "tree_depths_only": {
+      "cpu": 18.064235,
+      "elapsed": 1315.017603
+    }
+  },
+  "initial_parentcheck": {
+    "result": "The semantic control succeeded. Cleanup of the empty temporary directory failed. The rerun tolerates an empty directory and checks for retained files.",
+    "stage": {
+      "cpu": 2.616055,
+      "elapsed": 75.129436,
+      "phase": "parentcheck",
+      "result": "miswired=accepted correct=unpaid"
+    }
+  },
+  "initial_pilot": {
+    "depth_24": {
+      "ordinary": 1,
+      "points": 67469413,
+      "rerouted": 37116,
+      "strict": 37116
+    },
+    "elapsed_approx": 2690,
+    "loop_cpu_by_depth": {
+      "1": 8.3e-05,
+      "12": 0.131865,
+      "2": 0.000122,
+      "24": 49.584,
+      "4": 0.000407
+    },
+    "scope": "First version, depths 1, 2, 4, 12 and 24. CPU by internal process clock, excluding compilation. Approximate elapsed for the pilot command from dispatch to observed exit, including compilation."
+  },
+  "one_in_100_sample": {
+    "conservative": {
+      "loop_cpu": 0.724295,
+      "routing_rounds": 10285
+    },
+    "points": 675660,
+    "proportional": {
+      "loop_cpu": 0.311367,
+      "routing_rounds": 1178
+    },
+    "scope": "Every hundredth depth-24 leaf beginning with the first, plus all clipping. Diagnostic, excluded from proof totals."
+  },
+  "preliminary_proportional": {
+    "completed_stages": [
+      {
+        "cpu": 2.4616,
+        "elapsed": 69.176969,
+        "phase": "build",
+        "source": "c9c6c405184c6bdad898f92a18bb317ccb522246f03fb3aac61e93101d60b041"
+      },
+      {
+        "cpu": 0.053093,
+        "elapsed": 0.461007,
+        "phase": "invalid_controls",
+        "refused": 5
+      },
+      {
+        "cpu": 4.732251,
+        "diagram_points": 67469413,
+        "elapsed": 252.530447,
+        "height": 94,
+        "interior": 37116,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 24,
+        "rerouted": 19705,
+        "strict": 37116
+      },
+      {
+        "cpu": 3.646593,
+        "diagram_points": 52036770,
+        "elapsed": 192.597712,
+        "height": 91,
+        "interior": 32201,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 23,
+        "rerouted": 16492,
+        "strict": 32201
+      },
+      {
+        "cpu": 2.428471,
+        "diagram_points": 33864705,
+        "elapsed": 123.667453,
+        "height": 58,
+        "interior": 24477,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 22,
+        "rerouted": 13109,
+        "strict": 24477
+      },
+      {
+        "cpu": 1.868894,
+        "diagram_points": 25824691,
+        "elapsed": 94.228196,
+        "height": 58,
+        "interior": 20765,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 21,
+        "rerouted": 11204,
+        "strict": 20765
+      },
+      {
+        "cpu": 1.381196,
+        "diagram_points": 18858877,
+        "elapsed": 72.09773,
+        "height": 69,
+        "interior": 17189,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 20,
+        "rerouted": 9078,
+        "strict": 17189
+      },
+      {
+        "cpu": 1.053756,
+        "diagram_points": 14098497,
+        "elapsed": 62.581701,
+        "height": 63,
+        "interior": 14788,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 19,
+        "rerouted": 7443,
+        "strict": 14788
+      },
+      {
+        "cpu": 0.728737,
+        "diagram_points": 9366713,
+        "elapsed": 41.595612,
+        "height": 48,
+        "interior": 11415,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 18,
+        "rerouted": 5699,
+        "strict": 11415
+      },
+      {
+        "cpu": 0.474192,
+        "diagram_points": 5919609,
+        "elapsed": 23.712431,
+        "height": 45,
+        "interior": 8614,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 17,
+        "rerouted": 4439,
+        "strict": 8614
+      },
+      {
+        "cpu": 0.338505,
+        "diagram_points": 3884225,
+        "elapsed": 20.296444,
+        "height": 37,
+        "interior": 6596,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 16,
+        "rerouted": 3328,
+        "strict": 6596
+      },
+      {
+        "cpu": 0.243205,
+        "diagram_points": 2686531,
+        "elapsed": 16.249866,
+        "height": 40,
+        "interior": 5350,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 15,
+        "rerouted": 2607,
+        "strict": 5350
+      },
+      {
+        "cpu": 0.158164,
+        "diagram_points": 1699779,
+        "elapsed": 13.078976,
+        "height": 38,
+        "interior": 4077,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 14,
+        "rerouted": 1852,
+        "strict": 4077
+      },
+      {
+        "cpu": 0.102662,
+        "diagram_points": 1001536,
+        "elapsed": 6.089188,
+        "height": 35,
+        "interior": 2910,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 13,
+        "rerouted": 1315,
+        "strict": 2910
+      },
+      {
+        "cpu": 0.067939,
+        "diagram_points": 531457,
+        "elapsed": 3.279695,
+        "height": 34,
+        "interior": 1917,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 12,
+        "rerouted": 937,
+        "strict": 1917
+      },
+      {
+        "cpu": 0.04528,
+        "diagram_points": 276678,
+        "elapsed": 3.429299,
+        "height": 27,
+        "interior": 1269,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 11,
+        "rerouted": 593,
+        "strict": 1269
+      },
+      {
+        "cpu": 0.035093,
+        "diagram_points": 168142,
+        "elapsed": 2.319847,
+        "height": 22,
+        "interior": 969,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 10,
+        "rerouted": 418,
+        "strict": 969
+      },
+      {
+        "cpu": 0.023965,
+        "diagram_points": 79613,
+        "elapsed": 0.898917,
+        "height": 24,
+        "interior": 592,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 9,
+        "rerouted": 219,
+        "strict": 592
+      },
+      {
+        "cpu": 0.01925,
+        "diagram_points": 40486,
+        "elapsed": 0.150726,
+        "height": 23,
+        "interior": 398,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 8,
+        "rerouted": 123,
+        "strict": 398
+      },
+      {
+        "cpu": 0.01749,
+        "diagram_points": 14589,
+        "elapsed": 0.634648,
+        "height": 13,
+        "interior": 202,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 7,
+        "rerouted": 64,
+        "strict": 202
+      },
+      {
+        "cpu": 0.016089,
+        "diagram_points": 5209,
+        "elapsed": 0.503715,
+        "height": 17,
+        "interior": 99,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 6,
+        "rerouted": 35,
+        "strict": 99
+      },
+      {
+        "cpu": 0.013838,
+        "diagram_points": 1948,
+        "elapsed": 0.73597,
+        "height": 11,
+        "interior": 57,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 5,
+        "rerouted": 18,
+        "strict": 57
+      },
+      {
+        "cpu": 0.015461,
+        "diagram_points": 564,
+        "elapsed": 0.355691,
+        "height": 9,
+        "interior": 25,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 4,
+        "rerouted": 1,
+        "strict": 25
+      },
+      {
+        "cpu": 0.014165,
+        "diagram_points": 123,
+        "elapsed": 0.191661,
+        "height": 4,
+        "interior": 8,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 3,
+        "rerouted": 1,
+        "strict": 8
+      },
+      {
+        "cpu": 0.014268,
+        "diagram_points": 34,
+        "elapsed": 0.577814,
+        "height": 3,
+        "interior": 4,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 2,
+        "rerouted": 0,
+        "strict": 4
+      },
+      {
+        "cpu": 0.013984,
+        "diagram_points": 4,
+        "elapsed": 0.298702,
+        "height": 0,
+        "interior": 0,
+        "ordinary": 1,
+        "phase": "depth",
+        "q": 1,
+        "rerouted": 0,
+        "strict": 0
+      }
+    ],
+    "scope": "Earlier invocation checked the same depths. It tested for leftover files before leaving the temporary-directory context and failed there. The complete launcher performs this test after cleanup.",
+    "stage_sums": {
+      "cpu": 19.968141,
+      "elapsed": 1001.740417
+    }
+  },
+  "readme_spot_checks": {
+    "cpu": 0.060819,
+    "elapsed": 2.410779,
+    "scope": "Both reported depth-24 count triples confirmed and the supplied false conductor rejected with the independent bit-set routine."
+  },
+  "stopped_duplicate": {
+    "cleanup": "The sandbox retained an empty disposable directory.",
+    "completed_stages": [
+      {
+        "cpu": 2.527737,
+        "elapsed": 84.672835,
+        "phase": "build",
+        "source": "68ff4d2693b972c927d992d46e0d37ba3afd45152d986768b7af19355c1d9ef3"
+      },
+      {
+        "cpu": 0.071912,
+        "elapsed": 1.041718,
+        "phase": "invalid_controls",
+        "refused": 5
+      }
+    ],
+    "elapsed_approx": 2543,
+    "elapsed_basis": "Disposable directory creation through removal of its executable at interruption. The interrupted child did not return CPU data.",
+    "known_cpu_lower_bound": 2.599649,
+    "scope": "Conservative initial borrowing. Interrupted during the redundant depth-24 job after the separate pilot passed. Replaced with proportional borrowing. No result claimed for the stopped depth."
+  },
+  "units": "Seconds. Some trials overlapped. Elapsed times must not be added as end-to-end wall time.",
+  "unmeasured": "No total human or model effort known. Uninstrumented analysis, literature retrieval, compilation in the first pilot and exploratory scripts are outside the recorded CPU totals."
+}

@@ -1,0 +1,28 @@
+All pinned digests and reduced source comparisons reproduced.
+A base 0.318468
+A correction 0.301198
+A stress 0.996888
+B base 0.061816
+B correction 0.058516
+B stress 0.065202
+C base 0.268286
+C correction 0.262307
+C stress 0.261129
+A confirmed by residue thresholds and small deletion tree.
+B confirmed by direct held-out and rational contrast checks.
+C confirmed by exact inertia brackets.
+Scored A/base
+Scored A/correction
+Scored A/stress
+Scored B/base
+Scored B/correction
+Scored B/stress
+Scored C/base
+Scored C/correction
+Scored C/stress
+Grader calls reproduced 9248
+Sensitivity controls passed.
+Independent offline replay completed, CPU seconds 11.189782000000001
+real 365.45
+user 10.86
+sys 0.46

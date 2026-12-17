@@ -1,0 +1,5 @@
+Q5 tested first layers=245 ordered pairs=3653195 accepted=177126 fixed pairs=10419 threshold comparisons=91876 positives=25726
+Q5 A=4105 B=12425 contacts=2 prior=3 distinct=2 tiny=1 directions 1 0 1 0 3
+Q6 A=2825082889 B=118764233 contacts=2 prior=3 distinct=2 tiny=2 directions 4 3 4 3 3 3
+Strict cap attained at minimum width after 6 deterministic trials
+{"start": "2026-12-12T21:17:20.269871+00:00", "command": ["./fast_stress"], "exit": 0, "log": "fast-stress.log", "cpu": 2.43686, "rss": 12648448, "wall": 91.739}

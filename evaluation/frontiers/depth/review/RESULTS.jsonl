@@ -1,0 +1,39 @@
+{"cpu": 0.477499, "elapsed": 25.243104, "phase": "boundary", "result": {"cases": 334, "earlier_residue_range": 73, "equality": 23, "large": 86, "last_window_position": 91, "negative_control": 1, "rejected_conductor": 22, "shifted": 155}}
+{"cpu": 0.424406, "elapsed": 25.678157, "phase": "small", "result": {"cases": 5792, "earlier_residue_range": 5792, "equality": 0, "large": 3895, "last_window_position": 3935, "shifted": 4514}}
+{"cpu": 1.198925, "elapsed": 63.101515, "phase": "grid", "result": [{"ideals": 20, "q": 1, "samples": 2370, "tables": 5, "walls": 780, "zero_ideals": 1}, {"ideals": 712, "q": 2, "samples": 2370, "tables": 31, "walls": 1656, "zero_ideals": 1}, {"ideals": 34576, "q": 3, "samples": 2370, "tables": 137, "walls": 2150, "zero_ideals": 1}, {"ideals": 2219761, "q": 4, "samples": 2370, "tables": 452, "walls": 2280, "zero_ideals": 1}]}
+{"cases": 21, "cpu": 0.083754, "elapsed": 4.011578, "endpoint": {"a": 16068, "axis_maxima": [23, 24, 23], "b": 16770, "c": 384984, "counts": [17548, 2919, 136], "m": 16041, "q": 24}, "phase": "witness"}
+{"cpu": 0.000602, "elapsed": 0.001286, "phase": "planar", "result": {"ideals": 14, "lines": 2, "q": 1, "samples": 3, "slabs": 1, "tables": 3, "vertical_regions": 9, "zero_ideals": 1}}
+{"cpu": 0.003237, "elapsed": 0.003928, "phase": "planar", "result": {"ideals": 342, "lines": 14, "q": 2, "samples": 72, "slabs": 6, "tables": 13, "vertical_regions": 432, "zero_ideals": 1}}
+{"cpu": 0.077985, "elapsed": 4.98299, "phase": "planar", "result": {"ideals": 17923, "lines": 48, "q": 3, "samples": 1008, "slabs": 28, "tables": 66, "vertical_regions": 10080, "zero_ideals": 1}}
+{"cpu": 1.133657, "elapsed": 58.765366, "phase": "planar", "result": {"ideals": 2042192, "lines": 102, "q": 4, "samples": 5760, "slabs": 80, "tables": 299, "vertical_regions": 86400, "zero_ideals": 1}}
+{"cpu": 0.370362, "critical": [{"all_k": 0, "i_then_k": 12, "q": 2, "s": 1, "t": 1}, {"all_k": 0, "counts": [2215, 624, 1932], "i_then_k": 168, "q": 14, "s": 5, "t": 13}, {"all_k": 0, "counts": [40061, 5145, 7818], "i_then_k": 801, "q": 30, "s": 18, "t": 20}, {"all_k": 0, "counts": [336224, 25166, 50314], "i_then_k": 2287, "q": 52, "s": 31, "t": 36}, {"all_k": 0, "i_then_k": 31873, "q": 199, "s": 120, "t": 138}], "elapsed": 17.07373, "outside": {"all_k": -360, "axis_maxima": [14, 24, 23], "c": 227736, "carries": 55, "counts": [16780, 2628, 4048], "generators": [9489, 9490, 9516, 10218], "q": 24}, "phase": "paths", "result": {"criteria": 14603, "equalities": 4, "terminal_ranks": 682987}}
+{"cpu": 0.990912, "elapsed": 53.134841, "phase": "general", "result": {"adjacent": 2803, "cases": 5962, "d1": 419, "d10": 12, "d11": 1, "d2": 704, "d3": 1011, "d4": 1210, "d5": 1022, "d6": 801, "d7": 496, "d8": 220, "d9": 66, "first": 202, "margin_zero": 90, "past_grading": 1132, "second": 18, "strict": 5742}}
+{"cpu": 0.009608, "elapsed": 1.226871, "phase": "adaptive", "result": {"a": 1120, "b": 1121, "c": 11360, "counts": [542, 147, 1044], "m": 1000, "missing_parent": [1, 0, 1], "normalized_value": "-8/11", "q": 12, "reached": [1, 0, 2]}}
+{"cpu": 2.730319, "elapsed": 74.865085, "phase": "parentcheck", "result": "miswired=accepted correct=unpaid"}
+{"cpu": 2.493049, "elapsed": 65.128445, "phase": "build", "source": "c9c6c405184c6bdad898f92a18bb317ccb522246f03fb3aac61e93101d60b041"}
+{"cpu": 0.059907, "elapsed": 0.675223, "phase": "invalid_controls", "refused": 5}
+{"cpu": 4.906594, "diagram_points": 67469413, "elapsed": 327.454246, "height": 94, "interior": 37116, "ordinary": 1, "phase": "depth", "q": 24, "rerouted": 19705, "strict": 37116}
+{"cpu": 3.796124, "diagram_points": 52036770, "elapsed": 296.458237, "height": 91, "interior": 32201, "ordinary": 1, "phase": "depth", "q": 23, "rerouted": 16492, "strict": 32201}
+{"cpu": 2.517808, "diagram_points": 33864705, "elapsed": 157.14959, "height": 58, "interior": 24477, "ordinary": 1, "phase": "depth", "q": 22, "rerouted": 13109, "strict": 24477}
+{"cpu": 1.988266, "diagram_points": 25824691, "elapsed": 162.779379, "height": 58, "interior": 20765, "ordinary": 1, "phase": "depth", "q": 21, "rerouted": 11204, "strict": 20765}
+{"cpu": 1.440994, "diagram_points": 18858877, "elapsed": 124.865153, "height": 69, "interior": 17189, "ordinary": 1, "phase": "depth", "q": 20, "rerouted": 9078, "strict": 17189}
+{"cpu": 1.064184, "diagram_points": 14098497, "elapsed": 81.518593, "height": 63, "interior": 14788, "ordinary": 1, "phase": "depth", "q": 19, "rerouted": 7443, "strict": 14788}
+{"cpu": 0.742069, "diagram_points": 9366713, "elapsed": 59.482286, "height": 48, "interior": 11415, "ordinary": 1, "phase": "depth", "q": 18, "rerouted": 5699, "strict": 11415}
+{"cpu": 0.484206, "diagram_points": 5919609, "elapsed": 36.349962, "height": 45, "interior": 8614, "ordinary": 1, "phase": "depth", "q": 17, "rerouted": 4439, "strict": 8614}
+{"cpu": 0.329678, "diagram_points": 3884225, "elapsed": 25.339512, "height": 37, "interior": 6596, "ordinary": 1, "phase": "depth", "q": 16, "rerouted": 3328, "strict": 6596}
+{"cpu": 0.234239, "diagram_points": 2686531, "elapsed": 17.064924, "height": 40, "interior": 5350, "ordinary": 1, "phase": "depth", "q": 15, "rerouted": 2607, "strict": 5350}
+{"cpu": 0.160513, "diagram_points": 1699779, "elapsed": 9.617135, "height": 38, "interior": 4077, "ordinary": 1, "phase": "depth", "q": 14, "rerouted": 1852, "strict": 4077}
+{"cpu": 0.104043, "diagram_points": 1001536, "elapsed": 6.391662, "height": 35, "interior": 2910, "ordinary": 1, "phase": "depth", "q": 13, "rerouted": 1315, "strict": 2910}
+{"cpu": 0.06555, "diagram_points": 531457, "elapsed": 4.014027, "height": 34, "interior": 1917, "ordinary": 1, "phase": "depth", "q": 12, "rerouted": 937, "strict": 1917}
+{"cpu": 0.044908, "diagram_points": 276678, "elapsed": 1.750836, "height": 27, "interior": 1269, "ordinary": 1, "phase": "depth", "q": 11, "rerouted": 593, "strict": 1269}
+{"cpu": 0.030555, "diagram_points": 168142, "elapsed": 0.266769, "height": 22, "interior": 969, "ordinary": 1, "phase": "depth", "q": 10, "rerouted": 418, "strict": 969}
+{"cpu": 0.02332, "diagram_points": 79613, "elapsed": 0.209696, "height": 24, "interior": 592, "ordinary": 1, "phase": "depth", "q": 9, "rerouted": 219, "strict": 592}
+{"cpu": 0.020964, "diagram_points": 40486, "elapsed": 1.2258, "height": 23, "interior": 398, "ordinary": 1, "phase": "depth", "q": 8, "rerouted": 123, "strict": 398}
+{"cpu": 0.017469, "diagram_points": 14589, "elapsed": 0.746031, "height": 13, "interior": 202, "ordinary": 1, "phase": "depth", "q": 7, "rerouted": 64, "strict": 202}
+{"cpu": 0.015535, "diagram_points": 5209, "elapsed": 0.645682, "height": 17, "interior": 99, "ordinary": 1, "phase": "depth", "q": 6, "rerouted": 35, "strict": 99}
+{"cpu": 0.014896, "diagram_points": 1948, "elapsed": 0.214709, "height": 11, "interior": 57, "ordinary": 1, "phase": "depth", "q": 5, "rerouted": 18, "strict": 57}
+{"cpu": 0.014518, "diagram_points": 564, "elapsed": 0.448428, "height": 9, "interior": 25, "ordinary": 1, "phase": "depth", "q": 4, "rerouted": 1, "strict": 25}
+{"cpu": 0.01783, "diagram_points": 123, "elapsed": 0.340519, "height": 4, "interior": 8, "ordinary": 1, "phase": "depth", "q": 3, "rerouted": 1, "strict": 8}
+{"cpu": 0.014301, "diagram_points": 34, "elapsed": 0.475847, "height": 3, "interior": 4, "ordinary": 1, "phase": "depth", "q": 2, "rerouted": 0, "strict": 4}
+{"cpu": 0.015671, "diagram_points": 4, "elapsed": 0.20858, "height": 0, "interior": 0, "ordinary": 1, "phase": "depth", "q": 1, "rerouted": 0, "strict": 0}
+{"cpu": 20.630272, "diagram_points": 237830193, "elapsed": 1381.001942, "interior": 191038, "ordinary": 24, "phase": "all_trees", "rerouted": 98680, "strict": 191038}

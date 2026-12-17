@@ -1,0 +1,15 @@
+size 56 input batch/y46.bin records=15626 from=15000 to=15626 stride=1
+Priority threshold=48 E=0..55
+a=56 index=15001 layers=1 widths=7 visits=1361 stored=1175 pairs=47613 joins=33303 residual=25212 branches=65985 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.026105
+seen=1 candidates=0 checked=0 best=-1 last=0.010147
+a=56 index=15002 layers=2 widths=14 visits=2722 stored=2350 pairs=95226 joins=66761 residual=51518 branches=136404 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.034018
+seen=2 candidates=0 checked=0 best=-1 last=0.007816
+a=56 index=15003 layers=3 widths=23 visits=3534 stored=3090 pairs=97971 joins=66779 residual=51524 branches=136410 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.036803
+seen=3 candidates=0 checked=0 best=-1 last=0.002696
+a=56 index=15004 layers=4 widths=32 visits=4349 stored=3837 pairs=101384 joins=66822 residual=51545 branches=136431 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.036945
+seen=4 candidates=0 checked=0 best=-1 last=0.000101
+a=56 index=15500 layers=500 widths=3757 visits=1751761 stored=671358 pairs=7781213 joins=2918653 residual=1790107 branches=5311335 degreeOK=2 fills=0 attempts=0 complete=0 graphs=0 cpu=0.884635
+seen=500 candidates=0 checked=0 best=-1 last=0.001216
+a=56 index=15626 layers=626 widths=4809 visits=2175591 stored=963561 pairs=10408832 joins=4217950 residual=2571358 branches=8592343 degreeOK=2 fills=0 attempts=0 complete=0 graphs=0 cpu=1.24231
+Closed batch/y46.bin [15000,15626) of 15626 stride=1 cumulative=626 candidates=0 direct=0 best=-1
+{"start": "2026-12-14T11:39:20.378141+00:00", "command": ["./rank", "56", "batch/y46.bin", "48", "15000", "15626", "1"], "log": "low-y46-15000.log", "exit": 0, "cpu": 1.24331, "rss": 11059200, "wall": 5.052, "limit": 180}

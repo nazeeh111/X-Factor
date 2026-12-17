@@ -111,11 +111,7 @@ def run_python(script, arguments=(), *, cwd=None, packet=None, sibling_directory
     return json.loads(completed.stdout)
 
 
-def verify_commitment_links(source, primary, learning, outcomes):
-    require(
-        learning["primary_grade_sha256"] == primary["aggregate_sha256"],
-        "Learning grade does not reference the frozen primary grade.",
-    )
+def verify_commitment_links(source, primary, outcomes):
     require(
         outcomes["scientific_candidate_commit"] == CANDIDATE_COMMIT,
         "Scientific candidate commit changed.",
@@ -123,7 +119,6 @@ def verify_commitment_links(source, primary, learning, outcomes):
     for field, manifest in (
         ("benchmark_source_aggregate_sha256", source),
         ("primary_grade_aggregate_sha256", primary),
-        ("learning_grade_aggregate_sha256", learning),
     ):
         require(
             outcomes[field] == manifest["aggregate_sha256"],
@@ -143,7 +138,6 @@ def replay_controls(scratch):
 
 def replay_submissions(scratch, outcomes):
     expected = read_json(ROOT / "frozen-grade/numeric_scores.json")["candidates"]
-    learned = read_json(ROOT / "frozen-grade/learning/learning_scores.json")["candidates"]
     summaries = {}
     for label, metadata in outcomes["submissions"].items():
         submission = ROOT / "submissions" / label
@@ -152,16 +146,11 @@ def replay_submissions(scratch, outcomes):
         for filename, expected_digest in (
             ("result.json", original_grade["result_sha256"]),
             ("timed_answer.md", original_grade["final_sha256"]),
-            ("lesson.md", learned[label]["lesson_sha256"]),
         ):
             require(
                 file_digest(submission / filename) == expected_digest,
                 f"Submitted artifact hash changed: {label}/{filename}",
             )
-        require(
-            learned[label]["grounding_correctness_score"] == metadata["lesson_score"] == 2,
-            f"Frozen optional-lesson score changed: {label}",
-        )
         actual_grade = run_python(
             scratch / "score.py",
             (case, submission / "result.json", "--details"),
@@ -190,7 +179,6 @@ def replay_submissions(scratch, outcomes):
             "workflow": metadata["workflow"],
             "score": actual_grade["score"],
             "seconds": metadata["seconds"],
-            "optional_lesson": metadata["lesson_score"],
         }
     return summaries
 
@@ -249,12 +237,11 @@ def main():
     verify_manifest(ROOT, "RELEASE_MANIFEST.json")
     source = verify_manifest(ROOT / "frozen", "public/FREEZE.json")
     primary = verify_manifest(ROOT / "frozen-grade", "GRADE_FREEZE.json")
-    learning = verify_manifest(ROOT / "frozen-grade/learning", "LEARNING_FREEZE.json")
     outcomes = read_json(ROOT / "outcomes.json")
-    verify_commitment_links(source, primary, learning, outcomes)
+    verify_commitment_links(source, primary, outcomes)
 
-    # Scratch stays within the packet; no pristine frozen file is rewritten.
-    with tempfile.TemporaryDirectory(prefix=".replay-", dir=ROOT) as temporary_directory:
+    # Use a disposable copy. No frozen file is rewritten.
+    with tempfile.TemporaryDirectory(prefix=".replay-") as temporary_directory:
         scratch = Path(temporary_directory)
         replay_controls(scratch)
         submissions = replay_submissions(scratch, outcomes)
@@ -268,10 +255,10 @@ def main():
         "oracle_controls_passed": 14,
         "prior_original_verifications": 2,
         "prior_corrected_source_refusals": 2,
-        "frozen_file_and_lesson_hashes": "verified",
+        "scientific_file_hashes": "verified",
         "submissions": submissions,
         "scope": (
-            "Numerical scores replayed; blinded prose/lesson audits are committed "
+            "Numerical scores replayed; blinded prose audits are committed "
             "historical judgments, not newly inferred by this script."
         ),
     }, indent=2))

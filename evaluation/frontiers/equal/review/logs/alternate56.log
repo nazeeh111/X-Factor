@@ -1,0 +1,3 @@
+Q7 size=56 cross=47476398 decide=1372917326 tested=2934055 passed=2934055 forests=1223510 cpu=41.614
+Alternate construction order=56 edges=43..43 classes=181015
+{"start": "2026-12-14T13:13:24.439550+00:00", "command": ["./alternate", "56", "43", "43", "accepted56.bin"], "log": "alternate56.log", "exit": 0, "cpu": 42.4273, "rss": 21037056, "wall": 145.605, "limit": 150}

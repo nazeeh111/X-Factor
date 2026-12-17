@@ -66,7 +66,7 @@ def prepare(case, destination, cli):
         (common / name).write_bytes(content)
     (common / "campaign.json").write_bytes(files["previous.json"])
     invoke(cli, "start", "--config", common / "config.json", "--goal-file", common / "GOAL.txt",
-           "--run", native, "--steps", old["steps"], "--learning", old["learning"])
+           "--run", native, "--steps", old["steps"])
     for event in old["history"]:
         request = invoke(cli, "next", native)
         response = {**event["response"], "request_id": request["request_id"]}

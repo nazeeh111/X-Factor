@@ -2,6 +2,8 @@
 
 **No workflow established a new unrestricted bound on either open problem.** The hypercube study started from a published upper bound of 255. After the clocks stopped, a recheck found that a different result in the cited paper already implies **at most 247**. Udit Goenka’s AutoResearch (classic single-agent mode) reached 250 twice, direct reached 250 once, and X Factor reached 254 twice. These valid proofs measure performance against the supplied starting point. The new comparison does not establish that X Factor improves mathematical discovery rates. [Literature-derived 247 bound](discovery/literature-bound.md) · [First post-trial derivation](discovery/prior-work-recheck.md) · [Check the counting arithmetic](discovery/prior_bound.py)
 
+[Recompute credit against both starting points](discovery/credit.py). The archive below retains the original participants’ work and outcome. Later [9-cube research and independent review](../frontiers/cube/README.md) and [paired corrections](../replication/protocol.md) belong to new investigations.
+
 ## X-DiscoveryBench
 
 How long can an induced path be in the binary 9-cube? The supplied published path has 191 edges. The frozen brief gave 255 as the unrestricted upper bound. Each investigator received the same path, sources, checker, model (GPT-6.2 Sol, high), and one scientific worker for 300 seconds. The upper bounds below apply to **every** induced path in the 9-cube. Smaller is better.

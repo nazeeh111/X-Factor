@@ -1,0 +1,13 @@
+All stated reserve inequalities checked on the primary and control sizes.
+labels 1 15 bracket widths 1/1000000000000 1/1000000000000
+labels 2 17 bracket widths 1/1000000000000 1/1000000000000
+labels 3 13 bracket widths 1/1000000000000 1/1000000000000
+labels 4 7 bracket widths 1/1000000000000 1/500000000000
+labels 5 10 bracket widths 1/1000000000000000 1/1000000000000000
+labels 6 19 bracket widths 1/100000000000000000 1/100000000000000000
+labels 8 14 bracket widths 1/1000000000000 1/1000000000000
+labels 9 20 bracket widths 1/1000000000000 1/1000000000000
+labels 11 18 bracket widths 1/1000000000000 1/1000000000000
+labels 12 16 bracket widths 1/1000000 3/1000000
+All packet hashes, 40 source replays, duplicate groups, 110 primary pairs of pivot lists, endpoint coverage and bracket nesting checked.
+CPU seconds 0.028405 wall seconds 0.2142165830009617

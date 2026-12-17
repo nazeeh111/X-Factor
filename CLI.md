@@ -9,18 +9,63 @@ collect. If an older checkout reports a missing `os.waitid` on macOS, use
 this checkout or run that revision with Python 3.13+ on `PATH`. Then try
 `python3 -S examples/plug-in/test.py` with the same interpreter.
 
+The public commands are `./research` and `python3 zfactor.py`. Older integrations can continue using `xfactor.py` and their original operation IDs.
+
 ## Native agent
 
-Open this repository or a staged Stack+ X Factor package as a project. Explicitly ask the host to run [the skill](.agents/skills/x-factor/SKILL.md) on the problem. The agent runs the following commands on your behalf. The positional argument accepts an exact name, URL or a complete objective. A UTF-8 file preserves original line endings and wording.
+Open this repository or a staged Stack+ Z Factor package as a project. Explicitly ask the host to run [the skill](.agents/skills/z-factor/SKILL.md) on the problem. The agent runs the following commands on your behalf. The positional argument accepts an exact name, URL or a complete objective. A UTF-8 file preserves original line endings and wording.
 
 ```sh
 ./research --native --goal-file objective.md --run research-runs/problem
-python3 xfactor.py status research-runs/problem
-python3 xfactor.py report research-runs/problem
+python3 zfactor.py status research-runs/problem
+python3 zfactor.py report research-runs/problem
 ./research --resume research-runs/problem
 ```
 
-A standalone `--native` command emits the next JSON packet for the active host. The model submits a response with `python3 xfactor.py submit RUN -` on stdin and obtains the next packet with `next RUN`. Use `python3 xfactor.py submit RUN - --next` to receive the next packet or terminal status in a single call. Standalone `submit` still prints the verifier’s receipt. The user does not need to move these packets. Native research uses the host's existing grants and selected model. The model starts a new run only for a new investigation.
+A standalone `--native` command emits the next JSON packet for the active host. The model submits a response with `python3 zfactor.py submit RUN -` on stdin and obtains the next packet with `next RUN`. Use `python3 zfactor.py submit RUN - --next` to receive the next packet or terminal status in a single call. Standalone `submit` still prints the verifier’s receipt. The user does not need to move these packets. Native research uses the host's existing grants and selected model. The model starts a new run only for a new investigation.
+
+### Keep a previous request in a host
+
+A host that already retains the last full request can use `python3 zfactor.py submit RUN - --changes`. Read the returned JSON object and expand it against that same request before using the result. This opt-in reduces [data transferred on continuing runs](evaluation/update-cost/README.md). Default requests, cold starts and the on-disk research record stay self-contained.
+
+```python
+from integrations.continuation import expand
+
+try:
+    current = expand(previous, message)
+except ValueError:
+    current = fetch_next()  # Have the host run python3 zfactor.py next RUN
+```
+
+`expand` also accepts a full request or status. Keep `current` as the base for the next submission only when it has a request ID. For a missing base, lost response or interrupted session, use `next RUN` or `./research --resume RUN`. The digest detects reconstruction mistakes. Trust and permissions still come from the caller. A host that passes the expanded request to a new model context pays for the full input.
+
+## Record a result you already have
+
+Save the question as `objective.md` and the response as `answer.json`. Supply a trusted project checker if available. This example assumes a closed calculation on supplied data.
+
+```json
+{
+  "strategy": "Read the supplied measurement.",
+  "claim": "The value in the file is seven.",
+  "certificate": 7,
+  "research_check": {"local_calculation": "The question asks only about this file."}
+}
+```
+
+```sh
+./research --record answer.json --goal-file objective.md --config project.json --run research-runs/value
+./research --trace research-runs/value
+```
+
+Use exact integers, fraction objects or strings when a decimal would change value on a JSON float round trip. The engine rejects such numeric literals. Use a configuration without a model command. A catalog card referencing a configuration uses its declared `workdir`, resolved relative to that configuration. Omit both `request_id` and `tool_call`. For stdin use `--record -`. A supplied objective must match the original byte for byte in UTF-8. Provide the usual intake for an external result and name its sources. A first submission binds one request, uses one attempt and returns status without a model call. A missing checker leaves the claim unresolved. If a checker stops after the reply is saved, use `--resume RUN` to retry. Use the ordinary submit command for a pending request.
+
+Use [the evidence guide](docs/evidence.md) to check assumptions, source attribution and changes in dependent results. See the [paired timing experiment](evaluation/record-cost/README.md) for the cost of keeping a ledger.
+
+## Retry a timed-out command
+
+Ordinary `./research --resume RUN` uses the same deadline. If a command repeatedly runs out of time, use `./research --resume RUN --command-timeout 120` to allow 120 seconds per subsequent command in that active run. Choose a positive number up to 86400. This explicit change is saved in the run with the previous limit, current attempt count and pending request ID. It leaves the original project configuration, checker identity and number of rounds intact. Check the effective limit with `./research --progress RUN`. Use `timeout` in the config to set the initial limit.
+
+A model timeout leaves the unanswered request pending. A checker timeout keeps the submitted reply for retry. A changed input or new context can still require a fresh request. Report any changed limits separately in fixed-budget comparisons.
 
 ## Standalone models and project tools
 
@@ -43,13 +88,15 @@ Replace the example command and files with your project's trusted tools. A model
 
 The verifier receives the original objective and response and returns a JSON object with `status` and `detail`. Use `verified` only when the certificate establishes the required claim. Use `partial`, `conditional` or `unresolved` for the corresponding limits. Include a precise `verified_claim` when available. The report distinguishes the checker finding from model prose. Commands run with the caller's permissions. Choose side-effect-free verifiers and retry-safe capabilities.
 
-Use `--mailbox DIR` when the host exchanges requests and replies through files. To start with an existing checker, run `./research --mailbox exchange --config checker.json --goal-file objective.txt --run research-runs/first`. Supply a checker-only config. The model transport comes from the command line, while evidence paths and the checker keep their configured working directory. The responder reads a pending request, echoes its request ID and posts the reply using `python3 integrations/mailbox.py answer exchange` on standard input. [Mailbox adapter](integrations/mailbox.py)
+Use `--mailbox DIR` when the host exchanges requests and replies through files. To start with an existing checker, run `./research --mailbox exchange --config checker.json --goal-file objective.txt --run research-runs/first`. Supply a checker-only config. The model transport comes from the command line, while evidence paths and the checker keep their configured working directory. The responder reads a pending request, echoes its request ID and posts the reply using `python3 integrations/mailbox.py answer exchange` on standard input. The built-in transport reads ordinary files directly. A timeout preserves the pending ID. Cancelling a running mailbox wait keeps the original request file, marks it cancelled and rejects late replies. Resume with `./research --resume research-runs/first` after the responder is available. [Mailbox adapter](integrations/mailbox.py) · [Recovery measurements](evaluation/mailbox/README.md)
 
-When a primary verifier can score feasible candidates in exact integer or rational units, it can include an optional `progress_metric` in its verdict:
+A primary verifier can score feasible candidates with an optional `progress_metric` in its verdict. This example uses an integer residual.
 
 ```json
 {"name":"absolute residual","scope":"registered calibration on integer settings","direction":"min","value":5}
 ```
+
+For an **inclusive bound on an integer quantity**, the verifier may also put `"integer_bound":"upper"` with `"direction":"min"` or `"integer_bound":"lower"` with `"direction":"max"` in its metric. The checked target must take integer values. This permission comes only from the registered verifier. Source assessments quote the original bound without the flag. The comparison retains the exact fractions and also records their implied integer bounds. For example, an upper bound of 401/2 already implies at most 200 classes. Keep continuous measurements and strict inequalities outside this option. [Replay that inference](evaluation/prior-credit/README.md#when-a-fraction-already-implies-the-integer-result)
 
 A command-only host can compare several proposed witnesses in one tool round by registering the optional [candidate probe](docs/probe.md) with a side-effect-free checker. Submit the selected witness for the run’s official check.
 
@@ -58,13 +105,54 @@ Register the checker and its inputs in `evidence_files`. Use `min` or `max` and 
 If a different checker can establish a narrower result, attach that result to the saved attempt. A trusted config supplies `verifier` and its relative `evidence_files`, including the checker and the data it uses. The proof JSON contains the attempt's `request_id` and the checker's `certificate` payload.
 
 ```sh
-python3 xfactor.py check-claim RUN --attempt N \
+python3 zfactor.py check-claim RUN --attempt N \
   --config checker.json --certificate proof.json
 ```
 
 The checker receives the exact original objective. Status, report and the next research packet show recent supplementary checks and their source records. A changed input withdraws the finding pending recheck. Repeating the command with unchanged inputs reuses the record. The primary verdict keeps its original scope.
 
+## Trace a claim and test a correction
+
+```sh
+./research --trace RUN
+./research --trace RUN --against review.json
+./research --retest RUN
+./research --retest RUN --all
+```
+
+Use `./research --trace RUN --claims` for the current statements, assumptions, source references and prerequisite attempt numbers. Use `./research --retest RUN --claims` for the same view after checking. Both report the count in each state, including findings left out of the list. A current partial or conditional result still has that status. Open the full trace for receipt hashes or a post-run comparison. [Output costs and checked answers](evaluation/repair/README.md#reading-the-current-claims)
+
+To check a single conclusion, use `./research --trace RUN --attempt N` to inspect the certificate and its prerequisites. `./research --retest RUN --attempt N --claims` checks affected items in that set. Add `--all` to include unchanged certificates in the same set. Counts cover only the requested proof. Other results can still be stale. Use `./research --trace RUN --impact` to see the remaining work and the ordinary `--retest RUN` to finish it. A focused trace still includes later source assessments from the rest of the investigation. [Costs and limits of focused checks](evaluation/on-demand/README.md)
+
+For a long run, use `./research --trace RUN --impact` to list just the noncurrent findings and count every state. Use `./research --retest RUN --impact` to get the same summary after checking. The summary includes earlier unresolved attempts. It keeps direct input changes visible even on a blocked claim. `unavailable_inputs` identifies the subset of `changed_inputs` that could not be read. `invalidated_by` lists the immediate premises that lost support or changed since that conclusion was checked. Follow the attempt numbers to inspect earlier links. The full trace remains the record of statements, sources and hashes. Use it for `--against` comparisons.
+
+The trace reads the existing ledger and hashes the registered inputs. Each row names the attempt, checker statement, assumptions, sources and prerequisite attempts. If a recheck supplied the verdict, the trace and `status RUN --attempt N` include `recheck`, a one-based index into `state.json`’s `rechecks` list. The index spans all attempts in that run. Only a current finding has its recorded support. The `source_assessments` list identifies the exact research attempts that recorded literature or novelty evidence. A trace runs no commands. Retest runs **the trusted verifier from that run**. Inspect its configuration before using it on a copied run. Retest saves each new verdict before moving on. The default follows changed evidence through its dependents. `--all` also checks unchanged certificates and reruns the current checker when it had no registered inputs. A result without registered inputs describes a past invocation. Its current validity cannot be inferred even if the checker reported success. Neither spends a model round. For a withdrawal or question about interpretation, add a [researcher note](#join-work-in-progress) to the relevant attempt. A new submission must address that concern.
+
+To check a new publication against a finished run, use `--trace RUN --against review.json`. Supply one [source assessment](evaluation/prior-credit/review.json) containing `prior_bounds` or an exact-candidate `comparison`. If the checker supplies assumptions, include its exact conditions under `comparison.assumptions`. A review without matching conditions remains in the source assessment but does not attach to that finding. The original trace stays intact. The output adds the normalized assessment with a digest of its parsed input and a separate `post_run` field on each applicable current finding. A weaker reference cannot award improvement credit. A missing comparison means the new reference did not match a current statement or metric. The command reads local data only. Open the cited passage and verify the inference independently. [Replay all six historical examples](evaluation/prior-credit/README.md)
+
+For several papers, repeat `--against FILE` in one command. The reader checks all files before emitting a result. Identical parsed inputs count once. With multiple distinct readings, `post_run_assessments` lists them by input digest. The strongest applicable numeric bound carries a one-based `assessment` index into that list and a `source` number local to that assessment. Exact-statement matches appear in `comparisons`. A matching implication takes precedence over a weaker reading. This comparison is read-only. A later `--progress RUN` uses only the run’s own recorded sources.
+
+The strongest comparable result in `--progress RUN` shows its own source comparison when available. Its `prior_work.baseline` uses the attempt number and the one-based source within that assessment. The Markdown handoff links to those entries in the saved run. A later review can outweigh the original comparison. Check the dated citations before making any priority claim.
+
+If a registered file is missing or unreadable before a check, retest lists the affected attempts in `unavailable` and continues with independent branches. Read each finding’s `state` and `reason` before using it. A successful command can still report stale evidence and blocked conclusions. Restore the missing inputs and rerun `--retest`. If a checker fails after it starts, the command stops and keeps completed verdicts. After an interruption, retest recognizes a response already committed to the ledger. A pending or different response still requires attention before retesting.
+
+For separate inputs, keep the checker and every shared file in `evidence_files`. The trusted configuration can add `"evidence_groups":{"north":["north.csv"],"south":["south.csv"]}`. Each checked certificate then selects one group with `"evidence_group":"north"`. A registered control suite can use other groups, so a calibrated verdict conservatively binds all groups. For small shared inputs, use one flat manifest.
+
+When several results rely on exactly the same inputs and can be withdrawn together, the verifier can check them in one certificate. Include the inputs inherited through earlier results when comparing their support. A single wrong value then holds back the entire group. For individually useful subclaims, keep separate certificates and name their prerequisites. [Example and tradeoffs across 54 corrections](evaluation/granularity/README.md)
+
+When an argument uses the checked statements of attempts 1 and 3, include `"depends_on":[1,3]` alongside its certificate. The verifier receives their checker statements and assumptions under `premises`, keyed by attempt number. It must check the implication and carry conditional assumptions into a conditional verdict. Each earlier attempt must still have registered evidence under the selected checker. A changed or disputed premise blocks dependent conclusions. If the exact evidence and checked premise return, retesting can restore the original objective verdict without rerunning its unchanged downstream checker. Changed assumptions and later disputes still require review. An interrupted submission with changed support remains unresolved until explicitly rechecked. These relationships are declared. No automatic analysis can detect an undeclared external input or a missing mathematical premise.
+
+Use [the calibrated panels replay](evaluation/retest/README.md) for a worked example and [detached replay](docs/passes.md) to export the ancestor requests and evidence.
+
 ## Live sources and research pathways
+
+For a bound, record a prior implication in the applicable intake or exact-claim review. In this example the cited table and the arithmetic would need independent inspection.
+
+```json
+{"prior_bounds":[{"source":1,"locator":"Appendix D, table of seven-dimensional forests","derivation":"Sum the 7-face caps and apply the layer degree identity.","metric":{"name":"edge upper bound","scope":"unrestricted induced paths in the binary 9-cube","direction":"min","value":247},"assumptions":[]}]}
+```
+
+`source` selects the 1-based entry in that assessment's dated sources. Match the verifier’s metric name, scope, direction and assumptions exactly. Assumptions can be a list or an object of named settings. Object order is immaterial. Types and list order matter. Use an empty list for no assumptions. Status and trace report the strongest matching undisputed reference across the run. When a later report changes the comparison, `earlier_numeric_comparison` also shows the best then-available reference still in good standing, provided the original result and evidence are unchanged. Positive signed gain measures numerical improvement against those reported references only. A later comparison cannot establish earlier priority. A reported implication holds back improvement credit, and a disputed or stale finding is unchecked. [Nine-cube regression](evaluation/discovery-and-transfer/discovery/credit.py)
 
 New standard research runs request a live intake before candidate verification. A supplied trusted config opts in with `live_research: true`. The established cube witness retains its offline exact-check path. Repeated bounded three-cube searches can use the [optional Rust search tool](evaluation/performance/native/README.md#bounded-three-cube-search). Old pending packets retain their original contract.
 
@@ -74,21 +162,21 @@ When the objective is an HTTP(S) link, new live packets include `research_check.
 
 Before describing a contribution as novel, set `novelty_review` to the **exact proposed claim**, repeat the targeted source checks, and record a phase `novelty` assessment for that candidate. The engine binds a structured review to its candidate. Free-form model prose still requires review. A negative search supports a scoped account of what was found.
 
-If a prior result bears on the claim, record an optional `comparison` in that assessment. Give the one-based `source` position, a theorem, table or page in `locator`, the `published_result`, its `relation` to the candidate (`implies_candidate`, `weaker`, `incomparable`, or `uncertain`), and your `reasoning` about direction and assumptions. For example, a published upper bound of 247 implies a proposed upper bound of 250 on the same quantity and feasible set. Manuscript export binds this interpretation to the selected source version. A reviewer can open the locator and check the implication independently.
+If a prior result bears on the claim, record an optional `comparison` in that assessment. Give the one-based `source` position, a theorem, table or page in `locator`, the `published_result`, its `relation` to the candidate (`implies_candidate`, `weaker`, `incomparable`, or `uncertain`), and your `reasoning` about direction and assumptions. For example, a published upper bound of 247 implies a proposed upper bound of 250 on the same quantity and feasible set. Manuscript export binds this interpretation to the selected source version. A reviewer can open the locator and check the implication independently. An exact novelty assessment submitted without a certificate records only the review. It spends one research round and leaves the last scientific submission in place. Include a certificate to submit new scientific work in the same round.
 
 Live investigations normally start focused. For an explicit high-risk attempt, use `./research --moonshot "QUESTION"` or `./research --resume RUN --hail-mary`. Both spellings request the same mode. The objective, permissions, checked results and round limit carry over. The next available research request asks for a materially different explanation or representation and a small experiment that could distinguish it. An answer already saved for checking finishes first. A closed run stays closed.
 
 The model can also change course on its own. A `pathway_change` names the destination, trigger, evidence, rationale and next test. A structural bottleneck or frontier-scale problem can justify a moonshot. Return to focused work when there is a falsifiable subclaim or a recorded probe has been refuted. A genuinely different next test can revise the current approach in place using a subsequent observation or freshly assessed source. A pathway is a research decision. Its certificate still goes to the checker. [Worked transition](examples/live-review/README.md) · [Conditional reframing trial](evaluation/reframing/ring-trial/README.md)
 
-Run `./research --progress` from your project to find its ten most recently updated checkpoints under `research-runs/`. Use `--progress --limit 25` for a longer list. In a terminal the list shows recorded status and a command to inspect each run. Redirecting output or adding `--json` gives machine-readable results. `--progress RUN` checks the current evidence and shows the next action, including a proposed test or a correction that needs attention. Pass the explicit path for runs saved elsewhere. To authorize extra rounds, use `python3 xfactor.py extend RUN N`.
+Run `./research --progress` from your project to find its ten most recently updated checkpoints under `research-runs/`. Use `--progress --limit 25` for a longer list. In a terminal the list shows recorded status and a command to inspect each run. Redirecting output or adding `--json` gives machine-readable results. `--progress RUN` checks the current evidence and shows the next action, including a proposed test or a correction that needs attention. Pass the explicit path for runs saved elsewhere. To authorize extra rounds, use `python3 zfactor.py extend RUN N`.
 
-A focused response can finish in one round when it includes the live intake and a certificate accepted by an already configured verifier. A pathway change or pending novelty review keeps the investigation open. An old intake is refreshed on resume when its recording date precedes the previous UTC day. Repeating a novelty request reopens that specific claim for a fresh check.
+A focused response can finish in one round when it includes the live intake and a certificate accepted by an already configured verifier. A change of approach can accompany a checked certificate. A pending novelty review still requires a separate assessment. An old intake is refreshed on resume when its recording date precedes the previous UTC day. Repeating a novelty request reopens that specific claim for a fresh check.
 
 A matching project problem card supplies the investigation’s statement and assumptions. A model may propose an interpretation. The configured brief governs subsequent research packets and manuscript exports. Equipping another verifier keeps that brief unless the new configuration explicitly supplies a replacement. A signed-integer identity inherited by older card-based runs is shown as a subclaim when the engine reopens them.
 
 ## Join work in progress
 
-Pass the question in its original wording and add the work so far with `research --context TEXT` or `--context-file FILE`. The same options on `research --resume RUN` add the note and continue. To leave a measurement while an external model is working, use `python3 xfactor.py context RUN --file FILE` (or `context RUN "TEXT"`). The receipt identifies the saved snapshot; repeating it is idempotent.
+Pass the question in its original wording and add the work so far with `research --context TEXT` or `--context-file FILE`. The same options on `research --resume RUN` add the note and continue. To leave a measurement while an external model is working, use `python3 zfactor.py context RUN --file FILE` (or `context RUN "TEXT"`). The receipt identifies the saved snapshot; repeating it is idempotent.
 
 Unanswered native requests refresh when a new note arrives. A completed external model call that missed the note consumes a round, and its proposed actions are discarded. A response already checkpointed for checking or reconciliation retains its original identity. New context on an exhausted run needs an explicit extension; completed investigations remain available for recheck or a follow-up. Notes are researcher input, separate from verification evidence.
 
@@ -108,42 +196,48 @@ Use `research --setup --customize` to save optional defaults. A first-time host 
 
 Project is the ordinary knowledge scope. New launches under an existing project use its `research-runs` store, including launches from a subdirectory. A reader can import an authorized source's historical primary findings, or eligible legacy findings, as leads to recheck locally. Source runs explicitly marked project-only or isolated stay private outside their project. A trusted configuration can narrow access. Changing setup affects future runs. To narrow a saved run’s grant now, use `equip RUN --config FILE` with its trusted configuration and the reduced knowledge scope or source list. A historical `memory: false` setting prevents sharing. External lookup is shallow and bounded; it does not search an entire vault, run peer checkers or import raw researcher notes.
 
-A return note can bring one matching local checker diagnostic into the three related findings. The original question must identify the source subject, and the latest note must name details the checker observed. The packet gives the source record, attempt, request ID and recorded assumptions when available. Inspect the original certificate with `python3 xfactor.py status SOURCE_RUN --attempt N` and test whether it applies under the current assumptions. [Correction and negative-result replay](evaluation/research-followup/README.md)
+To refine a search without starting a run or changing a note, use `./research --recall RUN "Compare both detector thresholds under load"`. This searches other runs permitted by the saved settings. It uses the explicit query alone, even when the current run has a pending request. Try the equipment name, condition or registered evidence group. To inspect this run's own findings use `--trace RUN`. Historical search returns up to three leads. Repeated labels and units can distinguish similar measurements. A request for an unseen combination may return nothing even when each label occurs somewhere. For a comparison, name the cases together. If you want to test a guess, search by the experimental settings first. Including a guessed value can hide a contrary observation. Always inspect the source and recheck its assumptions. [Examples, mistakes and recovery tests](evaluation/recall/README.md)
+
+If the automatic matches mix up experimental settings, inspect the registered local findings. Use the tokens printed as `ref` in the listing.
+
+```sh
+./research --recall RUN --browse "green light, comb mask, noon"
+./research --recall RUN --find "green comb noon"
+./research --recall RUN --browse --page 2
+./research --recall RUN --pick REF1 REF2
+```
+
+Use `--find` for a known label, measured value or combination of settings. It requires all words, in any order, within one finding and its subject, status and recorded qualifications. Case is ignored. Punctuation and underscores separate words, so check signs, units and decimal points yourself. A negative search can miss material beyond a shortened preview.
+
+Use `--browse` with a question to rank alternatives. Overlap with the finding and its conditions counts more than a word found only in a project title. Check each setting explicitly. Both searches show up to eight matches per page. Repeat the query with `--page 2` to continue. Omitting the query with `--browse` lists up to 24 records per page in project order.
+
+Select one to three different references. The command rebuilds the list and fails if a selection has changed or become unavailable. Selections open as historical leads with the source path and attempt number. A withdrawal is a warning. Reading a listing or selecting records spends no research rounds, writes no index and runs no verifier. Both operations cover other shared runs in the same project with current registered evidence. They exclude disputed attempts, unchecked proposals and external projects. An empty page leaves the research question open.
+
+The three automatic findings can include results under different assumptions from the same investigation. A return note can help distinguish local conditions or recover a checker diagnostic. The question itself must identify the subject. The reader uses the latest note to rank matches. It never accepts the note as evidence. After a registered withdrawal the reader returns the current diagnostic, attempt, request ID when available and recheck number. A finding restored by a later check cites its later recheck number and original request ID. A warning can also point to directly affected attempts. No withdrawn answer or raw certificate is required for lookup. Inspect the original certificate with `python3 zfactor.py status SOURCE_RUN --attempt N` and test whether it applies under the current assumptions. [Correction and negative-result replay](evaluation/research-followup/README.md)
 
 Use `research --setup --vault DIR` to connect an existing Obsidian vault, `--create-vault DIR` to create one, or `--no-vault` to skip or disconnect. Save a checked snapshot with `research --save-note RUN`. [Notebook setup](docs/connect.md#save-research-to-obsidian)
 
-For a local Markdown checkpoint elsewhere, run `python3 xfactor.py report RUN --handoff` and save the output in a **new** note. The note links to the source record and describes its assessment at export time. Import a selected note via `--context-file` and verify its applicability. In a Stack+ workspace the existing private knowledge writer can maintain the owning project note through `stack+ knowledge guide`. The core workflow also works with ordinary Markdown files.
+For a local Markdown checkpoint elsewhere, run `python3 zfactor.py report RUN --handoff` and save the output in a **new** note. The note links to the source record and describes its assessment at export time. Import a selected note via `--context-file` and verify its applicability. In a Stack+ workspace the existing private knowledge writer can maintain the owning project note through `stack+ knowledge guide`. The core workflow also works with ordinary Markdown files.
 
 ## Research involvement
 
-Research involvement controls how the investigator communicates with the operator. Choose `autonomous` for ordinary unattended research, `updates` for brief progress on stderr, or `consult` for those updates and a pause when a consequential choice needs the operator. A saved run keeps its mode. Learning has its own setting.
+Research involvement controls how the investigator communicates with the operator. Choose `autonomous` for ordinary unattended research, `updates` for brief progress on stderr, or `consult` for those updates and a pause when a consequential choice needs the operator. A saved run keeps its mode.
 
 ```sh
-python3 xfactor.py start --run RUN --involvement consult --goal-file objective.md
-python3 xfactor.py drive RUN
-python3 xfactor.py drive RUN --decide DECISION_ID CHOICE_ID
+python3 zfactor.py start --run RUN --involvement consult --goal-file objective.md
+python3 zfactor.py drive RUN
+python3 zfactor.py drive RUN --decide DECISION_ID CHOICE_ID
 ```
 
-The engine returns `status: "awaiting_decision"` and a `decision` object. Show its `question` and each `choices[].label`. Keep the run path, `decision.id` and the corresponding `choices[].id` together so the host can send the user's selection with `drive --decide`. In chat, ask the question and wait for the person's reply. An interactive `./research` session with a connected model shows the question and choices. Scripts can read the same packet from `xfactor.py` or a noninteractive launcher. Append the selected choice ID to `resume_argv` and execute that argument list on the originating host.
+The engine returns `status: "awaiting_decision"` and a `decision` object. Show its `question` and each `choices[].label`. Keep the run path, `decision.id` and the corresponding `choices[].id` together so the host can send the user's selection with `drive --decide`. In chat, ask the question and wait for the person's reply. An interactive `./research` session with a connected model shows the question and choices. Scripts can read the same packet from `zfactor.py` or a noninteractive launcher. Append the selected choice ID to `resume_argv` and execute that argument list on the originating host.
 
 A model request in `consult` mode includes a `consultation` example. Return an optional `decision` when a preference only the user can supply would change the next step. Choose routine methods independently and follow priorities the user already gave. For example, if there is time for one more measurement, the user might prefer to repeat a promising result or find out whether it holds in another case. Ask one question of up to 320 printable characters. Give two to four choices with distinct labels of up to 160 printable characters. Use distinct IDs matching `[A-Za-z][A-Za-z0-9_-]{0,31}`. Write each label in terms of the outcome the user cares about.
 
-Reopening a pending question uses no model rounds. The engine saves the selection before requesting more research and passes it to the model as `operator_decision`. Later requests in the same consulted run may include the most recent choice as `previous_operator_decision`, after checking its original evidence and configuration. This helps a fresh host remember the user's preference across intervening work. The separate field records historical context. After an interrupted answer, retry the same decision ID and choice ID. If the engine rejects a stale ID, read the current packet and show any new question before asking for a selection. Changed findings, assumptions, registered inputs or configuration can expire a choice. A completed investigation or exhausted attempt budget takes priority. To release a pending question, run `python3 xfactor.py drive RUN --involvement autonomous` or select `updates`. A choice directs work within the existing objective and permissions. All scientific conclusions still require independent evidence.
+Reopening a pending question uses no model rounds. The engine saves the selection before requesting more research and passes it to the model as `operator_decision`. Later requests in the same consulted run may include the most recent choice as `previous_operator_decision`, after checking its original evidence and configuration. This helps a fresh host remember the user's preference across intervening work. The separate field records historical context. After an interrupted answer, retry the same decision ID and choice ID. If the engine rejects a stale ID, read the current packet and show any new question before asking for a selection. Changed findings, assumptions, registered inputs or configuration can expire a choice. A completed investigation or exhausted attempt budget takes priority. To release a pending question, run `python3 zfactor.py drive RUN --involvement autonomous` or select `updates`. A choice directs work within the existing objective and permissions. All scientific conclusions still require independent evidence.
 
-## Learning and proof simplification
-
-The first interactive project run asks when to explain and when to involve you, then saves both choices. For a learner, setup also offers to open the included local Study app when the first suitable verified finding is ready. End-only learning waits for the closing checkpoint. Set this project choice with `./research --setup --study-open auto` or `manual`. A native host asks in chat. The terminal accepts a number or a displayed choice. A saved profile is reused on later runs. Explicit flags select a one-run override; unattended runs use saved choices or default to results only and independent work. Resume uses the investigation’s own settings. To change them for that investigation, use `./research --resume RUN --learning both` or `--involvement updates`.
-
-```sh
-./research --goal-file objective.md --learning end --run research-runs/study
-python3 integrations/passes.py lesson research-runs/study --kind recap
-```
-
-Scheduled lessons use stderr so model packets on stdout remain valid JSON. The default transport exposes those packets to the active host independently of provider. For an unattended command model supply a trusted config. [Runnable external adapter and checker](examples/plug-in/README.md)
+## Notebook and proof simplification
 
 For a readable offline snapshot, run `python3 integrations/notebook.py RUN --output notebook.html` and open the file in a browser. The notebook separates current evidence from historical assessments and connects pathway decisions to the corresponding attempts. Use the per-attempt retrieval command to inspect a witness locally. Add `--include-certificate N` to embed a reviewed certificate of up to 2 KiB in the exported notebook. Choose a new output path. Review the contents before sharing a private investigation.
-
-Ask the native researcher for a hint, a guided explanation, or a worked answer. The host uses `python3 integrations/passes.py learn RUN --pace guided` with the chosen pace (`hints`, `guided` or `answers`). This produces an instruction packet grounded in the actual state. The host explains what the evidence shows and may offer an exercise. The research loop can continue independently.
 
 Ask for a simpler proof after verification. The host runs `python3 integrations/passes.py simplify RUN`, obtains the basis, and submits an alternative certificate to `python3 integrations/passes.py check-simplification RUN -`. The trusted verifier must check both certificates for the same stated claim and evidence, and measure a strict reduction in the same named unit. The accepted alternative is a companion. The original stays in the run. If the checker cannot establish the comparison, retain the original. [Checker contract and limitations](docs/passes.md) · [Worked example](examples/passes/README.md)
 
@@ -155,9 +249,9 @@ Use `./research --progress RUN` to inspect the latest committed checkpoint while
 
 When comparable certificates exist, progress and the portable handoff also identify the best current value, comparison scope, assumptions and exact certificate location. A later, weaker submission stays in the history. Changed registered data and operator-disputed submissions lose their current ranking.
 
-A researcher can add a concern after a run closes with `xfactor.py context RUN --attempt N -- TEXT`. A note on the completed finding reopens its interpretation within the existing round limit. The previous checker continues to supply scoped findings. To establish full resolution again, review the new premise and equip a trusted configuration with an explicit `"verifier_scope": "objective"` covering it. An exhausted or cancelled run can retain a correction without spending a round. Working notes guide investigation; material changes to the question belong in a separately authorized scope amendment.
+A researcher can add a concern after a run closes with `zfactor.py context RUN --attempt N -- TEXT`. A note on the completed finding reopens its interpretation within the existing round limit. The previous checker continues to supply scoped findings. To establish full resolution again, review the new premise and equip a trusted configuration with an explicit `"verifier_scope": "objective"` covering it. An exhausted or cancelled run can retain a correction without spending a round. Working notes guide investigation; material changes to the question belong in a separately authorized scope amendment.
 
-To end scheduling for a run, use `./research --cancel RUN`. A model command already in flight may finish or reach its configured timeout. Its late reply is discarded. A verifier or tool already processing a submission can finish and commit its receipt. A busy writer can return `cancellation_requested` before that checkpoint. The stop request survives an interrupted driver and prevents another round on ordinary resume. Use `python3 xfactor.py report RUN --handoff` to carry checked work into a new investigation. For a temporary terminal interruption, Ctrl-C and `./research --resume RUN` retain the normal recovery behavior.
+To end scheduling for a run, use `./research --cancel RUN`. An active driver stops waiting for a model reply and closes the local model process group. This does not recall work already sent to an external service. Late replies are discarded. A verifier or tool already processing a submission can finish and commit its receipt. A busy writer can return `cancellation_requested` before that checkpoint. The stop request survives an interrupted driver and prevents another round on ordinary resume. Use `python3 zfactor.py report RUN --handoff` to carry checked work into a new investigation. For a temporary terminal interruption, Ctrl-C and `./research --resume RUN` retain the normal recovery behavior.
 
 Each configured model, verifier or capability runs in its own POSIX process group. Each command has a separate guardian tied to its caller by a pipe. A hard kill of the top-level driver closes the pipe and stops its active local worker group. The inner timeout stops its workers even when the outer caller continues. An outer timeout closes that pipe and stops the nested command. Manuscript compiler and optional setup Git commands use the same supervision. When the command exits, times out, or is interrupted by Ctrl-C, the driver stops workers that still belong to that group. Commands should wait for workers whose output they need. A worker that creates a new process group or session must manage its own lifetime. An external service manages cancellation of its own submitted jobs. Killing the guardian itself can prevent local cleanup.
 
@@ -167,27 +261,27 @@ A project can opt into the restricted numeric SQL evaluator for finite integer c
 
 The driver commits a pending response before it invokes the checker. After an interruption, `drive` recovers the committed answer. The 1 MiB limit applies when a reply arrives. A saved response can be larger because an earlier release indented the JSON or the engine added the request ID. Resume accepts those saved responses and retries the independent check with the original certificate. If the model was interrupted before returning it, another call may be necessary; adapters can use the stable request ID for idempotency. An ordinary nonzero model exit or malformed answer consumes an attempt and leaves a bounded copy of adapter stdout. A temporary exit of 75 or timeout keeps the request pending.
 
-A retry of a committed scientific reply retrieves its effective assessment by request ID without appending another attempt or invoking the verifier. Changing a scientific field under that ID is a conflict, including changing an integer to a Boolean. Rechecks and new research requests can deliberately repeat a measurement. If further search leaves the strongest witness unchanged, use `python3 xfactor.py status RUN --attempt N` to retrieve its exact certificate and current assessment without spending a round or invoking the verifier. The receipt labels current, stale, superseded, or unregistered evidence. Record new search limits or verify a new exclusion separately.
+A retry of a committed scientific reply retrieves its effective assessment by request ID without appending another attempt or invoking the verifier. Changing a scientific field under that ID is a conflict, including changing an integer to a Boolean. Rechecks and new research requests can deliberately repeat a measurement. If further search leaves the strongest witness unchanged, use `python3 zfactor.py status RUN --attempt N` to retrieve its exact certificate and current assessment without spending a round or invoking the verifier. The receipt labels current, stale, superseded, or unregistered evidence. Record new search limits or verify a new exclusion separately.
 
-For a configured tool that makes a deposit, creates a job, or otherwise changes an external system, set `"delivery": "at_most_once"` in that capability. Put the destination and immutable artifact identity in the tool input. X Factor records its intent before invoking the command. Repeating the same tool and input within that run reuses a returned observation. An interruption with no saved return produces `needs_reconciliation` and an `operation_id`. Use an authorized read-only lookup at the destination to learn what actually happened. Every configured capability receives `X_FACTOR_OPERATION_ID` in its environment so a cooperating receiver can record the same identifier. Separate runs and calls made outside the framework have their own delivery semantics. Verification commands should be safe to repeat.
+For a configured tool that makes a deposit, creates a job, or otherwise changes an external system, set `"delivery": "at_most_once"` in that capability. Put the destination and immutable artifact identity in the tool input. Z Factor records its intent before invoking the command. Repeating the same tool and input within that run reuses a returned observation. An interruption with no saved return produces `needs_reconciliation` and an `operation_id`. Use an authorized read-only lookup at the destination to learn what actually happened. Every configured capability receives `X_FACTOR_OPERATION_ID` in its environment so a cooperating receiver can record the same identifier. Separate runs and calls made outside the framework have their own delivery semantics. Verification commands should be safe to repeat.
 
-Use `python3 xfactor.py equip RUN --config FILE` to attach a reviewed verifier or replace a trusted configuration. Retain settings such as the live-research policy and selected tools. Use `equip RUN --config FILE --next` to receive the refreshed packet or terminal status in the same call. Submit the candidate with the request ID from that packet. Repeating this command with an unchanged configuration reuses the pending request. A response already checkpointed for checking retains its request ID. Resume it to check that saved candidate under the selected configuration. Use `recheck RUN` to verify the latest saved certificate without another model call. Declared evidence files are hashed before and after verification. A changed or missing tracked input withdraws current verification credit until recheck. When files remain readable, the stale verdict names up to eight changed inputs and reports the total. After a recheck changes a recent candidate’s verdict, statement, scope or registered inputs, the next model packet links its current and historical assessments under `previous[].revised_from`.
+Use `python3 zfactor.py equip RUN --config FILE` to attach a reviewed verifier or replace a trusted configuration. Retain settings such as the live-research policy and selected tools. Use `equip RUN --config FILE --next` to receive the refreshed packet or terminal status in the same call. Submit the candidate with the request ID from that packet. Repeating this command with an unchanged configuration reuses the pending request. A response already checkpointed for checking retains its request ID. Resume it to check that saved candidate under the selected configuration. Use `recheck RUN` to verify the latest saved certificate without another model call. Declared evidence files are hashed before and after verification. A changed or missing tracked input withdraws current verification credit until recheck. When files remain readable, the stale verdict names up to eight changed inputs and reports the total. After a recheck changes a recent candidate’s verdict, statement, scope or registered inputs, the next model packet links its current and historical assessments under `previous[].revised_from`.
 
 If changed registered inputs withdraw all comparable measurements, `research --resume RUN` and `status RUN` return a `recheck_candidate` with the strongest historical value from the most recent comparable input snapshot. Inspect the changed inputs, then run the returned `recheck_command` to recheck that original witness in place. From the engine directory the same operation takes this form.
 
 ```bash
-python3 xfactor.py recheck RUN --attempt 2
+python3 zfactor.py recheck RUN --attempt 2
 ```
 
-Use the indicated attempt number. The verifier receives the original response and request ID. A successful recheck records its verdict without spending a model round. On an earlier attempt it updates that certificate’s receipt and current ranking. The latest submission still determines the run’s status. You can recheck a stored attempt while a native request is unanswered. Fetch the current packet afterwards. Recover a response already saved for checking before rechecking another attempt.
+Use the indicated attempt number. The verifier receives the original response and request ID. After you replace a verifier, its predecessor’s findings can appear as `unregistered`. Review the new checker and explicitly `recheck` each affected certificate in dependency order. Use `./research --trace RUN --claims` afterward to see what is current. A successful recheck records its verdict without spending a model round. On an earlier attempt it updates that certificate’s receipt and current ranking. The latest submission still determines the run’s status. You can recheck a stored attempt while a native request is unanswered. Fetch the current packet afterwards. Recover a response already saved for checking before rechecking another attempt.
 
 Use this command to attach a reviewed configuration and recheck the latest saved certificate in one call.
 
 ```sh
-python3 xfactor.py recheck RUN --config FILE
+python3 zfactor.py recheck RUN --config FILE
 ```
 
-The explicit configuration option invalidates any unsubmitted request. Recover a response already saved for checking before using this option. The configuration is saved before the verifier runs. If the verifier fails, fix the cause and retry `recheck RUN` or repeat the same command. With no outstanding request, reusing the same configuration and working directory keeps the existing revision.
+A changed configuration invalidates an unsubmitted request. An ordinary retry of the same configuration keeps its revision and pending request. After an explicit concern reopens completion, re-equipping an objective-scoped checker records the renewed decision about scope. To recheck with an unanswered request, specify the committed attempt or pass the reviewed configuration. Changed evidence refreshes the next request. Recover a response already saved for checking before using this option. The configuration is saved before the verifier runs. If the verifier fails, fix the cause and retry `recheck RUN` or repeat the same command. With no outstanding request, reusing the same configuration and working directory keeps the existing revision.
 
 When a verifier is attached during live research, it defaults to `"verifier_scope": "claim"`. Its accepted statement remains verified while the investigation continues within its remaining budget. A trusted configuration can specify `"verifier_scope": "objective"` when the checker covers the original question in full. A preconfigured verifier supplied at the start keeps its existing completion behavior unless the configuration selects claim scope. A model response cannot change the verifier’s scope.
 
@@ -196,7 +290,6 @@ To calibrate a new checker, run `python3 integrations/check_controls.py --config
 A resumed packet can also expose `recorded_attempts` for this run. Search the catalog by method or finding, read the effective check for an attempt, or reconstruct its previously submitted certificate. [Packet examples and paging](docs/connect.md#resume-a-run)
 
 A saved configuration records its working directory. After moving or copying a run, equip a configuration pointing to the intended destination before rechecking. Keep blind trials in separate collections and turn off sibling memory via `memory: false`. A live run can surface a scoped finding from a matching earlier attempt even if that investigation ended on a failed approach. Its record path and attempt number let the model inspect the original certificate. A spare result slot can carry both a primary construction and a supplementary claim about the same attempt. A matching failed certificate may appear as `candidate_diagnostic` with the registered checker’s observation and request ID. Recheck the original inputs and assumptions before applying either finding to a new problem.
-
 
 ### Calibrate a verifier during research
 

@@ -1,0 +1,9 @@
+v=64 classes=0 scalarClasses=0 widths=0 afterScalarIsolates=0 profileRange=[0,0] ties=0 selected=0
+v=63 classes=0 scalarClasses=0 widths=0 afterScalarIsolates=0 profileRange=[0,0] ties=0 selected=0
+v=62 classes=3 scalarClasses=3 widths=6 afterScalarIsolates=0 profileRange=[0,0] ties=0 selected=0
+v=61 classes=66 scalarClasses=13 widths=93 afterScalarIsolates=3 profileRange=[3,3] ties=0 selected=3
+v=60 classes=1827 scalarClasses=572 widths=3323 afterScalarIsolates=416 profileRange=[409,409] ties=0 selected=409
+v=59 classes=18938 scalarClasses=7452 widths=49475 afterScalarIsolates=13806 profileRange=[12781,12787] ties=6 selected=12783
+v=58 classes=425541 scalarClasses=191613 widths=1259487 afterScalarIsolates=422325 profileRange=[337042,340548] ties=3506 selected=338319
+v=57 classes=1017 scalarClasses=514 widths=2396 afterScalarIsolates=1399 profileRange=[950,967] ties=17 selected=955
+wall=17.157 cpu=0.775 rss=23986176 exit=0

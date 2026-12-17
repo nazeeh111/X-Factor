@@ -1,0 +1,8 @@
+Distinct admissible rows of diameter 2328 16
+2330 [((3,), 8), ((61, 113), 8)]
+2332 [((3,), 8), ((7, 23), 8)]
+2334 [((5,), 8), ((5, 7, 19), 8)]
+2336 [((3, 53), 8), ((11,), 8)]
+2338 [((3, 37), 8), ((73, 109), 8)]
+All 16 reconstructed rows exactly match the normalized public data
+SHA256 09be385b8c9d956a7c778386758c7cbedf1cbf16aa69109413f61a3e53247ff9

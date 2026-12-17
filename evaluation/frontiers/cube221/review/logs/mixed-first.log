@@ -1,0 +1,11 @@
+mixed interval [0,500) of 7186
+Completed through index 1 nodes=159732 leaves=41439 passed=1787 forests=0 evals=0 fixed=0 further109=0 further110=0 further111=0 first=108 top=108 cpu=0.039924 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 2 nodes=178396 leaves=41439 passed=1787 forests=0 evals=0 fixed=0 further109=0 further110=0 further111=0 first=108 top=108 cpu=0.058917 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 3 nodes=226563 leaves=62456 passed=3447 forests=0 evals=0 fixed=0 further109=0 further110=0 further111=0 first=108 top=108 cpu=0.068193 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 4 nodes=236236 leaves=62464 passed=3447 forests=0 evals=0 fixed=0 further109=0 further110=0 further111=0 first=108 top=108 cpu=0.071711 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 5 nodes=463647 leaves=141925 passed=5797 forests=0 evals=0 fixed=0 further109=0 further110=0 further111=0 first=108 top=108 cpu=0.087874 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 250 nodes=19904164 leaves=6750047 passed=1696679 forests=171 evals=171 fixed=171 further109=0 further110=0 further111=0 first=109 top=108 cpu=3.72369 widths 169 2 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 500 nodes=40595324 leaves=13694315 passed=3929219 forests=398 evals=398 fixed=414 further109=0 further110=0 further111=0 first=114 top=108 cpu=7.5548 widths 396 2 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [0,500) of 7186 records=more/mixed-0-500.bin
+nodes=40595324 leaves=13694315 passed=3929219 forests=398 evals=398 fixed=414 further109=0 further110=0 further111=0 first=114 top=108 cpu=7.55493 widths 396 2 0 0 0 0 0 0 0 0 0 0 0 0
+{"start": "2026-12-14T07:54:14.816294+00:00", "command": ["./rows", "mixed", "0", "500"], "exit": 0, "log": "mixed-first.log", "cpu": 7.55748, "rss": 10125312, "wall": 101.293}

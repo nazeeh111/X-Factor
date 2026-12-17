@@ -1,0 +1,31 @@
+{
+  "body": "Size 55 input m55-50.bin records=6855 from=5000 to=5500 stride=1\nSeen 5000 slack=1 last=0.209721 nodes=7248 leaves=0 passed=0 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=-1 top=-1 cpu=0.236547 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 5001 slack=1 last=0.096993 nodes=19586 leaves=0 passed=0 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=-1 top=-1 cpu=0.333662 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 5002 slack=2 last=0.513514 nodes=33112 leaves=0 passed=0 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=-1 top=-1 cpu=0.847295 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 5499 slack=4 last=0.015142 nodes=4968199 leaves=2535 passed=19 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=96 top=96 cpu=7.22494 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nRows=450 empty=0 direct=50 maxloss=2\nnodes=4968199 leaves=2535 passed=19 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=96 top=96 cpu=7.22501 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\na=55 index=5500 layers=50 widths=537 visits=3680 stored=3668 pairs=34152 joins=32884 residual=32737 branches=6927212 degreeOK=32594 fills=1 attempts=2 complete=31934 graphs=0 cpu=7.22503\nClosed m55-50.bin [5000,5500) of 6855 stride=1 cumulative=500 candidates=23322 direct=0 best=109 remaining=0\n",
+  "job": {
+    "file": "m55-50.bin",
+    "name": "run-fastrow-m55-50-5000-5500",
+    "order": 55,
+    "solver": "fastrow",
+    "start": 5000,
+    "stop": 5500
+  },
+  "proof_id": "6ffb250c54a29986af01eb8003880d6f23d47226e4e1e0843e10f54606a30d0f",
+  "receipt": {
+    "cmd": [
+      "./fastrow",
+      "55",
+      "m55-50.bin",
+      "5000",
+      "5500",
+      "1"
+    ],
+    "cpu": 7.256506,
+    "cwd": "src",
+    "exit": 0,
+    "maxCPU": 175,
+    "name": "run-fastrow-m55-50-5000-5500",
+    "rss": 87638016,
+    "sha256": "a6a173eb1b88a887341cb07e1cc66b78e35df448daaa71fc00139baa48aecea8",
+    "start": "2026-12-14T22:59:40.843714+00:00",
+    "wall": 52.157537
+  }
+}

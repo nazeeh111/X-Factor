@@ -1,0 +1,28 @@
+{
+  "crosscheck_cpu_s": 0.8129,
+  "factored_polynomials": 420,
+  "field_mutations": 755,
+  "fixed_controls": 19,
+  "information_graph_sizes": [
+    241,
+    701
+  ],
+  "malformed_inputs": 31,
+  "python": "3.14.7",
+  "reference_cpu_s": 0.38397,
+  "repetitions_per_answer": 50,
+  "timing": {
+    "R04": {
+      "answer_bytes": 269,
+      "cpu_ms_per_answer": 1.1929
+    },
+    "R05": {
+      "answer_bytes": 405,
+      "cpu_ms_per_answer": 1.5886
+    },
+    "R06": {
+      "answer_bytes": 3318,
+      "cpu_ms_per_answer": 3.3823
+    }
+  }
+}

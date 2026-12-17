@@ -1,0 +1,31 @@
+{
+  "body": "Size 56 input m56-49.bin records=13062 from=0 to=350 stride=1\nSeen 0 slack=1 last=0.175762 nodes=272793 leaves=0 passed=0 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=-1 top=-1 cpu=0.197662 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 1 slack=1 last=0.090013 nodes=1178869 leaves=0 passed=0 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=-1 top=-1 cpu=0.287834 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 2 slack=1 last=0.09154 nodes=2290268 leaves=0 passed=0 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=-1 top=-1 cpu=0.379569 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nRows=350 empty=0 direct=0 maxloss=2\nnodes=336113366 leaves=6 passed=0 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=-1 top=-1 cpu=30.1766 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\na=56 index=350 layers=0 widths=0 visits=0 stored=0 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=30.1766\nClosed m56-49.bin [0,350) of 13062 stride=1 cumulative=350 candidates=0 direct=0 best=-1 remaining=0\n",
+  "job": {
+    "file": "m56-49.bin",
+    "name": "run-fastrow-m56-49-0-350",
+    "order": 56,
+    "solver": "fastrow",
+    "start": 0,
+    "stop": 350
+  },
+  "proof_id": "6ffb250c54a29986af01eb8003880d6f23d47226e4e1e0843e10f54606a30d0f",
+  "receipt": {
+    "cmd": [
+      "./fastrow",
+      "56",
+      "m56-49.bin",
+      "0",
+      "350",
+      "1"
+    ],
+    "cpu": 30.18497,
+    "cwd": "src",
+    "exit": 0,
+    "maxCPU": 175,
+    "name": "run-fastrow-m56-49-0-350",
+    "rss": 43122688,
+    "sha256": "0582325982ce41261efdf8083b69eb077382aecd37641bc9ea507bac363d37b0",
+    "start": "2026-12-14T23:04:10.239024+00:00",
+    "wall": 350.679492
+  }
+}

@@ -1,0 +1,1 @@
+{"start": "2026-12-12T20:55:12.280309+00:00", "command": ["c++", "-O3", "-std=c++17", "-Wall", "-Wextra", "-Werror", "check.cpp", "-o", "check"], "exit": 0, "log": "check-build.log", "cpu": 2.02221, "rss": 93552640, "wall": 35.087}

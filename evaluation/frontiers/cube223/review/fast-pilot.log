@@ -1,0 +1,6 @@
+Input size 58 count=281937 from=0 to=100000
+a=58 index=100000 layers=80409 widths=150784 visits=46438791 stored=11142531 pairs=28539688 joins=5746863 residual=5579667 branches=7513444 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=1.61547
+a=58 index=100000 layers=80409 widths=150784 visits=46438791 stored=11142531 pairs=28539688 joins=5746863 residual=5579667 branches=7513444 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=1.61558
+Completed size 58 [0,100000) of 281937
+No realization in the specified catalogue interval.
+{"start": "2026-12-12T21:10:57.402383+00:00", "command": ["./fast_check", "58", "58", "0", "100000"], "exit": 0, "log": "fast-pilot.log", "cpu": 1.61679, "rss": 2752512, "wall": 47.567}

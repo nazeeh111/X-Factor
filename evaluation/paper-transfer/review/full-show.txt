@@ -1,0 +1,188 @@
+{
+  "files": [
+    {
+      "path": ".validation/paper-private/cases/A/base.json",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "d2faed0a75252096bd018d03db82da337c05cb91cf97f1f27532d8f732810ee9"
+    },
+    {
+      "path": ".validation/paper-private/cases/A/correction.json",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "38f32d3d423bfb00bdda7c0c2b04480df03650e2a13ac39a03621a5ffc296eb7"
+    },
+    {
+      "path": ".validation/paper-private/cases/A/question.txt",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "adae06eb39d083933682bc3ce8b3aa3e625c7a8a6c6a77ded902d815687e875c"
+    },
+    {
+      "path": ".validation/paper-private/cases/A/stress.json",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "a05a1f8c94d0d2a5248ba1ad54b98a4f0c17603da1aa6660126195553ac9c6b7"
+    },
+    {
+      "path": ".validation/paper-private/cases/B/base.json",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "ebc26477940a3fe1ccbf5d79ba31ed47b9144b576398719870d8bf0e85b30be1"
+    },
+    {
+      "path": ".validation/paper-private/cases/B/correction.json",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "7099289f0c9d1bce0b54c6b5386ea62509014ebc2b447373813a1ecbc5569abd"
+    },
+    {
+      "path": ".validation/paper-private/cases/B/question.txt",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "d8c6b38c3e6bc934a19883e7037c463237cc0837d63e8a7635700795c27cdc7e"
+    },
+    {
+      "path": ".validation/paper-private/cases/B/stress.json",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "7a4efa1f68570937bcf051e34db15cb3cd21c2169d9107cd381b5787ce5fce3a"
+    },
+    {
+      "path": ".validation/paper-private/cases/C/base.json",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "a7bdba2d09a47e65fb8ec46ed0f10b56cab5717d85c0eff4c2c17f54d9ba152a"
+    },
+    {
+      "path": ".validation/paper-private/cases/C/correction.json",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "157d0c01f2011ccb915aa8fde6d5a3938796edc61b33121fe358911cd4bb7f23"
+    },
+    {
+      "path": ".validation/paper-private/cases/C/question.txt",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "10868e6b4f58253324636c32621861da54a37e856f5fb6b2449dde39a16de463"
+    },
+    {
+      "path": ".validation/paper-private/cases/C/stress.json",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "8b951b472719f9d20755b7087146f34e08b3a9b93684c93da10e0a63b68e47a3"
+    },
+    {
+      "path": ".validation/paper-private/cases/COSTS.md",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "6a3386737efb39ed685a923bdea7a407c0f8d51e8538423f69346cb6a151e68e"
+    },
+    {
+      "path": ".validation/paper-private/cases/README.md",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "c8eedef2a0a4c307af923e7add4e24b3c8e805ed37eb3c12344ebab614d552a6"
+    },
+    {
+      "path": ".validation/paper-private/cases/SOURCES.md",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "6e067f004ab1cc01d0d85f727d72930529d399313c7713131b3d5758b246ed95"
+    },
+    {
+      "path": ".validation/paper-private/cases/WORKED.md",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "d0fc918842ec49a64daa715a0d03f04cfa079a69fd8d32e16f3108f82329f937"
+    },
+    {
+      "path": ".validation/paper-private/cases/answers.json",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "162eccd7f01478d2d4545e66572d284a2a617e0dc517d81f7c2d0ac332b55d7d"
+    },
+    {
+      "path": ".validation/paper-private/cases/checks.py",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "98eec8eeb89bb3f21c9f9671db4f8b3bc0839d111fb775f4c82b98fff9931734"
+    },
+    {
+      "path": ".validation/paper-private/cases/derive_A.py",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "1541ff03431cf6a14168192e95c3bc464a4c0095482d4cfe350449912cf4f54d"
+    },
+    {
+      "path": ".validation/paper-private/cases/derive_B.py",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "5e7a0c8efab909caee19748c7c70ec417186430d3383277b9b8128ca5740e1f1"
+    },
+    {
+      "path": ".validation/paper-private/cases/derive_C.py",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "b004e9b991117b14bdcc83832897ac112b8c85809a916e67050a5b03e673499d"
+    },
+    {
+      "path": ".validation/paper-private/cases/selftest.py",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "7ac8b3a46025c0ce08e7207f290055f205ab06a2b7de248d2c1c4cb0e43fb00f"
+    },
+    {
+      "path": ".validation/paper-private/cases/tasks.py",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "bb4030487edc77aafc4a9a0cf600e2cd71f7d4a3a513ff85cf65033f113d0051"
+    },
+    {
+      "path": "evaluation/paper-transfer/author.md",
+      "roles": [
+        "requirements"
+      ],
+      "sha256": "7d90190aaeda5a60f0cbdd501c9e7869ed63508a56b9c3982e4be722c4b5f514"
+    },
+    {
+      "path": "evaluation/paper-transfer/freeze.json",
+      "roles": [
+        "evidence"
+      ],
+      "sha256": "ed8509c0c05d93d32b4b3a471ddd351095f8b8e4e0e5578a673b74d365d9d6fb"
+    },
+    {
+      "path": "evaluation/paper-transfer/vetting.md",
+      "roles": [
+        "requirements"
+      ],
+      "sha256": "a86e0e7b2d879bed69f637b604b9bdd89e29ccdb57c3b7a83b535b8236477b42"
+    }
+  ],
+  "format": "stackplus-review-v1",
+  "parent": null
+}

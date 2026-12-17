@@ -1,0 +1,18 @@
+Review sources and receipts verified (65 files).
+Pinned sources and prior evidence verified (17 files).
+Rejected sweep112 [0,4208966) changed to [1,4208966)
+Rejected split queued=148663 changed to queued=148662
+Rejected groups remaining=103010 changed to remaining=103011
+Rejected regular completed [0,38467) changed to completed [0,38466)
+Rejected mixed-first further111=0 changed to further111=1
+Rejected residual-low step=1 changed to step=2
+Rejected regular evals=16744 changed to evals=16743
+Rejected mixed-first forests=398 changed to forests=399
+Rejected highgen representatives=9615 changed to representatives=9614
+Rejected residual-low visited=60075 changed to visited=60074
+Rejected regular top=108 changed to top=109
+Rejected sweep112 M>=220 remain after upper bound=0 changed to M>=220 remain after upper bound=1
+Rejected changed regular receipt field exit
+Rejected changed regular receipt field command
+All fourteen negative controls passed.
+{"start": "2026-12-14T08:36:34.736188+00:00", "command": ["python3", "-B", "-S", "../release/audit_tests.py", "../../../../evaluation/frontiers"], "exit": 0, "log": "negative.log", "cpu": 0.21511, "rss": 26640384, "wall": 1.462}

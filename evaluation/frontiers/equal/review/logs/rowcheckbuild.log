@@ -1,0 +1,1 @@
+{"start": "2026-12-14T12:26:06.061227+00:00", "command": ["c++", "-O3", "-std=c++17", "-I../candidate4", "-I../candidate4/more", "-I../frontier", "src/rowcheck.cpp", "-o", "rowcheck"], "log": "rowcheckbuild.log", "exit": 0, "cpu": 5.65031, "rss": 181616640, "wall": 18.955, "limit": 18}

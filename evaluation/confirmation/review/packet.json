@@ -1,0 +1,111 @@
+{
+  "files": [
+    {
+      "path": ".validation/confirmation/PROVENANCE.md",
+      "roles": [
+        "evidence"
+      ],
+      "sha256": "4543c2378c4249929906040d956eddd39b6b7e1bd3207a34fabc323a2f8e7895"
+    },
+    {
+      "path": ".validation/confirmation/R04.txt",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "103012dc6ab0a3d7ff2e73889328c6deb769b04792c3bddff93dabb0e9d9ee93"
+    },
+    {
+      "path": ".validation/confirmation/R05.txt",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "4401a0dd9a040e17c97a96df08b53f25adb031eebb69320871feb1f4f705a5ec"
+    },
+    {
+      "path": ".validation/confirmation/R06.txt",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "62738a659c53e6cf8d8ded196c352b4fb4f7e6defb34d9b9dd79bffa3487e3b3"
+    },
+    {
+      "path": ".validation/confirmation/REVIEW.md",
+      "roles": [
+        "requirements"
+      ],
+      "sha256": "860d9bfc49b0fc8d3bdce17addc63ac819b553e6a41b69ae8bb30697ef1e834d"
+    },
+    {
+      "path": ".validation/confirmation/RUBRIC.md",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "a7861be058e4aebc8ded6dcb6a9e25056841d448e8194a4df1d542942d5ce39f"
+    },
+    {
+      "path": ".validation/confirmation/controls.json",
+      "roles": [
+        "evidence"
+      ],
+      "sha256": "556d401ab9499ea8cb8e4b4700323dd83017b8ff0b75b36170656cf18d570bbe"
+    },
+    {
+      "path": ".validation/confirmation/costs.json",
+      "roles": [
+        "evidence"
+      ],
+      "sha256": "42fa12c3c9052d3890017d0a8cdf0e3f76db986aa74fd799ea2977541ed5d619"
+    },
+    {
+      "path": ".validation/confirmation/independent.py",
+      "roles": [
+        "evidence"
+      ],
+      "sha256": "dd0c7c478928caa5969b2b4c27fa0b16a234bd41c39b6a053b89db15cc643aba"
+    },
+    {
+      "path": ".validation/confirmation/reference.py",
+      "roles": [
+        "evidence"
+      ],
+      "sha256": "0d78ab264c29b30ca96010a04d09f0f3dfef3a355d3e88695ac8d85e193a0f26"
+    },
+    {
+      "path": ".validation/confirmation/seal.py",
+      "roles": [
+        "evidence"
+      ],
+      "sha256": "a710d390bad8d86651323c34bea0bcfe284b96a5bc24c340fabad3287633c537"
+    },
+    {
+      "path": ".validation/confirmation/selftest.py",
+      "roles": [
+        "evidence"
+      ],
+      "sha256": "78bc1fdf7360890648d9114ed602e18736444d00b1cd4198b3a671195c389d8d"
+    },
+    {
+      "path": ".validation/confirmation/tasks.py",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "9a34e3fc8f3fd3ce1b32fbd22e827587d741d31e030b42a8ad8c34fe1ee66e4c"
+    },
+    {
+      "path": ".validation/confirmation/truth.json",
+      "roles": [
+        "evidence"
+      ],
+      "sha256": "a12f154a7342a41829c0e358181eb78c40a9ea690b9f9401b574709099bbd83a"
+    },
+    {
+      "path": "evaluation/confirmation/freeze.json",
+      "roles": [
+        "evidence"
+      ],
+      "sha256": "c3e844c69a166f9be734fbeca68c7c91bc72d544c328ee9dd66010028827d315"
+    }
+  ],
+  "format": "stackplus-review-v1",
+  "parent": null
+}

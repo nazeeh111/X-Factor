@@ -1,0 +1,1 @@
+{"start": "2026-12-14T11:11:51.973399+00:00", "command": ["c++", "-O3", "-std=c++17", "-I../candidate4", "-I../candidate4/more", "-I../frontier", "-I../frontier/more", "src/checkgen.cpp", "-o", "checkgen"], "log": "checkgenbuild.log", "exit": 0, "cpu": 4.00986, "rss": 136151040, "wall": 11.24, "limit": 20}

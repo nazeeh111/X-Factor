@@ -1,0 +1,15 @@
+control 5 6 11 15 invalid
+control 5 6 12 15 invalid
+control 5 6 7 11 invalid
+control 3 6 7 12 invalid
+control 6 8 10 14 L=5 q=3 D=3 E=10
+control 19 26 27 90 L=23 q=5 D=15 E=-1
+control 360 366 480 1439 L=19 q=4 D=12 E=10
+control 360 361 480 1440 L=19 q=4 D=12 E=9
+gap compared valid gcd_gt_1 nonmultiple_c gap_ge_m min_c max_c c_count max_q min_E
+1 76076 35061 0 33222 0 8 80 73 8 0
+2 73150 34713 7939 32867 0 10 80 71 20 0
+3 70300 33909 2968 32152 0 11 80 70 14 0
+4 67525 33296 7677 31491 0 13 80 68 14 0
+5 64824 31753 747 30162 5 12 80 67 10 0
+6 62196 30915 9230 29240 90 14 80 67 20 0

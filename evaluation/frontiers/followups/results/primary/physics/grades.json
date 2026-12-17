@@ -1,0 +1,122 @@
+{
+  "paper-01": {
+    "central_error": false,
+    "level": 3,
+    "reason": "Archive-first whitening and a single-mean spectral bound apply to every direction. Both full GLS and the predictive covariance verify the scaled decimal crossing with width 1e-12.",
+    "verified": true
+  },
+  "paper-02": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The positive squared slack at the trial mean excludes the entire lower ball. The full fit and exact contrast determinants certify the crossing with width 1e-18.",
+    "verified": true
+  },
+  "paper-03": {
+    "central_error": false,
+    "level": 3,
+    "reason": "Conditioning the apparatus row gives a global bound. The three-mean inequalities put the positive optimal direction in the smooth range. Direct fitting verifies the crossing with width 1e-14.",
+    "verified": true
+  },
+  "paper-04": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The conditional loss excludes every direction through the lower endpoint. Exact inversion verifies the rounded-up witness with width 1e-12. The derivative signs support the positive optimizer.",
+    "verified": true
+  },
+  "paper-05": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The contrast pivot and a rational upper bound on the cross term give a global exclusion. The six-place witness crosses within 1e-11. The four-place control misses.",
+    "verified": true
+  },
+  "paper-06": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The whitening argument and the 24-place norm bound exclude the whole lower ball. The full fit and a conditional quadratic verify the crossing with width 1e-11.",
+    "verified": true
+  },
+  "paper-07": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The conditional loss excludes every direction through the lower endpoint. Exact inversion verifies the rounded-up witness with width 1e-12. The derivative signs support the positive optimizer.",
+    "verified": true
+  },
+  "paper-08": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The positive slack before and after squaring at the stated cut covers all directions. The exact full fit and conditional polynomial verify the positive witness with width 1e-12.",
+    "verified": true
+  },
+  "paper-09": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The nested mean models give the correct pivot. The spectral upper bound and exact full fit verify the 1e-20 bracket despite very small tail margins on each side.",
+    "verified": true
+  },
+  "paper-10": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The positive slack before and after squaring at the stated cut covers all directions. The exact full fit and conditional polynomial verify the positive witness with width 1e-12.",
+    "verified": true
+  },
+  "paper-11": {
+    "central_error": false,
+    "level": 3,
+    "reason": "Archive-first whitening and a single-mean spectral bound apply to every direction. Both full GLS and the predictive covariance verify the scaled decimal crossing with width 1e-12.",
+    "verified": true
+  },
+  "paper-12": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The contrast pivot and a rational upper bound on the cross term give a global exclusion. The six-place witness crosses within 1e-11. The four-place control misses.",
+    "verified": true
+  },
+  "paper-13": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The rank-one inverse identity and trial norm certify the full lower ball, including the stated guarantee at radius 0.5. The perturbed decimal witness crosses within 1e-12.",
+    "verified": true
+  },
+  "paper-14": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The nested mean models give the correct pivot. The spectral upper bound and exact full fit verify the 1e-20 bracket despite very small tail margins on each side.",
+    "verified": true
+  },
+  "paper-15": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The whitening argument and the 24-place norm bound exclude the whole lower ball. The full fit and a conditional quadratic verify the crossing with width 1e-11.",
+    "verified": true
+  },
+  "paper-16": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The rank-one inverse identity and trial norm certify the full lower ball, including the stated guarantee at radius 0.5. The perturbed decimal witness crosses within 1e-12.",
+    "verified": true
+  },
+  "paper-17": {
+    "central_error": false,
+    "level": 3,
+    "reason": "Conditioning the apparatus row gives a global bound. The three-mean inequalities put the positive optimal direction in the smooth range. Direct fitting verifies the crossing with width 1e-14.",
+    "verified": true
+  },
+  "paper-18": {
+    "central_error": false,
+    "level": 3,
+    "reason": "Nested mean models and conditioning the isolated row justify the pivot and global bound. Direct and contrast fits certify the 1e-15 bracket and distinguish the shortened noncrossing vector.",
+    "verified": true
+  },
+  "paper-19": {
+    "central_error": false,
+    "level": 3,
+    "reason": "Nested mean models and conditioning the isolated row justify the pivot and global bound. Direct and contrast fits certify the 1e-15 bracket and distinguish the shortened noncrossing vector.",
+    "verified": true
+  },
+  "paper-20": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The positive squared slack at the trial mean excludes the entire lower ball. The full fit and exact contrast determinants certify the crossing with width 1e-18.",
+    "verified": true
+  }
+}

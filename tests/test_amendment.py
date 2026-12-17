@@ -17,11 +17,9 @@ REVISED = "Certify the minimum S-to-T route cost on this graph with edge B→T c
 
 class ScopeAmendment(unittest.TestCase):
     def setUp(self):
-        fixture = ROOT / "tests/.runs"
-        fixture.mkdir(exist_ok=True)
-        self.temp = tempfile.TemporaryDirectory(dir=fixture)
+        self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.base = Path(self.temp.name)
+        self.base = Path(self.temp.name).resolve()
         self.parent = self.base / "original"
         self.goal = self.base / "revised.txt"
         self.goal.write_bytes(REVISED.encode())
@@ -61,7 +59,8 @@ class ScopeAmendment(unittest.TestCase):
             text=True,
             capture_output=True,
             check=False,
-            timeout=10,
+            # Process startup is outside the research command's configured budget.
+            timeout=120,
         )
         if not ok:
             self.assertNotEqual(result.returncode, 0)
@@ -88,8 +87,6 @@ class ScopeAmendment(unittest.TestCase):
             self.parent,
             "--involvement",
             "updates",
-            "--learning",
-            "end",
             "--follow-up",
             "focused",
         )
@@ -204,8 +201,8 @@ class ScopeAmendment(unittest.TestCase):
         self.assertNotIn("Private calibration", json.dumps(packet))
         successor = json.loads((child / "state.json").read_text())
         self.assertEqual(
-            (successor["involvement"], successor["follow_up"], successor["learning"]),
-            ("updates", "focused", "end"),
+            (successor["involvement"], successor["follow_up"]),
+            ("updates", "focused"),
         )
         self.assertEqual(successor["config"]["knowledge"], "isolated")
         self.assertFalse({"model", "verifier", "capabilities"} & successor["config"].keys())

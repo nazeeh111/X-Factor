@@ -1,0 +1,38 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+'Cube244.edge_ceiling' depends on axioms: [propext, Quot.sound]
+'Check244.accepted' depends on axioms: [propext, Quot.sound]
+'Check244.bend_ok' depends on axioms: [propext, Quot.sound]
+'Check244.separated_runs' depends on axioms: [propext, Quot.sound]
+'Check244.endpoint_controls' depends on axioms: [propext, Quot.sound]
+'Check244.repeated_rejected' depends on axioms: [propext, Quot.sound]
+'Check244.chord_rejected' depends on axioms: [propext, Quot.sound]
+'Check244.repeated_pin_rejected' depends on axioms: [propext]
+'Cube244.four_face' depends on axioms: [propext, Quot.sound]
+'Cube244.edge_ceiling_seven' depends on axioms: [propext, Quot.sound]
+Cube244.edge_ceiling_seven (h7 : SevenFace) (p : List Vertex) (hp : Induced p) : p.length - 1 ≤ 244
+CheckSeven.accepted
+  (table :
+    ∀ (q : List V),
+      path q → ∀ (i j : Fin 9), i ≠ j → ∀ (x y : Bool), 57 ≤ visits q [(i, x), (j, y)] → links q [(i, x), (j, y)] ≤ 48)
+  (p : List V) (hp : path p) : p.length - 1 ≤ 244
+'Cube244.four_face' depends on axioms: [propext, Quot.sound]
+'Cube244.edge_ceiling_seven' depends on axioms: [propext, Quot.sound]
+'CheckSeven.seven_iff' depends on axioms: [propext, Quot.sound]
+'CheckSeven.cap_from_path' depends on axioms: [propext, Quot.sound]
+'CheckSeven.accepted' depends on axioms: [propext, Quot.sound]
+'CheckSeven.accepted_links' depends on axioms: [propext, Quot.sound]
+'CheckSeven.sharp' depends on axioms: [propext, Quot.sound]
+'CheckSeven.chord_matters' depends on axioms: [propext, Quot.sound]
+'Table.starting' depends on axioms: [propext, Quot.sound]
+'Table.after_reading' depends on axioms: [propext, Quot.sound]
+'Table.after_review' depends on axioms: [propext, Quot.sound]
+'Table.original' depends on axioms: [propext, Quot.sound]
+'Table.table_implies_local' depends on axioms: [propext, Quot.sound]
+'Table.literature' depends on axioms: [propext, Quot.sound]
+'CheckTable.initial' depends on axioms: [propext, Quot.sound]
+'CheckTable.recovered' depends on axioms: [propext, Quot.sound]
+'CheckTable.revised' depends on axioms: [propext, Quot.sound]
+'CheckTable.weakened' does not depend on any axioms
+The changed eighth row was rejected. Missing and untrusted axiom reports rejected.
+Six fixed pairs suffice. All 376,992 families of five admit scalar counts at 248.
+Checked 255, 247, 244. Child CPU 26.610 s. Elapsed 43.937 s.

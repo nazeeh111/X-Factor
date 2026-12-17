@@ -1,0 +1,40 @@
+size 57 input q7-57.bin records=4208966 from=2800000 to=3500000 stride=1
+a=57 index=2800001 layers=0 widths=0 visits=0 stored=0 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.017565
+seen=1 candidates=0 checked=0 best=-1 last=0.00264
+a=57 index=2800002 layers=0 widths=0 visits=0 stored=0 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.019509
+seen=2 candidates=0 checked=0 best=-1 last=0.001861
+a=57 index=2800003 layers=0 widths=0 visits=0 stored=0 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.020046
+seen=3 candidates=0 checked=0 best=-1 last=0.000481
+a=57 index=2800004 layers=1 widths=2 visits=1411 stored=60 pairs=6 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.022673
+seen=4 candidates=0 checked=0 best=-1 last=0.002536
+a=57 index=2850000 layers=17502 widths=40455 visits=13749927 stored=1554585 pairs=4519569 joins=112524 residual=24414 branches=29982 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=1.92402
+seen=50000 candidates=0 checked=0 best=-1 last=2e-06
+a=57 index=2900000 layers=30153 widths=69426 visits=22559455 stored=2442726 pairs=8043890 joins=251391 residual=68478 branches=197257 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=3.03942
+seen=100000 candidates=0 checked=0 best=-1 last=4e-06
+a=57 index=2950000 layers=40048 widths=90201 visits=26743158 stored=2911520 pairs=11585489 joins=405545 residual=109033 branches=266962 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=3.6985
+seen=150000 candidates=0 checked=0 best=-1 last=2e-06
+a=57 index=3000000 layers=49874 widths=111410 visits=31449096 stored=3556007 pairs=14971049 joins=610336 residual=159341 branches=342306 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=4.38521
+seen=200000 candidates=0 checked=0 best=-1 last=1e-06
+a=57 index=3050000 layers=62166 widths=141020 visits=40127332 stored=4718825 pairs=21713525 joins=961645 residual=244826 branches=453064 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=5.11617
+seen=250000 candidates=0 checked=0 best=-1 last=2e-06
+a=57 index=3100000 layers=73381 widths=165284 visits=43610998 stored=5069430 pairs=23147507 joins=1035557 residual=266356 branches=481926 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=5.56822
+seen=300000 candidates=0 checked=0 best=-1 last=2e-06
+a=57 index=3150000 layers=87408 widths=195937 visits=54652978 stored=6146541 pairs=25092255 joins=1111471 residual=285529 branches=525066 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=6.49521
+seen=350000 candidates=0 checked=0 best=-1 last=2e-06
+a=57 index=3200000 layers=106657 widths=249668 visits=83824588 stored=9679918 pairs=32876106 joins=1860148 residual=407750 branches=814196 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=8.1411
+seen=400000 candidates=0 checked=0 best=-1 last=1e-06
+a=57 index=3250000 layers=120369 widths=281842 visits=100476639 stored=11104110 pairs=38625493 joins=2251523 residual=470898 branches=1740907 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=9.25499
+seen=450000 candidates=0 checked=0 best=-1 last=2e-06
+a=57 index=3300000 layers=132171 widths=308872 visits=109150405 stored=12187136 pairs=44002921 joins=2609429 residual=554959 branches=1886780 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=9.9838
+seen=500000 candidates=0 checked=0 best=-1 last=9.4e-05
+a=57 index=3350000 layers=142061 widths=331176 visits=115544031 stored=12771112 pairs=48926979 joins=2813476 residual=596103 branches=1966931 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=10.6285
+seen=550000 candidates=0 checked=0 best=-1 last=2e-06
+a=57 index=3400000 layers=152183 widths=353258 visits=121120586 stored=13384321 pairs=51886934 joins=3081450 residual=671202 branches=2081588 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=11.2104
+seen=600000 candidates=0 checked=0 best=-1 last=2e-06
+a=57 index=3450000 layers=175124 widths=405812 visits=142493455 stored=15362812 pairs=57090521 joins=3645797 residual=723296 branches=2195834 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=12.4329
+seen=650000 candidates=0 checked=0 best=-1 last=6e-06
+a=57 index=3500000 layers=190875 widths=435253 visits=151726219 stored=16246188 pairs=66174060 joins=4865661 residual=980668 branches=2532496 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=13.2315
+seen=700000 candidates=0 checked=0 best=-1 last=6e-06
+a=57 index=3500000 layers=190875 widths=435253 visits=151726219 stored=16246188 pairs=66174060 joins=4865661 residual=980668 branches=2532496 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=13.2316
+Closed q7-57.bin [2800000,3500000) of 4208966 stride=1 cumulative=700000 candidates=0 direct=0 best=-1
+{"start": "2026-12-14T10:58:57.815074+00:00", "command": ["./primary", "57", "q7-57.bin", "2800000", "3500000", "1"], "log": "upper-57-2800000.log", "exit": 0, "cpu": 13.2341, "rss": 55394304, "wall": 38.809, "limit": 145}

@@ -1,0 +1,1026 @@
+{
+  "math": {
+    "objective": "Evaluate two-terminal graph constructions as a way to increase spanning-tree counts. Count trees and separating forests for the primitives and composites, then obtain the exact maximum tree counts over the allowed bare hosts and over hosts expanded at two disjoint edges. Answer every node separately for all four versions.",
+    "original": {
+      "alpha": {
+        "vertices": 5,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "beta": {
+        "vertices": 5,
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "gamma": {
+        "vertices": 4,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "delta": {
+        "vertices": 4,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      "host": {
+        "vertices": 7,
+        "size": 9,
+        "minimum": 2,
+        "maximum": 3,
+        "allowed": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      }
+    },
+    "revisions": [
+      {
+        "group": "alpha",
+        "replacement": {
+          "vertices": 5,
+          "edges": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        }
+      },
+      {
+        "group": "beta",
+        "replacement": {
+          "vertices": 5,
+          "edges": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        }
+      }
+    ],
+    "nodes": [
+      {
+        "id": "vke",
+        "question": "How many spanning trees does A have, counted as edge sets?",
+        "group": "alpha",
+        "parents": []
+      },
+      {
+        "id": "sgu",
+        "question": "How many terminal-separating spanning two-forests does A have, counted as edge sets?",
+        "group": "alpha",
+        "parents": []
+      },
+      {
+        "id": "txr",
+        "question": "How many spanning trees does B have, counted as edge sets?",
+        "group": "beta",
+        "parents": []
+      },
+      {
+        "id": "cwm",
+        "question": "How many terminal-separating spanning two-forests does B have, counted as edge sets?",
+        "group": "beta",
+        "parents": []
+      },
+      {
+        "id": "vdb",
+        "question": "How many spanning trees does C have, counted as edge sets?",
+        "group": "gamma",
+        "parents": []
+      },
+      {
+        "id": "jay",
+        "question": "How many terminal-separating spanning two-forests does C have, counted as edge sets?",
+        "group": "gamma",
+        "parents": []
+      },
+      {
+        "id": "okp",
+        "question": "How many spanning trees does D have, counted as edge sets?",
+        "group": "delta",
+        "parents": []
+      },
+      {
+        "id": "nlc",
+        "question": "How many terminal-separating spanning two-forests does D have, counted as edge sets?",
+        "group": "delta",
+        "parents": []
+      },
+      {
+        "id": "gmx",
+        "question": "How many spanning trees does U have, counted as edge sets?",
+        "group": null,
+        "parents": [
+          "vke",
+          "sgu",
+          "vdb",
+          "jay"
+        ]
+      },
+      {
+        "id": "frd",
+        "question": "How many terminal-separating spanning two-forests does U have, counted as edge sets?",
+        "group": null,
+        "parents": [
+          "sgu",
+          "jay"
+        ]
+      },
+      {
+        "id": "bci",
+        "question": "How many spanning trees does V have, counted as edge sets?",
+        "group": null,
+        "parents": [
+          "txr",
+          "cwm",
+          "okp",
+          "nlc"
+        ]
+      },
+      {
+        "id": "yvb",
+        "question": "How many terminal-separating spanning two-forests does V have, counted as edge sets?",
+        "group": null,
+        "parents": [
+          "cwm",
+          "nlc"
+        ]
+      },
+      {
+        "id": "dqp",
+        "question": "How many spanning trees does P have, counted as edge sets?",
+        "group": null,
+        "parents": [
+          "gmx",
+          "bci"
+        ]
+      },
+      {
+        "id": "hzu",
+        "question": "How many terminal-separating spanning two-forests does P have, counted as edge sets?",
+        "group": null,
+        "parents": [
+          "gmx",
+          "frd",
+          "bci",
+          "yvb"
+        ]
+      },
+      {
+        "id": "oom",
+        "question": "How many spanning trees does H have, counted as edge sets?",
+        "group": null,
+        "parents": [
+          "bci",
+          "yvb",
+          "vdb",
+          "jay"
+        ]
+      },
+      {
+        "id": "exl",
+        "question": "How many terminal-separating spanning two-forests does H have, counted as edge sets?",
+        "group": null,
+        "parents": [
+          "yvb",
+          "jay"
+        ]
+      },
+      {
+        "id": "ijn",
+        "question": "How many spanning trees does Q have, counted as edge sets?",
+        "group": null,
+        "parents": [
+          "gmx",
+          "oom"
+        ]
+      },
+      {
+        "id": "rkq",
+        "question": "How many terminal-separating spanning two-forests does Q have, counted as edge sets?",
+        "group": null,
+        "parents": [
+          "gmx",
+          "frd",
+          "oom",
+          "exl"
+        ]
+      },
+      {
+        "id": "lwb",
+        "question": "What is the maximum number of spanning trees in any admissible bare host, in edge sets?",
+        "group": "host",
+        "parents": []
+      },
+      {
+        "id": "eps",
+        "question": "What is the maximum number of spanning trees in a single expanded host over all admissible hosts and ordered placements of P and Q, in edge sets?",
+        "group": "host",
+        "parents": [
+          "dqp",
+          "hzu",
+          "ijn",
+          "rkq"
+        ]
+      }
+    ]
+  },
+  "science": {
+    "objective": "Plan a two-arm optical calibration run on a stable two-line source. Infer all compatible rate ranges and their sizes from quantized monitor data, propagate them through the detector and find robust exposure limits. Maximize the number of visits, compare live-time and equal-exposure designs, then maximize the time-weighted determinant at that visit count with independent exposure choices. Compute every node in all four versions.",
+    "original": {
+      "violet": {
+        "low": 35,
+        "high": 160,
+        "pedestal": 12,
+        "bin": 12,
+        "rows": [
+          [
+            2,
+            225,
+            4
+          ],
+          [
+            3,
+            50,
+            1
+          ],
+          [
+            4,
+            325,
+            12
+          ]
+        ]
+      },
+      "amber": {
+        "low": 35,
+        "high": 160,
+        "pedestal": 12,
+        "bin": 12,
+        "rows": [
+          [
+            2,
+            150,
+            2
+          ],
+          [
+            3,
+            75,
+            1
+          ],
+          [
+            4,
+            450,
+            10
+          ]
+        ]
+      },
+      "dark": {
+        "start": 2,
+        "stop": 11,
+        "early": 41,
+        "late": 86
+      },
+      "noise": {
+        "residuals": [
+          -4,
+          -3,
+          -1,
+          1,
+          3,
+          4,
+          -4,
+          4,
+          -2,
+          2,
+          -3,
+          3,
+          -4,
+          4,
+          -1,
+          1
+        ]
+      },
+      "transfer": {
+        "pixels": 240000,
+        "bits": 12,
+        "speed": 1600000
+      },
+      "split": {
+        "response": [
+          [
+            530,
+            290
+          ],
+          [
+            220,
+            570
+          ]
+        ]
+      },
+      "limits": {
+        "snr": 13,
+        "ceiling": 962
+      },
+      "run": {
+        "starts": [
+          0,
+          11,
+          16,
+          27,
+          33,
+          39,
+          45,
+          57
+        ],
+        "end": 69
+      }
+    },
+    "revisions": [
+      {
+        "group": "violet",
+        "replacement": {
+          "low": 35,
+          "high": 160,
+          "pedestal": 12,
+          "bin": 12,
+          "rows": [
+            [
+              2,
+              225,
+              4
+            ],
+            [
+              3,
+              50,
+              1
+            ],
+            [
+              4,
+              300,
+              12
+            ]
+          ]
+        }
+      },
+      {
+        "group": "amber",
+        "replacement": {
+          "low": 35,
+          "high": 160,
+          "pedestal": 12,
+          "bin": 12,
+          "rows": [
+            [
+              2,
+              150,
+              2
+            ],
+            [
+              3,
+              75,
+              1
+            ],
+            [
+              3,
+              450,
+              10
+            ]
+          ]
+        }
+      }
+    ],
+    "nodes": [
+      {
+        "id": "nxe",
+        "question": "What is the smallest compatible violet rate in photons per second?",
+        "group": "violet",
+        "parents": []
+      },
+      {
+        "id": "peb",
+        "question": "What is the largest compatible violet rate in photons per second?",
+        "group": "violet",
+        "parents": []
+      },
+      {
+        "id": "imu",
+        "question": "How many distinct violet rates are compatible, counting rate values?",
+        "group": "violet",
+        "parents": []
+      },
+      {
+        "id": "arw",
+        "question": "What is the smallest compatible amber rate in photons per second?",
+        "group": "amber",
+        "parents": []
+      },
+      {
+        "id": "sjh",
+        "question": "What is the largest compatible amber rate in photons per second?",
+        "group": "amber",
+        "parents": []
+      },
+      {
+        "id": "uqx",
+        "question": "How many distinct amber rates are compatible, counting rate values?",
+        "group": "amber",
+        "parents": []
+      },
+      {
+        "id": "gzk",
+        "question": "What is the common dark rate per arm in electrons per second?",
+        "group": "dark",
+        "parents": []
+      },
+      {
+        "id": "xfa",
+        "question": "What is the read variance per arm per exposure in squared electron counts?",
+        "group": "noise",
+        "parents": []
+      },
+      {
+        "id": "vri",
+        "question": "What is the reserved dead time for one joint read, in whole seconds?",
+        "group": "transfer",
+        "parents": []
+      },
+      {
+        "id": "keg",
+        "question": "How many distinct ordered violet and amber rate pairs are compatible, counting pairs?",
+        "group": null,
+        "parents": [
+          "imu",
+          "uqx"
+        ]
+      },
+      {
+        "id": "nes",
+        "question": "What is the minimum source rate in arm 1 in millielectrons per second?",
+        "group": "split",
+        "parents": [
+          "nxe",
+          "arw"
+        ]
+      },
+      {
+        "id": "qzj",
+        "question": "What is the minimum source rate in arm 2 in millielectrons per second?",
+        "group": "split",
+        "parents": [
+          "nxe",
+          "arw"
+        ]
+      },
+      {
+        "id": "ohm",
+        "question": "What is the maximum total rate including dark in arm 1 in millielectrons per second?",
+        "group": "split",
+        "parents": [
+          "peb",
+          "sjh",
+          "gzk"
+        ]
+      },
+      {
+        "id": "mbr",
+        "question": "What is the maximum total rate including dark in arm 2 in millielectrons per second?",
+        "group": "split",
+        "parents": [
+          "peb",
+          "sjh",
+          "gzk"
+        ]
+      },
+      {
+        "id": "uld",
+        "question": "What is the shortest positive whole-second exposure meeting both arms' signal-to-noise floor for every compatible source, ignoring the ceiling, in seconds?",
+        "group": "limits",
+        "parents": [
+          "nes",
+          "qzj",
+          "gzk",
+          "xfa"
+        ]
+      },
+      {
+        "id": "ivn",
+        "question": "What is the longest whole-second exposure meeting both arms' mean count ceiling for every compatible source, ignoring the noise floor, in seconds?",
+        "group": "limits",
+        "parents": [
+          "ohm",
+          "mbr"
+        ]
+      },
+      {
+        "id": "jck",
+        "question": "What is the greatest feasible number K of visits, counting joint reads?",
+        "group": "run",
+        "parents": [
+          "uld",
+          "ivn",
+          "vri"
+        ]
+      },
+      {
+        "id": "rrs",
+        "question": "Among runs of K visits, what is the maximum sum of exposure durations in seconds?",
+        "group": "run",
+        "parents": [
+          "uld",
+          "ivn",
+          "vri",
+          "jck"
+        ]
+      },
+      {
+        "id": "fde",
+        "question": "Among runs of K visits with identical exposure durations, what is the maximum score D in seconds to the fourth power?",
+        "group": "run",
+        "parents": [
+          "uld",
+          "ivn",
+          "vri",
+          "jck"
+        ]
+      },
+      {
+        "id": "pva",
+        "question": "Among runs of K visits allowing different durations, what is the maximum score D in seconds to the fourth power?",
+        "group": "run",
+        "parents": [
+          "uld",
+          "ivn",
+          "vri",
+          "jck"
+        ]
+      }
+    ]
+  },
+  "engineering": {
+    "objective": "Size two book-jacket blanks from conservative binding envelopes, material contraction and a calibrated cutting grid. Each kit needs one jacket of each title. For a single sheet determine the plain area bound, the two restricted strip yields and the exact maximum kit yield under arbitrary recursive guillotine splits. Evaluate all intermediate and final quantities for all four versions.",
+    "original": {
+      "folio": {
+        "widths": [
+          114,
+          115,
+          114
+        ],
+        "heights": [
+          148,
+          149,
+          147
+        ],
+        "margin": 1,
+        "leaves": 208,
+        "caliper": 100,
+        "glue": 1200
+      },
+      "pocket": {
+        "widths": [
+          72,
+          72,
+          71
+        ],
+        "heights": [
+          88,
+          90,
+          89
+        ],
+        "margin": 1,
+        "leaves": 80,
+        "caliper": 100,
+        "glue": 1200
+      },
+      "shrink": {
+        "along": [
+          983,
+          980,
+          988
+        ],
+        "across": [
+          976,
+          979,
+          975
+        ]
+      },
+      "grid": {
+        "span": 600,
+        "intervals": 30
+      },
+      "fold": {
+        "flap": 10,
+        "turn": 3
+      },
+      "sheet": {
+        "width": 54,
+        "height": 41
+      }
+    },
+    "revisions": [
+      {
+        "group": "folio",
+        "replacement": {
+          "widths": [
+            114,
+            115,
+            114
+          ],
+          "heights": [
+            148,
+            149,
+            147
+          ],
+          "margin": 1,
+          "leaves": 216,
+          "caliper": 100,
+          "glue": 1200
+        }
+      },
+      {
+        "group": "pocket",
+        "replacement": {
+          "widths": [
+            72,
+            72,
+            71
+          ],
+          "heights": [
+            88,
+            91,
+            89
+          ],
+          "margin": 1,
+          "leaves": 80,
+          "caliper": 100,
+          "glue": 1200
+        }
+      }
+    ],
+    "nodes": [
+      {
+        "id": "jvt",
+        "question": "What is the design face width of title A in millimetres?",
+        "group": "folio",
+        "parents": []
+      },
+      {
+        "id": "xuz",
+        "question": "What is the design face height of title A in millimetres?",
+        "group": "folio",
+        "parents": []
+      },
+      {
+        "id": "lab",
+        "question": "What is the spine thickness of title A in micrometres?",
+        "group": "folio",
+        "parents": []
+      },
+      {
+        "id": "dwn",
+        "question": "What is the design face width of title B in millimetres?",
+        "group": "pocket",
+        "parents": []
+      },
+      {
+        "id": "efr",
+        "question": "What is the design face height of title B in millimetres?",
+        "group": "pocket",
+        "parents": []
+      },
+      {
+        "id": "pij",
+        "question": "What is the spine thickness of title B in micrometres?",
+        "group": "pocket",
+        "parents": []
+      },
+      {
+        "id": "qvp",
+        "question": "What is the least retained width per thousand in parts per thousand?",
+        "group": "shrink",
+        "parents": []
+      },
+      {
+        "id": "wge",
+        "question": "What is the least retained height per thousand in parts per thousand?",
+        "group": "shrink",
+        "parents": []
+      },
+      {
+        "id": "vhw",
+        "question": "What is the grid pitch in millimetres?",
+        "group": "grid",
+        "parents": []
+      },
+      {
+        "id": "bdo",
+        "question": "What is the minimum raw width of an A blank in grid cells?",
+        "group": "fold",
+        "parents": [
+          "jvt",
+          "lab",
+          "qvp",
+          "vhw"
+        ]
+      },
+      {
+        "id": "krc",
+        "question": "What is the minimum raw height of an A blank in grid cells?",
+        "group": "fold",
+        "parents": [
+          "xuz",
+          "wge",
+          "vhw"
+        ]
+      },
+      {
+        "id": "vsy",
+        "question": "What is the minimum raw width of a B blank in grid cells?",
+        "group": "fold",
+        "parents": [
+          "dwn",
+          "pij",
+          "qvp",
+          "vhw"
+        ]
+      },
+      {
+        "id": "tji",
+        "question": "What is the minimum raw height of a B blank in grid cells?",
+        "group": "fold",
+        "parents": [
+          "efr",
+          "wge",
+          "vhw"
+        ]
+      },
+      {
+        "id": "rhn",
+        "question": "What is the area of one raw A blank in square grid cells?",
+        "group": null,
+        "parents": [
+          "bdo",
+          "krc"
+        ]
+      },
+      {
+        "id": "pcq",
+        "question": "What is the area of one raw B blank in square grid cells?",
+        "group": null,
+        "parents": [
+          "vsy",
+          "tji"
+        ]
+      },
+      {
+        "id": "lkb",
+        "question": "What is the combined area of the raw blanks in one complete kit in square grid cells?",
+        "group": null,
+        "parents": [
+          "rhn",
+          "pcq"
+        ]
+      },
+      {
+        "id": "mwl",
+        "question": "What is the integer area upper bound on complete kits per sheet before separator losses?",
+        "group": "sheet",
+        "parents": [
+          "lkb"
+        ]
+      },
+      {
+        "id": "wta",
+        "question": "What is the maximum number of complete kits per sheet in the vertical strip process?",
+        "group": "sheet",
+        "parents": [
+          "bdo",
+          "krc",
+          "vsy",
+          "tji"
+        ]
+      },
+      {
+        "id": "spu",
+        "question": "What is the maximum number of complete kits per sheet in the horizontal strip process?",
+        "group": "sheet",
+        "parents": [
+          "bdo",
+          "krc",
+          "vsy",
+          "tji"
+        ]
+      },
+      {
+        "id": "uyx",
+        "question": "What is the maximum number of complete kits per sheet under unrestricted guillotine splitting?",
+        "group": "sheet",
+        "parents": [
+          "bdo",
+          "krc",
+          "vsy",
+          "tji"
+        ]
+      }
+    ]
+  }
+}

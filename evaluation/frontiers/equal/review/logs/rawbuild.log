@@ -1,0 +1,1 @@
+{"start": "2026-12-14T12:12:24.264006+00:00", "command": ["c++", "-O3", "-std=c++17", "-I../candidate4", "-I../candidate4/more", "src/unpruned.cpp", "-o", "raw"], "log": "rawbuild.log", "exit": 0, "cpu": 1.89315, "rss": 120750080, "wall": 5.975, "limit": 12}

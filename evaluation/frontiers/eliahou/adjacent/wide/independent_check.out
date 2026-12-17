@@ -1,0 +1,15 @@
+Controls passed
+Coverage {'large': 519, 'last': 136, 'last_residue': 522, 'mixed': 187, 'next': 1464, 'nonaligned': 892, 'shift': 603, 'short0': 6, 'short1': 28, 'short2': 23, 'ties': 220, 'valid': 1056, 'zero': 1}
+large (6, 15, 16, 18)
+last (7, 13, 19, 26)
+last_residue (5, 7, 8, 10)
+mixed (6, 10, 11, 16)
+next (6, 15, 16, 18)
+nonaligned (6, 8, 9, 11)
+shift (6, 10, 11, 16)
+short0 (27, 29, 59, 269)
+short1 (9, 17, 25, 42)
+short2 (68, 210, 242, 746)
+ties (5, 7, 8, 10)
+zero (13, 17, 19, 26)
+CPU 0.4466 s

@@ -1,0 +1,49 @@
+Supplemental proof SHA-256 dbb607e3ac6f61a1bc4b087dd39d509b2b1dc5737071c14e4efa106c1a837a0c
+Loaded 450 operations, machine 9 load 1774, verified incumbent 1783.
+Build original checker took 43.98 wall s and 2.56 child CPU s.
+All frozen proofs
+H=1782 roots=265 splits=1679 contradictions=1944 witness_paths=0
+H=1783 roots=265 splits=607 contradictions=0 witness_paths=265
+All frozen proofs took 598.63 wall s and 22.12 child CPU s.
+Timed proofs
+H=1782 roots=9 splits=70 contradictions=79 witness_paths=0
+H=1783 roots=9 splits=15 contradictions=0 witness_paths=9
+Timed proofs took 21.67 wall s and 0.73 child CPU s.
+Additional proofs
+H=1782 roots=44 splits=12854 contradictions=12898 witness_paths=0
+H=1783 roots=44 splits=880 contradictions=0 witness_paths=44
+Supplemental proofs took 4482.19 wall s and 89.45 child CPU s.
+Rejected unsupported leaf
+Rejected invalid split
+Rejected bad tree length
+Frozen
+Rank-based checker 1782 {'roots': 265, 'splits': 1679, 'closed': 1944, 'controls': 0, 'sweeps': 358181}
+Rank-based checker 1783 {'roots': 265, 'splits': 607, 'closed': 0, 'controls': 265, 'sweeps': 182036}
+Second checker rejected unjustified contradiction
+Second checker rejected illegal split
+Second checker rejected missing child
+Timed
+Rank-based checker 1782 {'roots': 9, 'splits': 70, 'closed': 79, 'controls': 0, 'sweeps': 11924}
+Rank-based checker 1783 {'roots': 9, 'splits': 15, 'closed': 0, 'controls': 9, 'sweeps': 4646}
+Second checker rejected unjustified contradiction
+Second checker rejected illegal split
+Second checker rejected missing child
+Supplemental
+Rank-based checker 1782 {'roots': 44, 'splits': 12854, 'closed': 12898, 'controls': 0, 'sweeps': 1799078}
+Rank-based checker 1783 {'roots': 44, 'splits': 880, 'closed': 0, 'controls': 44, 'sweeps': 65412}
+Second checker rejected unjustified contradiction
+Second checker rejected illegal split
+Second checker rejected missing child
+Rank-based checker including build and controls took 1822.56 wall s and 42.50 child CPU s.
+Frozen 56. Added by paper-01 9. Further 40.
+Further pairs [(0, 8), (0, 12), (0, 13), (0, 14), (2, 5), (2, 12), (4, 5), (4, 8), (4, 10), (4, 12), (4, 13), (4, 14), (5, 7), (5, 8), (5, 9), (5, 10), (5, 11), (5, 12), (5, 13), (5, 14), (6, 8), (7, 8), (7, 9), (7, 12), (7, 13), (7, 14), (8, 9), (8, 12), (8, 13), (8, 14), (9, 12), (9, 13), (9, 14), (10, 12), (10, 13), (10, 14), (11, 14), (12, 13), (12, 14), (13, 14)]
+Each of these machines must be reordered [1, 3, 6]
+Machine 3 differs from all 16 local orders supported by the swap filter.
+Machine 6 differs from all 36 local orders supported by the swap filter.
+Removing the final root reopens only (5, 13).
+Covered 105 of 105
+Unresolved 0 []
+Width floors for 0, 1, 2, 3: [14, 8, 3, 1]
+Required machine changes 14 and inversions 26 including the frozen width premises.
+Global interval [1774, 1783].
+Elapsed 6985.60 s. Child CPU 157.42 s.

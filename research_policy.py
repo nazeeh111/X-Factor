@@ -70,6 +70,9 @@ def assessment(value):
         "sources": [{key: source[key] for key in (*SOURCE_FIELDS, "accessed_on")}
                     for source in sources],
     }
+    if "prior_bounds" in value:
+        from integrations.attribution import bounds
+        result["prior_bounds"] = bounds(value["prior_bounds"], sources)
     if value["phase"] == "novelty":
         result["candidate"] = value["candidate"]
         if "comparison" in value:
@@ -81,6 +84,11 @@ def assessment(value):
             if not all(bounded_text(match.get(key)) for key in ("locator", "published_result", "reasoning")):
                 raise ValueError("comparison requires a source locator, published result and reasoning about scope")
             result["comparison"] = {key: match[key] for key in ("source", "locator", "published_result", "relation", "reasoning")}
+            if "assumptions" in match:
+                from integrations.attribution import premise_key
+                if premise_key(match["assumptions"]) is None:
+                    raise ValueError("comparison.assumptions must identify the exact conditions")
+                result["comparison"]["assumptions"] = match["assumptions"]
     return result
 
 
@@ -108,6 +116,7 @@ def objective_source(value, requested_url, sources):
 
 
 def current(state):
+    from integrations import user_context
     pathway = {"mode": "focused"}
     intake = None
     novelty = {}
@@ -120,6 +129,14 @@ def current(state):
             pending_novelty = recorded["novelty_review"]
         if "assessment" in recorded:
             check = dict(recorded["assessment"], attempt=index)
+            if user_context.affects(state, index):
+                # Withdraw the disputed comparison, retaining bibliographic history
+                # so a correction alone never forces another paid intake round.
+                check["later_researcher_context"] = True
+                check.pop("prior_bounds", None)
+                check.pop("comparison", None)
+                if check["phase"] == "novelty":
+                    continue
             if check["phase"] == "intake":
                 intake = check
             else:
@@ -169,10 +186,11 @@ def describe_pathway(state, packet, pathway):
             " and test a small case where the predictions differ. If the probe fails, drop it; if it works,"
             " check which part transfers to the original problem."
         )
-    packet["instructions"] += (
-        " Optional pathway_change: to, trigger, rationale, next_test, evidence (attempts or assessed URLs)."
-        " Moonshot triggers: structural_bottleneck, frontier_scale. Focused: falsifiable_subclaim or probe_refuted."
-    )
+    if state["history"] or pathway["mode"] == "moonshot" or any(k in state["config"] for k in ("model", "prompt_model")):
+        packet["instructions"] += (
+            " Optional pathway_change takes to, trigger, rationale, next_test, evidence (attempts or assessed URLs)."
+            " Use structural_bottleneck or frontier_scale for moonshot, falsifiable_subclaim or probe_refuted for focused."
+        )
 
 
 def describe(state, packet):
@@ -189,10 +207,10 @@ def describe(state, packet):
     if phase in {"intake", "novelty"}:
         packet["instructions"] += (
             f" Submit research_check with phase {phase}, scope, sources and coverage. For literature, status"
-            " and overlap give status (checked, limited, unavailable or not_applicable) and detail. For discovery,"
-            " search primary sources and status registers; record queries and limits. Each source needs url,"
-            " title, version, accessed_on (YYYY-MM-DD) and observation. On a closed calculation mark"
-            " irrelevant searches not_applicable. Bound novelty claims to the search."
+            " and overlap give status (checked, limited, unavailable or not_applicable) and detail."
+            " Sources require url, title, version, accessed_on (YYYY-MM-DD) and observation."
+            " Check primary tables and status registers for implied results. Optional prior_bounds entries"
+            " take source (1-based), locator, derivation, assumptions (list) and metric (name, scope, direction, value)."
         )
     if phase == "novelty":
         packet["instructions"] += (
@@ -201,10 +219,11 @@ def describe(state, packet):
             " check whether a relabeling or symmetry gives a known witness. When you find a comparable result,"
             " include comparison with source (1-based index in sources), locator (table, theorem or page),"
             " published_result, relation (implies_candidate, weaker, incomparable or uncertain) and reasoning"
-            " about the assumptions and direction. Credit known consequences."
+            " about the assumptions and direction. For qualified claims copy the checker's exact"
+            " assumptions into comparison.assumptions. Credit known consequences."
         )
     else:
-        packet["instructions"] += " Before claiming novelty, request novelty_review with the exact candidate."
+        packet["instructions"] += " Request novelty_review with the exact claim before claiming novelty."
     locator = packet["objective"].strip()
     if is_source_url(locator):
         packet["research_check"]["objective_url"] = locator
@@ -216,12 +235,12 @@ def describe(state, packet):
                 " give the attempted route and remaining uncertainty in detail."
             )
     if phase == "intake" and not is_source_url(locator):
-        packet["instructions"] += ' For a calculation wholly defined by supplied inputs, research_check may be {"local_calculation":"why external coverage is inapplicable"}.'
+        packet["instructions"] += ' For supplied inputs alone, research_check may be {"local_calculation":"reason"}.'
     if phase == "intake" and packet["research_check"]["enforced_intake"]:
-        packet["instructions"] += " A tool request may precede intake."
+        packet["instructions"] += " Tools may precede intake."
         if state["config"].get("verifier"):
             packet["instructions"] += (
-                " A ready certificate may accompany completed intake unless a novelty review is pending."
+                " Combine intake and certificate unless review is pending."
             )
 
 
@@ -313,11 +332,14 @@ def submission(state, packet, response, origin="model"):
     if contract.get("enforced_intake") and contract.get("required") == "intake":
         if check.get("phase") != "intake":
             raise ValueError("submit the required intake research_check before exploration")
-        if (state["config"].get("verifier") and response.get("certificate") is not None
+        if ((state["config"].get("verifier") or origin == "recorded result")
+                and response.get("certificate") is not None
                 and not research.get("novelty_review")
                 and not contract.get("novelty_candidate")):
             return research, None
         return research, "Intake assessment recorded. Submit a candidate in a subsequent round."
+    if check.get("phase") == "novelty" and response.get("certificate") is None:
+        return research, "Source assessment recorded separately from the scientific submission."
     if check.get("phase") != "novelty" and ("novelty_review" in research or contract.get("required") == "novelty"):
         return research, "Novelty review awaits a scoped assessment of the exact candidate."
     return research, None

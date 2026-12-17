@@ -1,0 +1,39 @@
+Verified 450 operations, 6525 machine pairs, posted order digest and loads [1593, 1646, 1492, 1620, 1692, 1222, 1624, 1562, 1548, 1774, 1620, 1525, 1417, 1391, 1480]
+H 1782 relaxed scan 6 excludes rank 21 machine 4
+Outer relaxation 1783 14 passes, pairs 81
+H 1783 exhaustive projections 1 visited 5672 prefixes eligible 81 viable row counts [80, 96, 36, 16, 12, 216, 36, 144, 48, 24, 1, 16, 16, 24, 64]
+Conditional labels processed 2178 conflicts by size [(2, 69), (3, 12), (4, 5), (5, 8), (6, 3), (7, 5), (8, 1), (9, 1)]
+Weighted subproblems 1101
+Model count 444299227924285440 max distance 60 extreme count 15360
+Histogram [1, 51, 1280, 21094, 256961, 2469754, 19522073, 130611692, 755478752, 3839814121, 17371679045, 70689915665, 260981745003, 880535472844, 2731719584475, 7833564933731, 20858299235505, 51771119081099, 120184402934547, 261711449667927, 535915950509255, 1034183572946102, 1884133441466831, 3245616143031408, 5292942720430417, 8179950840042663, 11989543178362017, 16676824271669741, 22022509664364590, 27617081610416483, 32892569652771189, 37206579851069745, 39965113947639977, 40753551227763590, 39436950807006729, 36196831760391600, 31490970356204554, 25948227855936404, 20231449893115967, 14909457388304682, 10371640946348024, 6800257691568517, 4194973868471820, 2429785456121527, 1318268291094673, 668076485395581, 315222668631947, 137946270090428, 55735325517858, 20678898773957, 6999589925800, 2144510860016, 588922431726, 143203020418, 30353369752, 5493492520, 825208800, 98737248, 8817792, 522112, 15360]
+Distance-60 witness confirmed. Overlap and rigid-machine mutants rejected.
+Direct checks all singles {'late': 383, 'tied': 51, 'cycle': 1} disjoint {'late': 92256, 'cycle': 439, 'tied': 1280} overlaps {'late': 796, 'cycle': 24, 'tied': 20}
+Verified 450 operations, 6525 machine pairs, posted order digest and loads [1593, 1646, 1492, 1620, 1692, 1222, 1624, 1562, 1548, 1774, 1620, 1525, 1417, 1391, 1480]
+Outer relaxation 1783 14 passes, pairs 81
+H 1783 exhaustive projections 1 visited 5672 prefixes eligible 81 viable row counts [80, 96, 36, 16, 12, 216, 36, 144, 48, 24, 1, 16, 16, 24, 64]
+Conditional labels processed 2178 conflicts by size [(2, 69), (3, 12), (4, 5), (5, 8), (6, 3), (7, 5), (8, 1), (9, 1)]
+Direct witnesses for all eligible bits, by witness weight [(1, 51), (2, 14), (3, 8), (4, 7), (5, 1)]
+Late or cyclic representatives 89 overlapping terms 15
+Verified 450 operations, 6525 machine pairs, posted order digest and loads [1593, 1646, 1492, 1620, 1692, 1222, 1624, 1562, 1548, 1774, 1620, 1525, 1417, 1391, 1480]
+Outer relaxation 1783 14 passes, pairs 81
+H 1783 exhaustive projections 1 visited 5672 prefixes eligible 81 viable row counts [80, 96, 36, 16, 12, 216, 36, 144, 48, 24, 1, 16, 16, 24, 64]
+Conditional labels processed 2178 conflicts by size [(2, 69), (3, 12), (4, 5), (5, 8), (6, 3), (7, 5), (8, 1), (9, 1)]
+Minimum omitted 21 optimization subproblems 3348
+Distinct maximum assignments dispatched 15360 changed-row counts [14]
+2026-12-11 22:24:19.705 xcodebuild[95976:4737141]  DVTFilePathFSEvents: Failed to start fs event stream.
+2026-12-11 22:24:34.154 xcodebuild[95976:4735513] [MT] DVTDeveloperPaths: Failed to get length of DARWIN_USER_CACHE_DIR from confstr(3), error = Error Domain=NSPOSIXErrorDomain Code=5 "Input/output error". Using NSCachesDirectory instead.
+Parsed 265 roots and 3623 nodes
+H 1783 roots 265 splits 607 closed 0 controls 265 sweeps 182036
+H 1782 roots 265 splits 1679 closed 1944 controls 0 sweeps 358181
+Refused unjustified contradiction
+Refused illegal split
+Refused missing child
+Refused surplus proof
+Restriction 0 roots 44 boundary 455 minimum covering roots 1 unexcluded by violations [(13, 49), (14, 15), (15, 1)]
+Restriction -1 roots 81 boundary 1365 minimum covering roots 1 unexcluded by violations [(12, 56), (13, 58), (14, 15), (15, 1)]
+Restriction 1 roots 101 boundary 6435 minimum covering roots 1 unexcluded by violations [(8, 724), (9, 1930), (10, 2058), (11, 1208), (12, 444), (13, 105), (14, 15), (15, 1)]
+Restriction 2 roots 38 boundary 105 minimum covering roots 1 unexcluded by violations [(3, 417), (4, 1365), (5, 3003), (6, 5005), (7, 6435), (8, 6435), (9, 5005), (10, 3003), (11, 1365), (12, 455), (13, 105), (14, 15), (15, 1)]
+Restriction 3 roots 1 boundary 1 minimum covering roots 1 unexcluded by violations [(1, 15), (2, 105), (3, 455), (4, 1365), (5, 3003), (6, 5005), (7, 6435), (8, 6435), (9, 5005), (10, 3003), (11, 1365), (12, 455), (13, 105), (14, 15), (15, 1)]
+Least nested inversion sum consistent with all root masks 25
+Missing triples after deleting the example root [[5, 12, 13]]
+All Ta32 referee checks passed.

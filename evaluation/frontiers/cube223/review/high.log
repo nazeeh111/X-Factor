@@ -1,0 +1,20 @@
+Input size 64 count=0 from=0 to=0
+a=64 index=0 layers=0 widths=0 visits=0 stored=0 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.004855
+Completed size 64 [0,0) of 0
+Input size 63 count=0 from=0 to=0
+a=63 index=0 layers=0 widths=0 visits=0 stored=0 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.004976
+Completed size 63 [0,0) of 0
+Input size 62 count=0 from=0 to=0
+a=62 index=0 layers=0 widths=0 visits=0 stored=0 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.005069
+Completed size 62 [0,0) of 0
+Input size 61 count=6 from=0 to=6
+a=61 index=6 layers=6 widths=12 visits=1248 stored=262 pairs=1977 joins=306 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.00518
+Completed size 61 [0,6) of 6
+Input size 60 count=619 from=0 to=619
+a=60 index=619 layers=619 widths=1713 visits=212899 stored=46602 pairs=280328 joins=30058 residual=17497 branches=19376 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.009058
+Completed size 60 [0,619) of 619
+Input size 59 count=16315 from=0 to=16315
+a=59 index=16315 layers=16315 widths=43606 visits=9336488 stored=2098583 pairs=13346651 joins=2881053 residual=1411584 branches=1531036 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.252983
+Completed size 59 [0,16315) of 16315
+No realization in the specified catalogue interval.
+{"start": "2026-12-12T20:55:51.081786+00:00", "command": ["./check", "64", "59"], "exit": 0, "log": "high.log", "cpu": 0.2534, "rss": 3047424, "wall": 11.016}

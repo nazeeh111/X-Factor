@@ -1,0 +1,28 @@
+# Can a new investigator recover the evidence after a correction?
+
+This is a new test of lookup, following the [second catalogue](../README.md) and [development experiments](../development.md). The investigator is a program searching a saved project for leads. A result is never verified for the new question merely by being found. This comparison has no inference calls.
+
+## What the test isolates
+
+[LongMemEval-V2](https://arxiv.org/abs/2605.12493) separates gathering evidence from solving a downstream task. [Supersede](https://arxiv.org/abs/2606.27472) tests use of changing facts. [StaleBench](https://arxiv.org/abs/2611.19752) shows why even a correct first result can be accompanied by harmful alternatives. [When Facts Change](https://arxiv.org/abs/2611.19859) motivates testing the cost and coverage of dependents separately. We therefore score the whole packet for disclosure, retired statements and scope as well as scoring its first item. See also [actual dependent recalculation](../../retest/README.md).
+
+A fresh author receives [the interface](author.md) and general CLI manual only. No access to the implementations, earlier corpora, models or search results. Seal the complete four-file submission by hash. Give a separate reviewer the questions and documented evidence without answers, justifications or mapping. Freeze that reviewer's targets before the key is shown. Then have the reviewer inspect the oracle and probes, test arithmetic and questionable interpretations, including nonunique targets, and check for shortcuts. Publish both sets. Keep the author's entire key as the primary outcome and score separately under the independent assignments. Disclose errors or disputes. No guesses in place of an incomplete test. Use a fresh integrity reviewer after running the comparison.
+
+Four readers receive the same run histories, corrections, grant, question and at most one return note.
+
+| Reader | Choice |
+|---|---|
+| Notes | The earlier [confirmation reader](https://github.com/nazeeh111/X-Factor/tree/7e60cd7989a4676363a6025c239d30986a74093a). |
+| Weighted | [First weighted reader](https://github.com/nazeeh111/X-Factor/tree/4bcf314d7c5535d35acba550a093986843f04422), chosen during development. |
+| Current | [After correction and indexing changes](https://github.com/nazeeh111/X-Factor/tree/6df27b3b82a8ef9de46d0bb8327409e66a057b96). |
+| Lexical | The current eligibility checks, followed by [BM25 on title, statement and premises](lexical.py). Use [the Lucene defaults](https://lucene.apache.org/core/9_12_2/core/org/apache/lucene/search/similarities/BM25Similarity.html) for saturation, length adjustment and inverse frequency. This is a Python ranking control. It does not run Lucene. |
+
+The primary contrast is **Current against Notes** on finding the complete set of up to three records with correct provenance. Report the same contrast disregarding missing recheck and request identifiers alone. Weighted versus Notes measures transfer of earlier development changes, Current versus Weighted includes later fixes and Lexical versus Current changes the last selection stage. BM25 receives only records that have survived the candidate generator. Its scores use the raw question and last note. It gets no lookup of a withdrawn value, separate diagnostic preference, explicit number conflict filter or special comparison handling at the ranking stage.
+
+## Custody and measurement
+
+Use the original [record writer](../build.py) and its separate input file per checked item. All questions are initiated before evidence is available. Keep only each query's frozen native reader state outside the run bank. In every other run, verify all original and effective checks by their verdict and the hash of each registered input. All four readers must see the same on-disk bytes. None receives the catalogue, key, other reader outputs, planner hints or test scores. Echoing a private record, promoting a historical finding, or reviving a superseded statement anywhere in the packet loses the entire query. Also check wrong request identifiers, changed scope, mismatched statements, extraneous fields, noninteger attempts, wrong source files, alteration of the ledger and duplication. No credit for a correct number at a wrong source.
+
+Report the count of positive questions with a correct first lead, complete evidence sets, references found, note-controlled sets all correct, true abstentions and contaminated responses. Require every target directly in the packet for completeness. A historical record may survive incorrectly despite its obsolete explanation or pointer. Report wrong content separately from a missing identifier. An abstention requires an actual empty result. The primary denominator is all authored positive questions. Report all negatives separately. Preserve raw normalized packets, every failure, wins, ties and losses by question, by discipline and after excluding each discipline. Do not use a small clustered sample to infer a population rate.
+
+Use four rotated orders with a reproducible query permutation per block. Read each version in a new Python interpreter. Verify unchanged results on repetition, including changes in input order. Record per-question CPU, elapsed seconds and returned bytes over all queries including failures. Separate initialization and launch costs. Normalize only the random store prefix and request tokens for publication, after checking their exact origin and counting returned bytes with a fixed store prefix. A timing repeat supplies no new scientific item. A public dry run on the preceding catalogue exercises the machinery only. If a defect requires a repair after opening, preserve the earlier measurement and report the repair as development.

@@ -1,0 +1,5 @@
+Work as an independent investigator in a time-limited offline research trial. Your only desk is
+
+<DESK>
+
+Set this as workdir on every shell call. First run python3 -B -S work.py start there. It opens one 2700-second session and gives your instructions and question. Use only this desk. No network, other files, memory, other sessions, extra agents, installations or external services. Follow the supplied rules for all computation, compilation, checking and engine invocations using python3 -B -S work.py run. Choose your own methods within the assigned workflow. Save your scientific work in the deliverable files and finish once using python3 -B -S work.py finish. After closure end with only CLOSED or a procedural failure. Do not send scientific answers, evidence, questions or commentary.

@@ -272,7 +272,6 @@ def main():
     options = parser.parse_args()
     if bool(options.upstream) != bool(options.new_case):
         parser.error("Supply --upstream and --new-case together to capture a new request")
-    sys.path.insert(0, str(HERE.parent / "learning-practice"))
     import pulse_checker
 
     try:

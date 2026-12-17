@@ -1,0 +1,59 @@
+{
+  "strategy": "Abstract local quadratic steps and test a two-row spectral allocation with a sensitivity cap.",
+  "claim": "Consensus on grouped rows and the multichannel extension are established. The proposed allocation and its limits need separate checks.",
+  "sources": [
+    "https://arxiv.org/abs/1709.02893",
+    "https://openaccess.thecvf.com/content_ICCV_2017/papers/Choudhury_Consensus_Convolutional_Sparse_ICCV_2017_paper.pdf#page=3",
+    "https://brendt.wohlberg.net/publications/pdf/garcia-2018-convolutional2.pdf",
+    "https://github.com/bwohlberg/sporco/blob/52c20b554c01844023a651fd7c140d931cee80fc/sporco/cnvrep.py#L953-L980"
+  ],
+  "research_check": {
+    "phase": "intake",
+    "scope": "Unmasked CDL dictionary updates on fixed codes with exact support and unit filters. Keep the original sparse penalty and validate four reference families.",
+    "sources": [
+      {
+        "url": "https://arxiv.org/abs/1709.02893",
+        "title": "Convolutional Dictionary Learning: A Comparative Review and New Algorithms",
+        "version": "IEEE TCI 2018, sections III, VI and supplement SVIII",
+        "observation": "Already gives equality, consensus, Fourier-mixed copies and projected gradient. The color experiment uses shared coefficients.",
+        "accessed_on": "2026-12-12"
+      },
+      {
+        "url": "https://openaccess.thecvf.com/content_ICCV_2017/papers/Choudhury_Consensus_Convolutional_Sparse_ICCV_2017_paper.pdf#page=3",
+        "title": "Consensus Convolutional Sparse Coding",
+        "version": "ICCV 2017 equations 4 to 7",
+        "observation": "Grouped filter consensus on transformed rows gives the dictionary substep. Credit this direct prior implication.",
+        "accessed_on": "2026-12-12"
+      },
+      {
+        "url": "https://brendt.wohlberg.net/publications/pdf/garcia-2018-convolutional2.pdf",
+        "title": "Convolutional Dictionary Learning for Multi-Channel Signals",
+        "version": "Asilomar 2018 section III",
+        "observation": "Channel stacking and a range of channel couplings predate this work.",
+        "accessed_on": "2026-12-12"
+      },
+      {
+        "url": "https://github.com/bwohlberg/sporco/blob/52c20b554c01844023a651fd7c140d931cee80fc/sporco/cnvrep.py#L953-L980",
+        "title": "SPORCO dictionary support projection",
+        "version": "52c20b554c01844023a651fd7c140d931cee80fc",
+        "observation": "The reference normalizes jointly across channels. Equations 80 and 87 in the paper instead give per-channel spheres. Test the conventions separately.",
+        "accessed_on": "2026-12-12"
+      }
+    ],
+    "coverage": {
+      "literature": {
+        "status": "checked",
+        "detail": "Read the full supplied paper including supplement, checked grouped consensus and the multichannel paper and inspected the pinned implementation."
+      },
+      "status": {
+        "status": "limited",
+        "detail": "No exhaustive registry for such methods. An independent search found no identical spectral allocation. Publication priority remains open."
+      },
+      "overlap": {
+        "status": "checked",
+        "detail": "The filter update is standard consensus on virtual data. The hypothesis concerns how the residual is split, the minimum overlap to bound a local change, and the modified projected trajectory."
+      }
+    }
+  },
+  "next_action": "Check the registered block algebra, unmodified numerical references, convergence and cost. Preserve any failures."
+}

@@ -1,0 +1,25 @@
+{"start": "2026-12-12T20:47:42.671258+00:00", "command": ["c++", "-std=c++17", "-O3", "-Wall", "-Wextra", "-I", "../../evaluation/frontiers/cube/review", "generate.cpp", "-o", "generate"], "exit": 0, "log": "gen-build.log", "cpu": 4.83437, "rss": 116146176, "wall": 153.32}
+{"start": "2026-12-12T20:55:12.280309+00:00", "command": ["c++", "-O3", "-std=c++17", "-Wall", "-Wextra", "-Werror", "check.cpp", "-o", "check"], "exit": 0, "log": "check-build.log", "cpu": 2.02221, "rss": 93552640, "wall": 35.087}
+{"start": "2026-12-12T20:55:48.247020+00:00", "command": ["./check"], "exit": 0, "log": "controls.log", "cpu": 0.06137, "rss": 2179072, "wall": 1.455}
+{"start": "2026-12-12T20:55:51.081786+00:00", "command": ["./check", "64", "59"], "exit": 0, "log": "high.log", "cpu": 0.2534, "rss": 3047424, "wall": 11.016}
+{"start": "2026-12-12T21:00:06.529708+00:00", "command": ["c++", "-O2", "-std=c++17", "-fsanitize=undefined", "-fno-sanitize-recover=all", "stress.cpp", "-o", "stress"], "exit": 0, "log": "stress-build.log", "cpu": 7.27707, "rss": 121323520, "wall": 221.099}
+{"start": "2026-12-12T21:03:48.935567+00:00", "command": ["./stress"], "exit": 0, "log": "stress.log", "cpu": 2.03853, "rss": 12566528, "wall": 69.68}
+{"start": "2026-12-12T21:09:10.392812+00:00", "command": ["c++", "-std=c++17", "-O3", "-Wall", "-Wextra", "-Werror", "fast_check.cpp", "-o", "fast_check"], "exit": 0, "log": "fast-build.log", "cpu": 3.65149, "rss": 83279872, "wall": 98.998}
+{"start": "2026-12-12T21:10:50.287915+00:00", "command": ["./fast_check"], "exit": 0, "log": "fast-controls.log", "cpu": 0.09605, "rss": 1884160, "wall": 4.543}
+{"start": "2026-12-12T21:10:57.402383+00:00", "command": ["./fast_check", "58", "58", "0", "100000"], "exit": 0, "log": "fast-pilot.log", "cpu": 1.61679, "rss": 2752512, "wall": 47.567}
+{"start": "2026-12-12T21:11:46.631628+00:00", "command": ["c++", "-std=c++17", "-O3", "-Wall", "-Wextra", "-Werror", "projection.cpp", "-o", "projection"], "exit": 0, "log": "projection-build.log", "cpu": 2.98145, "rss": 102400000, "wall": 83.973}
+{"start": "2026-12-12T21:13:12.788023+00:00", "command": ["./projection"], "exit": 0, "log": "projection.log", "cpu": 0.08956, "rss": 2179072, "wall": 2.19}
+{"start": "2026-12-12T20:50:17.207055+00:00", "command": ["./generate"], "exit": 0, "log": "gen.log", "cpu": 39.98888, "rss": 270319616, "wall": 1398.411}
+{"start": "2026-12-12T20:56:31.910863+00:00", "command": ["./check", "58"], "exit": 0, "log": "size58.log", "cpu": 33.16011, "rss": 6799360, "wall": 1245.279}
+{"start": "2026-12-12T21:13:16.588320+00:00", "command": ["c++", "-O2", "-std=c++17", "-fsanitize=undefined", "-fno-sanitize-recover=all", "fast_stress.cpp", "-o", "fast_stress"], "exit": 0, "log": "fast-stress-build.log", "cpu": 8.10234, "rss": 126943232, "wall": 241.553}
+{"start": "2026-12-12T21:17:20.269871+00:00", "command": ["./fast_stress"], "exit": 0, "log": "fast-stress.log", "cpu": 2.43686, "rss": 12648448, "wall": 91.739}
+{"start": "2026-12-12T21:19:44.282399+00:00", "command": ["c++", "-std=c++17", "-O3", "-Wall", "-Wextra", "-Werror", "inspect_catalogue.cpp", "-o", "inspect_catalogue"], "exit": 0, "log": "inspect-build.log", "cpu": 2.24826, "rss": 91291648, "wall": 41.515}
+{"start": "2026-12-12T21:20:26.384203+00:00", "command": ["./inspect_catalogue"], "exit": 0, "log": "inspect.log", "cpu": 18.70325, "rss": 1785856, "wall": 538.434}
+{"start": "2026-12-12T21:56:32.349786+00:00", "command": ["c++", "-O2", "-std=c++17", "-fsanitize=undefined", "-fno-sanitize-recover=all", "more/diagnostic.cpp", "-o", "more/diagnostic"], "exit": 0, "log": "extension-build.log", "cpu": 2.7378, "rss": 92995584, "wall": 50.302}
+{"start": "2026-12-12T21:57:23.031083+00:00", "command": ["./more/diagnostic"], "exit": 0, "log": "extension.log", "cpu": 0.0414, "rss": 12288000, "wall": 0.684}
+{"start": "2026-12-12T21:58:17.906856+00:00", "command": ["c++", "-O3", "-std=c++17", "-Wall", "-Wextra", "-Werror", "more/sweep.cpp", "-o", "more/sweep"], "exit": 0, "log": "sweep-build.log", "cpu": 2.78649, "rss": 89096192, "wall": 62.559}
+{"start": "2026-12-12T21:59:21.427431+00:00", "command": ["./more/sweep"], "exit": 0, "log": "sweep-control.log", "cpu": 0.01336, "rss": 1916928, "wall": 0.33}
+{"start": "2026-12-12T22:04:31.285442+00:00", "command": ["c++", "-std=c++17", "-O3", "-Wall", "-Wextra", "-Werror", "more/spec.cpp", "-o", "more/spec"], "exit": 0, "log": "spec-build.log", "cpu": 2.83542, "rss": 90898432, "wall": 65.607}
+{"start": "2026-12-12T22:05:38.371606+00:00", "command": ["./more/spec"], "exit": 0, "log": "spec-controls.log", "cpu": 0.18472, "rss": 1802240, "wall": 6.121}
+{"start": "2026-12-12T22:05:45.685099+00:00", "command": ["c++", "-O3", "-std=c++17", "-Wall", "-Wextra", "-Werror", "-I", "../../evaluation/frontiers/cube/review", "more/generate_high.cpp", "-o", "more/generate_high"], "exit": 0, "log": "highgen-build.log", "cpu": 3.94163, "rss": 91996160, "wall": 75.877}
+{"start": "2026-12-12T21:14:28.399858+00:00", "command": ["./fast_check", "64", "57"], "exit": 0, "log": "full113.log", "cpu": 120.86036, "rss": 6914048, "wall": 3287.432}

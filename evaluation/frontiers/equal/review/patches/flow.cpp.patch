@@ -1,0 +1,407 @@
+--- more/blocks.cpp
++++ flow.cpp
+@@ -8,7 +8,8 @@
+ #include "extension.hpp"
+ #include "bit_extension.hpp"
+-#include "screen.hpp"
++#include "more/screen111.hpp"
+ #include <map>
+ #include <ctime>
++#include "more/quickjoint.hpp"
+ 
+ namespace tile {
+@@ -23,4 +24,5 @@
+ };
+ void init(){
++    joint::initialize();
+     setup();projected::setup();initializeAxes();filter::init();
+     for(int i=0;i<65536;i++){
+@@ -62,12 +64,14 @@
+     void show(){
+         cout<<"nodes="<<nodes<<" leaves="<<leaves<<" passed="<<passed<<" forests="<<seen<<" evals="<<evals
+-            <<" fixed="<<fixed<<" further109="<<beyond[0]<<" further110="<<beyond[1]<<" further111="<<beyond[2]<<" first="<<first<<" top="<<largest<<" cpu="<<double(clock())/CLOCKS_PER_SEC<<" widths";
++            <<" fixed="<<fixed<<" further111="<<beyond[0]<<" further112="<<beyond[1]<<" further113="<<beyond[2]<<" first="<<first<<" top="<<largest<<" cpu="<<double(clock())/CLOCKS_PER_SEC<<" widths";
+         for(int i=0;i<14;i++)cout<<" "<<byT[i];cout<<endl;
+     }
+ };
+ ofstream additional;
++#include "global_energy.hpp"
++
+ struct Search {
+     Mask A;
+-    int eA,d[7],lo,hi,threshold;
++    int eA,maxF,d[7],lo,hi,threshold;
+     U Af[8],blocked[8],inA[8];
+     vector<Row> opts[8];
+@@ -76,9 +80,44 @@
+     Word atLeast[8][64][3][9]{},rowReach[8][3][9]{},byJ[8][9]{};
+     int tailMin[9]{},tailMax[9]{},rem[9][3]{};
++    static constexpr int levels=joint::K;
++    int local[8][64][levels]={},remainingCost[9][levels]={};
++    int saving[8][64][levels]={},remainingSaving[9][levels]={};
+     int possible=0;
++    Word sumEdge[14]={};
++    Word excludes[8][16]{};
++    Word widthMask(int lo,int hi){
++        if(lo>hi||lo>56||hi<0)return 0;
++        return (bit(min(hi,56)+1)-1)&(~Word(0)<<max(0,lo));
++    }
+     struct Part {int t,w,e;};
+     // Pair the faces in each low direction separately. State[t][h]
+     // holds a bit for every possible count in that low direction
+     // after choosing t crossings and h high-direction B edges.
++    unsigned lowSize[8]={},highSize[8]={};
++    const Energy* energyTable=nullptr;
++    bool preliminary(){
++        energyTable=&boundRows(Af,blocked,inA,opts);
++        int tLo=0,tHi=0,hLo=0,hHi=0;
++        for(int f=0;f<8;f++){
++            int a=8,b=0,c=8,h=0;
++            for(const auto& v:opts[f]){
++                a=min(a,v.t);b=max(b,v.t);
++                c=min(c,v.e);h=max(h,v.e);
++            }
++            tLo+=a;tHi+=b;hLo+=c;hHi+=h;
++        }
++        unsigned valid=0;
++        for(int t=max(tLo,lo);t<=min(tHi,hi);t++){
++            int extra=0;
++            for(int j=0;j<3;j++)extra+=max(0,t-d[j]);
++            for(int h=hLo;h<=min(hHi,maxF-extra);h++)
++                if(energyTable->minimum[t][h]<=eA+t+maxF){
++                    valid|=1u<<t;break;
++                }
++        }
++        if(!valid)return false;
++        lo=__builtin_ctz(valid);hi=31-__builtin_clz(valid);
++        return true;
++    }
+     bool profile(){
+         int lower[16][57]{},upper[16][57]{};
+@@ -113,7 +152,8 @@
+             }
+         }
++        const auto& energy=*energyTable;
+         for(int t=lo;t<=hi;t++)for(int h=0;h<=56;h++)
+-            if(h+lower[t][h]<=eA && h+upper[t][h]>=99-eA-t){
+-                possible|=1<<t;
++            if(h+lower[t][h]<=maxF && eA+t+min(maxF,h+upper[t][h])>=energy.minimum[t][h]){
++                possible|=1<<t;sumEdge[t]|=bit(h);
+             }
+         if(!possible)return false;
+@@ -134,10 +174,10 @@
+         Word choices[8];
+         U once[8],full[8],mask[8];
+-        int counts[3],e,t,limit[3],idx[8];
++        int counts[3],e,t,limit[3],idx[8],spent[levels],save[levels];
+     };
+     int order[8]={0,1,3,2,4,5,7,6};
+     void complete(const State& s){
+         ++stats.leaves;
+-        if(s.e>eA||s.t<lo||s.t>hi||s.e+eA+s.t<99)return;
++        if(s.e>maxF||s.t<lo||s.t>hi||s.e+eA+s.t<99)return;
+         for(int i=0;i<3;i++)if(d[i]+s.counts[i]<s.t)return;
+         for(int j=0;j<4;j++)if(d[j+3]<s.t){
+@@ -145,4 +185,6 @@
+             if(d[j+3]+b<s.t)return;
+         }
++        int xmin=max(1,221-2*(eA+s.e+s.t));
++        for(int r=0;r<levels;r++)if(s.spent[r]-s.save[r]+(5-joint::mu[r]-joint::nu[r])*xmin>221)return;
+         ++stats.passed;
+         int bound=-1;
+@@ -161,6 +203,6 @@
+         for(int i=0;i<8;i++)B|=scatter(s.mask[i],i);
+         Graph g;
+-        if(!g.inspect(A,B,7)||g.small>2)return;
+-        ensure(g.edges==s.e+eA+s.t&&g.vertices==112&&g.uses[7]==s.t,"complete shape");
++        if(!g.inspect(A,B,7)||g.small>1)return;
++        ensure(g.edges==s.e+eA+s.t&&g.vertices==111&&g.uses[7]==s.t,"complete shape");
+         stats.seen++;stats.byT[s.t]++;
+         if(threshold){
+@@ -172,5 +214,5 @@
+             if(top>=threshold||stats.passed%10000==0){
+                 stats.evals++;
+-                int exact=projected::Fast(b).run().maximum;
++                auto directResult=projected::Fast(b).run();int exact=max(directResult.byP[0],directResult.byP[1]);
+                 ensure(exact<=top,"wrong contact maximum");
+                 top=exact;
+@@ -178,5 +220,5 @@
+             stats.largest=max(stats.largest,top);
+             if(top>=threshold){
+-                for(int i=0;i<3;i++)stats.beyond[i]+=top>=109+i;
++                for(int i=0;i<3;i++)stats.beyond[i]+=top>=111+i;
+                 additional.write(reinterpret_cast<const char*>(&A),16);
+                 additional.write(reinterpret_cast<const char*>(&B),16);
+@@ -191,6 +233,7 @@
+     void walk(State& s,int chosen,int step){
+         stats.nodes++;
++        int want=max(lo,s.t);
+         if(step>=2){
+-            int need=max(lo,s.t);
++            int need=want;
+             if(s.counts[0]+rem[step][0]+d[0]<need ||
+                s.counts[1]+rem[step][1]+d[1]<need ||
+@@ -199,15 +242,30 @@
+         if(step==8){complete(s);return;}
+         if(step>=2){
+-            int w=max(lo,s.t),h=s.e+tailMax[step],l=s.e+tailMin[step];
+-            int cap=hi;
+-            for(int k=0;k<3;k++){
+-                cap=min(cap,s.limit[k]);
+-                h+=s.limit[k]-d[k]-s.counts[k];
+-                l+=max(0,w-d[k]-s.counts[k]);
+-            }
+-            if(l>eA||h+eA+cap<99)return;
++            int floor=99;
++            for(int r=0;r<levels;r++){
++                int u=s.spent[r]+remainingCost[step][r]-max(s.save[r],remainingSaving[step][r]);
++                int g=5-joint::mu[r]-joint::nu[r];
++                if(u+g>221)return;
++                floor=max(floor,(221*(g-1)+u+2*g-1)/(2*g));
++            }
++            int b=s.e-s.counts[0]-s.counts[1]-s.counts[2],h=b+tailMax[step],l=b+tailMin[step];
++            int bound=min({hi,s.limit[0],s.limit[1],s.limit[2]});
++            if(step>=3){
++                int capacity=s.t;
++                for(int k=step;k<8;k++){
++                    int z=order[k];
++                    for(int q=1;q<=8&&(s.choices[z]&byJ[z][q]);q++)capacity++;
++                }
++                bound=min(bound,capacity);
++            }
++            int sum=s.limit[0]+s.limit[1]+s.limit[2]-d[0]-d[1]-d[2];
++            want=max(want,floor-eA-min(maxF,h+sum));
++            for(;want<=bound;want++){
++                int low=max(s.counts[0],want-d[0])+max(s.counts[1],want-d[1])+max(s.counts[2],want-d[2]);
++                if(sumEdge[want]&widthMask(max(l,floor-eA-want-sum),min(h,maxF-low)))break;
++            }
++            if(want>bound)return;
+         }
+         int f=order[step];Word choices=s.choices[f];
+-        int want=max(lo,s.t);
+         for(int j=0;j<3;j++){
+             int z=f^(1<<j);
+@@ -223,5 +281,5 @@
+         }
+         if(!choices)return;
+-        if(step>=2&&s.t<lo){
++        if(step>=1&&s.t<want){
+             int possible=s.t;
+             for(int h=step+1;h<8;h++){
+@@ -229,5 +287,5 @@
+                 for(int q=1;q<=8&&(s.choices[z]&byJ[z][q]);q++)possible++;
+             }
+-            int add=lo-possible;
++            int add=want-possible;
+             if(add>8)return;
+             if(add>0)choices&=byJ[f][add];
+@@ -239,4 +297,8 @@
+             State p=s;p.idx[f]=i;
+             p.e+=r.e;p.t+=r.t;
++            for(int q=0;q<levels;q++){
++                p.spent[q]+=local[f][i][q];
++                p.save[q]=max(p.save[q],saving[f][i][q]);
++            }
+             U full=r.full,once=r.once;
+             bool ok=true;
+@@ -256,11 +318,31 @@
+             }
+             if(!ok)continue;
++            if(p.e>maxF)continue;
+             p.mask[f]=r.mask;p.full[f]=full;p.once[f]=once;
+-            if(p.e>eA)continue;
++            const int chosenNow=chosen|(1<<f);
++            if(step>=1 && step<7){
++                auto forbid=[&](int cell,unsigned extra){
++                    if(!extra)return true;
++                    for(int k=0;k<3;k++){
++                        int z=cell^(1<<k);
++                        if(chosenNow&(1<<z))continue;
++                        Word blocked=0;
++                        for(unsigned q=extra;q;q&=q-1)blocked|=excludes[z][__builtin_ctz(q)];
++                        if(!(p.choices[z]&=~blocked))return false;
++                    }
++                    return true;
++                };
++                if(!forbid(f,full&~r.full))continue;
++                for(int k=0;k<3;k++){
++                    int z=f^(1<<k);
++                    if((chosen&(1<<z))&&!forbid(z,p.full[z]&~s.full[z])){ok=false;break;}
++                }
++                if(!ok)continue;
++            }
+             walk(p,chosen|(1<<f),step+1);
+         }
+     }
+     bool run(Mask a,int from,int to,int cutoff){
+-        A=a;eA=q7.count(a);lo=max(from,99-2*eA);hi=min({13,to,2*eA/7});threshold=cutoff;
++        A=a;eA=q7.count(a);maxF=eA-(size128(a)==55);lo=max(from,99-eA-maxF);hi=min({13,to,(eA+maxF)/7});threshold=cutoff;
+         for(int j=0;j<7;j++)d[j]=q7.used(a,j);
+         if(hi<lo)return true;
+@@ -283,4 +365,5 @@
+     }
+     bool visit(State state){
++        if(!preliminary())return true;
+         for(int i=7;i>=0;i--){
+             int f=order[i];
+@@ -292,4 +375,5 @@
+             auto a=opts[f][i];
+             if(a.t>8)return false;
++            for(unsigned m=a.mask;m;m&=m-1)excludes[f][__builtin_ctz(m)]|=bit(i);
+             for(int v=0;v<=a.t;v++)byJ[f][v]|=bit(i);
+             for(int j=0;j<3;j++){
+@@ -315,4 +399,20 @@
+         }
+         if(!profile())return true;
++        for(int q=0;q<levels;q++)state.spent[q]=-joint::lam[q];
++        for(int i=7;i>=0;i--){
++            int f=order[i];
++            int small[levels]={999,999,999,999},discount[levels]={999,999,999,999};
++            for(int j=0;j<int(opts[f].size());j++){
++                joint::bound(Af[f],opts[f][j].mask,blocked[f],inA[f],local[f][j],saving[f][j]);
++                for(int q=0;q<levels;q++){
++                    small[q]=min(small[q],local[f][j][q]);
++                    discount[q]=min(discount[q],local[f][j][q]-saving[f][j][q]);
++                }
++            }
++            for(int q=0;q<levels;q++){
++                remainingCost[i][q]=remainingCost[i+1][q]+small[q];
++                remainingSaving[i][q]=max(remainingSaving[i+1][q],small[q]-discount[q]);
++            }
++        }
+         for(int j=0;j<3;j++){
+             state.limit[j]=d[j];
+@@ -337,7 +437,7 @@
+     explicit Split(Census& a):all(a){}
+     bool categorize(Mask a,int from,int to,int goal){
+-        source=a;cutoff=goal; eA=q7.count(a);lo=max(from,99-2*eA);hi=min({13,to,2*eA/7});
++        source=a;cutoff=goal;eA=q7.count(a);int lim=eA-(size128(a)==55);lo=max(from,99-eA-lim);hi=min({13,to,(eA+lim)/7});
+         if(hi<lo)return true;
+-        extra=-56;
++        extra=-(111-size128(a));
+         for(int i=0;i<8;i++)af[i]=gather(a,i);
+         for(int i=0;i<8;i++){
+@@ -364,5 +464,5 @@
+         if(f==8){
+             if(delta||tmax<lo||tmin>hi)return;
+-            Search job(all);job.A=source;job.eA=eA;job.lo=lo;job.hi=hi;job.threshold=cutoff;
++            Search job(all);job.A=source;job.eA=eA;job.maxF=eA-(size128(source)==55);job.lo=lo;job.hi=hi;job.threshold=cutoff;
+             for(int k=0;k<7;k++)job.d[k]=q7.used(source,k);
+             Search::State state{};
+@@ -374,4 +474,8 @@
+                 if(choose[i].size()<choose[first].size())first=i;
+             }
++            // If one face has far more options, leave it for the end.
++            int last=0;
++            for(int f=1;f<8;f++)if(choose[f].size()>choose[last].size())last=f;
++            if(choose[last].size()>2*choose[first].size())first=last^6;
+             for(int& x:job.order)x^=first;
+             ensure(job.visit(state),"unsupported row");
+@@ -394,5 +498,5 @@
+ int loss(Mask a){
+     unsigned parts[8];for(int f=0;f<8;f++)parts[f]=gather(a,f);
+-    int sum=-56;
++    int sum=-(111-size128(a));
+     for(int f=0;f<8;f++){
+         unsigned once=degree1[parts[f]],twice=degree2[parts[f]];
+@@ -405,72 +509,36 @@
+     return sum;
+ }
+-void storeMasks(const char* file,const vector<Mask>& masks){
+-    ensure(!ifstream(file,ios::binary),"catalogue exists");
+-    ofstream out(file,ios::binary);Word n=masks.size();
+-    out.write(reinterpret_cast<const char*>(&n),8);
+-    for(auto a:masks)out.write(reinterpret_cast<const char*>(&a),16);
+-    out.close();ensure(bool(out),"writing groups");
+-}
+-void groups(){
+-    ifstream in("more/other.bin",ios::binary);Word n;
+-    ensure(bool(in.read(reinterpret_cast<char*>(&n),8)),"other input");
+-    vector<Mask> special,ordinary;
+-    Word hist[56][2]={{}};
+-    for(Word i=0;i<n;i++){
+-        Mask a;ensure(bool(in.read(reinterpret_cast<char*>(&a),16)),"other input short");
+-        int e=q7.count(a);
+-        bool take=false;
+-        if(e>=49){
+-            int delta=loss(a);
+-            take=delta>=0 && delta<=2;
+-        }
+-        (take?special:ordinary).push_back(a);hist[e][int(take)]++;
+-    }
+-    ensure(in.peek()==char_traits<char>::eof(),"trailing other catalogue");
+-    storeMasks("more/mixed.bin",special);storeMasks("more/remaining.bin",ordinary);
+-    cout<<"Other="<<n<<" mixed="<<special.size()<<" remaining="<<ordinary.size()<<endl;
+-    for(int e=44;e<=55;e++)cout<<"e="<<e<<" mixed="<<hist[e][1]<<" remaining="<<hist[e][0]<<endl;
+-}
+-}
+-#ifndef TILE_LIBRARY
++}
+ int main(int argc,char** argv){
+     using namespace tile;
+     init();
+-    string mode=argc>1?argv[1]:"regular";
+-    if(mode=="groups"){groups();return 0;}
+-    ensure(mode=="regular"||mode=="mixed","bad mode");
+-    ifstream input("more/"+mode+".bin",ios::binary);
+-    Word count=0;
+-    ensure(bool(input.read(reinterpret_cast<char*>(&count),8)),"input");
+-    Word lo=argc>2?stoull(argv[2]):0,hi=argc>3?stoull(argv[3]):count;
+-    ensure(lo<hi && hi<=count,"interval");
+-    string filename="more/"+mode+"-"+to_string(lo)+"-"+to_string(hi)+".bin";
+-    ensure(!ifstream(filename,ios::binary),"output exists");
+-    additional.open(filename,ios::binary);ensure(bool(additional),"opening observations");
+-    input.seekg(8+lo*16);
+-    cout<<mode<<" interval ["<<lo<<","<<hi<<") of "<<count<<endl;
++    ensure(argc>=2,"input and optional low, high and stride");
++    string mode=argv[1];
++    ifstream file(mode,ios::binary);Word count;
++    ensure(bool(file.read((char*)&count,8)),"input");
++    Word start=argc>2?stoull(argv[2]):0,end=argc>3?min(count,Word(stoull(argv[3]))):count;
++    Word step=argc>4?stoull(argv[4]):1;
++    ensure(step && start<end,"interval");
++    ensure(argc==6,"usage file start end stride tag");
++    string name="more/flow-"+string(argv[5])+"-"+to_string(start)+"-"+to_string(end)+"-"+to_string(step)+".bin";
++    ensure(!ifstream(name,ios::binary),"results exist");
++    additional.open(name,ios::binary);
++    ensure(bool(additional),"output");
+     Census stats;
+-    for(Word i=lo;i<hi;i++){
+-        Mask a;
+-        ensure(bool(input.read(reinterpret_cast<char*>(&a),16)),"short input");
+-        if(mode=="regular"){
+-            for(int f=0;f<8;f++){
+-                int w=gather(a,f);
+-                ensure(card(w)==7&&q4.count(w)==6&&q4.ok(w),"face is not a path of order seven");
+-            }
+-            Search code(stats);
+-            ensure(code.run(a,0,13,109),"unsupported regular record");
+-        }else{
+-            Split code(stats);
+-            ensure(code.categorize(a,0,13,109),"unsupported mixed record");
+-        }
+-        if(i<5 || (i+1)%250==0){
+-            additional.flush();ensure(bool(additional),"flush");
+-            cout<<"Completed through index "<<i+1<<" ";stats.show();
+-        }
+-    }
+-    additional.close();ensure(bool(additional),"closing observations");
+-    cout<<mode<<" completed ["<<lo<<","<<hi<<") of "<<count<<" records="<<filename<<endl;
++    Word done=0;
++    for(Word i=start;i<end;i+=step){
++        Mask a;file.seekg(8+16*i);ensure(bool(file.read((char*)&a,16)),"input record");
++        int sz=size128(a);
++        ensure((sz==56||sz==55)&&q7.count(a)>=49,"wrong high-tier side");
++        Split code(stats);double now=double(clock())/CLOCKS_PER_SEC;
++        ensure(code.categorize(a,0,13,111),"excess occupancy");
++        ++done;
++        double elapsed=double(clock())/CLOCKS_PER_SEC-now;
++        if(done<=4||elapsed>0.3||done%250==0){
++            cout<<"i="<<i<<" e="<<q7.count(a)<<" cases="<<code.bouts<<" last="<<elapsed<<" ";stats.show();
++        }
++    }
++    additional.close();ensure(bool(additional),"close");
++    cout<<"Covered ["<<start<<","<<end<<") of "<<count<<" step="<<step<<" count="<<done<<endl;
+     stats.show();
+ }
+-#endif

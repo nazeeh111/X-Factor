@@ -1,0 +1,21 @@
+{
+  "stackplus_review": "0c0b8831be3dde3d6b2c6987cf8adb954263751690c3969ff79b46e0ff057d94",
+  "pins": {
+    ".validation/recovery4/interference/author/submission/README.md": "16caa1b55d1f5507e1a1fb9c15fcb885f125529198dd0972b151b3f0a3fc15d4",
+    ".validation/recovery4/interference/author/submission/SHA256SUMS": "fe47cf2d7ca43c75cd46229f3538f89d34af7a05585cb7656c2a26ed9a617b3f",
+    ".validation/recovery4/interference/author/submission/catalogue.json": "2023ca05efba393f338b721b69ce3aed8cb1021a72cf21e277311b0d345e62fe",
+    ".validation/recovery4/interference/author/submission/controls.py": "865d0af374d553c44a56848051dd01a1c83a13ed9931f5ef64c7622c36fd90ec",
+    ".validation/recovery4/interference/author/submission/oracle.py": "d31a7944b5ddbf8cd56eab063c514f7eb845a446f2f3735904e339b02dbafd27",
+    ".validation/recovery4/interference/challenge.md": "4056f0a9d83e937b5726c43f70386d4c6b747f7988cfaa9e24033ea5ac423520",
+    ".validation/recovery4/interference/reader/evidence.json": "d71e8585ad4a81d70763fda57919966384386d8b20310878967f857ca93347c4",
+    ".validation/recovery4/interference/reader/predictions.json": "189f2896e5576540aa4729d1d5022984b97f174e30960a279367b9f055eaed48",
+    "evaluation/recall/interference/author.md": "d8c89a43f7689f388bd07e48785b14e6d06a1bdcefc6cccbb1b69621cbd2d3fe",
+    "evaluation/recall/interference/instrument.py": "acb63a9ac1457d63352a88348e0f24903b46a328dceafba6022dbc6a78d0eca0",
+    "evaluation/recall/interference/protocol.md": "1cf420aa33519fc8b558cbd9fe67a46d0a32b00694a0073c490525146c14fca5",
+    "evaluation/recall/interference/render.py": "9a55b9000892ae8975c371b780ed6fa811da6d6a71ff5d01ce3c6c23ca1ab234",
+    "evaluation/recall/interference/reader.sha256": "faf76f82e78f5f93130467eb51e4d5c6b7fe62b9c4d762749572b8feecabde22",
+    "evaluation/recall/interference/commitment.sha256": "c4e9bf39bddc9d7710183b5cb0e0f53ad7fca80618c1230ab06b759833b018e0",
+    "evaluation/recall/application/freeze.json": "cca63964a523f025fedadd37e491329db298de4a74e221f5b76f32782e0eccab",
+    ".validation/recovery4/interference/challenge/public.py": "9d5fcf7f4dfd0d120c844925fa517a28fc953634720092fc8863e7f888418765"
+  }
+}

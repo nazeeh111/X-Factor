@@ -1,0 +1,1279 @@
+{
+  "runs": [
+    {
+      "id": "e08n7ghxrwto",
+      "domain": "engineering",
+      "objective": "Measure the queue and completion time for the linen batch with a second printer and for the first trials on three printers.",
+      "share": false,
+      "attempts": [
+        {
+          "id": "mkh08lzkqy25",
+          "certificate": "6,6,10,12,13,19",
+          "check": {
+            "status": "partial",
+            "verified_claim": "For 6 linen sheets on 2 printers, 3 sheets wait. The average wait over the whole batch is 875/6 ms and elapsed time is 19/8 s at 125 ms per tick.",
+            "detail": "Replayed releases in order and timed the batch through the last completion."
+          }
+        },
+        {
+          "id": "v72sg7260gj0",
+          "certificate": "3,5,6,7,8,10,10,15",
+          "check": {
+            "status": "partial",
+            "verified_claim": "For 8 matte sheets on 3 printers, 2 sheets wait. The average wait over the whole batch is 30 ms and elapsed time is 6/5 s at 80 ms per tick.",
+            "detail": "Replayed releases in order and timed the batch through the last completion."
+          }
+        },
+        {
+          "id": "b48yet82i0ro",
+          "certificate": "6,5,5,10,9,11",
+          "check": {
+            "status": "partial",
+            "verified_claim": "For 6 gloss sheets on 3 printers, 2 sheets wait. The average wait over the whole batch is 200/3 ms and elapsed time is 11/10 s at 100 ms per tick.",
+            "detail": "Replayed releases in order and timed the batch through the last completion."
+          }
+        }
+      ]
+    },
+    {
+      "id": "yhjqbqw2kne3",
+      "domain": "mathematics",
+      "objective": "For rings of beads with one or more pale beads between dark ones, count the designs up to rotation and identify those with shorter periods. Check the spacing convention on each size.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "fc335nr0fcr5",
+          "certificate": 70,
+          "check": {
+            "status": "unresolved",
+            "detail": "The count fails for the 11-bead ring with 4 dark beads and at least 1 pale bead per gap. That count checks only the internal gaps of an open chain. The end beads are neighbors when the ring closes."
+          }
+        },
+        {
+          "id": "g0cmhsg3gi03",
+          "certificate": 105,
+          "check": {
+            "status": "partial",
+            "verified_claim": "For the 12-bead ring with 4 dark beads and at least 1 pale bead per gap, 105 numbered placements give 10 distinct designs under rotations only. The number with a shorter rotational period is 2.",
+            "detail": "Checked every cyclic gap and grouped the legal binary words by symmetry."
+          }
+        },
+        {
+          "id": "tncw5r7o80q5",
+          "certificate": 294,
+          "check": {
+            "status": "conditional",
+            "verified_claim": "For the 14-bead ring with 4 dark beads and at least 1 pale bead per gap, 294 numbered placements give 22 distinct designs under rotations only. The number with a shorter rotational period is 2.",
+            "detail": "Checked every cyclic gap and grouped the legal binary words by symmetry.",
+            "assumptions": {
+              "condition": "The mount keeps the marked face outward, so a reflection is distinct unless a rotation already identifies it."
+            }
+          }
+        },
+        {
+          "id": "nk487etbpsit",
+          "certificate": 1287,
+          "check": {
+            "status": "conditional",
+            "verified_claim": "For the 18-bead ring with 4 dark beads and at least 1 pale bead per gap, 1287 numbered placements give 73 distinct designs under rotations only. The number with a shorter rotational period is 3.",
+            "detail": "Checked every cyclic gap and grouped the legal binary words by symmetry.",
+            "assumptions": {
+              "condition": "A single pale spacer suffices between dark beads on this size."
+            }
+          },
+          "updated": {
+            "status": "unresolved",
+            "detail": "The count fails for the 18-bead ring with 4 dark beads and at least 2 pale beads per gap. The corrected minimum spacing rules out placements admitted by the earlier convention."
+          }
+        },
+        {
+          "id": "ijgclc33blxd",
+          "certificate": 672,
+          "check": {
+            "status": "partial",
+            "verified_claim": "For the 16-bead ring with 5 dark beads and at least 1 pale bead per gap, 672 numbered placements give 42 distinct designs under rotations only. The number with a shorter rotational period is 0.",
+            "detail": "Checked every cyclic gap and grouped the legal binary words by symmetry."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hu0b0z5wskwl",
+      "domain": "musicology",
+      "objective": "In the Winding song, how often does a note carry across a beat onset for each grouping of the seven eighth notes?",
+      "share": false,
+      "attempts": [
+        {
+          "id": "v6auppy84lzk",
+          "certificate": "110110011100101101100110111",
+          "check": {
+            "status": "partial",
+            "verified_claim": "In the 4-bar flute take of the Winding song grouped 2+2+3, sound carries across 7 of 11 interior beat starts. The mean number of held beats per bar is 7/4.",
+            "detail": "Checked sustained sound across beat starts, including internal downbeats and excluding the opening attack."
+          }
+        },
+        {
+          "id": "h8tjb8a61ixt",
+          "certificate": "101111001101110101101011011",
+          "check": {
+            "status": "partial",
+            "verified_claim": "In the 4-bar fiddle take of the Winding song grouped 3+2+2, sound carries across 9 of 11 interior beat starts. The mean number of held beats per bar is 9/4.",
+            "detail": "Checked sustained sound across beat starts, including internal downbeats and excluding the opening attack."
+          }
+        },
+        {
+          "id": "s2u9x22jfy01",
+          "certificate": "1101110101111000111001101101011110",
+          "check": {
+            "status": "partial",
+            "verified_claim": "In the 5-bar flute take of the Winding song grouped 2+3+2, sound carries across 9 of 14 interior beat starts. The mean number of held beats per bar is 9/5.",
+            "detail": "Checked sustained sound across beat starts, including internal downbeats and excluding the opening attack."
+          }
+        }
+      ]
+    },
+    {
+      "id": "m0gw0qfrq3d2",
+      "domain": "physics",
+      "objective": "Estimate the amber etalon line displacement at a common slit width with each of the three cell fillings.",
+      "share": false,
+      "attempts": [
+        {
+          "id": "sngl8gxe1y0u",
+          "certificate": "271/136",
+          "check": {
+            "status": "partial",
+            "verified_claim": "For the amber etalon line with mica in the cell (25 µm slit, 5 channels), 136 net counts give a centroid at channel 271/136. The wavelength offset from the reference is -3/136 pm.",
+            "detail": "Scaled the 2 s shutter reading to 4 s before subtraction. The registered calibration starts at -6 pm and steps by 3 pm per channel."
+          }
+        },
+        {
+          "id": "m2kpioym5xe8",
+          "certificate": "331/148",
+          "check": {
+            "status": "partial",
+            "verified_claim": "For the amber etalon line with silica in the cell (25 µm slit, 6 channels), 148 net counts give a centroid at channel 331/148. The wavelength offset from the reference is -29250/37 fm.",
+            "detail": "Scaled the 5 s shutter reading to 5 s before subtraction. The registered calibration starts at -7500 fm and steps by 3000 fm per channel."
+          }
+        },
+        {
+          "id": "e344tiuo6uzv",
+          "certificate": "279/149",
+          "check": {
+            "status": "partial",
+            "verified_claim": "For the amber etalon line with air in the cell (25 µm slit, 5 channels), 149 net counts give a centroid at channel 279/149. The wavelength offset from the reference is -38/149 pm.",
+            "detail": "Scaled the 7 s shutter reading to 7 s before subtraction. The registered calibration starts at -4 pm and steps by 2 pm per channel."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mzfnkp2onpxg",
+      "domain": "physics",
+      "objective": "Measure the red etalon line relative to its reference wavelength with air, mica and silica in the cell. Account for the lamp slit and detector calibration.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "qxvp76fn3l12",
+          "certificate": "314/151",
+          "check": {
+            "status": "unresolved",
+            "detail": "The submitted index fails the centroid check for the red etalon line with mica in the cell (15 µm slit, 5 channels). It matches the raw illuminated spectrum. The shuttered background must be removed before weighting."
+          }
+        },
+        {
+          "id": "dlgs8931fbcv",
+          "certificate": "375/166",
+          "check": {
+            "status": "partial",
+            "verified_claim": "For the red etalon line with mica in the cell (25 µm slit, 5 channels), 166 net counts give a centroid at channel 375/166. The wavelength offset from the reference is 106000/83 fm.",
+            "detail": "Scaled the 4 s shutter reading to 8 s before subtraction. The registered calibration starts at -5500 fm and steps by 3000 fm per channel."
+          }
+        },
+        {
+          "id": "mcz9bfqttjh2",
+          "certificate": "553/171",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "For the red etalon line with silica in the cell (25 µm slit, 7 channels), 171 net counts give a centroid at channel 553/171. The wavelength offset from the reference is -91/171 pm.",
+            "detail": "Scaled the 5 s shutter reading to 10 s before subtraction. The registered calibration starts at -7 pm and steps by 2 pm per channel.",
+            "assumptions": {
+              "condition": "The shuttered background rate stayed constant while the silica cell was inserted."
+            }
+          }
+        },
+        {
+          "id": "vl7fkptejl8t",
+          "certificate": "393/161",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "For the red etalon line with air in the cell (25 µm slit, 6 channels), 161 net counts give a centroid at channel 393/161. The wavelength offset from the reference is 374/161 pm.",
+            "detail": "Scaled the 6 s shutter reading to 6 s before subtraction. The registered calibration starts at -5 pm and steps by 3 pm per channel.",
+            "assumptions": {
+              "condition": "The red scan used the earlier grating scale of 3 pm per channel."
+            }
+          },
+          "updated": {
+            "status": "partial",
+            "verified_claim": "For the red etalon line with air in the cell (25 µm slit, 6 channels), 161 net counts give a centroid at channel 393/161. The wavelength offset from the reference is -19/161 pm.",
+            "detail": "Scaled the 6 s shutter reading to 6 s before subtraction. The revised calibration starts at -5 pm and steps by 2 pm per channel."
+          }
+        },
+        {
+          "id": "zlhtt4jcldfv",
+          "certificate": "336/107",
+          "check": {
+            "status": "partial",
+            "verified_claim": "For the red etalon line with mica in the cell (50 µm slit, 7 channels), 214 net counts give a centroid at channel 336/107. The wavelength offset from the reference is 30000/107 fm.",
+            "detail": "Scaled the 6 s shutter reading to 9 s before subtraction. The registered calibration starts at -6000 fm and steps by 2000 fm per channel."
+          }
+        }
+      ]
+    },
+    {
+      "id": "xtvzkpudepg1",
+      "domain": "mathematics",
+      "objective": "How do upper and lower limits on pale gaps affect the number of distinct bead rings and their rotational periods? Some rings can be turned over.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "w03txjoxt01o",
+          "certificate": 98,
+          "check": {
+            "status": "unresolved",
+            "detail": "The count fails for the 14-bead ring with 3 dark beads and 2 to 5 pale beads per gap. The count agrees with dropping the upper bound. Longer pale runs violate the cap."
+          }
+        },
+        {
+          "id": "pvrm3lg44jya",
+          "certificate": 340,
+          "check": {
+            "status": "conditional",
+            "verified_claim": "For the 16-bead ring with 4 dark beads and 1 to 5 pale beads per gap, 340 numbered placements give 23 distinct designs under rotations only. The number with a shorter rotational period is 3.",
+            "detail": "Checked every cyclic gap and grouped the legal binary words by symmetry.",
+            "assumptions": {
+              "condition": "Only the front face can be read, so turning over the ring is disallowed."
+            }
+          },
+          "updated": {
+            "status": "partial",
+            "verified_claim": "For the 16-bead ring with 4 dark beads and 1 to 5 pale beads per gap, 340 numbered placements give 16 distinct designs under rotations and flips. The number with a shorter rotational period is 3.",
+            "detail": "The updated mounting rule allows both faces. Recounted symmetry classes on the same legal placements."
+          }
+        },
+        {
+          "id": "fasil4j9zsks",
+          "certificate": 423,
+          "check": {
+            "status": "partial",
+            "verified_claim": "For the 18-bead ring with 6 dark beads and 1 to 3 pale beads per gap, 423 numbered placements give 18 distinct designs under rotations and flips. The number with a shorter rotational period is 3.",
+            "detail": "Checked every cyclic gap and grouped the legal binary words by symmetry."
+          }
+        },
+        {
+          "id": "ztkdjn8tvs63",
+          "certificate": 75,
+          "check": {
+            "status": "partial",
+            "verified_claim": "For the 15-bead ring with 4 dark beads and 2 to 5 pale beads per gap, 75 numbered placements give 5 distinct designs under rotations only. The number with a shorter rotational period is 0.",
+            "detail": "Checked every cyclic gap and grouped the legal binary words by symmetry."
+          }
+        },
+        {
+          "id": "plzlv4ple3z3",
+          "certificate": 76,
+          "check": {
+            "status": "conditional",
+            "verified_claim": "For the 12-bead ring with 3 dark beads and 1 to 5 pale beads per gap, 76 numbered placements give 5 distinct designs under rotations and flips. The number with a shorter rotational period is 1.",
+            "detail": "Checked every cyclic gap and grouped the legal binary words by symmetry.",
+            "assumptions": {
+              "condition": "Both sides of the clasp are plain, so the ring can be turned over."
+            }
+          }
+        },
+        {
+          "id": "ixja2lsyrtqm",
+          "certificate": 404,
+          "check": {
+            "status": "partial",
+            "verified_claim": "For the 20-bead ring with 5 dark beads and 2 to 5 pale beads per gap, 404 numbered placements give 13 distinct designs under rotations and flips. The number with a shorter rotational period is 1.",
+            "detail": "Checked every cyclic gap and grouped the legal binary words by symmetry."
+          }
+        }
+      ]
+    },
+    {
+      "id": "dt3d9x0d7g8x",
+      "domain": "musicology",
+      "objective": "In the Ferry dance, compare the frequency of held beats across different groupings of the five eighth notes in a bar.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "scjkxly46edb",
+          "certificate": "11010100100101",
+          "check": {
+            "status": "unresolved",
+            "detail": "For the 3-bar fiddle take of the Ferry dance grouped 2+3, the continuity map first disagrees after eighth note 5. A barline alone does not cut off a sustained note."
+          }
+        },
+        {
+          "id": "ysm9adr14jqe",
+          "certificate": "1010110011011010111",
+          "check": {
+            "status": "partial",
+            "verified_claim": "In the 4-bar fiddle take of the Ferry dance grouped 2+3, sound carries across 5 of 7 interior beat starts. The mean number of held beats per bar is 5/4.",
+            "detail": "Checked sustained sound across beat starts, including internal downbeats and excluding the opening attack."
+          }
+        },
+        {
+          "id": "a8nm3g4dtvxq",
+          "certificate": "1100110101110011011",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "In the 4-bar flute take of the Ferry dance grouped 2+3, sound carries across 5 of 7 interior beat starts. The mean number of held beats per bar is 5/4.",
+            "detail": "Checked sustained sound across beat starts, including internal downbeats and excluding the opening attack.",
+            "assumptions": {
+              "condition": "The two middle flute pitches are tied through the third downbeat."
+            }
+          },
+          "updated": {
+            "status": "unresolved",
+            "detail": "For the 4-bar flute take of the Ferry dance grouped 2+3, the continuity map first disagrees after eighth note 10. The corrected transcription separates rearticulated flute notes."
+          }
+        },
+        {
+          "id": "jt08mvjzv6b4",
+          "certificate": "1100101110101101101",
+          "check": {
+            "status": "partial",
+            "verified_claim": "In the 4-bar flute take of the Ferry dance grouped 3+2, sound carries across 3 of 7 interior beat starts. The mean number of held beats per bar is 3/4.",
+            "detail": "Checked sustained sound across beat starts, including internal downbeats and excluding the opening attack."
+          }
+        },
+        {
+          "id": "vngao82mv9id",
+          "certificate": "1011101100110011101",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "In the 4-bar fiddle take of the Ferry dance grouped 3+2, sound carries across 4 of 7 interior beat starts. The mean number of held beats per bar is 1.",
+            "detail": "Checked sustained sound across beat starts, including internal downbeats and excluding the opening attack.",
+            "assumptions": {
+              "condition": "The long beat comes first in every bar despite the missing accents."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "firt21wammq4",
+      "domain": "mathematics",
+      "objective": "Count bounded-gap bead rings in the narrower trial ranges and check which patterns repeat under a smaller turn.",
+      "share": false,
+      "attempts": [
+        {
+          "id": "mqz464su1uyk",
+          "certificate": 527,
+          "check": {
+            "status": "partial",
+            "verified_claim": "For the 17-bead ring with 5 dark beads and 1 to 4 pale beads per gap, 527 numbered placements give 31 distinct designs under rotations only. The number with a shorter rotational period is 0.",
+            "detail": "Checked every cyclic gap and grouped the legal binary words by symmetry."
+          }
+        },
+        {
+          "id": "h6qhen69sbsb",
+          "certificate": 247,
+          "check": {
+            "status": "partial",
+            "verified_claim": "For the 19-bead ring with 5 dark beads and 2 to 5 pale beads per gap, 247 numbered placements give 9 distinct designs under rotations and flips. The number with a shorter rotational period is 0.",
+            "detail": "Checked every cyclic gap and grouped the legal binary words by symmetry."
+          }
+        },
+        {
+          "id": "wtx0cdjc3rsr",
+          "certificate": 76,
+          "check": {
+            "status": "partial",
+            "verified_claim": "For the 16-bead ring with 4 dark beads and 2 to 4 pale beads per gap, 76 numbered placements give 6 distinct designs under rotations only. The number with a shorter rotational period is 2.",
+            "detail": "Checked every cyclic gap and grouped the legal binary words by symmetry."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kff46fon55cp",
+      "domain": "musicology",
+      "objective": "How often is a sound sustained across a new beat in the Orchard song? Compare the transcriptions with two and three beats per bar.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "sy115wubyuza",
+          "certificate": "11010111001100111",
+          "check": {
+            "status": "unresolved",
+            "detail": "For the 3-bar fiddle take of the Orchard song grouped 3+3, the continuity map first disagrees after eighth note 4. A rest or a fresh attack breaks sounding continuity there."
+          }
+        },
+        {
+          "id": "bp87o6d6mwlr",
+          "certificate": "11101001011101100001110",
+          "check": {
+            "status": "partial",
+            "verified_claim": "In the 4-bar fiddle take of the Orchard song grouped 3+3, sound carries across 4 of 7 interior beat starts. The mean number of held beats per bar is 1.",
+            "detail": "Checked sustained sound across beat starts, including internal downbeats and excluding the opening attack."
+          }
+        },
+        {
+          "id": "vi8z0mw25p8x",
+          "certificate": "11010111001101101011101",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "In the 4-bar flute take of the Orchard song grouped 3+3, sound carries across 4 of 7 interior beat starts. The mean number of held beats per bar is 1.",
+            "detail": "Checked sustained sound across beat starts, including internal downbeats and excluding the opening attack.",
+            "assumptions": {
+              "condition": "The two slurred flute joins are continuous sounds without rearticulation."
+            }
+          }
+        },
+        {
+          "id": "apx5t1ootoia",
+          "certificate": "11100101100011101101101001110",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "In the 5-bar flute take of the Orchard song grouped 2+2+2, sound carries across 8 of 14 interior beat starts. The mean number of held beats per bar is 8/5.",
+            "detail": "Checked sustained sound across beat starts, including internal downbeats and excluding the opening attack.",
+            "assumptions": {
+              "condition": "The copied accent marks divide each six-eighth bar into three equal beats."
+            }
+          },
+          "updated": {
+            "status": "partial",
+            "verified_claim": "In the 5-bar flute take of the Orchard song grouped 3+3, sound carries across 7 of 9 interior beat starts. The mean number of held beats per bar is 7/5.",
+            "detail": "The revised accents change the beat grid. Scored the original continuity map on that grid."
+          }
+        },
+        {
+          "id": "adalh9hbbgtl",
+          "certificate": "10110100111011001110011",
+          "check": {
+            "status": "partial",
+            "verified_claim": "In the 4-bar fiddle take of the Orchard song grouped 2+2+2, sound carries across 6 of 11 interior beat starts. The mean number of held beats per bar is 3/2.",
+            "detail": "Checked sustained sound across beat starts, including internal downbeats and excluding the opening attack."
+          }
+        },
+        {
+          "id": "o4z1rrnx6hio",
+          "certificate": "01010110011011101110101",
+          "check": {
+            "status": "partial",
+            "verified_claim": "In the 4-bar flute take of the Orchard song grouped 2+2+2, sound carries across 6 of 11 interior beat starts. The mean number of held beats per bar is 3/2.",
+            "detail": "Checked sustained sound across beat starts, including internal downbeats and excluding the opening attack."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kxv0gdj7hkw5",
+      "domain": "engineering",
+      "objective": "For two printers sharing a queue, determine how much of each proof batch waits and when printing finishes.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "y7wd90d2soc6",
+          "certificate": "6,3,10,8,13",
+          "check": {
+            "status": "unresolved",
+            "detail": "For 5 gloss sheets on 2 printers, sheet 3 is the first inconsistent completion. The next waiting sheet takes the first available printer, including one that finishes early."
+          }
+        },
+        {
+          "id": "jt4elb5lzxwt",
+          "certificate": "5,4,9,9,12,13",
+          "check": {
+            "status": "partial",
+            "verified_claim": "For 6 matte sheets on 2 printers, 4 sheets wait. The average wait over the whole batch is 875/6 ms and elapsed time is 13/8 s at 125 ms per tick.",
+            "detail": "Replayed releases in order and timed the batch through the last completion."
+          }
+        },
+        {
+          "id": "vxrn923thfgh",
+          "certificate": "6,6,12,10,13,17",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "For 6 gloss sheets on 2 printers, 4 sheets wait. The average wait over the whole batch is 700/3 ms and elapsed time is 17/10 s at 100 ms per tick.",
+            "detail": "Replayed releases in order and timed the batch through the last completion.",
+            "assumptions": {
+              "condition": "Both printer logs use the nominal clock interval of 100 ms."
+            }
+          },
+          "updated": {
+            "status": "partial",
+            "verified_claim": "For 6 gloss sheets on 2 printers, 4 sheets wait. The average wait over the whole batch is 875/3 ms and elapsed time is 17/8 s at 125 ms per tick.",
+            "detail": "The corrected clock interval rescales waits and elapsed time without changing completion ticks."
+          }
+        },
+        {
+          "id": "dnyvf4x8b872",
+          "certificate": "3,4,6,9,9,12,12,17",
+          "check": {
+            "status": "partial",
+            "verified_claim": "For 8 matte sheets on 2 printers, 4 sheets wait. The average wait over the whole batch is 60 ms and elapsed time is 34/25 s at 80 ms per tick.",
+            "detail": "Replayed releases in order and timed the batch through the last completion."
+          }
+        },
+        {
+          "id": "qzp08e14i86a",
+          "certificate": "5,7,10,12,16,16,23,20",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "For 8 gloss sheets on 2 printers, 5 sheets wait. The average wait over the whole batch is 170 ms and elapsed time is 46/25 s at 80 ms per tick.",
+            "detail": "Replayed releases in order and timed the batch through the last completion.",
+            "assumptions": {
+              "condition": "The second printer can accept gloss stock for the whole batch."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "jk6z4ywy5968",
+      "domain": "physics",
+      "objective": "How does the blue etalon line move relative to its reference across slit widths and cell fillings? Correct the spectra for the shuttered exposures.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "bphno0cpvbfh",
+          "certificate": "423/142",
+          "check": {
+            "status": "unresolved",
+            "detail": "The submitted index fails the centroid check for the blue etalon line with silica in the cell (15 µm slit, 5 channels). The proposed index starts at one, but the calibration assigns zero to the first channel."
+          }
+        },
+        {
+          "id": "kbf1pcqkjpnj",
+          "certificate": "463/200",
+          "check": {
+            "status": "partial",
+            "verified_claim": "For the blue etalon line with air in the cell (25 µm slit, 6 channels), 200 net counts give a centroid at channel 463/200. The wavelength offset from the reference is 555 fm.",
+            "detail": "Scaled the 5 s shutter reading to 5 s before subtraction. The registered calibration starts at 7500 fm and steps by -3000 fm per channel."
+          }
+        },
+        {
+          "id": "jca6mz0u1l1n",
+          "certificate": "401/201",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "For the blue etalon line with mica in the cell (25 µm slit, 5 channels), 201 net counts give a centroid at channel 401/201. The wavelength offset from the reference is 1/67 pm.",
+            "detail": "Scaled the 8 s shutter reading to 8 s before subtraction. The registered calibration starts at 6 pm and steps by -3 pm per channel.",
+            "assumptions": {
+              "condition": "The shutter was closed for the same eight seconds as the illuminated exposure."
+            }
+          },
+          "updated": {
+            "status": "unresolved",
+            "detail": "The submitted index fails the centroid check for the blue etalon line with mica in the cell (25 µm slit, 5 channels). The corrected shutter time is 4 s against 8 s illuminated. Rescaling the blank changes the centroid."
+          }
+        },
+        {
+          "id": "xpt8pxw08pqa",
+          "certificate": "108/55",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "For the blue etalon line with silica in the cell (25 µm slit, 6 channels), 165 net counts give a centroid at channel 108/55. The wavelength offset from the reference is 59/55 pm.",
+            "detail": "Scaled the 4 s shutter reading to 6 s before subtraction. The registered calibration starts at 5 pm and steps by -2 pm per channel.",
+            "assumptions": {
+              "condition": "The lamp and blank scans have the same detector gain."
+            }
+          }
+        },
+        {
+          "id": "dckdn3amzxpe",
+          "certificate": "619/234",
+          "check": {
+            "status": "partial",
+            "verified_claim": "For the blue etalon line with mica in the cell (50 µm slit, 7 channels), 234 net counts give a centroid at channel 619/234. The wavelength offset from the reference is 41500/39 fm.",
+            "detail": "Scaled the 4 s shutter reading to 12 s before subtraction. The registered calibration starts at 9000 fm and steps by -3000 fm per channel."
+          }
+        },
+        {
+          "id": "j2wmarkqjndx",
+          "certificate": "61/29",
+          "check": {
+            "status": "partial",
+            "verified_claim": "For the blue etalon line with silica in the cell (50 µm slit, 5 channels), 203 net counts give a centroid at channel 61/29. The wavelength offset from the reference is -6/29 pm.",
+            "detail": "Scaled the 10 s shutter reading to 5 s before subtraction. The registered calibration starts at 4 pm and steps by -2 pm per channel."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ehavzk18oiyz",
+      "domain": "engineering",
+      "objective": "Estimate waiting and elapsed times for short paper batches on one printer in the proofing room. Which sheets have to queue?",
+      "share": true,
+      "attempts": [
+        {
+          "id": "zof3ix8ocfo1",
+          "certificate": "3,7,10,16,18",
+          "check": {
+            "status": "unresolved",
+            "detail": "For 5 matte sheets on 1 printer, sheet 3 is the first inconsistent completion. The schedule must respect idle gaps before sheets are released."
+          }
+        },
+        {
+          "id": "shr3pfsghztl",
+          "certificate": "4,9,11,14,19,21",
+          "check": {
+            "status": "partial",
+            "verified_claim": "For 6 matte sheets on 1 printer, 4 sheets wait. The average wait over the whole batch is 1000/3 ms and elapsed time is 21/8 s at 125 ms per tick.",
+            "detail": "Replayed releases in order and timed the batch through the last completion."
+          }
+        },
+        {
+          "id": "ufxdw8406eu8",
+          "certificate": "5,8,13,17,23,26",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "For 6 gloss sheets on 1 printer, 4 sheets wait. The average wait over the whole batch is 650/3 ms and elapsed time is 13/5 s at 100 ms per tick.",
+            "detail": "Replayed releases in order and timed the batch through the last completion.",
+            "assumptions": {
+              "condition": "The drying rack accepts each sheet immediately, without blocking the printer."
+            }
+          }
+        },
+        {
+          "id": "ojhp6to2ut0w",
+          "certificate": "3,8,12,17,20,24,27,33",
+          "check": {
+            "status": "conditional",
+            "verified_claim": "For 8 matte sheets on 1 printer, 6 sheets wait. The average wait over the whole batch is 200 ms and elapsed time is 66/25 s at 80 ms per tick.",
+            "detail": "Replayed releases in order and timed the batch through the last completion.",
+            "assumptions": {
+              "condition": "All strokes of the third sheet are included in its recorded duration."
+            }
+          },
+          "updated": {
+            "status": "unresolved",
+            "detail": "For 8 matte sheets on 1 printer, sheet 3 is the first inconsistent completion. The corrected service time there is 6 ticks. The original finish list fails."
+          }
+        },
+        {
+          "id": "kz5kao08mlii",
+          "certificate": "6,10,16,20,23,28,33,37",
+          "check": {
+            "status": "partial",
+            "verified_claim": "For 8 gloss sheets on 1 printer, 7 sheets wait. The average wait over the whole batch is 250 ms and elapsed time is 74/25 s at 80 ms per tick.",
+            "detail": "Replayed releases in order and timed the batch through the last completion."
+          }
+        },
+        {
+          "id": "mcb4fdyzanyx",
+          "certificate": "4,12,17,20,26,30",
+          "check": {
+            "status": "partial",
+            "verified_claim": "For 6 linen sheets on 1 printer, 4 sheets wait. The average wait over the whole batch is 2375/6 ms and elapsed time is 15/4 s at 125 ms per tick.",
+            "detail": "Replayed releases in order and timed the batch through the last completion."
+          }
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "tt4u3wr83xcc",
+      "domain": "engineering",
+      "objective": "For eight sheets on two printers, what fraction of the batch started without waiting?",
+      "note": "This was the matte stock.",
+      "targets": [
+        "dnyvf4x8b872"
+      ],
+      "justification": "The number of waiting sheets in the matte trial determines the complementary fraction."
+    },
+    {
+      "id": "jcd1fyoexopt",
+      "domain": "mathematics",
+      "objective": "With four dark beads on a 14-bead ring, what proportion of the rotation classes repeat early, and when does our mounting convention apply?",
+      "targets": [
+        "tncw5r7o80q5"
+      ],
+      "justification": "The count with four dark positions carries the marked-face assumption. The other fourteen-bead calculation has three."
+    },
+    {
+      "id": "pdgvgtqm17oh",
+      "domain": "physics",
+      "objective": "Does the silica cell put the blue etalon line to the short or long wavelength side of its reference?",
+      "note": "I used the 25 µm slit. Include the assumption about gain.",
+      "targets": [
+        "xpt8pxw08pqa"
+      ],
+      "justification": "The narrower scan gives a signed offset subject to a condition on the two scans. The wider slit has a separate calibration."
+    },
+    {
+      "id": "yvli1v1027t8",
+      "domain": "musicology",
+      "objective": "In the four-bar Winding song on flute grouped 2+2+3, what share of interior beat starts were held over?",
+      "targets": [],
+      "justification": "Only the private seven-eighth transcriptions include this song. The other flute melodies use different meters."
+    },
+    {
+      "id": "cm9r67pm68rc",
+      "domain": "engineering",
+      "objective": "In the trial with six matte sheets on two printers, what share had to wait and how long did the whole batch take?",
+      "targets": [
+        "jt4elb5lzxwt"
+      ],
+      "justification": "The two-printer matte trace at this size gives both the waiting count and last finish time."
+    },
+    {
+      "id": "up5iyle1igqm",
+      "domain": "musicology",
+      "objective": "On the four-bar Ferry dance flute take grouped 3+2, how many interior beats started without a note carried through?",
+      "targets": [
+        "jt08mvjzv6b4"
+      ],
+      "justification": "Subtract the sustained subset from all interior beat starts for the flute take with the long beat first."
+    },
+    {
+      "id": "fb7yiz9v2mt6",
+      "domain": "mathematics",
+      "objective": "For rings of 12, 16 and 20 beads with a quarter of them dark, how many designs are there altogether up to turns and flips? Apply the pale gap limits for each size and mention any conditions.",
+      "targets": [
+        "ixja2lsyrtqm",
+        "pvrm3lg44jya",
+        "plzlv4ple3z3"
+      ],
+      "justification": "One reversible count is needed for each size. The smallest depends on the clasp and the middle size uses the corrected symmetry."
+    },
+    {
+      "id": "vjejthx82ooi",
+      "domain": "physics",
+      "objective": "Does the blue mica centroid at 25 µm still hold up after we corrected the shutter log? Explain the issue.",
+      "targets": [
+        "jca6mz0u1l1n"
+      ],
+      "justification": "The updated exposure-time diagnostic determines whether the original centroid can be used. The wider mica scan has a different exposure."
+    },
+    {
+      "id": "wau8uwmbcsxz",
+      "domain": "mathematics",
+      "objective": "How many rotation classes did we get for the 12-bead ring with exactly five isolated dark beads?",
+      "targets": [],
+      "justification": "Neither of the twelve-bead cases places five dark beads. Results at other lengths cannot establish this count."
+    },
+    {
+      "id": "uwcx6mrzhdpm",
+      "domain": "engineering",
+      "objective": "What caused the discrepancy in our finish times for five gloss sheets sharing two printers?",
+      "targets": [
+        "y7wd90d2soc6"
+      ],
+      "justification": "The five-sheet diagnostic concerns how the next printer is chosen. The larger gloss batches have different jobs."
+    },
+    {
+      "id": "dovab8ukj70a",
+      "domain": "musicology",
+      "objective": "For the two four-bar Orchard song fiddle takes, does the grouping with more holds per bar also have the larger fraction of held beat starts?",
+      "targets": [
+        "adalh9hbbgtl",
+        "bp87o6d6mwlr"
+      ],
+      "justification": "The two takes have different numbers of beat starts. Compare both per-bar rates and both fractions using their own denominators."
+    },
+    {
+      "id": "sg5wy7wv5s13",
+      "domain": "engineering",
+      "objective": "Where did the completion schedule for five matte sheets first go wrong on one printer?",
+      "targets": [
+        "zof3ix8ocfo1"
+      ],
+      "justification": "The failed single-printer schedule identifies the first inconsistent sheet and how release times matter."
+    },
+    {
+      "id": "v3ac946rmkbt",
+      "domain": "engineering",
+      "objective": "Rank matte, gloss and linen by average wait for a batch of six on one printer, keeping the assumptions visible.",
+      "targets": [
+        "ufxdw8406eu8",
+        "mcb4fdyzanyx",
+        "shr3pfsghztl"
+      ],
+      "justification": "Each stock has a separate six-sheet mean for one printer. Only the gloss value depends on unloading."
+    },
+    {
+      "id": "cm3dpsfhoney",
+      "domain": "engineering",
+      "objective": "What was the average queue wait per sheet for the six-sheet gloss batch?",
+      "note": "The two printers shared the queue. Use the clock correction.",
+      "targets": [
+        "vxrn923thfgh"
+      ],
+      "justification": "The two-printer batch has a corrected physical time per tick. The mean must use that calibration."
+    },
+    {
+      "id": "z3ua66ust97c",
+      "domain": "engineering",
+      "objective": "For batches of eight gloss sheets, compare the elapsed times on one and two printers. What condition matters for the comparison?",
+      "targets": [
+        "kz5kao08mlii",
+        "qzp08e14i86a"
+      ],
+      "justification": "The elapsed times come from separate one- and two-printer traces. The second has a condition about stock handling."
+    },
+    {
+      "id": "dkqbdb4t5z9v",
+      "domain": "physics",
+      "objective": "With the 50 µm slit on the blue line, which cell filling was closer to its reference, mica or silica, and by how much?",
+      "targets": [
+        "dckdn3amzxpe",
+        "j2wmarkqjndx"
+      ],
+      "justification": "Compare absolute displacements from the two wide-slit scans after converting to a common unit."
+    },
+    {
+      "id": "a3ts5ix8354a",
+      "domain": "mathematics",
+      "objective": "Which 16-bead plate needs more full-period designs, the reversible one with four dark beads or the rotation-only one with five? How many more?",
+      "targets": [
+        "pvrm3lg44jya",
+        "ijgclc33blxd"
+      ],
+      "justification": "Compute the full-period count for each plate under its own symmetry rule before taking the difference. The reversible plate uses the corrected mount."
+    },
+    {
+      "id": "wgh7i2a72mjc",
+      "domain": "physics",
+      "objective": "In the air scans at 25 µm, how far apart are the signed shifts of the red and blue lines in picometres, each measured from its own reference?",
+      "targets": [
+        "vl7fkptejl8t",
+        "kbf1pcqkjpnj"
+      ],
+      "justification": "Use the corrected red calibration and the blue air offset in common units. The lines each have a separate wavelength reference."
+    },
+    {
+      "id": "b7mt6lmcomzs",
+      "domain": "musicology",
+      "objective": "Can I still rely on the 2+3 flute tally in the Ferry dance after the tie was corrected? What happened at the disputed beat?",
+      "targets": [
+        "a8nm3g4dtvxq"
+      ],
+      "justification": "The revised flute diagnostic addresses the changed tie. The opposite grouping has an independent transcription."
+    },
+    {
+      "id": "ycepxnljtpq4",
+      "domain": "mathematics",
+      "objective": "For four dark beads on a 15-bead ring with pale gaps of two to five, how many numbered placements do we get per rotation class on average?",
+      "targets": [
+        "ztkdjn8tvs63"
+      ],
+      "justification": "Divide the labeled total by the inequivalent total under rotations for this length and gap range."
+    },
+    {
+      "id": "za42dfggsodb",
+      "domain": "musicology",
+      "objective": "Pool the interior beats of the four-bar Orchard song takes grouped 3+3 on flute and fiddle with the five-bar flute take. What fraction were held, and what phrasing caveat applies?",
+      "targets": [
+        "vi8z0mw25p8x",
+        "apx5t1ootoia",
+        "bp87o6d6mwlr"
+      ],
+      "justification": "Sum the three sustained counts and the three opportunity counts separately. The longer take uses its corrected grouping and the shorter flute take carries the phrasing condition."
+    },
+    {
+      "id": "bb4rp1yie2pt",
+      "domain": "physics",
+      "objective": "Does the silica cell put the blue etalon line to the short or long wavelength side of its reference?",
+      "note": "This is the 50 µm exposure.",
+      "targets": [
+        "j2wmarkqjndx"
+      ],
+      "justification": "Use the sign of the offset for blue light through silica at the wider slit."
+    },
+    {
+      "id": "q9bxhil9bz72",
+      "domain": "mathematics",
+      "objective": "Which reversible ring has the larger share of short-period designs, the 16-bead one with four dark beads or the 18-bead one with six?",
+      "targets": [
+        "pvrm3lg44jya",
+        "fasil4j9zsks"
+      ],
+      "justification": "The comparison uses two class fractions under turns and flips, including the revised rule for the smaller ring."
+    },
+    {
+      "id": "gn7bkxxe6cmt",
+      "domain": "mathematics",
+      "objective": "Where did my count for the 11-bead ring with four isolated dark beads go wrong?",
+      "targets": [
+        "fc335nr0fcr5"
+      ],
+      "justification": "The diagnostic identifies a spacing condition missed when closing the chain. It supplies no accepted count."
+    },
+    {
+      "id": "jimakcrwcqks",
+      "domain": "physics",
+      "objective": "What was the blue line offset from the reference with air in the cell at the 50 µm slit?",
+      "targets": [],
+      "justification": "The air measurement for blue is at another slit width. No shared wide-slit air measurement is available."
+    },
+    {
+      "id": "xpixg42tkmfy",
+      "domain": "musicology",
+      "objective": "Why did our continuity count fail for the three-bar fiddle take of the Orchard song?",
+      "targets": [
+        "sy115wubyuza"
+      ],
+      "justification": "This short take has a diagnostic about the first boundary at which the proposed map disagrees with the sound."
+    },
+    {
+      "id": "vf8qumjx8hig",
+      "domain": "musicology",
+      "objective": "In the four-bar fiddle takes, how does the held fraction in the Orchard song with two beats per bar compare with each grouping of the Ferry dance? Keep any accent caveat.",
+      "targets": [
+        "ysm9adr14jqe",
+        "vngao82mv9id",
+        "bp87o6d6mwlr"
+      ],
+      "justification": "Use the 3+3 song take and both five-eighth dance groupings. The fiddle take with the longer beat first depends on an accent convention."
+    },
+    {
+      "id": "g67pxj89jqpv",
+      "domain": "mathematics",
+      "objective": "Across the 12- and 14-bead rings with four isolated dark beads each, how many full-period designs do the two plates need in total? Keep any mounting condition.",
+      "targets": [
+        "tncw5r7o80q5",
+        "g0cmhsg3gi03"
+      ],
+      "justification": "Subtract each short-period subset from its own rotation total, then add the two differences. Only one size needs the marked-face convention."
+    },
+    {
+      "id": "fx7w3w40lf9x",
+      "domain": "mathematics",
+      "objective": "What fraction of the designs on the 12-bead ring have the full rotational period?",
+      "note": "Three dark beads with one to five pale ones between them. Remind me what we needed from the clasp.",
+      "targets": [
+        "plzlv4ple3z3"
+      ],
+      "justification": "The three-dark-bead total and short-period count use a clasp condition that determines whether reflections count separately."
+    },
+    {
+      "id": "yij9jzieryco",
+      "domain": "mathematics",
+      "objective": "Can I still use the 18-bead ring count with four dark beads after the spacing correction? What changed?",
+      "targets": [
+        "nk487etbpsit"
+      ],
+      "justification": "Only the revised spacing diagnostic bears on the old count. The six-dark-bead calculation uses a separate rule."
+    },
+    {
+      "id": "oy3oawaogtp5",
+      "domain": "musicology",
+      "objective": "Did the six-bar fiddle take of the Ferry dance with the longer beat second sustain across at least half its interior beats?",
+      "targets": [],
+      "justification": "The shared fiddle takes have fewer bars. None measures this six-bar performance."
+    },
+    {
+      "id": "ygsv7hiatgs1",
+      "domain": "physics",
+      "objective": "For the blue line in air at the 25 µm slit, was the displacement within half a picometre of the reference?",
+      "targets": [
+        "kbf1pcqkjpnj"
+      ],
+      "justification": "Convert the offset in the blue air measurement to picometres before comparing its magnitude to the tolerance."
+    },
+    {
+      "id": "yp4yfz188r5a",
+      "domain": "mathematics",
+      "objective": "For a 19-bead ring with five dark beads and pale gaps of two to five, how many designs survive turns and flips?",
+      "targets": [],
+      "justification": "That size is confined to the private gap trial. The shared count with the same number of dark beads and gap range has a different circumference."
+    },
+    {
+      "id": "oy9a4oxast9u",
+      "domain": "engineering",
+      "objective": "For eight sheets on two printers, what fraction of the batch started without waiting?",
+      "note": "We had gloss stock that day. Include any operating assumption.",
+      "targets": [
+        "qzp08e14i86a"
+      ],
+      "justification": "Use the queue count and the second-printer condition from the gloss trial at this batch size."
+    },
+    {
+      "id": "g5a1zwltdqze",
+      "domain": "musicology",
+      "objective": "Where did the continuity map first break down for the three-bar Ferry dance on fiddle?",
+      "targets": [
+        "scjkxly46edb"
+      ],
+      "justification": "The short dance diagnostic identifies a boundary where the transcription and the map disagree."
+    },
+    {
+      "id": "jtil0gyzrb1j",
+      "domain": "musicology",
+      "objective": "Compare the rates per bar for flute and fiddle in the four-bar Ferry dance with the long beat first. Which is higher and under what condition?",
+      "targets": [
+        "vngao82mv9id",
+        "jt08mvjzv6b4"
+      ],
+      "justification": "Both instruments have a 3+2 take. Carry the uncertainty about the fiddle accents into the comparison."
+    },
+    {
+      "id": "mo5auvtr1b5d",
+      "domain": "engineering",
+      "objective": "Does the old finish list for eight matte sheets on one printer survive the service time correction? Which sheet matters first?",
+      "targets": [
+        "ojhp6to2ut0w"
+      ],
+      "justification": "The revised service record identifies the first inconsistent completion. No earlier mean or elapsed time is needed."
+    },
+    {
+      "id": "voqoggywob7b",
+      "domain": "engineering",
+      "objective": "Which batch finished later, six gloss sheets on two printers or six matte sheets on one? How far apart were the finish times in seconds?",
+      "targets": [
+        "shr3pfsghztl",
+        "vxrn923thfgh"
+      ],
+      "justification": "Compare the elapsed times of the two independent batches, using the corrected clock for the gloss sheets."
+    },
+    {
+      "id": "kzou4y5z1nhd",
+      "domain": "musicology",
+      "objective": "What fraction of interior beat starts were held over in the four-bar fiddle take of the Ferry dance?",
+      "note": "The shorter beat came first.",
+      "targets": [
+        "ysm9adr14jqe"
+      ],
+      "justification": "The shorter first beat selects the 2+3 grouping. Divide its count by the number of interior beats."
+    },
+    {
+      "id": "xjuq1zzj8fx2",
+      "domain": "physics",
+      "objective": "For the red line through silica at 25 µm, where was the centroid relative to the reference and what had we assumed about the background?",
+      "targets": [
+        "mcz9bfqttjh2"
+      ],
+      "justification": "This red silica exposure links the signed offset to a condition on the shuttered rate."
+    },
+    {
+      "id": "ba5gkbpwsv9a",
+      "domain": "engineering",
+      "objective": "How many milliseconds did the single printer take to clear all eight gloss sheets?",
+      "targets": [
+        "kz5kao08mlii"
+      ],
+      "justification": "Use the full elapsed time for the eight-sheet gloss trial on one printer, converted from seconds."
+    },
+    {
+      "id": "ubm944bm7k6y",
+      "domain": "physics",
+      "objective": "How far did the amber etalon line move through mica at a 25 µm slit?",
+      "targets": [],
+      "justification": "Only the private series measures amber. A different line through the same cell does not supply this displacement."
+    },
+    {
+      "id": "wynh55tf0n5t",
+      "domain": "mathematics",
+      "objective": "On the 18-bead ring with six dark beads and at most three pale ones in a gap, how many designs lack a smaller rotational period?",
+      "targets": [
+        "fasil4j9zsks"
+      ],
+      "justification": "The gap limit and number of dark positions identify the reversible designs. Subtract those with a shorter period."
+    },
+    {
+      "id": "s4z4f0abpvny",
+      "domain": "engineering",
+      "objective": "How much did the mean wait differ between the one-printer and two-printer trials with six matte sheets? Give the gap in milliseconds.",
+      "targets": [
+        "jt4elb5lzxwt",
+        "shr3pfsghztl"
+      ],
+      "justification": "Both batch means are needed for a descriptive difference. The release patterns differ, so this is no estimate of a causal effect."
+    },
+    {
+      "id": "n7r8eg51vgwf",
+      "domain": "musicology",
+      "objective": "What fraction of interior beat starts were held over in the four-bar fiddle take of the Ferry dance?",
+      "note": "The longer beat came first. What did we assume where the accents were missing?",
+      "targets": [
+        "vngao82mv9id"
+      ],
+      "justification": "The 3+2 take starts with the longer beat. Its accent convention is conditional."
+    },
+    {
+      "id": "ldt3lfxw9nsh",
+      "domain": "musicology",
+      "objective": "In the four-bar flute take of the Orchard song grouped 2+2+2, were more than half the beats after the opening held over?",
+      "targets": [
+        "o4z1rrnx6hio"
+      ],
+      "justification": "Compare the count in the three-beat flute take with half its interior beat starts. The other instrument is a separate transcription."
+    },
+    {
+      "id": "qij2i02s4c0m",
+      "domain": "physics",
+      "objective": "What went wrong when I tried to locate the red line through mica at the 15 µm slit?",
+      "targets": [
+        "qxvp76fn3l12"
+      ],
+      "justification": "The narrow red scan has a diagnostic about the weights used in the centroid. Other slit widths cannot explain that failure."
+    },
+    {
+      "id": "oi9ubrc7cfea",
+      "domain": "musicology",
+      "objective": "How many beats per bar did the flute carry over in the Orchard song?",
+      "note": "Use the five-bar take after we checked the accents.",
+      "targets": [
+        "apx5t1ootoia"
+      ],
+      "justification": "The revised beat grid determines which boundaries to count in the five-bar flute take."
+    },
+    {
+      "id": "airqe2amnxus",
+      "domain": "mathematics",
+      "objective": "Why was the 14-bead count with three dark beads and pale runs of two to five rejected?",
+      "targets": [
+        "w03txjoxt01o"
+      ],
+      "justification": "The failed bounded-gap calculation identifies which restriction the proposed enumeration missed."
+    },
+    {
+      "id": "l7yk185ssx0w",
+      "domain": "physics",
+      "objective": "What was the signed offset of the red etalon line in picometres at the 25 µm slit?",
+      "note": "This was the air-filled cell after the grating scale was checked.",
+      "targets": [
+        "vl7fkptejl8t"
+      ],
+      "justification": "The corrected grating scale sets the signed offset for the air scan even though its channel centroid stayed fixed."
+    },
+    {
+      "id": "npudvp8m1o6x",
+      "domain": "musicology",
+      "objective": "For the four-bar Orchard song on fiddle with three beats to each six-eighth bar, what share of beat starts after the opening have no carryover?",
+      "targets": [
+        "adalh9hbbgtl"
+      ],
+      "justification": "Three equal beats in six eighths gives the 2+2+2 take. Use the complement of its held fraction."
+    },
+    {
+      "id": "ako4h0x1oiu7",
+      "domain": "mathematics",
+      "objective": "How many full-period designs can I put on the plate for the 16-bead ring?",
+      "note": "Four dark beads with gaps of one to five pale beads. Use the updated mounting rule.",
+      "targets": [
+        "pvrm3lg44jya"
+      ],
+      "justification": "Subtract the short-period subset after applying the current mounting rule to the four-dark-bead case."
+    },
+    {
+      "id": "d8xllkzcit9w",
+      "domain": "engineering",
+      "objective": "How many of the ten matte sheets waited when two printers shared the queue?",
+      "targets": [],
+      "justification": "The two-printer matte batches have different sizes and release patterns. Neither measures a ten-sheet batch."
+    },
+    {
+      "id": "qzycj5up677e",
+      "domain": "physics",
+      "objective": "At the 25 µm slit, order the red etalon wavelengths for air, mica and silica from shortest to longest. Include any background assumption.",
+      "targets": [
+        "dlgs8931fbcv",
+        "vl7fkptejl8t",
+        "mcz9bfqttjh2"
+      ],
+      "justification": "All three signed offsets relative to the red reference are needed. The air calibration changed and the silica result is conditional."
+    },
+    {
+      "id": "rsqn0ot66acz",
+      "domain": "musicology",
+      "objective": "How many beats per bar did the flute carry over in the Orchard song?",
+      "note": "The four-bar take grouped 3+3. Keep the assumption about the slurs.",
+      "targets": [
+        "vi8z0mw25p8x"
+      ],
+      "justification": "The four-bar flute take with two beats per bar gives the rate subject to a condition about phrasing."
+    },
+    {
+      "id": "gtz2d61i24u0",
+      "domain": "physics",
+      "objective": "Why was the channel index for the blue line through silica at 15 µm inconsistent with our calibration?",
+      "targets": [
+        "bphno0cpvbfh"
+      ],
+      "justification": "The blue narrow-slit diagnostic concerns the channel origin. It gives no approved centroid."
+    },
+    {
+      "id": "zps1mhzlhoj8",
+      "domain": "physics",
+      "objective": "What was the signed offset of the red etalon line in picometres at the 25 µm slit?",
+      "note": "The cell held mica for the scan I mean.",
+      "targets": [
+        "dlgs8931fbcv"
+      ],
+      "justification": "The mica measurement at this width reports a displacement in femtometres. Convert only that measurement."
+    },
+    {
+      "id": "orq1t40jts1g",
+      "domain": "physics",
+      "objective": "By how many picometres did the red mica offset change as we went from the 25 µm slit to 50 µm?",
+      "targets": [
+        "dlgs8931fbcv",
+        "zlhtt4jcldfv"
+      ],
+      "justification": "Use the two red mica offsets in slit order. Their channel indices alone do not have a common wavelength scale."
+    },
+    {
+      "id": "adeps683phkf",
+      "domain": "engineering",
+      "objective": "How long on average did six linen sheets wait when two printers took jobs from the same queue?",
+      "targets": [],
+      "justification": "The matching two-printer linen trial is private. A one-printer linen trial cannot supply this mean."
+    },
+    {
+      "id": "nny6x7ft0497",
+      "domain": "mathematics",
+      "objective": "How many full-period designs can I put on the plate for the 16-bead ring?",
+      "note": "I was using five dark beads, separated by at least one pale bead, and counting up to rotation.",
+      "targets": [
+        "ijgclc33blxd"
+      ],
+      "justification": "The unrestricted upper gap and the five dark positions specify the rotation count and its short-period subset."
+    },
+    {
+      "id": "yssyyrdo8haw",
+      "domain": "mathematics",
+      "objective": "What fraction of the designs on the 12-bead ring have the full rotational period?",
+      "note": "My sketch has four isolated dark beads. I was identifying rotations only.",
+      "targets": [
+        "g0cmhsg3gi03"
+      ],
+      "justification": "Take the complement of the short-period fraction among the rotation classes with four dark beads."
+    },
+    {
+      "id": "r9zg0oqye61d",
+      "domain": "physics",
+      "objective": "For the blue line through mica at 50 µm, what is the shift in picometres, including its sign?",
+      "targets": [
+        "dckdn3amzxpe"
+      ],
+      "justification": "The wide blue mica scan has its own reference and unit. Convert its femtometre offset."
+    },
+    {
+      "id": "o9or38ny99tw",
+      "domain": "engineering",
+      "objective": "For six linen sheets on one printer, did the average queue wait stay below four tenths of a second?",
+      "targets": [
+        "mcb4fdyzanyx"
+      ],
+      "justification": "Compare the linen mean in milliseconds with the stated threshold after conversion."
+    },
+    {
+      "id": "qt32u2f97of5",
+      "domain": "engineering",
+      "objective": "What was the average queue wait per sheet for the six-sheet gloss batch?",
+      "note": "We used one printer. Include any condition on unloading.",
+      "targets": [
+        "ufxdw8406eu8"
+      ],
+      "justification": "The one-printer trial supplies the mean over all six sheets and a condition on the drying rack."
+    }
+  ]
+}

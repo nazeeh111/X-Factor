@@ -10,11 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class ResearchInterface(unittest.TestCase):
     def setUp(self):
-        folder = ROOT / "tests" / ".runs"
-        folder.mkdir(exist_ok=True)
-        temp = tempfile.TemporaryDirectory(dir=folder, ignore_cleanup_errors=True)
+        temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.root = Path(temp.name)
+        self.root = Path(temp.name).resolve()
         self.run = self.root / "run"
 
     def cmd(self, name, *args, ok=True):
@@ -109,7 +107,7 @@ class ResearchInterface(unittest.TestCase):
             shutil.copy2(ROOT / name, checkout / name)
         shutil.copytree(ROOT / "integrations", checkout / "integrations")
         subprocess.run([sys.executable, checkout / "research", "Sum of three cubes for 42",
-                        "--learning", "off", "--run", self.run], check=True, capture_output=True)
+                        "--run", self.run], check=True, capture_output=True)
         checker = checkout / "integrations" / "three_cubes.py"
         with checker.open("a") as stream:
             stream.write("\n# Revised since the original check.\n")
@@ -149,6 +147,9 @@ class ResearchInterface(unittest.TestCase):
         answer["request_id"] = fresh["request_id"]
         path.write_text(json.dumps(answer))
         self.assertEqual(self.cmd("xfactor.py","submit",self.run,path)["status"],"verified")
+        self.cmd("xfactor.py","equip",self.run,"--config",config)
+        self.assertEqual(self.cmd("xfactor.py","status",self.run)["latest"]["status"],"verified")
+        config.write_text(json.dumps(dict(json.loads(config.read_text()), verifier_scope="objective")))
         self.cmd("xfactor.py","equip",self.run,"--config",config)
         self.assertEqual(self.cmd("xfactor.py","status",self.run)["latest"]["status"],"unresolved")
         self.assertEqual(self.cmd("xfactor.py","recheck",self.run)["status"],"verified")

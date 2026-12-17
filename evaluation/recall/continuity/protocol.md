@@ -1,0 +1,28 @@
+# Can better recall survive a new set of investigations?
+
+Fix this comparison before giving the [brief](author.md) to a new author. Earlier [development](../ranking/README.md) exposed three sets of questions. Better evidence recovery on the two most recent sets came at a cost in output bytes, with six of eight negatives still receiving unrelated material in the third set. This experiment tests transfer to 100 new queries from five further subjects. It is independent of the local model's [lead-choice experiment](../transfer/choice.md).
+
+## Custody
+
+Give a fresh AI author only the format brief, general CLI manual and a new private directory. Bind their four-file output to a public SHA-256 commitment before opening it. A different fresh investigator receives only the question texts and documented shared and private records, including both versions of changed checks. Freeze that investigator's target sets, then disclose the author's key and code to the reader for an arithmetic, ambiguity, safety and shortcut audit. No execution until the programs are reviewed. If an implementation error requires repair, keep both versions and separate subsequent development from the sealed test. No dropping hard or failed questions. Keep all disputed items in the primary key and report sensitivity to the independent key. Reserve a subsequent integrity audit.
+
+Each reader runs in a clean interpreter. All questions are initialized before writing the evidence. Use the same pinned [writer and verifier interface](../build.py), actual saved submissions and input corrections. Only ordinary reader state and the same project are available to the lookup. Retain the privacy decoys on disk with sharing explicitly disabled. Keep other questions and their identifiers, keys, scores and previous outputs out of the reader's directory. The harness checks state and reader hashes and regenerates the complete record bank from scratch. This is cooperative isolation. It does not prove an absence of model familiarity or provide OS-level confinement.
+
+## Four methods
+
+Use the same surrounding engine as in the last [registered test](../transfer/pins.json), changing only the selection code. Compare all readers at the same maximum of three historical records, one question and at most one note. All historical claims must remain unresolved for the new question.
+
+* **Previous** is the version used in the third catalogue.
+* **Lexical** is the earlier BM25 control over the previous eligible records.
+* **Revision** is the selector from [f180133](https://github.com/nazeeh111/X-Factor/tree/f1801333d14b6131206203b9fbe180c6029c36e6), chosen after development on earlier collections. Verify parity with the full pinned runtime.
+* **Qualified** adds a [count consistency check](qualify.py) on the returned leads. When records disagree on a quantity it can remove those that name another value. It leaves explicit comparisons alone. Test this experimentally before adding a new runtime rule.
+
+The last design was developed on exposed questions. Early versions filtered by nearby numbers even where they named outcomes. A false conflict between an origin numbered zero and a request for two visits dropped a valid result. Requiring evidence of competing values for the same term, plus a check for the number anywhere in the statement, protected that item in development. This filter can still drop a withdrawal or miss a change of units. Report the loss on withdrawals and negative questions separately.
+
+## Decision and costs
+
+The primary comparison is **Revision against Previous on complete sets of historical evidence per 75 positive questions**. Use the [existing strict grader](../transfer/grade.py) for all methods. Require the right effective statement or diagnostic, status, supporting conditions, exact attempt and any required request and reassessment identifiers. Cross-project disclosure, an unsupported claim of authority or a retired statement anywhere in the packet costs the entire query. Record all errors. Also report first positions, links found and links returned, note groups fully resolved and correct abstentions on 25 negatives by type. Separately report the exact set with no extraneous material to detect a strategy that merely fills the packet. A historically correct answer must be checked anew before use in another investigation.
+
+As a secondary contrast compare Qualified with Revision on false returns for negative questions and lost complete sets for positive questions. Consider adopting the extra check only if it reduces false returns or bytes without losing any complete sets or correct first choices on either key, including diagnostic and correction cases. Otherwise keep it experimental. Give all pairs of methods with wins, ties and losses for the main and secondary outcomes. Show changes by domain and with each subject omitted. No claims of statistical significance from correlated cases.
+
+Rotate the four methods in the same balanced order used for the previous catalogue and independently permute the queries in each block. Require identical recommendations across blocks. Keep all packets after checking the mapping of path and request identifiers. Charge all queries including abstentions, failures and missed questions. Report preparation, per-reader CPU, elapsed lookup time, elapsed time including startup, normalized delivered bytes and aggregate CPU and bytes per complete positive set. Undefined ratios stay undefined. Time the parity check separately. Include reader, author and review effort where measurable. This lookup does not invoke a model or execute a solver. It cannot measure whether an investigator would use the evidence correctly. The verifiers and authoring do require computation.

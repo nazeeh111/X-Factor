@@ -1,0 +1,64 @@
+--- a/integrations/prior_findings.py
++++ b/integrations/prior_findings.py
+@@ -24,6 +24,17 @@
+ DIAGNOSTIC_GENERIC = FUNCTION_WORDS | set("failed failure rejected invalid error unresolved check checked "
+                                           "candidate certificate attempt method test result construct study "
+                                           "investigate evaluate analyze compute classify understand".split())
++
++
++def focus_terms(text):
++    """Tie-break within a study using the checked statement, including short labels."""
++    words = [word for word in WORD.findall(text.casefold())
++             if word not in DIAGNOSTIC_GENERIC and word not in STOPWORDS]
++    # Preserve labels like "row 12". Pairing a term with its neighbour
++    # distinguishes it from the same integer elsewhere in an objective.
++    terms = {word[:-1] if len(word) > 4 and word.isalpha() and word.endswith("s")
++             and not word.endswith(("ss","us","is")) else word for word in words}
++    return terms, set(zip(words, words[1:]))
+
+
+ def registered(check, config, response):
+@@ -116,6 +127,15 @@
+     # Researcher notes may contain an incorrect or unrelated claim. Use the latest
+     # note only to select a registered diagnostic inside the original subject.
+     note_terms = terms(context_note[1]) - query - DIAGNOSTIC_GENERIC if context_note else set()
++    focus, pairs = focus_terms(objective)
++    # Keep only a numeric relevance score for a withdrawn result. Its old
++    # answer may help locate the warning but must not appear in that warning.
++    retired_relevance = {}
++
++    def relevance(text):
++        labels, phrases = focus_terms(text)
++        return len(focus & labels) + len(pairs & phrases)
++
+     focused = None
+     candidates = []
+     frequency = Counter()
+@@ -155,6 +175,7 @@
+                             "A registered recheck withdrew support for this candidate. Inspect the recorded "
+                             "attempt, recheck and inputs before reusing the method for this objective."
+                         )
++                        retired_relevance[str(path), number] = relevance(retired)
+                         matches.append((shared | shared_objective, lead))
+                     continue
+                 if check["status"] == "unresolved":
+@@ -254,7 +275,18 @@
+
+     ranked = []
+     for path, matches in candidates:
+-        best = max(matches, key=match_rank)
++        def specific(match):
++            lead = match[1]
++            evidence = lead["evidence"]
++            detail = lead["prior_claim"]
++            if "assumptions" in evidence:
++                detail += " " + json.dumps(evidence["assumptions"], ensure_ascii=False)[:800]
++            saved = retired_relevance.get((str(path), lead["attempt"]), 0)
++            local = max(saved, relevance(detail))
++            rank = match_rank(match)
++            return rank[0], local, *rank[1:]
++
++        best = max(matches, key=specific)
+         # On an equal topic score, direct checker wording can distinguish a diagnostic from a goal-only hit.
+         best_score = match_rank(best)[0]
+         if any(m[1].get("kind") == "candidate_diagnostic" and match_rank(m)[0] == best_score for m in matches):

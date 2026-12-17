@@ -1,0 +1,1897 @@
+{
+  "runs": [
+    {
+      "id": "ry2nltg8614k",
+      "domain": "physics",
+      "objective": "Check the frame clock and timing marks for the deep and shallow Cove and Spit flume sessions.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "mm6ker3qpnit",
+          "certificate": 248,
+          "check": {
+            "status": "unresolved",
+            "detail": "Spit flume, 25 mm depth, 400 mm reach, 3 direct crest transits at 100 frames/s. Submitted elapsed frames disagree with the sum of stop minus start. An endpoint frame adds no extra interval."
+          }
+        },
+        {
+          "id": "hhkde27kdxub",
+          "certificate": 418,
+          "check": {
+            "status": "conditional",
+            "detail": "Total path 200 cm over 418 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+            "verified_claim": "Cove flume, 30 mm depth, 400 mm reach, 5 direct crest transits at 120 frames/s. The pooled travel speed is 12000/209 cm/s.",
+            "assumptions": {
+              "phase": "The marked crest keeps its identity between timing marks."
+            }
+          }
+        },
+        {
+          "id": "v64d50lgx50m",
+          "certificate": 330,
+          "check": {
+            "status": "conditional",
+            "detail": "Total path 120 cm over 330 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+            "verified_claim": "Spit flume, 20 mm depth, 300 mm reach, 4 direct crest transits at 120 frames/s. The pooled travel speed is 480/11 cm/s.",
+            "assumptions": {
+              "phase": "The marked crest keeps its identity between timing marks."
+            }
+          },
+          "updated": {
+            "status": "conditional",
+            "detail": "The original timebase label was replaced after the clock comparison. Total path 120 cm over 330 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+            "verified_claim": "Spit flume, 20 mm depth, 300 mm reach, 4 direct crest transits at 125 frames/s. The pooled travel speed is 500/11 cm/s.",
+            "assumptions": {
+              "phase": "The marked crest keeps its identity between timing marks."
+            }
+          }
+        },
+        {
+          "id": "xfqwu1mn81jw",
+          "certificate": 456,
+          "check": {
+            "status": "partial",
+            "detail": "Total path 200 cm over 456 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+            "verified_claim": "Spit flume, 30 mm depth, 40 cm reach, 5 direct envelope transits at 120 frames/s. The pooled travel speed is 1000/19 cm/s."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gnk2oknna7yi",
+      "domain": "linguistics",
+      "objective": "Estimate how often ra and ri precede a vowel in the Luma and Neri song transcriptions. Treat written lines as separate phrases.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "dangu7ser74w",
+          "certificate": 4,
+          "check": {
+            "status": "partial",
+            "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+            "verified_claim": "Luma refrain, 4 lines, separate lines, particle ra. A vowel follows in 4 of 7 contexts with a successor, an exact proportion of 4/7."
+          }
+        },
+        {
+          "id": "hcdd986yprdf",
+          "certificate": 3,
+          "check": {
+            "status": "unresolved",
+            "detail": "Luma refrain, 4 lines, separate lines, particle ri. The submitted vowel count fails a scan of the immediate successors in each phrase. All five vowels count, including u."
+          }
+        },
+        {
+          "id": "phjll5ui785u",
+          "certificate": 4,
+          "check": {
+            "status": "partial",
+            "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+            "verified_claim": "Neri verse, 5 lines, separate lines, particle ra. A vowel follows in 4 of 8 contexts with a successor, an exact proportion of 1/2."
+          }
+        },
+        {
+          "id": "dfyl5laewn5f",
+          "certificate": 3,
+          "check": {
+            "status": "partial",
+            "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+            "verified_claim": "Neri refrain, 4 lines, separate lines, particle ra. A vowel follows in 3 of 7 contexts with a successor, an exact proportion of 3/7."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bq2957soeocz",
+      "domain": "linguistics",
+      "objective": "Measure the following onset after the Luma and Neri particles when a singer links consecutive lines.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "qc1j1sdn7j11",
+          "certificate": 3,
+          "check": {
+            "status": "conditional",
+            "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+            "verified_claim": "Neri verse, 5 lines, linked lines, particle ri. A vowel follows in 3 of 8 contexts with a successor, an exact proportion of 3/8.",
+            "assumptions": {
+              "phrasing": "The singer runs across all written line breaks."
+            }
+          }
+        },
+        {
+          "id": "j49r63qmbv3c",
+          "certificate": 6,
+          "check": {
+            "status": "conditional",
+            "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+            "verified_claim": "Luma refrain, 4 lines, linked lines, particle ra. A vowel follows in 6 of 8 contexts with a successor, an exact proportion of 3/4.",
+            "assumptions": {
+              "phrasing": "The singer runs across all written line breaks."
+            }
+          }
+        },
+        {
+          "id": "en2x2ld7gb88",
+          "certificate": 5,
+          "check": {
+            "status": "conditional",
+            "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+            "verified_claim": "Neri refrain, 4 lines, linked lines, particle ra. A vowel follows in 5 of 8 contexts with a successor, an exact proportion of 5/8.",
+            "assumptions": {
+              "phrasing": "The singer runs across all written line breaks."
+            }
+          },
+          "updated": {
+            "status": "unresolved",
+            "detail": "The opening word on line four regained its initial consonant in the transcription. Neri refrain, 4 lines, linked lines, particle ra. The submitted vowel count fails a scan of the immediate successors in each phrase. All five vowels count, including u."
+          }
+        },
+        {
+          "id": "vph4gc8w5h1x",
+          "certificate": 7,
+          "check": {
+            "status": "conditional",
+            "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+            "verified_claim": "Luma verse, 5 lines, linked lines, particle ri. A vowel follows in 7 of 9 contexts with a successor, an exact proportion of 7/9.",
+            "assumptions": {
+              "phrasing": "The singer runs across all written line breaks."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "l6jsbvlqcg6g",
+      "domain": "linguistics",
+      "objective": "Revisit phrase boundaries in Luma and Neri verses. Keep the song sections and particles separate.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "ke9fe6gtitkp",
+          "certificate": 5,
+          "check": {
+            "status": "partial",
+            "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+            "verified_claim": "Luma verse, 5 lines, separate lines, particle ra. A vowel follows in 5 of 9 contexts with a successor, an exact proportion of 5/9."
+          },
+          "updated": {
+            "status": "partial",
+            "detail": "The first two short fragments belong to one line after collation. Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+            "verified_claim": "Luma verse, 4 lines, separate lines, particle ra. A vowel follows in 5 of 10 contexts with a successor, an exact proportion of 1/2."
+          }
+        },
+        {
+          "id": "xiaa5n32bwn3",
+          "certificate": 5,
+          "check": {
+            "status": "conditional",
+            "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+            "verified_claim": "Neri verse, 5 lines, linked lines, particle ra. A vowel follows in 5 of 9 contexts with a successor, an exact proportion of 5/9.",
+            "assumptions": {
+              "phrasing": "The singer runs across all written line breaks."
+            }
+          }
+        },
+        {
+          "id": "dzixvdx0hg0k",
+          "certificate": 6,
+          "check": {
+            "status": "partial",
+            "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+            "verified_claim": "Neri refrain, 4 lines, separate lines, particle ri. A vowel follows in 6 of 7 contexts with a successor, an exact proportion of 6/7."
+          }
+        },
+        {
+          "id": "l05ctfdxdmvz",
+          "certificate": 4,
+          "check": {
+            "status": "partial",
+            "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+            "verified_claim": "Luma verse, 5 lines, separate lines, particle ri. A vowel follows in 4 of 8 contexts with a successor, an exact proportion of 1/2."
+          }
+        }
+      ]
+    },
+    {
+      "id": "syr35l92yud9",
+      "domain": "mathematics",
+      "objective": "Enumerate reversible Reed and Willow stencils for the two mounting systems, checking the spacer requirements.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "mhufwnkblcgq",
+          "certificate": 112,
+          "check": {
+            "status": "partial",
+            "detail": "Grouped 112 labelled placements by their least images, testing the gap across the join too.",
+            "verified_claim": "Reed stencil, 3 punches in 12 slots, at least one blank per circular gap, all rotations with flips gives 7 distinct patterns."
+          }
+        },
+        {
+          "id": "wjdeu5ziaecj",
+          "certificate": 294,
+          "check": {
+            "status": "conditional",
+            "detail": "Grouped 294 labelled placements by their least images, testing the gap across the join too.",
+            "verified_claim": "Willow stencil, 4 punches in 14 slots, at least one blank per circular gap, even-slot rotations with flips gives 28 distinct patterns.",
+            "assumptions": {
+              "mount": "The drawing permits even-slot rotations with flips."
+            }
+          }
+        },
+        {
+          "id": "j21syhbrj4px",
+          "certificate": 105,
+          "check": {
+            "status": "partial",
+            "detail": "Grouped 105 labelled placements by their least images, testing the gap across the join too.",
+            "verified_claim": "Reed stencil, 4 punches in 12 slots, at least one blank per circular gap, even-slot rotations with flips gives 14 distinct patterns."
+          }
+        },
+        {
+          "id": "hq0webnltbha",
+          "certificate": 450,
+          "check": {
+            "status": "partial",
+            "detail": "Grouped 450 labelled placements by their least images, testing the gap across the join too.",
+            "verified_claim": "Willow stencil, 4 punches in 15 slots, at least one blank per circular gap, all rotations with flips gives 20 distinct patterns."
+          },
+          "updated": {
+            "status": "unresolved",
+            "detail": "The spacer drawing now requires two blank slots across every gap, including the join. Willow stencil, 4 punches in 15 slots, at least two blanks per circular gap, all rotations with flips. The proposed labelled count fails the cyclic spacing test, including the gap across the join."
+          }
+        }
+      ]
+    },
+    {
+      "id": "zsa8dxt6t7la",
+      "domain": "mathematics",
+      "objective": "Count punch designs in the Willow and Reed collection. Separate the even-step index from a freely turning holder.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "wt0wztgpj377",
+          "certificate": 105,
+          "check": {
+            "status": "partial",
+            "detail": "Grouped 105 labelled placements by their least images, testing the gap across the join too.",
+            "verified_claim": "Willow stencil, 4 punches in 12 slots, at least one blank per circular gap, all rotations with flips gives 8 distinct patterns."
+          }
+        },
+        {
+          "id": "uaoj7bjkqn6y",
+          "certificate": 294,
+          "check": {
+            "status": "partial",
+            "detail": "Grouped 294 labelled placements by their least images, testing the gap across the join too.",
+            "verified_claim": "Willow stencil, 4 punches in 14 slots, at least one blank per circular gap, even-slot rotations without flips gives 42 distinct patterns."
+          }
+        },
+        {
+          "id": "oh8xy3ky5j5w",
+          "certificate": 98,
+          "check": {
+            "status": "conditional",
+            "detail": "Grouped 98 labelled placements by their least images, testing the gap across the join too.",
+            "verified_claim": "Reed stencil, 3 punches in 14 slots, at least two blanks per circular gap, even-slot rotations without flips gives 14 distinct patterns.",
+            "assumptions": {
+              "mount": "The drawing permits even-slot rotations without flips."
+            }
+          }
+        },
+        {
+          "id": "i1o2w857nzt3",
+          "certificate": 140,
+          "check": {
+            "status": "partial",
+            "detail": "Grouped 140 labelled placements by their least images, testing the gap across the join too.",
+            "verified_claim": "Reed stencil, 4 punches in 16 slots, at least two blanks per circular gap, all rotations without flips gives 10 distinct patterns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "t4lq49qjvlj5",
+      "domain": "engineering",
+      "objective": "Size temporary racks at the Finch and Sable tile lines. In the receiving trials the delivery is unloaded before the cart collects.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "w3u70144fngr",
+          "certificate": 10,
+          "check": {
+            "status": "partial",
+            "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+            "verified_claim": "Finch morning, 6 cycles, delivery first, 4 tiles per bay. Starting empty, a peak of 10 tiles requires a minimum of 3 rack bays."
+          }
+        },
+        {
+          "id": "rxcsmfnzgdgp",
+          "certificate": 19,
+          "check": {
+            "status": "partial",
+            "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+            "verified_claim": "Finch morning, 8 cycles, delivery first, 4 tiles per bay. Starting empty, a peak of 19 tiles requires a minimum of 5 rack bays."
+          }
+        },
+        {
+          "id": "u1yjhwihki7g",
+          "certificate": 20,
+          "check": {
+            "status": "partial",
+            "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+            "verified_claim": "Finch evening, 6 cycles, delivery first, 4 tiles per bay. Starting empty, a peak of 20 tiles requires a minimum of 5 rack bays."
+          }
+        },
+        {
+          "id": "nnq4i6ppgx7c",
+          "certificate": 21,
+          "check": {
+            "status": "partial",
+            "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+            "verified_claim": "Sable morning, 6 cycles, delivery first, 5 tiles per bay. Starting empty, a peak of 21 tiles requires a minimum of 5 rack bays."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ua86afx9h2uv",
+      "domain": "geography",
+      "objective": "Measure the exposed area on the remaining Fen and Mere tidal plans with their own survey scales.",
+      "share": false,
+      "attempts": [
+        {
+          "id": "fzbzztympucq",
+          "certificate": 214,
+          "check": {
+            "status": "partial",
+            "detail": "Closed the 5-corner outline at 107 grid squares and subtracted 4 squares of pond before scaling.",
+            "verified_claim": "Mere east flat, neap tide at low water, measured grid of 20 m. Excluding the pond leaves 103/25 hectares exposed."
+          }
+        },
+        {
+          "id": "vlxvvak6v8wd",
+          "certificate": 158,
+          "check": {
+            "status": "partial",
+            "detail": "Closed the 5-corner outline at 79 grid squares and subtracted 6 squares of pond before scaling.",
+            "verified_claim": "Fen east flat, spring tide at high water, measured grid of 25 m. Excluding the pond leaves 73/16 hectares exposed."
+          }
+        },
+        {
+          "id": "j9i7cvpzqa8k",
+          "certificate": 173,
+          "check": {
+            "status": "conditional",
+            "detail": "Closed the 5-corner outline at 173/2 grid squares and subtracted 4 squares of pond before scaling.",
+            "verified_claim": "Fen east flat, neap tide at high water, inferred grid of 20 m. Excluding the pond leaves 33/10 hectares exposed.",
+            "assumptions": {
+              "scale": "The survey interval is 20 m on both axes."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dl4qodf6h77x",
+      "domain": "geography",
+      "objective": "Compare the eastern flats on the Fen and Mere surveys, checking grid calibration before deducting any pond area.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "nlplhefsldew",
+          "certificate": 261,
+          "check": {
+            "status": "conditional",
+            "detail": "Closed the 5-corner outline at 261/2 grid squares and subtracted 6 squares of pond before scaling.",
+            "verified_claim": "Fen east flat, spring tide at low water, inferred grid of 20 m. Excluding the pond leaves 249/50 hectares exposed.",
+            "assumptions": {
+              "scale": "The survey interval is 20 m on both axes."
+            }
+          },
+          "updated": {
+            "status": "partial",
+            "detail": "A measured scale bar replaces the inferred grid interval. Closed the 5-corner outline at 261/2 grid squares and subtracted 6 squares of pond before scaling.",
+            "verified_claim": "Fen east flat, spring tide at low water, measured grid of 25 m. Excluding the pond leaves 249/32 hectares exposed."
+          }
+        },
+        {
+          "id": "yuh6al5n0ly4",
+          "certificate": 240,
+          "check": {
+            "status": "partial",
+            "detail": "Closed the 6-corner outline at 120 grid squares and subtracted 6 squares of pond before scaling.",
+            "verified_claim": "Mere east flat, spring tide at low water, measured grid of 25 m. Excluding the pond leaves 57/8 hectares exposed."
+          }
+        },
+        {
+          "id": "xaeg6pd7kn16",
+          "certificate": 221,
+          "check": {
+            "status": "partial",
+            "detail": "Closed the 5-corner outline at 221/2 grid squares and subtracted 6 squares of pond before scaling.",
+            "verified_claim": "Fen east flat, neap tide at low water, measured grid of 20 m. Excluding the pond leaves 209/50 hectares exposed."
+          }
+        },
+        {
+          "id": "bt224wxeqap8",
+          "certificate": 134,
+          "check": {
+            "status": "conditional",
+            "detail": "Closed the 5-corner outline at 67 grid squares and subtracted 4 squares of pond before scaling.",
+            "verified_claim": "Mere east flat, spring tide at high water, inferred grid of 25 m. Excluding the pond leaves 63/16 hectares exposed.",
+            "assumptions": {
+              "scale": "The survey interval is 25 m on both axes."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "xmvxyyslk8vm",
+      "domain": "mathematics",
+      "objective": "How many distinct circular punch patterns do Reed and Willow stencils admit when the mount can turn freely? Account for the join.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "qa0cd5q8nko4",
+          "certificate": 56,
+          "check": {
+            "status": "unresolved",
+            "detail": "Reed stencil, 3 punches in 10 slots, at least one blank per circular gap, all rotations without flips. The proposed labelled count fails the cyclic spacing test, including the gap across the join."
+          }
+        },
+        {
+          "id": "xwb7vwjno29q",
+          "certificate": 105,
+          "check": {
+            "status": "conditional",
+            "detail": "Grouped 105 labelled placements by their least images, testing the gap across the join too.",
+            "verified_claim": "Reed stencil, 4 punches in 12 slots, at least one blank per circular gap, all rotations without flips gives 10 distinct patterns.",
+            "assumptions": {
+              "mount": "The drawing permits all rotations without flips."
+            }
+          }
+        },
+        {
+          "id": "mbx80pkuqizv",
+          "certificate": 40,
+          "check": {
+            "status": "partial",
+            "detail": "Grouped 40 labelled placements by their least images, testing the gap across the join too.",
+            "verified_claim": "Willow stencil, 3 punches in 12 slots, at least two blanks per circular gap, all rotations without flips gives 4 distinct patterns."
+          }
+        },
+        {
+          "id": "p1afp9bgxkea",
+          "certificate": 294,
+          "check": {
+            "status": "conditional",
+            "detail": "Grouped 294 labelled placements by their least images, testing the gap across the join too.",
+            "verified_claim": "Reed stencil, 4 punches in 14 slots, at least one blank per circular gap, all rotations without flips gives 22 distinct patterns.",
+            "assumptions": {
+              "mount": "The drawing permits all rotations without flips."
+            }
+          },
+          "updated": {
+            "status": "conditional",
+            "detail": "The amended mount sketch allows the stencil to be turned over. Grouped 294 labelled placements by their least images, testing the gap across the join too.",
+            "verified_claim": "Reed stencil, 4 punches in 14 slots, at least one blank per circular gap, all rotations with flips gives 16 distinct patterns.",
+            "assumptions": {
+              "mount": "The drawing permits all rotations with flips."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sd71t3i17aoh",
+      "domain": "engineering",
+      "objective": "Check peak tile storage on the late shifts at Finch and Sable, with the rack inserts fitted for each test.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "xn35mbgzeons",
+          "certificate": 18,
+          "check": {
+            "status": "unresolved",
+            "detail": "Finch night, 8 cycles, delivery first, 6 tiles per bay. The peak inventory disagrees with the unloading counts. Check stock just after every delivery, before any later collection."
+          }
+        },
+        {
+          "id": "o8et4xmhzz2h",
+          "certificate": 30,
+          "check": {
+            "status": "conditional",
+            "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+            "verified_claim": "Finch night, 8 cycles, collection first, 6 tiles per bay. Starting empty, a peak of 30 tiles requires a minimum of 5 rack bays.",
+            "assumptions": {
+              "timing": "Each cart leaves before the next delivery is unloaded in its cycle."
+            }
+          }
+        },
+        {
+          "id": "dxz9jgngoyxb",
+          "certificate": 30,
+          "check": {
+            "status": "partial",
+            "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+            "verified_claim": "Sable night, 8 cycles, delivery first, 6 tiles per bay. Starting empty, a peak of 30 tiles requires a minimum of 5 rack bays."
+          },
+          "updated": {
+            "status": "partial",
+            "detail": "The spacer insert reduces usable capacity per bay. Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+            "verified_claim": "Sable night, 8 cycles, delivery first, 4 tiles per bay. Starting empty, a peak of 30 tiles requires a minimum of 8 rack bays."
+          }
+        },
+        {
+          "id": "wy70q5acrd5v",
+          "certificate": 24,
+          "check": {
+            "status": "partial",
+            "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+            "verified_claim": "Sable evening, 6 cycles, delivery first, 5 tiles per bay. Starting empty, a peak of 24 tiles requires a minimum of 5 rack bays."
+          }
+        }
+      ]
+    },
+    {
+      "id": "amb7ba2oanzu",
+      "domain": "mathematics",
+      "objective": "Count the reversible tracings in the second Reed and Willow order, keeping each mounting specification separate.",
+      "share": false,
+      "attempts": [
+        {
+          "id": "rvmn8rlbi9yq",
+          "certificate": 140,
+          "check": {
+            "status": "partial",
+            "detail": "Grouped 140 labelled placements by their least images, testing the gap across the join too.",
+            "verified_claim": "Willow stencil, 4 punches in 16 slots, at least two blanks per circular gap, all rotations with flips gives 8 distinct patterns."
+          }
+        },
+        {
+          "id": "wa5wuqll0cbs",
+          "certificate": 196,
+          "check": {
+            "status": "conditional",
+            "detail": "Grouped 196 labelled placements by their least images, testing the gap across the join too.",
+            "verified_claim": "Reed stencil, 5 punches in 14 slots, at least one blank per circular gap, even-slot rotations with flips gives 20 distinct patterns.",
+            "assumptions": {
+              "mount": "The drawing permits even-slot rotations with flips."
+            }
+          }
+        },
+        {
+          "id": "eeow3ajxpmr2",
+          "certificate": 50,
+          "check": {
+            "status": "partial",
+            "detail": "Grouped 50 labelled placements by their least images, testing the gap across the join too.",
+            "verified_claim": "Willow stencil, 3 punches in 10 slots, at least one blank per circular gap, even-slot rotations with flips gives 8 distinct patterns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bzhv6p40ch2q",
+      "domain": "geography",
+      "objective": "Reconstruct exposed flat areas on the Fen and Mere charts from spring surveys. Distinguish the coast outline from the pond.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "d01frrhwc2ce",
+          "certificate": 264,
+          "check": {
+            "status": "partial",
+            "detail": "Closed the 6-corner outline at 132 grid squares and subtracted 6 squares of pond before scaling.",
+            "verified_claim": "Fen west flat, spring tide at low water, measured grid of 20 m. Excluding the pond leaves 126/25 hectares exposed."
+          }
+        },
+        {
+          "id": "fxesrc2368pp",
+          "certificate": 170,
+          "check": {
+            "status": "partial",
+            "detail": "Closed the 5-corner outline at 85 grid squares and subtracted 6 squares of pond before scaling.",
+            "verified_claim": "Fen west flat, spring tide at high water, measured grid of 20 m. Excluding the pond leaves 79/25 hectares exposed."
+          }
+        },
+        {
+          "id": "gmgtxcnddz6m",
+          "certificate": 277,
+          "check": {
+            "status": "conditional",
+            "detail": "Closed the 6-corner outline at 277/2 grid squares and subtracted 9 squares of pond before scaling.",
+            "verified_claim": "Mere west flat, spring tide at low water, inferred grid of 25 m. Excluding the pond leaves 259/32 hectares exposed.",
+            "assumptions": {
+              "scale": "The survey interval is 25 m on both axes."
+            }
+          }
+        },
+        {
+          "id": "pryqyn99rhwo",
+          "certificate": 167,
+          "check": {
+            "status": "partial",
+            "detail": "Closed the 5-corner outline at 167/2 grid squares and subtracted 4 squares of pond before scaling.",
+            "verified_claim": "Mere west flat, spring tide at high water, measured grid of 25 m. Excluding the pond leaves 159/32 hectares exposed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mqmigr6i0ocz",
+      "domain": "engineering",
+      "objective": "Check the tile rack count for the alternate cart schedule at Finch and Sable, starting each shift empty.",
+      "share": false,
+      "attempts": [
+        {
+          "id": "bob1ptaoyoj0",
+          "certificate": 30,
+          "check": {
+            "status": "conditional",
+            "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+            "verified_claim": "Sable night, 8 cycles, collection first, 4 tiles per bay. Starting empty, a peak of 30 tiles requires a minimum of 8 rack bays.",
+            "assumptions": {
+              "timing": "Each cart leaves before the next delivery is unloaded in its cycle."
+            }
+          }
+        },
+        {
+          "id": "ftxf6qgswymm",
+          "certificate": 21,
+          "check": {
+            "status": "partial",
+            "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+            "verified_claim": "Finch evening, 8 cycles, delivery first, 4 tiles per bay. Starting empty, a peak of 21 tiles requires a minimum of 6 rack bays."
+          }
+        },
+        {
+          "id": "g259y75esqqh",
+          "certificate": 15,
+          "check": {
+            "status": "conditional",
+            "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+            "verified_claim": "Sable morning, 8 cycles, collection first, 5 tiles per bay. Starting empty, a peak of 15 tiles requires a minimum of 3 rack bays.",
+            "assumptions": {
+              "timing": "Each cart leaves before the next delivery is unloaded in its cycle."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "gkgpiv0qa4tj",
+      "domain": "linguistics",
+      "objective": "Estimate the fraction of particle contexts followed by vowels in the later Luma and Neri transcriptions.",
+      "share": false,
+      "attempts": [
+        {
+          "id": "eayicg4mxzlv",
+          "certificate": 6,
+          "check": {
+            "status": "conditional",
+            "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+            "verified_claim": "Luma verse, 5 lines, linked lines, particle ra. A vowel follows in 6 of 8 contexts with a successor, an exact proportion of 3/4.",
+            "assumptions": {
+              "phrasing": "The singer runs across all written line breaks."
+            }
+          }
+        },
+        {
+          "id": "g7qxuq06jibv",
+          "certificate": 5,
+          "check": {
+            "status": "partial",
+            "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+            "verified_claim": "Neri verse, 5 lines, separate lines, particle ri. A vowel follows in 5 of 8 contexts with a successor, an exact proportion of 5/8."
+          }
+        },
+        {
+          "id": "tyd3e7un8glq",
+          "certificate": 4,
+          "check": {
+            "status": "conditional",
+            "detail": "Counted only the immediate following word in the phrase. Initial a, e, i, o and u count equally.",
+            "verified_claim": "Neri refrain, 4 lines, linked lines, particle ri. A vowel follows in 4 of 7 contexts with a successor, an exact proportion of 4/7.",
+            "assumptions": {
+              "phrasing": "The singer runs across all written line breaks."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "llqcpthrwy0e",
+      "domain": "physics",
+      "objective": "Measure ripple transit speeds on the Cove and Spit flumes at shallow settings, keeping crest and envelope timings apart.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "cnbwqerhftr0",
+          "certificate": 319,
+          "check": {
+            "status": "conditional",
+            "detail": "Total path 120 cm over 319 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+            "verified_claim": "Cove flume, 20 mm depth, 30 cm reach, 4 direct crest transits at 120 frames/s. The pooled travel speed is 14400/319 cm/s.",
+            "assumptions": {
+              "phase": "The marked crest keeps its identity between timing marks."
+            }
+          }
+        },
+        {
+          "id": "uh20zwt4kh1y",
+          "certificate": 331,
+          "check": {
+            "status": "partial",
+            "detail": "Total path 120 cm over 331 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+            "verified_claim": "Spit flume, 20 mm depth, 300 mm reach, 4 direct envelope transits at 120 frames/s. The pooled travel speed is 14400/331 cm/s."
+          }
+        },
+        {
+          "id": "n2ijdpxvch8h",
+          "certificate": 351,
+          "check": {
+            "status": "partial",
+            "detail": "Total path 120 cm over 351 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+            "verified_claim": "Cove flume, 20 mm depth, 30 cm reach, 4 direct envelope transits at 120 frames/s. The pooled travel speed is 1600/39 cm/s."
+          }
+        },
+        {
+          "id": "eq1j59f0hj1c",
+          "certificate": 240,
+          "check": {
+            "status": "conditional",
+            "detail": "Total path 120 cm over 240 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+            "verified_claim": "Cove flume, 25 mm depth, 40 cm reach, 3 direct crest transits at 100 frames/s. The pooled travel speed is 50 cm/s.",
+            "assumptions": {
+              "phase": "The marked crest keeps its identity between timing marks."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pnfsavifofnr",
+      "domain": "physics",
+      "objective": "Recover travel speeds for the Cove and Spit runs with a return echo or a direct crossing. Pool only within each film.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "wzd0q9bhvfm3",
+          "certificate": 521,
+          "check": {
+            "status": "conditional",
+            "detail": "Total path 180 cm over 521 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+            "verified_claim": "Cove flume, 20 mm depth, 30 cm reach, 3 echo envelope transits at 120 frames/s. The pooled travel speed is 21600/521 cm/s.",
+            "assumptions": {
+              "reflection": "One return path covers twice the reach with no end delay."
+            }
+          }
+        },
+        {
+          "id": "vko1uhk442b5",
+          "certificate": 499,
+          "check": {
+            "status": "conditional",
+            "detail": "Total path 180 cm over 499 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+            "verified_claim": "Spit flume, 20 mm depth, 300 mm reach, 3 echo envelope transits at 120 frames/s. The pooled travel speed is 21600/499 cm/s.",
+            "assumptions": {
+              "reflection": "One return path covers twice the reach with no end delay."
+            }
+          }
+        },
+        {
+          "id": "msd3tniu61nw",
+          "certificate": 511,
+          "check": {
+            "status": "conditional",
+            "detail": "Total path 240 cm over 511 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+            "verified_claim": "Cove flume, 25 mm depth, 400 mm reach, 3 echo envelope transits at 100 frames/s. The pooled travel speed is 24000/511 cm/s.",
+            "assumptions": {
+              "reflection": "One return path covers twice the reach with no end delay."
+            }
+          },
+          "updated": {
+            "status": "unresolved",
+            "detail": "The third echo was picked on a later frame when the film was rescored. Cove flume, 25 mm depth, 400 mm reach, 3 echo envelope transits at 100 frames/s. Submitted elapsed frames disagree with the sum of stop minus start. An endpoint frame adds no extra interval."
+          }
+        },
+        {
+          "id": "avx9dcko27me",
+          "certificate": 266,
+          "check": {
+            "status": "partial",
+            "detail": "Total path 120 cm over 266 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+            "verified_claim": "Spit flume, 25 mm depth, 40 cm reach, 3 direct envelope transits at 100 frames/s. The pooled travel speed is 6000/133 cm/s."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ih7nwv5fq0ft",
+      "domain": "engineering",
+      "objective": "Work out how many rack bays Finch and Sable need on shifts with a collection before unloading. Allow for missed cart capacity.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "eqetsbc9m9z3",
+          "certificate": 20,
+          "check": {
+            "status": "conditional",
+            "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+            "verified_claim": "Sable morning, 6 cycles, collection first, 5 tiles per bay. Starting empty, a peak of 20 tiles requires a minimum of 4 rack bays.",
+            "assumptions": {
+              "timing": "Each cart leaves before the next delivery is unloaded in its cycle."
+            }
+          }
+        },
+        {
+          "id": "f9b7u2s3c7uy",
+          "certificate": 20,
+          "check": {
+            "status": "conditional",
+            "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+            "verified_claim": "Finch morning, 6 cycles, collection first, 4 tiles per bay. Starting empty, a peak of 20 tiles requires a minimum of 5 rack bays.",
+            "assumptions": {
+              "timing": "Each cart leaves before the next delivery is unloaded in its cycle."
+            }
+          },
+          "updated": {
+            "status": "unresolved",
+            "detail": "The fourth delivery was undercounted in the cart log. Finch morning, 6 cycles, collection first, 4 tiles per bay. The peak inventory disagrees with the unloading counts. Check stock just after every delivery, before any later collection."
+          }
+        },
+        {
+          "id": "sfvp8dt1nk87",
+          "certificate": 15,
+          "check": {
+            "status": "conditional",
+            "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+            "verified_claim": "Finch evening, 6 cycles, collection first, 4 tiles per bay. Starting empty, a peak of 15 tiles requires a minimum of 4 rack bays.",
+            "assumptions": {
+              "timing": "Each cart leaves before the next delivery is unloaded in its cycle."
+            }
+          }
+        },
+        {
+          "id": "uzmaqaoqf8f3",
+          "certificate": 20,
+          "check": {
+            "status": "conditional",
+            "detail": "Tracked the queue immediately after unloading in each cycle. Unused cart space expires.",
+            "verified_claim": "Sable evening, 6 cycles, collection first, 5 tiles per bay. Starting empty, a peak of 20 tiles requires a minimum of 4 rack bays.",
+            "assumptions": {
+              "timing": "Each cart leaves before the next delivery is unloaded in its cycle."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h5dochxkoxp6",
+      "domain": "physics",
+      "objective": "Reduce the Cove and Spit ripple films from the second bench, using the timing marks for each reach.",
+      "share": false,
+      "attempts": [
+        {
+          "id": "mfguyucihemm",
+          "certificate": 449,
+          "check": {
+            "status": "partial",
+            "detail": "Total path 200 cm over 449 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+            "verified_claim": "Cove flume, 30 mm depth, 40 cm reach, 5 direct envelope transits at 120 frames/s. The pooled travel speed is 24000/449 cm/s."
+          }
+        },
+        {
+          "id": "jdjun1zj9csp",
+          "certificate": 512,
+          "check": {
+            "status": "conditional",
+            "detail": "Total path 240 cm over 512 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+            "verified_claim": "Spit flume, 25 mm depth, 40 cm reach, 3 echo envelope transits at 100 frames/s. The pooled travel speed is 375/8 cm/s.",
+            "assumptions": {
+              "reflection": "One return path covers twice the reach with no end delay."
+            }
+          }
+        },
+        {
+          "id": "x6bwh0a33vc5",
+          "certificate": 503,
+          "check": {
+            "status": "conditional",
+            "detail": "Total path 240 cm over 503 elapsed frame intervals. Timing uses stop minus start for each pass through the timing setup.",
+            "verified_claim": "Spit flume, 30 mm depth, 40 cm reach, 3 echo crest transits at 120 frames/s. The pooled travel speed is 28800/503 cm/s.",
+            "assumptions": {
+              "phase": "The marked crest keeps its identity between timing marks.",
+              "reflection": "One return path covers twice the reach with no end delay."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "e9h9g5ny9xps",
+      "domain": "geography",
+      "objective": "Measure Fen and Mere at neap tides. Keep high water and low water separate on the gridded plans.",
+      "share": true,
+      "attempts": [
+        {
+          "id": "qxdyz9q19zwj",
+          "certificate": 222,
+          "check": {
+            "status": "partial",
+            "detail": "Closed the 5-corner outline at 111 grid squares and subtracted 6 squares of pond before scaling.",
+            "verified_claim": "Fen west flat, neap tide at low water, measured grid of 20 m. Excluding the pond leaves 21/5 hectares exposed."
+          }
+        },
+        {
+          "id": "xjrirq4txiae",
+          "certificate": 202,
+          "check": {
+            "status": "unresolved",
+            "detail": "Mere west flat, neap tide at low water, measured grid of 25 m. The proposed doubled area disagrees with the signed edge sum for all 6 corners, before pond subtraction."
+          }
+        },
+        {
+          "id": "mlajhb8kapl1",
+          "certificate": 177,
+          "check": {
+            "status": "conditional",
+            "detail": "Closed the 5-corner outline at 177/2 grid squares and subtracted 6 squares of pond before scaling.",
+            "verified_claim": "Mere east flat, neap tide at high water, inferred grid of 20 m. Excluding the pond leaves 33/10 hectares exposed.",
+            "assumptions": {
+              "scale": "The survey interval is 20 m on both axes."
+            }
+          }
+        },
+        {
+          "id": "i75mnay2uozm",
+          "certificate": 193,
+          "check": {
+            "status": "conditional",
+            "detail": "Closed the 5-corner outline at 193/2 grid squares and subtracted 6 squares of pond before scaling.",
+            "verified_claim": "Fen west flat, neap tide at high water, inferred grid of 20 m. Excluding the pond leaves 181/50 hectares exposed.",
+            "assumptions": {
+              "scale": "The survey interval is 20 m on both axes."
+            }
+          },
+          "updated": {
+            "status": "unresolved",
+            "detail": "The north corner was plotted one grid interval too far inland. Fen west flat, neap tide at high water, inferred grid of 20 m. The proposed doubled area disagrees with the signed edge sum for all 5 corners, before pond subtraction."
+          }
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "aoa5zgc276ku",
+      "domain": "geography",
+      "objective": "What is the exposed area on the Fen west neap low-water plan, in hectares?",
+      "targets": [
+        "qxdyz9q19zwj"
+      ],
+      "justification": "Use the Fen west low-water figure for the neap survey with a measured twenty-metre grid."
+    },
+    {
+      "id": "jba50cf8dbnn",
+      "domain": "engineering",
+      "objective": "What peak and minimum bay count did we get for Finch mornings with the cart collecting first over eight cycles?",
+      "targets": [],
+      "justification": "The long morning log unloads first. The morning collection-first log is shorter and its peak was withdrawn."
+    },
+    {
+      "id": "ge18830o0ln2",
+      "domain": "geography",
+      "objective": "What net area did the measured spring high-water plan show on the east flat at Fen?",
+      "targets": [],
+      "justification": "The relevant Fen east high-water plan is private. The current measured spring low-water plan covers a different shoreline."
+    },
+    {
+      "id": "qfrsedyofg2s",
+      "domain": "engineering",
+      "objective": "How many bays did Finch need for the evening trial if the cart cleared out before each delivery?",
+      "targets": [
+        "sfvp8dt1nk87"
+      ],
+      "justification": "The evening Finch shift with collection first has the clearance assumption. Use its own six-cycle peak."
+    },
+    {
+      "id": "n96efu3n04sw",
+      "domain": "linguistics",
+      "objective": "How often does a vowel follow ra across the linked lines of the Luma verse?",
+      "targets": [],
+      "justification": "The linked Luma verse transcription for ra is private. The current public ra verse uses separate phrases."
+    },
+    {
+      "id": "lz4511h82u6z",
+      "domain": "mathematics",
+      "objective": "For Willow with four punches and fourteen positions, how many classes did we get under all rotations with the face kept up?",
+      "targets": [],
+      "justification": "Both Willow holders of that size increment by two slots. A free-turn result at the same size belongs to another order."
+    },
+    {
+      "id": "wtom5u0xpzyg",
+      "domain": "geography",
+      "objective": "Where did our neap low-water calculation on the Mere west sheet fail?",
+      "targets": [
+        "xjrirq4txiae"
+      ],
+      "justification": "The doubled outline area failed the full-corner check before the pond was deducted. The spring sheet is independent."
+    },
+    {
+      "id": "gi8y00fec8mz",
+      "domain": "engineering",
+      "objective": "How many bays did the eight-cycle Sable evening shift need if the delivery was unloaded before the cart arrived?",
+      "targets": [],
+      "justification": "The Sable receiving log in the evening has six cycles. The eight-cycle receiving log belongs to the night shift."
+    },
+    {
+      "id": "sxrf5zzkm1bq",
+      "domain": "mathematics",
+      "objective": "Compare the number of patterns for three punches with two blanks required on the twelve-slot Willow and the fourteen-slot Reed.",
+      "targets": [
+        "oh8xy3ky5j5w",
+        "mbx80pkuqizv"
+      ],
+      "justification": "These are the two different mounts with the same punch count and minimum gap. Reed permits only even shifts."
+    },
+    {
+      "id": "gzmd2rk2tatm",
+      "domain": "physics",
+      "objective": "What direct envelope speed did we measure at 30 mm depth on Cove over the 400 mm reach?",
+      "targets": [],
+      "justification": "The deep Cove envelope series is private. Its shared counterpart tracks a crest."
+    },
+    {
+      "id": "vcab9tkeih4d",
+      "domain": "engineering",
+      "objective": "Rank the six-cycle collection-first trials at Sable morning, Sable evening and Finch evening by unused tile slots at peak in their smallest racks.",
+      "targets": [
+        "uzmaqaoqf8f3",
+        "eqetsbc9m9z3",
+        "sfvp8dt1nk87"
+      ],
+      "justification": "Each trial supplies a peak and bay size. Compute spare slots after rounding up separately and retain ties."
+    },
+    {
+      "id": "vp6uxyy5oals",
+      "domain": "engineering",
+      "objective": "How much room was left at the peak in the minimum rack on Sable evenings with deliveries first?",
+      "targets": [
+        "wy70q5acrd5v"
+      ],
+      "justification": "Subtract the peak inventory from the smallest feasible whole-bay capacity in the evening receiving trial."
+    },
+    {
+      "id": "se9kpqpk1xck",
+      "domain": "engineering",
+      "objective": "How many bays did the eight-cycle Sable night trial require with six-tile inserts fitted and deliveries first?",
+      "targets": [],
+      "justification": "The fitted inserts superseded the six-tile capacity at Sable. The six-tile Finch night result uses a different schedule."
+    },
+    {
+      "id": "qua3b5yqekzx",
+      "domain": "physics",
+      "objective": "What speed did the Spit envelope timings give in 20 mm of water?",
+      "note": "Use the four echoes over the 300 mm reach.",
+      "targets": [],
+      "justification": "The echo film has three transits. Four belong to the one-way film. No pooling across paths is warranted."
+    },
+    {
+      "id": "yfhhn41of7g2",
+      "domain": "linguistics",
+      "objective": "What was the problem with the vowel tally after ri within individual lines of the Luma refrain?",
+      "targets": [
+        "hcdd986yprdf"
+      ],
+      "justification": "The original vowel count failed the five-vowel test on same-line successors. The accepted ra tally addresses another particle."
+    },
+    {
+      "id": "oe9xb1yxvrv0",
+      "domain": "geography",
+      "objective": "What exposed area did we calculate for the west flat at Fen on the spring survey, after taking out the pond?",
+      "note": "I was working from the high-water sheet.",
+      "targets": [
+        "fxesrc2368pp"
+      ],
+      "justification": "The high-water survey of Fen west has its own polygon and pond correction."
+    },
+    {
+      "id": "qqrxe5mfoarp",
+      "domain": "geography",
+      "objective": "What fraction of the spring low-water area of Fen west is the exposed area there at high water?",
+      "targets": [
+        "d01frrhwc2ce",
+        "fxesrc2368pp"
+      ],
+      "justification": "Divide the west high-water net area by the corresponding west low-water area on the spring survey."
+    },
+    {
+      "id": "f22mto07gpcc",
+      "domain": "physics",
+      "objective": "For Spit at 20 mm depth, what direct crest speed follows from the corrected camera clock, in cm/s?",
+      "targets": [
+        "v64d50lgx50m"
+      ],
+      "justification": "The revised frame rate applies to the same four crest crossings. It changes the duration and hence the speed."
+    },
+    {
+      "id": "ex8xwwg7c2nv",
+      "domain": "engineering",
+      "objective": "How much rack space did the six-cycle Sable morning shift need?",
+      "note": "The delivery was unloaded before the cart collected.",
+      "targets": [
+        "nnq4i6ppgx7c"
+      ],
+      "justification": "Use the receiving trial where all incoming tiles occupy the rack before collection."
+    },
+    {
+      "id": "v0orlxiit41m",
+      "domain": "physics",
+      "objective": "What pooled speed did we get from five direct wave envelopes in the Spit flume with 30 mm of water?",
+      "targets": [
+        "xfqwu1mn81jw"
+      ],
+      "justification": "Use the deep Spit packet film with five direct crossings over 40 cm."
+    },
+    {
+      "id": "nijz4lby973q",
+      "domain": "linguistics",
+      "objective": "After collation, do vowels outnumber consonants immediately after ra in the Luma verse when each line is a phrase?",
+      "targets": [
+        "ke9fe6gtitkp"
+      ],
+      "justification": "Use the recomputed denominator after the fragments were joined. The numerator alone cannot decide a strict majority."
+    },
+    {
+      "id": "kuxonolmx75u",
+      "domain": "physics",
+      "objective": "Can you recover the pooled envelope speed for three Spit echoes at 25 mm depth?",
+      "targets": [],
+      "justification": "Only the private Spit return film has that depth. The shared Spit envelope film there is one-way."
+    },
+    {
+      "id": "vig2tetswria",
+      "domain": "linguistics",
+      "objective": "What is the difference in vowel rate between the linked and the separate-line Luma verse samples for ri?",
+      "targets": [
+        "vph4gc8w5h1x",
+        "l05ctfdxdmvz"
+      ],
+      "justification": "Compare the two transcriptions of the same section under their respective boundary treatments."
+    },
+    {
+      "id": "d7cjftakeikq",
+      "domain": "mathematics",
+      "objective": "How many reversible Willow patterns fit sixteen slots with four punches and at least two blanks per gap?",
+      "targets": [],
+      "justification": "The requested Willow order is private. The public sixteen-slot order is a face-up Reed ring."
+    },
+    {
+      "id": "ii1vlapn7bj7",
+      "domain": "mathematics",
+      "objective": "Rank the freely turning reversible stencils by variety, using Reed with three punches in twelve slots, Willow with four in twelve and Reed with four in fourteen.",
+      "targets": [
+        "mhufwnkblcgq",
+        "p1afp9bgxkea",
+        "wt0wztgpj377"
+      ],
+      "justification": "Each rank requires the distinct count for a different reversible order. Use the current Reed drawing for fourteen slots."
+    },
+    {
+      "id": "ogh4dkn7vo53",
+      "domain": "physics",
+      "objective": "Why did the three direct crest timings at Spit in 25 mm of water fail our check?",
+      "targets": [
+        "mm6ker3qpnit"
+      ],
+      "justification": "The elapsed-frame sum uses intervals. Counting both endpoint frames as intervals overstates the time."
+    },
+    {
+      "id": "srava6ppmvel",
+      "domain": "engineering",
+      "objective": "For the eight-cycle night trials, compare Finch with collections first and Sable with deliveries first. Do they tie in peak tiles and in bays with the inserts actually fitted?",
+      "targets": [
+        "o8et4xmhzz2h",
+        "dxz9jgngoyxb"
+      ],
+      "justification": "Use the two night peaks and the respective usable capacities. The Sable insert affects only the latter comparison."
+    },
+    {
+      "id": "ar1i7gngt9nr",
+      "domain": "mathematics",
+      "objective": "What count do we now have for four holes in the freely turning fourteen-slot Reed stencil under the revised mount drawing?",
+      "targets": [
+        "p1afp9bgxkea"
+      ],
+      "justification": "The amended drawing admits reflection. The earlier face-up partition no longer governs the mount."
+    },
+    {
+      "id": "p8u3cn7zybin",
+      "domain": "engineering",
+      "objective": "How many fewer bays, if any, did Finch need on the evening collection-first trial compared with the six-cycle delivery-first trial?",
+      "targets": [
+        "u1yjhwihki7g",
+        "sfvp8dt1nk87"
+      ],
+      "justification": "Compare the rounded rack requirements for the two different evening logs at Finch."
+    },
+    {
+      "id": "culq0cxfhd3n",
+      "domain": "engineering",
+      "objective": "What did the eight-cycle Finch night trial require in tiles and bays if the cart went first?",
+      "targets": [
+        "o8et4xmhzz2h"
+      ],
+      "justification": "The accepted night schedule assumes collection before each delivery and uses six tiles per bay."
+    },
+    {
+      "id": "xsuwkx4ofp09",
+      "domain": "physics",
+      "objective": "What speed did the Spit envelope timings give in 20 mm of water?",
+      "note": "The series with three echoes is the one I meant.",
+      "targets": [
+        "vko1uhk442b5"
+      ],
+      "justification": "The three echoes use a round trip. Their pooled speed assumes negligible reflection delay."
+    },
+    {
+      "id": "wub5elxglvhj",
+      "domain": "linguistics",
+      "objective": "How often did a vowel follow ra in the Luma refrain, counting only contexts with a following word?",
+      "note": "Take each written line as its own phrase.",
+      "targets": [
+        "dangu7ser74w"
+      ],
+      "justification": "Use the phrase-internal sample for ra in the Luma refrain. Line-final particles are excluded."
+    },
+    {
+      "id": "x0uxpujqp9pq",
+      "domain": "geography",
+      "objective": "At spring high water, rank Fen west and both Mere flats by exposed hectares, retaining any survey assumptions.",
+      "targets": [
+        "pryqyn99rhwo",
+        "fxesrc2368pp",
+        "bt224wxeqap8"
+      ],
+      "justification": "The three high-water outlines each have their own area. The eastern Mere plan uses an inferred interval."
+    },
+    {
+      "id": "ku9gori6gsw2",
+      "domain": "mathematics",
+      "objective": "What is the pattern count on the 14-slot Willow holder with two-slot steps and four punches?",
+      "note": "Both faces can be used.",
+      "targets": [
+        "wjdeu5ziaecj"
+      ],
+      "justification": "The reversible indexed Willow count relies on permission to flip about the index axis."
+    },
+    {
+      "id": "o2bwgt971dqp",
+      "domain": "geography",
+      "objective": "How many hectares were exposed at Mere at low water on the spring tide?",
+      "note": "I need the eastern flat.",
+      "targets": [
+        "yuh6al5n0ly4"
+      ],
+      "justification": "Use the eastern spring plan at low water with the measured scale."
+    },
+    {
+      "id": "soo8m0j1pt9d",
+      "domain": "engineering",
+      "objective": "What happened to the Finch morning peak estimate when we corrected the log for the shift with collections first?",
+      "targets": [
+        "f9b7u2s3c7uy"
+      ],
+      "justification": "The fourth incoming count changed. The old peak is unsupported, leaving a discrepancy in the unloading calculation."
+    },
+    {
+      "id": "br971fph7dej",
+      "domain": "geography",
+      "objective": "Did the west flat at Mere exceed five hectares at spring high water after the pond deduction? Use the exact area.",
+      "targets": [
+        "pryqyn99rhwo"
+      ],
+      "justification": "The west spring high-water plan has a measured scale. Compare its net fraction directly to five before rounding to tenths."
+    },
+    {
+      "id": "lzfr830x7kw7",
+      "domain": "geography",
+      "objective": "How many hectares separate the spring low-water and high-water estimates for Mere east, and which relies on an inferred scale?",
+      "targets": [
+        "bt224wxeqap8",
+        "yuh6al5n0ly4"
+      ],
+      "justification": "Subtract net hectares at high water from net hectares at low water on the eastern spring plans. Only one has a measured scale."
+    },
+    {
+      "id": "z6y8puggs01f",
+      "domain": "linguistics",
+      "objective": "Pool the within-line contexts for ra in the corrected Luma verse, the Neri verse and the Neri refrain. What fraction have vowel onsets?",
+      "targets": [
+        "ke9fe6gtitkp",
+        "phjll5ui785u",
+        "dfyl5laewn5f"
+      ],
+      "justification": "Sum hits and opportunities over the three distinct samples with the amended Luma lineation. Averaging percentages would weight them equally."
+    },
+    {
+      "id": "gz62oqsl5rnr",
+      "domain": "linguistics",
+      "objective": "How often did a vowel follow ri in the Luma refrain if the singer continued across every line break?",
+      "targets": [],
+      "justification": "The linked Luma refrain sample concerns ra. The failed ri calculation used separate lines."
+    },
+    {
+      "id": "y8a1ra0couhe",
+      "domain": "linguistics",
+      "objective": "For ri in the Neri refrain, did the within-line vowel rate clear 85%? Give the exact fraction.",
+      "targets": [
+        "dzixvdx0hg0k"
+      ],
+      "justification": "Compare the separate-line ri proportion with 17/20. The ra sample uses the same section but a different particle."
+    },
+    {
+      "id": "rdyd241kz7v7",
+      "domain": "mathematics",
+      "objective": "What count did we have for five punches on the reversible fourteen-slot Reed fixture with two-slot steps?",
+      "targets": [],
+      "justification": "Only the private indexed Reed order uses five punches. The free-turn four-punch design has a different symmetry group too."
+    },
+    {
+      "id": "hkpvgbfhwd0v",
+      "domain": "linguistics",
+      "objective": "For ri in the five-line Neri verse, what fraction of same-line successors begin with a vowel?",
+      "targets": [],
+      "justification": "The line-bounded Neri verse for ri is private. Its linked counterpart changes the boundary treatment."
+    },
+    {
+      "id": "t1dkr17mwiaf",
+      "domain": "physics",
+      "objective": "By how much does the direct envelope speed change between 25 and 30 mm of water on Spit?",
+      "targets": [
+        "xfqwu1mn81jw",
+        "avx9dcko27me"
+      ],
+      "justification": "Subtract the three-crossing shallower result from the five-crossing deeper result after normalizing units."
+    },
+    {
+      "id": "n8ok3pugignk",
+      "domain": "physics",
+      "objective": "What speed did the Spit envelope timings give in 20 mm of water?",
+      "note": "I need the four direct transits.",
+      "targets": [
+        "uh20zwt4kh1y"
+      ],
+      "justification": "The four one-way marks span the 300 mm reach once per transit."
+    },
+    {
+      "id": "h71jd8pmlbhb",
+      "domain": "engineering",
+      "objective": "At Sable in the evening, how do the two six-cycle cart schedules compare in both peak tiles and whole bays?",
+      "targets": [
+        "uzmaqaoqf8f3",
+        "wy70q5acrd5v"
+      ],
+      "justification": "Use both separately logged evening trials for the same line, retaining the departure assumption for collection first."
+    },
+    {
+      "id": "ofa39ae9x0t9",
+      "domain": "physics",
+      "objective": "Does the five-crossing crest speed on Cove at 30 mm depth exceed 57.4 cm/s? Use the exact result.",
+      "targets": [
+        "hhkde27kdxub"
+      ],
+      "justification": "Compare the exact pooled direct-crest ratio to 287/5. Rounding to one decimal place loses the strict difference."
+    },
+    {
+      "id": "o4cnq8i6n4nb",
+      "domain": "engineering",
+      "objective": "What peak and minimum bay count did we get for Finch mornings with the delivery unloaded first?",
+      "note": "The shift log ran for six cycles.",
+      "targets": [
+        "w3u70144fngr"
+      ],
+      "justification": "This is the six-cycle receiving trial. The longer trial uses the same bay size and sequencing."
+    },
+    {
+      "id": "fy18ywdrv9bu",
+      "domain": "engineering",
+      "objective": "How many bays does Sable need on the eight-cycle night shift if the cart leaves before unloading?",
+      "targets": [],
+      "justification": "The Sable night collection-first trial is private. A delivery-first result would describe another sequence."
+    },
+    {
+      "id": "bn9wbbmq6f39",
+      "domain": "mathematics",
+      "objective": "What went wrong with our fifteen-slot Willow calculation when the spacer drawing came back?",
+      "targets": [
+        "hq0webnltbha"
+      ],
+      "justification": "The changed minimum gap invalidated the submitted labelled count. Only the spacing diagnostic addresses the failure."
+    },
+    {
+      "id": "c4ud6t7ji8wa",
+      "domain": "linguistics",
+      "objective": "What assumption goes with the rate of vowel onsets after ri in the continuously sung Neri verse, and what is the fraction?",
+      "targets": [
+        "qc1j1sdn7j11"
+      ],
+      "justification": "Use the linked verse sample for ri, conditional on singing across all breaks."
+    },
+    {
+      "id": "e3ovkkg5xc96",
+      "domain": "physics",
+      "objective": "Put the direct crest, direct envelope and echo envelope speeds in order at 20 mm on Spit, using the clock we settled on.",
+      "targets": [
+        "vko1uhk442b5",
+        "v64d50lgx50m",
+        "uh20zwt4kh1y"
+      ],
+      "justification": "Use the updated crest rate and both distinct envelope paths. The return estimate assumes no delay at the wall."
+    },
+    {
+      "id": "j6sojet08318",
+      "domain": "engineering",
+      "objective": "What is the combined minimum for dedicated racks on the six-cycle Finch morning, Finch evening and Sable morning trials if deliveries come first?",
+      "targets": [
+        "u1yjhwihki7g",
+        "w3u70144fngr",
+        "nnq4i6ppgx7c"
+      ],
+      "justification": "Sum the three whole-bay minima independently. Dedicated storage cannot reuse another shift’s spare slots."
+    },
+    {
+      "id": "cdhad8qrzn12",
+      "domain": "linguistics",
+      "objective": "Why did our linked Neri refrain tally for ra stop checking out after the transcription correction?",
+      "targets": [
+        "en2x2ld7gb88"
+      ],
+      "justification": "A corrected line onset changes whether the preceding ra meets a vowel across the break. The earlier count fails."
+    },
+    {
+      "id": "wwegxsb5n0my",
+      "domain": "engineering",
+      "objective": "How much rack space did the six-cycle Sable morning shift need?",
+      "note": "The cart left before we started unloading.",
+      "targets": [
+        "eqetsbc9m9z3"
+      ],
+      "justification": "Use the collection-first shift under the stated timing premise. The delivery-first run can reach a different peak."
+    },
+    {
+      "id": "xz2tcop8fw32",
+      "domain": "mathematics",
+      "objective": "By how much does turning the stencil over reduce the count on the four-punch Willow index with fourteen slots and even steps?",
+      "targets": [
+        "uaoj7bjkqn6y",
+        "wjdeu5ziaecj"
+      ],
+      "justification": "Subtract the reversible count from the face-up count under the same rotation subgroup. The flip permission is provisional."
+    },
+    {
+      "id": "r1my5n01znq4",
+      "domain": "geography",
+      "objective": "How many hectares were exposed at Mere at low water on the spring tide?",
+      "note": "Use the western flat and keep the scale assumption explicit.",
+      "targets": [
+        "gmgtxcnddz6m"
+      ],
+      "justification": "The western estimate is conditional on the inferred survey interval. The eastern scale is measured."
+    },
+    {
+      "id": "h4bsbb646qls",
+      "domain": "mathematics",
+      "objective": "Which reversible twelve-slot stencil offers more four-hole patterns, indexed Reed or freely turning Willow, and by how many?",
+      "targets": [
+        "j21syhbrj4px",
+        "wt0wztgpj377"
+      ],
+      "justification": "Each allows a flip. Compare the even-shift Reed quotient with the full-rotation Willow quotient."
+    },
+    {
+      "id": "qc35qyoy9p8z",
+      "domain": "geography",
+      "objective": "What exposed area did we calculate for the west flat at Fen on the spring survey, after taking out the pond?",
+      "note": "I was working from the low-water sheet.",
+      "targets": [
+        "d01frrhwc2ce"
+      ],
+      "justification": "Use the low-water spring outline at Fen west. Its high-water plan has a different shoreline."
+    },
+    {
+      "id": "o1g6mhvsct4q",
+      "domain": "geography",
+      "objective": "What spring low-water area can we report for Fen east on a plan with an inferred 20 m grid?",
+      "targets": [],
+      "justification": "The measured scale replaces that inference. Fen east still has a twenty-metre low-water grid on the neap survey."
+    },
+    {
+      "id": "mwh5b719kno0",
+      "domain": "physics",
+      "objective": "What pooled speed did we measure on direct crossings at 20 mm depth in the Cove flume?",
+      "note": "I was following a single crest over the 30 cm reach.",
+      "targets": [
+        "cnbwqerhftr0"
+      ],
+      "justification": "This is the four-crossing Cove phase measurement, conditional on tracking the same crest."
+    },
+    {
+      "id": "bk1uh2rnu7t0",
+      "domain": "linguistics",
+      "objective": "Compare the within-line vowel proportions after ra in the Luma and Neri refrains. What is the absolute difference?",
+      "targets": [
+        "dangu7ser74w",
+        "dfyl5laewn5f"
+      ],
+      "justification": "Use both refrain transcriptions with breaks enforced and the same particle."
+    },
+    {
+      "id": "ykub9kvntipo",
+      "domain": "physics",
+      "objective": "Do the direct Cove crest speeds rise strictly with depth from 20 through 25 to 30 mm? Give all three values.",
+      "targets": [
+        "hhkde27kdxub",
+        "cnbwqerhftr0",
+        "eq1j59f0hj1c"
+      ],
+      "justification": "Each film has its own reach, sampling rate and transit count. Compare the three normalized crest speeds."
+    },
+    {
+      "id": "gegr0gcbpbut",
+      "domain": "physics",
+      "objective": "Which speed and tracking assumption did we put beside the three direct Cove crest crossings over 40 cm?",
+      "targets": [
+        "eq1j59f0hj1c"
+      ],
+      "justification": "The three crossings at 25 mm depth are distinct from the five deeper ones. Crest identity is assumed."
+    },
+    {
+      "id": "z1nnefgugcwh",
+      "domain": "linguistics",
+      "objective": "For the Luma verse with five separate lines, what within-line vowel proportion after ra can I report?",
+      "targets": [],
+      "justification": "Collation superseded the five-line partition for ra. The five separate lines for ri remain a different sample."
+    },
+    {
+      "id": "xepem7743zew",
+      "domain": "mathematics",
+      "objective": "How many three-hole patterns did we get for the twelve-slot Willow stencil requiring at least two empty spaces between successive holes?",
+      "targets": [
+        "mbx80pkuqizv"
+      ],
+      "justification": "This is the three-punch Willow calculation with a minimum gap of two and rotations only."
+    },
+    {
+      "id": "ivxng4i39ggb",
+      "domain": "mathematics",
+      "objective": "For the sixteen-slot Reed ring, how many rotation classes of four punches survive the two-blank minimum?",
+      "targets": [
+        "i1o2w857nzt3"
+      ],
+      "justification": "The large Reed ring keeps orientations distinct and imposes two blanks at every gap."
+    },
+    {
+      "id": "b6ixf3cgoxqo",
+      "domain": "linguistics",
+      "objective": "What vowel fraction follows ra in the five-line Neri verse sample?",
+      "note": "Count only within a written line.",
+      "targets": [
+        "phjll5ui785u"
+      ],
+      "justification": "The separate-line verse calculation ends the search for a successor at each line boundary."
+    },
+    {
+      "id": "u7fc5aeg36aq",
+      "domain": "geography",
+      "objective": "What is the spring low-water area of Fen east in square metres now that we have the scale bar?",
+      "targets": [
+        "nlplhefsldew"
+      ],
+      "justification": "Apply the measured scale for the amended Fen east sheet. Convert the net hectares by a factor of ten thousand."
+    },
+    {
+      "id": "iquwtwqi82sq",
+      "domain": "geography",
+      "objective": "What net area did the Mere west neap chart give at high water?",
+      "targets": [],
+      "justification": "The western high-water plan is from spring tide. The neap high-water plan belongs to the eastern flat."
+    },
+    {
+      "id": "fvs2qy828iky",
+      "domain": "geography",
+      "objective": "How many hectares are exposed at Mere east at neap low water on the measured grid?",
+      "targets": [],
+      "justification": "The low-water eastern neap plan is private. Shared eastern neap evidence covers high water only."
+    },
+    {
+      "id": "ttw5872l5hql",
+      "domain": "geography",
+      "objective": "How many hectares at spring high water on Mere east are supported by a measured 25 m interval?",
+      "targets": [],
+      "justification": "The east high-water interval is inferred. A measured interval on the eastern spring chart applies at low water."
+    },
+    {
+      "id": "nrl6gj15l5mt",
+      "domain": "geography",
+      "objective": "At Mere east on the neap high-water sheet, what net area did we infer and what scale does it rely on?",
+      "targets": [
+        "mlajhb8kapl1"
+      ],
+      "justification": "This high-water neap plan assumes equal twenty-metre intervals in both directions."
+    },
+    {
+      "id": "z2mh8gr4cw7w",
+      "domain": "mathematics",
+      "objective": "Can you recover the number of reversible Reed designs for three punches around a dozen slots?",
+      "targets": [
+        "mhufwnkblcgq"
+      ],
+      "justification": "The twelve-slot Reed case with three punches permits every rotation as well as a flip."
+    },
+    {
+      "id": "jm3dkdn9few3",
+      "domain": "physics",
+      "objective": "Why could we no longer use the Cove echo speed at 25 mm after rescoring the film?",
+      "targets": [
+        "msd3tniu61nw"
+      ],
+      "justification": "The third echo moved to a later frame and broke the submitted time sum. The finding is the timing discrepancy."
+    },
+    {
+      "id": "rl43qmj45h54",
+      "domain": "physics",
+      "objective": "What direct crest speed did we measure at Spit in 20 mm of water with the clock confirmed at 120 frames per second?",
+      "targets": [],
+      "justification": "That clock setting was superseded for the crest film. The direct envelope film still uses it."
+    },
+    {
+      "id": "ka1d0vbsqft2",
+      "domain": "geography",
+      "objective": "Add the exposed ground on the two Fen flats and the west Mere flat at spring low water. What is the total under the current scale readings?",
+      "targets": [
+        "d01frrhwc2ce",
+        "gmgtxcnddz6m",
+        "nlplhefsldew"
+      ],
+      "justification": "Use the measured scale for Fen east and carry the inference for Mere west. The plans describe three different flats."
+    },
+    {
+      "id": "y33kumljy27w",
+      "domain": "mathematics",
+      "objective": "How many distinct punch patterns go in the Reed index for four holes in twelve slots?",
+      "note": "We kept the face up and could turn by one slot at a time.",
+      "targets": [
+        "xwb7vwjno29q"
+      ],
+      "justification": "The freely turning, single-face Reed mount needs the unconfirmed rotation rule. The indexed version identifies different patterns."
+    },
+    {
+      "id": "erigigq4iyqj",
+      "domain": "physics",
+      "objective": "At 20 mm depth, how far apart were the direct envelope speeds in the two flumes in cm/s?",
+      "targets": [
+        "n2ijdpxvch8h",
+        "uh20zwt4kh1y"
+      ],
+      "justification": "Compare both four-transit packet speeds. The nominal 300 mm and 30 cm reaches agree in length."
+    },
+    {
+      "id": "h5ttl5whlvl7",
+      "domain": "linguistics",
+      "objective": "How many vowel onsets and eligible successors were there after ri across the linked Luma verse?",
+      "targets": [
+        "vph4gc8w5h1x"
+      ],
+      "justification": "Continuous delivery is required for the linked Luma verse. Both the tally and its denominator are scoped to ri."
+    },
+    {
+      "id": "qa48ln8s0eop",
+      "domain": "linguistics",
+      "objective": "How often did a vowel follow ra in the Luma refrain, counting only contexts with a following word?",
+      "note": "The singer ran straight through the line breaks.",
+      "targets": [
+        "j49r63qmbv3c"
+      ],
+      "justification": "Use the linked refrain transcription for ra. The relevant denominator depends on continuous singing."
+    },
+    {
+      "id": "l6p9bttun3pg",
+      "domain": "geography",
+      "objective": "Which Fen flat had more exposed ground at neap low water, and by how many square metres?",
+      "targets": [
+        "qxdyz9q19zwj",
+        "xaeg6pd7kn16"
+      ],
+      "justification": "Compare east and west after pond deductions. The two hectare readings agree when rounded to a tenth."
+    },
+    {
+      "id": "lhox3pi0wwug",
+      "domain": "engineering",
+      "objective": "What peak and minimum bay count did we get for Finch mornings with the delivery unloaded first?",
+      "note": "The shift log ran for eight cycles.",
+      "targets": [
+        "rxcsmfnzgdgp"
+      ],
+      "justification": "The longer morning log has its own deliveries and peak. It is a separate trial."
+    },
+    {
+      "id": "tvpvairqsxzp",
+      "domain": "linguistics",
+      "objective": "What fraction of same-line successors to ri start with a vowel in the four-line Luma verse?",
+      "targets": [],
+      "justification": "The four-line collation belongs to ra. The separate-line ri verse uses five lines."
+    },
+    {
+      "id": "kjrj9zgjj4wd",
+      "domain": "physics",
+      "objective": "What pooled speed did we measure on direct crossings at 20 mm depth in the Cove flume?",
+      "note": "I marked the wave envelope over the 30 cm reach.",
+      "targets": [
+        "n2ijdpxvch8h"
+      ],
+      "justification": "Use the one-way envelope film. The crest film covers the same reach and depth."
+    },
+    {
+      "id": "w6qdqd4nfug9",
+      "domain": "engineering",
+      "objective": "For the Sable night shift that takes deliveries first, what minimum number of bays fits the tiles with the spacer inserts installed?",
+      "targets": [
+        "dxz9jgngoyxb"
+      ],
+      "justification": "The peak is unchanged. Divide by the amended usable capacity and round up to whole bays."
+    },
+    {
+      "id": "rsby6yrqt3zs",
+      "domain": "linguistics",
+      "objective": "Which particle more often precedes a vowel in the linked Neri verse, ra or ri, and by what fraction?",
+      "targets": [
+        "xiaa5n32bwn3",
+        "qc1j1sdn7j11"
+      ],
+      "justification": "Compare the two separate linked samples by their proportions, since the numbers of eligible successors differ."
+    },
+    {
+      "id": "rnd49rdicg43",
+      "domain": "mathematics",
+      "objective": "Why did the first count for the ten-slot Reed ring with three punches fail?",
+      "targets": [
+        "qa0cd5q8nko4"
+      ],
+      "justification": "The spacing check includes the join. A linear placement tally can admit forbidden endpoint pairs."
+    },
+    {
+      "id": "ld5faq4bm8ii",
+      "domain": "linguistics",
+      "objective": "What vowel fraction follows ra in the five-line Neri verse sample?",
+      "note": "Allow the following word to fall on the next line throughout.",
+      "targets": [
+        "xiaa5n32bwn3"
+      ],
+      "justification": "The linked Neri verse for ra includes the following line’s first word when appropriate."
+    },
+    {
+      "id": "hcbgtovd4jax",
+      "domain": "geography",
+      "objective": "Why did we lose the high-water area for Fen west when the neap chart was redrawn?",
+      "targets": [
+        "i75mnay2uozm"
+      ],
+      "justification": "Moving the north corner changed the gross edge sum. The discrepancy precedes any deduction for the pond."
+    },
+    {
+      "id": "rbjlq60wwznf",
+      "domain": "mathematics",
+      "objective": "What is the pattern count on the 14-slot Willow holder with two-slot steps and four punches?",
+      "note": "Keep the stencil face up throughout.",
+      "targets": [
+        "uaoj7bjkqn6y"
+      ],
+      "justification": "The indexed Willow tally without mirrors applies. Admitting flips changes the equivalence classes."
+    },
+    {
+      "id": "weiq20q9oiyr",
+      "domain": "linguistics",
+      "objective": "Rank ri in the Neri refrain, ri in the Luma verse and ra in the Neri refrain by within-line vowel proportion.",
+      "targets": [
+        "dzixvdx0hg0k",
+        "dfyl5laewn5f",
+        "l05ctfdxdmvz"
+      ],
+      "justification": "All three use separate lines. Each section and particle pair has its own numerator and denominator."
+    },
+    {
+      "id": "dqt5bsvengc0",
+      "domain": "mathematics",
+      "objective": "I need a total for the three separate Reed orders with four punches and free rotation, in sizes 12, 14 and 16. What are their counts under the respective mount drawings?",
+      "targets": [
+        "xwb7vwjno29q",
+        "i1o2w857nzt3",
+        "p1afp9bgxkea"
+      ],
+      "justification": "Use the three free-turn sizes with each drawing’s own gap and face rules. The middle size uses the amended rule."
+    },
+    {
+      "id": "akqk5e6jwwlf",
+      "domain": "mathematics",
+      "objective": "How many distinct punch patterns go in the Reed index for four holes in twelve slots?",
+      "note": "Use the reversible mount that advances two slots at a time.",
+      "targets": [
+        "j21syhbrj4px"
+      ],
+      "justification": "The reversible Reed fixture uses even shifts. The freely turning Reed entry keeps the face up."
+    },
+    {
+      "id": "zsh6528uozn0",
+      "domain": "engineering",
+      "objective": "Why did our storage estimate fail for Finch nights with deliveries first?",
+      "targets": [
+        "xn35mbgzeons"
+      ],
+      "justification": "A peak checked immediately after unloading can exceed every end-of-cycle count. The claimed peak failed that test."
+    },
+    {
+      "id": "fe4ra4qjbqaw",
+      "domain": "physics",
+      "objective": "What speed did we assign to the envelope crossing the 40 cm Cove reach one way in 25 mm of water?",
+      "targets": [],
+      "justification": "The direct Cove film at this depth tracks a crest. The rescored envelope film is a return path and lacks current support."
+    },
+    {
+      "id": "prb1g8zso1bu",
+      "domain": "mathematics",
+      "objective": "How many distinct punch patterns go in the Reed index for four holes in twelve slots?",
+      "note": "The holder advances two slots at a time and keeps the face up.",
+      "targets": [],
+      "justification": "Even steps at this size and punch count come with a flip. The face-up count uses all shifts."
+    },
+    {
+      "id": "k26zx3a57xee",
+      "domain": "mathematics",
+      "objective": "How many reversible Willow patterns are there for three holes in twelve slots with a minimum of two blanks?",
+      "targets": [],
+      "justification": "The three-punch Willow result allows only rotations. The reversible twelve-slot Willow result uses four punches and a smaller gap."
+    },
+    {
+      "id": "l5qb1s7qqz8o",
+      "domain": "physics",
+      "objective": "Which flume had the higher pooled round-trip envelope speed at 20 mm, and by how much?",
+      "targets": [
+        "wzd0q9bhvfm3",
+        "vko1uhk442b5"
+      ],
+      "justification": "The two three-echo series use the same return-path premise. Direct timings would change the comparison."
+    },
+    {
+      "id": "i6hqi454bu7v",
+      "domain": "engineering",
+      "objective": "What peak and rack count did we see in the eight-cycle Finch evening trial with delivery first?",
+      "targets": [],
+      "justification": "Only a private trial spans eight cycles on that evening schedule. The public evening shift has six."
+    }
+  ]
+}

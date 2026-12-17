@@ -1,0 +1,9 @@
+--- test_joint.cpp
++++ chargefast.cpp
+@@ -6,5 +6,5 @@
+ #include "more/observed.hpp"
+ #include <map>
+-#include "more/sixbound.hpp"
++#include "more/quickjoint.hpp"
+ namespace local_checks {
+ using namespace ind;

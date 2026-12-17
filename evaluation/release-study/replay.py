@@ -31,7 +31,9 @@ def grade():
     verify(BASE / "precommit.json", anchors["protocol_and_input_commitment"])
     verify(BASE / "runtimes" / "candidate-freeze.json", anchors["candidate_manifest"])
     freeze = read(BASE / "runtimes" / "candidate-freeze.json")
-    verify(BASE / "runtimes" / "candidate-delta.zip", freeze["delta_sha256"])
+    archived = read(BASE.parent / "historical-runtimes.json")
+    if archived["sha256"]["release-study/runtimes/candidate-delta.zip"] != freeze["delta_sha256"]:
+        raise ValueError("Archived runtime reference differs from the frozen manifest")
     commitment = read(BASE / "precommit.json")
     for name, wanted in commitment["sha256"].items():
         verify(BASE / name, wanted)

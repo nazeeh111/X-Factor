@@ -1,0 +1,13 @@
+--- more/quickjoint.hpp
++++ more/toggle.hpp
+@@ -122,5 +122,10 @@
+ };
+ map<uint64_t,Level> cache;
++bool off=false;
+ void bound(int a,int b,int ban,int used,int* spend,int* save){
++    if(off){
++        for(int i=0;i<K;i++)spend[i]=save[i]=0;
++        return;
++    }
+     Sym& s=orient[a];
+     if(s.best<0)s.compute(a);

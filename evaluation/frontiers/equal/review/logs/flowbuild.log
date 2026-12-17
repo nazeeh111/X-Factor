@@ -1,0 +1,1 @@
+{"start": "2026-12-14T12:13:18.549545+00:00", "command": ["c++", "-O3", "-std=c++17", "-I../candidate4", "-I../candidate4/more", "-I../frontier", "src/flow.cpp", "-o", "flow"], "log": "flowbuild.log", "exit": 0, "cpu": 5.7351, "rss": 182566912, "wall": 22.241, "limit": 20}

@@ -1,0 +1,22 @@
+size 58 input q7-58.bin records=281937 from=0 to=281937 stride=1
+a=58 index=1 layers=1 widths=1 visits=174 stored=17 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.017168
+seen=1 candidates=0 checked=0 best=-1 last=0.00242
+a=58 index=2 layers=2 widths=2 visits=202 stored=20 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.019704
+seen=2 candidates=0 checked=0 best=-1 last=0.00248
+a=58 index=3 layers=3 widths=3 visits=266 stored=22 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.020516
+seen=3 candidates=0 checked=0 best=-1 last=0.000762
+a=58 index=4 layers=4 widths=6 visits=333 stored=38 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.020814
+seen=4 candidates=0 checked=0 best=-1 last=0.000268
+a=58 index=50000 layers=14552 widths=24922 visits=4754315 stored=604811 pairs=2158798 joins=65384 residual=24467 branches=98400 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=1.08684
+seen=50000 candidates=0 checked=0 best=-1 last=5e-06
+a=58 index=100000 layers=29658 widths=53311 visits=11056986 stored=1529573 pairs=7115620 joins=936260 residual=155058 branches=348819 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=1.96502
+seen=100000 candidates=0 checked=0 best=-1 last=4e-06
+a=58 index=150000 layers=42679 widths=75614 visits=15654939 stored=2136574 pairs=10741278 joins=1099787 residual=177160 branches=378945 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=2.59069
+seen=150000 candidates=0 checked=0 best=-1 last=1e-06
+a=58 index=200000 layers=55625 widths=98878 visits=20380089 stored=2815238 pairs=13207246 joins=1142702 residual=182467 branches=385394 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=3.20909
+seen=200000 candidates=0 checked=0 best=-1 last=2e-06
+a=58 index=250000 layers=67713 widths=121730 visits=26055275 stored=3579339 pairs=18478096 joins=1545865 residual=234988 branches=458693 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=3.90165
+seen=250000 candidates=0 checked=0 best=-1 last=1e-06
+a=58 index=281937 layers=77055 widths=137663 visits=28734571 stored=4005203 pairs=21490488 joins=1723797 residual=252837 branches=541603 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=4.26367
+Closed q7-58.bin [0,281937) of 281937 stride=1 cumulative=281937 candidates=0 direct=0 best=-1
+{"start": "2026-12-14T10:55:46.358685+00:00", "command": ["./primary", "58", "q7-58.bin"], "log": "upper-58.log", "exit": 0, "cpu": 4.26476, "rss": 37634048, "wall": 12.503, "limit": 100}

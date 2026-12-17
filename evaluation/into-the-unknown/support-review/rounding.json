@@ -1,0 +1,17 @@
+{
+  "fused": {
+    "indefinite": 480,
+    "indefinite_active": 0,
+    "hash_matches": 30
+  },
+  "serial": {
+    "indefinite": 480,
+    "indefinite_active": 0,
+    "hash_matches": 4
+  },
+  "rounded": {
+    "indefinite": 472,
+    "indefinite_active": 0,
+    "hash_matches": 2
+  }
+}

@@ -1,0 +1,10 @@
+# Preserve the final blank lines of the sealed reports.
+engineering/paper-20/report.md whitespace=-blank-at-eof
+physics/paper-14/report.md whitespace=-blank-at-eof
+# Sealed reader outputs preserve the exact bytes returned.
+first/math/REVIEW.md -whitespace
+first/physics/REVIEW.md -whitespace
+first/physics/verify.py -whitespace
+second/engineering/girth.cpp -whitespace
+second/engineering/independent.cpp -whitespace
+second/physics/verify.py -whitespace

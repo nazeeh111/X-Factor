@@ -1,0 +1,10 @@
+i=8000 e=49 cases=2 last=0.034536 nodes=4901 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.054793 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=8001 e=49 cases=2 last=0.002892 nodes=9690 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.05783 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=8002 e=49 cases=2 last=0.001232 nodes=10665 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.059163 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=8003 e=49 cases=2 last=0.000884 nodes=11811 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.060114 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=8249 e=49 cases=2 last=0.000898 nodes=724286 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.286343 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=8499 e=49 cases=2 last=0.000924 nodes=1683039 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.494034 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+i=8749 e=49 cases=2 last=0.000616 nodes=2484930 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.692586 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+Covered [8000,8864) of 8864 step=1 count=864
+nodes=2849206 leaves=0 passed=0 forests=0 evals=0 fixed=0 further111=0 further112=0 further113=0 first=-1 top=-1 cpu=0.783002 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+{"start": "2026-12-14T12:14:43.186443+00:00", "command": ["./flow", "bands/x49-0.bin", "8000", "8864", "1", "high-x49-0-flow-8000-8864"], "log": "high-x49-0-flow-8000-8864.log", "exit": 0, "cpu": 0.78575, "rss": 32047104, "wall": 3.109, "limit": 90}

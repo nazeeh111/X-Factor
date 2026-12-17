@@ -4,9 +4,535 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  replication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Reconstruct sealed inputs, regrade all 68 observations and replay reviewed solvers
+        run: |
+          python3 -B -S evaluation/replication/cases/seal.py --verify evaluation/replication/freeze.json
+          python3 -B -S evaluation/replication/cases/selftest.py
+          python3 -B -S evaluation/replication/replay.py --rows "$RUNNER_TEMP/v1-rows.json"
+          python3 -B -S evaluation/replication/tables.py "$RUNNER_TEMP/v1-rows.json" --check evaluation/replication/results.md
+          python3 -B -S evaluation/replication/replay.py --solvers
+      - name: Reconstruct the second comparison and rerun all 36 reviewed solvers
+        run: |
+          python3 -B -S evaluation/confirmation/cases/seal.py verify evaluation/confirmation/freeze.json
+          python3 -B -S evaluation/confirmation/cases/selftest.py
+          python3 -B -S evaluation/confirmation/review/run.py
+          python3 -B -S evaluation/confirmation/replay.py --rows "$RUNNER_TEMP/v2-rows.json"
+          python3 -B -S evaluation/replication/tables.py "$RUNNER_TEMP/v2-rows.json" --target record --check evaluation/confirmation/results.md
+          python3 -B -S evaluation/confirmation/replay.py --solvers
+      - name: Check the image archive, allocation controls and all 48 held-out panels
+        run: python3 -B -S evaluation/into-the-unknown/proposal/code/verify.py
+      - name: Prove allocation bounds on all 16320 source products using exact arithmetic
+        run: python3 -IBS evaluation/into-the-unknown/allocation-review/replay.py
+      - name: Verify minimum residual links, subset bounds and the live correction
+        run: |
+          S=evaluation/into-the-unknown/contacts
+          python3 -IBS "$S/check.py" --check
+          python3 -IBS "$S/subsets.py" > "$RUNNER_TEMP/subsets.json"
+          cmp "$S/subsets.json" "$RUNNER_TEMP/subsets.json"
+          python3 -IBS "$S/trace.py"
+          python3 -IBS "$S/timing.py"
+      - name: Recompute support, mass and rounded source products with the independent implementation
+        run: |
+          cd evaluation/into-the-unknown/support-review
+          for entry in check mass rounding; do
+            python3 -B -S "$entry.py" > "$RUNNER_TEMP/$entry.json"
+            cmp "$entry.json" "$RUNNER_TEMP/$entry.json"
+          done
+      - name: Check adaptive limits, the extra-axis equivalence and paper data
+        run: |
+          cd evaluation/into-the-unknown/proposal
+          sha256sum -c manuscript.sha256
+          python3 -IBS code/limits.py
+          python3 -IBS code/extra_axis.py
+          python3 -IBS code/illustrate.py "$RUNNER_TEMP/tables" --tables
+          for table in main scale training; do
+            cmp "figures/$table.tex" "$RUNNER_TEMP/tables/$table.tex"
+          done
+      - name: Test the publication-transfer desk on invented inputs
+        run: |
+          python3 -B -S evaluation/paper-transfer/controls.py
+          python3 -B -S evaluation/paper-transfer/status.py --test
+      - name: Rebuild all nine replication targets and independently challenge the grader
+        run: |
+          python3 -IBS -W error evaluation/paper-transfer/cases/selftest.py
+          python3 -IBS evaluation/paper-transfer/vetting.py
+      - name: Verify 44 blind reviews, replay 132 solver runs and rebuild transfer tables
+        run: |
+          S=evaluation/paper-transfer
+          python3 -IBS "$S/methods.py" --compute
+          python3 -IBS "$S/rerun.py"
+          python3 -IBS "$S/timing_controls.py"
+          python3 -IBS "$S/replay.py" --rows "$RUNNER_TEMP/paper-rows.json"
+          python3 -IBS "$S/tables.py" "$RUNNER_TEMP/paper-rows.json" --check "$S/results.md"
+          python3 -IBS "$S/replay.py" --measure "$RUNNER_TEMP/linux-replay.jsonl"
+          python3 -IBS "$S/tails.py"
+          python3 -IBS "$S/compare_platform.py" "$RUNNER_TEMP/linux-replay.jsonl" --reference "$S/ubuntu-24.04.json"
+          python3 -IBS "$S/verify_platforms.py"
+      - name: Recheck the one-step submission controls
+        run: |
+          python3 -B -S evaluation/record-cost/score.py
+          python3 -B -S evaluation/record-cost/score.py evaluation/record-cost/atomic.jsonl
+          python3 -B -S evaluation/record-cost/compare.py --output "$RUNNER_TEMP/record-cost.jsonl"
+          python3 -B -S evaluation/record-cost/score.py "$RUNNER_TEMP/record-cost.jsonl"
+      - name: Verify the robust measurement panels and test the independent scorer
+        run: |
+          python3 -B -S evaluation/policies/training.py --check
+          python3 -B -S evaluation/policies/review/controls.py
+          python3 -B -S evaluation/policies/review/adapter_control.py
+          python3 -B -S -m unittest discover -s evaluation/policies/review
+          python3 -B -S evaluation/policies/replay.py
+      - name: Challenge the rubric with independent derivations and numerical shortcuts
+        run: python3 -B -S evaluation/replication/review/run.py
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Verify 96 delivery logs and independently score all 768 decisions
+        run: |
+          A=evaluation/recall/application
+          python3 -IBS "$A/report.py"
+          python3 -IBS "$A/controls.py"
+          python3 -IBS "$A/review/instrument/check_scoring.py"
+          python3 -IBS "$A/review/instrument/check_delivery.py"
+          python3 -IBS "$A/review/instrument/retest/retest.py"
+          python3 -IBS "$A/review/scoring/independent.py" | cmp - "$A/review/scoring/independent.json"
+          python3 -IBS "$A/review/scoring/diagnostics.py" | cmp - "$A/review/scoring/diagnostics.json"
+      - name: Check 96 retrieval windows and reconstruct both independent assessments
+        run: |
+          C=evaluation/recall/interference
+          D="$RUNNER_TEMP/evidence-reader"
+          python3 -IBS "$C/instrument.py" "$D" create
+          python3 -IBS "$C/test_seal.py" "$D" "$C/measurements"
+          python3 -IBS "$C/test_scope.py" "$D"
+          python3 -IBS "$C/cases/controls.py"
+          python3 -IBS "$C/report.py"
+          python3 -IBS "$C/preflight.py"
+          python3 -IBS "$C/referee.py"
+      - name: Verify selection costs, correction schedules and incomplete-result controls
+        run: |
+          python3 -IBS evaluation/recall/selection-cost/report.py
+          (cd evaluation/granularity && sha256sum -c results.sha256)
+          python3 -IBS evaluation/granularity/report.py
+          python3 -IBS evaluation/granularity/adverse.py
+          python3 -IBS evaluation/granularity/guards.py
+          python3 -IBS evaluation/granularity/guards.py --outages
+          python3 -IBS evaluation/on-demand/report.py
+          python3 -IBS evaluation/on-demand/adverse.py
+          python3 -IBS evaluation/on-demand/traffic.py
+          python3 -IBS evaluation/repair-transfer/replay.py
+      - name: Regrade 32 investigations and verify both archived technical readings
+        run: |
+          B=evaluation/frontiers/followups
+          python3 -IBS "$B/replay.py"
+          python3 -IBS "$B/negative.py"
+          python3 -IBS "$B/audit.py" recorded
+          python3 -IBS "$B/review/controls.py" | cmp - "$B/review/controls.txt"
+      - name: Check the 64 open-problem observations and both independent readings per field
+        run: |
+          B="$PWD/evaluation/frontiers/limits"
+          python3 -IBS "$B/replay.py"
+          python3 -IBS "$B/negative.py"
+          (cd "$B/math" && python3 -IBS ../prior/math/compare.py)
+          python3 -IBS "$B/prior/physics/check.py"
+          python3 -IBS evaluation/skill-transfer/report.py
+          for field in physics engineering math; do
+            for role in first second; do
+              work="$(mktemp -d)"
+              python3 -IBS "$B/replay.py" --packet "$field" "$work/packet"
+              mkdir "$work/home" "$work/tmp"
+              (cd "$work" && env -i HOME="$work/home" TMPDIR="$work/tmp" PATH="$PATH" LC_ALL=C \
+                python3 -IBS "$B/results/$role/$field/verify.py" "$work/packet")
+            done
+          done
+      - name: Test post-trial graph reductions and exact thermal witnesses
+        run: |
+          python3 -IBS evaluation/frontiers/network48/replay.py
+          python3 -IBS evaluation/frontiers/network48/paths/check.py
+          D=evaluation/frontiers/thermal-limits
+          python3 -IBS "$D/check.py"
+          python3 -IBS "$D/referee/verify.py"
+          out="$(mktemp -d)"
+          ./research --record "$D/answer.json" --goal-file "$D/objective.txt" --config "$D/project.json" --run "$out/run"
+          ./research --export "$out/run" --attempt 1 --test-replay --out "$out/chain.zip"
+      - name: Regenerate the graph bound and challenge it with independent searches
+        run: |
+          D=evaluation/frontiers/network48
+          python3 -IBS "$D/audit/compare.py"
+          python3 -IBS "$D/audit/controls.py"
+          python3 -IBS "$D/independent/replay.py"
+          out="$(mktemp -d)"
+          ./research --record "$D/bound.json" --goal-file "$D/edge.txt" --config "$D/project-edge.json" --run "$out/run"
+          ./research --trace "$out/run" --claims | python3 -IBS -c '
+          import json, sys
+          row, = json.load(sys.stdin)["findings"]
+          assert row["status"] == "conditional" and len(row["assumptions"]) == 2
+          assert row["statement"] == json.load(open(sys.argv[1]))["claim"]' "$D/bound.json"
+          ./research --export "$out/run" --attempt 1 --test-replay --out "$out/order.zip"
+      - id: submissions
+        name: Check the input trees of the previous clean mathematical replay
+        env:
+          EVENT: ${{ github.event_name }}/${{ github.event.action }}
+        run: python3 -IBS evaluation/frontiers/validation/scope.py --math "$EVENT" >> "$GITHUB_OUTPUT"
+      - name: Recompute the reviewed mathematical submissions and both independent readings
+        if: steps.submissions.outputs.math != 'controls'
+        run: |
+          B=evaluation/frontiers/followups
+          python3 -IBS "$B/audit.py" solvers --task math --out "$RUNNER_TEMP/rebuilt-math"
+  recall:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+      - name: Check three independent catalogues and challenge the graders
+        run: |
+          S=evaluation/recall
+          python3 -B -S "$S/corpus/replay.py" test --sources .
+          python3 -B -S "$S/review/arithmetic.py"
+          python3 -B -S "$S/review/probes.py" --strict
+          python3 -IBS "$S/confirmation-review/verify.py"
+          python3 -B -S "$S/check_grades.py"
+          python3 -IBS "$S/transfer/grade.py"
+          python3 -IBS "$S/transfer/review/verify.py"
+      - name: Rebuild 12 research runs and compare all 105 questions
+        run: |
+          S=evaluation/recall
+          python3 -B -S "$S/compare.py" "$RUNNER_TEMP/scoped" --project
+          python3 -B -S "$S/report.py" --check "$RUNNER_TEMP/scoped"
+          python3 -B -S "$S/confirm.py" "$RUNNER_TEMP/native"
+          python3 -B -S "$S/native_scores.py" --check "$RUNNER_TEMP/native"
+          python3 -B -S evaluation/retest/recall.py
+          python3 -B -S evaluation/retest/outage.py
+          python3 -B -S "$S/ablate.py" --measure "$RUNNER_TEMP/ablate" --rounds 1 --check
+      - name: Replay all four readers on the independent 64 questions
+        run: |
+          S=evaluation/recall/transfer
+          python3 -IBS "$S/decisions.py" --check
+          python3 -IBS "$S/run.py" "$RUNNER_TEMP/recall-next"
+          python3 -IBS "$S/report.py" --repeat "$RUNNER_TEMP/recall-next" --check
+      - name: Test record selection on the earlier and later projects
+        run: |
+          S=evaluation/recall
+          python3 -IBS "$S/ranking/report.py" --check
+          python3 -BS "$S/compare.py" "$RUNNER_TEMP/recall-candidate" --project --checkout .
+          cmp "$RUNNER_TEMP/recall-candidate/project-candidate.json" "$S/ranking/measurements/project-candidate.json"
+          python3 -IBS "$S/ranking/trial.py" "$RUNNER_TEMP/revision"
+          python3 -IBS "$S/ranking/report.py" --check --repeat "$RUNNER_TEMP/revision"
+      - name: Verify the settings and comparison changes against all three earlier banks and the checkout
+        run: |
+          S=evaluation/recall/selection
+          (cd evaluation/recall && sha256sum -c continuation/pins.sha256)
+          python3 -IBS "$S/checks.py"
+          python3 -IBS "$S/trial.py" "$RUNNER_TEMP/selection" --check-live
+          python3 -IBS "$S/report.py" --check --repeat "$RUNNER_TEMP/selection"
+      - name: Rebuild 100 new memory cases, the reader bank and both independent keys
+        run: |
+          S=evaluation/recall/continuity
+          python3 -IBS "$S/review/audit.py" --exercise-author
+          python3 -IBS "$S/trial.py" "$RUNNER_TEMP/recall-four"
+          python3 -IBS "$S/report.py" --check --repeat "$RUNNER_TEMP/recall-four"
+      - name: Check 120 fresh questions against two sealed keys and remove the ID cue
+        run: |
+          S=evaluation/recall
+          (cd "$S/continuation" && sha256sum -c commitment.sha256 reader.sha256)
+          python3 -IBS "$S/continuation/review/audit.py"
+          python3 -IBS "$S/continuation/sensitivity.py" --check
+          python3 -IBS "$S/selection/trial.py" "$RUNNER_TEMP/recall-five" --fresh --check-live
+          python3 -IBS "$S/selection/report.py" --fresh --check --repeat "$RUNNER_TEMP/recall-five"
+          python3 -IBS "$S/continuation/separation.py"
+      - name: Resolve each local source and rebuild the 336 ranked views
+        run: |
+          S=evaluation/recall/browse
+          python3 -IBS "$S/fixture.py" "$RUNNER_TEMP/browse"
+          python3 -IBS "$S/exposure.py" --check --repeat "$RUNNER_TEMP/browse"
+  scheduling:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 255
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Check all frozen, timed and supplemental Ta32 proofs at both horizons
+        run: |
+          (cd evaluation/frontiers/ta32 && sha256sum -c SHA256SUMS)
+          python3 -IBS evaluation/frontiers/ta32/verify.py --prior --secondary
+      - name: Reconstruct the competing schedule checkers and test interruption recovery
+        run: |
+          python3 -IBS evaluation/frontiers/movement/costs.py
+          python3 -IBS evaluation/frontiers/movement/replay.py controls
+      - name: Test the inversion bound and the original schedule
+        run: python3 -IBS evaluation/frontiers/inversions/replay.py --sanitize
+      - name: Check the scheduling inputs against the three successful runs
+        id: checks
+        env:
+          EVENT: ${{ github.event_name }}/${{ github.event.action }}
+        run: python3 -IBS evaluation/frontiers/validation/scope.py --schedule "$EVENT" >> "$GITHUB_OUTPUT"
+      - name: Recompute the small tree, invalid witnesses and archived split counts
+        run: |
+          S=evaluation/frontiers/inversions
+          (cd "$S/splits" && sha256sum -c SHA256SUMS)
+          python3 -IBS "$S/profiles/replay.py" 26
+          python3 -IBS "$S/splits/replay.py" 28 --regenerate
+          python3 -IBS "$S/splits/extension/audit.py"
+      - name: Check all 2,136,013 nodes in the independent tree
+        if: steps.checks.outputs.scheduling != 'controls'
+        run: python3 -IBS evaluation/frontiers/inversions/splits/replay.py 36
+      - name: Independently check the 37-pair tree after all movement premises
+        run: python3 -IBS evaluation/frontiers/movement/exclusion.py --tree-only
+  eliahou:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    defaults:
+      run:
+        working-directory: evaluation/frontiers/eliahou
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: "1"
+      LEAN_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Check the proof bundle and the independent small cases
+        run: |
+          sha256sum -c inputs.sha256
+          python3 -IBS controls.py
+      - name: Compare two integer calculations and replay the independent challenges
+        run: python3 -IBS adjacent/replay.py
+      - name: Verify the depth subdivisions and exercise selective withdrawal
+        run: |
+          python3 -IBS ../depth/examples.py
+          python3 -IBS ../depth/replay.py
+          python3 -IBS ../depth/replay.py --review
+          python3 -IBS ../depth/path-check/check.py
+          python3 -IBS ../depth/ledger.py --exercise --through 4
+      - name: Check the official Lean release and install its binaries
+        run: |
+          release=lean-4.36.0-linux.tar.zst
+          digest=2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb
+          curl --fail --location --silent --show-error --retry 3 \
+            "https://github.com/leanprover/lean4/releases/download/v4.36.0/$release" -o "$RUNNER_TEMP/$release"
+          echo "$digest  $RUNNER_TEMP/$release" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/$release" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Fetch only the nine pinned dependency revisions
+        run: |
+          lean --version
+          python3 -IBS dependencies.py
+          lake env lean --version
+      - name: Prepare imported Mathlib modules with an optional cache
+        run: |
+          mapfile -t modules < <(awk '/^import Mathlib[.]/ {print $2}' Representatives.lean)
+          lake exe cache get "${modules[@]}" || echo "Optional cache unavailable. Building from source."
+          lake build "${modules[@]}"
+          sha256sum -c inputs.sha256
+      - name: Register the Lean theorems and reject the altered hypothesis
+        run: lake env python3 -IBS replay.py
+  cube-formal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Check the three bound statements and the altered table with Lean 4.19
+        run: |
+          release=lean-4.19.0-linux.tar.zst
+          digest=6fe3ce97a58f44e2b3567d455b994eacec5bfe9ae7774f2a573444480ba813fe
+          curl --fail --location --silent --show-error --retry 2 \
+            "https://github.com/leanprover/lean4/releases/download/v4.19.0/$release" -o "$RUNNER_TEMP/$release"
+          echo "$digest  $RUNNER_TEMP/$release" | sha256sum -c -
+          tar --zstd -xf "$RUNNER_TEMP/$release" -C "$RUNNER_TEMP"
+          python3 -IBS evaluation/frontiers/face-limits/replay.py --lean "$RUNNER_TEMP/lean-4.19.0-linux/bin/lean"
+  equal:
+    needs: cube-review
+    runs-on: ubuntu-24.04
+    timeout-minutes: 175
+    defaults:
+      run:
+        working-directory: evaluation/frontiers/equal/review
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Check all equal-layer intervals, altered records and attachment tests
+        run: |
+          python3 -BS replay.py --mode recorded
+          python3 -BS negative.py
+          python3 -BS costs.py
+          python3 -BS attachment.py
+      - name: Rebuild the equal-layer search and compare the counters and all labelled placements
+        if: needs.cube-review.outputs.equal != 'controls'
+        run: |
+          python3 -BS replay.py --mode full --work "$RUNNER_TEMP/equal"
+          python3 -BS replay.py --mode compare --work "$RUNNER_TEMP/equal"
+          python3 -BS trace.py --work "$RUNNER_TEMP/equal"
+  prefix:
+    needs: cube-review
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Reject incomplete 220-edge prefix searches and verify archived residuals
+        run: python3 -IBS evaluation/frontiers/prefix/replay.py
+      - name: Check boundary cases, published paths and exact lower-dimensional attachments
+        run: python3 -IBS evaluation/frontiers/prefix-check/replay.py
+      - name: Rebuild every input and audit the independent 111 plus 110 search
+        if: needs.cube-review.outputs.prefix != 'controls'
+        run: |
+          python3 -IBS evaluation/frontiers/prefix/replay.py --jobs 4 --fresh "$RUNNER_TEMP/prefix"
+          cat "$RUNNER_TEMP/prefix/reproduction.json" >> "$GITHUB_STEP_SUMMARY"
+  cube219:
+    needs: cube-review
+    if: needs.cube-review.outputs.cube219 != 'controls'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Check the six-face orbits and rebuild the full unequal-layer search
+        run: |
+          S=evaluation/frontiers/cube219
+          (cd "$S" && sha256sum -c SHA256SUMS)
+          python3 -IBS "$S/audit.py"
+          python3 -IBS "$S/roots.py"
+          python3 -IBS "$S/replay.py" all
+  cube220:
+    needs: cube-review
+    if: needs.cube-review.outputs.cube220 != 'controls'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Rebuild the 111-vertex catalogue and test the two equal layers
+        run: |
+          S=evaluation/frontiers/cube220
+          (cd "$S" && sha256sum -c SHA256SUMS)
+          python3 -IBS "$S/audit.py"
+          python3 -IBS "$S/replay.py" all
+  cube-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    outputs:
+      prefix: ${{ steps.scope.outputs.prefix }}
+      equal: ${{ steps.scope.outputs.equal }}
+      cube219: ${{ steps.scope.outputs.cube219 }}
+      cube220: ${{ steps.scope.outputs.cube220 }}
+      cube221: ${{ steps.scope.outputs.cube221 }}
+      cube223: ${{ steps.scope.outputs.cube223 }}
+      cube225: ${{ steps.scope.outputs.cube225 }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - id: scope
+        name: Check proof inputs against the recorded builds
+        env:
+          EVENT: ${{ github.event_name }}/${{ github.event.action }}
+        run: |
+          S=evaluation/frontiers/validation
+          python3 -IBS "$S/recheck.py"
+          python3 -IBS "$S/scope.py" "$EVENT" | tee -a "$GITHUB_OUTPUT"
+      - name: Test boundaries, archived coverage and independent controls
+        run: |
+          S=evaluation/frontiers
+          python3 -B -S "$S/cube225/controls.py"
+          (cd "$S/cube221" && sha256sum -c SHA256SUMS)
+          python3 -IBS "$S/cube221/audit.py"
+          python3 -IBS "$S/cube221/replay.py" controls
+          python3 -IBS "$S/cube221/review/replay.py" --mode recorded
+          python3 -IBS "$S/cube221/review/audit_tests.py"
+      - name: Check equal-layer coverage and controls on reused inputs
+        if: steps.scope.outputs.cube220 == 'controls'
+        run: |
+          S=evaluation/frontiers/cube220
+          (cd "$S" && sha256sum -c SHA256SUMS)
+          python3 -IBS "$S/audit.py"
+          python3 -IBS "$S/replay.py" controls
+      - name: Check unequal-layer coverage, six-face orbits and boundary examples
+        if: steps.scope.outputs.cube219 == 'controls'
+        run: |
+          S=evaluation/frontiers/cube219
+          (cd "$S" && sha256sum -c SHA256SUMS)
+          python3 -IBS "$S/audit.py"
+          python3 -IBS "$S/roots.py"
+          python3 -IBS "$S/replay.py" controls
+      - name: Check independent faces, screens and crossing labels
+        if: steps.scope.outputs.cube221 == 'controls'
+        run: python3 -IBS evaluation/frontiers/cube221/review/replay.py --mode controls
+      - name: Check both 113-vertex implementations on short controls
+        if: steps.scope.outputs.cube223 == 'controls'
+        run: python3 -IBS evaluation/frontiers/cube223/replay.py controls
+  cube221:
+    needs: cube-review
+    if: needs.cube-review.outputs.cube221 != 'controls'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        section: [balanced, large]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Rebuild the 112-vertex attachment exclusion
+        run: python3 -IBS evaluation/frontiers/cube221/replay.py ${{ matrix.section }}
+  cube221-independent:
+    needs: cube-review
+    if: needs.cube-review.outputs.cube221 != 'controls'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Rebuild both independent catalogues and check all 19 balanced intervals
+        run: |
+          S=evaluation/frontiers/cube221/review
+          python3 -IBS "$S/replay.py" --work "$RUNNER_TEMP/independent"
+          python3 -IBS "$S/compare.py" "$RUNNER_TEMP/independent"
+  cube223:
+    needs: cube-review
+    if: needs.cube-review.outputs.cube223 != 'controls'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    strategy:
+      fail-fast: false
+      matrix:
+        method: [first, second]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Check the 113-vertex exclusion and the 112-vertex counterexample
+        run: python3 -IBS evaluation/frontiers/cube223/replay.py ${{ matrix.method }}
+  cube225:
+    needs: cube-review
+    if: needs.cube-review.outputs.cube225 != 'controls'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Rebuild the 114-vertex exclusion and independent alternative
+        run: |
+          S=evaluation/frontiers/cube225
+          I=evaluation/frontiers/cube/review
+          c++ -std=c++17 -O3 "$S/verify.cpp" -o "$RUNNER_TEMP/verify"
+          "$RUNNER_TEMP/verify"
+          c++ -std=c++17 -O2 -fsanitize=undefined -fno-sanitize-recover=undefined -I "$I" "$S/review/differential.cpp" -o "$RUNNER_TEMP/differential"
+          "$RUNNER_TEMP/differential"
+          c++ -std=c++17 -O3 -I "$I" "$S/review/independent.cpp" -o "$RUNNER_TEMP/independent"
+          "$RUNNER_TEMP/independent"
+          c++ -std=c++17 -O3 -I "$I" "$S/review/profiles.cpp" -o "$RUNNER_TEMP/profiles"
+          "$RUNNER_TEMP/profiles"
+  discovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - name: Reconstruct all 52 long-investigation observations
+        run: python3 -B -S evaluation/frontiers/continuations/replay.py
+      - name: Verify the independent cut and its positive control
+        run: python3 -B -S evaluation/frontiers/continuations/audit.py C1
+      - name: Recheck the claimed full covers, reversal witnesses and disputed completion
+        run: python3 -B -S evaluation/frontiers/continuations/audit.py P1
+      - name: Challenge every engineering certificate at both horizons
+        run: python3 -B -S evaluation/frontiers/continuations/audit.py E1 --baseline
   paper:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -20,15 +546,65 @@ jobs:
           python3 -B -S -m unittest discover -s tests -p test_paper.py -v
       - name: Reproduce the scheduling paper and rebuild its complete archive
         run: python3 -B -S evaluation/release-field/paper/package.py --out "$RUNNER_TEMP/ta32-paper"
+  verification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+      - name: Test three fresh checkouts and restore the archive under a live request
+        run: |
+          python3 -IBS evaluation/mailbox/compare.py
+          python3 -IBS evaluation/mailbox/compare.py --timeout 5
+          python3 -IBS evaluation/installation/report.py
+          git branch install-check HEAD
+          python3 -IBS evaluation/installation/compare.py "$RUNNER_TEMP/installs.jsonl" --branch install-check --expand
+      - name: Test a clean project, a Git upgrade and both earlier installations
+        run: |
+          mkdir "$RUNNER_TEMP/previous" "$RUNNER_TEMP/older"
+          git archive 45fef7e96c6bfeaa657dfe7e4381d8e22ce9542a | tar -xC "$RUNNER_TEMP/previous"
+          git archive 2d34193d9d70540f62b7eb9ede65931778337a31 | tar -xC "$RUNNER_TEMP/older"
+          python3 -B -S evaluation/upgrade.py --git-upgrade --previous "$RUNNER_TEMP/previous" --older "$RUNNER_TEMP/older"
+      - name: Recompute the design comparison and challenge its original validator
+        run: python3 -IBS evaluation/policies/review/reproduce_policy.py
+      - name: Check both amended inputs, independent predictions and interrupted verifier recovery
+        run: |
+          python3 -IBS evaluation/repair/report.py
+          python3 -IBS evaluation/repair/frozen.py
+          python3 -IBS evaluation/repair/audit.py
+          python3 -IBS evaluation/repair/readback.py --check
+          python3 -IBS evaluation/repair/readback.py --native
+      - name: Check implication, cost and correction controls
+        run: |
+          python3 -B -S evaluation/discovery-and-transfer/discovery/credit.py
+          python3 -IBS evaluation/prior-credit/replay.py
+          python3 -IBS evaluation/prior-credit/conditions.py
+          python3 -B -S evaluation/decision-cost/trial.py
+          python3 -B -S evaluation/update-cost/compare.py --check
+          python3 -IBS evaluation/checkpoint-cost/compare.py
+          python3 -IBS evaluation/checkpoint-cost/compare.py --measure "$RUNNER_TEMP/checkpoint.jsonl"
+          python3 -B -S evaluation/lineage-cost/compare.py
+          python3 -IBS evaluation/lineage-cost/revised.py
+          python3 -IBS evaluation/lineage-cost/revised.py --measure "$RUNNER_TEMP/revised-times.jsonl" --rounds 1
+          python3 -B -S evaluation/lineage-cost/compare.py --rounds 1 --measure "$RUNNER_TEMP/lineage.jsonl"
+          python3 -B -S evaluation/retest/score.py
+          python3 -B -S evaluation/retest/compare.py --repeats 1 --output "$RUNNER_TEMP/correction.jsonl"
+          python3 -B -S evaluation/retest/score.py "$RUNNER_TEMP/correction.jsonl"
+      - name: Rebuild both cube searches, the thermal proof and both scheduling checks
+        run: python3 -B -S evaluation/frontiers/replay.py --full
+      - name: Verify the sharp heating cutoff and the independent local calculations
+        run: |
+          python3 -B -S evaluation/frontiers/power/verify.py --both
+          python3 -B -S evaluation/frontiers/power/review/check_contact.py
+          python3 -B -S evaluation/frontiers/power/review/hessian.py
+      - name: Recheck every archived discovery proof and both transfer stages
+        run: python3 -B -S evaluation/discovery-and-transfer/replay.py --timeout 900
   replay:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-      - name: Open the standalone study application in Chrome
-        run: python3 -B -S evaluation/learning-practice/browser_smoke.py
-      - name: Follow a checked finding into the automatic Study companion
-        run: node evaluation/learning-practice/companion_smoke.mjs
       - name: Test the research engine and checked first run
         run: |
           python3 -S -m unittest discover -s tests -q
@@ -40,7 +616,7 @@ jobs:
           python3 -B -S evaluation/golomb-rulers/replay.py
       - name: Recompute the matched study and rerun all six investigators' submissions
         run: python3 -B -S evaluation/release-study/replay.py --solvers
-      - name: Recheck changed signoff and evidence-grounded learning controls
+      - name: Recheck changed signoff and research controls
         run: |
           python3 -B -S evaluation/amended-investigation/replay.py --solvers
           python3 -B -S evaluation/new-field-trial/replay.py --native-controls
@@ -51,7 +627,6 @@ jobs:
           python3 -B -S evaluation/conditional-history/replay.py --candidate-only --rounds 12
           python3 -B -S evaluation/frontier-resource-trial/replay.py --native-smoke
           python3 -B -S evaluation/experiment-selection/run.py > "$RUNNER_TEMP/experiment-selection.json"
-          python3 -B -S evaluation/learning-practice/checked-prerequisites/replay.py
       - name: Check the interrupted field study and fresh native first use
         run: |
           python3 -B -S evaluation/release-field/replay.py
@@ -60,10 +635,9 @@ jobs:
         run: python3 -B -S evaluation/field-research/three-state-relaxation/replay.py --engine . --run "$RUNNER_TEMP/physics-scope"
       - name: Reproduce the field investigations
         run: python3 -B -S evaluation/field-research/replay.py
-      - name: Replay the frozen manuscript and learning practice evidence
+      - name: Replay the frozen manuscript and research evidence
         run: |
           python3 -B -S evaluation/manuscripts/replay.py
-          python3 -B -S evaluation/learning-practice/replay.py
           python3 -B -S evaluation/revisions/replay.py
           python3 -B -S evaluation/transfer/withdrawal.py --check
           python3 -B -S evaluation/labs100/replay.py

@@ -1,0 +1,17 @@
+{
+  "Q35": {
+    "answer": null,
+    "targets": [],
+    "premise": "The list requires a three-sheet path among the requested scans."
+  },
+  "Q47": {
+    "answer": "170",
+    "targets": ["R20", "R50", "R68"],
+    "premise": "Only tiles explicitly identified by a conditional ruling belong to a common pair of elevations within a study. Require a record to establish subgroup membership. Use the higher elevation across offsets in this subgroup."
+  },
+  "Q62": {
+    "answer": null,
+    "targets": [],
+    "premise": "Tungsten applies to the middle scan as well as the first, and each such scan has to name the preset explicitly."
+  }
+}

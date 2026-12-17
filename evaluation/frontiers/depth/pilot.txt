@@ -1,0 +1,32 @@
+c++ -std=c++17 -O3 -Wall -Wextra prove.cpp -o prove  2.20s user 0.53s system 5% cpu 53.901 total
+c++ -std=c++17 -O3 -Wall -Wextra verify.cpp -o verify  2.64s user 0.58s system 5% cpu 59.723 total
+q 1 nodes 1 depth 0 CPU 0.000312
+q 2 nodes 9 depth 3 CPU 0.000394
+q 3 nodes 17 depth 4 CPU 0.000616
+q 4 nodes 51 depth 9 CPU 0.001005
+q 5 nodes 115 depth 11 CPU 0.00203
+q 6 nodes 199 depth 17 CPU 0.004595
+q 7 nodes 405 depth 13 CPU 0.013844
+q 8 nodes 797 depth 23 CPU 0.033033
+q 9 nodes 1185 depth 24 CPU 0.068689
+q 10 nodes 1939 depth 22 CPU 0.15838
+q 11 nodes 2539 depth 27 CPU 0.288998
+q 12 nodes 3835 depth 34 CPU 0.586369
+q 13 nodes 5821 depth 35 CPU 1.13621
+q 14 nodes 8155 depth 38 CPU 2.02438
+./prove 1 14 100000  4.19s user 0.13s system 3% cpu 2:03.82 total
+Verified q 1 base 1 strict 0 sum 1 CPU 0.000316
+Verified q 2 base 1 strict 4 sum 5 CPU 0.000148
+Verified q 3 base 1 strict 8 sum 9 CPU 0.000141
+Verified q 4 base 1 strict 25 sum 26 CPU 0.000295
+Verified q 5 base 1 strict 57 sum 58 CPU 0.000717
+Verified q 6 base 1 strict 99 sum 100 CPU 0.001576
+Verified q 7 base 1 strict 202 sum 203 CPU 0.002851
+Verified q 8 base 1 strict 398 sum 399 CPU 0.006133
+Verified q 9 base 1 strict 592 sum 593 CPU 0.014733
+Verified q 10 base 1 strict 969 sum 970 CPU 0.030928
+Verified q 11 base 1 strict 1269 sum 1270 CPU 0.050573
+Verified q 12 base 1 strict 1917 sum 1918 CPU 0.0938
+Verified q 13 base 1 strict 2910 sum 2911 CPU 0.18756
+Verified q 14 base 1 strict 4077 sum 4078 CPU 0.330759
+./verify 1 14  0.70s user 0.03s system 3% cpu 19.812 total

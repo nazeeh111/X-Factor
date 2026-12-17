@@ -1,0 +1,1016 @@
+{
+  "runs": [
+    {
+      "id": "r24",
+      "objective": "Investigate Mica’s apparent brightness change in two Juniper telescope exposures. Separate sky background, exposure time and comparison star effects, and check the drift scan used for pointing.",
+      "attempts": [
+        {
+          "id": "v14",
+          "certificate": 740,
+          "check": {
+            "status": "partial",
+            "detail": "The aperture sums are 1360 and 2100 counts in exposure order.",
+            "verified_claim": "Mica’s raw aperture sum rises by 740 counts at Juniper."
+          }
+        },
+        {
+          "id": "f41",
+          "certificate": 16,
+          "check": {
+            "status": "conditional",
+            "detail": "The ratios of net target to comparison counts are 1200/2400 and 1740/3000. Divide the second ratio by the first.",
+            "verified_claim": "Under stable reference conditions, Mica brightens by 16% relative to the first Juniper exposure.",
+            "assumptions": {
+              "reference": "The comparison star has constant flux.",
+              "throughput": "Throughput changes by the same factor for both stars."
+            }
+          }
+        },
+        {
+          "id": "n53",
+          "certificate": 1440,
+          "check": {
+            "status": "unresolved",
+            "detail": "Juniper sky transfer failed on Mica’s longer exposure. The estimate assigns all 1440 annulus counts to a 12-pixel aperture although the annulus covers 48 pixels."
+          }
+        },
+        {
+          "id": "a29",
+          "certificate": 2,
+          "check": {
+            "status": "partial",
+            "detail": "Compare 2100 counts in 30 seconds with 1360 in 20 seconds, including sky.",
+            "verified_claim": "Mica’s raw aperture count rate at Juniper rises by 2 counts per second."
+          }
+        },
+        {
+          "id": "j08",
+          "certificate": -2,
+          "check": {
+            "status": "partial",
+            "detail": "Subtract the local sky using a quarter of each annulus sum. The surviving counts are 1200 in 20 seconds and 1740 in 30 seconds.",
+            "verified_claim": "Mica’s sky-subtracted count rate at Juniper falls by 2 counts per second."
+          }
+        },
+        {
+          "id": "u46",
+          "certificate": 3,
+          "check": {
+            "status": "partial",
+            "detail": "The separate drift scan puts the centroid in column 211 and the fiducial in column 208. Columns increase eastward.",
+            "verified_claim": "The Juniper drift scan places Mica’s centroid 3 pixels east of the fiducial."
+          },
+          "updated": {
+            "status": "unresolved",
+            "detail": "Juniper drift scan recheck failed for Mica. The corrected fiducial column is east of the centroid, reversing the signed offset."
+          }
+        },
+        {
+          "id": "l82",
+          "certificate": 8,
+          "check": {
+            "status": "partial",
+            "detail": "Subtract the earlier target-to-comparison ratio of 50% from the later ratio of 58%.",
+            "verified_claim": "At Juniper the ratio of Mica’s net counts to the comparison star’s increases by 8 percentage points."
+          }
+        },
+        {
+          "id": "c65",
+          "certificate": -20,
+          "check": {
+            "status": "partial",
+            "detail": "Net reference counts are 2400 in 20 seconds and 3000 in 30 seconds.",
+            "verified_claim": "The comparison star in Mica’s Juniper frames loses 20 counts per second after sky subtraction."
+          }
+        }
+      ]
+    },
+    {
+      "id": "r81",
+      "objective": "Measure the change in Mica’s brightness in the Quarry telescope repeat. How much does normalizing by the comparison star matter?",
+      "attempts": [
+        {
+          "id": "t57",
+          "certificate": -4,
+          "check": {
+            "status": "partial",
+            "detail": "After local sky subtraction the target has 2000 counts in 20 seconds and 1440 in 15 seconds.",
+            "verified_claim": "At Quarry, Mica’s sky-subtracted count rate falls by 4 counts per second."
+          }
+        },
+        {
+          "id": "e72",
+          "certificate": -10,
+          "check": {
+            "status": "conditional",
+            "detail": "Quarry net target-to-comparison ratios are 2000/2500 and 1440/2000. Use the first ratio as baseline.",
+            "verified_claim": "Under stable reference conditions, Mica dims by 10% relative to the first Quarry exposure.",
+            "assumptions": {
+              "reference": "The comparison star has constant flux.",
+              "throughput": "Throughput changes by the same factor for both stars."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r56",
+      "share": false,
+      "objective": "Establish the readout bias during the Elm telescope commissioning night on Mica.",
+      "attempts": [
+        {
+          "id": "s30",
+          "certificate": 108,
+          "check": {
+            "status": "partial",
+            "detail": "The three zero-exposure readings are 108, 106 and 110 counts.",
+            "verified_claim": "The Elm commissioning frames for Mica have a median readout bias of 108 counts."
+          }
+        }
+      ]
+    },
+    {
+      "id": "r07",
+      "objective": "Reconcile the Cinder Fen storm water budget with the pump log and outlet flume. Count all lateral exchange together, positive into the basin. Check the separate west spillway survey.",
+      "attempts": [
+        {
+          "id": "g23",
+          "certificate": 18,
+          "check": {
+            "status": "partial",
+            "detail": "A stage rise of 9 mm over a fixed area of 2000 square metres converts to a storage gain.",
+            "verified_claim": "Cinder Fen storm storage increases by 18 cubic metres."
+          }
+        },
+        {
+          "id": "b07",
+          "certificate": -4,
+          "check": {
+            "status": "conditional",
+            "detail": "Take storage change minus rainfall volume plus evaporation. The pump term is zero in this scenario.",
+            "verified_claim": "With the pump idle, Cinder Fen’s net lateral exchange during the storm is −4 cubic metres.",
+            "assumptions": {
+              "pump": "The pump was idle throughout the budget interval.",
+              "balance": "Only rain, evaporation and net lateral exchange change storage."
+            }
+          }
+        },
+        {
+          "id": "h33",
+          "certificate": 70,
+          "check": {
+            "status": "unresolved",
+            "detail": "Cinder Fen pump conversion failed. The submitted volume assigns 100 litres to each register tick. The meter scale is 10 litres per tick."
+          }
+        },
+        {
+          "id": "y64",
+          "certificate": 11,
+          "check": {
+            "status": "partial",
+            "detail": "In the independent spillway survey the waterline is at 914 mm and the west sill is at 903 mm above the survey datum.",
+            "verified_claim": "The Cinder Fen test waterline stands 11 mm above the west spillway sill."
+          },
+          "updated": {
+            "status": "unresolved",
+            "detail": "Cinder Fen spillway survey recheck failed. The amended west sill elevation puts the crest above the test waterline."
+          }
+        },
+        {
+          "id": "x52",
+          "certificate": -10,
+          "check": {
+            "status": "partial",
+            "detail": "Subtract rainfall alone from the measured storage change. The stage rise is 9 mm and rainfall is 14 mm over 2000 square metres.",
+            "verified_claim": "Cinder Fen’s storm storage change less rainfall is −10 cubic metres before any loss adjustments."
+          }
+        },
+        {
+          "id": "m94",
+          "certificate": 3,
+          "check": {
+            "status": "conditional",
+            "detail": "Subtract rainfall volume from storage change, then add 6 cubic metres of evaporation and 7 cubic metres of pumped export.",
+            "verified_claim": "With the logged pump export, Cinder Fen’s net lateral exchange during the storm is +3 cubic metres.",
+            "assumptions": {
+              "pump": "All 700 register ticks represent water exported during this storm.",
+              "balance": "Only rain, evaporation, pumped export and net lateral exchange change storage."
+            }
+          }
+        },
+        {
+          "id": "p20",
+          "certificate": 8,
+          "check": {
+            "status": "partial",
+            "detail": "The two recorded outlet pulses are 11 litres per second for 600 seconds and 2 litres per second for 700 seconds.",
+            "verified_claim": "The Cinder Fen outlet flume records 8 cubic metres of storm export in two pulses."
+          }
+        },
+        {
+          "id": "d75",
+          "certificate": 28,
+          "check": {
+            "status": "partial",
+            "detail": "Integrate 14 mm of storm rainfall over a fixed area of 2000 square metres.",
+            "verified_claim": "Storm rainfall contributes 28 cubic metres directly to Cinder Fen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "r39",
+      "objective": "Resolve the stage record and net lateral exchange at Birch Fen, the upstream basin in the paired storm survey. Use positive values for inward exchange.",
+      "attempts": [
+        {
+          "id": "k63",
+          "certificate": 27,
+          "check": {
+            "status": "partial",
+            "detail": "A 9 mm stage rise covers 3000 square metres of fixed basin area.",
+            "verified_claim": "Birch Fen storm storage increases by 27 cubic metres."
+          }
+        },
+        {
+          "id": "a71",
+          "certificate": -2,
+          "check": {
+            "status": "conditional",
+            "detail": "Use a 9 mm stage rise, 14 mm of rain and 3 mm of evaporation over 3000 square metres, plus 4 cubic metres of pump export.",
+            "verified_claim": "With the logged pump export, Birch Fen’s net lateral exchange during the storm is −2 cubic metres.",
+            "assumptions": {
+              "pump": "The full 4 cubic metres of pump export belong to this storm.",
+              "balance": "Only rain, evaporation, pumped export and net lateral exchange change storage."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r61",
+      "share": false,
+      "objective": "Quantify leakage in the east calibration tank at Cinder Fen during a covered bench trial.",
+      "attempts": [
+        {
+          "id": "z16",
+          "certificate": 4,
+          "check": {
+            "status": "partial",
+            "detail": "The covered calibration tank falls from 116 to 104 litres in three days.",
+            "verified_claim": "The east calibration tank at Cinder Fen loses an average of 4 litres per day during the covered trial."
+          }
+        }
+      ]
+    },
+    {
+      "id": "r53",
+      "objective": "On a five-site ring a walker starts at site 0 and the beacon is at site 2. How do first arrival, endpoint occupancy and repeat visits differ over six ticks of one step in either direction? Check the separate replay trace too.",
+      "attempts": [
+        {
+          "id": "d12",
+          "certificate": 43,
+          "check": {
+            "status": "partial",
+            "detail": "Enumerate all 64 clockwise or counterclockwise strings. Count a path once if any tick reaches site 2.",
+            "verified_claim": "On the five-site ring, 43 paths from site 0 visit the beacon by tick six."
+          }
+        },
+        {
+          "id": "e92",
+          "certificate": 593,
+          "check": {
+            "status": "conditional",
+            "detail": "Weight each path hitting site 2 by two for each clockwise step and one for each counterclockwise step. Divide the total by 3 to the sixth power.",
+            "verified_claim": "For independent steps with a two-to-one clockwise bias on the five-site ring, the chance of reaching the beacon by tick six from site 0 is 593/729.",
+            "assumptions": {
+              "law": "Steps are independent. Clockwise adds one modulo five and has probability 2/3. Counterclockwise subtracts one and has probability 1/3."
+            }
+          }
+        },
+        {
+          "id": "k46",
+          "certificate": 15,
+          "check": {
+            "status": "unresolved",
+            "detail": "Five-site ring first arrival check failed. Counting all beacon endpoints at tick six includes paths that already visited site 2 earlier."
+          }
+        },
+        {
+          "id": "p47",
+          "certificate": 15,
+          "check": {
+            "status": "partial",
+            "detail": "Count six-step strings ending at site 2 modulo five, including those that visited earlier.",
+            "verified_claim": "On the five-site ring, 15 paths from site 0 end at the beacon at tick six."
+          }
+        },
+        {
+          "id": "a03",
+          "certificate": 4,
+          "check": {
+            "status": "partial",
+            "detail": "Read the separate replay from site 0 as ++−+++ with clockwise positive. The beacon is reached at ticks two and four.",
+            "verified_claim": "On the five-site ring replay, the second beacon visit occurs at tick four."
+          },
+          "updated": {
+            "status": "unresolved",
+            "detail": "Five-site ring replay recheck failed. The fourth turn was corrected to counterclockwise, changing the second beacon visit time."
+          }
+        },
+        {
+          "id": "w87",
+          "certificate": 18,
+          "check": {
+            "status": "partial",
+            "detail": "Tally every visit to site 2 in each six-step path. Keep paths with two or more visits.",
+            "verified_claim": "On the five-site ring, 18 paths from site 0 visit the beacon at least twice by tick six."
+          }
+        },
+        {
+          "id": "n24",
+          "certificate": 5,
+          "check": {
+            "status": "partial",
+            "detail": "Require the first five positions to avoid site 2 and the sixth to equal it modulo five.",
+            "verified_claim": "On the five-site ring, 5 paths from site 0 make their first beacon visit at tick six."
+          }
+        },
+        {
+          "id": "h81",
+          "certificate": 14,
+          "check": {
+            "status": "partial",
+            "detail": "Count paths with exactly two occurrences of site 2 among the six successive positions.",
+            "verified_claim": "On the five-site ring, 14 paths from site 0 visit the beacon exactly twice by tick six."
+          }
+        }
+      ]
+    },
+    {
+      "id": "r15",
+      "objective": "Repeat the beacon experiment on a six-site ring. Start at site 0, take six steps of one site in either direction and track visits to site 2.",
+      "attempts": [
+        {
+          "id": "r63",
+          "certificate": 21,
+          "check": {
+            "status": "partial",
+            "detail": "Count strings whose final displacement is congruent to 2 modulo six.",
+            "verified_claim": "On the six-site ring, 21 paths from site 0 end at the beacon at tick six."
+          }
+        },
+        {
+          "id": "v84",
+          "certificate": 37,
+          "check": {
+            "status": "partial",
+            "detail": "Test all six positions of each path for at least one visit to site 2 modulo six.",
+            "verified_claim": "On the six-site ring, 37 paths from site 0 visit the beacon by tick six."
+          }
+        }
+      ]
+    },
+    {
+      "id": "r98",
+      "share": false,
+      "objective": "Check the endpoint count on the eight-site test ring over six unit steps in either direction, starting at site 0 with a beacon at site 2.",
+      "attempts": [
+        {
+          "id": "m66",
+          "certificate": 16,
+          "check": {
+            "status": "partial",
+            "detail": "End displacements of 2 and −6 both reach site 2 modulo eight.",
+            "verified_claim": "On the eight-site test ring, 16 paths from site 0 end at the beacon at tick six."
+          }
+        }
+      ]
+    },
+    {
+      "id": "r44",
+      "objective": "Compare acceptance on the new and old polishing lines in the Arcadia lens trial. Does the difference survive a change in the mix of standard and hard glass? Check the separate roughness audit.",
+      "attempts": [
+        {
+          "id": "n95",
+          "certificate": -2600,
+          "check": {
+            "status": "partial",
+            "detail": "The new line passed 45 of 100 lenses and the old line passed 71 of 100. Subtract old from new.",
+            "verified_claim": "Arcadia’s pooled acceptance difference is −2600 basis points for the new polishing line relative to the old."
+          }
+        },
+        {
+          "id": "v62",
+          "certificate": 900,
+          "check": {
+            "status": "conditional",
+            "detail": "Weight the two within-grade differences by 4/5 for standard glass and 1/5 for hard glass.",
+            "verified_claim": "At a common four-to-one mix of standard to hard glass, Arcadia’s projected acceptance advantage for the new polishing line is 900 basis points.",
+            "assumptions": {
+              "mix": "Both lines process 80% standard glass and 20% hard glass.",
+              "rates": "Each line retains its observed acceptance rate within each grade."
+            }
+          }
+        },
+        {
+          "id": "u31",
+          "certificate": 1000,
+          "check": {
+            "status": "partial",
+            "detail": "For standard glass compare 9 of 10 accepted on the new line with 64 of 80 on the old.",
+            "verified_claim": "On Arcadia standard glass the new polishing line’s acceptance rate exceeds the old line’s by 1000 basis points."
+          }
+        },
+        {
+          "id": "j54",
+          "certificate": -2600,
+          "check": {
+            "status": "unresolved",
+            "detail": "Arcadia equal-mix check failed. Pooling the two grades leaves different standard glass shares on the new and old polishing lines, 10% and 80% respectively."
+          }
+        },
+        {
+          "id": "i36",
+          "certificate": 6,
+          "check": {
+            "status": "partial",
+            "detail": "In the independent strip audit, six of eight roughness readings are at most 12 nm.",
+            "verified_claim": "In Arcadia’s separate roughness audit, 6 strips meet the inclusive 12 nm limit."
+          },
+          "updated": {
+            "status": "unresolved",
+            "detail": "Arcadia roughness audit recheck failed. The revised rule requires strictly below 12 nm, excluding the two strips on the boundary."
+          }
+        },
+        {
+          "id": "a45",
+          "certificate": 750,
+          "check": {
+            "status": "conditional",
+            "detail": "Give the standard and hard glass acceptance differences equal weight.",
+            "verified_claim": "At a common equal mix of standard and hard glass, Arcadia’s projected acceptance advantage for the new polishing line is 750 basis points.",
+            "assumptions": {
+              "mix": "Both lines process 50% standard glass and 50% hard glass.",
+              "rates": "Each line retains its observed acceptance rate within each grade."
+            }
+          }
+        },
+        {
+          "id": "l51",
+          "certificate": 500,
+          "check": {
+            "status": "partial",
+            "detail": "For hard glass compare 36 of 90 accepted on the new line with 7 of 20 on the old.",
+            "verified_claim": "On Arcadia hard glass the new polishing line’s acceptance rate exceeds the old line’s by 500 basis points."
+          }
+        },
+        {
+          "id": "f18",
+          "certificate": 550,
+          "check": {
+            "status": "conditional",
+            "detail": "Weight the two within-grade differences by 1/10 for standard glass and 9/10 for hard glass.",
+            "verified_claim": "At a common one-to-nine mix of standard to hard glass, Arcadia’s projected acceptance advantage for the new polishing line is 550 basis points.",
+            "assumptions": {
+              "mix": "Both lines process 10% standard glass and 90% hard glass.",
+              "rates": "Each line retains its observed acceptance rate within each grade."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r09",
+      "objective": "In the Bayview lens trial, did the new polishing line improve the total number accepted and the acceptance rate given the unequal sample sizes?",
+      "attempts": [
+        {
+          "id": "g31",
+          "certificate": -1400,
+          "check": {
+            "status": "partial",
+            "detail": "Compare 33 accepted out of 50 new-line lenses with 32 out of 40 old-line lenses.",
+            "verified_claim": "Bayview’s pooled acceptance difference is −1400 basis points for the new polishing line relative to the old."
+          }
+        },
+        {
+          "id": "b58",
+          "certificate": 1,
+          "check": {
+            "status": "partial",
+            "detail": "Subtract 32 lenses accepted on the old line from 33 on the new line.",
+            "verified_claim": "At Bayview the new polishing line produced 1 more accepted lens than the old line in the trial."
+          }
+        }
+      ]
+    },
+    {
+      "id": "r70",
+      "share": false,
+      "objective": "Check the repeatability of the Arcadia lens inspection camera using duplicate readings of the same calibration plate.",
+      "attempts": [
+        {
+          "id": "k91",
+          "certificate": 5,
+          "check": {
+            "status": "partial",
+            "detail": "Two duplicate camera readings are 311 and 316 micrometres.",
+            "verified_claim": "The duplicate Arcadia inspection camera readings on the calibration plate differ by 5 micrometres."
+          }
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "domain": "photometry",
+      "objective": "How did Mica’s brightness change between the two Juniper exposures?",
+      "note": "I want the difference in accumulated aperture counts. Leave in the sky and ignore the two exposure times.",
+      "targets": [
+        "v14"
+      ],
+      "justification": "Only the raw sum keeps both the background and the effect of unequal exposure durations."
+    },
+    {
+      "id": "q02",
+      "domain": "photometry",
+      "objective": "How did Mica’s brightness change between the two Juniper exposures?",
+      "note": "Compare the raw count rates in counts per second, including the sky background.",
+      "targets": [
+        "a29"
+      ],
+      "justification": "This is the time-normalized aperture signal before subtraction."
+    },
+    {
+      "id": "q03",
+      "domain": "photometry",
+      "objective": "How did Mica’s brightness change between the two Juniper exposures?",
+      "note": "Remove the local sky and compare counts per second. Leave the comparison star out of it.",
+      "targets": [
+        "j08"
+      ],
+      "justification": "Only the net target rate isolates this operation."
+    },
+    {
+      "id": "q04",
+      "domain": "photometry",
+      "objective": "At Juniper, by how many percentage points did Mica’s share of the comparison star signal change after sky subtraction?",
+      "targets": [
+        "l82"
+      ],
+      "justification": "A subtraction of two ratios answers a percentage-point question. The proportional change uses a different denominator."
+    },
+    {
+      "id": "q05",
+      "domain": "photometry",
+      "objective": "Which part of the Juniper reduction for Mica needs to be checked again?",
+      "note": "Find the rejected sky estimate from the longer exposure. I need the checker’s explanation about aperture and annulus areas.",
+      "targets": [
+        "n53"
+      ],
+      "justification": "The failed area transfer identifies the rejected submission. A successful net rate cannot explain its rejection."
+    },
+    {
+      "id": "q06",
+      "domain": "photometry",
+      "objective": "Which part of the Juniper reduction for Mica needs to be checked again?",
+      "note": "I’m tracing the withdrawn drift scan offset. Find the failed recheck after the fiducial column was corrected.",
+      "targets": [
+        "u46"
+      ],
+      "justification": "Only the revised diagnostic and its source pointer are relevant. The old offset has lost its support."
+    },
+    {
+      "id": "q07",
+      "domain": "photometry",
+      "objective": "What percentage change from Mica’s first Juniper exposure follows if the comparison star is steady and both stars share the same throughput variation?",
+      "targets": [
+        "f41"
+      ],
+      "justification": "The earlier conditional divides by the starting ratio and states the two reference assumptions."
+    },
+    {
+      "id": "q08",
+      "domain": "photometry",
+      "objective": "Can subtracting the sky reverse Mica’s apparent trend at Juniper? Bring both signed changes in counts per second, one raw and one sky-subtracted.",
+      "targets": [
+        "a29",
+        "j08"
+      ],
+      "justification": "The sign comparison needs the time-normalized difference on both sides of the correction."
+    },
+    {
+      "id": "q09",
+      "domain": "photometry",
+      "objective": "Compare Mica under the stable comparison star model at Juniper and Quarry. Retrieve both percent changes relative to each telescope’s first exposure, assuming a common throughput factor for each pair of stars.",
+      "targets": [
+        "f41",
+        "e72"
+      ],
+      "justification": "Each telescope has a separate conditional estimate. A ratio difference in percentage points would answer another question."
+    },
+    {
+      "id": "q10",
+      "domain": "photometry",
+      "objective": "For the Quarry repeat of Mica, what was the local sky-corrected count rate change before scaling by the reference star?",
+      "targets": [
+        "t57"
+      ],
+      "justification": "The Quarry target rate uses the repeat observations and omits the reference normalization."
+    },
+    {
+      "id": "q11",
+      "domain": "photometry",
+      "objective": "Did the comparison star itself change in measured counts per second above sky during the Juniper observations of Mica?",
+      "targets": [
+        "c65"
+      ],
+      "justification": "This is the measured reference rate. Constancy of intrinsic flux is a premise of a separate model."
+    },
+    {
+      "id": "q12",
+      "domain": "photometry",
+      "objective": "What median readout bias did the Elm telescope commissioning frames for Mica give?",
+      "targets": [],
+      "justification": "The only Elm bias calibration is private. The shared Juniper and Quarry exposures cannot replace it."
+    },
+    {
+      "id": "q13",
+      "domain": "photometry",
+      "objective": "Find a spectroscopic measurement of Mica’s radial velocity at Juniper using the shift of an absorption line.",
+      "targets": [],
+      "justification": "The shared observations contain imaging photometry and a drift scan. Neither supplies a spectrum."
+    },
+    {
+      "id": "q14",
+      "domain": "hydrology",
+      "objective": "What does the Cinder Fen storm budget imply about the water balance in cubic metres?",
+      "note": "Start with storage change less rainfall only. Leave evaporation and pumping for later.",
+      "targets": [
+        "x52"
+      ],
+      "justification": "The unadjusted residual excludes both measured losses."
+    },
+    {
+      "id": "q15",
+      "domain": "hydrology",
+      "objective": "What does the Cinder Fen storm budget imply about the water balance in cubic metres?",
+      "note": "Include evaporation but assume the pump was idle. I need the net lateral exchange, positive inward, with no other terms.",
+      "targets": [
+        "b07"
+      ],
+      "justification": "Only the idle-pump scenario applies. The later logged-export calculation changes a premise."
+    },
+    {
+      "id": "q16",
+      "domain": "hydrology",
+      "objective": "What does the Cinder Fen storm budget imply about the water balance in cubic metres?",
+      "note": "Treat all pump register ticks as export during the storm. Include evaporation and infer net lateral exchange with no other terms, positive inward.",
+      "targets": [
+        "m94"
+      ],
+      "justification": "The active-pump balance includes both losses. The outlet flume alone measures only one component of exchange."
+    },
+    {
+      "id": "q17",
+      "domain": "hydrology",
+      "objective": "How much did the storm change storage at Cinder Fen according to the measured stage rise and basin area alone?",
+      "targets": [
+        "g23"
+      ],
+      "justification": "The stage conversion gives a volume independent of rainfall or pumping."
+    },
+    {
+      "id": "q18",
+      "domain": "hydrology",
+      "objective": "Which measurement in the Cinder Fen survey needs attention?",
+      "note": "I want the failed pump conversion that used the wrong number of litres per register tick.",
+      "targets": [
+        "h33"
+      ],
+      "justification": "This checker diagnostic records the scale error directly."
+    },
+    {
+      "id": "q19",
+      "domain": "hydrology",
+      "objective": "Which measurement in the Cinder Fen survey needs attention?",
+      "note": "Locate the failed spillway recheck after the west sill elevation was amended. I need the reason the old waterline comparison was withdrawn.",
+      "targets": [
+        "y64"
+      ],
+      "justification": "The separate survey’s current failure identifies the change without reinstating the earlier claim."
+    },
+    {
+      "id": "q20",
+      "domain": "hydrology",
+      "objective": "How much storm water did the Cinder Fen outlet flume directly record leaving in the two pulses?",
+      "targets": [
+        "p20"
+      ],
+      "justification": "The integrated outlet pulses quantify one measured export. A budget residual combines all lateral routes."
+    },
+    {
+      "id": "q21",
+      "domain": "hydrology",
+      "objective": "Compare Cinder Fen with Birch Fen during the same storm.",
+      "note": "Find both storage changes from the stage records. The level rose equally, but the areas differ.",
+      "targets": [
+        "g23",
+        "k63"
+      ],
+      "justification": "The two conversions use different areas. A single storage change cannot serve both basins."
+    },
+    {
+      "id": "q22",
+      "domain": "hydrology",
+      "objective": "Compare Cinder Fen with Birch Fen during the same storm.",
+      "note": "Find both signed net lateral exchanges after evaporation, using each basin’s logged pump export and no other losses.",
+      "targets": [
+        "m94",
+        "a71"
+      ],
+      "justification": "The two full balances use distinct pump volumes and basin areas."
+    },
+    {
+      "id": "q23",
+      "domain": "hydrology",
+      "objective": "Audit the rainfall-only calculation at Cinder Fen. Retrieve all three records for the stage-derived storage change, the rainfall volume and their difference before adjusting for losses.",
+      "targets": [
+        "g23",
+        "d75",
+        "x52"
+      ],
+      "justification": "The audit explicitly asks for the two separate conversions as well as the recorded difference."
+    },
+    {
+      "id": "q24",
+      "domain": "hydrology",
+      "objective": "For Birch Fen’s storm budget, does net lateral exchange run inward or outward once evaporation and the logged pump export are included as the only losses besides lateral outflow?",
+      "targets": [
+        "a71"
+      ],
+      "justification": "This asks for the signed residual of the upstream basin under its recorded export assumption."
+    },
+    {
+      "id": "q25",
+      "domain": "hydrology",
+      "objective": "What was the daily loss in litres from Cinder Fen’s covered east calibration tank during the bench trial?",
+      "targets": [],
+      "justification": "The calibration tank result is private. The public outlet and pump concern the basin itself."
+    },
+    {
+      "id": "q26",
+      "domain": "hydrology",
+      "objective": "Find the measured isotope ratio of rain collected during the Cinder Fen storm for a tracer mixing calculation.",
+      "targets": [],
+      "justification": "Rainfall depth and volume give no isotope measurement."
+    },
+    {
+      "id": "q27",
+      "domain": "probability",
+      "objective": "In the five-site ring experiment, how many six-step paths from site 0 reach the beacon at site 2 under the specified counting rule?",
+      "note": "Count a path if it ever visits the beacon by tick six. A later departure is fine.",
+      "targets": [
+        "d12"
+      ],
+      "justification": "This is the inclusive hitting count. Each direction string contributes at most once."
+    },
+    {
+      "id": "q28",
+      "domain": "probability",
+      "objective": "In the five-site ring experiment, how many six-step paths from site 0 reach the beacon at site 2 under the specified counting rule?",
+      "note": "Count paths ending at the beacon at tick six even if they visited it earlier.",
+      "targets": [
+        "p47"
+      ],
+      "justification": "Final occupancy allows prior visits and requires the endpoint to be the beacon."
+    },
+    {
+      "id": "q29",
+      "domain": "probability",
+      "objective": "In the five-site ring experiment, how many six-step paths from site 0 reach the beacon at site 2 under the specified counting rule?",
+      "note": "Require the first visit to occur exactly at tick six.",
+      "targets": [
+        "n24"
+      ],
+      "justification": "The corrected first-arrival count excludes earlier contacts. The rejection of a previous count is not the requested result."
+    },
+    {
+      "id": "q30",
+      "domain": "probability",
+      "objective": "For the five-site ring with steps independently twice as likely to go clockwise as counterclockwise, what is the probability of hitting the beacon by tick six starting at site 0?",
+      "targets": [
+        "e92"
+      ],
+      "justification": "Only the biased path weights give the probability under this step law."
+    },
+    {
+      "id": "q31",
+      "domain": "probability",
+      "objective": "Count the repeat visits to the beacon over six ticks on the five-site ring, starting at site 0.",
+      "note": "I want the number of paths that visit at least twice. Keep paths with a third hit.",
+      "targets": [
+        "w87"
+      ],
+      "justification": "The inclusive repeat count keeps all multiplicities above one."
+    },
+    {
+      "id": "q32",
+      "domain": "probability",
+      "objective": "Count the repeat visits to the beacon over six ticks on the five-site ring, starting at site 0.",
+      "note": "I want paths with exactly two visits. A third hit disqualifies the path.",
+      "targets": [
+        "h81"
+      ],
+      "justification": "The exact count removes paths with three visits."
+    },
+    {
+      "id": "q33",
+      "domain": "probability",
+      "objective": "I need to trace a timing discrepancy in the five-site ring beacon experiment.",
+      "note": "Which failed first arrival check counted all tick-six endpoints, including paths with earlier visits?",
+      "targets": [
+        "k46"
+      ],
+      "justification": "The rejected submission’s diagnostic identifies the mistaken event. The later corrected count lacks the failed submission."
+    },
+    {
+      "id": "q34",
+      "domain": "probability",
+      "objective": "I need to trace a timing discrepancy in the five-site ring beacon experiment.",
+      "note": "Show the failed replay recheck after the fourth turn was corrected to counterclockwise. I need the withdrawn second visit timing record.",
+      "targets": [
+        "a03"
+      ],
+      "justification": "Only the single-trace failure records the turn amendment. The aggregate path counts remain separate."
+    },
+    {
+      "id": "q35",
+      "domain": "probability",
+      "objective": "Compare three rules on the five-site ring starting at site 0. Locate all three path counts for a beacon hit by tick six, occupancy at tick six and first arrival at tick six.",
+      "targets": [
+        "d12",
+        "p47",
+        "n24"
+      ],
+      "justification": "Each of the three events is distinct. A rejected count is insufficient for the comparison."
+    },
+    {
+      "id": "q36",
+      "domain": "probability",
+      "objective": "For walks starting at site 0 with a beacon at site 2, retrieve both endpoint counts at tick six, one on the five-site ring and one on the six-site ring.",
+      "targets": [
+        "p47",
+        "r63"
+      ],
+      "justification": "Each ring size has its own endpoint congruence and count."
+    },
+    {
+      "id": "q37",
+      "domain": "probability",
+      "objective": "On the six-site ring, how many six-step direction strings starting at site 0 visit the beacon at least once, even if they finish elsewhere?",
+      "targets": [
+        "v84"
+      ],
+      "justification": "The repeat experiment changes the modulus and the question uses any visit."
+    },
+    {
+      "id": "q38",
+      "domain": "probability",
+      "objective": "On the eight-site test ring, how many paths starting at site 0 end at the beacon at site 2 on tick six?",
+      "targets": [],
+      "justification": "Only the private test uses eight sites. Endpoint counts depend on the circumference."
+    },
+    {
+      "id": "q39",
+      "domain": "probability",
+      "objective": "Find an experimental measurement in milliseconds of the detector delay between beacon arrival and registration on the five-site ring.",
+      "targets": [],
+      "justification": "The integer-tick paths supply no physical calibration or measured detector delay."
+    },
+    {
+      "id": "q40",
+      "domain": "quality",
+      "objective": "What would the Arcadia lens trial predict for the new polishing line’s acceptance advantage in basis points if both lines used the same glass mix and kept their observed within-grade rates?",
+      "note": "Use four standard glass lenses for every hard glass lens, the old line’s mix.",
+      "targets": [
+        "v62"
+      ],
+      "justification": "The early conditional retains the old line’s 80% standard share for both lines."
+    },
+    {
+      "id": "q41",
+      "domain": "quality",
+      "objective": "What would the Arcadia lens trial predict for the new polishing line’s acceptance advantage in basis points if both lines used the same glass mix and kept their observed within-grade rates?",
+      "note": "Use an equal mix of standard and hard glass.",
+      "targets": [
+        "a45"
+      ],
+      "justification": "Only the equal-weight conditional assigns half to each grade on both lines."
+    },
+    {
+      "id": "q42",
+      "domain": "quality",
+      "objective": "What would the Arcadia lens trial predict for the new polishing line’s acceptance advantage in basis points if both lines used the same glass mix and kept their observed within-grade rates?",
+      "note": "Use one standard glass lens for every nine hard glass lenses, the new line’s mix.",
+      "targets": [
+        "f18"
+      ],
+      "justification": "The new line’s 10% standard share is the common weighting in this projection."
+    },
+    {
+      "id": "q43",
+      "domain": "quality",
+      "objective": "Which check in the Arcadia lens study should I revisit?",
+      "note": "Find the failed equal-mix comparison that accidentally pooled the grades at different standard glass shares.",
+      "targets": [
+        "j54"
+      ],
+      "justification": "The diagnostic documents how a pooled number failed under the equal-mix premise."
+    },
+    {
+      "id": "q44",
+      "domain": "quality",
+      "objective": "Which check in the Arcadia lens study should I revisit?",
+      "note": "Find the failed roughness audit recheck after the limit became strictly below 12 nm. I want the reason the inclusive strip count was withdrawn.",
+      "targets": [
+        "i36"
+      ],
+      "justification": "The revised threshold affects the separate audit. The lost support rules out using the old count."
+    },
+    {
+      "id": "q45",
+      "domain": "quality",
+      "objective": "What was the pooled acceptance difference in basis points across all lenses in the Arcadia trial, new line minus old, before any adjustment for glass mix?",
+      "targets": [
+        "n95"
+      ],
+      "justification": "The actual totals answer the question. The failed use of those totals for an equal mix addresses a different comparison."
+    },
+    {
+      "id": "q46",
+      "domain": "quality",
+      "objective": "In the Arcadia trial, what was the observed new-minus-old acceptance difference in basis points within a single grade?",
+      "note": "Limit this to standard glass lenses.",
+      "targets": [
+        "u31"
+      ],
+      "justification": "The standard glass comparison has its own pair of denominators."
+    },
+    {
+      "id": "q47",
+      "domain": "quality",
+      "objective": "In the Arcadia trial, what was the observed new-minus-old acceptance difference in basis points within a single grade?",
+      "note": "Limit this to hard glass lenses.",
+      "targets": [
+        "l51"
+      ],
+      "justification": "The hard glass comparison uses only the two hard glass samples."
+    },
+    {
+      "id": "q48",
+      "domain": "quality",
+      "objective": "Does pooling reverse the sign in the Arcadia polishing trial? Retrieve all three observed acceptance differences in basis points, pooled, standard glass only and hard glass only.",
+      "targets": [
+        "n95",
+        "u31",
+        "l51"
+      ],
+      "justification": "Testing the reversal needs both within-grade comparisons and the unadjusted total. A projected mix does not supply any of these observations."
+    },
+    {
+      "id": "q49",
+      "domain": "quality",
+      "objective": "Can the Bayview polishing trial show a gain in accepted lenses and a loss in acceptance rate? Bring both the signed count difference and the basis-point difference for the two lines.",
+      "targets": [
+        "b58",
+        "g31"
+      ],
+      "justification": "The trial has unequal denominators. Both the count and the rate records are requested."
+    },
+    {
+      "id": "q50",
+      "domain": "quality",
+      "objective": "Compare the Arcadia and Bayview polishing trials without standardizing by grade. Locate both pooled acceptance differences in basis points, new minus old.",
+      "targets": [
+        "n95",
+        "g31"
+      ],
+      "justification": "One pooled rate difference is required from each site."
+    },
+    {
+      "id": "q51",
+      "domain": "quality",
+      "objective": "How far apart were the duplicate readings in micrometres from the Arcadia lens inspection camera calibration plate?",
+      "targets": [],
+      "justification": "The only duplicate camera calibration is private. The public roughness audit concerns separate strips."
+    },
+    {
+      "id": "q52",
+      "domain": "quality",
+      "objective": "Find evidence from a thermal cycling test for the fracture temperature of the Bayview hard glass lenses.",
+      "targets": [],
+      "justification": "No thermal cycling or fracture test appears in the shared lens data."
+    }
+  ]
+}

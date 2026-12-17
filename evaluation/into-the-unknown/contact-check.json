@@ -1,0 +1,36 @@
+{
+  "verifier": [
+    "python3",
+    "-IBS",
+    "contacts/claims.py"
+  ],
+  "verifier_scope": "claim",
+  "timeout": 300,
+  "memory": false,
+  "evidence_files": [
+    "contacts/claims.py",
+    "contacts/support.py",
+    "contacts/check.py",
+    "allocation-review/exact.py",
+    "allocation-review/replay.py",
+    "proposal/code/audit.py",
+    "proposal/code/direct_report.py",
+    "proposal/code/exact_directed.py",
+    "proposal/logs/directed/data.json",
+    "proposal/logs/directed/coefficients.npz"
+  ],
+  "evidence_groups": {
+    "minimum": [
+      "contacts/proofs.json.gz"
+    ],
+    "mass": [
+      "proposal/logs/directed/results/witness.npz"
+    ],
+    "layout": [
+      "contacts/layout.json"
+    ],
+    "capacity": [
+      "contacts/capacity.json"
+    ]
+  }
+}

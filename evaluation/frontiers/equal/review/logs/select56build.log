@@ -1,0 +1,1 @@
+{"start": "2026-12-14T10:57:40.692588+00:00", "command": ["c++", "-O3", "-std=c++17", "-I../candidate4", "-I../candidate4/more", "-I../frontier", "src/choose56.cpp", "-o", "choose56"], "log": "select56build.log", "exit": 0, "cpu": 2.6323, "rss": 142163968, "wall": 5.253, "limit": 20}

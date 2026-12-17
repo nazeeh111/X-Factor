@@ -1,0 +1,28 @@
+Q4 masks=65536 forests=14911 maxv=8 disjoint pairs=16814275 pairs with negative deficit=0
+Q6 max odd degree=0 cumulative even nodes=6618
+Q6 max odd degree=1 cumulative even nodes=547934
+Q6 max odd degree=2 cumulative even nodes=19570042
+Q6 size=29 rooted=468197 orbits=1939 maxe=24
+Q6 size=30 rooted=36600 orbits=198 maxe=24
+Q6 size=31 rooted=1328 orbits=18 maxe=24
+Q6 size=32 rooted=79 orbits=6 maxe=24
+Q6 v=28 e>=19 even=48944426 odd=768339726 rooted=4008944 representatives=9615 maximum edges=26 distribution e19=4341 e20=3085 e21=1113 e22=529 e23=187 e24=289 e25=55 e26=16 cpu=20.0782
+Q7 size=64 cross=0 decide=0 tested=0 passed=0 forests=0 cpu=20.08
+Q7 size=64 representatives=0 cpu=20.081
+Q7 size=63 cross=0 decide=0 tested=0 passed=0 forests=0 cpu=20.081
+Q7 size=63 representatives=0 cpu=20.0815
+Q7 size=62 cross=54 decide=0 tested=0 passed=0 forests=0 cpu=20.0816
+Q7 size=62 representatives=0 cpu=20.0819
+Q7 size=61 cross=146 decide=0 tested=0 passed=0 forests=0 cpu=20.082
+Q7 size=61 representatives=0 cpu=20.0823
+Q7 size=60 cross=32091 decide=4554 tested=17 passed=17 forests=17 cpu=20.083
+Q7 size=60 representatives=13 cpu=20.0836
+Q7 size=59 cross=124717 decide=45978 tested=158 passed=158 forests=158 cpu=20.087
+Q7 size=59 representatives=43 cpu=20.0877
+Q7 size=58 cross=1775788 decide=1660453 tested=1625 passed=1625 forests=1581 cpu=20.1635
+Q7 size=58 representatives=581 cpu=20.1645
+Q7 size=57 cross=10904592 decide=31106085 tested=13155 passed=13155 forests=11638 cpu=21.1472
+Q7 size=57 representatives=3403 cpu=21.1504
+Q7 size=56 cross=47164982 decide=876353058 tested=2319757 passed=2319757 forests=664519 cpu=44.3936
+Q7 size=56 representatives=503287 cpu=44.799
+{"start": "2026-12-12T22:09:54.453353+00:00", "command": ["./more/generate_high"], "exit": 0, "log": "highgen.log", "cpu": 44.80467, "rss": 18415616, "wall": 1939.451}

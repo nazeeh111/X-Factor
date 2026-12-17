@@ -1,0 +1,3 @@
+Degree configurations in Q7=16384 in Q8=65536
+All local crossing encodings=1112001 first classes=102 compatible pairs tested=565028
+{"start": "2026-12-14T08:36:18.560483+00:00", "command": ["./face-check"], "exit": 0, "log": "face-tests.log", "cpu": 0.30827, "rss": 3702784, "wall": 3.226}

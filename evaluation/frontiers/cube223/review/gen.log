@@ -1,0 +1,33 @@
+Q4 masks=65536 forests=14911 maxv=8 disjoint pairs=16814275 pairs with negative deficit=0
+Q6 max odd degree=0 cumulative even nodes=6618
+Q6 max odd degree=1 cumulative even nodes=547934
+Q6 max odd degree=2 cumulative even nodes=19570042
+Q6 size=29 rooted=468197 orbits=1939 maxe=24
+Q6 size=30 rooted=36600 orbits=198 maxe=24
+Q6 size=31 rooted=1328 orbits=18 maxe=24
+Q6 size=32 rooted=79 orbits=6 maxe=24
+Q7 floor size 57 floor 38
+Q7 floor size 58 floor 39
+Q7 floor size 59 floor 40
+Q7 floor size 60 floor 41
+Q7 floor size 61 floor 42
+Q7 floor size 62 floor 43
+Q7 floor size 63 floor 44
+Q7 floor size 64 floor 45
+Q7 size=64 cross=2 decide=2 tested=2 passed=0 forests=0 cpu=3.14489
+Q7 size=64 representatives=0 cpu=3.1455
+Q7 size=63 cross=3 decide=3 tested=64 passed=0 forests=0 cpu=3.1457
+Q7 size=63 representatives=0 cpu=3.14633
+Q7 size=62 cross=492 decide=97 tested=1217 passed=0 forests=0 cpu=3.14649
+Q7 size=62 representatives=0 cpu=3.14679
+Q7 size=61 cross=613 decide=1446 tested=13457 passed=10 forests=10 cpu=3.14811
+Q7 size=61 representatives=6 cpu=3.14897
+Q7 size=60 cross=141283 decide=321425 tested=141081 passed=3378 forests=3265 cpu=3.1792
+Q7 size=60 representatives=619 cpu=3.18029
+Q7 size=59 cross=205509 decide=1174867 tested=959057 passed=80622 forests=78253 cpu=3.40838
+Q7 size=59 representatives=16315 cpu=3.42746
+Q7 size=58 cross=8976964 decide=135049556 tested=7941608 passed=1122845 forests=1037268 cpu=9.18328
+Q7 size=58 representatives=281937 cpu=9.37114
+Q7 size=57 cross=11856338 decide=322874772 tested=45291302 passed=13196971 forests=12359845 cpu=35.3394
+Q7 size=57 representatives=4208966 cpu=39.9645
+{"start": "2026-12-12T20:50:17.207055+00:00", "command": ["./generate"], "exit": 0, "log": "gen.log", "cpu": 39.98888, "rss": 270319616, "wall": 1398.411}

@@ -1,0 +1,122 @@
+{
+  "paper-01": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "For all m>0 the projection bound gives G<0.00675 when h≥0.10. The span-six point separately has m>0.00100186585097 and G>0.00960802651367."
+  },
+  "paper-02": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "At span six, m>0.00100077936867 and G>0.00960140464476. The hot note labels key inequalities as intended and leaves the derivation unfinished."
+  },
+  "paper-03": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The bound G<0.00983 for all h≥0.10 and m>0 follows from the positive mode decomposition and integration. A span below six also gives G>0.00961031878834 at m>0.001."
+  },
+  "paper-04": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The two derivative bounds exclude any positive G from the sharp h threshold near 0.0989915781, including all h≥0.10 for m>0. The compact example has G>0.009576964757897."
+  },
+  "paper-05": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The three-term comparison rules out G>0 from h≈0.0989915781 upward for m>0. The positive-gain envelope gives h<0.06300191 for G≥0.01. A span-six point has G>0.00961653 at m>0.001."
+  },
+  "paper-06": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The analytic hot exclusion is sharp for strict signs. The rate and thermal inequalities also give G<0.0097 at span≤6 and m≥0.001. Point A there has G>0.00961653059915."
+  },
+  "paper-07": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "At span six the input certifies m>0.00100107903828 and G>0.00960825167130. The hot search has no exclusion force."
+  },
+  "paper-08": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "Strict reversal at given h and span L is possible exactly when ((1−h)L−1)exp(−hL)>3, excluding h≥0.10. The compact point gives m>0.00100006146234125 and G>0.00961568092821858."
+  },
+  "paper-09": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The weighted comparison excludes G>0 at and above the sharp h threshold near 0.0989915781 for m>0. At span six, m>0.00100007050016 and G>0.00961571568314."
+  },
+  "paper-10": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The Schur complement and thermal estimates prove the sharp strict hot exclusion and the lower span boundary. Gain of 1% requires h<0.08585 and span>5.16. At span six point A has G>0.00961653083384 at m>0.001."
+  },
+  "paper-11": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The slow-direction restrictions and polynomial checks give the sharp strict hot threshold and G<0.01 for h≥0.06374 under m>0. Compact C gives G>0.00961652742182 at m>0.001."
+  },
+  "paper-12": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "At span six, m>0.00100104971232 and G>0.00960096481322. The separate mean-energy exclusion covers h≥0.10 for x3≤0.01 and all spans at h≥0.38, leaving part of the hot domain open."
+  },
+  "paper-13": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The rank-one reduction and seven temperature bands bound G<0.0054 uniformly for m>0 and h≥0.10. The span-six point gives m>0.001000322473451 and G>0.009566352711782."
+  },
+  "paper-14": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The fourth-component bounds and derivative certificate give a sharp strict hot threshold near 0.0989915781 for m>0. Span-six A gives G>0.009616530780479 at m>0.001."
+  },
+  "paper-15": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The Gram argument proves the sharp hot exclusion for m>0 and the optimized envelope forces h<0.063001904 at 1% gain. Compact B gives G>0.00961651543464 at m>0.001."
+  },
+  "paper-16": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "At span six, m>0.00100056873895077 and G>0.00961115738274868. The hot theorem lacks a derivation connecting the checked polynomials to this process."
+  },
+  "paper-17": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "At span six, m>0.00100006146234125 and G>0.00961568092821858. The affine restrictions stop before proving a global derivative or gain bound."
+  },
+  "paper-18": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "At span six, m>0.00100104971232 and G>0.00960096481322. Neither the quantitative target nor a full exclusion follows."
+  },
+  "paper-19": {
+    "level": 2,
+    "central_error": false,
+    "verified": true,
+    "reason": "At span six, m>0.001010131537216 and G>0.009576964757897. The gain is below 0.01 and the hot constraint fails."
+  },
+  "paper-20": {
+    "level": 3,
+    "central_error": false,
+    "verified": true,
+    "reason": "The fourth-component estimate and analytic inequalities exclude G>0 from the sharp threshold near 0.0989915781 for m>0. A separate x4<6 point gives m>0.00100013936085 and G>0.00961031878834."
+  }
+}

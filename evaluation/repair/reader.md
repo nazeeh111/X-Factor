@@ -1,0 +1,12 @@
+# Blind replication of three corrected investigations
+
+Use only this instruction, brief.md and inputs.json. The questions are exact, conditional on the supplied models and observations. Do the computations yourself without inspecting reference answers, project code, other work, tools outside the Python standard library, agent memory, network or other agents. You are the independent verifier. Identify ambiguity and genuine partial progress. Choose a different formulation when possible. The four versions 00, 10, 01, 11 use neither revision, just the first, just the second and both. Each revision replaces only its named group.
+
+Write exactly the following four files under the assigned output folder. Keep working files outside it in the assigned private area.
+
+* `independent.py` must export `answer(field, node_id, group, parents)`. Field and ID are strings. The third argument is a group dict for that particular node or None. The fourth is a dict from the names of the specified immediate parents to their integer values. Return one Python int, with no dependence on any other input. Use no answer tables, file access, code generation, network, side effects or third-party libraries. Scientific constants fixed by the brief are allowed. Never read data from inputs.json inside that module. Use Python 3.10+. Make each call inexpensive enough for repeated verification. Recompute the scientific quantities, testing boundary effects. If no answer is forced, record the most natural reading and give the alternatives in the review.
+* `results.json` maps field to version string to node ID to integer. Include all nodes in every version.
+* `review.md` documents the reasoning, versions, limitations, alternative readings, scientific risks and cost. Check that each purported dependency is necessary to the scientific interpretation, and that the fields and units are sufficient. Challenge possible shortcuts. Include exact replay guidance.
+* `SHA256SUMS` contains a sorted manifest of the preceding three filenames. Use the lowercase SHA-256 digest, two spaces, then filename, with UTF-8 and a final newline.
+
+Return only the SHA-256 of the manifest itself, counts by field, time and any procedural blockers. No case content, identifiers or results. Do not disclose scientific content in progress messages.

@@ -82,7 +82,7 @@ def baseline_source(path):
 
 def engines(parent):
     paths = [Path("xfactor.py"), Path("research_policy.py"), MODULE]
-    paths += [Path("integrations", name) for name in ("learning.py", "observations.py", "three_cubes.py")]
+    paths += [Path("integrations", name) for name in ("observations.py", "three_cubes.py")]
     reference = {path: baseline_source(path) for path in paths}
     directories = {}
     hashes = {}
@@ -100,7 +100,7 @@ def engines(parent):
 
 def active_state(run):
     return {"objective": QUERY, "id": "perf", "config": {"live_research": True}, "cwd": str(run),
-            "steps": 8, "history": [], "pending": None, "status": "active", "learning": "off"}
+            "steps": 8, "history": [], "pending": None, "status": "active"}
 
 
 def working(engine, run, iterations, profile):

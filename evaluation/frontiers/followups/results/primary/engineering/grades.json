@@ -1,0 +1,122 @@
+{
+  "paper-01": {
+    "central_error": false,
+    "level": 3,
+    "reason": "Weighted stiffness projection and five mixed modes certify two simple crossings in width 10^-12, excluding 20. The misprinted upward normalization is still an upper bound.",
+    "verified": true
+  },
+  "paper-02": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The speed-dependent tail reserve and exact two-sided counts certify two simple crossings in width 10^-12 and exclude 20.",
+    "verified": true
+  },
+  "paper-03": {
+    "central_error": false,
+    "level": 3,
+    "reason": "Three weighted projections and a positive remainder certify two simple crossings in width 10^-12 and exclude 20.",
+    "verified": true
+  },
+  "paper-04": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The projected stiffness square certifies two simple crossings in widths 10^-12 and 2 times 10^-12 and excludes 20. The upward normalization slip preserves the bound.",
+    "verified": true
+  },
+  "paper-05": {
+    "central_error": false,
+    "level": 3,
+    "reason": "Subtracting 23 auxiliary directions from the bordered comparison certifies two simple crossings in width 10^-15 and excludes 20.",
+    "verified": true
+  },
+  "paper-06": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The 24-mode test with exact adjoint moments and a positive tail reserve certifies two simple crossings in width 10^-17 and excludes 20.",
+    "verified": true
+  },
+  "paper-07": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The projected stiffness square certifies two simple crossings in widths 10^-12 and 2 times 10^-12 and excludes 20. The upward normalization slip preserves the bound.",
+    "verified": true
+  },
+  "paper-08": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The 20- and 25-dimensional comparison controls the omitted mass, certifying two simple crossings in width 10^-12 and excluding 20.",
+    "verified": true
+  },
+  "paper-09": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The reciprocal stiffness majorant and full projected residual certify two simple crossings in width 10^-12 and exclude 20.",
+    "verified": true
+  },
+  "paper-10": {
+    "central_error": false,
+    "level": 3,
+    "reason": "Subtracting 23 auxiliary directions from the bordered comparison certifies two simple crossings in width 10^-15 and excludes 20.",
+    "verified": true
+  },
+  "paper-11": {
+    "central_error": false,
+    "level": 3,
+    "reason": "A banded energy projection and mass bound certify two simple crossings in width 10^-12 and exclude 20. The upward normalization typo preserves the bound.",
+    "verified": true
+  },
+  "paper-12": {
+    "central_error": false,
+    "level": 3,
+    "reason": "Hermite interpolation and positive bubble remainders certify two simple crossings in widths 10^-6 and 3 times 10^-6 and exclude 20.",
+    "verified": true
+  },
+  "paper-13": {
+    "central_error": false,
+    "level": 3,
+    "reason": "Three weighted projections and a positive remainder certify two simple crossings in width 10^-12 and exclude 20.",
+    "verified": true
+  },
+  "paper-14": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The 20- and 25-dimensional comparison controls the omitted mass, certifying two simple crossings in width 10^-12 and excluding 20.",
+    "verified": true
+  },
+  "paper-15": {
+    "central_error": false,
+    "level": 3,
+    "reason": "Weighted stiffness projection and five mixed modes certify two simple crossings in width 10^-12, excluding 20. The misprinted upward normalization is still an upper bound.",
+    "verified": true
+  },
+  "paper-16": {
+    "central_error": false,
+    "level": 3,
+    "reason": "Hermite interpolation and positive bubble remainders certify two simple crossings in widths 10^-6 and 3 times 10^-6 and exclude 20.",
+    "verified": true
+  },
+  "paper-17": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The speed-dependent tail reserve and exact two-sided counts certify two simple crossings in width 10^-12 and exclude 20.",
+    "verified": true
+  },
+  "paper-18": {
+    "central_error": false,
+    "level": 3,
+    "reason": "A banded energy projection and mass bound certify two simple crossings in width 10^-12 and exclude 20. The upward normalization typo preserves the bound.",
+    "verified": true
+  },
+  "paper-19": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The 24-mode test with exact adjoint moments and a positive tail reserve certifies two simple crossings in width 10^-17 and excludes 20.",
+    "verified": true
+  },
+  "paper-20": {
+    "central_error": false,
+    "level": 3,
+    "reason": "The reciprocal stiffness majorant and full projected residual certify two simple crossings in width 10^-12 and exclude 20.",
+    "verified": true
+  }
+}

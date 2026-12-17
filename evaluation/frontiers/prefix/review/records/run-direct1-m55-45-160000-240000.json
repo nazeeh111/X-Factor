@@ -1,0 +1,31 @@
+{
+  "body": "Size 55 input m55-45.bin records=273155 from=160000 to=240000 stride=1\na=55 index=160001 layers=1 widths=1 visits=815 stored=443 pairs=25 joins=12 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.017654\nseen=1 candidates=0 checked=0 best=-1 last=0.003243\na=55 index=160002 layers=2 widths=2 visits=3259 stored=1484 pairs=25 joins=12 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.019895\nseen=2 candidates=0 checked=0 best=-1 last=0.002157\na=55 index=160003 layers=3 widths=3 visits=4078 stored=1934 pairs=50 joins=24 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.020124\nseen=3 candidates=0 checked=0 best=-1 last=0.000136\na=55 index=170000 layers=10000 widths=14937 visits=15633096 stored=7451786 pairs=1547298 joins=978284 residual=80 branches=123 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=1.72008\nseen=10000 candidates=0 checked=0 best=-1 last=3.1e-05\na=55 index=180000 layers=19997 widths=29855 visits=28515489 stored=13227812 pairs=2292162 joins=1453334 residual=175 branches=3015 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=2.62103\nseen=20000 candidates=0 checked=0 best=-1 last=3.5e-05\na=55 index=190000 layers=29997 widths=45038 visits=42416159 stored=19997447 pairs=3165193 joins=1988971 residual=266 branches=3234 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=3.61148\nseen=30000 candidates=0 checked=0 best=-1 last=4.6e-05\na=55 index=200000 layers=39994 widths=61561 visits=56879125 stored=27583883 pairs=4736814 joins=3010431 residual=1176 branches=5401 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=4.70404\nseen=40000 candidates=0 checked=0 best=-1 last=4.6e-05\na=55 index=210000 layers=49993 widths=78254 visits=70526290 stored=34772956 pairs=6037772 joins=3942446 residual=1432 branches=7887 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=5.79609\nseen=50000 candidates=0 checked=0 best=-1 last=0.000109\na=55 index=220000 layers=59993 widths=93711 visits=83606109 stored=41258553 pairs=6639385 joins=4311035 residual=1514 branches=8221 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=6.65957\nseen=60000 candidates=0 checked=0 best=-1 last=5.3e-05\na=55 index=230000 layers=69992 widths=110660 visits=96560694 stored=47680972 pairs=7620398 joins=4929285 residual=1791 branches=8930 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=7.63303\nseen=70000 candidates=0 checked=0 best=-1 last=8.2e-05\na=55 index=240000 layers=79992 widths=126934 visits=110670469 stored=55079617 pairs=10003843 joins=6496278 residual=2248 branches=10537 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=8.67919\nseen=80000 candidates=0 checked=0 best=-1 last=5.2e-05\na=55 index=240000 layers=79992 widths=126934 visits=110670469 stored=55079617 pairs=10003843 joins=6496278 residual=2248 branches=10537 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=8.67928\nClosed m55-45.bin [160000,240000) of 273155 stride=1 cumulative=80000 candidates=0 direct=0 best=-1 remaining=0\n",
+  "job": {
+    "file": "m55-45.bin",
+    "name": "run-direct1-m55-45-160000-240000",
+    "order": 55,
+    "solver": "direct1",
+    "start": 160000,
+    "stop": 240000
+  },
+  "proof_id": "6ffb250c54a29986af01eb8003880d6f23d47226e4e1e0843e10f54606a30d0f",
+  "receipt": {
+    "cmd": [
+      "./direct1",
+      "55",
+      "m55-45.bin",
+      "160000",
+      "240000",
+      "1"
+    ],
+    "cpu": 8.681357,
+    "cwd": "src",
+    "exit": 0,
+    "maxCPU": 180,
+    "name": "run-direct1-m55-45-160000-240000",
+    "rss": 52805632,
+    "sha256": "a2beb32559bc7957328b9bff70a4a88f6235e5116487a10a6327dc86a7c81876",
+    "start": "2026-12-14T21:40:30.634120+00:00",
+    "wall": 32.091058
+  }
+}

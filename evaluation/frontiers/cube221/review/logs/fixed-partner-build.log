@@ -1,0 +1,1 @@
+{"start": "2026-12-14T07:04:36.401319+00:00", "command": ["c++", "-O3", "-std=c++17", "-I../candidate3", "../candidate3/extra_controls.cpp", "-o", "extra_controls"], "exit": 0, "log": "fixed-partner-build.log", "cpu": 5.34757, "rss": 113983488, "wall": 41.624}

@@ -31,7 +31,7 @@ def smoke(desk):
 
     exact = int(run(["python3", "check.py", "incumbent.json"]))
     packet = json.loads(run(["./engine/research", "--native", "--goal-file", "BRIEF.md",
-                             "--config", "config.json", "--learning", "off", "--involvement",
+                             "--config", "config.json", "--involvement",
                              "autonomous", "--steps", "3", "--run", "run"]))
     certificate = json.loads((desk / "incumbent.json").read_text())
     coverage = dict(status="unavailable", detail="Synthetic local fixture supplied all evidence.")

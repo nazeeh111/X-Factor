@@ -1,0 +1,8 @@
+physics: all printed values, uncertainties, correlations and apparatus map match. Both blocks positive definite.
+n=16, mean=6674300.395607055, Qarchive=195.678754223, Qincrement=47.171536937, F=0.903998312, p=0.486305598
+n=15, mean=6674226.742912875, Qarchive=132.088158353, Qincrement=42.624633687, F=1.129444303, p=0.382286489
+math: published gap-7 example (L,q,D,E,W) = (23, 5, 15, -1, 71)
+math: domain edge controls passed
+math: raw (c,m,d,b) box with q>=4 and b<=c-2, c<=512: 72,101,495
+math: raw (c,m,d,b) box with q>=4 and b<=c-2, c<=2048: 4,732,446,071
+engineering: old parameters only, nonzero exact pivots at s=11 -+-+++++++++++

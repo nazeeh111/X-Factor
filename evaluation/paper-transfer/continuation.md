@@ -1,0 +1,13 @@
+# Prospective continuation after a host interruption
+
+As of 14 December 2026 UTC, before looking at any answer, task material, score or key, the controller inventory found eight closed observations at indices 0–7. One had been closed from its checkpoint after the host lost its participant. Index 8 was staged but never opened. Indices 9–35 had no desk. The revised host profile prevents finishing the original matched comparison as specified. Keep all eight observations, including the failed one. Treat the other 28 original-profile assignments as unlaunched. Report their lost coverage explicitly. Do not pretend those assignments ran under the original profile.
+
+## One complete comparison on the resumed host
+
+Run **all 36** assignments in [the same order](pins.json), starting at zero. The first eight use new desks in a separate store. They do not overwrite, repair or substitute for any observation on the previous host. Use the original unopened waiting desk for index 8 after checking its pinned materials, then the untouched slots. Keep the cohort in the identity of each observation along with its desk ID. Report the eight historical observations as a separate incomplete series with no cross-host contrasts. Account for both series' costs.
+
+Use the host-selected model with inherited effort, fresh context, no specialized role and the identical participant message apart from its path. The resumed host identified itself as GPT-6.3 Astra with persistent effort. The participant service exposes no per-request model receipt. Do not infer identical backend weights from these settings. Up to two participants may work concurrently. Open in schedule order, with overlap permitted as in the original [protocol](protocol.md). Keep its runtime versions, method instructions, budgets, scoring and transfer criteria. Report all losses and incomplete windows. No replacements. Record an interruption or unexpected host change before resuming.
+
+Do not inspect the inputs, outputs, keys, or original task reviews before **all 44** observations have closed. Mix the anonymous submissions in each discipline across both cohorts before technical review. Give reviewers no time, cohort, workflow or solver results on the changed data. Keep decisions fixed before re-execution. Record any unmasking, disputes or audit exclusions. This amendment changes model settings and the number of observations a reviewer sees, leaving the question, file contract and independent scientific review criteria unchanged.
+
+Report the complete series as a new comparison under this amendment. The first eight are additional evidence of reliability and costs, never a selectable pool of answers. Neither series can serve as a blind holdout after publication.

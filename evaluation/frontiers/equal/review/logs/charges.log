@@ -1,0 +1,2 @@
+Six-cube charges=1420 additional omitted tips=1308 require their credit=230 small opposite order=483 positive crossing width=1336 sampled out=22887
+{"start": "2026-12-14T12:03:26.182814+00:00", "command": ["./charges"], "log": "charges.log", "exit": 0, "cpu": 2.1738, "rss": 47054848, "wall": 6.703, "limit": 40}

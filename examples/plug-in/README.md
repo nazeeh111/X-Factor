@@ -8,7 +8,7 @@ From the repository root, run:
 run_dir=$(mktemp -d)
 ./research --config examples/plug-in/config.json \
   --goal-file examples/plug-in/objective.txt --run "$run_dir"
-python3 xfactor.py report "$run_dir"
+python3 zfactor.py report "$run_dir"
 python3 -S examples/plug-in/test.py
 ```
 
@@ -20,7 +20,7 @@ The report certifies an exact minimum of **7** after two rounds. The first round
 | `capabilities.route_search.argv` | `objective` and the model's `input` object | Observation containing a proposed route, total cost and vertex labels |
 | `verifier` | Original `objective` and submitted `response` | `status`, `detail` and, on acceptance, `verified_claim` |
 
-`replay_adapter.py` is deterministic and makes no inference calls. Replace its `model` argv with your own adapter to use a standalone model. For a native host, remove the `model` entry and use the JSON packet returned by the front door. Submit your candidate through `python3 xfactor.py submit RUN -`. The [CLI guide](../../CLI.md) describes both routes.
+`replay_adapter.py` is deterministic and makes no inference calls. Replace its `model` argv with your own adapter to use a standalone model. For a native host, remove the `model` entry and use the JSON packet returned by the front door. Submit your candidate through `python3 zfactor.py submit RUN -`. The [CLI guide](../../CLI.md) describes both routes.
 
 `search.py` proposes a route and vertex labels. `check.py` independently reads the supplied network, checks the route cost and checks that the labels satisfy `label[v] - label[u] <= weight(u, v)` on every directed edge. Summing these inequalities along any S-to-T route gives a lower bound of `label[T] - label[S]`, which the supplied route attains. The checker rejects a genuine route of cost 8 presented as optimal and rejects the original certificate under a changed objective that merely asks for a route of cost at most 8.
 
@@ -81,4 +81,4 @@ An exit code of zero confirms all three expected decisions for the recorded inpu
 
 ## Portable regression
 
-After copying this example into your own project, run its full regression against your installed engine with `X_FACTOR_ROOT=/path/to/X-Factor python3 test.py`. Inside the original checkout the script finds the engine automatically.
+After copying this example into your own project, run its full regression against your installed engine with `Z_FACTOR_ROOT=/path/to/Z-Factor python3 test.py`. Inside the original checkout the script finds the engine automatically.

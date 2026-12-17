@@ -1,0 +1,41 @@
+initial
+0 0
+2048 17
+4096 64
+6144 131
+8192 165
+10240 208
+12288 276
+14336 313
+Counter({3: 12512, 1: 1632, 2: 1088, 0: 1088}) 419 Counter({0: 366, 1: 25, 2: 20, 3: 4, 4: 4}) Counter({(0, 0, 0): 366, (0, 0, 1): 25, (0, 0, 2): 17, (0, 1, 2): 4, (0, 1, 1): 3, (0, 2, 2): 3, (1, 1, 2): 1})
+Times 78.12944208300905 13.701246
+pilot
+3810 40 Counter({'patterns': 49, 'input': 40, 'equal': 40, 'pruned': 18, 'single': 9})
+4903 80 Counter({'patterns': 117, 'pruned': 110, 'input': 80, 'equal': 78, 'single': 32, 'linear_programs': 25, 'dual': 5, 'unequal': 2})
+5266 120 Counter({'pruned': 252, 'patterns': 207, 'input': 120, 'equal': 113, 'linear_programs': 91, 'single': 72, 'dual': 15, 'unequal': 7})
+8171 160 Counter({'pruned': 851, 'patterns': 375, 'single': 189, 'input': 160, 'equal': 151, 'linear_programs': 148, 'dual': 26, 'unequal': 9})
+9659 200 Counter({'pruned': 1424, 'patterns': 530, 'single': 300, 'input': 200, 'linear_programs': 190, 'equal': 188, 'dual': 30, 'unequal': 12})
+10486 240 Counter({'pruned': 1740, 'patterns': 652, 'single': 377, 'input': 240, 'linear_programs': 231, 'equal': 224, 'dual': 35, 'unequal': 16})
+13059 280 Counter({'pruned': 1951, 'patterns': 810, 'single': 455, 'linear_programs': 430, 'input': 280, 'equal': 254, 'dual': 75, 'unequal': 26})
+14366 320 Counter({'pruned': 2334, 'patterns': 1013, 'linear_programs': 650, 'single': 575, 'input': 320, 'equal': 282, 'dual': 118, 'unequal': 38})
+15310 360 Counter({'pruned': 2614, 'patterns': 1147, 'linear_programs': 765, 'single': 653, 'input': 360, 'equal': 320, 'dual': 134, 'unequal': 40})
+15641 400 Counter({'pruned': 2710, 'patterns': 1229, 'linear_programs': 776, 'single': 691, 'input': 400, 'equal': 360, 'dual': 138, 'unequal': 40})
+{"counts": {"dual": 138, "equal": 379, "input": 419, "linear_programs": 776, "patterns": 1267, "pruned": 2759, "single": 710, "unequal": 40}, "cpu_s": 5.231949999999999, "elapsed_s": 26.62093016700237}
+all
+3810 40 Counter({'input': 3811, 'identity': 3771, 'patterns': 49, 'equal': 40, 'pruned': 18, 'single': 9})
+4903 80 Counter({'input': 4904, 'identity': 4824, 'patterns': 117, 'pruned': 110, 'equal': 78, 'single': 32, 'linear_programs': 25, 'dual': 5, 'unequal': 2})
+5266 120 Counter({'input': 5267, 'identity': 5147, 'pruned': 252, 'patterns': 207, 'equal': 113, 'linear_programs': 91, 'single': 72, 'dual': 15, 'unequal': 7})
+8171 160 Counter({'input': 8172, 'identity': 8012, 'pruned': 851, 'patterns': 375, 'single': 189, 'equal': 151, 'linear_programs': 148, 'dual': 26, 'unequal': 9})
+9659 200 Counter({'input': 9660, 'identity': 9460, 'pruned': 1424, 'patterns': 530, 'single': 300, 'linear_programs': 190, 'equal': 188, 'dual': 30, 'unequal': 12})
+10486 240 Counter({'input': 10487, 'identity': 10247, 'pruned': 1740, 'patterns': 652, 'single': 377, 'linear_programs': 231, 'equal': 224, 'dual': 35, 'unequal': 16})
+13059 280 Counter({'input': 13060, 'identity': 12780, 'pruned': 1951, 'patterns': 810, 'single': 455, 'linear_programs': 430, 'equal': 254, 'dual': 75, 'unequal': 26})
+14366 320 Counter({'input': 14367, 'identity': 14047, 'pruned': 2334, 'patterns': 1013, 'linear_programs': 650, 'single': 575, 'equal': 282, 'dual': 118, 'unequal': 38})
+15310 360 Counter({'input': 15311, 'identity': 14951, 'pruned': 2614, 'patterns': 1147, 'linear_programs': 765, 'single': 653, 'equal': 320, 'dual': 134, 'unequal': 40})
+15641 400 Counter({'input': 15642, 'identity': 15242, 'pruned': 2710, 'patterns': 1229, 'linear_programs': 776, 'single': 691, 'equal': 360, 'dual': 138, 'unequal': 40})
+{"counts": {"dual": 138, "equal": 379, "identity": 15901, "input": 16320, "linear_programs": 776, "patterns": 1267, "pruned": 2759, "single": 710, "unequal": 40}, "cpu_s": 18.178529, "elapsed_s": 87.84240562497871}
+first-pass
+elapsed_s 76.39007850000053 cpu_s 14.744645
+b2dff236a4ba52e35992fda3388a5ca40e1a302b3b100f43d259df059c1947b1
+all-checked
+elapsed_s 80.88051841699053 cpu_s 14.733004
+b2dff236a4ba52e35992fda3388a5ca40e1a302b3b100f43d259df059c1947b1

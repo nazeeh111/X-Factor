@@ -1,0 +1,1 @@
+{"start": "2026-12-14T12:22:43.568859+00:00", "command": ["c++", "-O3", "-std=c++17", "-I../candidate4", "-I../candidate4/more", "-I../frontier", "-I../frontier/more", "src/spatial.cpp", "-o", "spatial"], "log": "spatialbuild.log", "exit": 0, "cpu": 4.47094, "rss": 158187520, "wall": 14.107, "limit": 20}

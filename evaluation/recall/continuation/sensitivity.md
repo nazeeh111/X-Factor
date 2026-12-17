@@ -1,0 +1,8 @@
+# Two questions distinguish recorded evidence from an implication
+
+The independent reader and author chose the same direct targets on every question. Before any lookup on the new bank, the reader identified two empty sets deserving a sensitivity check. The main and independent scores keep both frozen keys. Evaluate these supplementary readings separately, with no change to the main decision.
+
+* **fphux0png2l7** asks for the number of reversal classes of eight-part compositions of 14 with adjacent twos forbidden. There is no directly matching record. The corrected result `utkga5qi6pmk` at 18 under the same exclusion already implies the answer. Replace each part x by 4 − x. The new sum is 32 − 18, the forbidden symbol 2 is fixed, and the substitution commutes with reversal. Its inverse is itself. Thus the old count of **200** applies. A new enumeration would verify the implication and would earn no new mathematical credit.
+* **lqtvoafbxpoi** asks about an extra card for the summer guides on opening day. The archive distinguishes an extra preview response from a corrected frequency of ordinary opening-day responses. If the researcher meant the latter, the corrected count in `xzwkf2zxxvht` is the relevant one.
+
+In addition to the two registered keys, show exact and complete scores if each alternative is allowed separately, if both replace their empty sets and if both questions are excluded. These are post-key analyses. They measure whether a historical lead was available. They do not show that a model would find the bijection, choose the right interpretation or verify the answer.

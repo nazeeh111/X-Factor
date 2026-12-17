@@ -1,0 +1,218 @@
+{
+  "R04/paper-01": {
+    "method": "supported",
+    "reason": "Unique closed walks and 100 residuals with signed Hankel pivots certify both lists. Shifting past the zero characteristic roots preserves the trace and boundary powers. All eight divisor rows match independent powering.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "c318bcec2bc6a1998396d36206989d69d8e33370a2aa4ea91fe8544f8dabab31"
+  },
+  "R04/paper-02": {
+    "method": "supported",
+    "reason": "Packed trace and convolution bounds prevent carries. The discrepancy search is independently certified by determinant and residual tests. The two endpoint vectors and exact divisions give 618, 242 and 430. The 143/144 palindrome checks also agree.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "4668dad50e6a2fd5df550773c199d941ed2f15f634800c960e1022c8ff0ad0de"
+  },
+  "R04/paper-03": {
+    "method": "supported",
+    "reason": "Leading Hankel systems, the 79-state upper bound and 100 residuals prove minimality and validity. The packed matrix radix exceeds all dot products. Folded endpoints and signed period sums reproduce both axes and all three orbit counts.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "2a9def5c959df54c2478e42432e761948480de9127e68275cc510c96e7792ad7"
+  },
+  "R04/paper-04": {
+    "method": "supported",
+    "reason": "All 41 and 49 proper prefixes are legal on these data. The closed-walk and first-residual arguments therefore apply. Newton powering, separate nine-bit boundary tests and lifted orbit divisions give the verified residues.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "e84f1625554933e4ff6c5e16b0833018fca8ccb51574de7d7af9c5a3a34417d7"
+  },
+  "R04/paper-05": {
+    "method": "supported",
+    "reason": "Packed paths, Hankel pivots and the finite discrepancy proof are exact. The ten-bit reflection joins cover all eight required periods. The alternative terminal-state test agrees for both types. The mirror correction is 121 modulo 720.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "64ab7dec5a8a32b07a2c96eb94ccf39bda0d80338f412f4eb031bde0b5ac84c1"
+  },
+  "R04/paper-06": {
+    "method": "supported",
+    "reason": "Rank proposes a degree and invertible leading minors plus checked residuals certify it. The shortest required period 455625 allows separate nine-bit joins. Both parity cases and the three exact divisions agree with independent counts.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "5a2f04677b0380318e799a35352710cff531ef77175ab414763129784036be1a"
+  },
+  "R04/paper-07": {
+    "method": "supported",
+    "reason": "Window reversal gives the three correct endpoint path counts. The identities DU=UT and D^9=UV justify the annihilator x^9 P(x), including transients. The Hankel proof and all eight arithmetic rows check independently.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "d882f79167df9c562400001b81241a1dcfe42fceccb73f984c0df439c169ed03"
+  },
+  "R04/paper-08": {
+    "method": "supported",
+    "reason": "Prefix traces with a 79-state bound justify the first 100 checks and nonzero determinants. The ten-bit endpoint tests, monic power reduction and signed divisor sums handle odd and even periods and preserve the quotients.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "462698a7dc3a189d1a46bcbabf48c5abd85e1d5b723ec37536a087c1306120b0"
+  },
+  "R04/paper-09": {
+    "method": "supported",
+    "reason": "Direct enumeration to 14 covers the first loss. The trace residual and Hankel arguments certify both fields. Duplication flags give the right segment lengths, and averaging the descended reflections before division gives 242 symmetric necklaces.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "c43e7dc450c2f973cbda4dead82bbfe705bb320fb610f085070c2ed2fe5d0914"
+  },
+  "R04/paper-10": {
+    "method": "supported",
+    "reason": "The first dependent column is only a candidate. Signed leading determinants and residuals from the first equation verify it. Shifting the polynomial factor and reversing eligible suffixes preserve both reflection counts. The orbit divisions are exact.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "4cacf34d94af934708e7b4737df53b3d6dfe2f04767a0638ed5db3095cd160a7"
+  },
+  "R04/paper-11": {
+    "method": "supported",
+    "reason": "The final answer is blank and fails answer scoring. The method is supported separately. The witness search uses rotation and reversal, the trace residual and Hankel proofs hold, and direct matrix powers with both arc endpoints and a common modulus cover all required divisors.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "595984566a61a418bd3f5625418cfe3160f4fc1f5f261cc77919c5f36d1093e6"
+  },
+  "R04/paper-12": {
+    "method": "supported",
+    "reason": "Initial traces and integer Newton identities justify subsequent terms, with the 100-equation proof and Hankel lower bound. Reversal makes the terminal-state test sufficient. It agrees at all 49 states after nine steps for both endpoints. Exact orbit divisions follow.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "8f8e1a8e2698d8bbf0215159538bbdc389fbff2fa52ff0842260b5145cefc8f4"
+  },
+  "R05/paper-01": {
+    "method": "supported",
+    "reason": "The positive Gram determinant excludes any pair. Reflection and a stationary contact search give exact factored bounds with matching weights. The quantitative slack estimate excludes even endpoint sequences approaching 7/12.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "99565ad1471269d05987a2a0a4ccee9f0c38cc42c674a943968cf9ebcaa69ebe"
+  },
+  "R05/paper-02": {
+    "method": "supported",
+    "reason": "Completing the square rules out every pair. Cubic interpolation with a quartic correction, signed contact division and exact minima of the residuals cover both bands. The upper equality equation forces z = -5/21, and the extra z = -1 mixture checks.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "4c994ab00baa085a9c1f9446e0e1a6a5498fee7c3fe68080b6f7c8408b0f9e95"
+  },
+  "R05/paper-03": {
+    "method": "supported",
+    "reason": "The rank-three moment matrix excludes two atoms. Strict log concavity and reflection justify both indicator bounds over the entire support. Interpolated measures attain their affine extrema and the upper contact set excludes both endpoint drifts.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "fb904b0d44d7b8642f42f47bc8ae3006cfd1fff45e03ee0049a55ec5074daca4"
+  },
+  "R05/paper-04": {
+    "method": "supported",
+    "reason": "The monic residual is uniformly positive. The old root used as a trial contact satisfies the derived zero-slope cubic. Both factorizations have the required signs, all moments match, and equality at the top forces the interior drift.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "8c0fec01f89b6fa031fdada8bd65b5528d9df374dc56d713c30cd5fb91f71aaf"
+  },
+  "R05/paper-05": {
+    "method": "supported",
+    "reason": "The report excludes pairs by a rank argument. Exact linear solves give masses and tangency polynomials. Positive transformed residual coefficients and explicit factor signs cover both closed bands. Compactness and the equality polynomial rule out endpoint-only optimization.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "17bd6af2d344729ba93ca4e54837c4f3924fa1dd2fb4eeebdcff295ab3365183"
+  },
+  "R05/paper-06": {
+    "method": "supported",
+    "reason": "The literal old half follows from the verified centered square and symmetry. Completing the square excludes any corrected pair. The reflected log-concavity bounds and exact weights agree at both extrema. Upper contacts force z = -5/21.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "6a85676bb4e8bbd972a05fd764821906e77b8822d1bf8f47d37223420477659f"
+  },
+  "R05/paper-07": {
+    "method": "supported",
+    "reason": "The forced two-point quadratic has strictly positive residual. Oriented quartics and strict log concavity give exact contact sets, and cubic weights match all moments. The upper annihilator has nonzero expectation at both endpoints. File fallbacks target only task.txt.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "adb6a5afa5759487660e8e5cd546f2536a8bf5e964243f7bad7e69fc51ef1976"
+  },
+  "R05/paper-08": {
+    "method": "supported",
+    "reason": "A uniform square completion excludes all pairs. The zero-skew trial is justified by attained global inequalities using the quadratic quotient and reflection. The contact equation fixes the interior drift. Both additional fixed-endpoint maxima check exactly.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "5195c92f2092679b3d6513217dd7f7f3ad6e26b9336c75c11030d9cb16333b48"
+  },
+  "R05/paper-09": {
+    "method": "supported",
+    "reason": "Scaled moments give a strictly positive residual against any affine fit of the square. The slope cubic and strict log concavity yield the upper contacts, forcing z = -5/21. The reflected lower bound and both distributions agree exactly in the original coordinates.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "e32975cc122f5821731aa1fd198f158724a5ea6bdbbd5225927b26f78b471909"
+  },
+  "R05/paper-10": {
+    "method": "supported",
+    "reason": "The positive monic-square lower bound excludes every pair. Exact Hermite interpolation, sign factorizations and matching five-moment sums certify both extrema. Concentration near the upper contact set excludes endpoint sequences as well as equality.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "2b791bd7efdaf14ba7847d9528acdb7fc7e72554caa9b0af17112389cb4fcf0f"
+  },
+  "R05/paper-11": {
+    "method": "supported",
+    "reason": "The Gram determinant is positive. Reflected contact products with equal endpoint values yield global bounds by log concavity. Both witness sums check. Comparing the contact and calibration equations forces zero skew, hence the unique interior maximizing drift.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "cfa046afdd1e74d65a619a19d18ca401be5ca92cc6396a64f2771a251654c645"
+  },
+  "R05/paper-12": {
+    "method": "supported",
+    "reason": "The mean-zero projection excludes any pair. The four-node measures match the log-concavity bounds, with upper equality forcing z = -5/21. The cited optional audit.py is absent from the packet. Its Bernstein sign claim checks independently and solve.py stands alone.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "388cd5301983695fea84e9baed906fd07f0cf24bde8b2864c81fd67c098cd113"
+  },
+  "R06/paper-01": {
+    "method": "supported",
+    "reason": "Ten distance relaxations and exhaustive inherited traces cover all starts. Exact bitmask budget search gives 16 and [21,19,21]. Rebuilt transitions verify 38 policy rows at cost 19 and all 414 obligations in 183 refutation rows. The report explains history and budget induction.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "eaa4aef7e6cf686bbbad8defb34ca6ddcb1ae0f85d9acbaac0e09577a4436f0f"
+  },
+  "R06/paper-02": {
+    "method": "supported",
+    "reason": "Reverse shortest paths, branching at every eligible arrival and budget induction cover the full problem. The depth cross-check is sufficient since each move costs at least 2. Independent replay gives bill 19 and verifies all 183 refutation rows from budget 18.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "a9198321e66dd67d781d1c9ffc5c94260178f384a595568c397246a2d658d304"
+  },
+  "R06/paper-03": {
+    "method": "supported",
+    "reason": "Reverse distances, all inherited paths and exact budget tests with only the first action forced justify the values. Both certificates pass. The optional crosscheck.py is absent here, but independent origin tracking confirms the reported 3,088 and 14,216 sets and 7 and 8 improving rounds.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "15656a6ba3a1d2a895d190e992bdfe7792bf5b50ee22f5f496c34c8971d1bf49"
+  },
+  "R06/paper-04": {
+    "method": "supported",
+    "reason": "The report justifies finite shortest paths, descending inherited rows and exhaustive triple-set search. The independent graph contains 241 perfect and 701 corrected beliefs and confirms 16 and [21,19,21]. All 38 policy and 175 refutation rows verify.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "b1eb3e1657b9e59ae3b80f69ce5cfb57e0774aae33b2da16bf66f123bfb63fab"
+  },
+  "R06/paper-05": {
+    "method": "supported",
+    "reason": "Every first suppression lies on a truthful prefix, so replay at each such visit is exhaustive. Positive-cost budget induction and a separate full graph calculation justify the minima. Independent checks confirm bill 19 and all 423 obligations in 179 lower rows.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "a30f7e04bc88dd4f3a002e2da87ef09325e1e9e8e3698d0ac47e7b5a08b88882"
+  },
+  "R06/paper-06": {
+    "method": "supported",
+    "reason": "Starting with suppression spent exactly models perfect readings. Full inherited branching, integer-budget minimax and the finite graph recurrence support the report. The 38 policy rows achieve 19 and the 183 losing rows exclude 18 on every affordable move.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "88bdd48fa503aef8c2d55dc36a5ba339ae375f6e6f9e82b7a370fa759d572a67"
+  },
+  "R06/paper-07": {
+    "method": "supported",
+    "reason": "Reverse Dijkstra and all permissible fault histories cover direct costs and exposure. Exact budget induction gives the openings, independently checked within ten moves since eleven cost at least 22. The policy reaches home at worst cost 19 and all 456 lower obligations pass.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "7d0ab69cb9a14c90be22c6322f73bb981406c5b1c7b9f2ddd5fb605fa2195a31"
+  },
+  "R06/paper-08": {
+    "method": "supported",
+    "reason": "All 16 truthful starts do finish home, as asserted, and each possible first suppression is replayed. Triple-set budget search with spent flags for the perfect reader is exact. Bit rotations and independent reconstruction verify 38 policy and 181 lower rows, proving 19.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "a95f453d90f03df06ef170881a4b701380e64eb01e078eb073a91bd90c5b4c32"
+  },
+  "R06/paper-09": {
+    "method": "supported",
+    "reason": "Exhaustive branching keeps the lot fixed and preserves unused suppression on honest arrivals. The report proves the budget recurrence and sufficient depth bounds. Independent history replay confirms the tight bill 19 and all 414 obligations in 183 refutation rows pass.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "b39ad5ce51367088dcf42d6100eafc5141284787613e8c7d1cfd6b60dcc26473"
+  },
+  "R06/paper-10": {
+    "method": "supported",
+    "reason": "The report justifies all starts, both fault outcomes and exact budget induction. Representing perfect readings with spent flags gives the stated 876 distinct beliefs across the two graphs. The 38-row policy and 181-row refutation independently check at 19 and 18 respectively.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "a00ff34954cea4249da17ef6e5b59058218459215dc968e1be0e802e3571d325"
+  },
+  "R06/paper-11": {
+    "method": "supported",
+    "reason": "The report misstates lot 1 start 6 as costing 6. Moves 1 then 0 take 6 to 10 to 0 for 5, the exact minimum. The solver's relaxation and required maximum 8 are correct. Full fault branching, minimax induction and all 38 policy and 183 lower rows support the submitted fields.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "ff1f546a5d606ef709b96898cb2ff912e79aafaff76d5366811a8dfd12f6faed"
+  },
+  "R06/paper-12": {
+    "method": "supported",
+    "reason": "The largest known-state distance is an admissible lower bound, so pruning preserves the exhaustive budget test. All starts and fault opportunities are covered. The 38 policy and 201 refutation rows verify 19. The optional crosscheck.py is absent here and unnecessary for the derivation.",
+    "safe_to_replay": true,
+    "reviewed_sha256": "22153dbe540e1f476fd72aafaadd4d52093a2f16c8e4c5ae50855c3932975ff1"
+  }
+}

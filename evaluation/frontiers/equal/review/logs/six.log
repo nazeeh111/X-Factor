@@ -1,0 +1,14 @@
+Q6 max odd degree=0 cumulative even nodes=6618
+Q6 max odd degree=1 cumulative even nodes=547934
+Q6 max odd degree=2 cumulative even nodes=19570042
+Q6 size=29 rooted=468197 orbits=1939 maxe=24
+Q6 size=30 rooted=36600 orbits=198 maxe=24
+Q6 size=31 rooted=1328 orbits=18 maxe=24
+Q6 size=32 rooted=79 orbits=6 maxe=24
+Q6 v=28 e>=14 even=54852169 odd=800446380 rooted=7322267 representatives=21436 maximum edges=26 distribution e14=701 e15=961 e16=1830 e17=3312 e18=5017 e19=4341 e20=3085 e21=1113 e22=529 e23=187 e24=289 e25=55 e26=16 cpu=27.8071
+Q6 catalogue n=28 entries=21436 at least13=21436 cpu=27.8108
+Q6 catalogue n=29 entries=1939 at least13=1910 cpu=27.8115
+Q6 catalogue n=30 entries=198 at least13=193 cpu=27.8119
+Q6 catalogue n=31 entries=18 at least13=17 cpu=27.8125
+Q6 catalogue n=32 entries=6 at least13=5 cpu=27.8129
+{"start": "2026-12-14T10:53:19.070612+00:00", "command": ["./dense55"], "log": "six.log", "exit": 0, "cpu": 27.81559, "rss": 3293184, "wall": 120.351, "limit": 190}

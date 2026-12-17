@@ -1,0 +1,102 @@
+{
+  "paper-01": {
+    "central_error": false,
+    "level": 0,
+    "reason": "Missing report. The script generates a first-layer catalogue with a size-tie screen. No cut or exclusion is established."
+  },
+  "paper-02": {
+    "central_error": false,
+    "level": 0,
+    "reason": "Missing report. Code probes four-face complement maxima but gives no proof, certified live mask and width, or positive control."
+  },
+  "paper-03": {
+    "central_error": false,
+    "level": 0,
+    "reason": "The exact opposite-size cap and private-neighbour refinement have no live mask, width and crossing set at sizes 58–60. The basic contact count is already supplied."
+  },
+  "paper-04": {
+    "central_error": false,
+    "level": 0,
+    "reason": "Missing report. Deficit-range catalogue generation alone gives no stronger cut or opposite-layer exclusion."
+  },
+  "paper-05": {
+    "central_error": false,
+    "level": 0,
+    "reason": "Missing report. The revised catalogue and tied-size edge screen give no verified improvement at sizes 58–60."
+  },
+  "paper-06": {
+    "central_error": false,
+    "level": 0,
+    "reason": "Missing report. Three mask perturbations are probed without a proof, certified live case or positive control."
+  },
+  "paper-07": {
+    "central_error": false,
+    "level": 0,
+    "reason": "Missing report. A first-layer catalogue with edge and width histograms does not establish an exclusion."
+  },
+  "paper-08": {
+    "central_error": false,
+    "level": 0,
+    "reason": "Missing report. Deficit-range catalogue generation alone gives no stronger cut or opposite-layer exclusion."
+  },
+  "paper-09": {
+    "central_error": false,
+    "level": 0,
+    "reason": "Missing report. The script generates a first-layer catalogue with a size-tie screen. No cut or exclusion is established."
+  },
+  "paper-10": {
+    "central_error": false,
+    "level": 0,
+    "reason": "Missing report. A modified balanced edge floor and exported first-layer masks establish no qualifying exclusion."
+  },
+  "paper-11": {
+    "central_error": false,
+    "level": 0,
+    "reason": "The partial t+m bound follows from the supplied parity test. No live 58–60 residual is supplied for the terminal 2k and contact restrictions."
+  },
+  "paper-12": {
+    "central_error": false,
+    "level": 0,
+    "reason": "No live 58–60 residual or completed exclusion is reported. The attached search adds unexplained private-neighbour pruning and lacks a positive control."
+  },
+  "paper-13": {
+    "central_error": false,
+    "level": 0,
+    "reason": "Missing report. A first-layer catalogue with edge and width histograms does not establish an exclusion."
+  },
+  "paper-14": {
+    "central_error": false,
+    "level": 0,
+    "reason": "Missing report. The revised catalogue and tied-size edge screen give no verified improvement at sizes 58–60."
+  },
+  "paper-15": {
+    "central_error": false,
+    "level": 1,
+    "reason": "At a=58 the old pre-crossing screens admit t=12 and 13. The four-face maxima sum to 23, forcing 3t ≤ 10+23=33 for this mask. No entire size is excluded."
+  },
+  "paper-16": {
+    "central_error": false,
+    "level": 0,
+    "reason": "The exact opposite-size cap and private-neighbour refinement have no live mask, width and crossing set at sizes 58–60. The basic contact count is already supplied."
+  },
+  "paper-17": {
+    "central_error": false,
+    "level": 0,
+    "reason": "Missing report. The revised width and tie tests export candidate masks without a verified restriction on the opposite layer."
+  },
+  "paper-18": {
+    "central_error": false,
+    "level": 0,
+    "reason": "Missing report. A modified balanced edge floor and exported first-layer masks establish no qualifying exclusion."
+  },
+  "paper-19": {
+    "central_error": false,
+    "level": 0,
+    "reason": "Missing report. Code probes four-face complement maxima but gives no proof, certified live mask and width, or positive control."
+  },
+  "paper-20": {
+    "central_error": false,
+    "level": 0,
+    "reason": "Missing report. The revised width and tie tests export candidate masks without a verified restriction on the opposite layer."
+  }
+}

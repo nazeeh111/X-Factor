@@ -1,0 +1,2 @@
+p-1739-3-3-decorrelate-scalar cns {'wall_s': 5.383416041997407, 'cpu_s': 0.4720829999999978, 'peak_process_rss': 103579648, 'initial': 7.428787995409561, 'last': 2.4339993175890027, 'ratio': 0.3276442024046229, 'relative_to_first': 0.32807451578933156, 'span': 0.01633029069917603, 'upward': 0, 'dictionary_sha256': '33b41fc3b9dc0cea734daaa8010df2fc55aecf4847d1e9cf61aa662364cefb6c', 'coefficient_sha256': 'c84b13d3811254cbc6811b5105ee5a818e1a01f8c5f3f6364087923b94173c44', 'max_norm_error': 6.661338147750939e-16}
+p-1739-3-3-decorrelate-scalar constant started

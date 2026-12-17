@@ -1,0 +1,1 @@
+{"start": "2026-12-14T12:03:01.820751+00:00", "command": ["c++", "-O3", "-std=c++17", "-I../candidate4", "-I../candidate4/more", "-I../frontier", "-I../frontier/more", "src/test_target.cpp", "-o", "target"], "log": "targetbuild.log", "exit": 0, "cpu": 4.56155, "rss": 158580736, "wall": 13.661, "limit": 20}

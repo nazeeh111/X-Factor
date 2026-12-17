@@ -1,0 +1,31 @@
+{
+  "body": "Size 58 input q7-58.bin records=281937 from=100000 to=200000 stride=1\na=58 index=100001 layers=1 widths=3 visits=455 stored=48 pairs=344 joins=6 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.016142\nseen=1 candidates=0 checked=0 best=-1 last=0.001734\na=58 index=100002 layers=2 widths=6 visits=1295 stored=238 pairs=7197 joins=23 residual=3 branches=3 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.017081\nseen=2 candidates=0 checked=0 best=-1 last=0.000842\na=58 index=100003 layers=2 widths=6 visits=1295 stored=238 pairs=7197 joins=23 residual=3 branches=3 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.018741\nseen=3 candidates=0 checked=0 best=-1 last=0.001546\na=58 index=110000 layers=8581 widths=13513 visits=4435397 stored=617284 pairs=8248828 joins=538125 residual=43859 branches=63104 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.755733\nseen=10000 candidates=0 checked=0 best=-1 last=2e-06\na=58 index=120000 layers=16882 widths=26699 visits=8781509 stored=1171868 pairs=14271178 joins=2128989 residual=171703 branches=244627 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=1.17759\nseen=20000 candidates=0 checked=0 best=-1 last=2e-06\na=58 index=130000 layers=24316 widths=41568 visits=18862945 stored=2651993 pairs=31944406 joins=5336943 residual=636446 branches=1442311 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=1.98723\nseen=30000 candidates=0 checked=0 best=-1 last=0.000218\na=58 index=140000 layers=32333 widths=56975 visits=28625998 stored=4179811 pairs=44824670 joins=5987951 residual=757116 branches=1818257 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=2.49499\nseen=40000 candidates=0 checked=0 best=-1 last=1e-06\na=58 index=150000 layers=40797 widths=71386 visits=34477893 stored=5002300 pairs=52195928 joins=6840323 residual=922704 branches=2258115 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=2.88205\nseen=50000 candidates=0 checked=0 best=-1 last=3e-06\na=58 index=160000 layers=48184 widths=85111 visits=41388896 stored=5943695 pairs=59202026 joins=7257649 residual=954017 branches=2315564 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=3.25082\nseen=60000 candidates=0 checked=0 best=-1 last=2e-06\na=58 index=170000 layers=55217 widths=103553 visits=57014204 stored=8656720 pairs=76489510 joins=7824762 residual=994699 branches=2400466 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=3.95029\nseen=70000 candidates=0 checked=0 best=-1 last=4e-06\na=58 index=180000 layers=62897 widths=116494 visits=63199449 stored=9364192 pairs=80026932 joins=8449025 residual=1070019 branches=2542869 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=4.2921\nseen=80000 candidates=0 checked=0 best=-1 last=4e-06\na=58 index=190000 layers=71813 widths=130331 visits=67689691 stored=10071339 pairs=88190853 joins=8558232 residual=1082374 branches=2556797 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=4.54527\nseen=90000 candidates=0 checked=0 best=-1 last=5e-06\na=58 index=200000 layers=79272 widths=142817 visits=71581225 stored=10601227 pairs=94824988 joins=9096132 residual=1169797 branches=2698190 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=4.79738\nseen=100000 candidates=0 checked=0 best=-1 last=1e-06\na=58 index=200000 layers=79272 widths=142817 visits=71581225 stored=10601227 pairs=94824988 joins=9096132 residual=1169797 branches=2698190 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=4.79744\nClosed q7-58.bin [100000,200000) of 281937 stride=1 cumulative=100000 candidates=0 direct=0 best=-1 remaining=0\n",
+  "job": {
+    "file": "q7-58.bin",
+    "name": "run-direct1-q7-58-100000-200000",
+    "order": 58,
+    "solver": "direct1",
+    "start": 100000,
+    "stop": 200000
+  },
+  "proof_id": "6ffb250c54a29986af01eb8003880d6f23d47226e4e1e0843e10f54606a30d0f",
+  "receipt": {
+    "cmd": [
+      "./direct1",
+      "58",
+      "q7-58.bin",
+      "100000",
+      "200000",
+      "1"
+    ],
+    "cpu": 4.798949,
+    "cwd": "src",
+    "exit": 0,
+    "maxCPU": 180,
+    "name": "run-direct1-q7-58-100000-200000",
+    "rss": 57196544,
+    "sha256": "ad65ead143cab44f39337211d96bac938887c2b08691d1215150b0a4776c9460",
+    "start": "2026-12-14T21:44:28.621699+00:00",
+    "wall": 15.290113
+  }
+}

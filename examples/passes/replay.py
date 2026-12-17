@@ -35,7 +35,7 @@ def main():
             shutil.copyfile(EXAMPLE / name, fixture / name)
         run = Path(temp) / "run"
         request = call("research", "--run", run, "--config", fixture / "config.json",
-                       "--goal-file", fixture / "objective.txt", "--learning", "off",
+                       "--goal-file", fixture / "objective.txt",
                        "--involvement", "autonomous")
         reply = json.loads((EXAMPLE / "baseline.json").read_text(encoding="utf-8"))
         rejected = call("xfactor.py", "submit", run, "-", payload=dict(
@@ -52,10 +52,6 @@ def main():
         assert baseline["status"] == "verified", baseline
         checkpoint = (run / "state.json").read_bytes()
 
-        for pace in ("hints", "guided", "answers"):
-            packet = call("integrations/passes.py", "learn", run, "--pace", pace)
-            assert packet["pace"] == pace
-            assert packet["finding"] == baseline
         packet = call("integrations/passes.py", "simplify", run)
         basis = packet["basis"]
         assert packet["original_certificate"] == reply["certificate"]
@@ -107,7 +103,7 @@ def main():
         assert counterexample["status"] == "unresolved"
         assert "Lean did not accept" in counterexample["detail"]
         assert (run / "state.json").read_bytes() == checkpoint
-        print("Verified both proof terms (15 → 8 tokens) and exercised all three learning paces.")
+        print("Verified both proof terms (15 → 8 tokens).")
         print("Resumed with the Lean type mismatch, corrected the proof, and checked the 10-token wrapped form.")
         print("Retained the original after invalid, equally long, out-of-vocabulary and stale proposals.")
         print("Lean rejected the adjacent-corner theorem. Run state stayed byte-identical.")

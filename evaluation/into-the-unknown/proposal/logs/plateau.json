@@ -1,0 +1,65 @@
+[
+  {
+    "run": "mix-vector",
+    "max_correlation": 0.08798780125680504,
+    "margin": 0.012012198743194966,
+    "terminal_code_zero": {
+      "capped": false,
+      "cns": false,
+      "constant": false,
+      "half": false,
+      "pooled": false,
+      "reference_cns": false,
+      "reference_zero": false,
+      "spectrum": false,
+      "zero": false
+    },
+    "scaled_control_slope": -0.10000000000000009,
+    "scale": 2.2730423665920605
+  },
+  {
+    "run": "gray-345",
+    "max_correlation": 0.37748788976230224,
+    "margin": -0.2774878897623022,
+    "terminal_code_zero": {
+      "cg": false,
+      "cns": false,
+      "ism": false,
+      "pgm": false,
+      "reference_cg": false,
+      "reference_cns": false,
+      "reference_ism": false,
+      "reference_pgm": false
+    },
+    "scaled_control_slope": -0.09999999999999987,
+    "scale": 0.5298183211279616
+  },
+  {
+    "run": "gray-346",
+    "max_correlation": 0.24601991320870417,
+    "margin": -0.14601991320870417,
+    "terminal_code_zero": {
+      "cg": false,
+      "cns": false,
+      "ism": false,
+      "pgm": false,
+      "reference_cg": false,
+      "reference_cns": false,
+      "reference_ism": false,
+      "reference_pgm": false
+    },
+    "scaled_control_slope": -0.10000000000000006,
+    "scale": 0.8129423240237288
+  },
+  {
+    "run": "color-vector",
+    "max_correlation": 0.22957192865300355,
+    "margin": -0.12957192865300354,
+    "terminal_code_zero": {
+      "pgm": false,
+      "reference_pgm": false
+    },
+    "scaled_control_slope": -0.1,
+    "scale": 0.8711866523641865
+  }
+]

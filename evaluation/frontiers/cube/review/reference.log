@@ -1,0 +1,24 @@
+Q5  v=13  labelled=3337120
+Q5  v=14  labelled=637440
+Q5  v=15  labelled=52832
+Q5  v=16  labelled=1772
+Q6  v=29  joins=164511  orbits=1939  max edges=24
+Q6  v=30  joins=20757  orbits=198  max edges=24
+Q6  v=31  joins=1632  orbits=18  max edges=24
+Q6  v=32  joins=102  orbits=6  max edges=24
+Q7  v=64  candidates=2  orbits=2
+Q7  v=63  candidates=48  orbits=6
+Q7  v=62  candidates=574  orbits=58
+Q7  v=61  candidates=2659  orbits=226
+Q7  v=60  candidates=16435  orbits=1883
+Q7  v=59  candidates=38130  orbits=7452
+Q7  v=58  candidates=16289  orbits=5585
+Q7  v=57  candidates=0  orbits=0
+Q8  vA=64  widths=1  nodes=1  leaves=1  residual=0
+Q8  vA=63  widths=1  nodes=1  leaves=1  residual=0
+Q8  vA=62  widths=10  nodes=330  leaves=320  residual=0
+Q8  vA=61  widths=41  nodes=59259  leaves=41856  residual=0
+Q8  vA=60  widths=686  nodes=707236  leaves=339996  residual=12
+Q8  vA=59  widths=13808  nodes=9447918  leaves=2438717  residual=2004
+Q8  vA=58  widths=7357  nodes=40004300  leaves=1659204  residual=58016
+Verified: a Q8 induced linear forest with >=115 vertices and <=2 isolates has at most 101 edges.

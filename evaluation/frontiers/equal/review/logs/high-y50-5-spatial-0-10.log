@@ -1,0 +1,13 @@
+size 56 input bands/y50-5.bin records=10 from=0 to=10 stride=1
+Priority threshold=48 E=0..55
+a=56 index=1 layers=1 widths=13 visits=128 stored=128 pairs=2109 joins=2095 residual=2092 branches=1838286 degreeOK=161897 fills=14 attempts=40 complete=120271 graphs=27 cpu=0.212248
+seen=1 candidates=118889 checked=1 best=110 last=0.196736
+a=56 index=2 layers=2 widths=26 visits=256 stored=255 pairs=3972 joins=3850 residual=3824 branches=2595256 degreeOK=168429 fills=14 attempts=40 complete=126309 graphs=28 cpu=0.294619
+seen=2 candidates=124852 checked=2 best=110 last=0.082271
+a=56 index=3 layers=3 widths=36 visits=332 stored=331 pairs=4375 joins=4236 residual=4197 branches=2630307 degreeOK=168429 fills=14 attempts=40 complete=126309 graphs=28 cpu=0.310155
+seen=3 candidates=124852 checked=2 best=110 last=0.015448
+a=56 index=4 layers=4 widths=49 visits=460 stored=459 pairs=6577 joins=6369 residual=6306 branches=4717892 degreeOK=313266 fills=26 attempts=76 complete=230772 graphs=33 cpu=0.504042
+seen=4 candidates=227944 checked=4 best=110 last=0.193805
+a=56 index=10 layers=10 widths=118 visits=1060 stored=1057 pairs=13156 joins=12183 residual=12033 branches=8658795 degreeOK=565186 fills=400 attempts=1185 complete=422183 graphs=42 cpu=0.887566
+Closed bands/y50-5.bin [0,10) of 10 stride=1 cumulative=10 candidates=416567 direct=6 best=110
+{"start": "2026-12-14T12:44:04.362779+00:00", "command": ["./spatial", "56", "bands/y50-5.bin", "48", "0", "10", "1"], "log": "high-y50-5-spatial-0-10.log", "exit": 0, "cpu": 0.88777, "rss": 26525696, "wall": 2.324, "limit": 145}

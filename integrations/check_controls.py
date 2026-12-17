@@ -66,6 +66,7 @@ def calibrate(state, check, filename, snapshot, deadline):
             raise subprocess.TimeoutExpired(state["config"]["verifier"], state["config"].get("timeout", 60))
         bounded = dict(state, config=dict(state["config"], timeout=remaining))
         response = control_response(case, number, state["objective"])
+        xfactor.lineage.files(state["config"], response)
         observed = xfactor.invoke(bounded, "verifier", {"objective": state["objective"], "response": response})
         if observed.get("status") not in xfactor.STATUSES or not isinstance(observed.get("detail"), str):
             raise ValueError("invalid verifier output on a registered control")
@@ -88,7 +89,7 @@ def evaluate(config, objective, cases):
     if not isinstance(argv, list) or not argv or not all(isinstance(arg, str) for arg in argv):
         raise ValueError("the config needs a trusted verifier command")
     root = xfactor.verification_root(state)
-    files = cfg.get("evidence_files", [])
+    files = xfactor.lineage.all_files(cfg)
     baseline = xfactor.evidence_snapshot(root, files)
     results = []
     report = {"objective_sha256": hashlib.sha256(objective.encode("utf-8")).hexdigest(),
@@ -106,7 +107,9 @@ def evaluate(config, objective, cases):
             if "verified_claim" in check:
                 result["verified_claim"] = check["verified_claim"]
             result["passed"] = matches(case, check)
-            if files and check["evidence_sha256"] != baseline:
+            selected = xfactor.lineage.files(cfg, response)
+            if files and (check["evidence_sha256"] != {name: baseline[name] for name in selected}
+                          or xfactor.evidence_snapshot(root, files) != baseline):
                 result["passed"] = False
                 report["error"] = "registered evidence differs from the control suite snapshot"
                 break

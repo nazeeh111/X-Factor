@@ -1,0 +1,6 @@
+Pinned inputs checked 45 Python 3.14.7
+Distinct masks 72 from 24 forests and all three least cuts
+Independent opposite cap histogram {92: 72}
+No labelled continuation {'tested': 72, 'independent': 72, 'nodes': 72, 'depth': 0, 'passes': 72} set control {'missing': 36, 'matching': 36}
+CPU seconds 0.3251
+python3 -B -S boundary.py  0.27s user 0.08s system 2% cpu 11.893 total

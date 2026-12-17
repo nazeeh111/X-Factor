@@ -60,7 +60,7 @@ def trial(engine, variant, directory):
         }))
 
     packet = call(engine, directory, "research", OBJECTIVE, "--config", "original.json",
-                  "--run", run, "--learning", "off", "--involvement", "autonomous")
+                  "--run", run, "--involvement", "autonomous")
     assessment = dict(phase="intake", scope="Local synthetic source supplied by the operator.",
                       sources=[], coverage={
                           area: dict(status="not_applicable", detail="Synthetic offline development fixture.")

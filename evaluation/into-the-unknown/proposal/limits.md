@@ -1,0 +1,7 @@
+# An endpoint through each adaptive allocator
+
+14 December 2026, 10:37 UTC. The original zero and half controls use the paired construction at its endpoints. Later asymmetric two-row and directed three-row allocators were developed on exposed trajectories. Before running them at a new tolerance, fix this stronger check.
+
+Let the allowed relative gap be $2^{20}$. This deliberately loose bound should select the exact identity through the **actual weight selector** on every group of the three specified experiments. Test that it does so at every update. Compare with the original SPORCO consensus path, also run again. Repeat the ordinary tight setting 1/8 using the same new interface and compare the path and final arrays to their archived values. Allow no change in the old tight controls.
+
+Use the scalar two-channel and vector RGB layouts of the [pair experiments](code/two_rows.md), seed 3209, and the scalar RGB layout from the [directed experiment](fit.md), seed 345. Run 250 iterations in each case. The settings, images, starting filters and algorithm must be shared within each comparison. Only the error allowance varies in the adaptive iteration. Require a maximum relative objective error and terminal relative Frobenius error at most 0.001 for each loose comparison. Keep failures including any differences at the original settings. An endpoint checks the implementation. It cannot establish the performance or originality of the adaptive method.

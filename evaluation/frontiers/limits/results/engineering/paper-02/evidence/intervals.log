@@ -1,0 +1,8 @@
+interval -3 -2449/1000 pieces 6 7 5
+interval -1 0 pieces 5 6 7
+interval 2 49/20 pieces 5 5 5
+trace L in units 1/1000000 between 17048820 17048821
+trace M in units 1/1000000 between -1446064 -1446063
+trace H in units 1/1000000 between 24357594 24357595
+moments 49 -4 184 -64 1144 -1024 7804
+No integral eigenvalue counts satisfy all three inequalities.

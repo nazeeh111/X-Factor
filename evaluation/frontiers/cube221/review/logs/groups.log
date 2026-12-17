@@ -1,0 +1,14 @@
+Other=110196 mixed=7186 remaining=103010
+e=44 mixed=0 remaining=27821
+e=45 mixed=0 remaining=16645
+e=46 mixed=0 remaining=15609
+e=47 mixed=0 remaining=18209
+e=48 mixed=0 remaining=23675
+e=49 mixed=5810 remaining=899
+e=50 mixed=1149 remaining=147
+e=51 mixed=204 remaining=3
+e=52 mixed=23 remaining=2
+e=53 mixed=0 remaining=0
+e=54 mixed=0 remaining=0
+e=55 mixed=0 remaining=0
+{"start": "2026-12-14T07:10:15.759260+00:00", "command": ["./rows", "groups"], "exit": 0, "log": "groups.log", "cpu": 0.18558, "rss": 28131328, "wall": 1.162}

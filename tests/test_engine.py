@@ -11,11 +11,9 @@ ENGINE = Path(__file__).resolve().parents[1] / "xfactor.py"
 
 class Commands(unittest.TestCase):
     def setUp(self):
-        fixture_dir = ENGINE.parent / "tests" / ".runs"
-        fixture_dir.mkdir(exist_ok=True)
-        tmp = tempfile.TemporaryDirectory(dir=fixture_dir, ignore_cleanup_errors=True)
+        tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.base = Path(tmp.name)
+        self.base = Path(tmp.name).resolve()
         self.run_dir = self.base / "run"
         self.reply = self.base / "reply.json"
 

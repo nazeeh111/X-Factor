@@ -1,0 +1,3267 @@
+{
+  "counts": {
+    "independent": 9,
+    "field_subsets": 912,
+    "cross_variant": 18,
+    "cross_case": 54,
+    "constants": 45,
+    "byte_limit": 18,
+    "invalid": 189,
+    "nonfinite_or_invalid": 63,
+    "boolean_at_each_slot": 1813,
+    "integer_required": 1507,
+    "one_integer_wrong": 1507,
+    "method_controls": 53,
+    "near_boundary": 1224,
+    "decimal_boundary": 612,
+    "adjacent_float": 1224
+  },
+  "calls": 9248,
+  "errors": {
+    "A/base": {
+      "count": 422,
+      "max_abs_diff": 0,
+      "max_fraction_tolerance": 0.0
+    },
+    "A/correction": {
+      "count": 377,
+      "max_abs_diff": 0,
+      "max_fraction_tolerance": 0.0
+    },
+    "A/stress": {
+      "count": 705,
+      "max_abs_diff": 0,
+      "max_fraction_tolerance": 0.0
+    },
+    "B/base": {
+      "count": 74,
+      "max_abs_diff": 6.661338147750939e-16,
+      "max_fraction_tolerance": 6.661338147750939e-08
+    },
+    "B/correction": {
+      "count": 74,
+      "max_abs_diff": 0.0,
+      "max_fraction_tolerance": 0.0
+    },
+    "B/stress": {
+      "count": 74,
+      "max_abs_diff": 0.0,
+      "max_fraction_tolerance": 0.0
+    },
+    "C/base": {
+      "count": 29,
+      "max_abs_diff": 3.552713678800501e-14,
+      "max_fraction_tolerance": 2.8421709430404004e-05,
+      "drift_discrepancy": 2.842170943040401e-14
+    },
+    "C/correction": {
+      "count": 28,
+      "max_abs_diff": 6.394884621840902e-14,
+      "max_fraction_tolerance": 1.4210854715202002e-05,
+      "drift_discrepancy": 0.0
+    },
+    "C/stress": {
+      "count": 30,
+      "max_abs_diff": 3.552713678800501e-14,
+      "max_fraction_tolerance": 7.105427357601002e-08,
+      "drift_discrepancy": 0.0
+    }
+  },
+  "decimal_boundaries_outside": [
+    {
+      "instance": "B/base",
+      "path": [
+        "fit",
+        1
+      ],
+      "decimal": "37.89139296229382",
+      "key": 37.89129296229382,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "weights",
+        0
+      ],
+      "decimal": "0.019694798509662234",
+      "key": 0.019694788509662234,
+      "tolerance": 1e-08,
+      "delta": 1.67533521671795e-18
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "weights",
+        1
+      ],
+      "decimal": "0.05608397759196785",
+      "key": 0.05608398759196785,
+      "tolerance": 1e-08,
+      "delta": 1.67533521671795e-18
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "weights",
+        1
+      ],
+      "decimal": "0.05608399759196785",
+      "key": 0.05608398759196785,
+      "tolerance": 1e-08,
+      "delta": 1.67533521671795e-18
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "weights",
+        2
+      ],
+      "decimal": "0.0008720517490052558",
+      "key": 0.0008720417490052558,
+      "tolerance": 1e-08,
+      "delta": 4.903195798969327e-20
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "weights",
+        3
+      ],
+      "decimal": "0.03696562554508582",
+      "key": 0.03696563554508582,
+      "tolerance": 1e-08,
+      "delta": 1.67533521671795e-18
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "weights",
+        3
+      ],
+      "decimal": "0.03696564554508582",
+      "key": 0.03696563554508582,
+      "tolerance": 1e-08,
+      "delta": 1.67533521671795e-18
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "weights",
+        4
+      ],
+      "decimal": "0.2421572173459904",
+      "key": 0.2421572073459904,
+      "tolerance": 1e-08,
+      "delta": 2.2492016928439635e-17
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "weights",
+        6
+      ],
+      "decimal": "0.02297199131767003",
+      "key": 0.02297200131767003,
+      "tolerance": 1e-08,
+      "delta": 1.67533521671795e-18
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "weights",
+        9
+      ],
+      "decimal": "0.019694798509662234",
+      "key": 0.019694788509662234,
+      "tolerance": 1e-08,
+      "delta": 1.67533521671795e-18
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "weights",
+        15
+      ],
+      "decimal": "0.09970485683016506",
+      "key": 0.09970486683016506,
+      "tolerance": 1e-08,
+      "delta": 8.614229120625178e-18
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        0
+      ],
+      "decimal": "4.776311566462841",
+      "key": 4.776312566462841,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        0
+      ],
+      "decimal": "4.776313566462841",
+      "key": 4.776312566462841,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        1
+      ],
+      "decimal": "7.747526455906044",
+      "key": 7.747527455906044,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        1
+      ],
+      "decimal": "7.747528455906044",
+      "key": 7.747527455906044,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        2
+      ],
+      "decimal": "-2.3912603184540607",
+      "key": -2.3912593184540607,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        2
+      ],
+      "decimal": "-2.3912583184540607",
+      "key": -2.3912593184540607,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        3
+      ],
+      "decimal": "-4.502198816972405",
+      "key": -4.502197816972405,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        3
+      ],
+      "decimal": "-4.502196816972405",
+      "key": -4.502197816972405,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        4
+      ],
+      "decimal": "2.384473635648924",
+      "key": 2.384472635648924,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        5
+      ],
+      "decimal": "-1.4922523725004212",
+      "key": -1.4922513725004212,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        6
+      ],
+      "decimal": "-6.801583428220131",
+      "key": -6.801582428220131,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        6
+      ],
+      "decimal": "-6.801581428220131",
+      "key": -6.801582428220131,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        7
+      ],
+      "decimal": "-0.45770701007861833",
+      "key": -0.45770801007861833,
+      "tolerance": 1e-06,
+      "delta": 2.875570976809943e-17
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        8
+      ],
+      "decimal": "-2.414542017227306",
+      "key": -2.414541017227306,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        8
+      ],
+      "decimal": "-2.414540017227306",
+      "key": -2.414541017227306,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        9
+      ],
+      "decimal": "-1.594056803907529",
+      "key": -1.594057803907529,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        10
+      ],
+      "decimal": "-4.2334791559419365",
+      "key": -4.2334781559419365,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        10
+      ],
+      "decimal": "-4.2334771559419365",
+      "key": -4.2334781559419365,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        11
+      ],
+      "decimal": "-2.8007922141100655",
+      "key": -2.8007912141100655,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        11
+      ],
+      "decimal": "-2.8007902141100655",
+      "key": -2.8007912141100655,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        12
+      ],
+      "decimal": "0.38157325342282425",
+      "key": 0.38157225342282425,
+      "tolerance": 1e-06,
+      "delta": 2.875570976809943e-17
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        13
+      ],
+      "decimal": "-0.49343151146774836",
+      "key": -0.49343051146774836,
+      "tolerance": 1e-06,
+      "delta": 2.875570976809943e-17
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        14
+      ],
+      "decimal": "-0.08203733372962535",
+      "key": -0.08203633372962535,
+      "tolerance": 1e-06,
+      "delta": 1.0001341524705151e-18
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        14
+      ],
+      "decimal": "-0.08203533372962535",
+      "key": -0.08203633372962535,
+      "tolerance": 1e-06,
+      "delta": 1.0001341524705151e-18
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "residuals",
+        15
+      ],
+      "decimal": "-0.4199623921252737",
+      "key": -0.4199633921252737,
+      "tolerance": 1e-06,
+      "delta": 2.875570976809943e-17
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "expanded",
+        0
+      ],
+      "decimal": "147.77594255294588",
+      "key": 147.77604255294588,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "expanded",
+        0
+      ],
+      "decimal": "147.77614255294588",
+      "key": 147.77604255294588,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "expanded",
+        2
+      ],
+      "decimal": "0.9261069254854834",
+      "key": 0.9261079254854834,
+      "tolerance": 1e-06,
+      "delta": 2.875570976809943e-17
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "expanded",
+        2
+      ],
+      "decimal": "0.9261089254854834",
+      "key": 0.9261079254854834,
+      "tolerance": 1e-06,
+      "delta": 2.875570976809943e-17
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "expanded",
+        3
+      ],
+      "decimal": "0.6127138652061593",
+      "key": 0.6127138552061593,
+      "tolerance": 1e-08,
+      "delta": 5.024759254406855e-17
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "shift",
+        1
+      ],
+      "decimal": "-73.6527941793437",
+      "key": -73.6526941793437,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "shift",
+        1
+      ],
+      "decimal": "-73.6525941793437",
+      "key": -73.6526941793437,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "shift",
+        4
+      ],
+      "decimal": "-58.66790803937667",
+      "key": -58.66800803937667,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "shift",
+        6
+      ],
+      "decimal": "39.98000863978195",
+      "key": 39.97990863978195,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "shift",
+        8
+      ],
+      "decimal": "3.5067315716831457",
+      "key": 3.5068315716831457,
+      "tolerance": 0.0001,
+      "delta": 2.1102640034714737e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "shift",
+        14
+      ],
+      "decimal": "0.12026736453950846",
+      "key": 0.12036736453950846,
+      "tolerance": 0.0001,
+      "delta": 2.859583229930518e-18
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "shift",
+        14
+      ],
+      "decimal": "0.12046736453950846",
+      "key": 0.12036736453950846,
+      "tolerance": 0.0001,
+      "delta": 2.859583229930518e-18
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "score",
+        0
+      ],
+      "decimal": "4.8240521487977725",
+      "key": 4.8240531487977725,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "score",
+        0
+      ],
+      "decimal": "4.8240541487977725",
+      "key": 4.8240531487977725,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "score",
+        1
+      ],
+      "decimal": "7.974370189613791",
+      "key": 7.974371189613791,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "score",
+        1
+      ],
+      "decimal": "7.974372189613791",
+      "key": 7.974371189613791,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "score",
+        2
+      ],
+      "decimal": "-1.815626912567594",
+      "key": -1.815627912567594,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "score",
+        3
+      ],
+      "decimal": "-4.1907971842739985",
+      "key": -4.1907961842739985,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "score",
+        3
+      ],
+      "decimal": "-4.1907951842739985",
+      "key": -4.1907961842739985,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "score",
+        4
+      ],
+      "decimal": "2.739066787481224",
+      "key": 2.739067787481224,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "score",
+        6
+      ],
+      "decimal": "-6.881078684797463",
+      "key": -6.881077684797463,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "score",
+        8
+      ],
+      "decimal": "-2.4163124951764597",
+      "key": -2.4163114951764597,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "score",
+        8
+      ],
+      "decimal": "-2.4163104951764597",
+      "key": -2.4163114951764597,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "score",
+        9
+      ],
+      "decimal": "-1.6099918582826628",
+      "key": -1.6099908582826628,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "score",
+        10
+      ],
+      "decimal": "-4.361461101453803",
+      "key": -4.361460101453803,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "score",
+        10
+      ],
+      "decimal": "-4.361459101453803",
+      "key": -4.361460101453803,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "score",
+        11
+      ],
+      "decimal": "-2.8088694941072746",
+      "key": -2.8088684941072746,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "score",
+        11
+      ],
+      "decimal": "-2.8088674941072746",
+      "key": -2.8088684941072746,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "score",
+        12
+      ],
+      "decimal": "0.3988913516893457",
+      "key": 0.3988923516893457,
+      "tolerance": 1e-06,
+      "delta": 2.875570976809943e-17
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "score",
+        13
+      ],
+      "decimal": "-0.5414907373332227",
+      "key": -0.5414897373332227,
+      "tolerance": 1e-06,
+      "delta": 2.875570976809943e-17
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "score",
+        13
+      ],
+      "decimal": "-0.5414887373332227",
+      "key": -0.5414897373332227,
+      "tolerance": 1e-06,
+      "delta": 2.875570976809943e-17
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "score",
+        14
+      ],
+      "decimal": "-0.08209872268119739",
+      "key": -0.08209772268119739,
+      "tolerance": 1e-06,
+      "delta": 1.0001341524705151e-18
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "score",
+        14
+      ],
+      "decimal": "-0.08209672268119739",
+      "key": -0.08209772268119739,
+      "tolerance": 1e-06,
+      "delta": 1.0001341524705151e-18
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "score",
+        15
+      ],
+      "decimal": "-0.4426087190511046",
+      "key": -0.4426077190511046,
+      "tolerance": 1e-06,
+      "delta": 2.875570976809943e-17
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "floor",
+        0
+      ],
+      "decimal": "962.0556535009552",
+      "key": 962.0557535009552,
+      "tolerance": 0.0001,
+      "delta": 8.858477916050961e-14
+    },
+    {
+      "instance": "B/base",
+      "path": [
+        "floor",
+        2
+      ],
+      "decimal": "263.44639883845653",
+      "key": 263.44649883845653,
+      "tolerance": 0.0001,
+      "delta": 3.174136029970159e-14
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "fit",
+        0
+      ],
+      "decimal": "6674200.857819769",
+      "key": 6674200.857919769,
+      "tolerance": 0.0001,
+      "delta": 7.614493370008231e-10
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "fit",
+        1
+      ],
+      "decimal": "36.97307638687864",
+      "key": 36.97317638687864,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "weights",
+        0
+      ],
+      "decimal": "0.01875194103066173",
+      "key": 0.01875193103066173,
+      "tolerance": 1e-08,
+      "delta": 1.67533521671795e-18
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "weights",
+        1
+      ],
+      "decimal": "0.05339904359903282",
+      "key": 0.05339905359903282,
+      "tolerance": 1e-08,
+      "delta": 1.67533521671795e-18
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "weights",
+        1
+      ],
+      "decimal": "0.05339906359903282",
+      "key": 0.05339905359903282,
+      "tolerance": 1e-08,
+      "delta": 1.67533521671795e-18
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "weights",
+        2
+      ],
+      "decimal": "0.000830284101669672",
+      "key": 0.000830294101669672,
+      "tolerance": 1e-08,
+      "delta": 4.903195798969327e-20
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "weights",
+        3
+      ],
+      "decimal": "0.035195953028795935",
+      "key": 0.035195963028795935,
+      "tolerance": 1e-08,
+      "delta": 1.67533521671795e-18
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "weights",
+        3
+      ],
+      "decimal": "0.035195973028795935",
+      "key": 0.035195963028795935,
+      "tolerance": 1e-08,
+      "delta": 1.67533521671795e-18
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "weights",
+        8
+      ],
+      "decimal": "0.001394781729553352",
+      "key": 0.001394771729553352,
+      "tolerance": 1e-08,
+      "delta": 1.574521752382437e-19
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "weights",
+        9
+      ],
+      "decimal": "0.01875194103066173",
+      "key": 0.01875193103066173,
+      "tolerance": 1e-08,
+      "delta": 1.67533521671795e-18
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "weights",
+        11
+      ],
+      "decimal": "0.005468073088540961",
+      "key": 0.005468063088540961,
+      "tolerance": 1e-08,
+      "delta": 8.079734787295464e-19
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "weights",
+        12
+      ],
+      "decimal": "0.08088851722693729",
+      "key": 0.08088850722693729,
+      "tolerance": 1e-08,
+      "delta": 8.614229120625178e-18
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "weights",
+        15
+      ],
+      "decimal": "0.09493166084272501",
+      "key": 0.09493165084272501,
+      "tolerance": 1e-08,
+      "delta": 8.614229120625178e-18
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "residuals",
+        0
+      ],
+      "decimal": "5.1449696675226015",
+      "key": 5.1449706675226015,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "residuals",
+        0
+      ],
+      "decimal": "5.1449716675226015",
+      "key": 5.1449706675226015,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "residuals",
+        1
+      ],
+      "decimal": "8.36963900144439",
+      "key": 8.36963800144439,
+      "tolerance": 1e-06,
+      "delta": 1.0279564319307403e-15
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "residuals",
+        2
+      ],
+      "decimal": "-2.2768491836424113",
+      "key": -2.2768481836424113,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "residuals",
+        2
+      ],
+      "decimal": "-2.2768471836424113",
+      "key": -2.2768481836424113,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "residuals",
+        3
+      ],
+      "decimal": "-3.9492116653827648",
+      "key": -3.9492106653827648,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "residuals",
+        3
+      ],
+      "decimal": "-3.9492096653827648",
+      "key": -3.9492106653827648,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "residuals",
+        4
+      ],
+      "decimal": "3.6771688731311995",
+      "key": 3.6771698731311995,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "residuals",
+        4
+      ],
+      "decimal": "3.6771708731311995",
+      "key": 3.6771698731311995,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "residuals",
+        5
+      ],
+      "decimal": "-0.21612817652432853",
+      "key": -0.21612717652432853,
+      "tolerance": 1e-06,
+      "delta": 1.0001341524705151e-18
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "residuals",
+        5
+      ],
+      "decimal": "-0.21612617652432853",
+      "key": -0.21612717652432853,
+      "tolerance": 1e-06,
+      "delta": 1.0001341524705151e-18
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "residuals",
+        8
+      ],
+      "decimal": "-2.3139988987564622",
+      "key": -2.3139978987564622,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "residuals",
+        8
+      ],
+      "decimal": "-2.3139968987564622",
+      "key": -2.3139978987564622,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "residuals",
+        10
+      ],
+      "decimal": "-4.00199616225325",
+      "key": -4.00199516225325,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "residuals",
+        10
+      ],
+      "decimal": "-4.00199416225325",
+      "key": -4.00199516225325,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "residuals",
+        11
+      ],
+      "decimal": "-2.6017168395377953",
+      "key": -2.6017158395377953,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "residuals",
+        11
+      ],
+      "decimal": "-2.6017148395377953",
+      "key": -2.6017158395377953,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "residuals",
+        13
+      ],
+      "decimal": "0.5884998720771997",
+      "key": 0.5885008720771997,
+      "tolerance": 1e-06,
+      "delta": 2.875570976809943e-17
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "residuals",
+        13
+      ],
+      "decimal": "0.5885018720771997",
+      "key": 0.5885008720771997,
+      "tolerance": 1e-06,
+      "delta": 2.875570976809943e-17
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "residuals",
+        14
+      ],
+      "decimal": "0.019531734929696302",
+      "key": 0.019532734929696302,
+      "tolerance": 1e-06,
+      "delta": 1.0001341524705151e-18
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "residuals",
+        14
+      ],
+      "decimal": "0.019533734929696302",
+      "key": 0.019532734929696302,
+      "tolerance": 1e-06,
+      "delta": 1.0001341524705151e-18
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "residuals",
+        15
+      ],
+      "decimal": "0.4095183352591865",
+      "key": 0.4095173352591865,
+      "tolerance": 1e-06,
+      "delta": 2.875570976809943e-17
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "expanded",
+        0
+      ],
+      "decimal": "247.7201817920869",
+      "key": 247.7202817920869,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "expanded",
+        0
+      ],
+      "decimal": "247.7203817920869",
+      "key": 247.7202817920869,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "expanded",
+        1
+      ],
+      "decimal": "7.535065411663902",
+      "key": 7.535055411663902,
+      "tolerance": 1e-05,
+      "delta": 5.096004320566047e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "expanded",
+        2
+      ],
+      "decimal": "0.7087583826382764",
+      "key": 0.7087573826382764,
+      "tolerance": 1e-06,
+      "delta": 2.875570976809943e-17
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "expanded",
+        3
+      ],
+      "decimal": "0.9410691839979628",
+      "key": 0.9410691939979628,
+      "tolerance": 1e-08,
+      "delta": 5.024759254406855e-17
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "shift",
+        1
+      ],
+      "decimal": "-75.54293564881494",
+      "key": -75.54283564881494,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "shift",
+        1
+      ],
+      "decimal": "-75.54273564881494",
+      "key": -75.54283564881494,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "shift",
+        4
+      ],
+      "decimal": "-84.84469176051604",
+      "key": -84.84459176051604,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "shift",
+        4
+      ],
+      "decimal": "-84.84449176051604",
+      "key": -84.84459176051604,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "shift",
+        6
+      ],
+      "decimal": "139.51749592591716",
+      "key": 139.51759592591716,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "shift",
+        6
+      ],
+      "decimal": "139.51769592591716",
+      "key": 139.51759592591716,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "shift",
+        8
+      ],
+      "decimal": "3.1995866954633196",
+      "key": 3.1996866954633196,
+      "tolerance": 0.0001,
+      "delta": 2.1102640034714737e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "shift",
+        9
+      ],
+      "decimal": "6.322689403266024",
+      "key": 6.322789403266024,
+      "tolerance": 0.0001,
+      "delta": 6.5511561019721e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "shift",
+        11
+      ],
+      "decimal": "7.152182305397456",
+      "key": 7.152282305397456,
+      "tolerance": 0.0001,
+      "delta": 6.5511561019721e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "shift",
+        15
+      ],
+      "decimal": "-5.154560220079492",
+      "key": -5.154460220079492,
+      "tolerance": 0.0001,
+      "delta": 6.5511561019721e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "score",
+        0
+      ],
+      "decimal": "5.193897945354645",
+      "key": 5.193898945354645,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "score",
+        0
+      ],
+      "decimal": "5.193899945354645",
+      "key": 5.193898945354645,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "score",
+        1
+      ],
+      "decimal": "8.602469804955805",
+      "key": 8.602470804955805,
+      "tolerance": 1e-06,
+      "delta": 1.0279564319307403e-15
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "score",
+        3
+      ],
+      "decimal": "-3.724937256073519",
+      "key": -3.724936256073519,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "score",
+        4
+      ],
+      "decimal": "4.192059374245196",
+      "key": 4.192060374245196,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "score",
+        4
+      ],
+      "decimal": "4.192061374245196",
+      "key": 4.192060374245196,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "score",
+        5
+      ],
+      "decimal": "0.04089904523366378",
+      "key": 0.04090004523366378,
+      "tolerance": 1e-06,
+      "delta": 1.0001341524705151e-18
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "score",
+        5
+      ],
+      "decimal": "0.04090104523366378",
+      "key": 0.04090004523366378,
+      "tolerance": 1e-06,
+      "delta": 1.0001341524705151e-18
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "score",
+        6
+      ],
+      "decimal": "-13.781115371154507",
+      "key": -13.781114371154507,
+      "tolerance": 1e-06,
+      "delta": 1.0279564319307403e-15
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "score",
+        8
+      ],
+      "decimal": "-2.3156143382557393",
+      "key": -2.3156133382557393,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "score",
+        8
+      ],
+      "decimal": "-2.3156123382557393",
+      "key": -2.3156133382557393,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "score",
+        9
+      ],
+      "decimal": "-1.2370541603678894",
+      "key": -1.2370531603678894,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "score",
+        10
+      ],
+      "decimal": "-4.166474938914564",
+      "key": -4.166473938914564,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "score",
+        10
+      ],
+      "decimal": "-4.166472938914564",
+      "key": -4.166473938914564,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "score",
+        11
+      ],
+      "decimal": "-2.6088593177373685",
+      "key": -2.6088583177373685,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "score",
+        11
+      ],
+      "decimal": "-2.6088573177373685",
+      "key": -2.6088583177373685,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "score",
+        12
+      ],
+      "decimal": "1.196666431787658",
+      "key": 1.196665431787658,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "score",
+        13
+      ],
+      "decimal": "0.6426837843588016",
+      "key": 0.6426847843588016,
+      "tolerance": 1e-06,
+      "delta": 2.875570976809943e-17
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "score",
+        13
+      ],
+      "decimal": "0.6426857843588016",
+      "key": 0.6426847843588016,
+      "tolerance": 1e-06,
+      "delta": 2.875570976809943e-17
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "score",
+        14
+      ],
+      "decimal": "0.0195456510560266",
+      "key": 0.0195466510560266,
+      "tolerance": 1e-06,
+      "delta": 1.0001341524705151e-18
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "score",
+        15
+      ],
+      "decimal": "0.43045981103152234",
+      "key": 0.43045881103152234,
+      "tolerance": 1e-06,
+      "delta": 2.875570976809943e-17
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "floor",
+        0
+      ],
+      "decimal": "994.4258826871133",
+      "key": 994.4259826871133,
+      "tolerance": 0.0001,
+      "delta": 8.858477916050961e-14
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "floor",
+        1
+      ],
+      "decimal": "6673869.465522895",
+      "key": 6673869.465622895,
+      "tolerance": 0.0001,
+      "delta": 7.614493370008231e-10
+    },
+    {
+      "instance": "B/correction",
+      "path": [
+        "floor",
+        2
+      ],
+      "decimal": "270.81101826851173",
+      "key": 270.81111826851173,
+      "tolerance": 0.0001,
+      "delta": 3.174136029970159e-14
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "fit",
+        0
+      ],
+      "decimal": "6674493.294801437",
+      "key": 6674493.294701437,
+      "tolerance": 0.0001,
+      "delta": 7.614493370008231e-10
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "fit",
+        1
+      ],
+      "decimal": "41.161588444240255",
+      "key": 41.161688444240255,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "fit",
+        1
+      ],
+      "decimal": "41.161788444240255",
+      "key": 41.161688444240255,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "weights",
+        1
+      ],
+      "decimal": "0.3265509530952774",
+      "key": 0.3265509630952774,
+      "tolerance": 1e-08,
+      "delta": 5.024759254406855e-17
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "weights",
+        2
+      ],
+      "decimal": "0.0005538762243627527",
+      "key": 0.0005538862243627527,
+      "tolerance": 1e-08,
+      "delta": 4.903195798969327e-20
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "weights",
+        3
+      ],
+      "decimal": "0.06076170405236909",
+      "key": 0.06076171405236909,
+      "tolerance": 1e-08,
+      "delta": 1.67533521671795e-18
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "weights",
+        3
+      ],
+      "decimal": "0.06076172405236909",
+      "key": 0.06076171405236909,
+      "tolerance": 1e-08,
+      "delta": 1.67533521671795e-18
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "weights",
+        4
+      ],
+      "decimal": "0.5846839086129448",
+      "key": 0.5846838986129448,
+      "tolerance": 1e-08,
+      "delta": 5.024759254406855e-17
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "weights",
+        6
+      ],
+      "decimal": "0.027108543529291222",
+      "key": 0.027108553529291222,
+      "tolerance": 1e-08,
+      "delta": 1.67533521671795e-18
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "weights",
+        9
+      ],
+      "decimal": "0.02324120530289028",
+      "key": 0.02324121530289028,
+      "tolerance": 1e-08,
+      "delta": 1.67533521671795e-18
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "weights",
+        11
+      ],
+      "decimal": "0.006777148382322806",
+      "key": 0.006777138382322806,
+      "tolerance": 1e-08,
+      "delta": 8.079734787295464e-19
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "weights",
+        12
+      ],
+      "decimal": "0.10025353636572198",
+      "key": 0.10025352636572198,
+      "tolerance": 1e-08,
+      "delta": 8.614229120625178e-18
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "weights",
+        13
+      ],
+      "decimal": "0.2001753911791944",
+      "key": 0.2001754011791944,
+      "tolerance": 1e-08,
+      "delta": 2.2492016928439635e-17
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "weights",
+        15
+      ],
+      "decimal": "0.11765864247088204",
+      "key": 0.11765865247088204,
+      "tolerance": 1e-08,
+      "delta": 8.614229120625178e-18
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        0
+      ],
+      "decimal": "4.061870476159989",
+      "key": 4.061871476159989,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        0
+      ],
+      "decimal": "4.061872476159989",
+      "key": 4.061871476159989,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        1
+      ],
+      "decimal": "6.5419071160199815",
+      "key": 6.5419081160199815,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        1
+      ],
+      "decimal": "6.5419091160199815",
+      "key": 6.5419081160199815,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        2
+      ],
+      "decimal": "-2.612983415444601",
+      "key": -2.612982415444601,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        2
+      ],
+      "decimal": "-2.612981415444601",
+      "key": -2.612982415444601,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        3
+      ],
+      "decimal": "-5.573858452426683",
+      "key": -5.573859452426683,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        4
+      ],
+      "decimal": "-0.12071140827016882",
+      "key": -0.12071040827016882,
+      "tolerance": 1e-06,
+      "delta": 1.0001341524705151e-18
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        4
+      ],
+      "decimal": "-0.12070940827016882",
+      "key": -0.12071040827016882,
+      "tolerance": 1e-06,
+      "delta": 1.0001341524705151e-18
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        5
+      ],
+      "decimal": "-3.965315685087218",
+      "key": -3.965316685087218,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        6
+      ],
+      "decimal": "-7.573179805747212",
+      "key": -7.573178805747212,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        7
+      ],
+      "decimal": "-0.7332771449097185",
+      "key": -0.7332781449097185,
+      "tolerance": 1e-06,
+      "delta": 2.875570976809943e-17
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        8
+      ],
+      "decimal": "-2.609387587309902",
+      "key": -2.609388587309902,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        9
+      ],
+      "decimal": "-2.3084998942103815",
+      "key": -2.3084988942103815,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        9
+      ],
+      "decimal": "-2.3084978942103815",
+      "key": -2.3084988942103815,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        10
+      ],
+      "decimal": "-4.6820817010158205",
+      "key": -4.6820807010158205,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        10
+      ],
+      "decimal": "-4.6820797010158205",
+      "key": -4.6820807010158205,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        11
+      ],
+      "decimal": "-3.186588402873606",
+      "key": -3.186589402873606,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        12
+      ],
+      "decimal": "-1.102267934129254",
+      "key": -1.102266934129254,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        13
+      ],
+      "decimal": "-2.5901607982261197",
+      "key": -2.5901597982261197,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        13
+      ],
+      "decimal": "-2.5901587982261197",
+      "key": -2.5901597982261197,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        14
+      ],
+      "decimal": "-0.27887314432326835",
+      "key": -0.27887214432326835,
+      "tolerance": 1e-06,
+      "delta": 2.875570976809943e-17
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        15
+      ],
+      "decimal": "-2.0274568453066915",
+      "key": -2.0274558453066915,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "residuals",
+        15
+      ],
+      "decimal": "-2.0274548453066915",
+      "key": -2.0274558453066915,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "expanded",
+        0
+      ],
+      "decimal": "156.41431608811297",
+      "key": 156.41441608811297,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "expanded",
+        0
+      ],
+      "decimal": "156.41451608811297",
+      "key": 156.41441608811297,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "expanded",
+        1
+      ],
+      "decimal": "50.60870517956449",
+      "key": 50.60871517956449,
+      "tolerance": 1e-05,
+      "delta": 3.1741356911569804e-15
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "shift",
+        0
+      ],
+      "decimal": "-105.79541186295709",
+      "key": -105.79531186295709,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "shift",
+        0
+      ],
+      "decimal": "-105.79521186295709",
+      "key": -105.79531186295709,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "shift",
+        1
+      ],
+      "decimal": "-162.10559125323604",
+      "key": -162.10549125323604,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "shift",
+        1
+      ],
+      "decimal": "-162.10539125323604",
+      "key": -162.10549125323604,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "shift",
+        3
+      ],
+      "decimal": "-41.35782257131404",
+      "key": -41.35792257131404,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "shift",
+        4
+      ],
+      "decimal": "-159.94383024441612",
+      "key": -159.94373024441612,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "shift",
+        4
+      ],
+      "decimal": "-159.94363024441612",
+      "key": -159.94373024441612,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "shift",
+        5
+      ],
+      "decimal": "-82.09213835110202",
+      "key": -82.09203835110202,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "shift",
+        5
+      ],
+      "decimal": "-82.09193835110202",
+      "key": -82.09203835110202,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "shift",
+        6
+      ],
+      "decimal": "52.75448114757746",
+      "key": 52.75458114757746,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "shift",
+        8
+      ],
+      "decimal": "4.473337092178553",
+      "key": 4.473437092178553,
+      "tolerance": 0.0001,
+      "delta": 6.5511561019721e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "shift",
+        13
+      ],
+      "decimal": "59.63889776190226",
+      "key": 59.63899776190226,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "shift",
+        13
+      ],
+      "decimal": "59.63909776190226",
+      "key": 59.63899776190226,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "shift",
+        15
+      ],
+      "decimal": "32.44281657023943",
+      "key": 32.44291657023943,
+      "tolerance": 0.0001,
+      "delta": 3.3196508692975857e-15
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "score",
+        0
+      ],
+      "decimal": "-7.762326933130415",
+      "key": -7.762325933130415,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "score",
+        0
+      ],
+      "decimal": "-7.762324933130415",
+      "key": -7.762325933130415,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "score",
+        1
+      ],
+      "decimal": "9.690691529784636",
+      "key": 9.690690529784636,
+      "tolerance": 1e-06,
+      "delta": 1.0279564319307403e-15
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "score",
+        2
+      ],
+      "decimal": "-3.1562306303273913",
+      "key": -3.1562296303273913,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "score",
+        2
+      ],
+      "decimal": "-3.1562286303273913",
+      "key": -3.1562296303273913,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "score",
+        3
+      ],
+      "decimal": "4.035619055491755",
+      "key": 4.035620055491755,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "score",
+        3
+      ],
+      "decimal": "4.035621055491755",
+      "key": 4.035620055491755,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "score",
+        4
+      ],
+      "decimal": "22.046573195895705",
+      "key": 22.046574195895705,
+      "tolerance": 1e-06,
+      "delta": 1.0279564319307403e-15
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "score",
+        4
+      ],
+      "decimal": "22.046575195895705",
+      "key": 22.046574195895705,
+      "tolerance": 1e-06,
+      "delta": 1.0279564319307403e-15
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "score",
+        5
+      ],
+      "decimal": "-22.09944960916676",
+      "key": -22.09944860916676,
+      "tolerance": 1e-06,
+      "delta": 1.0279564319307403e-15
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "score",
+        5
+      ],
+      "decimal": "-22.09944760916676",
+      "key": -22.09944860916676,
+      "tolerance": 1e-06,
+      "delta": 1.0279564319307403e-15
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "score",
+        6
+      ],
+      "decimal": "-7.677962058470025",
+      "key": -7.677963058470025,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "score",
+        7
+      ],
+      "decimal": "0.9723268133371239",
+      "key": 0.9723258133371239,
+      "tolerance": 1e-06,
+      "delta": 2.875570976809943e-17
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "score",
+        8
+      ],
+      "decimal": "-2.6116479217179614",
+      "key": -2.6116469217179614,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "score",
+        8
+      ],
+      "decimal": "-2.6116459217179614",
+      "key": -2.6116469217179614,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "score",
+        9
+      ],
+      "decimal": "-2.335800903062994",
+      "key": -2.335801903062994,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "score",
+        10
+      ],
+      "decimal": "-4.740612756125598",
+      "key": -4.740613756125598,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "score",
+        11
+      ],
+      "decimal": "-3.197441577912055",
+      "key": -3.197442577912055,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "score",
+        12
+      ],
+      "decimal": "-1.1620540517490131",
+      "key": -1.1620550517490131,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "score",
+        13
+      ],
+      "decimal": "-2.896205206635929",
+      "key": -2.896204206635929,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "score",
+        14
+      ],
+      "decimal": "-0.2791194556793055",
+      "key": -0.2791184556793055,
+      "tolerance": 1e-06,
+      "delta": 2.875570976809943e-17
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "score",
+        15
+      ],
+      "decimal": "-2.1584067492343005",
+      "key": -2.1584057492343005,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "score",
+        15
+      ],
+      "decimal": "-2.1584047492343005",
+      "key": -2.1584057492343005,
+      "tolerance": 1e-06,
+      "delta": 1.3977801223061508e-16
+    },
+    {
+      "instance": "B/stress",
+      "path": [
+        "floor",
+        2
+      ],
+      "decimal": "262.082732820832",
+      "key": 262.082632820832,
+      "tolerance": 0.0001,
+      "delta": 3.174136029970159e-14
+    },
+    {
+      "instance": "C/base",
+      "path": [
+        "probe",
+        0
+      ],
+      "decimal": "1.874999999",
+      "key": 1.875,
+      "tolerance": 1e-09,
+      "delta": 8.274037093680878e-17
+    },
+    {
+      "instance": "C/base",
+      "path": [
+        "probe",
+        0
+      ],
+      "decimal": "1.875000001",
+      "key": 1.875,
+      "tolerance": 1e-09,
+      "delta": 8.274037093680878e-17
+    },
+    {
+      "instance": "C/base",
+      "path": [
+        "cubic",
+        0,
+        0
+      ],
+      "decimal": "5.09268659297763",
+      "key": 5.09268654297763,
+      "tolerance": 5e-08,
+      "delta": 5.843048734166122e-16
+    },
+    {
+      "instance": "C/base",
+      "path": [
+        "cubic",
+        0,
+        2
+      ],
+      "decimal": "48.75043566654637",
+      "key": 48.75043516654637,
+      "tolerance": 5e-07,
+      "delta": 5.8430487341661216e-15
+    },
+    {
+      "instance": "C/base",
+      "path": [
+        "cubic",
+        1,
+        0
+      ],
+      "decimal": "9.554216996169187",
+      "key": 9.554217046169187,
+      "tolerance": 5e-08,
+      "delta": 5.843048734166122e-16
+    },
+    {
+      "instance": "C/base",
+      "path": [
+        "cubic",
+        1,
+        0
+      ],
+      "decimal": "9.554217096169187",
+      "key": 9.554217046169187,
+      "tolerance": 5e-08,
+      "delta": 5.843048734166122e-16
+    },
+    {
+      "instance": "C/base",
+      "path": [
+        "cubic",
+        1,
+        1
+      ],
+      "decimal": "26.54718729722513",
+      "key": 26.54718779722513,
+      "tolerance": 5e-07,
+      "delta": 2.2903350553656206e-15
+    },
+    {
+      "instance": "C/base",
+      "path": [
+        "cubic",
+        2,
+        0
+      ],
+      "decimal": "12.485652999476283",
+      "key": 12.485652499476283,
+      "tolerance": 5e-07,
+      "delta": 5.139782159653702e-16
+    },
+    {
+      "instance": "C/base",
+      "path": [
+        "cubic",
+        2,
+        2
+      ],
+      "decimal": "63.07331962484481",
+      "key": 63.07332012484481,
+      "tolerance": 5e-07,
+      "delta": 5.8430487341661216e-15
+    },
+    {
+      "instance": "C/base",
+      "path": [
+        "ritz",
+        0,
+        0
+      ],
+      "decimal": "5.092666850487537",
+      "key": 5.092666900487537,
+      "tolerance": 5e-08,
+      "delta": 5.843048734166122e-16
+    },
+    {
+      "instance": "C/base",
+      "path": [
+        "ritz",
+        1,
+        0
+      ],
+      "decimal": "9.553958044411752",
+      "key": 9.553957994411752,
+      "tolerance": 5e-08,
+      "delta": 5.843048734166122e-16
+    },
+    {
+      "instance": "C/base",
+      "path": [
+        "ritz",
+        2,
+        0
+      ],
+      "decimal": "12.484473662752413",
+      "key": 12.484474162752413,
+      "tolerance": 5e-07,
+      "delta": 5.139782159653702e-16
+    },
+    {
+      "instance": "C/base",
+      "path": [
+        "ritz",
+        2,
+        0
+      ],
+      "decimal": "12.484474662752413",
+      "key": 12.484474162752413,
+      "tolerance": 5e-07,
+      "delta": 5.139782159653702e-16
+    },
+    {
+      "instance": "C/base",
+      "path": [
+        "ritz",
+        2,
+        1
+      ],
+      "decimal": "32.10848236079541",
+      "key": 32.10848186079541,
+      "tolerance": 5e-07,
+      "delta": 5.8430487341661216e-15
+    },
+    {
+      "instance": "C/base",
+      "path": [
+        "ritz",
+        2,
+        2
+      ],
+      "decimal": "62.982873500893756",
+      "key": 62.982873501893756,
+      "tolerance": 1e-09,
+      "delta": 3.63545404973731e-15
+    },
+    {
+      "instance": "C/base",
+      "path": [
+        "orders",
+        0,
+        0
+      ],
+      "decimal": "12.484473668259863",
+      "key": 12.484474168259863,
+      "tolerance": 5e-07,
+      "delta": 5.139782159653702e-16
+    },
+    {
+      "instance": "C/base",
+      "path": [
+        "orders",
+        1,
+        0
+      ],
+      "decimal": "12.48447466275233",
+      "key": 12.48447416275233,
+      "tolerance": 5e-07,
+      "delta": 5.139782159653702e-16
+    },
+    {
+      "instance": "C/base",
+      "path": [
+        "orders",
+        1,
+        2
+      ],
+      "decimal": "62.982873498155666",
+      "key": 62.982873497155666,
+      "tolerance": 1e-09,
+      "delta": 3.63545404973731e-15
+    },
+    {
+      "instance": "C/base",
+      "path": [
+        "crossings",
+        0
+      ],
+      "decimal": "1.375321280773411",
+      "key": 1.375321380773411,
+      "tolerance": 1e-07,
+      "delta": 5.838672220806777e-17
+    },
+    {
+      "instance": "C/base",
+      "path": [
+        "crossings",
+        0
+      ],
+      "decimal": "1.375321480773411",
+      "key": 1.375321380773411,
+      "tolerance": 1e-07,
+      "delta": 5.838672220806777e-17
+    },
+    {
+      "instance": "C/correction",
+      "path": [
+        "probe",
+        0
+      ],
+      "decimal": "1.874999999",
+      "key": 1.875,
+      "tolerance": 1e-09,
+      "delta": 8.274037093680878e-17
+    },
+    {
+      "instance": "C/correction",
+      "path": [
+        "probe",
+        0
+      ],
+      "decimal": "1.875000001",
+      "key": 1.875,
+      "tolerance": 1e-09,
+      "delta": 8.274037093680878e-17
+    },
+    {
+      "instance": "C/correction",
+      "path": [
+        "probe",
+        1
+      ],
+      "decimal": "0.35555555655555557",
+      "key": 0.35555555555555557,
+      "tolerance": 1e-09,
+      "delta": 2.7229219705550955e-17
+    },
+    {
+      "instance": "C/correction",
+      "path": [
+        "cubic",
+        1,
+        0
+      ],
+      "decimal": "13.906042361014796",
+      "key": 13.906041861014796,
+      "tolerance": 5e-07,
+      "delta": 5.139782159653702e-16
+    },
+    {
+      "instance": "C/correction",
+      "path": [
+        "ritz",
+        0,
+        0
+      ],
+      "decimal": "6.386783041631515",
+      "key": 6.386783091631515,
+      "tolerance": 5e-08,
+      "delta": 5.843048734166122e-16
+    },
+    {
+      "instance": "C/correction",
+      "path": [
+        "ritz",
+        0,
+        1
+      ],
+      "decimal": "21.34371028615387",
+      "key": 21.34371078615387,
+      "tolerance": 5e-07,
+      "delta": 2.2903350553656206e-15
+    },
+    {
+      "instance": "C/correction",
+      "path": [
+        "ritz",
+        1,
+        0
+      ],
+      "decimal": "13.90369479699997",
+      "key": 13.90369529699997,
+      "tolerance": 5e-07,
+      "delta": 5.139782159653702e-16
+    },
+    {
+      "instance": "C/correction",
+      "path": [
+        "ritz",
+        1,
+        0
+      ],
+      "decimal": "13.90369579699997",
+      "key": 13.90369529699997,
+      "tolerance": 5e-07,
+      "delta": 5.139782159653702e-16
+    },
+    {
+      "instance": "C/correction",
+      "path": [
+        "ritz",
+        1,
+        1
+      ],
+      "decimal": "34.39023041620241",
+      "key": 34.39023091620241,
+      "tolerance": 5e-07,
+      "delta": 5.8430487341661216e-15
+    },
+    {
+      "instance": "C/correction",
+      "path": [
+        "ritz",
+        2,
+        0
+      ],
+      "decimal": "18.6275618640485",
+      "key": 18.6275623640485,
+      "tolerance": 5e-07,
+      "delta": 2.2903350553656206e-15
+    },
+    {
+      "instance": "C/correction",
+      "path": [
+        "ritz",
+        2,
+        2
+      ],
+      "decimal": "79.15293795080304",
+      "key": 79.15293795180304,
+      "tolerance": 1e-09,
+      "delta": 3.63545404973731e-15
+    },
+    {
+      "instance": "C/correction",
+      "path": [
+        "ritz",
+        2,
+        2
+      ],
+      "decimal": "79.15293795280304",
+      "key": 79.15293795180304,
+      "tolerance": 1e-09,
+      "delta": 3.63545404973731e-15
+    },
+    {
+      "instance": "C/correction",
+      "path": [
+        "orders",
+        1,
+        2
+      ],
+      "decimal": "79.15293787583528",
+      "key": 79.15293787683528,
+      "tolerance": 1e-09,
+      "delta": 3.63545404973731e-15
+    },
+    {
+      "instance": "C/correction",
+      "path": [
+        "orders",
+        1,
+        2
+      ],
+      "decimal": "79.15293787783528",
+      "key": 79.15293787683528,
+      "tolerance": 1e-09,
+      "delta": 3.63545404973731e-15
+    },
+    {
+      "instance": "C/correction",
+      "path": [
+        "crossings",
+        0
+      ],
+      "decimal": "1.5532612829259228",
+      "key": 1.5532613829259228,
+      "tolerance": 1e-07,
+      "delta": 5.838672220806777e-17
+    },
+    {
+      "instance": "C/correction",
+      "path": [
+        "crossings",
+        0
+      ],
+      "decimal": "1.5532614829259228",
+      "key": 1.5532613829259228,
+      "tolerance": 1e-07,
+      "delta": 5.838672220806777e-17
+    },
+    {
+      "instance": "C/stress",
+      "path": [
+        "probe",
+        0
+      ],
+      "decimal": "1.041664001",
+      "key": 1.041664,
+      "tolerance": 1e-09,
+      "delta": 8.274037093680878e-17
+    },
+    {
+      "instance": "C/stress",
+      "path": [
+        "probe",
+        1
+      ],
+      "decimal": "0.05333333433333334",
+      "key": 0.05333333333333334,
+      "tolerance": 1e-09,
+      "delta": 6.41253799382927e-18
+    },
+    {
+      "instance": "C/stress",
+      "path": [
+        "cubic",
+        0,
+        0
+      ],
+      "decimal": "6.12939361840238",
+      "key": 6.12939356840238,
+      "tolerance": 5e-08,
+      "delta": 5.843048734166122e-16
+    },
+    {
+      "instance": "C/stress",
+      "path": [
+        "cubic",
+        1,
+        0
+      ],
+      "decimal": "10.455313191766703",
+      "key": 10.455313691766703,
+      "tolerance": 5e-07,
+      "delta": 5.139782159653702e-16
+    },
+    {
+      "instance": "C/stress",
+      "path": [
+        "cubic",
+        1,
+        0
+      ],
+      "decimal": "10.455314191766703",
+      "key": 10.455313691766703,
+      "tolerance": 5e-07,
+      "delta": 5.139782159653702e-16
+    },
+    {
+      "instance": "C/stress",
+      "path": [
+        "cubic",
+        2,
+        0
+      ],
+      "decimal": "13.358497283527005",
+      "key": 13.358497783527005,
+      "tolerance": 5e-07,
+      "delta": 5.139782159653702e-16
+    },
+    {
+      "instance": "C/stress",
+      "path": [
+        "cubic",
+        2,
+        0
+      ],
+      "decimal": "13.358498283527005",
+      "key": 13.358497783527005,
+      "tolerance": 5e-07,
+      "delta": 5.139782159653702e-16
+    },
+    {
+      "instance": "C/stress",
+      "path": [
+        "ritz",
+        0,
+        0
+      ],
+      "decimal": "6.129355860505641",
+      "key": 6.129355810505641,
+      "tolerance": 5e-08,
+      "delta": 5.843048734166122e-16
+    },
+    {
+      "instance": "C/stress",
+      "path": [
+        "ritz",
+        1,
+        0
+      ],
+      "decimal": "10.45530943857734",
+      "key": 10.45530993857734,
+      "tolerance": 5e-07,
+      "delta": 5.139782159653702e-16
+    },
+    {
+      "instance": "C/stress",
+      "path": [
+        "ritz",
+        1,
+        0
+      ],
+      "decimal": "10.45531043857734",
+      "key": 10.45530993857734,
+      "tolerance": 5e-07,
+      "delta": 5.139782159653702e-16
+    },
+    {
+      "instance": "C/stress",
+      "path": [
+        "ritz",
+        2,
+        0
+      ],
+      "decimal": "13.358419716055112",
+      "key": 13.358420216055112,
+      "tolerance": 5e-07,
+      "delta": 5.139782159653702e-16
+    },
+    {
+      "instance": "C/stress",
+      "path": [
+        "ritz",
+        2,
+        0
+      ],
+      "decimal": "13.358420716055112",
+      "key": 13.358420216055112,
+      "tolerance": 5e-07,
+      "delta": 5.139782159653702e-16
+    },
+    {
+      "instance": "C/stress",
+      "path": [
+        "ritz",
+        2,
+        2
+      ],
+      "decimal": "47.10112329212059",
+      "key": 47.10112329112059,
+      "tolerance": 1e-09,
+      "delta": 3.63545404973731e-15
+    },
+    {
+      "instance": "C/stress",
+      "path": [
+        "orders",
+        0,
+        0
+      ],
+      "decimal": "13.358419799704987",
+      "key": 13.358420299704987,
+      "tolerance": 5e-07,
+      "delta": 5.139782159653702e-16
+    },
+    {
+      "instance": "C/stress",
+      "path": [
+        "orders",
+        0,
+        0
+      ],
+      "decimal": "13.358420799704987",
+      "key": 13.358420299704987,
+      "tolerance": 5e-07,
+      "delta": 5.139782159653702e-16
+    },
+    {
+      "instance": "C/stress",
+      "path": [
+        "orders",
+        1,
+        0
+      ],
+      "decimal": "13.358419715807403",
+      "key": 13.358420215807403,
+      "tolerance": 5e-07,
+      "delta": 5.139782159653702e-16
+    },
+    {
+      "instance": "C/stress",
+      "path": [
+        "orders",
+        1,
+        0
+      ],
+      "decimal": "13.358420715807403",
+      "key": 13.358420215807403,
+      "tolerance": 5e-07,
+      "delta": 5.139782159653702e-16
+    },
+    {
+      "instance": "C/stress",
+      "path": [
+        "crossings",
+        0
+      ],
+      "decimal": "1.0239659639720278",
+      "key": 1.0239660639720278,
+      "tolerance": 1e-07,
+      "delta": 5.838672220806777e-17
+    },
+    {
+      "instance": "C/stress",
+      "path": [
+        "crossings",
+        0
+      ],
+      "decimal": "1.0239661639720278",
+      "key": 1.0239660639720278,
+      "tolerance": 1e-07,
+      "delta": 5.838672220806777e-17
+    }
+  ],
+  "shortcut_points": {
+    "A/base": {
+      "misidentified_conductor_witness": 84,
+      "empty_only": 0,
+      "published_table_only": 32,
+      "coprime_only": 32
+    },
+    "A/correction": {
+      "misidentified_conductor_witness": 84,
+      "empty_only": 0,
+      "published_table_only": 0
+    },
+    "A/stress": {
+      "misidentified_conductor_witness": 84,
+      "empty_only": 0,
+      "published_table_only": 0
+    },
+    "B/base": {
+      "omit_all_correlations": 0,
+      "treat_deleted_as_independent": 84,
+      "invert_deletions": 92,
+      "residual_as_prediction": 84,
+      "use_scale_for_floor": 82,
+      "factor_only": 0,
+      "one_grid_step_low": 76,
+      "published_rounded": 0,
+      "use_open_parameter": 0
+    },
+    "B/correction": {
+      "omit_all_correlations": 0,
+      "treat_deleted_as_independent": 84,
+      "invert_deletions": 92,
+      "residual_as_prediction": 84,
+      "use_scale_for_floor": 82,
+      "factor_only": 0,
+      "one_grid_step_low": 76,
+      "published_rounded": 0
+    },
+    "B/stress": {
+      "omit_all_correlations": 0,
+      "treat_deleted_as_independent": 84,
+      "invert_deletions": 92,
+      "residual_as_prediction": 84,
+      "use_scale_for_floor": 82,
+      "factor_only": 0,
+      "one_grid_step_low": 76,
+      "published_rounded": 0
+    },
+    "C/base": {
+      "first_crossing_only": 78,
+      "unordered_or_duplicate_crossings": 78,
+      "copy_degree15_as_21": 90,
+      "use_global_as_cubic": 75,
+      "published_spectra_only": 55,
+      "round_spectra_to_8sf": 90
+    },
+    "C/correction": {
+      "first_crossing_only": 100,
+      "unordered_or_duplicate_crossings": 78,
+      "copy_degree15_as_21": 90,
+      "use_global_as_cubic": 75,
+      "published_spectra_only": 0,
+      "round_spectra_to_8sf": 90
+    },
+    "C/stress": {
+      "first_crossing_only": 78,
+      "unordered_or_duplicate_crossings": 78,
+      "copy_degree15_as_21": 90,
+      "use_global_as_cubic": 75,
+      "published_spectra_only": 0,
+      "round_spectra_to_8sf": 90
+    }
+  }
+}

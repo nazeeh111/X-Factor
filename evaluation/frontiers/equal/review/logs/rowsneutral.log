@@ -1,0 +1,2 @@
+Rows neutral=1 groups=40 skipped=0 products=262440 local=1271 charge failures=0 retained=1271 positive width=57 nonempty groups=40
+{"start": "2026-12-14T12:26:25.105940+00:00", "command": ["./rowcheck", "1"], "log": "rowsneutral.log", "exit": 0, "cpu": 0.35443, "rss": 19857408, "wall": 1.255, "limit": 18}

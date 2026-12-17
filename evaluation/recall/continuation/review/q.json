@@ -1,0 +1,681 @@
+[
+  {
+    "domain": "engineering",
+    "id": "mtb3mvzejv8g",
+    "objective": "On the short cotton tour order, is it worth relaxing the four-piece ceiling for a gain of at least eight points?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "rm0pm1vpcc5n",
+    "note": "Use sixteen as the total.",
+    "objective": "Which counts go into the reversal average for unrestricted eight-part compositions?"
+  },
+  {
+    "domain": "musicology",
+    "id": "o8sg01z5vj9u",
+    "note": "Look at the east copy with the last sign of the opening omitted.",
+    "objective": "What alignment ambiguity did we find at the opening of the Bridge song?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "fykp7005plp3",
+    "note": "Winter exhibition, counting the late return.",
+    "objective": "Which museum route did the students favor on opening day?"
+  },
+  {
+    "domain": "engineering",
+    "id": "i58f35h6x2wz",
+    "objective": "Why did the first evening layout fail the cutting check on the short cotton roll?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "a8hgfcjjh3tv",
+    "note": "Use the supplementary ledger with the late card.",
+    "objective": "What did the recount do to our winter closing recommendation for the student tour?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "lqtvoafbxpoi",
+    "objective": "What was the minimum disagreement among the summer guides on opening day with the extra card included?"
+  },
+  {
+    "domain": "optics",
+    "id": "u1p3p9stik0n",
+    "note": "I’m checking the red line before background subtraction.",
+    "objective": "What on-axis power did we get through the bare fan at dusk?"
+  },
+  {
+    "domain": "musicology",
+    "id": "px4mpdcb21zp",
+    "objective": "What did the west opening of Cloister cost with the faint last sign omitted?"
+  },
+  {
+    "domain": "engineering",
+    "id": "l1lfjyh9s4nl",
+    "objective": "How much would be left over in total if we used the four-piece matinee plans for the linen rolls and the short cotton?"
+  },
+  {
+    "domain": "optics",
+    "id": "retsux13an0l",
+    "note": "The noon exposure in green light.",
+    "objective": "What power did we record through the comb with the half-wave plate on the third path?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "lhg209m1lxgd",
+    "objective": "How did the summer students rank the galleries at closing if the late ballot counted?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "v56ip4p5o1kb",
+    "objective": "Would accepting the late student ballot at the summer opening have changed our first gallery?"
+  },
+  {
+    "domain": "musicology",
+    "id": "xomycoii3rka",
+    "note": "Keep every sign in the clean copy and forbid moves across section boundaries.",
+    "objective": "What’s the least penalty for aligning the western Cloister chant straight through?"
+  },
+  {
+    "domain": "engineering",
+    "id": "rkwjio7vu1g0",
+    "note": "Cotton this time.",
+    "objective": "How much matinee credit would we sacrifice by imposing a four-piece limit on the short roll?"
+  },
+  {
+    "domain": "optics",
+    "id": "qu4oz5scue6i",
+    "note": "Bare mask. Use the shutter reading for subtraction.",
+    "objective": "For the fan in green light, was the net noon power above a quarter of a milliwatt?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "gj1tqk8dxzvu",
+    "note": "I mean the pilot before we imposed any local restrictions.",
+    "objective": "Why did the proposed starting word fail in our initial attempt to count compositions up to reversal?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "myrbss5b3jd2",
+    "note": "Summer guides.",
+    "objective": "What tour came out of the preview once we included the extra card?"
+  },
+  {
+    "domain": "optics",
+    "id": "td55b0j0ica0",
+    "note": "The green exposure at dusk.",
+    "objective": "What power did we record through the comb with the half-wave plate on the third path?"
+  },
+  {
+    "domain": "engineering",
+    "id": "s3eb6x990coa",
+    "note": "Use the long cotton.",
+    "objective": "Which matinee layout should we cut under the four-piece limit?"
+  },
+  {
+    "domain": "engineering",
+    "id": "iidjp43dwdg5",
+    "note": "Local shows are the matinee and evening. Use quota limits alone.",
+    "objective": "Does the repriced tour beat the best local performance order for the long cotton?"
+  },
+  {
+    "domain": "optics",
+    "id": "luircrylgyzk",
+    "objective": "What did the green fan give at dusk with the half-wave plate in the second path?"
+  },
+  {
+    "domain": "engineering",
+    "id": "b10qqhme4flu",
+    "objective": "How much credit could we earn on long linen for the evening show with a four-piece limit?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "f8fzld7ezqw3",
+    "note": "Winter student group.",
+    "objective": "What tour came out of the preview once we included the extra card?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "yn6ffn07o79s",
+    "note": "Compare opening and closing with the preview. Admit the late closing ballot and use the alphabetical tie break.",
+    "objective": "How often would the guides have started the winter tour in the same gallery as at the preview?"
+  },
+  {
+    "domain": "optics",
+    "id": "hamuuf1xzn1i",
+    "objective": "What field components did the red fan give us when we retarded the second arm at noon?"
+  },
+  {
+    "domain": "optics",
+    "id": "pf02f0bhd6js",
+    "note": "Use the raw noon measurements.",
+    "objective": "How does the fan’s central power compare across red and green when path two is delayed by half a wave?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "w9aekxezrn28",
+    "note": "Use the longer list of ten parts.",
+    "objective": "How many unrestricted compositions of sixteen read the same backwards?"
+  },
+  {
+    "domain": "optics",
+    "id": "z44z9npbjucv",
+    "note": "The violet line, still on the raw scale.",
+    "objective": "What on-axis power did we get through the bare fan at dusk?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "yapwwchx2p4r",
+    "objective": "Which gallery order survives the opening-day recount for the summer guides, and how decisive is it?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "slc18uujyebr",
+    "note": "Use the summer guides’ panel.",
+    "objective": "What was the effect of the late preview card on the minimum number of reversed preferences?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "no6ua3612oe5",
+    "note": "Check the number of optimal orders at each event from preview to close.",
+    "objective": "How did the number of equally good museum routes vary across the regular winter student panels?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "qkqfm46ysl3s",
+    "note": "Eight places, with reversal acting on the whole list.",
+    "objective": "For compositions of eighteen, what fixed-point count did we record when ones had to be separated?"
+  },
+  {
+    "domain": "engineering",
+    "id": "aawuqnudu9yu",
+    "objective": "What offcut should I expect for the evening show if the 96 cm cotton is limited to five pieces?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "vaao7tugf2gq",
+    "objective": "For ten parts totaling sixteen, does excluding adjacent threes leave at least ninety percent of the reversal classes?"
+  },
+  {
+    "domain": "optics",
+    "id": "mkh67oo7ijze",
+    "note": "Keep the third arm inverted throughout.",
+    "objective": "Did the red comb repeat at dusk agree with noon on the current power scale?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "mhodgfznnxv8",
+    "note": "Use the ten-part case.",
+    "objective": "What count did we get up to reversal for compositions of eighteen with adjacent threes forbidden?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "d3ptkuwj387w",
+    "note": "I need the row for eighteen.",
+    "objective": "Which counts go into the reversal average for unrestricted eight-part compositions?"
+  },
+  {
+    "domain": "engineering",
+    "id": "crjrg0o48z1z",
+    "note": "Long cotton, with no handling limit.",
+    "objective": "What return can we claim for the tour cutting plan under the new rate card?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "j6ih2t0ciu14",
+    "note": "I want the regular batch after tie breaking.",
+    "objective": "Which tour did the family panel recommend at the summer preview?"
+  },
+  {
+    "domain": "engineering",
+    "id": "gqmfagisiv6g",
+    "objective": "For a matinee order on 132 cm stock without a packing limit, which fabric gives higher credit, cotton or linen?"
+  },
+  {
+    "domain": "optics",
+    "id": "mv2y1ssitkws",
+    "note": "Use the third arm and express it as a ratio to the bare mask.",
+    "objective": "How much did the phase plate multiply the background-corrected noon signal on the red comb?"
+  },
+  {
+    "domain": "musicology",
+    "id": "zja1rpvf5mjg",
+    "note": "Look at the western cadence.",
+    "objective": "Did ignoring the faint sign at the end of Cloister improve the best score without increasing the number of ties?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "l7dnktnfardd",
+    "note": "Stay with eight parts throughout.",
+    "objective": "How did the unrestricted palindrome count behave as we moved through the even totals from fourteen to eighteen?"
+  },
+  {
+    "domain": "optics",
+    "id": "io1lg31oa33d",
+    "note": "Use the bare-mask repeats and subtract the shutter level.",
+    "objective": "What mean net power should I put down for the daytime series with the green comb?"
+  },
+  {
+    "domain": "engineering",
+    "id": "nrth7k9wuyyd",
+    "note": "Use the short cotton.",
+    "objective": "Which matinee layout should we cut under the four-piece limit?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "tjjlkisoobf4",
+    "note": "Ten positions this time.",
+    "objective": "How large was the ordered list of compositions of eighteen before we filtered out any joins?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "wua3z0x0cbwp",
+    "note": "Winter guides.",
+    "objective": "What tour came out of the preview once we included the extra card?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "vcrhxh3mgggx",
+    "note": "I’m looking at the guides.",
+    "objective": "How did admitting the final ballot affect the amount of choice left among optimal winter closing routes?"
+  },
+  {
+    "domain": "optics",
+    "id": "r4lo48g3m4tx",
+    "note": "Compare the noon trials.",
+    "objective": "How did the red fan’s field components and power respond to moving the half-wave plate between the second and third paths?"
+  },
+  {
+    "domain": "engineering",
+    "id": "ah361xetfcg4",
+    "objective": "If a tour shipment is limited to four pieces, does moving up to the longer cotton roll increase credit at ordinary rates?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "sd8riikw3dc8",
+    "note": "Use the regular winner for each event, including the revised tally.",
+    "objective": "How many pair disagreements in all would the posted guide routes have cost over the summer exhibition?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "ea1kcsgmyzud",
+    "note": "Compositions of fourteen in eight slots.",
+    "objective": "Were there more asymmetric reversal pairs in the full list than classes of any kind after we banned consecutive threes?"
+  },
+  {
+    "domain": "optics",
+    "id": "twx1elng0sye",
+    "note": "I mean the on-axis green pilot.",
+    "objective": "Why did our first field sum fail on the comb bench?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "i7qm3y3576zo",
+    "note": "Look at the eight-part compositions.",
+    "objective": "What survived the correction to the adjacency rule in the reversal count for eighteen?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "huw8gq6huxu1",
+    "objective": "Which single restriction removed more reversal classes from the ten-part splits of sixteen, separating twos or separating threes?"
+  },
+  {
+    "domain": "engineering",
+    "id": "oqyaxktuov5g",
+    "objective": "What was the best tour layout on short linen with a four-piece packing limit?"
+  },
+  {
+    "domain": "optics",
+    "id": "jagl0sczo0vz",
+    "note": "Pool the noon and dusk repeats equally.",
+    "objective": "Was the mean green power through the bare fan still above 240 µW after background removal?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "aa2bewgq2xxv",
+    "note": "Students at the winter exhibition.",
+    "objective": "What was the effect of the late preview card on the minimum number of reversed preferences?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "r3d9r7a81j4q",
+    "note": "Still eight entries, now totaling eighteen.",
+    "objective": "What was the ordered count after we ruled out neighboring threes in the compositions?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "w0ggznwmwj0k",
+    "note": "I’m working with eight parts.",
+    "objective": "How many unrestricted compositions of sixteen read the same backwards?"
+  },
+  {
+    "domain": "musicology",
+    "id": "rtfuczk250t3",
+    "note": "Use the eastern hand.",
+    "objective": "What penalty did the Cloister cadence incur when we dropped its faint final mark?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "wn4xdo56o8w1",
+    "note": "Use regular returns for each season.",
+    "objective": "Did the students pick the same route at the summer and winter previews?"
+  },
+  {
+    "domain": "musicology",
+    "id": "dt8w70d88jw2",
+    "objective": "For the eastern Bridge cadence, how sensitive is the minimum to retaining the last mark?"
+  },
+  {
+    "domain": "musicology",
+    "id": "w634o1ymz0yh",
+    "note": "The refrain stays intact. Align each passage separately.",
+    "objective": "How many optimal ways are there to align the east copy of Cloister as a whole if I discard the faint signs at the ends of the outer sections?"
+  },
+  {
+    "domain": "musicology",
+    "id": "isbfwgiax82t",
+    "note": "Compare east and west. Use the clean reading in the west.",
+    "objective": "Which full transcription of the Cloister opening stays closer to the exemplar by minimum edit cost?"
+  },
+  {
+    "domain": "engineering",
+    "id": "x23cpli1hcqs",
+    "note": "Use each remaining cotton or linen roll once, with separate order quotas and no piece cap.",
+    "objective": "What can the tour earn across the fabric stock at regular rates if we set the long cotton aside?"
+  },
+  {
+    "domain": "musicology",
+    "id": "nesucnfq8mmj",
+    "objective": "Why was the first alignment score for the west opening of Cloister rejected?"
+  },
+  {
+    "domain": "musicology",
+    "id": "cktl7rho29b3",
+    "note": "I’m using the west copy.",
+    "objective": "What penalty did the Cloister cadence incur when we dropped its faint final mark?"
+  },
+  {
+    "domain": "engineering",
+    "id": "b47rgvinvud0",
+    "note": "I can take any number of pieces within the order quotas.",
+    "objective": "Which tour layout used the 96 cm hemp stock most profitably?"
+  },
+  {
+    "domain": "engineering",
+    "id": "wslqq61adxya",
+    "note": "I want the linen figures.",
+    "objective": "How much matinee credit would we sacrifice by imposing a four-piece limit on the short roll?"
+  },
+  {
+    "domain": "musicology",
+    "id": "vcsmm16d6qom",
+    "objective": "How many optimal paths were there for the whole opening of the Hill chant in the east copy?"
+  },
+  {
+    "domain": "musicology",
+    "id": "wpfcpeset092",
+    "objective": "How many optimal alignments were there for the eastern Cloister refrain after we set aside its final mark?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "xqvf6ivi04tj",
+    "objective": "How many palindromes did we count for sixteen in ten parts with double twos forbidden?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "fphux0png2l7",
+    "note": "I want eight parts.",
+    "objective": "What is the reversal count for compositions of fourteen with no pair of adjacent twos?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "zzfbuvqy4qcu",
+    "note": "Compare the unrestricted ordered enumerations with eight slots.",
+    "objective": "Did replacing each part by four minus that part preserve the observed list size between totals fourteen and eighteen?"
+  },
+  {
+    "domain": "engineering",
+    "id": "qhnyuluciz5r",
+    "objective": "What offcut did the evening order leave on the short linen when the bench could take at most four pieces?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "ohngzuqw0p70",
+    "note": "Use the sample with double threes filtered out and keep the orientations in the denominator.",
+    "objective": "I’m checking the fraction of eight-part compositions of eighteen that are symmetric."
+  },
+  {
+    "domain": "optics",
+    "id": "oira94n8w1nf",
+    "note": "Use green light.",
+    "objective": "What was the drift in the raw central spot through the bare comb from noon to dusk?"
+  },
+  {
+    "domain": "musicology",
+    "id": "ixbcrcwn6xre",
+    "objective": "What minimum did we get for the east cadence of Hill with every sign left in?"
+  },
+  {
+    "domain": "engineering",
+    "id": "u7hvqekffxlf",
+    "objective": "How much matinee credit was available from the short hemp roll without a packing ceiling?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "dlkvjg0ddk2d",
+    "note": "Winter, based on the main return.",
+    "objective": "Which museum route did the students favor on opening day?"
+  },
+  {
+    "domain": "musicology",
+    "id": "g4p4lwzh40wo",
+    "objective": "How many best alignments remain for the intact western Bridge refrain under the revised substitution charge?"
+  },
+  {
+    "domain": "musicology",
+    "id": "jx7y9dyfeya2",
+    "objective": "What penalty did we get after dropping the last mark of the Bridge cadence in the west copy?"
+  },
+  {
+    "domain": "musicology",
+    "id": "mgo7778drxb0",
+    "note": "Count minimizing alignment paths.",
+    "objective": "Was the complete Cloister refrain equally ambiguous in the two hands?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "lrcidp0a1x3e",
+    "note": "Compare reversed pairs per regular card across the exhibition dates.",
+    "objective": "Where was agreement weakest in the summer student series from preview through closing?"
+  },
+  {
+    "domain": "engineering",
+    "id": "l2j1dcmbuejb",
+    "note": "The cotton reserved for the evening.",
+    "objective": "How much credit did the five-piece cutting rule allow on the long roll?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "stmhghz0xv3m",
+    "note": "Eight entries summing to sixteen.",
+    "objective": "What was the ordered count after we ruled out neighboring threes in the compositions?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "f9mm1dd4ou2o",
+    "objective": "How do we reconstruct the reversal quotient for sixteen in eight parts if a three can never follow a three?"
+  },
+  {
+    "domain": "optics",
+    "id": "zwpu8eq3unsd",
+    "objective": "What was the noon power on the red comb with a half-wave delay in the second arm?"
+  },
+  {
+    "domain": "musicology",
+    "id": "m4bfz1fh5w9g",
+    "note": "Use the complete ink text and compare the counts of optimal paths by section.",
+    "objective": "Which passage contributes the most uncertainty to the east Bridge transcription?"
+  },
+  {
+    "domain": "optics",
+    "id": "f2q5m6g7namb",
+    "note": "Use the noon exposure on the red line.",
+    "objective": "What power did we record through the comb with the half-wave plate on the third path?"
+  },
+  {
+    "domain": "engineering",
+    "id": "kgvm3uc8s93h",
+    "note": "Take the longer roll and compare it with the unrestricted order.",
+    "objective": "How much more linen ends up in the offcut if we pack at most five pieces for the tour?"
+  },
+  {
+    "domain": "musicology",
+    "id": "f3td9tfuzif7",
+    "objective": "Under the higher change penalty, what does keeping the last sign do to the Bridge refrain’s score in the west copy?"
+  },
+  {
+    "domain": "optics",
+    "id": "yq8rytgw79kl",
+    "objective": "How strong was the red fan’s central spot at dusk with the third arm inverted?"
+  },
+  {
+    "domain": "engineering",
+    "id": "p12kn8spqyxm",
+    "note": "Compare the matinee, evening and tour jobs at their ordinary rates.",
+    "objective": "Which production gets the most credit out of long linen if I can ignore the packing limit?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "qken54kbvbcd",
+    "note": "Eight entries summing to fourteen.",
+    "objective": "What was the ordered count after we ruled out neighboring threes in the compositions?"
+  },
+  {
+    "domain": "engineering",
+    "id": "f82gss4scr0y",
+    "objective": "Does the uncapped evening layout for short linen still work after the separator correction?"
+  },
+  {
+    "domain": "musicology",
+    "id": "umv1ivxarpwl",
+    "note": "Use the west copy with all signs retained.",
+    "objective": "What alignment ambiguity did we find at the opening of the Bridge song?"
+  },
+  {
+    "domain": "musicology",
+    "id": "xtbt9wn1i3jm",
+    "objective": "Did the short reading of the eastern Bridge refrain survive the correction to the rubbing?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "p2ckucjyhj79",
+    "objective": "How many preferences did the best route reverse for families on opening day in summer?"
+  },
+  {
+    "domain": "optics",
+    "id": "fmhdiydgm5p2",
+    "note": "Noon, with the plate on the third arm.",
+    "objective": "What happened to the green fan reading when the phase log was amended?"
+  },
+  {
+    "domain": "musicology",
+    "id": "wfmpuafiygpo",
+    "note": "Check the cadence in the east copy.",
+    "objective": "Did ignoring the faint sign at the end of Cloister improve the best score without increasing the number of ties?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "mi1qangs8v5n",
+    "note": "Use the corrected regular returns.",
+    "objective": "Which opening-day guide panel had fewer reversed pairs per card, summer or winter?"
+  },
+  {
+    "domain": "musicology",
+    "id": "t5iu2got8ovj",
+    "note": "Trim the opening only, respect passage boundaries and apply each section’s current tariff.",
+    "objective": "Can we keep the western Bridge alignment within a budget of ten penalty units?"
+  },
+  {
+    "domain": "optics",
+    "id": "amq6897dqkjs",
+    "note": "Green illumination, before subtracting the background.",
+    "objective": "What on-axis power did we get through the bare fan at dusk?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "c02b2j1mv1rh",
+    "note": "Summer exhibition, regular cards.",
+    "objective": "Which museum route did the students favor on opening day?"
+  },
+  {
+    "domain": "optics",
+    "id": "rq0jc3dhya1f",
+    "note": "I need the endpoints after shutter subtraction.",
+    "objective": "What range of net red powers did we see over the day with the fan left unmodified?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "e06czdwepgmz",
+    "objective": "Why did the checker stop accepting the reversal tally for compositions of fourteen when we updated the permitted joins?"
+  },
+  {
+    "domain": "optics",
+    "id": "m15i4f3vopqk",
+    "note": "The red exposure with the phase plate fitted.",
+    "objective": "After we fixed the calibration, what power could we still quote for the dusk comb measurement?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "p3abfi160p5q",
+    "objective": "Why didn’t the first-choice ranking work for the student tour pilot in summer?"
+  },
+  {
+    "domain": "optics",
+    "id": "hd9ddoer2bt2",
+    "objective": "How much violet light reached the center of the fan pattern at noon when path two had the phase plate?"
+  },
+  {
+    "domain": "optics",
+    "id": "lx8hwxyxs756",
+    "note": "I need the red exposures.",
+    "objective": "What was the drift in the raw central spot through the bare comb from noon to dusk?"
+  },
+  {
+    "domain": "engineering",
+    "id": "x45mvschrv8o",
+    "note": "Linen for the tour.",
+    "objective": "How much credit did the five-piece cutting rule allow on the long roll?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "u5s1ru5yoc97",
+    "objective": "How many reversal classes did the corrected adjacency condition eliminate for eighteen split into eight parts?"
+  },
+  {
+    "domain": "musicology",
+    "id": "ro6piz8eb51e",
+    "objective": "How costly was the start of the eastern Cloister chant if we treated the final stroke of that passage as incidental?"
+  },
+  {
+    "domain": "engineering",
+    "id": "u9sftdf9mejy",
+    "note": "I’ve got the short linen on the bench.",
+    "objective": "Which matinee layout should we cut under the four-piece limit?"
+  },
+  {
+    "domain": "combinatorics",
+    "id": "ymnuy51y2ye8",
+    "objective": "With ten summands making sixteen, how many compositions remain up to reversal if a two must be separated from the next two?"
+  },
+  {
+    "domain": "musicology",
+    "id": "x03wkadyqrvm",
+    "note": "I need the full east copy.",
+    "objective": "What alignment ambiguity did we find at the opening of the Bridge song?"
+  },
+  {
+    "domain": "socialchoice",
+    "id": "geukemo18fsa",
+    "objective": "How many itineraries tied for the guides at the winter close if the late ballot was admitted?"
+  }
+]

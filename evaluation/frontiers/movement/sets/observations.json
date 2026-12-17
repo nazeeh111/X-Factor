@@ -1,0 +1,89 @@
+{
+  "full28": [
+    "Verified H 1782 budget 28 nodes 1981 rejections 991 redundant 0 calls 116545",
+    "CPU seconds 1.65243"
+  ],
+  "gen30-0-0": [
+    "H 1782 budget 30 cap 8 nodes 13895 calls 814197 closed 6948 open 0 timing 0 depth 29",
+    "Split counts by threshold 2529 2042 2373 3 0 0 0 0",
+    "CPU seconds 14.9783"
+  ],
+  "gen30-1-1": [
+    "H 1782 budget 30 cap 8 nodes 12821 calls 769006 closed 6411 open 0 timing 0 depth 29",
+    "Split counts by threshold 2372 1902 2133 3 0 0 0 0",
+    "CPU seconds 13.7895"
+  ],
+  "gen30-2-2": [
+    "H 1782 budget 30 cap 8 nodes 12821 calls 753088 closed 6411 open 0 timing 0 depth 29",
+    "Split counts by threshold 2372 1902 2133 3 0 0 0 0",
+    "CPU seconds 14.1698"
+  ],
+  "gen30-3-2": [
+    "H 1782 budget 30 cap 8 nodes 12821 calls 753088 closed 6411 open 0 timing 0 depth 29",
+    "Split counts by threshold 2372 1902 2133 3 0 0 0 0",
+    "CPU seconds 14.1072"
+  ],
+  "gen30-4-1": [
+    "H 1782 budget 30 cap 8 nodes 12821 calls 769006 closed 6411 open 0 timing 0 depth 29",
+    "Split counts by threshold 2372 1902 2133 3 0 0 0 0",
+    "CPU seconds 13.899"
+  ],
+  "gen30-5-0": [
+    "H 1782 budget 30 cap 8 nodes 13895 calls 814197 closed 6948 open 0 timing 0 depth 29",
+    "Split counts by threshold 2529 2042 2373 3 0 0 0 0",
+    "CPU seconds 15.2221"
+  ],
+  "parts28": [
+    "Tasks 42 prefix nodes 117 CPU 0.091034",
+    "Completed 8/42 process CPU 0.716657",
+    "Completed 16/42 process CPU 1.37189",
+    "Completed 24/42 process CPU 1.56918",
+    "Completed 32/42 process CPU 1.74561",
+    "Completed 40/42 process CPU 1.83011",
+    "Completed 42/42 process CPU 1.87131",
+    "Unverified assembly only. Reused 0 of 42 subtrees. Bytes 2972 CPU 1.87644"
+  ],
+  "resume28": [
+    "Tasks 42 prefix nodes 117 CPU 0.093775",
+    "Completed 8/42 process CPU 0.331799",
+    "Completed 16/42 process CPU 0.601418",
+    "Completed 24/42 process CPU 0.859226",
+    "Completed 32/42 process CPU 1.02185",
+    "Completed 40/42 process CPU 1.08092",
+    "Completed 42/42 process CPU 1.1114",
+    "Unverified assembly only. Reused 21 of 42 subtrees. Bytes 2972 CPU 1.11456"
+  ],
+  "run-tests": [
+    "600 local order comparisons passed (359 feasible).",
+    "Minimum covers at 1: 12",
+    "Minimum covers at 2: 724",
+    "Minimum covers at 3: 417",
+    "Minimum covers at 4: 15",
+    "10000 admissible profiles preserved.",
+    "Fixed-order, equal-neighbor, horizon and reversal checks passed."
+  ],
+  "ver30-0-0": [
+    "Verified H 1782 budget 30 nodes 13895 rejections 6948 redundant 0 calls 761391",
+    "CPU seconds 13.2206"
+  ],
+  "ver30-1-1": [
+    "Verified H 1782 budget 30 nodes 12821 rejections 6411 redundant 0 calls 719514",
+    "CPU seconds 12.2689"
+  ],
+  "ver30-2-2": [
+    "Verified H 1782 budget 30 nodes 12821 rejections 6411 redundant 0 calls 715021",
+    "CPU seconds 12.6876"
+  ],
+  "ver30-3-2": [
+    "Verified H 1782 budget 30 nodes 12821 rejections 6411 redundant 0 calls 715021",
+    "CPU seconds 12.8685"
+  ],
+  "ver30-4-1": [
+    "Verified H 1782 budget 30 nodes 12821 rejections 6411 redundant 0 calls 719514",
+    "CPU seconds 12.2732"
+  ],
+  "ver30-5-0": [
+    "Verified H 1782 budget 30 nodes 13895 rejections 6948 redundant 0 calls 761391",
+    "CPU seconds 13.0848"
+  ]
+}

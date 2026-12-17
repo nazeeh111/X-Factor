@@ -1,0 +1,20 @@
+Length 220 first layer size 111 tight (width, endpoints) [(24, 2)]
+Length 221 first layer size 111 tight (width, endpoints) [(24, 2)]
+Length 222 first layer size 112 tight (width, endpoints) [(24, 2)]
+Size 111 scalar cases with A >= 57 10256 balanced 112 cases 0
+Size 112 scalar cases with A >= 57 10320 balanced 112 cases 1290
+Minimum sum of 28-face edge counts 38
+Q4 legal masks 14911 ordered ties 144 cost attained 0
+Omission pairs 458752 needing both common neighbours 3840
+Q4 legal=14911 exact=5361 rejected quota=3704
+Q4 comparisons=480869 positive=83834 no disagreements.
+All Q3 and Q4 complement maxima and 70 axis choices checked.
+Q4 legal=14911 exact=5361 rejected quota=3704
+Q4 comparisons=480869 positive=83834 no disagreements.
+All Q3 and Q4 complement maxima and 70 axis choices checked.
+Q5 all forests=64233113 weighted entries=1679616 cpu=9.98827
+Alternative Q5 join forests=64233113 compared=1679616 free relaxations needed=90723 endpoint relaxations needed=167754
+Q7 free masks=12 subsets=458752 positives=275 rejected=388
+Global projection positives=612 extra edge rejected=612 weighted=612 positive least width=612
+All contiguous subpath cuts=330048 both layers nonempty=293276
+Exterior stages 623326 556274 556273

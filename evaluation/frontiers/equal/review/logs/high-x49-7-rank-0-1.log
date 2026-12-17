@@ -1,0 +1,7 @@
+size 55 input bands/x49-7.bin records=1 from=0 to=1 stride=1
+Priority threshold=48 E=0..55
+a=55 index=1 layers=1 widths=8 visits=70 stored=70 pairs=197 joins=92 residual=92 branches=1812 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.019186
+seen=1 candidates=0 checked=0 best=-1 last=0.005096
+a=55 index=1 layers=1 widths=8 visits=70 stored=70 pairs=197 joins=92 residual=92 branches=1812 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.019254
+Closed bands/x49-7.bin [0,1) of 1 stride=1 cumulative=1 candidates=0 direct=0 best=-1
+{"start": "2026-12-14T12:56:03.290944+00:00", "command": ["./rank", "55", "bands/x49-7.bin", "48", "0", "1", "1"], "log": "high-x49-7-rank-0-1.log", "exit": 0, "cpu": 0.01932, "rss": 4112384, "wall": 0.025, "limit": 150}

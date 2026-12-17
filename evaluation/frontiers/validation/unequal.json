@@ -1,0 +1,56 @@
+[
+  {
+    "completed_at": "2026-12-14T12:13:09Z",
+    "conclusion": "success",
+    "head_sha": "def995f9c491d596d61a2b66d5f677ee1408d28d",
+    "id": 151619150395,
+    "name": "cube219",
+    "run_id": 49279741037,
+    "started_at": "2026-12-14T11:54:27Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-14T12:13:06Z",
+        "conclusion": "success",
+        "name": "Check the six-face orbits and rebuild the full unequal-layer search",
+        "started_at": "2026-12-14T11:54:36Z",
+        "seconds": 1110
+      }
+    ]
+  },
+  {
+    "completed_at": "2026-12-14T14:21:22Z",
+    "conclusion": "success",
+    "head_sha": "fb603925fd7168aa46498dd82fe9ccd30b4e54ec",
+    "id": 151641903673,
+    "name": "cube219",
+    "run_id": 49286339708,
+    "started_at": "2026-12-14T14:05:05Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-14T14:21:19Z",
+        "conclusion": "success",
+        "name": "Check the six-face orbits and rebuild the full unequal-layer search",
+        "started_at": "2026-12-14T14:05:08Z",
+        "seconds": 971
+      }
+    ]
+  },
+  {
+    "completed_at": "2026-12-14T15:17:10Z",
+    "conclusion": "success",
+    "head_sha": "7bca17827575e55e91b1e93e924fe0eba8f726b1",
+    "id": 151679231353,
+    "name": "cube219",
+    "run_id": 49297084527,
+    "started_at": "2026-12-14T14:51:09Z",
+    "steps": [
+      {
+        "completed_at": "2026-12-14T15:17:07Z",
+        "conclusion": "success",
+        "name": "Check the six-face orbits and rebuild the full unequal-layer search",
+        "started_at": "2026-12-14T14:51:13Z",
+        "seconds": 1554
+      }
+    ]
+  }
+]

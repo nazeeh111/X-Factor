@@ -1,0 +1,31 @@
+{
+  "body": "Size 55 input m55-52.bin records=0 from=0 to=0 stride=1\na=55 index=0 layers=0 widths=0 visits=0 stored=0 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.014504\nClosed m55-52.bin [0,0) of 0 stride=1 cumulative=0 candidates=0 direct=0 best=-1 remaining=0\n",
+  "job": {
+    "file": "m55-52.bin",
+    "name": "run-direct1-m55-52-0-0",
+    "order": 55,
+    "solver": "direct1",
+    "start": 0,
+    "stop": 0
+  },
+  "proof_id": "6ffb250c54a29986af01eb8003880d6f23d47226e4e1e0843e10f54606a30d0f",
+  "receipt": {
+    "cmd": [
+      "./direct1",
+      "55",
+      "m55-52.bin",
+      "0",
+      "0",
+      "1"
+    ],
+    "cpu": 0.01466,
+    "cwd": "src",
+    "exit": 0,
+    "maxCPU": 180,
+    "name": "run-direct1-m55-52-0-0",
+    "rss": 4390912,
+    "sha256": "519477809d160fbd307da33f7a744973c872526dcabcf0c91627ac73e7591dda",
+    "start": "2026-12-14T21:45:00.268796+00:00",
+    "wall": 0.019176
+  }
+}

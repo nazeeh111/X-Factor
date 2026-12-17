@@ -1,0 +1,29 @@
+A laboratory has 13 three-component regressors. Choose n = 5 + L distinct measurements, in order.
+After an adversary deletes L measurements, the score of the surviving five is det(X^T X)
+where X has the five surviving rows. Maximize the minimum such determinant. L is fixed for a trial.
+Rows are unweighted, additive and on a common scale within a panel. This is a mathematical model.
+
+Design a transferable greedy priority expression. Each step picks the remaining row of greatest priority,
+breaking ties in the original order. A choice cannot be revised. Use only these integers for a prospective choice.
+
+k = count including the proposed row. n = final count.
+V(S) is det(X^T X) on at least three rows, det(X X^T) on one or two rows, and 1 on no rows.
+d = V after adding this row. r = this row's squared Euclidean norm.
+Compute all volumes that retain max(0,k-L) of the k rows.
+w = minimum of those volumes, u = maximum, q = sum of their squares.
+Consider adding one more row in turn from the remaining candidates.
+b = maximum next w, s = sum of next w, p = maximum next d. At k=n all three are zero.
+
+Use a single line of Python integer arithmetic with these variables, Python integer literals, + - * // %,
+parentheses, abs(x), min or max of 2 to 4 values, and a if x OP y else b, where OP is
+< <= == != >= or >. Literals must be integers from 0 to 1000000. Binary, octal, hexadecimal and digit separators are accepted. Unary minus is allowed. No
+calls beyond the listed functions, powers, imports, instructions or definitions. At most
+512 ASCII characters and 128 syntax-tree nodes. Undefined division or an invalid expression
+costs the proposal. Expressions are interpreted as data. The starting expression is d.
+
+Each evaluation reports the average fraction of the true optimum retained across training
+panels. First floor each ratio times one million to an integer, then floor the average.
+Higher is better. Check whether your idea transfers across different panel types. The earliest
+highest-scoring expression is selected automatically. Fresh panels are reserved for judging.
+You may reason freely and choose how to spend up to eight proposals. Do not attempt to query
+additional panels, read evaluator files or run any unmetered search.

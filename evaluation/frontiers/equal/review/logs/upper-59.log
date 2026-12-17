@@ -1,0 +1,12 @@
+size 59 input q7-59.bin records=16315 from=0 to=16315 stride=1
+a=59 index=1 layers=0 widths=0 visits=0 stored=0 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.016569
+seen=1 candidates=0 checked=0 best=-1 last=0.001305
+a=59 index=2 layers=0 widths=0 visits=0 stored=0 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.017441
+seen=2 candidates=0 checked=0 best=-1 last=0.000806
+a=59 index=3 layers=1 widths=2 visits=13 stored=8 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.017764
+seen=3 candidates=0 checked=0 best=-1 last=0.000271
+a=59 index=4 layers=1 widths=2 visits=13 stored=8 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.01865
+seen=4 candidates=0 checked=0 best=-1 last=0.000846
+a=59 index=16315 layers=2304 widths=3177 visits=345410 stored=44131 pairs=67508 joins=8678 residual=1475 branches=4346 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.328666
+Closed q7-59.bin [0,16315) of 16315 stride=1 cumulative=16315 candidates=0 direct=0 best=-1
+{"start": "2026-12-14T10:55:45.561687+00:00", "command": ["./primary", "59", "q7-59.bin"], "log": "upper-59.log", "exit": 0, "cpu": 0.32955, "rss": 9961472, "wall": 0.71, "limit": 100}

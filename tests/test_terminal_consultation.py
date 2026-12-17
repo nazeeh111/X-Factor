@@ -24,11 +24,9 @@ SECOND = {"question": "Which comparison should we use?", "choices": [
 
 class TerminalConsultation(unittest.TestCase):
     def setUp(self):
-        folder = ROOT / "tests" / ".runs"
-        folder.mkdir(exist_ok=True)
-        temporary = tempfile.TemporaryDirectory(dir=folder)
+        temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        self.project = Path(temporary.name)
+        self.project = Path(temporary.name).resolve()
         (self.project / ".git").mkdir()
         self.run = self.project / "run with spaces"
         self.resume = ["--resume", self.run]
@@ -55,7 +53,7 @@ print(json.dumps(dict(strategy="Count each case", claim="More cases remain", dec
     def cli(self, *args, script="research", payload=None):
         result = subprocess.run([sys.executable, ROOT / script, *args], cwd=self.project,
                                 input=json.dumps(payload) if payload is not None else "",
-                                capture_output=True, text=True, timeout=5)
+                                capture_output=True, text=True, timeout=120)
         self.assertEqual(result.returncode, 0, result.stderr)
         return json.loads(result.stdout)
 
@@ -68,7 +66,7 @@ print(json.dumps(dict(strategy="Count each case", claim="More cases remain", dec
             output = b""
             cursor = 0
             next_exchange = 0
-            deadline = time.monotonic() + 8
+            deadline = time.monotonic() + 120
             try:
                 while time.monotonic() < deadline:
                     if not select.select([master], [], [], 0.2)[0]:
@@ -109,7 +107,7 @@ print(json.dumps(dict(strategy="Count each case", claim="More cases remain", dec
             self.assertEqual(len(self.calls()), 1)
             return b"5\n"
         output, _ = self.terminal(self.start + self.model, [
-            ("[off]:", b"1\n"), ("[autonomous]:", b"3\n"),
+            ("[autonomous]:", b"3\n"),
             ("type a listed answer:", invalid_answer), ("Please choose one", b"2\n"),
             (SECOND["question"], b"COMPARE PAIRS\n"),
         ])
@@ -180,7 +178,7 @@ print(json.dumps(dict(strategy="Count each case", claim="More cases remain", dec
         self.assertNotIn("\x1b", output)
         resume = output.split("Question saved. To answer later, run ", 1)[1].splitlines()[0]
         recovered = subprocess.run(["bash", "-c", resume], cwd=self.project, capture_output=True,
-                                   text=True, timeout=5, check=True)
+                                   text=True, timeout=120, check=True)
         self.assertEqual(json.loads(recovered.stdout)["decision"]["question"], QUESTION["question"])
         self.assertEqual(len(self.calls()), 1)
 

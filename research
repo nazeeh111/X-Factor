@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Start an X Factor investigation or resume a checkpoint."""
+"""Start a Z Factor investigation or resume a checkpoint."""
 import argparse
 from contextlib import redirect_stdout
 import json
@@ -11,16 +11,18 @@ import stat
 import subprocess
 import sys
 import uuid
+
+HERE = Path(__file__).resolve().parent
+if not sys.path or sys.path[0] != str(HERE):
+    sys.path.insert(0, str(HERE))
+
 from integrations import user_context
 from integrations.three_cubes import target
 from integrations.prior_work import cube_evidence
 from integrations.catalog import lookup
 from integrations.setup import ADVANCED_MODES, ROUND_LIMITS, authorize_projects, preference_root, run_preferences
-from integrations.learning import MODES
 from integrations.involvement import MODES as INVOLVEMENT_MODES
-from xfactor import configuration, main as engine_main, read_record
-
-HERE = Path(__file__).resolve().parent
+from xfactor import command_timeout, configuration, main as engine_main, read_record
 
 def core(*args, **options):
     return engine_main(list(map(str, args)), **options)
@@ -65,7 +67,15 @@ def ask_decision(decision):
 def drive(run, *overrides):
     interactive = (sys.stdin.isatty() and sys.stderr.isatty() and sys.stdout.isatty()
                    and "--decide" not in overrides and "--reconsider" not in overrides)
-    while handoff := core("drive", run, *overrides, return_external_decision=interactive):
+    while True:
+        try:
+            handoff = core("drive", run, *overrides, return_external_decision=interactive)
+        except subprocess.TimeoutExpired as exc:
+            resume = f"{shell_argument(str(HERE / 'research'))} --resume {shell_argument(str(run.resolve()))}"
+            raise ValueError(f"Command timed out after {exc.timeout:g} seconds. Retry with {resume}\n"
+                             "To change the time limit, add --command-timeout SECONDS.") from exc
+        if not handoff:
+            return
         decision = handoff["decision"]
         try:
             overrides = ask_decision(decision)
@@ -128,11 +138,14 @@ def list_progress(directory, limit, json_output):
 def main():
     if len(sys.argv) == 1 and sys.stdout.isatty():
         launcher = shell_argument(sys.argv[0])
-        print("X Factor researches a question or continues a saved investigation.")
+        print("Z Factor researches a question or continues a saved investigation.")
         print(f"  {launcher} --setup           Set up this project")
         print(f"  {launcher} --progress        Find saved investigations")
         print(f"  {launcher} --help            See research and model options")
         print("In your coding agent, ask a research question in this project to begin.")
+        return
+    if sys.argv[1:2] in (["--trace"], ["--recall"], ["--retest"]):
+        core(sys.argv[1][2:], *sys.argv[2:])
         return
     if sys.argv[1:2] == ["--export"]:
         from integrations.reproduce_package import main as export
@@ -141,10 +154,6 @@ def main():
     if sys.argv[1:2] == ["--amend"]:
         from integrations import amendment
         amendment.main(sys.argv[2:])
-        return
-    if sys.argv[1:2] == ["--study"]:
-        from integrations import study
-        study.main(sys.argv[2:])
         return
     if sys.argv[1:2] in (["--cancel"], ["--progress"]):
         option = sys.argv[1]
@@ -176,7 +185,7 @@ def main():
     if sys.argv[1:2] == ["--setup"]:
         setup = str(HERE / "integrations" / "setup.py")
         os.execv(sys.executable, [sys.executable, setup, *sys.argv[2:]])
-    p = argparse.ArgumentParser(description=__doc__, epilog="Configure with ./research --setup. List recent runs with --progress. Use --progress RUN, --study RUN, --cancel RUN or --amend RUN for an investigation. Use --export RUN to package a finding, or --save-note RUN for a notebook handoff.")
+    p = argparse.ArgumentParser(description=__doc__, epilog="Configure with ./research --setup. List recent runs with --progress. Use --progress RUN, --cancel RUN or --amend RUN for an investigation. Use --trace RUN to inspect claims, --recall RUN QUERY for related work, --recall RUN --browse to choose local findings, --retest RUN to rerun affected checks, --export RUN to package a finding, or --save-note RUN for a notebook handoff.")
     group = p.add_mutually_exclusive_group()
     group.add_argument("objective", nargs="?", help="Problem name, URL or full objective")
     group.add_argument("--goal-file", type=Path, help="UTF-8 objective, preserved verbatim")
@@ -184,6 +193,8 @@ def main():
     notes = p.add_mutually_exclusive_group()
     notes.add_argument("--context", help="A new measurement, correction, or other working note")
     notes.add_argument("--context-file", type=Path, help="Include working notes, or add them on resume")
+    p.add_argument("--command-timeout", type=command_timeout, metavar="SECONDS",
+                   help="On resume, change the per-command deadline for this active run")
     p.add_argument("--context-attempt", type=int, metavar="N", help="On resume, apply the note only to attempt N")
     p.add_argument("--moonshot", "--hail-mary", action="store_true", help="Try a different research approach within this run’s remaining rounds")
     p.add_argument("--effort", choices=ADVANCED_MODES["effort"], help="Round budget: 2, 4, 12 or custom")
@@ -194,7 +205,6 @@ def main():
     p.add_argument("--run", type=Path)
     p.add_argument("--config", type=Path, help="Trusted JSON config with argv and evidence")
     p.add_argument("--steps", "--max-rounds", type=int, help="Explicit round limit, overriding the effort preset")
-    p.add_argument("--learning", choices=MODES, help="Learning schedule. A new interactive run asks once.")
     direction = p.add_mutually_exclusive_group()
     direction.add_argument("--involvement", choices=INVOLVEMENT_MODES,
                            help="Work independently, send updates, or ask me which research step to take")
@@ -204,23 +214,26 @@ def main():
                            help="Rethink the pending decision on resume, optionally with new context")
     transport = p.add_mutually_exclusive_group()
     transport.add_argument("--native", action="store_true", help="Emit requests for the active host model (default)")
+    transport.add_argument("--record", type=Path, help="Start with a result JSON file or - for stdin. Use strategy, claim and certificate.")
     transport.add_argument("--mailbox", type=Path, help="Drive automatically through a connected host responder")
     transport.add_argument("--codex", action="store_true", help="Launch the configured read-only Codex CLI for each step")
     transport.add_argument("--model", nargs=argparse.REMAINDER, metavar="COMMAND",
                            help="Pass a UTF-8 prompt to a command that emits JSON. Put this option last.")
     a = p.parse_args()
+    if a.command_timeout is not None and not a.resume:
+        p.error("--command-timeout changes an active run with --resume")
     if a.context_attempt is not None and (not a.resume or a.reconsider or
                                           (a.context_file is None and a.context is None)):
         p.error("--context-attempt requires --resume and a working note")
     if a.model is not None and (not a.model or not a.model[0] or a.model[0].startswith("-")):
         p.error("--model requires an executable followed by its arguments")
     if a.resume:
-        if (a.run or a.catalog or a.config or a.native or a.mailbox or a.codex or a.model
+        if (a.run or a.catalog or a.config or a.native or a.record or a.mailbox or a.codex or a.model
                 or a.steps is not None or a.effort or a.follow_up or a.knowledge or a.knowledge_project):
             p.error("--resume uses the saved run settings")
         overrides = ["--moonshot"] if a.moonshot else []
-        if a.learning:
-            overrides += ["--learning", a.learning]
+        if a.command_timeout is not None:
+            overrides += ["--command-timeout", a.command_timeout]
         if a.involvement:
             overrides += ["--involvement", a.involvement]
         if a.decide:
@@ -277,9 +290,8 @@ def main():
             found = shutil.which(executable, path=search_path)
         if not found:
             p.error(f"--model executable not found or not executable: {executable}")
-    preferences = run_preferences(Path.cwd(), learning=a.learning, involvement=a.involvement,
+    preferences = run_preferences(Path.cwd(), involvement=a.involvement,
                                   interactive=sys.stdin.isatty() and sys.stderr.isatty())
-    learning = preferences.get("learning", "off")
     involvement = preferences.get("involvement", "autonomous")
     effort = a.effort or preferences.get("effort", "balanced")
     rounds = a.steps or (preferences.get("max_rounds") if effort == "custom" else ROUND_LIMITS[effort])
@@ -314,7 +326,7 @@ def main():
         params.setdefault("live_research", not params.get("established"))
         if packet_model:
             params["model"] = packet_model
-        elif a.native:
+        elif a.native or a.record:
             params.pop("model", None)
         if a.model:
             params.pop("model", None)
@@ -328,7 +340,9 @@ def main():
             json.dump(params, f, indent=2)
     args = ["--", goal] if goal is not None else []
     model = ["--prompt-model", json.dumps(a.model)] if a.config and a.model else []
-    if a.config and packet_model:
+    if a.record:
+        model = ["--record", a.record]
+    elif a.config and packet_model:
         model = ["--packet-model", json.dumps(packet_model)]
     elif a.config and a.native:
         model = ["--native"]
@@ -346,7 +360,7 @@ def main():
         options.extend(["--follow-up", follow_up])
     try:
         with redirect_stdout(None):
-            core("start", "--config", config, "--steps", rounds, "--run", run, "--learning", learning,
+            core("start", "--config", config, "--steps", rounds, "--run", run,
                  "--involvement", involvement, *options, *model, *args)
     except (OSError, ValueError, KeyboardInterrupt):
         if (generated_config and not (run / "state.json").exists() and config.exists()
@@ -354,7 +368,10 @@ def main():
             config.unlink()
         raise
     print(f"Run directory: {shell_argument(str(run.resolve()))}", file=sys.stderr)
-    drive(run)
+    if a.record:
+        core("status", run)
+    else:
+        drive(run)
 
 if __name__ == "__main__":
     try:

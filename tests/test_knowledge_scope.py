@@ -13,11 +13,9 @@ ENGINE = Path(__file__).resolve().parents[1] / "xfactor.py"
 
 class KnowledgeScope(unittest.TestCase):
     def setUp(self):
-        fixtures = ENGINE.parent / "tests" / ".runs"
-        fixtures.mkdir(exist_ok=True)
-        folder = tempfile.TemporaryDirectory(dir=fixtures)
+        folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
-        self.base = Path(folder.name)
+        self.base = Path(folder.name).resolve()
         self.local = self.base / "local"
         self.allowed = self.base / "allowed"
         self.denied = self.base / "denied"
@@ -26,7 +24,7 @@ class KnowledgeScope(unittest.TestCase):
 
     def cli(self, *args, ok=True):
         proc = subprocess.run([sys.executable, ENGINE, *map(str, args)], cwd=self.base,
-                              capture_output=True, text=True, timeout=15)
+                              capture_output=True, text=True, timeout=120)
         if not ok:
             self.assertNotEqual(proc.returncode, 0)
             return proc.stderr

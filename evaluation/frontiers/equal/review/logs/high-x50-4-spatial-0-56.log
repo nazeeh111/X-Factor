@@ -1,0 +1,13 @@
+size 55 input bands/x50-4.bin records=56 from=0 to=56 stride=1
+Priority threshold=48 E=0..55
+a=55 index=1 layers=1 widths=11 visits=80 stored=80 pairs=654 joins=518 residual=518 branches=423148 degreeOK=98 fills=0 attempts=0 complete=98 graphs=0 cpu=0.078839
+seen=1 candidates=2 checked=0 best=91 last=0.063312
+a=55 index=2 layers=2 widths=22 visits=160 stored=160 pairs=1308 joins=1036 residual=1036 branches=710788 degreeOK=196 fills=0 attempts=0 complete=196 graphs=0 cpu=0.106278
+seen=2 candidates=4 checked=0 best=91 last=0.027287
+a=55 index=3 layers=3 widths=33 visits=240 stored=237 pairs=1963 joins=1523 residual=1523 branches=1008921 degreeOK=294 fills=0 attempts=0 complete=294 graphs=0 cpu=0.145176
+seen=3 candidates=4 checked=0 best=91 last=0.03881
+a=55 index=4 layers=4 widths=43 visits=288 stored=285 pairs=2389 joins=1943 residual=1943 branches=1179367 degreeOK=392 fills=0 attempts=0 complete=392 graphs=0 cpu=0.164697
+seen=4 candidates=4 checked=0 best=91 last=0.019425
+a=55 index=56 layers=56 widths=599 visits=4186 stored=4141 pairs=35768 joins=33233 residual=33051 branches=14376307 degreeOK=16179 fills=2 attempts=6 complete=16048 graphs=0 cpu=1.47254
+Closed bands/x50-4.bin [0,56) of 56 stride=1 cumulative=56 candidates=4844 direct=0 best=109
+{"start": "2026-12-14T12:42:04.191223+00:00", "command": ["./spatial", "55", "bands/x50-4.bin", "48", "0", "56", "1"], "log": "high-x50-4-spatial-0-56.log", "exit": 0, "cpu": 1.47325, "rss": 37568512, "wall": 3.439, "limit": 135}

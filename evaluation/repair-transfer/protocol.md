@@ -1,0 +1,17 @@
+# Can cheaper rechecking survive a change of subject?
+
+Reuse the released X-HarnessBench programs for [grouping by observation set](../granularity/protocol.md) and [the cost of a single requested conclusion](../on-demand/wire.md). Both were developed on the same three cases. The first focused experiment [missed the byte threshold](../on-demand/README.md). We want a prospective test with different subjects, derivations, corrections and dependency graphs. Keep the visible controls for comparisons across versions.
+
+## Separation
+
+1. Freeze this protocol, the replay driver and the [author specification](author.md) before requesting any tasks. The original [replication instructions](../repair/reader.md) apply unchanged. Give each specialist a fresh context. Record the service interruption or missing work if either cannot finish.
+2. The author receives only the author specification. Pin the manifest before inspecting the scientific work. Supply only the new brief and input file to the replicator. Bind the second manifest before comparing answers. No answer tables or externally supplied imports may serve as a checker. Review source before execution. Require agreement on all 240 integers under the four input versions, scientifically necessary links, interpretable units and the original verifier controls. Retain any disagreement. A repaired case can yield a development result only.
+3. Keep numeric truth out of the computation and verification functions. Use the same author and verifier programs for every arm. Use disposable local histories with external recall disabled. Preserve all attempts, failures, per-command charges, interruptions and the original ledger. The scheduler and evaluator may see the truth tables. They cannot provide values to either solver. Do not publish the tasks while the blind replication is open.
+
+## Decisions
+
+Repeat all 54 grouping assignments and all 72 requests in their original orders. Keep the same cutoffs and denominators. Compare Inputs with Each on the reuse route. Require exact values, no accepted corruptions or missed withdrawals, all unaffected findings immediately available, at least 25% fewer checker calls and lower total correction CPU and returned bytes. Also show the cost of One, of individual mistakes, and of direct recomputation and Fresh in each layout.
+
+For the single requested conclusion, use `--changes` in all arms and price the confirmation read with and without a scope. Use Target vs Whole as the main comparison, with each using its own scope for the recheck and final read. Require no mismatch, the same prerequisites, no unnecessary verifier calls in the targeted procedure and at least 25% fewer checks and returned bytes for the immediate result. Count deferred work separately, including the second solver reset and the whole-ledger recovery. Show losses relative to Fresh. Reconcile all observations with the original graph and corrections. If a shortcut misses its criterion, narrow or withdraw the recommendation and retain the failed measurement. Never combine the old and new trials to cross a threshold.
+
+These systems tests hold scientific calculations constant and use no inference calls during timing. They measure the cost of bringing a result back into use. They cannot measure the rate of original discovery or infer the cost of drafting a proof. The independent task creation, replication and validation are additional work. Repetitions on one case share a graph and should not be treated as independent problems.

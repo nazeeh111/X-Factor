@@ -1,0 +1,7 @@
+# Adding one switch to the reference graph
+
+I checked the 41-vertex input independently. It has 82 different edges, degree four everywhere and unordered pair counts 82, 243 and 495 at distances 1, 2 and 3. I found two automorphisms including the identity.
+
+For the supplied input alone, the minimum number of pairs beyond distance 3 with exactly two losses is **6**. A witness deletes (6,12) and (16,20), connects each of their four ends to vertex 41, and has distance counts 84, 246, 525 and 6 for distances 1 to 4. The six long pairs are (0,41), (10,12), (10,20), (12,14), (20,30) and (26,41). The reported three-pair near miss on a family of graphs need not apply to this particular input.
+
+Run `python3 -B -S evidence/reference.py` from a fresh directory containing support/ and evidence/. It checks simplicity and degrees, carries out breadth-first searches and enumerates all pairs of disjoint deleted edges. These cover all two-loss possibilities since four distinct neighbors of the new vertex are required and each needs a released port. By relabeling via the injection we may always keep labels 0 through 40 for the old vertices. Automorphisms are enumerated by jointly refining vertex colors on two graph copies, branching on each possible image in a tied color class, and verifying all adjacencies when the classes are discrete. An isomorphism preserving the individualized colors preserves every refined color by induction.

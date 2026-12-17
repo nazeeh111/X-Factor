@@ -1,0 +1,16 @@
+Taylor order 560 determinant degree 280
+Uniform error in V < 10^(-45), in dV/dt < 10^(-43)
+V signs for t=s^2/400
+  [0/1000,2/1000] sign +1 margin > 2478313902/10^10
+  [3/1000,80/1000] sign -1 margin > 1206705101/10^10
+  [81/1000,1000/1000] sign +1 margin > 1839764506/10^10
+dV/dt signs
+  [2/1000,3/1000] sign -1 margin > 3659102131769/10^10
+  [80/1000,81/1000] sign +1 margin > 5576729569929/10^10
+V at narrowest bracket endpoints
+  s=1.03363228240901830 sign +1 margin > 29405/10^22
+  s=1.03363228240901831 sign -1 margin > 160588/10^22
+  s=5.68085185424694251 sign -1 margin > 346834/10^22
+  s=5.68085185424694252 sign +1 margin > 1277629/10^22
+Two simple determinant zeros, no others through 20.
+Python 3.14.7 CPU seconds 7.26283 elapsed 32.48838

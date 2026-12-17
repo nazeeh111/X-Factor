@@ -1,0 +1,24 @@
+{"name": "build-gen0", "cmd": ["c++", "-std=c++17", "-O3", "-DNDEBUG", "gen0.cpp", "-o", "gen0"], "cpu": 2.753083, "elapsed": 57.327151, "exit": 0}
+{"name": "build-gen1", "cmd": ["c++", "-std=c++17", "-O3", "-DNDEBUG", "gen1.cpp", "-o", "gen1"], "cpu": 2.853895, "elapsed": 74.675997, "exit": 0}
+{"name": "build-ver0", "cmd": ["c++", "-std=c++17", "-O3", "-DNDEBUG", "ver0.cpp", "-o", "ver0"], "cpu": 2.959235, "elapsed": 72.224109, "exit": 0}
+{"name": "build-gen2", "cmd": ["c++", "-std=c++17", "-O3", "-DNDEBUG", "gen2.cpp", "-o", "gen2"], "cpu": 3.086123, "elapsed": 72.427508, "exit": 0}
+{"name": "build-ver1", "cmd": ["c++", "-std=c++17", "-O3", "-DNDEBUG", "ver1.cpp", "-o", "ver1"], "cpu": 2.761352, "elapsed": 62.307151, "exit": 0}
+{"name": "build-ver2", "cmd": ["c++", "-std=c++17", "-O3", "-DNDEBUG", "ver2.cpp", "-o", "ver2"], "cpu": 2.634242, "elapsed": 61.341923, "exit": 0}
+{"name": "build-tests", "cmd": ["c++", "-O3", "-std=c++17", "tests-all.cpp", "-o", "tests-all"], "cpu": 4.273509, "elapsed": 113.425677, "exit": 0}
+{"name": "run-tests", "cmd": ["./tests-all", "input.txt"], "cpu": 0.729488, "elapsed": 23.692686, "exit": 0}
+{"name": "gen30-0-0", "cmd": ["./gen0", "input.txt", "30", "b30-0-0.tree"], "cpu": 14.979844, "elapsed": 594.007458, "exit": 0, "size": 20843, "digest": "aea01305419b5f268b06b768ef555dd9e7b82613060e2c8cb6f3ee9f2585838e"}
+{"name": "gen30-1-1", "cmd": ["./gen1", "input.txt", "30", "b30-1-1.tree"], "cpu": 13.790228, "elapsed": 495.480945, "exit": 0, "size": 19232, "digest": "76e0d2550f07b0a90a72b6d7bf052e5a6f2cf5891ee7db11b522f06e4799b672"}
+{"name": "ver30-0-0", "cmd": ["./ver0", "input.txt", "30", "b30-0-0.tree"], "cpu": 13.22225, "elapsed": 473.026485, "exit": 0, "size": 20843, "digest": "aea01305419b5f268b06b768ef555dd9e7b82613060e2c8cb6f3ee9f2585838e"}
+{"name": "gen30-2-2", "cmd": ["./gen2", "input.txt", "30", "b30-2-2.tree"], "cpu": 14.170715, "elapsed": 572.372811, "exit": 0, "size": 19232, "digest": "76e0d2550f07b0a90a72b6d7bf052e5a6f2cf5891ee7db11b522f06e4799b672"}
+{"name": "ver30-1-1", "cmd": ["./ver1", "input.txt", "30", "b30-1-1.tree"], "cpu": 12.271466, "elapsed": 535.626872, "exit": 0, "size": 19232, "digest": "76e0d2550f07b0a90a72b6d7bf052e5a6f2cf5891ee7db11b522f06e4799b672"}
+{"name": "ver30-2-2", "cmd": ["./ver2", "input.txt", "30", "b30-2-2.tree"], "cpu": 12.690351, "elapsed": 569.127158, "exit": 0, "size": 19232, "digest": "76e0d2550f07b0a90a72b6d7bf052e5a6f2cf5891ee7db11b522f06e4799b672"}
+{"name": "gen30-3-2", "cmd": ["./gen2", "input.txt", "30", "b30-3-2.tree"], "cpu": 14.108844, "elapsed": 633.594823, "exit": 0, "size": 19232, "digest": "76e0d2550f07b0a90a72b6d7bf052e5a6f2cf5891ee7db11b522f06e4799b672"}
+{"name": "gen30-4-1", "cmd": ["./gen1", "input.txt", "30", "b30-4-1.tree"], "cpu": 13.899438, "elapsed": 608.91169, "exit": 0, "size": 19232, "digest": "76e0d2550f07b0a90a72b6d7bf052e5a6f2cf5891ee7db11b522f06e4799b672"}
+{"name": "ver30-3-2", "cmd": ["./ver2", "input.txt", "30", "b30-3-2.tree"], "cpu": 12.86895, "elapsed": 564.163668, "exit": 0, "size": 19232, "digest": "76e0d2550f07b0a90a72b6d7bf052e5a6f2cf5891ee7db11b522f06e4799b672"}
+{"name": "ver30-4-1", "cmd": ["./ver1", "input.txt", "30", "b30-4-1.tree"], "cpu": 12.275217, "elapsed": 510.809542, "exit": 0, "size": 19232, "digest": "76e0d2550f07b0a90a72b6d7bf052e5a6f2cf5891ee7db11b522f06e4799b672"}
+{"name": "gen30-5-0", "cmd": ["./gen0", "input.txt", "30", "b30-5-0.tree"], "cpu": 15.222419, "elapsed": 625.104668, "exit": 0, "size": 20843, "digest": "aea01305419b5f268b06b768ef555dd9e7b82613060e2c8cb6f3ee9f2585838e"}
+{"name": "ver30-5-0", "cmd": ["./ver0", "input.txt", "30", "b30-5-0.tree"], "cpu": 13.086146, "elapsed": 516.96951, "exit": 0, "size": 20843, "digest": "aea01305419b5f268b06b768ef555dd9e7b82613060e2c8cb6f3ee9f2585838e"}
+{"name": "build-parts", "cmd": ["c++", "-std=c++17", "-O3", "-pthread", "chunks.cpp", "-o", "pieces"], "cpu": 3.532721, "elapsed": 81.210164, "exit": 0}
+{"name": "parts28", "cmd": ["./pieces", "input.txt", "28", "7", "2", "controls28"], "cpu": 1.877885, "elapsed": 44.85027, "exit": 0, "size": 2972, "digest": "9678c8a41df7ff977f60bc480b8da25dabedccd99a886c8418580c1f8877a422"}
+{"name": "full28", "cmd": ["./ver0", "input.txt", "28", "controls28/joined.tree"], "cpu": 1.653812, "elapsed": 78.943372, "exit": 0, "size": 2972, "digest": "9678c8a41df7ff977f60bc480b8da25dabedccd99a886c8418580c1f8877a422"}
+{"name": "resume28", "cmd": ["./pieces", "input.txt", "28", "7", "2", "controls28/partial"], "cpu": 1.115651, "elapsed": 26.876926, "exit": 0, "size": 2972, "digest": "9678c8a41df7ff977f60bc480b8da25dabedccd99a886c8418580c1f8877a422"}

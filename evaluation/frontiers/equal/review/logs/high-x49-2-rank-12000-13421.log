@@ -1,0 +1,17 @@
+size 55 input bands/x49-2.bin records=13421 from=12000 to=13421 stride=1
+Priority threshold=48 E=0..55
+a=55 index=12001 layers=1 widths=10 visits=144 stored=135 pairs=730 joins=662 residual=662 branches=79467 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.023215
+seen=1 candidates=0 checked=0 best=-1 last=0.00722
+a=55 index=12002 layers=2 widths=20 visits=286 stored=273 pairs=1524 joins=1181 residual=1178 branches=125027 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.028611
+seen=2 candidates=0 checked=0 best=-1 last=0.005317
+a=55 index=12003 layers=3 widths=30 visits=430 stored=416 pairs=2443 joins=2083 residual=2077 branches=245331 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.036187
+seen=3 candidates=0 checked=0 best=-1 last=0.007478
+a=55 index=12004 layers=4 widths=40 visits=574 stored=556 pairs=3267 joins=2887 residual=2878 branches=398102 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.046288
+seen=4 candidates=0 checked=0 best=-1 last=0.010005
+a=55 index=12500 layers=500 widths=4867 visits=73409 stored=70536 pairs=471358 joins=417082 residual=414163 branches=68371560 degreeOK=26068 fills=9104 attempts=23691 complete=7371 graphs=0 cpu=4.33089
+seen=500 candidates=3030 checked=0 best=95 last=0.009542
+a=55 index=13000 layers=1000 widths=9807 visits=146364 stored=139702 pairs=921691 joins=776454 residual=772039 branches=128519984 degreeOK=29297 fills=10519 attempts=27882 complete=8692 graphs=0 cpu=8.05498
+seen=1000 candidates=3881 checked=0 best=95 last=0.0012
+a=55 index=13421 layers=1421 widths=13880 visits=224456 stored=212059 pairs=1255061 joins=1036855 residual=1031385 branches=174552089 degreeOK=70606 fills=42634 attempts=127726 complete=40498 graphs=0 cpu=10.8042
+Closed bands/x49-2.bin [12000,13421) of 13421 stride=1 cumulative=1421 candidates=21317 direct=0 best=95
+{"start": "2026-12-14T12:53:22.766734+00:00", "command": ["./rank", "55", "bands/x49-2.bin", "48", "12000", "13421", "1"], "log": "high-x49-2-rank-12000-13421.log", "exit": 0, "cpu": 10.80433, "rss": 10567680, "wall": 29.707, "limit": 150}

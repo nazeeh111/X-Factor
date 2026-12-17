@@ -1,0 +1,2 @@
+Exact 111-side controls at 55=12 at 56=12 stricter negatives=48 stronger with one endpoint=24 largest actual bound=83
+{"start": "2026-12-14T12:03:15.568680+00:00", "command": ["./target"], "log": "target.log", "exit": 0, "cpu": 0.0398, "rss": 4997120, "wall": 0.221, "limit": 10}

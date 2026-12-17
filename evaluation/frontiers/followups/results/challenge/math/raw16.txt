@@ -1,0 +1,5 @@
+2 triples 547485 primitive 527520 buckets 48137778 expanded 3941473 cuts 4327478361 min 0 explicit 457267079 maxq 176
+3 triples 1419828 primitive 1367067 buckets 123748952 expanded 13159710 cuts 15039632219 min 0 explicit 2347381881 maxq 186
+4 triples 2616755 primitive 2533537 buckets 228472916 expanded 25692925 cuts 30139496325 min 0 explicit 5495107873 maxq 248
+5 triples 4138230 primitive 4001660 buckets 362080015 expanded 48975612 cuts 63236749161 min 0 explicit 13656654916 maxq 284
+6 triples 5984253 primitive 5835561 buckets 528813860 expanded 65747521 cuts 89310283830 min 0 explicit 17928044966 maxq 268

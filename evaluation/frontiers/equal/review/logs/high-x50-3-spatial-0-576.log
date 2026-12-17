@@ -1,0 +1,15 @@
+size 55 input bands/x50-3.bin records=576 from=0 to=576 stride=1
+Priority threshold=48 E=0..55
+a=55 index=1 layers=1 widths=11 visits=80 stored=80 pairs=525 joins=510 residual=510 branches=164198 degreeOK=1180 fills=0 attempts=0 complete=1071 graphs=0 cpu=0.058117
+seen=1 candidates=838 checked=0 best=104 last=0.040329
+a=55 index=2 layers=2 widths=22 visits=160 stored=160 pairs=1163 joins=1138 residual=1097 branches=532698 degreeOK=2076 fills=2 attempts=6 complete=1946 graphs=0 cpu=0.096356
+seen=2 candidates=1504 checked=0 best=108 last=0.03812
+a=55 index=3 layers=3 widths=33 visits=240 stored=237 pairs=1681 joins=1608 residual=1567 branches=845373 degreeOK=64327 fills=2 attempts=6 complete=60827 graphs=1 cpu=0.137907
+seen=3 candidates=31271 checked=0 best=108 last=0.041411
+a=55 index=4 layers=4 widths=44 visits=320 stored=314 pairs=2158 joins=2029 residual=1988 branches=1175303 degreeOK=122983 fills=2 attempts=6 complete=116174 graphs=2 cpu=0.180361
+seen=4 candidates=59167 checked=1 best=108 last=0.042318
+a=55 index=500 layers=500 widths=5355 visits=39441 stored=38855 pairs=258659 joins=241974 residual=239832 branches=119477902 degreeOK=11178774 fills=987 attempts=2438 complete=10642213 graphs=243 cpu=12.511
+seen=500 candidates=5060357 checked=121 best=110 last=0.009003
+a=55 index=576 layers=576 widths=6154 visits=45714 stored=44940 pairs=295665 joins=275780 residual=273620 branches=135215661 degreeOK=12029327 fills=9601 attempts=21663 complete=11397793 graphs=264 cpu=14.1148
+Closed bands/x50-3.bin [0,576) of 576 stride=1 cumulative=576 candidates=5499220 direct=133 best=110
+{"start": "2026-12-14T12:41:27.994073+00:00", "command": ["./spatial", "55", "bands/x50-3.bin", "48", "0", "576", "1"], "log": "high-x50-3-spatial-0-576.log", "exit": 0, "cpu": 14.11653, "rss": 47693824, "wall": 36.107, "limit": 135}

@@ -1,0 +1,17 @@
+{
+  "A": {
+    "decisions": "51273f59843adc99700f6b4dd937c8ca40916c0cda6880b94e9ea9d3e1fe1c53",
+    "notes": "6bd16d4b3e9be0da807bb3520161a354d0eae29818b91743c11fc21a9c8b4fae",
+    "packet": "04e5b1df195f596752f5239a5df5719db5e1121c6ff14027e978da3636fdd185"
+  },
+  "B": {
+    "decisions": "5d3fb9576415eae092adcba757d357047cee708d2c0873f1133eca591191fb2e",
+    "notes": "6a15f32f01aec791ff656a65a26b5b9301c01b7deee663e1145ccee55cecfb2e",
+    "packet": "323ec8baa9f15e2dd1694d96edd9490741f646a7f51a7a4073cb5483688c5091"
+  },
+  "C": {
+    "decisions": "195d5c60ab9cca60740edadd53523daf9dab5969e88d3a286b47ca1760590dba",
+    "notes": "c6dd397e9ae168c9da999834a2ad80e8d122f85645fcc814d4c295d653bdb0e0",
+    "packet": "3b6131ec986c141507af23186a0208e375ff456b9436777e1e1e4f4228f88f85"
+  }
+}

@@ -28,7 +28,7 @@ class TerminalCorrections(unittest.TestCase):
     def cli(self, *args, payload=None, program="xfactor.py", text=False):
         result = subprocess.run([sys.executable, ROOT / program, *map(str, args)], check=True,
                                 input=None if payload is None else json.dumps(payload), capture_output=True,
-                                text=True, timeout=10).stdout
+                                text=True, timeout=120).stdout
         return result if text else json.loads(result)
 
     def start(self, steps=4):

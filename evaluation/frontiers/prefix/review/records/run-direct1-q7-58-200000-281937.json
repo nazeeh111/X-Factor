@@ -1,0 +1,31 @@
+{
+  "body": "Size 58 input q7-58.bin records=281937 from=200000 to=281937 stride=1\na=58 index=200001 layers=0 widths=0 visits=0 stored=0 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.017029\nseen=1 candidates=0 checked=0 best=-1 last=0.001217\na=58 index=200002 layers=0 widths=0 visits=0 stored=0 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.017591\nseen=2 candidates=0 checked=0 best=-1 last=0.000481\na=58 index=200003 layers=0 widths=0 visits=0 stored=0 pairs=0 joins=0 residual=0 branches=0 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=0.01765\nseen=3 candidates=0 checked=0 best=-1 last=4e-06\na=58 index=210000 layers=6590 widths=14162 visits=10653538 stored=1539170 pairs=10505358 joins=2337197 residual=407841 branches=1075780 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=1.12647\nseen=10000 candidates=0 checked=0 best=-1 last=3e-06\na=58 index=220000 layers=14542 widths=27552 visits=18217250 stored=2517566 pairs=21413699 joins=4261896 residual=667406 branches=1691613 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=1.76486\nseen=20000 candidates=0 checked=0 best=-1 last=4e-06\na=58 index=230000 layers=20821 widths=42096 visits=28600064 stored=4097286 pairs=34097140 joins=5102024 residual=830467 branches=1988344 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=2.32903\nseen=30000 candidates=0 checked=0 best=-1 last=0.000146\na=58 index=240000 layers=28149 widths=57019 visits=38945229 stored=5608077 pairs=50674277 joins=5731435 residual=926136 branches=2248036 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=2.89362\nseen=40000 candidates=0 checked=0 best=-1 last=3e-06\na=58 index=250000 layers=36591 widths=70325 visits=43080961 stored=6181449 pairs=56386635 joins=5920198 residual=946380 branches=2280689 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=3.15429\nseen=50000 candidates=0 checked=0 best=-1 last=1.3e-05\na=58 index=260000 layers=44854 widths=83852 visits=47074626 stored=6680152 pairs=62930929 joins=6174038 residual=987363 branches=2350844 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=3.41726\nseen=60000 candidates=0 checked=0 best=-1 last=2e-06\na=58 index=270000 layers=51711 widths=95238 visits=50756448 stored=7165267 pairs=71144247 joins=7191848 residual=1125651 branches=2654303 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=3.7007\nseen=70000 candidates=0 checked=0 best=-1 last=4e-06\na=58 index=280000 layers=60097 widths=113358 visits=62371589 stored=8965566 pairs=91211609 joins=7866605 residual=1244520 branches=2998329 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=4.26041\nseen=80000 candidates=0 checked=0 best=-1 last=5e-06\na=58 index=281937 layers=61658 widths=116453 visits=64360057 stored=9222158 pairs=93041628 joins=8073492 residual=1279178 branches=3051557 degreeOK=0 fills=0 attempts=0 complete=0 graphs=0 cpu=4.36146\nClosed q7-58.bin [200000,281937) of 281937 stride=1 cumulative=81937 candidates=0 direct=0 best=-1 remaining=0\n",
+  "job": {
+    "file": "q7-58.bin",
+    "name": "run-direct1-q7-58-200000-281937",
+    "order": 58,
+    "solver": "direct1",
+    "start": 200000,
+    "stop": 281937
+  },
+  "proof_id": "6ffb250c54a29986af01eb8003880d6f23d47226e4e1e0843e10f54606a30d0f",
+  "receipt": {
+    "cmd": [
+      "./direct1",
+      "58",
+      "q7-58.bin",
+      "200000",
+      "281937",
+      "1"
+    ],
+    "cpu": 4.362791,
+    "cwd": "src",
+    "exit": 0,
+    "maxCPU": 180,
+    "name": "run-direct1-q7-58-200000-281937",
+    "rss": 44941312,
+    "sha256": "d31e1ef99a1593510e13a165091e7d70963b52633bfc5ac7a341d3375ed1f75b",
+    "start": "2026-12-14T21:44:44.008138+00:00",
+    "wall": 16.161774
+  }
+}

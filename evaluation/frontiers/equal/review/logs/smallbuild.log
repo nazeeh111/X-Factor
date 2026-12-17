@@ -1,0 +1,1 @@
+{"start": "2026-12-14T11:00:18.720366+00:00", "command": ["c++", "-O3", "-std=c++17", "-I../candidate4", "-I../candidate4/more", "-I../frontier", "-I../frontier/more", "src/small56.cpp", "-o", "small56"], "log": "smallbuild.log", "exit": 0, "cpu": 3.67614, "rss": 153419776, "wall": 9.369, "limit": 20}

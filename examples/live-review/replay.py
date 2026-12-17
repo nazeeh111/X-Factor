@@ -1,4 +1,4 @@
-"""Replay the recorded native submissions through a fresh X Factor session."""
+"""Replay the recorded native submissions through a fresh Z Factor session."""
 import json
 from pathlib import Path
 import subprocess

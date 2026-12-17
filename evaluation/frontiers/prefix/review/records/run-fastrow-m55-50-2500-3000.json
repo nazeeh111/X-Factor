@@ -1,0 +1,31 @@
+{
+  "body": "Size 55 input m55-50.bin records=6855 from=2500 to=3000 stride=1\nSeen 2500 slack=1 last=0.114499 nodes=869 leaves=0 passed=0 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=-1 top=-1 cpu=0.136263 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 2501 slack=2 last=0.353789 nodes=2951 leaves=17 passed=4 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=88 top=88 cpu=0.490148 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 2502 slack=2 last=0.018476 nodes=4344 leaves=33 passed=6 forests=0 evals=0 fixed=0 further110=0 further111=0 further112=0 first=88 top=88 cpu=0.508723 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nSeen 2999 slack=1 last=0.007231 nodes=8110364 leaves=197309 passed=10266 forests=0 evals=0 fixed=1 further110=0 further111=0 further112=0 first=109 top=109 cpu=8.47027 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\nRows=478 empty=0 direct=22 maxloss=2\nnodes=8110364 leaves=197309 passed=10266 forests=0 evals=0 fixed=1 further110=0 further111=0 further112=0 first=109 top=109 cpu=8.47038 widths 0 0 0 0 0 0 0 0 0 0 0 0 0 0\na=55 index=3000 layers=22 widths=237 visits=1964 stored=1936 pairs=11495 joins=11019 residual=10875 branches=6585253 degreeOK=1578207 fills=301 attempts=730 complete=1527486 graphs=12 cpu=8.47039\nClosed m55-50.bin [2500,3000) of 6855 stride=1 cumulative=500 candidates=1153118 direct=10 best=109 remaining=0\n",
+  "job": {
+    "file": "m55-50.bin",
+    "name": "run-fastrow-m55-50-2500-3000",
+    "order": 55,
+    "solver": "fastrow",
+    "start": 2500,
+    "stop": 3000
+  },
+  "proof_id": "6ffb250c54a29986af01eb8003880d6f23d47226e4e1e0843e10f54606a30d0f",
+  "receipt": {
+    "cmd": [
+      "./fastrow",
+      "55",
+      "m55-50.bin",
+      "2500",
+      "3000",
+      "1"
+    ],
+    "cpu": 8.50198,
+    "cwd": "src",
+    "exit": 0,
+    "maxCPU": 175,
+    "name": "run-fastrow-m55-50-2500-3000",
+    "rss": 141410304,
+    "sha256": "6daca4162458bfcc6ae8377107e05295e19afb0f2e92fc2be55592bb431e40d0",
+    "start": "2026-12-14T22:54:54.571556+00:00",
+    "wall": 31.439999
+  }
+}

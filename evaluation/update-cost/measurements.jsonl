@@ -1,0 +1,8 @@
+{"arm": "frozen", "method": "full", "sends": 44, "exact": 44, "bytes": 343268, "changed_or_lost": 0, "transformed": 0, "cpu_ns": 7084333, "tokens": 111407}
+{"arm": "frozen", "method": "latest", "sends": 44, "exact": 6, "bytes": 65426, "changed_or_lost": 134, "transformed": 0, "cpu_ns": 15789333, "tokens": 26745}
+{"arm": "frozen", "method": "fields", "sends": 44, "exact": 44, "bytes": 198363, "changed_or_lost": 0, "transformed": 38, "cpu_ns": 21430667, "tokens": 81464}
+{"arm": "frozen", "method": "window", "sends": 44, "exact": 44, "bytes": 118448, "changed_or_lost": 0, "transformed": 38, "cpu_ns": 21168000, "tokens": 41086}
+{"arm": "revised", "method": "full", "sends": 35, "exact": 35, "bytes": 265463, "changed_or_lost": 0, "transformed": 0, "cpu_ns": 6050000, "tokens": 86456}
+{"arm": "revised", "method": "latest", "sends": 35, "exact": 6, "bytes": 53700, "changed_or_lost": 114, "transformed": 0, "cpu_ns": 12532667, "tokens": 21325}
+{"arm": "revised", "method": "fields", "sends": 35, "exact": 35, "bytes": 162152, "changed_or_lost": 0, "transformed": 29, "cpu_ns": 18237333, "tokens": 64868}
+{"arm": "revised", "method": "window", "sends": 35, "exact": 35, "bytes": 100675, "changed_or_lost": 0, "transformed": 29, "cpu_ns": 15866667, "tokens": 33781}

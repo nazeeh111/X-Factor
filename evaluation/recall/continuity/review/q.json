@@ -1,0 +1,524 @@
+[
+  {
+    "domain": "mathematics",
+    "id": "y33kumljy27w",
+    "note": "We kept the face up and could turn by one slot at a time.",
+    "objective": "How many distinct punch patterns go in the Reed index for four holes in twelve slots?"
+  },
+  {
+    "domain": "linguistics",
+    "id": "weiq20q9oiyr",
+    "objective": "Rank ri in the Neri refrain, ri in the Luma verse and ra in the Neri refrain by within-line vowel proportion."
+  },
+  {
+    "domain": "geography",
+    "id": "ttw5872l5hql",
+    "objective": "How many hectares at spring high water on Mere east are supported by a measured 25 m interval?"
+  },
+  {
+    "domain": "geography",
+    "id": "iquwtwqi82sq",
+    "objective": "What net area did the Mere west neap chart give at high water?"
+  },
+  {
+    "domain": "linguistics",
+    "id": "hkpvgbfhwd0v",
+    "objective": "For ri in the five-line Neri verse, what fraction of same-line successors begin with a vowel?"
+  },
+  {
+    "domain": "mathematics",
+    "id": "rbjlq60wwznf",
+    "note": "Keep the stencil face up throughout.",
+    "objective": "What is the pattern count on the 14-slot Willow holder with two-slot steps and four punches?"
+  },
+  {
+    "domain": "linguistics",
+    "id": "h5ttl5whlvl7",
+    "objective": "How many vowel onsets and eligible successors were there after ri across the linked Luma verse?"
+  },
+  {
+    "domain": "geography",
+    "id": "ka1d0vbsqft2",
+    "objective": "Add the exposed ground on the two Fen flats and the west Mere flat at spring low water. What is the total under the current scale readings?"
+  },
+  {
+    "domain": "mathematics",
+    "id": "xepem7743zew",
+    "objective": "How many three-hole patterns did we get for the twelve-slot Willow stencil requiring at least two empty spaces between successive holes?"
+  },
+  {
+    "domain": "physics",
+    "id": "ogh4dkn7vo53",
+    "objective": "Why did the three direct crest timings at Spit in 25 mm of water fail our check?"
+  },
+  {
+    "domain": "physics",
+    "id": "gegr0gcbpbut",
+    "objective": "Which speed and tracking assumption did we put beside the three direct Cove crest crossings over 40 cm?"
+  },
+  {
+    "domain": "physics",
+    "id": "kuxonolmx75u",
+    "objective": "Can you recover the pooled envelope speed for three Spit echoes at 25 mm depth?"
+  },
+  {
+    "domain": "mathematics",
+    "id": "h4bsbb646qls",
+    "objective": "Which reversible twelve-slot stencil offers more four-hole patterns, indexed Reed or freely turning Willow, and by how many?"
+  },
+  {
+    "domain": "engineering",
+    "id": "o4cnq8i6n4nb",
+    "note": "The shift log ran for six cycles.",
+    "objective": "What peak and minimum bay count did we get for Finch mornings with the delivery unloaded first?"
+  },
+  {
+    "domain": "engineering",
+    "id": "se9kpqpk1xck",
+    "objective": "How many bays did the eight-cycle Sable night trial require with six-tile inserts fitted and deliveries first?"
+  },
+  {
+    "domain": "engineering",
+    "id": "vp6uxyy5oals",
+    "objective": "How much room was left at the peak in the minimum rack on Sable evenings with deliveries first?"
+  },
+  {
+    "domain": "linguistics",
+    "id": "cdhad8qrzn12",
+    "objective": "Why did our linked Neri refrain tally for ra stop checking out after the transcription correction?"
+  },
+  {
+    "domain": "linguistics",
+    "id": "wub5elxglvhj",
+    "note": "Take each written line as its own phrase.",
+    "objective": "How often did a vowel follow ra in the Luma refrain, counting only contexts with a following word?"
+  },
+  {
+    "domain": "physics",
+    "id": "xsuwkx4ofp09",
+    "note": "The series with three echoes is the one I meant.",
+    "objective": "What speed did the Spit envelope timings give in 20 mm of water?"
+  },
+  {
+    "domain": "mathematics",
+    "id": "bn9wbbmq6f39",
+    "objective": "What went wrong with our fifteen-slot Willow calculation when the spacer drawing came back?"
+  },
+  {
+    "domain": "physics",
+    "id": "t1dkr17mwiaf",
+    "objective": "By how much does the direct envelope speed change between 25 and 30 mm of water on Spit?"
+  },
+  {
+    "domain": "geography",
+    "id": "qc35qyoy9p8z",
+    "note": "I was working from the low-water sheet.",
+    "objective": "What exposed area did we calculate for the west flat at Fen on the spring survey, after taking out the pond?"
+  },
+  {
+    "domain": "engineering",
+    "id": "jba50cf8dbnn",
+    "objective": "What peak and minimum bay count did we get for Finch mornings with the cart collecting first over eight cycles?"
+  },
+  {
+    "domain": "linguistics",
+    "id": "z1nnefgugcwh",
+    "objective": "For the Luma verse with five separate lines, what within-line vowel proportion after ra can I report?"
+  },
+  {
+    "domain": "linguistics",
+    "id": "rsby6yrqt3zs",
+    "objective": "Which particle more often precedes a vowel in the linked Neri verse, ra or ri, and by what fraction?"
+  },
+  {
+    "domain": "engineering",
+    "id": "qfrsedyofg2s",
+    "objective": "How many bays did Finch need for the evening trial if the cart cleared out before each delivery?"
+  },
+  {
+    "domain": "linguistics",
+    "id": "ld5faq4bm8ii",
+    "note": "Allow the following word to fall on the next line throughout.",
+    "objective": "What vowel fraction follows ra in the five-line Neri verse sample?"
+  },
+  {
+    "domain": "engineering",
+    "id": "fy18ywdrv9bu",
+    "objective": "How many bays does Sable need on the eight-cycle night shift if the cart leaves before unloading?"
+  },
+  {
+    "domain": "physics",
+    "id": "jm3dkdn9few3",
+    "objective": "Why could we no longer use the Cove echo speed at 25 mm after rescoring the film?"
+  },
+  {
+    "domain": "geography",
+    "id": "ge18830o0ln2",
+    "objective": "What net area did the measured spring high-water plan show on the east flat at Fen?"
+  },
+  {
+    "domain": "geography",
+    "id": "oe9xb1yxvrv0",
+    "note": "I was working from the high-water sheet.",
+    "objective": "What exposed area did we calculate for the west flat at Fen on the spring survey, after taking out the pond?"
+  },
+  {
+    "domain": "mathematics",
+    "id": "xz2tcop8fw32",
+    "objective": "By how much does turning the stencil over reduce the count on the four-punch Willow index with fourteen slots and even steps?"
+  },
+  {
+    "domain": "mathematics",
+    "id": "ii1vlapn7bj7",
+    "objective": "Rank the freely turning reversible stencils by variety, using Reed with three punches in twelve slots, Willow with four in twelve and Reed with four in fourteen."
+  },
+  {
+    "domain": "mathematics",
+    "id": "akqk5e6jwwlf",
+    "note": "Use the reversible mount that advances two slots at a time.",
+    "objective": "How many distinct punch patterns go in the Reed index for four holes in twelve slots?"
+  },
+  {
+    "domain": "mathematics",
+    "id": "k26zx3a57xee",
+    "objective": "How many reversible Willow patterns are there for three holes in twelve slots with a minimum of two blanks?"
+  },
+  {
+    "domain": "engineering",
+    "id": "p8u3cn7zybin",
+    "objective": "How many fewer bays, if any, did Finch need on the evening collection-first trial compared with the six-cycle delivery-first trial?"
+  },
+  {
+    "domain": "linguistics",
+    "id": "yfhhn41of7g2",
+    "objective": "What was the problem with the vowel tally after ri within individual lines of the Luma refrain?"
+  },
+  {
+    "domain": "mathematics",
+    "id": "ar1i7gngt9nr",
+    "objective": "What count do we now have for four holes in the freely turning fourteen-slot Reed stencil under the revised mount drawing?"
+  },
+  {
+    "domain": "linguistics",
+    "id": "bk1uh2rnu7t0",
+    "objective": "Compare the within-line vowel proportions after ra in the Luma and Neri refrains. What is the absolute difference?"
+  },
+  {
+    "domain": "mathematics",
+    "id": "dqt5bsvengc0",
+    "objective": "I need a total for the three separate Reed orders with four punches and free rotation, in sizes 12, 14 and 16. What are their counts under the respective mount drawings?"
+  },
+  {
+    "domain": "linguistics",
+    "id": "nijz4lby973q",
+    "objective": "After collation, do vowels outnumber consonants immediately after ra in the Luma verse when each line is a phrase?"
+  },
+  {
+    "domain": "physics",
+    "id": "fe4ra4qjbqaw",
+    "objective": "What speed did we assign to the envelope crossing the 40 cm Cove reach one way in 25 mm of water?"
+  },
+  {
+    "domain": "engineering",
+    "id": "h71jd8pmlbhb",
+    "objective": "At Sable in the evening, how do the two six-cycle cart schedules compare in both peak tiles and whole bays?"
+  },
+  {
+    "domain": "geography",
+    "id": "u7fc5aeg36aq",
+    "objective": "What is the spring low-water area of Fen east in square metres now that we have the scale bar?"
+  },
+  {
+    "domain": "engineering",
+    "id": "culq0cxfhd3n",
+    "objective": "What did the eight-cycle Finch night trial require in tiles and bays if the cart went first?"
+  },
+  {
+    "domain": "engineering",
+    "id": "zsh6528uozn0",
+    "objective": "Why did our storage estimate fail for Finch nights with deliveries first?"
+  },
+  {
+    "domain": "linguistics",
+    "id": "vig2tetswria",
+    "objective": "What is the difference in vowel rate between the linked and the separate-line Luma verse samples for ri?"
+  },
+  {
+    "domain": "geography",
+    "id": "hcbgtovd4jax",
+    "objective": "Why did we lose the high-water area for Fen west when the neap chart was redrawn?"
+  },
+  {
+    "domain": "linguistics",
+    "id": "n96efu3n04sw",
+    "objective": "How often does a vowel follow ra across the linked lines of the Luma verse?"
+  },
+  {
+    "domain": "mathematics",
+    "id": "rdyd241kz7v7",
+    "objective": "What count did we have for five punches on the reversible fourteen-slot Reed fixture with two-slot steps?"
+  },
+  {
+    "domain": "linguistics",
+    "id": "tvpvairqsxzp",
+    "objective": "What fraction of same-line successors to ri start with a vowel in the four-line Luma verse?"
+  },
+  {
+    "domain": "physics",
+    "id": "n8ok3pugignk",
+    "note": "I need the four direct transits.",
+    "objective": "What speed did the Spit envelope timings give in 20 mm of water?"
+  },
+  {
+    "domain": "mathematics",
+    "id": "d7cjftakeikq",
+    "objective": "How many reversible Willow patterns fit sixteen slots with four punches and at least two blanks per gap?"
+  },
+  {
+    "domain": "mathematics",
+    "id": "ivxng4i39ggb",
+    "objective": "For the sixteen-slot Reed ring, how many rotation classes of four punches survive the two-blank minimum?"
+  },
+  {
+    "domain": "engineering",
+    "id": "srava6ppmvel",
+    "objective": "For the eight-cycle night trials, compare Finch with collections first and Sable with deliveries first. Do they tie in peak tiles and in bays with the inserts actually fitted?"
+  },
+  {
+    "domain": "geography",
+    "id": "nrl6gj15l5mt",
+    "objective": "At Mere east on the neap high-water sheet, what net area did we infer and what scale does it rely on?"
+  },
+  {
+    "domain": "geography",
+    "id": "lzfr830x7kw7",
+    "objective": "How many hectares separate the spring low-water and high-water estimates for Mere east, and which relies on an inferred scale?"
+  },
+  {
+    "domain": "engineering",
+    "id": "ex8xwwg7c2nv",
+    "note": "The delivery was unloaded before the cart collected.",
+    "objective": "How much rack space did the six-cycle Sable morning shift need?"
+  },
+  {
+    "domain": "physics",
+    "id": "ykub9kvntipo",
+    "objective": "Do the direct Cove crest speeds rise strictly with depth from 20 through 25 to 30 mm? Give all three values."
+  },
+  {
+    "domain": "linguistics",
+    "id": "gz62oqsl5rnr",
+    "objective": "How often did a vowel follow ri in the Luma refrain if the singer continued across every line break?"
+  },
+  {
+    "domain": "geography",
+    "id": "aoa5zgc276ku",
+    "objective": "What is the exposed area on the Fen west neap low-water plan, in hectares?"
+  },
+  {
+    "domain": "engineering",
+    "id": "i6hqi454bu7v",
+    "objective": "What peak and rack count did we see in the eight-cycle Finch evening trial with delivery first?"
+  },
+  {
+    "domain": "physics",
+    "id": "l5qb1s7qqz8o",
+    "objective": "Which flume had the higher pooled round-trip envelope speed at 20 mm, and by how much?"
+  },
+  {
+    "domain": "mathematics",
+    "id": "lz4511h82u6z",
+    "objective": "For Willow with four punches and fourteen positions, how many classes did we get under all rotations with the face kept up?"
+  },
+  {
+    "domain": "geography",
+    "id": "r1my5n01znq4",
+    "note": "Use the western flat and keep the scale assumption explicit.",
+    "objective": "How many hectares were exposed at Mere at low water on the spring tide?"
+  },
+  {
+    "domain": "engineering",
+    "id": "w6qdqd4nfug9",
+    "objective": "For the Sable night shift that takes deliveries first, what minimum number of bays fits the tiles with the spacer inserts installed?"
+  },
+  {
+    "domain": "physics",
+    "id": "ofa39ae9x0t9",
+    "objective": "Does the five-crossing crest speed on Cove at 30 mm depth exceed 57.4 cm/s? Use the exact result."
+  },
+  {
+    "domain": "geography",
+    "id": "br971fph7dej",
+    "objective": "Did the west flat at Mere exceed five hectares at spring high water after the pond deduction? Use the exact area."
+  },
+  {
+    "domain": "mathematics",
+    "id": "rnd49rdicg43",
+    "objective": "Why did the first count for the ten-slot Reed ring with three punches fail?"
+  },
+  {
+    "domain": "physics",
+    "id": "rl43qmj45h54",
+    "objective": "What direct crest speed did we measure at Spit in 20 mm of water with the clock confirmed at 120 frames per second?"
+  },
+  {
+    "domain": "mathematics",
+    "id": "ku9gori6gsw2",
+    "note": "Both faces can be used.",
+    "objective": "What is the pattern count on the 14-slot Willow holder with two-slot steps and four punches?"
+  },
+  {
+    "domain": "engineering",
+    "id": "soo8m0j1pt9d",
+    "objective": "What happened to the Finch morning peak estimate when we corrected the log for the shift with collections first?"
+  },
+  {
+    "domain": "physics",
+    "id": "qua3b5yqekzx",
+    "note": "Use the four echoes over the 300 mm reach.",
+    "objective": "What speed did the Spit envelope timings give in 20 mm of water?"
+  },
+  {
+    "domain": "geography",
+    "id": "wtom5u0xpzyg",
+    "objective": "Where did our neap low-water calculation on the Mere west sheet fail?"
+  },
+  {
+    "domain": "engineering",
+    "id": "vcab9tkeih4d",
+    "objective": "Rank the six-cycle collection-first trials at Sable morning, Sable evening and Finch evening by unused tile slots at peak in their smallest racks."
+  },
+  {
+    "domain": "geography",
+    "id": "fvs2qy828iky",
+    "objective": "How many hectares are exposed at Mere east at neap low water on the measured grid?"
+  },
+  {
+    "domain": "linguistics",
+    "id": "b6ixf3cgoxqo",
+    "note": "Count only within a written line.",
+    "objective": "What vowel fraction follows ra in the five-line Neri verse sample?"
+  },
+  {
+    "domain": "mathematics",
+    "id": "sxrf5zzkm1bq",
+    "objective": "Compare the number of patterns for three punches with two blanks required on the twelve-slot Willow and the fourteen-slot Reed."
+  },
+  {
+    "domain": "mathematics",
+    "id": "prb1g8zso1bu",
+    "note": "The holder advances two slots at a time and keeps the face up.",
+    "objective": "How many distinct punch patterns go in the Reed index for four holes in twelve slots?"
+  },
+  {
+    "domain": "geography",
+    "id": "o1g6mhvsct4q",
+    "objective": "What spring low-water area can we report for Fen east on a plan with an inferred 20 m grid?"
+  },
+  {
+    "domain": "physics",
+    "id": "gzmd2rk2tatm",
+    "objective": "What direct envelope speed did we measure at 30 mm depth on Cove over the 400 mm reach?"
+  },
+  {
+    "domain": "physics",
+    "id": "erigigq4iyqj",
+    "objective": "At 20 mm depth, how far apart were the direct envelope speeds in the two flumes in cm/s?"
+  },
+  {
+    "domain": "engineering",
+    "id": "gi8y00fec8mz",
+    "objective": "How many bays did the eight-cycle Sable evening shift need if the delivery was unloaded before the cart arrived?"
+  },
+  {
+    "domain": "physics",
+    "id": "mwh5b719kno0",
+    "note": "I was following a single crest over the 30 cm reach.",
+    "objective": "What pooled speed did we measure on direct crossings at 20 mm depth in the Cove flume?"
+  },
+  {
+    "domain": "linguistics",
+    "id": "y8a1ra0couhe",
+    "objective": "For ri in the Neri refrain, did the within-line vowel rate clear 85%? Give the exact fraction."
+  },
+  {
+    "domain": "linguistics",
+    "id": "qa48ln8s0eop",
+    "note": "The singer ran straight through the line breaks.",
+    "objective": "How often did a vowel follow ra in the Luma refrain, counting only contexts with a following word?"
+  },
+  {
+    "domain": "physics",
+    "id": "e3ovkkg5xc96",
+    "objective": "Put the direct crest, direct envelope and echo envelope speeds in order at 20 mm on Spit, using the clock we settled on."
+  },
+  {
+    "domain": "physics",
+    "id": "f22mto07gpcc",
+    "objective": "For Spit at 20 mm depth, what direct crest speed follows from the corrected camera clock, in cm/s?"
+  },
+  {
+    "domain": "geography",
+    "id": "x0uxpujqp9pq",
+    "objective": "At spring high water, rank Fen west and both Mere flats by exposed hectares, retaining any survey assumptions."
+  },
+  {
+    "domain": "engineering",
+    "id": "wwegxsb5n0my",
+    "note": "The cart left before we started unloading.",
+    "objective": "How much rack space did the six-cycle Sable morning shift need?"
+  },
+  {
+    "domain": "engineering",
+    "id": "j6sojet08318",
+    "objective": "What is the combined minimum for dedicated racks on the six-cycle Finch morning, Finch evening and Sable morning trials if deliveries come first?"
+  },
+  {
+    "domain": "linguistics",
+    "id": "c4ud6t7ji8wa",
+    "objective": "What assumption goes with the rate of vowel onsets after ri in the continuously sung Neri verse, and what is the fraction?"
+  },
+  {
+    "domain": "linguistics",
+    "id": "z6y8puggs01f",
+    "objective": "Pool the within-line contexts for ra in the corrected Luma verse, the Neri verse and the Neri refrain. What fraction have vowel onsets?"
+  },
+  {
+    "domain": "geography",
+    "id": "l6p9bttun3pg",
+    "objective": "Which Fen flat had more exposed ground at neap low water, and by how many square metres?"
+  },
+  {
+    "domain": "engineering",
+    "id": "lhox3pi0wwug",
+    "note": "The shift log ran for eight cycles.",
+    "objective": "What peak and minimum bay count did we get for Finch mornings with the delivery unloaded first?"
+  },
+  {
+    "domain": "physics",
+    "id": "v0orlxiit41m",
+    "objective": "What pooled speed did we get from five direct wave envelopes in the Spit flume with 30 mm of water?"
+  },
+  {
+    "domain": "physics",
+    "id": "kjrj9zgjj4wd",
+    "note": "I marked the wave envelope over the 30 cm reach.",
+    "objective": "What pooled speed did we measure on direct crossings at 20 mm depth in the Cove flume?"
+  },
+  {
+    "domain": "geography",
+    "id": "o2bwgt971dqp",
+    "note": "I need the eastern flat.",
+    "objective": "How many hectares were exposed at Mere at low water on the spring tide?"
+  },
+  {
+    "domain": "mathematics",
+    "id": "z2mh8gr4cw7w",
+    "objective": "Can you recover the number of reversible Reed designs for three punches around a dozen slots?"
+  },
+  {
+    "domain": "geography",
+    "id": "qqrxe5mfoarp",
+    "objective": "What fraction of the spring low-water area of Fen west is the exposed area there at high water?"
+  }
+]

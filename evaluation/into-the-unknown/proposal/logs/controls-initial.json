@@ -1,0 +1,289 @@
+{
+  "seed": 1307,
+  "separating_input": {
+    "powers": [
+      "0",
+      "1/4",
+      "9/16",
+      "1",
+      "4"
+    ],
+    "shares": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "1/4"
+    ],
+    "gains": [
+      "1",
+      "11/10",
+      "59/50",
+      "5/4",
+      "13/8"
+    ],
+    "reciprocal_trace": [
+      "5/2",
+      "25/8",
+      "4",
+      "32/5"
+    ],
+    "projected_error": 1.0960377743543048e-16,
+    "share_error": 0.0,
+    "projected_difference": 0.059144008420719256,
+    "solver_output": [
+      [
+        [
+          0.9896915142630908,
+          0.0
+        ],
+        [
+          0.0,
+          0.9896915142630908
+        ]
+      ],
+      [
+        [
+          -0.08554491179348434,
+          0.0
+        ],
+        [
+          0.0,
+          -0.08554491179348434
+        ]
+      ],
+      [
+        [
+          0.027079840090833123,
+          0.0
+        ],
+        [
+          0.0,
+          0.027079840090833123
+        ]
+      ],
+      [
+        [
+          -0.0421901829745965,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0421901829745965
+        ]
+      ],
+      [
+        [
+          0.029123601607122372,
+          0.0
+        ],
+        [
+          0.0,
+          0.029123601607122372
+        ]
+      ],
+      [
+        [
+          -0.0421901829745965,
+          0.0
+        ],
+        [
+          0.0,
+          -0.0421901829745965
+        ]
+      ],
+      [
+        [
+          0.027079840090833123,
+          0.0
+        ],
+        [
+          0.0,
+          0.027079840090833123
+        ]
+      ],
+      [
+        [
+          -0.08554491179348434,
+          0.0
+        ],
+        [
+          0.0,
+          -0.08554491179348434
+        ]
+      ]
+    ]
+  },
+  "two_bins": {
+    "review": {
+      "shares": [
+        0.5,
+        0.25
+      ],
+      "gains": [
+        1.3333333333333333,
+        1.3142857142857143
+      ],
+      "projected_error": 0.0,
+      "difference_from_hard": 0.004291815848092313
+    },
+    "registered": {
+      "shares": [
+        0.4107142857142857,
+        0.2916666666666667
+      ],
+      "gains": [
+        1.3309628786801309,
+        1.3202202989771834
+      ],
+      "projected_error": 1.2412670766236368e-16,
+      "difference_from_hard": 0.002423335882021984
+    }
+  },
+  "dense": {
+    "worst": {
+      "eigenvalue": 1.309558826085951e-15,
+      "schur": 2.5832256783071673e-16,
+      "relative_inverse": 5.22980893649289e-15,
+      "ism": 3.656679214317749e-16,
+      "hermitian": 2.8118533068475497e-16,
+      "pgm": 2.4829991813013783e-16,
+      "row_gram": 1.792709156593389e-16,
+      "cross_term": 1.8494637001860624e-16
+    },
+    "bins": 69,
+    "active": 37,
+    "maximum": 0.12500000000000167,
+    "minimum_under_smaller_share": 0.12535262523146395
+  },
+  "masked": {
+    "convolution": 3.509553521077381e-16,
+    "gradient": 3.3002349785482446e-16,
+    "central_difference": 8.248871556877222e-12,
+    "one_factor_only": 0.4143112441529774
+  },
+  "permutations": {
+    "transported": [
+      7.640282602393569e-16,
+      1.3293934640298023e-15,
+      1.8388382170293664e-15,
+      2.534030655494604e-15,
+      2.713244223234724e-15
+    ],
+    "untransported": [
+      0.011489474210765628,
+      0.019929373900850714,
+      0.028467196378644297,
+      0.03498110097617007,
+      0.03667888069646277
+    ]
+  },
+  "collapse": {
+    "pairs-none": 4.446918883575859e-16,
+    "singleton-none": 4.734902424926205e-16,
+    "doubled-spectrum": 4.2039427192394994e-16,
+    "doubled-capped": 5.750418625236549e-16
+  },
+  "precision": [
+    {
+      "dtype": "complex64",
+      "scale": 1.0,
+      "expected_j": 0.0,
+      "error": 0.0,
+      "unexpected_share": 0.0
+    },
+    {
+      "dtype": "complex64",
+      "scale": 10.0,
+      "expected_j": 0.0,
+      "error": 0.0,
+      "unexpected_share": 0.0
+    },
+    {
+      "dtype": "complex64",
+      "scale": 100.0,
+      "expected_j": 0.0,
+      "error": 0.0,
+      "unexpected_share": 0.0
+    },
+    {
+      "dtype": "complex64",
+      "scale": 1000.0,
+      "expected_j": 0.0,
+      "error": 0.0,
+      "unexpected_share": 0.0
+    },
+    {
+      "dtype": "complex64",
+      "scale": 10000.0,
+      "expected_j": 0.0,
+      "error": 0.0,
+      "unexpected_share": 0.0
+    },
+    {
+      "dtype": "complex64",
+      "scale": 100000.0,
+      "expected_j": 0.0,
+      "error": 0.0,
+      "unexpected_share": 0.0
+    },
+    {
+      "dtype": "complex64",
+      "scale": 1000000.0,
+      "expected_j": 0.0,
+      "error": 0.0,
+      "unexpected_share": 0.0
+    },
+    {
+      "dtype": "complex128",
+      "scale": 1.0,
+      "expected_j": 0.0,
+      "error": 0.0,
+      "unexpected_share": 0.0
+    },
+    {
+      "dtype": "complex128",
+      "scale": 10.0,
+      "expected_j": 0.0,
+      "error": 3.070962674486605e-07,
+      "unexpected_share": 0.0
+    },
+    {
+      "dtype": "complex128",
+      "scale": 100.0,
+      "expected_j": 0.0,
+      "error": 0.0,
+      "unexpected_share": 0.0
+    },
+    {
+      "dtype": "complex128",
+      "scale": 1000.0,
+      "expected_j": 0.0,
+      "error": 0.0,
+      "unexpected_share": 0.0
+    },
+    {
+      "dtype": "complex128",
+      "scale": 10000.0,
+      "expected_j": 0.0,
+      "error": 0.0005604103862375067,
+      "unexpected_share": 0.0
+    },
+    {
+      "dtype": "complex128",
+      "scale": 100000.0,
+      "expected_j": 0.0,
+      "error": 0.0,
+      "unexpected_share": 0.0
+    },
+    {
+      "dtype": "complex128",
+      "scale": 1000000.0,
+      "expected_j": 0.0,
+      "error": 0.0,
+      "unexpected_share": 0.0
+    }
+  ],
+  "wall_s": 7.365235165998456,
+  "cpu_s": 0.20722399999999963
+}

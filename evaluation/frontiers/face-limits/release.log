@@ -1,0 +1,12 @@
+lean-toolchain: OK
+Cube244.lean: OK
+Accept244.lean: OK
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+'Cube244.edge_ceiling' depends on axioms: [propext, Quot.sound]
+'Check244.accepted' depends on axioms: [propext, Quot.sound]
+'Check244.bend_ok' depends on axioms: [propext, Quot.sound]
+'Check244.separated_runs' depends on axioms: [propext, Quot.sound]
+'Check244.endpoint_controls' depends on axioms: [propext, Quot.sound]
+'Check244.repeated_rejected' depends on axioms: [propext, Quot.sound]
+'Check244.chord_rejected' depends on axioms: [propext, Quot.sound]
+'Check244.repeated_pin_rejected' depends on axioms: [propext]

@@ -16,10 +16,8 @@ CORE = [sys.executable, str(ROOT / "xfactor.py")]
 
 class Continuity(unittest.TestCase):
     def test_kill_after_model_commit_and_drift_after_verification(self):
-        parent = ROOT / "tests" / ".runs"
-        parent.mkdir(exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=parent, ignore_cleanup_errors=True) as directory:
-            base = Path(directory)
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory).resolve()
             run = base / "run"
             model = base / "model.py"
             model.write_text(

@@ -6,7 +6,7 @@ import subprocess
 import sys
 import time
 
-from fixture import BASE_CLAIM, FAILURE_NOTE, PRIVATE_RESPONSE, PRIVATE_RUBRIC, RAW_LOG, REJECTION
+from fixture import BASE_CLAIM, FAILURE_NOTE, RAW_LOG, REJECTION
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -60,16 +60,6 @@ def main():
                              coverage={k: {"status": "not_applicable", "detail": "Neutral local process fixture."}
                                        for k in ("literature", "status", "overlap")}))
     reply(strategy="Check one reversible list", claim=BASE_CLAIM, certificate={"items": [1, 2, 1]})
-    passes = [sys.executable, str(engine / "integrations" / "passes.py")]
-    def practice(*values, payload=None):
-        return json.loads(command(passes, "practice", run, *values, payload=payload).stdout)
-    draft = practice("--start-local")
-    quiz = practice("--exercise", "-", payload=dict(question_id=draft["question_id"],
-        concept="Exact list reversal", intuition="Compare entries in mirrored positions.",
-        question="Why is the checked list invariant?", rubric=PRIVATE_RUBRIC))
-    practice("--answer", "-", payload=dict(question_id=quiz["question_id"],
-                                          response=PRIVATE_RESPONSE, uncertain=True))
-    require(PRIVATE_RESPONSE in json.dumps(practice("--handoff")), 'Private tutor handoff lost the submitted answer')
     reply(strategy="Try a universal reversal argument", claim="Every integer list may be reversible.",
           certificate={"items": [1, 2, 4]}, next_action="Discard this rejected generalization.")
     reply(pathway_change=dict(to="moonshot", trigger="structural_bottleneck", evidence=[3],
@@ -104,17 +94,13 @@ def main():
     extended = cli("next", run)
     if args.reference:
         # Measure available interfaces at an identical authored stop, even on releases
-        # that cannot perform the subsequent portable reads or continue the lesson.
-        handoff = subprocess.run([*passes, "practice", str(run), "--handoff"],
-                                 capture_output=True, text=True)
+        # that cannot perform the subsequent portable reads.
         summary = {"control": "reference checkpoint after 26 authored attempts",
                    "completed": status["completed"], "status_at_stop": status["status"],
                    "old_rejection_in_report": REJECTION in report,
                    "old_rejection_in_resume_packet": REJECTION in json.dumps(extended),
                    "portable_history_reader_available": "recorded_attempts" in extended,
                    "explicit_failure_note_in_report": FAILURE_NOTE in report,
-                   "pending_lesson_resumes_original_attempt": handoff.returncode == 0 and
-                       json.loads(handoff.stdout)["evidence"]["attempt"] == 2,
                    "remaining_after_extension": extended["remaining"]}
         (work / "results.json").write_text(json.dumps(summary, indent=2) + "\n")
         print(json.dumps(summary, indent=2))
@@ -146,15 +132,8 @@ def main():
     require(positive_certificate == {"items": [1, 2, 1]}, 'Wrong positive certificate')
     require(cli("status", run)["completed"] == 29, 'Unexpected number of charged retrieval attempts')
     require(cli("next", run)["remaining"] == 1, 'Recovered evidence consumed the remaining research round')
-    before_practice = (run / "state.json").read_bytes()
-    resumed_tutor = practice("--handoff")
-    require(resumed_tutor["evidence"]["attempt"] == 2 and
-            resumed_tutor["learner"]["response"] == PRIVATE_RESPONSE,
-            "Private practice did not resume its original checked question")
-    require((run / "state.json").read_bytes() == before_practice,
-            "Reading the pending lesson changed the research record")
     exports = report + json.dumps(extended) + json.dumps(calls) + command(core, "report", run).stdout
-    require(all(marker not in exports for marker in (PRIVATE_RESPONSE, PRIVATE_RUBRIC, RAW_LOG)), 'Private tutoring data or raw logs reached a research surface')
+    require(RAW_LOG not in exports, 'Raw logs reached a research surface')
     result = dict(control="synthetic fresh-process continuity", committed_attempts_before_recovery=26,
                   committed_attempts_including_recovery=29,
                   elapsed_seconds=round(time.monotonic() - started, 3),
@@ -164,8 +143,7 @@ def main():
                   extended_remaining=4, pathway_after_extension="focused",
                   fresh_packet_history_reads=3, remaining_after_recovery=1, recovered_old_rejection_attempt=rejected,
                   recovered_certificates=[negative_certificate, positive_certificate],
-                  private_practice_and_raw_logs_excluded=True,
-                  learner_resumed_original_checked_attempt=2,
+                  raw_logs_excluded=True,
                   limit="Numbered local control, not multi-day performance or mathematical discovery.")
     (work / "results.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))

@@ -62,11 +62,9 @@ class CubeSearch(unittest.TestCase):
 class NativeCubeSearch(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        root = ROOT / "tests" / ".runs"
-        root.mkdir(exist_ok=True)
-        folder = tempfile.TemporaryDirectory(dir=root)
+        folder = tempfile.TemporaryDirectory()
         cls.addClassCleanup(folder.cleanup)
-        cls.work = Path(folder.name)
+        cls.work = Path(folder.name).resolve()
         cls.binary = str(cls.work / "cube-search")
         subprocess.run(["rustc", "--edition=2021", "-O", "-D", "warnings",
                         ROOT / "integrations/cube_search.rs", "-o", cls.binary], check=True)
@@ -98,7 +96,7 @@ class NativeCubeSearch(unittest.TestCase):
                 run = self.work / name / "run"
                 goal = "Sum of three cubes for 36"
                 request = json.loads(subprocess.check_output([sys.executable, ROOT / "research", "--native",
-                                     "--learning", "off", "--run", run, goal], stderr=subprocess.PIPE))
+                                     "--run", run, goal], stderr=subprocess.PIPE))
                 response = dict(request_id=request["request_id"], strategy="Search bounded triples",
                                 claim="Find a witness", tool_call={"name": "cube_search", "input": {"radius": 15}})
                 receipt = json.loads(subprocess.check_output([sys.executable, ROOT / "xfactor.py", "submit", run, "-"],

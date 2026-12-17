@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-12T22:03:38+00:00",
+  "decision": "Eligible to open the measured trials on the frozen material.",
+  "private_until": "Every measured window has closed.",
+  "critical_issues": 0,
+  "high_issues": 0,
+  "packets_verified_current": [
+    "fcdbe879a007463120fc4de31083504df288b4af5b60008c9a71ebb8f2bd58f7",
+    "8954f189abcb2d1d2a70b4ff0566f80dc2784ef9157ce9a8582caca6a8d6daea"
+  ],
+  "frozen_files_verified": 23,
+  "blind_predictions_sealed_before_key": true,
+  "unchanged_scripts": 3,
+  "independent_replays": 9,
+  "numeric_passes": 9,
+  "max_replay_cpu_seconds": 1.02326,
+  "independent_grader_calls": 9248,
+  "author_grader_calls": 2447,
+  "primary_publication_targets_checked": 3,
+  "offline_replay_passed": true,
+  "review_scope": "Case design, numerical keys, provenance and scoring were checked. Participant outcomes and runtime isolation are outside this review."
+}

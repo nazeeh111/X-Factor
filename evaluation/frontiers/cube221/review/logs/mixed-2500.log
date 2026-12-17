@@ -1,0 +1,8 @@
+mixed interval [1500,2500) of 7186
+Completed through index 1750 nodes=17981363 leaves=4767851 passed=1057440 forests=107 evals=107 fixed=107 further109=0 further110=0 further111=0 first=109 top=108 cpu=3.55529 widths 103 4 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 2000 nodes=38444563 leaves=10538663 passed=2523950 forests=250 evals=250 fixed=254 further109=0 further110=0 further111=0 first=109 top=108 cpu=7.22094 widths 246 4 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 2250 nodes=55498634 leaves=15492374 passed=3755116 forests=368 evals=368 fixed=377 further109=0 further110=0 further111=0 first=109 top=108 cpu=10.5276 widths 362 6 0 0 0 0 0 0 0 0 0 0 0 0
+Completed through index 2500 nodes=70770941 leaves=19851810 passed=4709034 forests=454 evals=454 fixed=472 further109=0 further110=0 further111=0 first=109 top=108 cpu=13.9603 widths 442 12 0 0 0 0 0 0 0 0 0 0 0 0
+mixed completed [1500,2500) of 7186 records=more/mixed-1500-2500.bin
+nodes=70770941 leaves=19851810 passed=4709034 forests=454 evals=454 fixed=472 further109=0 further110=0 further111=0 first=109 top=108 cpu=13.9604 widths 442 12 0 0 0 0 0 0 0 0 0 0 0 0
+{"start": "2026-12-14T08:20:16.208252+00:00", "command": ["./rows", "mixed", "1500", "2500"], "exit": 0, "log": "mixed-2500.log", "cpu": 13.96151, "rss": 11567104, "wall": 119.807}

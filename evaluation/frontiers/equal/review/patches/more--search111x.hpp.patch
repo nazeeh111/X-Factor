@@ -1,0 +1,114 @@
+--- more/search.hpp
++++ more/search111x.hpp
+@@ -128,9 +128,9 @@
+ };
+ #include "../axes.hpp"
+-#include "face_bounds.hpp"
++#include "q4111.hpp"
+ struct Option {
+     Word packed;
+     Word selected,free,forbidden,touchable,twicePossible;
+-    int capacity,contactCap,extra,covered,inside,maxWidth;
++    int capacity,contactCap,extra,covered,inside,maxWidth,across[2];
+ };
+ struct Count {
+@@ -162,6 +162,7 @@
+     Pair J,outer,fixedWitness,canTouch,singles;
+     local::Local face;
+-    bool ordered=false;
+-    bool (*dismiss)(Mask,Mask)=nullptr;
++    bool ordered=true;
++    int limitF;
++    bool (*dismiss)(Pair,Pair)=nullptr;
+     int contactQ[2];
+     // Every B edge outside G touches a selected contact. For the axes
+@@ -254,4 +255,25 @@
+     // touched labels with a single selected neighbour have a unique source.
+     // Their retained number cannot exceed the number of distinct sources.
++    // A necessary test on all crossings of a single colour in A.
++    void vacancy(int c,Word j, int* best){
++        int z=1-c;
++        Word alone=iso[c]&~j;
++        Word required=iso[c]|(ends[c]&~j);
++        int spent=pop(alone);
++        best[0]=best[1]=-1000;
++        if(spent>1)return;
++        auto one=[&](Word sel,int p){
++            Word touched=neighbors(sel)&H[z];
++            int q=pop(sel&j),m=pop(touched);
++            if(m-q>29)return;
++            // An opposite corner has order at least 111-64=47.
++            // The outside part in colour z can keep untouched
++            // vertices plus at most one contact per selected label.
++            int keep=2*pop(sel)+pop(H[z])-m;
++            best[p]=max(best[p],keep);
++        };
++        one(required,spent);
++        if(!spent)for(Word s=required;s;s&=s-1)one(required^(s&-s),1);
++    }
+     void expand(int c,Word j,Word options,Word forbidden,Word single,int m,int covered){
+         count.considered++;
+@@ -281,6 +303,9 @@
+             // capacity masks at every join with this particular choice.
+             Degrees possible=degrees(u|single);
+-            bins[c][m].push_back(Option{ordered?face.pack(c,j):Word(0),j,u,forbidden,possible.once,possible.twice,p+q,q,extra,covered,min(supplied,2*(p+q)-m),maxWidth});
+-            count.stored++;
++            int bounds[2];vacancy(c,j,bounds);
++            if(max(bounds[0],bounds[1])>=0){
++                bins[c][m].push_back(Option{ordered?face.pack(c,j):Word(0),j,u,forbidden,possible.once,possible.twice,p+q,q,extra,covered,min(supplied,2*(p+q)-m),maxWidth,{bounds[0],bounds[1]}});
++                count.stored++;
++            }
+         }
+         if(m==last[c])return;
+@@ -320,8 +345,8 @@
+             f+=edges;
+         }
+-        if(f<requiredF||(ordered&&f>e))return false;
++        if(f<requiredF||(ordered&&f>limitF))return false;
++        if(dismiss&&dismiss(A,s))return false;
+         Mask B=encode(s);
+         if(exact && B!=witness)return false;
+-        if(dismiss&&dismiss(original,B))return false;
+         ++count.graphs;
+         Graph g;
+@@ -343,5 +368,5 @@
+         if(f+2*need<requiredF)return false;
+         if(ordered){
+-            if(f+need>e)return false;
++            if(f+need>limitF)return false;
+             Pair possible=combine(s,available);
+             int shortfall=0;
+@@ -472,6 +497,12 @@
+     bool join(const Option& x,const Option& y){
+         if((x.forbidden&y.selected)||x.covered+y.covered<requiredTiny)return false;
++        int deficit=a-e;
++        int minOuter=max(1,2*deficit-t-1);
++        int diagonalLimit=(223-7*minOuter-2*deficit)/2;
++        int maxOpposite=diagonalLimit>=13 ? 64 : max(56,48+diagonalLimit);
++        int needSide=max(47,111-maxOpposite);
++        if(max({x.across[0]+y.across[0],x.across[0]+y.across[1],x.across[1]+y.across[0]})<needSide)return false;
+         ++count.join;
+-        if(ordered && !face.allows(x.packed|y.packed,t,e))return false;
++        if(ordered && !face.allows(x.packed|y.packed,t,min(limitF,b-(t+1)/2),b))return false;
+         Pair u={y.free,x.free};
+         // At most rich_i untouched vertices can contribute two edges
+@@ -523,5 +554,5 @@
+     // proof passes all 15 widths, without using the generating filters.
+     bool run(Mask source,int total=113,int floor=100,int small=2,int widths=32767,int dim=7) {
+-        if(ordered)ensure(total==112&&dim==7&&size128(source)==56&&small==2,"ordered scope");
++        ensure(ordered&&total==111&&dim==7&&size128(source)>=55&&small==1,"111 scope");
+         original=source;if(exact)fixedWitness=decompose(witness);n=dim;quota=small;target=floor;
+         ensure(n>=1&&n<=7&&quota>=0&&quota<=2,"bad task");
+@@ -553,4 +584,5 @@
+             e+=axisA[i];
+         }
++        limitF=a==55?e-1:a==56?e:b-1;
+         rmin=10000;lo=16;hi=-1;
+         int active=0;
+@@ -558,5 +590,5 @@
+             if(w<requiredTiny||w<missing[0]+missing[1]||w>possible[0]+possible[1]||w>b)continue;
+             int F=max({target-e-w,n*w-e,0});
+-            if(F>max(0,b-1)||2*F+w>2*b||2*e+w>2*a)continue;
++            if(F>limitF||F>max(0,b-1)||2*F+w>2*b||2*e+w>2*a)continue;
+             int pay=0;
+             for(int i=0;i<n;i++)pay+=max(0,w-axisA[i]-hEdges[i]);

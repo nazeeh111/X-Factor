@@ -54,6 +54,8 @@ def search_assessment(record, sources, exact_locators):
     if record is None:
         return None
     result = {key: record[key] for key in ("attempt", "phase", "recorded_on", "scope", "coverage")}
+    if record.get("later_researcher_context"):
+        result["later_researcher_context"] = True
     if "candidate" in record:
         result["candidate"] = record["candidate"]
     refs = source_references(record["sources"], sources, exact_locators)
@@ -61,12 +63,20 @@ def search_assessment(record, sources, exact_locators):
     result["stale_source_ids_at_assessment"] = [ref for ref, url in refs
                                                  if url in record.get("stale_sources", [])]
     result["omitted_source_count"] = len(record["sources"]) - len(refs)
+    if record.get("prior_bounds"):
+        result["reported_bounds"] = []
+        for bound in record["prior_bounds"]:
+            cited = record["sources"][bound["source"] - 1]
+            selected = source_references([cited], sources, exact_locators)
+            item = {key: value for key, value in bound.items() if key != "source"}
+            result["reported_bounds"].append(dict(item, source_id=selected[0][0] if selected else None))
     if comparison := record.get("comparison"):
         cited = record["sources"][comparison["source"] - 1]
         selected = source_references([cited], sources, exact_locators)
         result["model_reported_comparison"] = {
             "source_id": selected[0][0] if selected else None,
-            **{key: comparison[key] for key in ("locator", "published_result", "relation", "reasoning")},
+            **{key: comparison[key] for key in ("locator", "published_result", "relation", "reasoning",
+                                                "assumptions") if key in comparison},
         }
     if source := record.get("objective_source"):
         requested = {key: source[key] for key in ("status", "detail") if key in source}
@@ -95,6 +105,8 @@ def finding(check, response, record, *, role):
         scope = "checker_statement" if check["status"] == "verified" and role == "primary" else "scoped_claim"
     fingerprints = check.get("evidence_sha256", {})
     evidence_status = "current" if fingerprints else "unregistered"
+    if check.get("verifier_controls", {}).get("failed_case"):
+        evidence_status = "failed_controls"
     detail = check["detail"]
     if check.get("needs_recheck"):
         evidence_status = "needs_recheck"
@@ -162,6 +174,30 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
     primary = finding(check, response, primary_record, role="primary")
     primary["source_ids"] = refs(response.get("sources", []))
 
+    def provenance(finding, verdict, number):
+        if verdict.get("dependency_sha256") and not verdict.get("needs_recheck"):
+            finding["dependency_sha256"] = verdict["dependency_sha256"]
+            finding["premises"] = xfactor.lineage.premises(state, verdict["dependency_sha256"])
+        prior = xfactor.attribution.for_finding(state, verdict, number)
+        if not prior:
+            return
+        if "baseline" in prior:
+            item = prior["baseline"]
+            report = history[item["assessment_attempt"] - 1]["research"]["assessment"]
+            # One edition can have several observations at the same URL.
+            cited = report["sources"][item["source_index"] - 1]
+            ids = refs([cited])
+            item.pop("source")
+            item["source_id"] = ids[0] if ids else None
+        if earlier := prior.get("earlier_numeric_comparison"):
+            report = history[earlier["assessment_attempt"] - 1]["research"]["assessment"]
+            ids = refs([report["sources"][earlier["source_index"] - 1]])
+            earlier["source_id"] = ids[0] if ids else None
+        finding["prior_work"] = prior
+
+    if primary_attempt:
+        provenance(primary, check, primary_attempt)
+
     receipts = sorted((run / "claim-checks").glob("*.json"))
     supplementary = []
     snapshots = []
@@ -190,6 +226,7 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
         locator = next(loc for loc, prior in reversed(xfactor.check_timeline(state, attempt)) if prior is saved)
         submission = history[attempt - 1]["response"]
         best = finding(saved, submission, check_record(history, locator), role="best_comparable")
+        provenance(best, saved, attempt)
         if saved["status"] != "conditional":
             best.pop("detail")
         best.update(metric=saved["progress_metric"], certificate=submission["certificate"],
@@ -203,8 +240,15 @@ def manuscript(run, exact_locators=False, review_attempts=(), *, prior_attempts=
         findings.append(best)
     statements = {entry["statement"] for entry in findings if entry["statement"] is not None}
     intake = search_assessment(intake, sources, exact_locators)
-    literature = [search_assessment(review, sources, exact_locators) for claim, review in sorted(reviews.items())
-                  if claim in statements]
+    # A later search can concern different sources. Keep the decisive implication
+    # as well as the latest review, with stable attempt numbers and full locators.
+    exact = {r["attempt"]: r for claim, r in reviews.items() if claim in statements}
+    for entry in findings:
+        number = entry.get("prior_work", {}).get("review_attempt")
+        if number and number not in exact and entry["statement"] is not None:
+            report = history[number - 1]["research"]["assessment"]
+            exact[number] = dict(report, attempt=number)
+    literature = [search_assessment(exact[n], sources, exact_locators) for n in sorted(exact)]
     assessments = {"intake": intake, "exact_claim_reviews": literature,
                    "pending_for_checked_claim": pending if pending in statements else None}
     other = {r["attempt"]: r for claim, r in reviews.items() if claim not in statements}

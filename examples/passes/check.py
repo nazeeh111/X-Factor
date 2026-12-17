@@ -70,7 +70,7 @@ def lean_command():
         return [override]
     if shutil.which("lean"):
         return ["lean"]
-    return ["nstack-extra", "lean"]
+    return ["stackplus-extra", "lean"]
 
 
 if __name__ == "__main__":
