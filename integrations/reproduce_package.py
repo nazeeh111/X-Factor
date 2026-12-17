@@ -116,6 +116,21 @@ def expected_verdict(check):
     return {k: check[k] for k in ("status", "verified_claim", "assumptions", "progress_metric") if k in check}
 
 
+def python_recipe(argv, cwd, registered):
+    """Keep the checker's isolation flags without publishing arbitrary arguments."""
+    if not argv or not re.fullmatch(r"python(?:3(?:\.\d+)?)?", Path(argv[0]).name):
+        return None
+    i = 1
+    while i < len(argv) and re.fullmatch(r"-[IBS]+", argv[i]):
+        i += 1
+    if i == len(argv) or argv[i].startswith("-") or argv[i+1:] not in ([], ["--check"], ["--verify"]):
+        return None
+    script = cwd / argv[i]
+    if script.suffix != ".py" or script not in registered or not script.is_relative_to(cwd):
+        return None
+    return ["python3", *argv[1:i], "./" + script.relative_to(cwd).as_posix(), *argv[i+1:]]
+
+
 def test_public_packet(staged, manifest, timeout):
     """Run only the operator-selected local checker, against its staged public inputs."""
     recipe = manifest["replay"]["argv"]
@@ -223,13 +238,9 @@ def export(run, output, *, attempt=None, claim=None, test_replay=False):
         manifest["conditional_detail_sha256"] = hashlib.sha256(check["detail"].encode("utf-8")).hexdigest()
     if brief := state["config"].get("brief"):
         manifest["configured_question"] = {k: brief[k] for k in ("statement", "assumptions", "success_criteria") if k in brief}
-    argv = config["verifier"]
     recipe = None
-    if (relative is not None and len(argv) >= 2 and argv[2:] in ([], ["--check"], ["--verify"])
-            and re.fullmatch(r"python(?:3(?:\.\d+)?)?", Path(argv[0]).name)):
-        script = cwd / argv[1]
-        if script.suffix == ".py" and script in {path for path, _ in sources.values()}:
-            recipe = ["python3", "./" + script.relative_to(cwd).as_posix(), *argv[2:]]
+    if relative is not None:
+        recipe = python_recipe(config["verifier"], cwd, {path for path, _ in sources.values()})
     manifest["replay"] = {"cwd": "work", "argv": recipe} if recipe else {"environment": "operator supplied"}
     if test_replay and recipe is None:
         raise ValueError("Detached replay needs a portable registered Python checker recipe.")

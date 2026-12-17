@@ -1,0 +1,9 @@
+{
+  "verifier": ["python3", "-IBS", "bound.py", "--verify"],
+  "memory": false,
+  "knowledge": "isolated",
+  "timeout": 3600,
+  "evidence_files": [
+    "bound.py", "edge.txt", "argument.md", "check.cpp", "counts.txt", "square.md", "pent.md"
+  ]
+}

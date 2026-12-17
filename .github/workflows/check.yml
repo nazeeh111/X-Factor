@@ -165,6 +165,20 @@ jobs:
           out="$(mktemp -d)"
           ./research --record "$D/answer.json" --goal-file "$D/objective.txt" --config "$D/project.json" --run "$out/run"
           ./research --export "$out/run" --attempt 1 --test-replay --out "$out/chain.zip"
+      - name: Regenerate the graph bound and challenge it with independent searches
+        run: |
+          D=evaluation/frontiers/network48
+          python3 -IBS "$D/audit/compare.py"
+          python3 -IBS "$D/audit/controls.py"
+          python3 -IBS "$D/independent/replay.py"
+          out="$(mktemp -d)"
+          ./research --record "$D/bound.json" --goal-file "$D/edge.txt" --config "$D/project-edge.json" --run "$out/run"
+          ./research --trace "$out/run" --claims | python3 -IBS -c '
+          import json, sys
+          row, = json.load(sys.stdin)["findings"]
+          assert row["status"] == "conditional" and len(row["assumptions"]) == 2
+          assert row["statement"] == json.load(open(sys.argv[1]))["claim"]' "$D/bound.json"
+          ./research --export "$out/run" --attempt 1 --test-replay --out "$out/order.zip"
       - id: submissions
         name: Check the input trees of the previous clean mathematical replay
         env:

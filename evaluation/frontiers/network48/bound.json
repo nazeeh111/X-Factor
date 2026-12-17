@@ -1,0 +1,15 @@
+{
+  "strategy": "Root an edge on the most six-cycles. Enumerate its two sides and test all remaining ways to bring the leaves within three hops.",
+  "claim": "A simple undirected graph with maximum degree at most four and diameter at most three has at most 47 vertices.",
+  "certificate": {
+    "max_vertices": 47,
+    "counts_sha256": "f6f7fd908a74a4d742e70984bcb7af98fd517aa51963372d2b3f0105ae6679db"
+  },
+  "sources": [
+    "square.md",
+    "pent.md",
+    "argument.md",
+    "check.cpp",
+    "counts.txt"
+  ]
+}

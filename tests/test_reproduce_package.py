@@ -230,6 +230,31 @@ class ReproductionPackage(unittest.TestCase):
             package.export(self.run, self.out, attempt=1)
         self.assertFalse(self.out.exists())
 
+    def test_isolated_python_checker_replays_with_its_interpreter_flags(self):
+        self.case.start(verifier=[sys.executable, "-IBS", "check.py", "--verify"])
+        checker = self.folder / "check.py"
+        checker.write_text("import sys\n"
+                           "assert sys.flags.isolated and sys.flags.dont_write_bytecode and sys.flags.no_site\n"
+                           "assert sys.argv[1:] == ['--verify']\n" + checker.read_text())
+        self.case.submit(certificate=fixtures.CERTIFICATE, claim="Private proposed answer.")
+        self.cli("--attempt", "1", "--test-replay")
+        root, manifest, request = self.extract(self.out)
+        self.assertEqual(manifest["replay"]["argv"], ["python3", "-IBS", "./check.py", "--verify"])
+        self.assertEqual(set(request["response"]), {"request_id", "certificate"})
+        self.assertEqual(self.run_checker(root, manifest, request)["verified_claim"], fixtures.STATEMENT)
+
+    def test_recipe_preserves_separate_flags_and_keeps_custom_arguments_private(self):
+        def recipe(*args):
+            return package.python_recipe(["python3.12", *args], self.folder, {self.folder / "check.py"})
+
+        self.assertEqual(recipe("-I", "-BS", "check.py", "--check"),
+                         ["python3", "-I", "-BS", "./check.py", "--check"])
+        for argv in (("-I",), ("-IBS", "missing.py"), ("-O", "check.py"),
+                     ("-c", "check.py"), ("-m", "check.py"), ("-B", "check.py", "private"),
+                     ("check.py", "--verify", "other")):
+            with self.subTest(argv=argv):
+                self.assertIsNone(recipe(*argv))
+
     def test_unregistered_checker_runtime_requires_manual_setup(self):
         self.case.start(verifier=[sys.executable, "-B", "check.py", "private-engine-argument"],
                         evidence_files=["network.json", "objective.txt"])

@@ -273,7 +273,7 @@ If changed registered inputs withdraw all comparable measurements, `research --r
 python3 zfactor.py recheck RUN --attempt 2
 ```
 
-Use the indicated attempt number. The verifier receives the original response and request ID. A successful recheck records its verdict without spending a model round. On an earlier attempt it updates that certificate’s receipt and current ranking. The latest submission still determines the run’s status. You can recheck a stored attempt while a native request is unanswered. Fetch the current packet afterwards. Recover a response already saved for checking before rechecking another attempt.
+Use the indicated attempt number. The verifier receives the original response and request ID. After you replace a verifier, its predecessor’s findings can appear as `unregistered`. Review the new checker and explicitly `recheck` each affected certificate in dependency order. Use `./research --trace RUN --claims` afterward to see what is current. A successful recheck records its verdict without spending a model round. On an earlier attempt it updates that certificate’s receipt and current ranking. The latest submission still determines the run’s status. You can recheck a stored attempt while a native request is unanswered. Fetch the current packet afterwards. Recover a response already saved for checking before rechecking another attempt.
 
 Use this command to attach a reviewed configuration and recheck the latest saved certificate in one call.
 

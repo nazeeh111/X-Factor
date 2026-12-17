@@ -32,7 +32,7 @@ These are findings across several workflows. Publication priority remains unveri
 ### What we found after the trials
 
 - At hot and cold inverse-temperature ratios 0.10 and 0.15, a [five-level thermal system](evaluation/frontiers/thermal-limits/README.md) achieves a **1.47% gain** in slow-mode amplitude under strict triplet failure. The four-level argument excludes positive gain at that hot ratio. The exact witness can be checked, registered and exported offline.
-- If a [48-node network](evaluation/frontiers/network48/README.md) exists, each vertex belongs to **five to seven six-cycles**. No pair can have four three-hop paths. A reviewer found and repaired a gap in the endpoint argument.
+- For a [network with four ports per node and a three-hop limit](evaluation/frontiers/network48/README.md), a computer-assisted argument lowers the upper bound from 48 to **47 nodes**. A second search independently excludes 48. The best checked construction has 41. Both searches rely on the written graph reductions.
 
 ### Earlier results and follow-up proofs
 
